@@ -101,6 +101,8 @@ effects:
           @Identifier[property:destroyed]{destroy} the item, but renders it inert.</p>
       powerSources:
         - alchemical
+      preservedPaths:
+        - system.grantUse
       requirements: >-
         <p>Use [[lookup name]] by interacting with the @Pack[teriock.equipment]{equipment} that provides it. That counts
         as the @Identifier[core:maneuvers]{maneuver} and @Identifier[core:abilities]{execution time} for the
@@ -167,6 +169,8 @@ effects:
           @Identifier[property:glowing]{glowing} (100 feet).</p>
       powerSources:
         - alchemical
+      preservedPaths:
+        - system.grantUse
       requirements: >-
         <p>Use [[lookup name]] by interacting with the @Pack[teriock.equipment]{equipment} that provides it. That counts
         as the @Identifier[core:maneuvers]{maneuver} and @Identifier[core:abilities]{execution time} for the
@@ -189,8 +193,11 @@ system:
   equipped: true
   kind: enchanted
   lockedPaths:
-    - system.price.raw
+    - system.price
   needsAttunement: false
+  preservedPaths:
+    - system.consumption.enabled
+    - system.quantity.value
   price:
     raw: 20
     unit: gold

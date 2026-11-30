@@ -35,6 +35,8 @@ effects:
         base: <p>You gain @Identifier[keyword:gifted]{Gifted} @Identifier[ability:burning-touch]{Burning Touch}.</p>
       powerSources:
         - alchemical
+      preservedPaths:
+        - system.grantUse
       range:
         unit: self
       slug: drink-burning-liquid
@@ -98,6 +100,8 @@ effects:
       grantUse: true
       powerSources:
         - alchemical
+      preservedPaths:
+        - system.grantUse
       requirements: >-
         <p>Use [[lookup name]] by interacting with the @Pack[teriock.equipment]{equipment} that provides it. That counts
         as the @Identifier[core:maneuvers]{maneuver} and @Identifier[core:abilities]{execution time} for the ability.
@@ -150,8 +154,11 @@ system:
   equipped: true
   kind: enchanted
   lockedPaths:
-    - system.price.raw
+    - system.price
   needsAttunement: false
+  preservedPaths:
+    - system.consumption.enabled
+    - system.quantity.value
   price:
     raw: 20
     unit: gold
