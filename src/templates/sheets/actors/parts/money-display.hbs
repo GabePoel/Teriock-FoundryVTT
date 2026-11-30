@@ -2,7 +2,7 @@
   {{infoIcon "core:price"}}
   <div class="money-panels tgrid g3">
     {{#each TERIOCK.CONFIG.currency as |currency id|}}
-      <label class="money-panel-container">
+      <label class="money-panel-container" data-action="openFieldUpdater" data-path="system.money.{{ id }}">
         <span class="money-icon tcenter timage" data-src='{{path @root/TERIOCK.CONFIG.currency id "img"}}'>
           <img src='{{path @root/TERIOCK.CONFIG.currency id "img"}}' data-openable="true" alt="" loading="lazy" />
         </span>
@@ -28,7 +28,7 @@
         </span>
       </label>
     {{/each}}
-    <label class="money-panel-container">
+    <label class="money-panel-container" data-action="openFieldUpdater" data-path="system.money.debt">
       <span class="money-icon tcenter timage" data-src="{{ @root/TERIOCK.DISPLAY.thumbnails.manifest.currency.debt }}">
         <img
           src="{{ @root/TERIOCK.DISPLAY.thumbnails.manifest.currency.debt }}"

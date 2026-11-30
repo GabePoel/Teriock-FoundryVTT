@@ -219,15 +219,14 @@ export default function RefreshSystemMixin(Base) {
     toRefreshObject(document, options = {}) {
       const obj = document?.toObject(true) ?? {};
       deleteProperties(obj, ...DEFAULT_PRESERVE_ON_REFRESH);
-      if (!options.fullOverride) {
-        deleteProperties(
-          obj,
-          "effects",
-          "items",
-          "system.preservedPaths",
-          ...this.metadata.preserveOnRefresh,
-          ...this._source.preservedPaths,
-        );
+      if (options.fullOverride) { return obj; }
+      deleteProperties(obj, "effects", "items", "system.preservedPaths");
+      for (const path of [...this.metadata.preserveOnRefresh, ...this._source.preservedPaths]) {
+        const value = foundry.utils.getProperty(this.parent._source, path);
+        const parentPath = path.split(".").slice(0, -1).join(".");
+        if (value === undefined || (parentPath && !foundry.utils.hasProperty(obj, parentPath))) {
+          foundry.utils.deleteProperty(obj, path);
+        } else { foundry.utils.setProperty(obj, path, foundry.utils.deepClone(value)); }
       }
       return obj;
     }

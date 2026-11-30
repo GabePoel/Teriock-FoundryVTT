@@ -17,6 +17,20 @@ export default function FieldsSheetMixin(Base) {
    */
   class FieldsSheet extends Base {
     /**
+     * Open an updater for a single field.
+     * @param {PointerEvent} _event
+     * @param {HTMLElement} target
+     * @returns {Promise<void>}
+     * @this {DocumentSheetV2}
+     */
+    static async #onOpenFieldUpdater(_event, target) {
+      if (!game.teriock.checkEditable(this)) { return; }
+      const path = target.dataset.path ?? target.getAttribute("name");
+      if (!this.document.getFieldForProperty(path)) { return; }
+      await updaters.BaseUpdater.create({ document: this.document, parentApp: this, paths: [path] });
+    }
+
+    /**
      * Open the updater named by `data-updater` for this document. This is a little hacky, but it's simple and it works.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
@@ -48,7 +62,13 @@ export default function FieldsSheetMixin(Base) {
     }
 
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
-    static DEFAULT_OPTIONS = { actions: { openUpdater: this.#onOpenUpdater, updatePaths: this.#onUpdatePaths } };
+    static DEFAULT_OPTIONS = {
+      actions: {
+        openFieldUpdater: { buttons: [2], handler: this.#onOpenFieldUpdater },
+        openUpdater: this.#onOpenUpdater,
+        updatePaths: this.#onUpdatePaths,
+      },
+    };
   }
 
   return FieldsSheet;

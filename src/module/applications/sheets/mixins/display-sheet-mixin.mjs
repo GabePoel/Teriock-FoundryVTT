@@ -82,6 +82,7 @@ export default function DisplaySheetMixin(Base) {
         return {
           ...f,
           choices: f.choices || schema?.choices,
+          dataset: { action: "openFieldUpdater", ...f.dataset },
           label: f.label || _loc(schema?.label),
           model: this.document.system,
           schema,

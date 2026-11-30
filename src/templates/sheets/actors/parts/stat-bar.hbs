@@ -22,7 +22,7 @@
       <div class="actor-bar-overlay-inputs">
         {{formInput
           (path @root/systemFields bar.key "fields.value")
-          dataset=(object tooltip=(localize bar.labels.current) noScroll="true")
+          dataset=(object action="openFieldUpdater" tooltip=(localize bar.labels.current) noScroll="true")
           disabled=(and bar.config.bar.lockInputs (not (or @root/takeStatButtons @root/editStatBar)))
           max=bar.data.max
           min=bar.data.min
@@ -34,7 +34,7 @@
           <span>+</span>
           {{formInput
             (path @root/systemFields bar.key "fields.temp")
-            dataset=(object tooltip=(localize bar.labels.temp) noScroll="true")
+            dataset=(object action="openFieldUpdater" tooltip=(localize bar.labels.temp) noScroll="true")
             disabled=(and bar.config.bar.lockInputs (not (or @root/takeStatButtons @root/editStatBar)))
             min=0
             name=bar.paths.temp
@@ -45,7 +45,7 @@
           <span>-</span>
           {{formInput
             (path @root/systemFields bar.key "fields.morganti")
-            dataset=(object tooltip=(localize bar.labels.morganti) noScroll="true")
+            dataset=(object action="openFieldUpdater" tooltip=(localize bar.labels.morganti) noScroll="true")
             disabled=(and bar.config.bar.lockInputs (not (or @root/takeStatButtons @root/editStatBar)))
             min=0
             name=bar.paths.morganti

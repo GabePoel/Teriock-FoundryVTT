@@ -63,15 +63,6 @@ export default function ActorMoneyPart(Base) {
       }
     }
 
-    /** @inheritDoc */
-    async _preCreate(data, options, user) {
-      const yes = await super._preCreate(data, options, user);
-      if (yes === false) { return false; }
-
-      const lockedPaths = [...Object.keys(TERIOCK.CONFIG.currency), "debt"].map(k => `system.money.${k}`);
-      this.parent.updateSource(foundry.utils.mergeObject({ system: { lockedPaths } }, data));
-    }
-
     /**
      * Update data for paying money. A negative amount is money gained.
      * @param {number} amount
