@@ -208,7 +208,7 @@ export default class VirtualCondition
       associations: [
         Panel.toAssociation(
           Array.from(this.#sourceDocuments),
-          _loc("TERIOCK.SHEETS.DocumentSettings.FIELDS.sources.legend"),
+          _loc("TERIOCK.SHEETS.DocumentSettings.TABS.sources"),
           TERIOCK.DISPLAY.icons.manifest.ui.document,
         ),
         Panel.toAssociation(trackers, undefined, TERIOCK.DISPLAY.icons.manifest.ability.target),

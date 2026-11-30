@@ -29,23 +29,15 @@ export default class DocumentSettingsSheet extends DocumentDialog {
     footer: { template: "templates/generic/form-footer.hbs" },
   };
 
-  /** @type {Record<string, ApplicationTabsConfiguration>} */
+  /** @type {Record<string, Partial<ApplicationTabsConfiguration>>} */
   static TABS = {
     primary: {
       initial: "sources",
-      tabs: [{
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.compendium, "solid"),
-        id: "sources",
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.sources.legend",
-      }, {
+      labelPrefix: "TERIOCK.SHEETS.DocumentSettings.TABS",
+      tabs: [{ icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.compendium, "solid"), id: "sources" }, {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.documentBehavior, "solid"),
         id: "behavior",
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.behavior.legend",
-      }, {
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.paths, "solid"),
-        id: "paths",
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.paths.legend",
-      }],
+      }, { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.paths, "solid"), id: "paths" }],
     },
   };
 
