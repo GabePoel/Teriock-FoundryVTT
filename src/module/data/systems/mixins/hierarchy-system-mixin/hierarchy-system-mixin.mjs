@@ -14,10 +14,7 @@ export default function HierarchySystemMixin(Base) {
    */
   class HierarchySystem extends /** @type {InitializedDataModel<T, Teriock.Models.HierarchySystemData>} */ (Base) {
     /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, {
-      preserveOnRefresh: ["system._sup", ...super.metadata.preserveOnRefresh],
-      tags: { hierarchy: true },
-    });
+    static metadata = mergeMetadata(super.metadata, { tags: { hierarchy: true } });
 
     /** @inheritDoc */
     static defineSchema() {

@@ -1,4 +1,3 @@
-import { mergeMetadata } from "../../../../utils/_module.mjs";
 const { fields } = foundry.data;
 
 /**
@@ -20,11 +19,6 @@ export default function InstructionsSystemMixin(Base) {
   {
     /** @inheritDoc */
     static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Instructions"];
-
-    /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, {
-      preserveOnRefresh: ["system.gmNotes", "system.instructions", ...super.metadata.preserveOnRefresh],
-    });
 
     /** @inheritDoc */
     static defineSchema() {

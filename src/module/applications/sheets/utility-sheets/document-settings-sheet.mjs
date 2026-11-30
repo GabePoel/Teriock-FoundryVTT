@@ -93,6 +93,17 @@ export default class DocumentSettingsSheet extends DocumentDialog {
         localize: true,
       });
     }
+    const pathFields = Object.values(TERIOCK.CONFIG.path).map(c => c.fieldPath).filter(p =>
+      this.document.getFieldForProperty(p)
+    );
+    if (pathFields.length) {
+      context.configs.push({
+        fields: pathFields.map(p => this.#quickField(p)),
+        icon: TERIOCK.DISPLAY.icons.manifest.settings.paths,
+        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.paths.legend",
+        localize: true,
+      });
+    }
     const settingsFields = Object.values(this.document.system?.settings?.schema.fields ?? {});
     if (settingsFields.length) {
       context.configs.push({

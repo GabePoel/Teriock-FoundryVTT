@@ -1,4 +1,3 @@
-import { UnitField } from "../../../data/fields/_module.mjs";
 import { createElement, makeIconClass } from "../../../utils/_module.mjs";
 import { DocumentDialog } from "../../api/_module.mjs";
 
@@ -16,7 +15,7 @@ const { FormDataExtended } = foundry.applications.ux;
 export default class BaseUpdater extends DocumentDialog {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
   static DEFAULT_OPTIONS = {
-    actions: { reset: this._onReset, toggleLockedPath: this._onToggleLockedPath },
+    actions: { reset: this._onReset, togglePath: this._onTogglePath },
     form: { closeOnSubmit: true, submitOnChange: false },
     position: { width: 450 },
     window: { contentClasses: ["standard-form"], minimizable: false, resizable: false },
@@ -46,18 +45,17 @@ export default class BaseUpdater extends DocumentDialog {
   }
 
   /**
-   * Toggle whether a path is locked.
+   * Toggle whether a path is in one of the special sets of paths.
    * @param {MouseEvent} _event
    * @param {HTMLElement} target
    * @this {BaseUpdater}
    */
-  static async _onToggleLockedPath(_event, target) {
-    const path = target.dataset.path;
-    const locked = target.dataset.pathLocked === "true";
-    const lockedPaths = this.lockedPaths;
-    if (locked) { lockedPaths.delete(path); }
-    else { lockedPaths.add(path); }
-    foundry.utils.setProperty(this._currentData, "system.lockedPaths", lockedPaths.toObject());
+  static async _onTogglePath(_event, target) {
+    const { path, pathSet } = target.dataset;
+    const paths = this.getPathSet(pathSet);
+    if (paths.has(path)) { paths.delete(path); }
+    else { paths.add(path); }
+    foundry.utils.setProperty(this._currentData, TERIOCK.CONFIG.path[pathSet].fieldPath, paths.toObject());
     await this.render();
   }
 
@@ -68,7 +66,14 @@ export default class BaseUpdater extends DocumentDialog {
   constructor(options) {
     super(options);
     if (options.paths) { this.#dataPaths = options.paths; }
-    this._currentData = this._canLockPaths ? { system: { lockedPaths: this.document.system._source.lockedPaths } } : {};
+    this._currentData = {};
+    for (const key of this._pathSets) {
+      foundry.utils.setProperty(
+        this._currentData,
+        TERIOCK.CONFIG.path[key]?.fieldPath,
+        foundry.utils.getProperty(this.document._source, TERIOCK.CONFIG.path[key]?.fieldPath),
+      );
+    }
     for (const p of this._dataPaths) {
       foundry.utils.setProperty(
         this._currentData,
@@ -86,14 +91,6 @@ export default class BaseUpdater extends DocumentDialog {
   _currentData;
 
   /**
-   * Whether the document supports locked paths.
-   * @returns {boolean}
-   */
-  get _canLockPaths() {
-    return Boolean(this.document.system?.schema.has("lockedPaths"));
-  }
-
-  /**
    * The paths to initially get data for.
    * @returns {string[]}
    */
@@ -109,18 +106,20 @@ export default class BaseUpdater extends DocumentDialog {
     return this._dataPaths;
   }
 
+  /**
+   * The path sets which the document supports.
+   * @returns {string[]}
+   */
+  get _pathSets() {
+    return Object.keys(TERIOCK.CONFIG.path).filter(k =>
+      this.document.getFieldForProperty(TERIOCK.CONFIG.path[k].fieldPath)
+    );
+  }
+
   /** @inheritDoc */
   get _titlePrefix() {
     return this.options.window.title || this.document.getFieldForProperty(this._formPaths[0])?.label
       || super._titlePrefix;
-  }
-
-  /**
-   * Set of paths that are currently locked.
-   * @returns {Set<string>}
-   */
-  get lockedPaths() {
-    return new Set(foundry.utils.getProperty(this._currentData, "system.lockedPaths"));
   }
 
   /**
@@ -196,34 +195,36 @@ export default class BaseUpdater extends DocumentDialog {
       const value = foundry.utils.getProperty(submitData, p);
       if (value === null || value === "" || value === false) { foundry.utils.setProperty(submitData, p, _del); }
     }
-    if (this._canLockPaths) {
-      foundry.utils.setProperty(submitData, "system.lockedPaths", this.lockedPaths.toObject());
+    for (const key of this._pathSets) {
+      foundry.utils.setProperty(submitData, TERIOCK.CONFIG.path[key].fieldPath, this.getPathSet(key).toObject());
     }
     return super._processSubmitData(event, form, submitData, options);
   }
 
   /** @inheritDoc */
   _replaceHTML(result, content, options) {
-    if (!this._canLockPaths) { return super._replaceHTML(result, content, options); }
-    const lockedPaths = this.lockedPaths;
+    const pathSets = Object.fromEntries(this._pathSets.map(k => [k, this.getPathSet(k)]));
     result.form?.querySelectorAll(".form-fields").forEach(el => {
-      let path = el.querySelector("[name]")?.getAttribute("name");
-      if (this.document.getFieldForProperty(path) instanceof UnitField) { path = `${path}.raw`; }
-      const locked = lockedPaths.has(path);
-      el.append(
-        createElement("button", {
-          className: `icon inline-control updater-toggle ${
-            makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui[locked ? "locked" : "unlocked"])
-          }`,
-          dataset: {
-            action: "toggleLockedPath",
-            path,
-            pathLocked: locked,
-            tooltip: `TERIOCK.SHEETS.Common.UPDATE.${locked ? "locked" : "unlocked"}`,
-          },
-        }),
-      );
+      const path = el.querySelector("[name]")?.getAttribute("name");
+      for (const [pathSet, paths] of Object.entries(pathSets)) {
+        const { icon, label } = TERIOCK.CONFIG.path[pathSet][paths.has(path) ? "on" : "off"];
+        el.append(
+          createElement("button", {
+            className: `icon inline-control updater-toggle ${makeIconClass(icon)}`,
+            dataset: { action: "togglePath", path, pathSet, tooltip: label },
+          }),
+        );
+      }
     });
     super._replaceHTML(result, content, options);
+  }
+
+  /**
+   * The current paths in one of the document's path sets.
+   * @param {string} key
+   * @returns {Set<string>}
+   */
+  getPathSet(key) {
+    return new Set(foundry.utils.getProperty(this._currentData, TERIOCK.CONFIG.path[key].fieldPath));
   }
 }

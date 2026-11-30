@@ -1,5 +1,5 @@
 import { localizeChoices } from "../../../../../../helpers/localization.mjs";
-import { mergeMetadata, objectMap } from "../../../../../../utils/_module.mjs";
+import { objectMap } from "../../../../../../utils/_module.mjs";
 import { FormulaField } from "../../../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../../../fields/tools/builders.mjs";
 
@@ -21,11 +21,6 @@ export default function AbilityCostsPart(Base) {
    * @property {TeriockActiveEffect<"ability">} parent
    */
   class AbilityCostsPart extends /** @type {InitializedDataModel<T, Teriock.Models.AbilityCostsPartData>} */ (Base) {
-    /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, {
-      preserveOnRefresh: ["system.costs.tweaks", ...super.metadata.preserveOnRefresh],
-    });
-
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {

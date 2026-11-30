@@ -108,7 +108,6 @@ export default class BaseActorSystem
     ],
     documentName: "Actor",
     playable: true,
-    preserveOnRefresh: ["effects", "items", ...super.metadata.preserveOnRefresh],
   });
 
   /** @inheritDoc */

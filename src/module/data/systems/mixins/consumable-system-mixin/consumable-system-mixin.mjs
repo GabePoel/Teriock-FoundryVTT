@@ -21,7 +21,7 @@ export default function ConsumableSystemMixin(Base) {
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, {
       automationTags: { consumable: true },
-      preserveOnRefresh: ["system.consumption.enabled", "system.quantity.value", ...super.metadata.preserveOnRefresh],
+      preserveOnRefresh: ["system.quantity.value", ...super.metadata.preserveOnRefresh],
       tags: { consumable: true },
     });
 

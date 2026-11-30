@@ -61,12 +61,11 @@ export default class UnitField extends EmbeddedDataField {
   }
 
   /**
-   * Whether the unit or raw value is locked.
+   * Whether this field is locked.
    * @param {DataModel} model
    * @returns {boolean}
    */
   isLocked(model) {
-    const lockedPaths = foundry.utils.getProperty(model, "system.lockedPaths");
-    return Boolean(lockedPaths?.has(`${this.fieldPath}.raw`) || lockedPaths?.has(`${this.fieldPath}.unit`));
+    return Boolean(foundry.utils.getProperty(model, "system.lockedPaths")?.has(this.fieldPath));
   }
 }

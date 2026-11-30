@@ -237,6 +237,13 @@ export default function EquipmentIdentificationPart(Base) {
       }
     }
 
+    /** @inheritDoc */
+    toRefreshObject(document, options = {}) {
+      const obj = super.toRefreshObject(document, options);
+      if (!options.fullOverride && !this.identification.identified) { delete obj.name; }
+      return obj;
+    }
+
     /**
      * Removes identification from the equipment.
      *

@@ -23,7 +23,7 @@ export default class BaseItemSystem
     descriptionPath: "system.description",
     disabledPath: "system.disabled",
     documentName: "Item",
-    preserveOnRefresh: ["effects", "system.disabled", "system._dep", ...super.metadata.preserveOnRefresh],
+    preserveOnRefresh: ["system.disabled", ...super.metadata.preserveOnRefresh],
   });
 
   /** @inheritDoc */

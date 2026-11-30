@@ -1,5 +1,5 @@
 import { TeriockItem } from "../../../../../../documents/_module.mjs";
-import { fromIdentifier, getName, makeIcon, mergeMetadata } from "../../../../../../utils/_module.mjs";
+import { fromIdentifier, getName, makeIcon } from "../../../../../../utils/_module.mjs";
 import { initialText } from "../../../../../fields/tools/initializers.mjs";
 
 const { fields } = foundry.data;
@@ -21,11 +21,6 @@ export default function AbilityEquipmentPart(Base) {
   class AbilityEquipmentPart
     extends /** @type {InitializedDataModel<T, Teriock.Models.AbilityEquipmentPartData>} */ (Base)
   {
-    /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, {
-      preserveOnRefresh: ["system.grantOnly", "system.grantUse", ...super.metadata.preserveOnRefresh],
-    });
-
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {

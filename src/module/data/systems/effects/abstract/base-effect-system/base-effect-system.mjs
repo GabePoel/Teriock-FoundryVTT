@@ -23,7 +23,7 @@ export default class BaseEffectSystem extends mixClasses(ActiveEffectTypeDataMod
     disabledPath: "disabled",
     documentName: "ActiveEffect",
     icon: TERIOCK.DISPLAY.icons.manifest.ability.effectType,
-    preserveOnRefresh: ["disabled", "duration", "tint", "transfer", ...super.metadata.preserveOnRefresh],
+    preserveOnRefresh: ["disabled", "duration", ...super.metadata.preserveOnRefresh],
     type: "base",
   });
 

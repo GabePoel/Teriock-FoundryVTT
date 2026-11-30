@@ -260,6 +260,12 @@ export default {
     playerUtilities: "ms-service-toolbox",
     templateEffects: "ms-circles-ext",
   },
+  path: {
+    locked: "ms-conversion-path-off",
+    preserved: "ms-file-save-off",
+    unlocked: "ms-conversion-path",
+    unpreserved: "ms-file-save",
+  },
   piercing: { av0: "ms-line-end-arrow-notch", none: "ms-close", ub: "ms-nat" },
   powerLevel: { enchanted: "ms-wand-shine", magic: "ms-wand-stars", mundane: "ms-candle", unknown: "ms-question-mark" },
   pseudoDocument: {
@@ -297,6 +303,7 @@ export default {
     display: "ms-display-settings",
     documentBehavior: "ms-rule-settings",
     gameMasterControls: "fa-crown",
+    paths: "ms-route",
     tips: "ms-chat-info",
   },
   species: {

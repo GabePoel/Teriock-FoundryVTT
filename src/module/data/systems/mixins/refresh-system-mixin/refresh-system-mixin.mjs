@@ -1,9 +1,6 @@
-import {
-  consolidateWriteOperations,
-  deleteProperties,
-  fromIdentifier,
-  mergeMetadata,
-} from "../../../utils/_module.mjs";
+import { consolidateWriteOperations, deleteProperties, fromIdentifier } from "../../../../utils/_module.mjs";
+
+const { fields } = foundry.data;
 
 /**
  * @import { TypeDataModel } from "@common/abstract/_module.mjs";
@@ -36,10 +33,18 @@ const DEFAULT_PRESERVE_ON_REFRESH = [
  * @param {T} Base
  */
 export default function RefreshSystemMixin(Base) {
-  /** @mixin */
-  class RefreshSystem extends Base {
+  /**
+   * @mixin
+   * @implements {Teriock.Models.RefreshSystemData}
+   */
+  class RefreshSystem extends /** @type {InitializedDataModel<T, Teriock.Models.RefreshSystemData>} */ (Base) {
     /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, { preserveOnRefresh: [...DEFAULT_PRESERVE_ON_REFRESH] });
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Refresh"];
+
+    /** @inheritDoc */
+    static defineSchema() {
+      return Object.assign(super.defineSchema(), { preservedPaths: new fields.SetField(new fields.StringField()) });
+    }
 
     /**
      * The children considered when computing refresh deltas. With `fullOverride`, embedded children are replaced
@@ -213,8 +218,17 @@ export default function RefreshSystemMixin(Base) {
      */
     toRefreshObject(document, options = {}) {
       const obj = document?.toObject(true) ?? {};
-      const preservedProperties = options.fullOverride ? DEFAULT_PRESERVE_ON_REFRESH : this.metadata.preserveOnRefresh;
-      deleteProperties(obj, ...preservedProperties);
+      deleteProperties(obj, ...DEFAULT_PRESERVE_ON_REFRESH);
+      if (!options.fullOverride) {
+        deleteProperties(
+          obj,
+          "effects",
+          "items",
+          "system.preservedPaths",
+          ...this.metadata.preserveOnRefresh,
+          ...this._source.preservedPaths,
+        );
+      }
       return obj;
     }
   }

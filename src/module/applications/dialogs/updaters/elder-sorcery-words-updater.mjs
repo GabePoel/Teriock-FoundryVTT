@@ -14,13 +14,13 @@ export default class ElderSorceryWordsUpdater extends BaseUpdater {
   };
 
   /** @inheritDoc */
-  get _canLockPaths() {
-    return false;
+  get _dataPaths() {
+    return ["system.words"];
   }
 
   /** @inheritDoc */
-  get _dataPaths() {
-    return ["system.words"];
+  get _pathSets() {
+    return [];
   }
 
   /** @inheritDoc */

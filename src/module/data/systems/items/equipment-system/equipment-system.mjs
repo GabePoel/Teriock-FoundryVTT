@@ -67,17 +67,7 @@ export default class EquipmentSystem
     importable: true,
     initialKind: "mundane",
     kinds: _replace(TERIOCK.CONFIG.equipment.kind),
-    preserveOnRefresh: [
-      "img",
-      "name",
-      "system.appearance",
-      "system.description",
-      "system.flaws",
-      "system.identification",
-      "system.kind",
-      "system.quantity.maxFormula",
-      ...super.metadata.preserveOnRefresh,
-    ],
+    preserveOnRefresh: ["system.identification", ...super.metadata.preserveOnRefresh],
     tags: { usable: true },
     type: "equipment",
   });

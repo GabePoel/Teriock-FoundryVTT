@@ -18,10 +18,7 @@ export default function AttunableSystemMixin(Base) {
     static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Attunable"];
 
     /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, {
-      preserveOnRefresh: ["system.needsAttunement", "system.tier", ...super.metadata.preserveOnRefresh],
-      tags: { attunable: true },
-    });
+    static metadata = mergeMetadata(super.metadata, { tags: { attunable: true } });
 
     /**
      * Whether this type needs attunement by default.

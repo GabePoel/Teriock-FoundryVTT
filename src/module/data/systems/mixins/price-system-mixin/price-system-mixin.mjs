@@ -1,4 +1,3 @@
-import { mergeMetadata } from "../../../../utils/_module.mjs";
 import { UnitField } from "../../../fields/_module.mjs";
 import { MoneyUnitModel } from "../../../models/_module.mjs";
 
@@ -15,11 +14,6 @@ export default function PriceSystemMixin(Base) {
    * @implements {Teriock.Models.PriceSystemData}
    */
   class PriceSystem extends /** @type {InitializedDataModel<T, Teriock.Models.PriceSystemData>} */ (Base) {
-    /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, {
-      preserveOnRefresh: ["system.price", ...super.metadata.preserveOnRefresh],
-    });
-
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), { price: new UnitField(MoneyUnitModel, { secret: true }) });
