@@ -61,7 +61,7 @@ export default function CommonSystemMixin(Base) {
 
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), { lockedPaths: new fields.SetField(new fields.StringField()) });
+      return Object.assign(super.defineSchema(), { fixedPaths: new fields.SetField(new fields.StringField()) });
     }
 
     /**
@@ -79,9 +79,10 @@ export default function CommonSystemMixin(Base) {
 
     /** @inheritDoc */
     static migrateData(source, options) {
-      if (Array.isArray(source.lockedPaths)) {
-        source.lockedPaths = [
-          ...new Set(source.lockedPaths.map(p => {
+      foundry.abstract.Document._addDataFieldMigration(source, "lockedPaths", "fixedPaths");
+      if (Array.isArray(source.fixedPaths)) {
+        source.fixedPaths = [
+          ...new Set(source.fixedPaths.map(p => {
             const fieldPath = p.replace(/\.(raw|unit)$/, "");
             const isUnit = this.schema.getField(fieldPath.replace(/^system\./, "")) instanceof UnitField;
             return fieldPath.startsWith("system.") && isUnit ? fieldPath : p;

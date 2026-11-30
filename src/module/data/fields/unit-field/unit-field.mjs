@@ -57,15 +57,15 @@ export default class UnitField extends EmbeddedDataField {
    * @returns {boolean}
    */
   canApplyChange(value, model) {
-    return value?.unitType === "finite" && !this.isLocked(model);
+    return value?.unitType === "finite" && !this.isFixed(model);
   }
 
   /**
-   * Whether this field is locked.
+   * Whether this field is fixed.
    * @param {DataModel} model
    * @returns {boolean}
    */
-  isLocked(model) {
-    return Boolean(foundry.utils.getProperty(model, "system.lockedPaths")?.has(this.fieldPath));
+  isFixed(model) {
+    return Boolean(foundry.utils.getProperty(model, TERIOCK.CONFIG.path.fixed.fieldPath)?.has(this.fieldPath));
   }
 }

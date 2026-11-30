@@ -271,7 +271,7 @@ export default class BaseUnitModel extends BaseDataModel {
       abbreviation: finite ? _loc(this.symbol) : "",
       abbreviationTooltip: finite ? this.unitLabel : "",
       data: finite ? String(this.raw ?? "") : this.label,
-      locked: this.schema.isLocked(this.getNearestDocument()),
+      fixed: this.schema.isFixed(this.getNearestDocument()),
       source: source.unitType === "finite" ? String(source.raw ?? "") : source.label,
     };
   }

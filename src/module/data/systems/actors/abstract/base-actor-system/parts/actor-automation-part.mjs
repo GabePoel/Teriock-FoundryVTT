@@ -26,7 +26,7 @@ export default function ActorAutomationPart(Base) {
         }
         for (const c of this.parent.modifiable?.contents ?? []) {
           const value = levels.get(c.identifier) ?? 0;
-          if (value > c.system.competence.raw && !c.system.lockedPaths?.has("system.competence.raw")) {
+          if (value > c.system.competence.raw && !c.system.fixedPaths?.has("system.competence.raw")) {
             c.system.competence.raw = value;
             foundry.utils.setProperty(c.overrides, "system.competence.raw", value);
             changed = true;

@@ -261,9 +261,9 @@ export default {
     templateEffects: "ms-circles-ext",
   },
   path: {
-    locked: "ms-conversion-path-off",
+    fixed: "ms-conversion-path-off",
     preserved: "ms-file-save-off",
-    unlocked: "ms-conversion-path",
+    unfixed: "ms-conversion-path",
     unpreserved: "ms-file-save",
   },
   piercing: { av0: "ms-line-end-arrow-notch", none: "ms-close", ub: "ms-nat" },

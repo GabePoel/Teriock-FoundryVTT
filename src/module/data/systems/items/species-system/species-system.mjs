@@ -212,7 +212,7 @@ export default class SpeciesSystem
     this.#minorAbilities = [];
     if (this.transformationLevel === 1) {
       for (const a of this.parent.previewed.getTypeSync("ability")) {
-        if (a.system.lockedPaths.has("system.competence.raw")) { continue; }
+        if (a.system.fixedPaths.has("system.competence.raw")) { continue; }
         a.system.competence.raw = 0;
         this.#minorAbilities.push(a);
       }

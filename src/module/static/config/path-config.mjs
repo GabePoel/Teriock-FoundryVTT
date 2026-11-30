@@ -2,10 +2,10 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { icons } from "../display/_module.mjs";
 
 export default {
-  locked: {
-    fieldPath: "system.lockedPaths",
-    off: { icon: icons.manifest.path.unlocked, label: "TERIOCK.SHEETS.Common.UPDATE.unlocked" },
-    on: { icon: icons.manifest.path.locked, label: "TERIOCK.SHEETS.Common.UPDATE.locked" },
+  fixed: {
+    fieldPath: "system.fixedPaths",
+    off: { icon: icons.manifest.path.unfixed, label: "TERIOCK.SHEETS.Common.UPDATE.unfixed" },
+    on: { icon: icons.manifest.path.fixed, label: "TERIOCK.SHEETS.Common.UPDATE.fixed" },
   },
   preserved: {
     fieldPath: "system.preservedPaths",

@@ -47,7 +47,7 @@ export default function AbilityDurationPart(Base) {
         });
       }
       for (const [path, value] of Object.entries(forced)) {
-        if (this.lockedPaths.has(path)) { continue; }
+        if (this.fixedPaths.has(path)) { continue; }
         foundry.utils.setProperty(this.parent, path, value);
         foundry.utils.setProperty(this.parent.overrides, path, value);
       }

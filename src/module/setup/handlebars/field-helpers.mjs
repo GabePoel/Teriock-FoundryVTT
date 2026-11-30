@@ -22,7 +22,7 @@ function makeElementId(options, ...parts) {
  * @property {boolean} changed
  * @property {string} cssClass
  * @property {boolean} isPlaceholder
- * @property {boolean} locked
+ * @property {boolean} fixed
  * @property {string} path
  */
 
@@ -34,16 +34,16 @@ function makeElementId(options, ...parts) {
  * @returns {string}
  */
 function formClasses(model, options = { hash: {} }) {
-  const { changed, cssClass, isPlaceholder, locked } = options.hash;
+  const { changed, cssClass, fixed, isPlaceholder } = options.hash;
   const path = String(options.hash.path ?? "");
   const isChanged = (changed ?? foundry.utils.hasProperty(model?.overrides, path))
     && game.settings.get("teriock", "highlightModifiedValues");
-  const isLocked = !isChanged && (locked ?? model?.system?.lockedPaths?.has?.(path));
+  const isFixed = !isChanged && (fixed ?? model?.system?.fixedPaths?.has?.(path));
   return toClass([
     cssClass,
     "teriock-form-value",
     isChanged && "teriock-form-changed",
-    isLocked && "teriock-form-locked",
+    isFixed && "teriock-form-fixed",
     isPlaceholder && "teriock-form-placeholder",
   ]);
 }
@@ -61,7 +61,7 @@ function formClasses(model, options = { hash: {} }) {
  * @property {string} info
  * @property {boolean} isPlaceholder
  * @property {string} label
- * @property {boolean} locked
+ * @property {boolean} fixed
  * @property {string} path
  * @property {string} paths
  * @property {string} placeholder
@@ -83,7 +83,7 @@ function formUpdater(model, options = { hash: {} }) {
   if (dataModel instanceof BaseDataModel) {
     for (const [key, value] of Object.entries(dataModel.prepareUpdaterContext())) { hash[key] ??= value; }
   }
-  const { abbreviation, abbreviationTooltip, changed, color, dataset = {}, icon, info, locked } = hash;
+  const { abbreviation, abbreviationTooltip, changed, color, dataset = {}, fixed, icon, info } = hash;
   let { action, data, isPlaceholder = false, label, paths, placeholder, source } = hash;
   action ??= "updatePaths";
   label ||= model?.getFieldForProperty(path)?.label || "";
@@ -109,7 +109,7 @@ function formUpdater(model, options = { hash: {} }) {
     type: "button",
   });
   const isChanged = changed ?? foundry.utils.hasProperty(model?.overrides, path);
-  const tooltip = formUpdaterTooltip(model, { hash: { changed: isChanged, data, label, locked, path, source } })
+  const tooltip = formUpdaterTooltip(model, { hash: { changed: isChanged, data, fixed, label, path, source } })
     .toString();
   const displayElement = createElement("span", { className: "teriock-updater-display" });
   if (tooltip) {
@@ -126,7 +126,7 @@ function formUpdater(model, options = { hash: {} }) {
     displayElement.append(iconContainerElement);
   }
   const valueElement = createElement("span", {
-    className: formClasses(model, { hash: { changed, cssClass: "teriock-updater-value", locked, path } }),
+    className: formClasses(model, { hash: { changed, cssClass: "teriock-updater-value", fixed, path } }),
   });
   valueElement.append(
     createElement("span", {
@@ -168,7 +168,7 @@ function formUpdater(model, options = { hash: {} }) {
  * @property {boolean} changed
  * @property {string} data
  * @property {string} label
- * @property {boolean} locked
+ * @property {boolean} fixed
  * @property {string} path
  * @property {string} source
  */
@@ -185,8 +185,8 @@ function formUpdaterTooltip(model, options = { hash: {} }) {
   const { data, source } = options.hash;
   const path = String(options.hash.path ?? "");
   const changed = options.hash.changed ?? foundry.utils.hasProperty(model?.overrides, path);
-  const locked = options.hash.locked ?? model?.system?.lockedPaths?.has?.(path);
-  const status = changed ? "changed" : locked === undefined ? null : locked ? "locked" : "unlocked";
+  const fixed = options.hash.fixed ?? model?.system?.fixedPaths?.has?.(path);
+  const status = changed ? "changed" : fixed === undefined ? null : fixed ? "fixed" : "unfixed";
   const entries = { source };
   if (String(data) !== String(source)) { entries.data = data; }
   if (status) { entries.state = _loc(`TERIOCK.SHEETS.Common.UPDATE.STATUS.${status}`); }

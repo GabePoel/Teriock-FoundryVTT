@@ -85,7 +85,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
       this.#weakened = [];
       if (game.settings.get("teriock", "armorWeakensRanks") && this.isAboveMaxAv) {
         for (const d of [this.parent, ...this.parent.effects]) {
-          if (d.system.lockedPaths?.has("system.competence.raw")) { continue; }
+          if (d.system.fixedPaths?.has("system.competence.raw")) { continue; }
           foundry.utils.setProperty(d, "system.competence.raw", 0);
           this.#weakened.push(d);
         }

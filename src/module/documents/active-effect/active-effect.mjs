@@ -109,8 +109,8 @@ export default class TeriockActiveEffect
 
   /** @inheritDoc */
   static applyChange(targetDoc, change, options = {}) {
-    const lockedPaths = foundry.utils.getProperty(targetDoc, TERIOCK.CONFIG.path.locked.fieldPath);
-    if (lockedPaths?.some(p => change.key === p || change.key.startsWith(`${p}.`))) { return {}; }
+    const fixedPaths = foundry.utils.getProperty(targetDoc, TERIOCK.CONFIG.path.fixed.fieldPath);
+    if (fixedPaths?.some(p => change.key === p || change.key.startsWith(`${p}.`))) { return {}; }
     const changed = super.applyChange(targetDoc, change, options);
     if (changed[change.key] === undefined) { delete changed[change.key]; }
     return changed;
