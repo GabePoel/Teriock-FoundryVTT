@@ -2,10 +2,11 @@ import { makeIconClass } from "../../../utils/_module.mjs";
 import { DocumentDialog } from "../../api/_module.mjs";
 
 /**
- * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
+ * @import { ApplicationConfiguration, ApplicationTabsConfiguration } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
- * @import { DataField } from "@common/data/fields.mjs";
  */
+
+const TAB_PART = { classes: ["scrollable", "scroll-fade"], scrollable: [""], template: "teriock/menus/tabbed-menu" };
 
 export default class DocumentSettingsSheet extends DocumentDialog {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
@@ -21,50 +22,60 @@ export default class DocumentSettingsSheet extends DocumentDialog {
 
   /** @type {Record<string, HandlebarsTemplatePart>} */
   static PARTS = {
-    all: { scrollable: [""], template: "teriock/sheets/utility/document-settings-sheet" },
+    tabs: { template: "templates/generic/tab-navigation.hbs" },
+    sources: TAB_PART,
+    paths: TAB_PART,
+    behavior: TAB_PART,
     footer: { template: "templates/generic/form-footer.hbs" },
   };
 
-  /**
-   * Configure a field.
-   * @param {string} path
-   * @param {object} [options]
-   * @param {string|null} [options.generate]
-   * @param {string} [options.hint]
-   * @param {string} [options.label]
-   * @param {string} [options.placeholder]
-   * @returns {{field: DataField, value: *, localize: boolean}}
-   */
-  #quickField(path, options = {}) {
-    const { generate, hint, label, localize = true, placeholder } = options;
-    return {
-      field: this.document.getFieldForProperty(path),
-      generate,
-      hint,
-      label,
-      localize,
-      name: path,
-      placeholder,
-      value: foundry.utils.getProperty(this.document._source, path),
-    };
-  }
+  /** @type {Record<string, ApplicationTabsConfiguration>} */
+  static TABS = {
+    primary: {
+      initial: "sources",
+      tabs: [{
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.compendium, "solid"),
+        id: "sources",
+        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.sources.legend",
+      }, {
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.paths, "solid"),
+        id: "paths",
+        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.paths.legend",
+      }, {
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.documentBehavior, "solid"),
+        id: "behavior",
+        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.behavior.legend",
+      }],
+    },
+  };
 
   /**
-   * Configure a field on this document's embedded settings model.
-   * @param {DataField} schemaField
-   * @returns {{field: DataField, value: *, localize: boolean, name: string}}
-   * @category Behavior
+   * Fields for each relevant tab.
+   * @returns {Record<string, object[]>}
    */
-  #settingsField(schemaField) {
-    const path = schemaField.fieldPath;
-    return {
-      field: schemaField,
-      hint: schemaField.hint,
-      label: schemaField.label,
-      localize: true,
-      name: path,
-      value: foundry.utils.getProperty(this.document._source, path),
+  #getTabFields() {
+    const doc = this.document;
+    const slug = doc.constructor.getIdentifierSlug({ name: doc.name });
+    const tabPaths = {
+      behavior: Object.values(doc.system?.settings?.schema.fields ?? {}).map(f => f.fieldPath),
+      paths: Object.values(TERIOCK.CONFIG.path).map(c => c.fieldPath).filter(p => doc.getFieldForProperty(p)),
+      sources: doc._stats?.compendiumSource === undefined || doc.isSecret
+        ? []
+        : ["system.slug", "_stats.compendiumSource", "_stats.duplicateSource"],
     };
+    const tabFields = {};
+    for (const [id, paths] of Object.entries(tabPaths)) {
+      if (!paths.length) { continue; }
+      tabFields[id] = paths.map(path => ({
+        field: doc.getFieldForProperty(path),
+        generate: path === "system.slug" ? slug : undefined,
+        localize: true,
+        name: path,
+        placeholder: path === "system.slug" ? slug : undefined,
+        value: foundry.utils.getProperty(doc._source, path),
+      }));
+    }
+    return tabFields;
   }
 
   /** @inheritDoc */
@@ -73,48 +84,35 @@ export default class DocumentSettingsSheet extends DocumentDialog {
   }
 
   /** @inheritDoc */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+    const tabs = this._getTabsConfig("primary").tabs.map(t => t.id);
+    for (const { id } of this.constructor.TABS.primary.tabs) { if (!tabs.includes(id)) { delete parts[id]; } }
+    if (tabs.length < 2) { delete parts.tabs; }
+    return parts;
+  }
+
+  /** @inheritDoc */
+  _getTabsConfig(group) {
+    const config = super._getTabsConfig(group);
+    if (group !== "primary") { return config; }
+    const tabFields = this.#getTabFields();
+    const tabs = config.tabs.filter(t => tabFields[t.id]);
+    if (!tabs.some(t => t.id === this.tabGroups.primary)) { this.tabGroups.primary = tabs[0]?.id ?? null; }
+    return { ...config, tabs };
+  }
+
+  /** @inheritDoc */
   async _prepareContext(options = {}) {
-    const context = await super._prepareContext(options);
-    context.configs = [];
-    const hasCompendiumSource = Boolean(this.document._stats)
-      && (Boolean(this.document._stats?.compendiumSource) || this.document._stats?.compendiumSource === null);
-    if (hasCompendiumSource && !this.document.isSecret) {
-      context.configs.push({
-        fields: [
-          this.#quickField("system.slug", {
-            generate: this.document.constructor.getIdentifierSlug({ name: this.document.name }),
-            placeholder: this.document.constructor.getIdentifierSlug({ name: this.document.name }),
-          }),
-          this.#quickField("_stats.compendiumSource"),
-          this.#quickField("_stats.duplicateSource"),
-        ],
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.compendium,
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.sources.legend",
-        localize: true,
-      });
-    }
-    const pathFields = Object.values(TERIOCK.CONFIG.path).map(c => c.fieldPath).filter(p =>
-      this.document.getFieldForProperty(p)
-    );
-    if (pathFields.length) {
-      context.configs.push({
-        fields: pathFields.map(p => this.#quickField(p)),
-        icon: TERIOCK.DISPLAY.icons.manifest.settings.paths,
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.paths.legend",
-        localize: true,
-      });
-    }
-    const settingsFields = Object.values(this.document.system?.settings?.schema.fields ?? {});
-    if (settingsFields.length) {
-      context.configs.push({
-        fields: settingsFields.map(field => this.#settingsField(field)),
-        icon: TERIOCK.DISPLAY.icons.manifest.settings.documentBehavior,
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.behavior.legend",
-        localize: true,
-      });
-    }
-    const useFieldset = context.configs.length > 1;
-    context.configs = context.configs.map(config => ({ ...config, fieldset: useFieldset }));
+    return Object.assign(await super._prepareContext(options), { tabFields: this.#getTabFields() });
+  }
+
+  /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    context.fields = context.tabFields[partId];
+    context.tab = context.tabs?.[partId];
+    context.tabClasses = "top-tabs";
     return context;
   }
 }
