@@ -165,6 +165,7 @@ declare global {
       createChildren: boolean;
       deleteChildren: boolean;
       fullOverride: boolean;
+      preservedPaths: string[];
       recursive: boolean;
       updateChildren: boolean;
       updateDocument: boolean;

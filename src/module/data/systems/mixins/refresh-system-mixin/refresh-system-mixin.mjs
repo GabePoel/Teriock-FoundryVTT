@@ -221,7 +221,8 @@ export default function RefreshSystemMixin(Base) {
       deleteProperties(obj, ...DEFAULT_PRESERVE_ON_REFRESH);
       if (options.fullOverride) { return obj; }
       deleteProperties(obj, "effects", "items", "system.preservedPaths");
-      for (const path of [...this.metadata.preserveOnRefresh, ...this._source.preservedPaths]) {
+      const { preservedPaths = [] } = options;
+      for (const path of [...this.metadata.preserveOnRefresh, ...this._source.preservedPaths, ...preservedPaths]) {
         const value = foundry.utils.getProperty(this.parent._source, path);
         const parentPath = path.split(".").slice(0, -1).join(".");
         if (value === undefined || (parentPath && !foundry.utils.hasProperty(obj, parentPath))) {
