@@ -38,13 +38,13 @@ export default class DocumentSettingsSheet extends DocumentDialog {
         id: "sources",
         label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.sources.legend",
       }, {
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.paths, "solid"),
-        id: "paths",
-        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.paths.legend",
-      }, {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.documentBehavior, "solid"),
         id: "behavior",
         label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.behavior.legend",
+      }, {
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.paths, "solid"),
+        id: "paths",
+        label: "TERIOCK.SHEETS.DocumentSettings.FIELDS.paths.legend",
       }],
     },
   };
