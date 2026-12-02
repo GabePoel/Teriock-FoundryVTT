@@ -61,7 +61,7 @@ declare global {
     };
 
     export type SenseEntry = {
-      detectionMode?: string;
+      detectionModes?: string[];
       grantsSight: boolean;
       icon: string;
       label: string;

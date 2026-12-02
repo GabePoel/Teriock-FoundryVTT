@@ -5,8 +5,12 @@ declare global {
       detection: {
         /** <schema> Hiding based on sneak */
         hiding: number | null;
+        /** <schema> Highest illusion level seen through */
+        illusionLevel: number;
         /** <schema> Perceiving based on perception */
         perceiving: number | null;
+        /** <schema> Highest transformation level seen through */
+        transformationLevel: number;
       };
       /** <schema> Senses */
       senses: {
@@ -18,6 +22,8 @@ declare global {
         ethereal: number;
         /** <schema> Advanced hearing */
         hearing: number;
+        /** <schema> See illusion */
+        illusion: number;
         /** <schema> See invisible */
         invisible: number;
         /** <schema> Night vision */
@@ -28,6 +34,8 @@ declare global {
         smell: number;
         /** <schema> Spectral (ethereal lighting) */
         spectral: number;
+        /** <schema> See transformation */
+        transformation: number;
         /** <schema> True sight */
         truth: number;
       };

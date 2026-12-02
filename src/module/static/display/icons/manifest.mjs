@@ -293,9 +293,11 @@ export default {
     dark: "ms-bedtime",
     ethereal: "mdi-ghost",
     hearing: "ms-ear-sound",
+    illusion: "ms-theater-comedy",
     invisible: "ms-undereye",
     sight: "ms-visibility",
     smell: "mdi-scent",
+    transformation: "ms-change-circle",
     truth: "ms-eye-tracking",
   },
   settings: {

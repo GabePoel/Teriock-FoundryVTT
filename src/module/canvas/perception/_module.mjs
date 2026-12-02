@@ -65,11 +65,31 @@ export const detectionModes = {
     label: "TERIOCK.PERCEPTION.DetectionModes.seeEthereal",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
+  /** Illusion revealing detection mode */
+  seeIllusion: new detection.MetaphysicsDetectionMode({
+    angle: false,
+    ethereal: true,
+    id: "seeIllusion",
+    label: "TERIOCK.PERCEPTION.DetectionModes.seeIllusion",
+    level: "illusionLevel",
+    outlineColor: TERIOCK.DISPLAY.colors.palette.blue,
+    type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
+  }),
   /** Invisible perception detection mode */
   seeInvisible: new detection.InvisibleDetectionMode({
     angle: false,
     id: "seeInvisible",
     label: "TERIOCK.PERCEPTION.DetectionModes.seeInvisible",
+    type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
+  }),
+  /** Transformation revealing detection mode */
+  seeTransformation: new detection.MetaphysicsDetectionMode({
+    angle: false,
+    ethereal: true,
+    id: "seeTransformation",
+    label: "TERIOCK.PERCEPTION.DetectionModes.seeTransformation",
+    level: "transformationLevel",
+    outlineColor: TERIOCK.DISPLAY.colors.palette.green,
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Sound perception detection mode */
@@ -86,14 +106,6 @@ export const detectionModes = {
     ethereal: true,
     id: "spectral",
     label: "TERIOCK.PERCEPTION.DetectionModes.spectral",
-    type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
-  }),
-  /** True sight detection mode */
-  trueSight: new detection.TrueSightDetectionMode({
-    angle: false,
-    ethereal: true,
-    id: "trueSight",
-    label: "TERIOCK.PERCEPTION.DetectionModes.trueSight",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
 };

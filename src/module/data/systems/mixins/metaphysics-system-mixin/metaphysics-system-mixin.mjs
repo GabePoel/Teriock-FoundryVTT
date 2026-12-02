@@ -101,13 +101,13 @@ export default function MetaphysicsSystemMixin(Base) {
         }),
         ...(this.illusionLevel
           ? [{
-            label: TERIOCK.CONFIG.metaphysics.illusionLevels[this.illusionLevel],
+            label: TERIOCK.CONFIG.metaphysics.illusionLevels[this.illusionLevel].label,
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.illusionLevel.label",
           }]
           : []),
         ...(this.transformationLevel
           ? [{
-            label: TERIOCK.CONFIG.metaphysics.transformationLevels[this.transformationLevel],
+            label: TERIOCK.CONFIG.metaphysics.transformationLevels[this.transformationLevel].label,
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.transformationLevel.label",
           }]
           : []),

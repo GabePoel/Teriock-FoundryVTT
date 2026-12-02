@@ -100,32 +100,38 @@ export default {
   /** @category Perception */
   senses: {
     blind: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "blindFighting",
+      detectionModes: ["blindFighting"],
       grantsSight: false,
       icon: icons.manifest.sense.blind,
       label: "TERIOCK.TERMS.Senses.blind",
     },
     dark: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "darkVision",
+      detectionModes: ["darkVision"],
       grantsSight: true,
       icon: icons.manifest.sense.dark,
       label: "TERIOCK.TERMS.Senses.dark",
       visionMode: "darkvision",
     },
     ethereal: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "seeEthereal",
+      detectionModes: ["seeEthereal"],
       grantsSight: false,
       icon: icons.manifest.sense.ethereal,
       label: "TERIOCK.TERMS.Senses.ethereal",
     },
     hearing: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "soundPerception",
+      detectionModes: ["soundPerception"],
       grantsSight: false,
       icon: icons.manifest.sense.hearing,
       label: "TERIOCK.TERMS.Senses.hearing",
     },
+    illusion: /** @type {Teriock.Config.SenseEntry} */ {
+      detectionModes: ["seeIllusion"],
+      grantsSight: false,
+      icon: icons.manifest.sense.illusion,
+      label: "TERIOCK.TERMS.Senses.illusion",
+    },
     invisible: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "seeInvisible",
+      detectionModes: ["seeInvisible"],
       grantsSight: false,
       icon: icons.manifest.sense.invisible,
       label: "TERIOCK.TERMS.Senses.invisible",
@@ -136,13 +142,19 @@ export default {
       label: "TERIOCK.TERMS.Senses.sight",
     },
     smell: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "scentPerception",
+      detectionModes: ["scentPerception"],
       grantsSight: false,
       icon: icons.manifest.sense.smell,
       label: "TERIOCK.TERMS.Senses.smell",
     },
+    transformation: /** @type {Teriock.Config.SenseEntry} */ {
+      detectionModes: ["seeTransformation"],
+      grantsSight: false,
+      icon: icons.manifest.sense.transformation,
+      label: "TERIOCK.TERMS.Senses.transformation",
+    },
     truth: /** @type {Teriock.Config.SenseEntry} */ {
-      detectionMode: "trueSight",
+      detectionModes: ["seeInvisible", "seeIllusion", "seeTransformation"],
       grantsSight: false,
       icon: icons.manifest.sense.truth,
       label: "TERIOCK.TERMS.Senses.truth",

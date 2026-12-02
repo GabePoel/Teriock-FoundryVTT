@@ -1,5 +1,6 @@
 import { objectMap, safeInf } from "../../../../../../../utils/_module.mjs";
 import { MultiChangeField } from "../../../../../../fields/_module.mjs";
+import { levelField } from "../../../../../../fields/tools/builders.mjs";
 
 /**
  * @import { ExtendedNumberField } from "@common/data/fields.mjs";
@@ -41,6 +42,7 @@ export default function ActorSensesPart(Base) {
               name: _loc("TERIOCK.TERMS.Attributes.snk.abbreviation"),
             }),
           }),
+          illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
           perceiving: new fields.NumberField({
             initial: null,
             integer: true,
@@ -49,6 +51,7 @@ export default function ActorSensesPart(Base) {
               name: _loc("TERIOCK.TERMS.Attributes.per.abbreviation"),
             }),
           }),
+          transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
         }),
         senses: new MultiChangeField({
           ...objectMap(TERIOCK.CONFIG.actor.senses, c => senseField(0, c.label), { filter: c => !c?.hidden }),
@@ -72,17 +75,26 @@ export default function ActorSensesPart(Base) {
       this.detection.hiding ??= this.attributes.snk.passive;
       this.detection.perceiving ??= this.attributes.per.passive;
       const cache = this.parent._cache;
-      const hidingChange = cache.hiding !== this.detection.hiding;
-      const perceivingChange = cache.perceiving !== this.detection.perceiving;
-      if (hidingChange || perceivingChange) {
-        for (const token of /** @type {TeriockToken[]} */ (this.actor.getActiveTokens())) {
-          if (hidingChange) { token._onChangeHidingScore(); }
-          if (perceivingChange) { token._onChangePerceivingScore(); }
+      const prior = cache.detection ?? {};
+      const lowestLevels = { illusionLevel: 0, transformationLevel: 0 };
+      for (const e of this.parent.appliedEffects) {
+        if (!e.system.isPassive) { continue; }
+        for (const [k, v] of Object.entries(lowestLevels)) {
+          if (e.system[k] > 0 && (!v || e.system[k] < v)) { lowestLevels[k] = e.system[k]; }
         }
       }
+      const perceivedChange = prior.hiding !== this.detection.hiding
+        || Object.entries(lowestLevels).some(([k, v]) => cache.lowestLevels?.[k] !== v);
+      const perceivingChange = ["illusionLevel", "perceiving", "transformationLevel"].some(k =>
+        prior[k] !== this.detection[k]
+      );
+      for (const token of /** @type {TeriockToken[]} */ (this.actor.getActiveTokens())) {
+        if (perceivedChange) { token.renderFlags.set({ refreshVisibility: true }); }
+        if (perceivingChange) { token.initializeVisionSource(); }
+      }
       super.prepareCleanupData();
-      cache.hiding = this.detection.hiding;
-      cache.perceiving = this.detection.perceiving;
+      cache.detection = { ...this.detection };
+      cache.lowestLevels = lowestLevels;
     }
   }
 

@@ -215,7 +215,7 @@ export function competenceField(options = {}) {
 
 /**
  * For things with none, minor, full, and greater levels.
- * @param {Record<number, string>} levels
+ * @param {Record<number, { label: string, short: string }>} levels
  * @param {NumberFieldOptions} [options]
  * @returns {NumberField}
  */

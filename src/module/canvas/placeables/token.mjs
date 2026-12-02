@@ -1,4 +1,5 @@
 import { mixClasses } from "../../utils/_module.mjs";
+import { MetaphysicsDetectionMode } from "../perception/detection-modes/_module.mjs";
 import EtherealLightPlaceableMixin from "./ethereal-light-placeable-mixin.mjs";
 
 const { Token } = foundry.canvas.placeables;
@@ -25,11 +26,42 @@ MINION_TURN_MARKER_FILTER.saturate(-1, false);
  */
 export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceableMixin) {
   /**
+   * Render each of the {@link revealFilters} so they don't conflict with each other or the detection filter.
+   * @type {PIXI.Container}
+   * @category Perception
+   */
+  revealFilterMesh;
+
+  /**
+   * Filters from detection modes that reveal information about this token.
+   * @type {PIXI.Filter[]}
+   * @category Perception
+   */
+  revealFilters = [];
+
+  /**
    * @inheritDoc
    * @category Ethereal
    */
   get isEthereal() {
     return this.document?.hasStatusEffect("ethereal");
+  }
+
+  /** @inheritDoc */
+  async _draw(options) {
+    await super._draw(options);
+    if (!this.revealFilterMesh) {
+      this.revealFilterMesh = this.addChildAt(new PIXI.Container(), this.getChildIndex(this.detectionFilterMesh) + 1);
+      this.revealFilterMesh.updateTransform = () => {};
+      this.revealFilterMesh.render = renderer => {
+        const detectionFilter = this.detectionFilter;
+        for (const filter of this.revealFilters) {
+          this.detectionFilter = filter;
+          this._renderDetectionFilter(renderer);
+        }
+        this.detectionFilter = detectionFilter;
+      };
+    }
   }
 
   /** @inheritDoc */
@@ -82,20 +114,6 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
   }
 
   /**
-   * Handle changes to hiding score.
-   */
-  _onChangeHidingScore() {
-    canvas.perception.update({ refreshVision: true });
-  }
-
-  /**
-   * Handle changes to perceiving score.
-   */
-  _onChangePerceivingScore() {
-    this.initializeVisionSource();
-  }
-
-  /**
    * @inheritDoc
    * @version 369
    * @category Groups
@@ -120,6 +138,31 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
       this.turnMarker.destroy();
       this.turnMarker = null;
     }
+  }
+
+  /**
+   * @inheritDoc
+   * @category Perception
+   */
+  _refreshVisibility() {
+    super._refreshVisibility();
+    const filters = new Set();
+    if (this.visible && canvas.visibility.tokenVision) {
+      let config;
+      for (const visionSource of canvas.effects.visionSources) {
+        if (!visionSource.active || visionSource.object === this) { continue; }
+        for (const [id, mode] of Object.entries(visionSource.object.document.detectionModes)) {
+          const dm = CONFIG.Canvas.detectionModes[id];
+          if (!(dm instanceof MetaphysicsDetectionMode)) { continue; }
+          config ??= canvas.visibility._createVisibilityTestConfig(this.document.getVisibilityTestPoints(), {
+            object: this,
+            tolerance: 0,
+          });
+          if (dm.testReveal(visionSource, mode, config)) { filters.add(dm.revealFilter); }
+        }
+      }
+    }
+    this.revealFilters = Array.from(filters);
   }
 
   /** @inheritDoc */

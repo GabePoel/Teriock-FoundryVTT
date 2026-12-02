@@ -77,14 +77,33 @@ export default function ActorTokenPart(Base) {
      */
     _prepareTokenVision() {
       const angle = 360;
+      const change = { phase: TERIOCK.CONFIG.change.tokenPhase, priority: 5, type: "override" };
+      const detectionRanges = {};
       let maxRange = 0;
+      let sightRange = 0;
       let visionMode = "basic";
       for (const [k, v] of Object.entries(this.senses)) {
-        const senseVisionMode = TERIOCK.CONFIG.actor.senses[k]?.visionMode;
-        if (senseVisionMode && v > maxRange) {
+        const config = TERIOCK.CONFIG.actor.senses[k];
+        if (config?.visionMode && v > maxRange) {
           maxRange = v;
-          visionMode = senseVisionMode;
+          visionMode = config.visionMode;
         }
+        if (config?.grantsSight) { sightRange = Math.max(sightRange, v); }
+        for (const mode of config?.detectionModes ?? []) {
+          detectionRanges[mode] = Math.max(detectionRanges[mode] ?? 0, v);
+        }
+      }
+      if (this.actor.system.settings.getSetting("autoDetectionModes")) {
+        for (const [mode, range] of Object.entries(detectionRanges)) {
+          this._tokenChanges.push({ key: `detectionModes.${mode}.enabled`, ...change, value: range > 0 }, {
+            key: `detectionModes.${mode}.range`,
+            ...change,
+            value: range,
+          });
+        }
+      }
+      if (this.actor.system.settings.getSetting("autoVisionRange")) {
+        this._tokenChanges.push({ key: "sight.range", ...change, value: sightRange });
       }
       if (this.actor.statuses.has("ethereal")) {
         visionMode = "ethereal";
@@ -93,22 +112,10 @@ export default function ActorTokenPart(Base) {
       if (this.actor.statuses.has("down")) { visionMode = "down"; }
       if (this.actor.statuses.has("dead")) { visionMode = "dead"; }
       if (this.actor.system.settings.getSetting("autoVisionModes")) {
-        this._tokenChanges.push({
-          key: "sight.visionMode",
-          phase: TERIOCK.CONFIG.change.tokenPhase,
-          priority: 5,
-          type: "override",
-          value: visionMode,
-        });
+        this._tokenChanges.push({ key: "sight.visionMode", ...change, value: visionMode });
       }
       if (this.actor.system.settings.getSetting("autoVisionAngle")) {
-        this._tokenChanges.push({
-          key: "sight.angle",
-          phase: TERIOCK.CONFIG.change.tokenPhase,
-          priority: 5,
-          type: "override",
-          value: angle,
-        });
+        this._tokenChanges.push({ key: "sight.angle", ...change, value: angle });
       }
     }
 

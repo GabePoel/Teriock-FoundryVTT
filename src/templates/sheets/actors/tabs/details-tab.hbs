@@ -47,7 +47,7 @@
                 data-tooltip-direction="LEFT"
               >
                 <span class="tsubtle">{{makeIcon config.icon "light"}}</span>
-                {{{ config.label }}}
+                <span class="details-label-text">{{{ config.label }}}</span>
               </div>
               <button
                 id="{{ @root/appId }}-speed-{{ key }}"
@@ -94,7 +94,7 @@
                 {{#unless config.hidden}}
                   <div class="details-label">
                     <span class="tsubtle">{{makeIcon config.icon "light"}}</span>
-                    {{{ config.label }}}
+                    <span class="details-label-text">{{{ config.label }}}</span>
                   </div>
                   <button
                     id="{{ @root/appId }}-sense-{{ key }}"
@@ -117,35 +117,6 @@
                   </button>
                 {{/unless}}
               {{/each}}
-            </div>
-          </div>
-          <div class="teriock-block-display">
-            {{infoIcon "condition:hidden"}}
-            <div class="actor-stats">
-              <div class="actor-stat">
-                <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.hiding.label"}}</div>
-                {{formHover
-                  document
-                  cssClass="actor-stat-value updatable"
-                  action="updatePaths"
-                  icon=TERIOCK.DISPLAY.icons.manifest.attribute.snk
-                  path="system.detection.hiding"
-                  selected=system._source.detection.hiding
-                  unselected=system.detection.hiding
-                }}
-              </div>
-              <div class="actor-stat">
-                <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.perceiving.label"}}</div>
-                {{formHover
-                  document
-                  cssClass="actor-stat-value updatable"
-                  action="updatePaths"
-                  icon=TERIOCK.DISPLAY.icons.manifest.attribute.per
-                  path="system.detection.perceiving"
-                  selected=system._source.detection.perceiving
-                  unselected=system.detection.perceiving
-                }}
-              </div>
             </div>
           </div>
           <div
@@ -182,6 +153,63 @@
                   unselected=(asInf system.curses.max)
                 }}
               </div>
+            </div>
+          </div>
+        </div>
+        <div class="teriock-block-display gi2">
+          {{infoIcon "condition:hidden"}}
+          <div class="actor-stats">
+            <div class="actor-stat">
+              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.hiding.label"}}</div>
+              {{formHover
+                document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                icon=TERIOCK.DISPLAY.icons.manifest.attribute.snk
+                path="system.detection.hiding"
+                selected=system._source.detection.hiding
+                unselected=system.detection.hiding
+              }}
+            </div>
+            <div class="actor-stat">
+              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.perceiving.label"}}</div>
+              {{formHover
+                document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                icon=TERIOCK.DISPLAY.icons.manifest.attribute.per
+                path="system.detection.perceiving"
+                selected=system._source.detection.perceiving
+                unselected=system.detection.perceiving
+              }}
+            </div>
+            <div class="actor-stat">
+              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.illusionLevel.label"}}</div>
+              {{formHover
+                document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                icon=TERIOCK.DISPLAY.icons.manifest.sense.illusion
+                path="system.detection.illusionLevel"
+                selected=system._source.detection.illusionLevel
+                selectedFormat=(path TERIOCK.CONFIG.metaphysics.illusionLevels system._source.detection.illusionLevel "short")
+                unselected=system.detection.illusionLevel
+                unselectedFormat=(path TERIOCK.CONFIG.metaphysics.illusionLevels system.detection.illusionLevel "short")
+              }}
+            </div>
+            <div class="actor-stat">
+              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.transformationLevel.label"}}</div>
+              {{formHover
+                document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                icon=TERIOCK.DISPLAY.icons.manifest.sense.transformation
+                path="system.detection.transformationLevel"
+                selected=system._source.detection.transformationLevel
+                selectedFormat=(path TERIOCK.CONFIG.metaphysics.transformationLevels system._source.detection.transformationLevel "short")
+                unselected=system.detection.transformationLevel
+                unselectedFormat=(path TERIOCK.CONFIG.metaphysics.transformationLevels system.detection.transformationLevel "short")
+              }}
             </div>
           </div>
         </div>

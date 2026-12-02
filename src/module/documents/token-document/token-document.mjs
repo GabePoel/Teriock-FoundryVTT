@@ -227,22 +227,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
    */
   _prepareDetectionModes() {
     super._prepareDetectionModes();
-    const actor = this.actor;
-    if (!actor) { return; }
-    const autoDetectionMode = actor.system.settings.getSetting("autoDetectionModes");
-    const autoVisionRange = actor.system.settings.getSetting("autoVisionRange");
-    if (autoDetectionMode || autoVisionRange) {
-      this.sight.range = 0;
-      for (const [id, config] of Object.entries(TERIOCK.CONFIG.actor.senses)) {
-        const range = actor.system.senses[id];
-        if (autoDetectionMode) {
-          const mode = config?.detectionMode;
-          if (mode) { this.detectionModes[mode] = { enabled: range > 0, range }; }
-        }
-        if (autoVisionRange && config?.grantsSight) { this.sight.range = Math.max(this.sight.range, range); }
-      }
-    }
-    if (this.detectionModes.basicSight) { this.detectionModes.basicSight.enabled = false; }
+    if (this.actor && this.detectionModes.basicSight) { this.detectionModes.basicSight.enabled = false; }
   }
 
   /**

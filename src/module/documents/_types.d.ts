@@ -42,10 +42,10 @@ declare global {
       checkingSurroundings?: boolean;
       /** Whether the actor's token was last in difficult terrain. */
       difficultTerrain?: boolean;
-      /** Hiding score the actor's tokens were last refreshed with. */
-      hiding?: number;
-      /** Perceiving score the actor's tokens were last refreshed with. */
-      perceiving?: number;
+      /** Detection the actor's tokens were last refreshed with. */
+      detection?: Teriock.Models.ActorSensesPartData["detection"];
+      /** Lowest passive illusion and transformation levels the actor's tokens were last refreshed with. */
+      lowestLevels?: { illusionLevel: number, transformationLevel: number };
       /** Roll data from the last completed data prep. */
       rollData?: object;
       /** Previously-prepared statuses. This is retained so status expirations can find what changed. */

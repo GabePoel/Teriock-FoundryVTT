@@ -13,22 +13,22 @@ export default {
     storm: { img: thumbnails.manifest.element.storm, label: "TERIOCK.TERMS.Elements.storm" },
   },
   illusionLevels: {
-    0: "COMMON.None",
-    1: "TERIOCK.EFFECTS.IllusionLevel.minor",
-    2: "TERIOCK.EFFECTS.IllusionLevel.full",
-    3: "TERIOCK.EFFECTS.IllusionLevel.greater",
+    0: { label: "COMMON.None", short: "COMMON.None" },
+    1: { label: "TERIOCK.EFFECTS.IllusionLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
+    2: { label: "TERIOCK.EFFECTS.IllusionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
+    3: { label: "TERIOCK.EFFECTS.IllusionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
   powerSources: wikiIndexToConfig("source", "TERIOCK.TERMS.PowerSources"),
   transformationLevels: {
-    0: "COMMON.None",
-    1: "TERIOCK.EFFECTS.TransformationLevel.minor",
-    2: "TERIOCK.EFFECTS.TransformationLevel.full",
-    3: "TERIOCK.EFFECTS.TransformationLevel.greater",
+    0: { label: "COMMON.None", short: "COMMON.None" },
+    1: { label: "TERIOCK.EFFECTS.TransformationLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
+    2: { label: "TERIOCK.EFFECTS.TransformationLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
+    3: { label: "TERIOCK.EFFECTS.TransformationLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
 };
 
 preLocalizeObject("CONFIG.metaphysics.effectTypes", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.elements", { key: "label" });
-preLocalizeObject("CONFIG.metaphysics.illusionLevels");
+preLocalizeObject("CONFIG.metaphysics.illusionLevels", { keys: ["label", "short"] });
 preLocalizeObject("CONFIG.metaphysics.powerSources", { key: "label" });
-preLocalizeObject("CONFIG.metaphysics.transformationLevels");
+preLocalizeObject("CONFIG.metaphysics.transformationLevels", { keys: ["label", "short"] });
