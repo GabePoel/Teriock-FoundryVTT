@@ -1,6 +1,7 @@
 import BaseDetectionMode from "./base-detection-mode.mjs";
 
 const { OutlineOverlayFilter } = foundry.canvas.rendering.filters;
+const { Color } = foundry.utils;
 
 /**
  * Relevant wiki pages:
@@ -11,7 +12,7 @@ export default class SoundDetectionMode extends BaseDetectionMode {
   static getDetectionFilter() {
     return (this._detectionFilter ??= OutlineOverlayFilter.create({
       knockout: true,
-      outlineColor: [0.5, 0.5, 0, 1],
+      outlineColor: [...Color.from(TERIOCK.DISPLAY.colors.perception.hearing).rgb, 1],
       wave: true,
     }));
   }

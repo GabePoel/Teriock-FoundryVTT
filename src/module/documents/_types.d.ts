@@ -40,10 +40,10 @@ declare global {
     export type ActorCache = DocumentCache & {
       /** Whether a reset from checking surroundings is ongoing. */
       checkingSurroundings?: boolean;
-      /** Whether the actor's token was last in difficult terrain. */
-      difficultTerrain?: boolean;
       /** Detection the actor's tokens were last refreshed with. */
       detection?: Teriock.Models.ActorSensesPartData["detection"];
+      /** Whether the actor's token was last in difficult terrain. */
+      difficultTerrain?: boolean;
       /** Lowest passive illusion and transformation levels the actor's tokens were last refreshed with. */
       lowestLevels?: { illusionLevel: number, transformationLevel: number };
       /** Roll data from the last completed data prep. */

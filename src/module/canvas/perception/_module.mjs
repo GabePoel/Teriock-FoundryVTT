@@ -72,7 +72,7 @@ export const detectionModes = {
     id: "seeIllusion",
     label: "TERIOCK.PERCEPTION.DetectionModes.seeIllusion",
     level: "illusionLevel",
-    outlineColor: TERIOCK.DISPLAY.colors.palette.blue,
+    outlineColor: TERIOCK.DISPLAY.colors.perception.illusion,
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Invisible perception detection mode */
@@ -89,7 +89,7 @@ export const detectionModes = {
     id: "seeTransformation",
     label: "TERIOCK.PERCEPTION.DetectionModes.seeTransformation",
     level: "transformationLevel",
-    outlineColor: TERIOCK.DISPLAY.colors.palette.green,
+    outlineColor: TERIOCK.DISPLAY.colors.perception.transformation,
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Sound perception detection mode */
@@ -118,9 +118,9 @@ export const detectionModes = {
  */
 export const visionModes = {
   /** Dead vision mode - everything turns intensely red */
-  dead: vision.woundedVisionMode("dead", "#ff0000"),
+  dead: vision.woundedVisionMode("dead", TERIOCK.DISPLAY.colors.perception.dead),
   /** Down vision mode - everything turns a pale red */
-  down: vision.woundedVisionMode("down", "#a36767"),
+  down: vision.woundedVisionMode("down", TERIOCK.DISPLAY.colors.perception.down),
   /** Ethereal vision mode */
   ethereal: vision.etherealVisionMode(),
   /** Invisible-Ethereal vision mode */
