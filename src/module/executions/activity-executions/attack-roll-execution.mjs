@@ -15,7 +15,7 @@ export default class AttackRollExecution extends mixClasses(BaseExecution, Attac
 
   /** @inheritDoc */
   get journalEntryPageIdentifier() {
-    return "core:attack-interaction";
+    return "interaction:attack";
   }
 
   /** @inheritDoc */

@@ -379,6 +379,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       handPropertySlugs.push("magelore");
     }
     armament = this._reselectArmamentForProperties(armament, "hand", handPropertySlugs);
+    armament = this._reselectArmamentForProperties(armament, "magelore", ["magelore"]);
     armament = this._reselectArmamentForEquipmentClass(armament, "armor", "armor");
     armament = this._reselectArmamentForEquipmentClass(armament, "shield", "shields");
     return armament;

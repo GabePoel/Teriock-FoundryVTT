@@ -55,7 +55,7 @@ pages:
         </td></tr><tr><td>@Identifier[core:difficulty-class]{DC}</td><td>@Identifier[core:difficulty-class]{Difficulty
         Class}</td><td>Yes </td></tr><tr><td>@Identifier[core:death-bag]{DI}</td><td>@Identifier[core:death-bag]{Divine
         Intervention}</td><td>No
-        </td></tr><tr><td>@Identifier[core:block-interaction]{BV}</td><td>@Identifier[core:block-interaction]{Block
+        </td></tr><tr><td>@Identifier[interaction:block]{BV}</td><td>@Identifier[interaction:block]{Block
         Value}</td><td>Yes
         </td></tr><tr><td>@Identifier[core:elder-sorcery]{ES}</td><td>@Identifier[core:elder-sorcery]{Elder
         Sorcery}</td><td>No
@@ -97,22 +97,6 @@ pages:
         </td></tr><tr><td>@Identifier[archetype:warrior]{WR}</td><td>@Identifier[archetype:warrior]{Ranks in Warrior
         Classes}</td><td>Yes </td></tr></tbody></table>
     type: rule
-  - _id: abilityTarget000
-    _key: "!journal.pages!core000000000000.abilityTarget000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Ability Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/ability-target.webp
-      slug: ability-target
-    text:
-      content: >-
-        <p>Instead of targeting some person, place, or other physical thing, some @Pack[teriock.abilities]{abilities}
-        target other @Pack[teriock.abilities]{abilities}. These include cases that target
-        @Identifier[core:ability-target]{attack target abilities}, @Identifier[keyword:conjured]{conjured}
-        @Wiki[Category:Spell target abilities]{spells}, or other types of @Pack[teriock.abilities]{abilities}.</p>
-    type: rule
   - _id: alternateRules00
     _key: "!journal.pages!core000000000000.alternateRules00"
     name: Alternate Rules
@@ -123,25 +107,6 @@ pages:
       content: >-
         <p><b>Alternate Rules</b> are common rules changes that you can play with if you prefer. They are generally
         compatible with the rest of the game, but may still change its balance.</p>
-    type: rule
-  - _id: activeManeuvers0
-    _key: "!journal.pages!core000000000000.activeManeuvers0"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Active Maneuvers
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/active-maneuvers.webp
-      slug: active-maneuvers
-    text:
-      content: >-
-        <p><b>Active maneuvers</b> are done proactively within the time scale of a single turn. On each creature's turn,
-        they may take up to <i>three</i> Actions in total. Every @Identifier[core:active-maneuvers]{active ability} will
-        specify how many of these actions it consumes. They may be @Identifier[core:active-maneuvers]{single actions},
-        @Identifier[core:active-maneuvers]{double actions}, or @Identifier[core:active-maneuvers]{triple actions}. Some
-        @Identifier[core:active-maneuvers]{active abilities} may also be @Identifier[core:active-maneuvers]{free
-        actions}. These not only don't consume a creature's actions, but can be done at <i>any</i> time (even on other
-        creatures' turns)! However, they cannot be used in reaction to other @Pack[teriock.abilities]{abilities}.</p>
     type: rule
   - _id: abilities0000000
     _key: "!journal.pages!core000000000000.abilities0000000"
@@ -182,74 +147,6 @@ pages:
         inline]</p><h2>Expansions</h2><p>@Embed[core:expansions description inline]</p><h2>Standard
         Abilities</h2><p>@Embed[core:standard-abilities description inline]</p>
     type: rule
-  - _id: areaTarget000000
-    _key: "!journal.pages!core000000000000.areaTarget000000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Area Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/area-target.webp
-      slug: area-target
-    text:
-      content: >-
-        <p>@Pack[teriock.abilities]{Abilities} that target an <b>area</b> do not have a precisely defined size. Rather,
-        they affect a small, cohesive space such as a campsite, a room in a dungeon, or a small shack. These
-        @Pack[teriock.abilities]{abilities} may or may not have a @Identifier[core:range]{range} specified.</p>
-    type: rule
-  - _id: attackInteractio
-    _key: "!journal.pages!core000000000000.attackInteractio"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Attack Interaction
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/attack-interaction.webp
-      slug: attack-interaction
-    text:
-      content: >-
-        <p>The most important interaction is the <b>attack interaction</b>, which is used whenever a weapon, body part,
-        or missile would come into contact with a target. The attacker first makes an <b>attack roll</b> ([[/roll
-        1d20]]) against the target's @Identifier[core:armor-class]{armor class} (AC). If the attacker is
-        @Identifier[core:proficiency-bonus]{proficient} with the @Pack[teriock.abilities]{ability} they are using, they
-        add their @Identifier[core:proficiency-bonus]{proficiency bonus} (P) to the roll. If this roll is equal to or
-        greater than the target's @Identifier[core:armor-class]{AC} (typically 10 + @Identifier[core:armor-class]{AV}),
-        the attack <b>hits</b>. If the roll is less than the target's AC, the attack <b>misses</b>. A natural 20 on the
-        die is always a hit, and a natural 1 is always a miss. The consequence of a hit is described in the "On hit"
-        section of the @Pack[teriock.abilities]{ability} that's used.</p><p>If the hit is from a natural 20, then the
-        attack is a <b>critical hit</b> and the effect of the @Pack[teriock.abilities]{ability} "goes critical". If this
-        changes anything about the effect, then it's described in the @Pack[teriock.abilities]{ability's} "On critical
-        hit" section. Any creature that is @Identifier[rule:up]{up} may choose to be hit by an attack, even if the
-        attack would normally miss. This is called "Taking the hit". They cannot choose to take a critical
-        hit.</p><p>Shields have special rules regarding if a creature can attack. Shields always have the
-        @Identifier[property:blocking]{blocking property}. But different types of shields have additional rules and
-        @Pack[teriock.properties]{properties} that govern what can be used with
-        them.</p><dl><dt>@Identifier[equipment:buckler-shield]{Buckler Shields}</dt><dd>Any type of item can be held in
-        an arm @Identifier[keyword:using]{using} this.</dd><dt>@Identifier[equipment:large-shield]{Large
-        Shields}</dt><dd>Any type of item can be held in an arm that's @Identifier[keyword:using]{using}
-        @Identifier[property:large-shielding]{large shielding equipment}. But only @Identifier[property:small]{small
-        equipment} can be used to attack or
-        @Identifier[core:block-interaction]{block}.</dd><dt>@Identifier[equipment:tower-shield]{Tower
-        Shields}</dt><dd>Only @Identifier[property:small]{small equipment} can be held in an arm that's
-        @Identifier[keyword:using]{using} @Identifier[property:tower-shielding]{tower shielding equipment}. But no
-        @Pack[teriock.equipment]{equipment} can be used to attack or
-        @Identifier[core:block-interaction]{block}.</dd></dl><h2>Multiple Attacks</h2><p>The first
-        @Identifier[core:attack-interaction]{attack} you make in a given @Identifier[core:turns]{turn} has no penalty to
-        hit. Each subsequent @Identifier[core:attack-interaction]{attack} you make accrues some cumulative <b>attack
-        penalty</b> (AP) which will apply to future attacks made in the same @Identifier[core:turns]{turn}. The value of
-        the penalty that's added is the AP of the @Pack[teriock.equipment]{equipment} or @Pack[teriock.bodyParts]{body
-        part} you @Identifier[core:attack-interaction]{attack} with. Unless otherwise noted, an
-        @Identifier[core:attack-interaction]{attack} has an AP of -3. This is the AP for
-        @Identifier[core:missile-delivery]{missile attacks} as well as any other
-        @Identifier[core:attack-interaction]{attack} where an -3 isn't stated. Your attack penalty resets to 0 at the
-        end of each @Identifier[core:turns]{turn} (not just your own).</p><h2>Types of Attacks</h2><p>A <b>ranged</b>
-        @Identifier[core:attack-interaction]{attack} is one that has a @Identifier[core:missile-delivery]{missile
-        delivery} or that is @Identifier[core:deliveries]{delivered} with a @Identifier[core:armament-range]{ranged
-        armament} that its @Identifier[keyword:using]{user} is no longer @Identifier[keyword:bearing]{bearing}. A
-        <b>melee</b> @Identifier[core:attack-interaction]{attack} is one that is not
-        @Identifier[keyword:ranged]{ranged}.</p><p><img class="interaction-routine"
-        src="systems/teriock/src/assets/interaction-routines/complete-attack-block-interaction.svg"></p>
-    type: rule
   - _id: armorClass000000
     _key: "!journal.pages!core000000000000.armorClass000000"
     category: 8s2pFnT8H0cMEP6P
@@ -261,32 +158,14 @@ pages:
       content: >-
         <p>All @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} has an <b>armor value</b> referred to
         as its <b>AV</b>. When worn, this gives you an <b>armor class</b> (or <b>AC</b>) of 10 + AV. These numbers may
-        seem low for people familiar with other systems, but that's because
-        @Identifier[core:block-interaction]{blocking} is a core part of the game. Some abilities such as
-        @Identifier[ability:unbreachability]{Unbreachability} will improve a creature's AC regardless of what
-        @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} they are wearing. In <a target="_blank"
-        rel="nofollow noreferrer noopener" class="external text" href="https://www.teriock.com/">Teriock Tabletop</a>,
-        AV <i>does not stack</i>. This means if you have an ability like @Identifier[ability:natural-hide]{Natural Hide}
-        and then don @Identifier[equipment:leather-armor]{leather armor} that your AC does not change.</p><p>Many
-        classes also have a <b>maximum AV</b> they can wear.</p>
-    type: rule
-  - _id: auraDelivery0000
-    _key: "!journal.pages!core000000000000.auraDelivery0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Aura Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/aura-delivery.webp
-      slug: aura-delivery
-    text:
-      content: >-
-        <p>@Pack[teriock.abilities]{Abilities} with the <b>aura</b> delivery source are ones that could affect every
-        target within some specified radius, centered on the @Identifier[core:executor]{executor}. Any targeted
-        creatures that are at least partially within the area are affected. Any targeted items
-        @Identifier[keyword:bearing]{bared} by creatures at least partially within the area are affected as well. Unless
-        specifically noted by the @Pack[teriock.abilities]{ability}, the @Identifier[core:executor]{executor} is not
-        affected.</p>
+        seem low for people familiar with other systems, but that's because @Identifier[interaction:block]{blocking} is
+        a core part of the game. Some abilities such as @Identifier[ability:unbreachability]{Unbreachability} will
+        improve a creature's AC regardless of what @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}
+        they are wearing. In <a target="_blank" rel="nofollow noreferrer noopener" class="external text"
+        href="https://www.teriock.com/">Teriock Tabletop</a>, AV <i>does not stack</i>. This means if you have an
+        ability like @Identifier[ability:natural-hide]{Natural Hide} and then don
+        @Identifier[equipment:leather-armor]{leather armor} that your AC does not change.</p><p>Many classes also have a
+        <b>maximum AV</b> they can wear.</p>
     type: rule
   - _id: attributes000000
     _key: "!journal.pages!core000000000000.attributes000000"
@@ -310,59 +189,12 @@ pages:
         (PER)</h3><p>@Embed[core:perception description inline]</p><h2>Passive
         Attributes</h2><p>@Embed[core:passive-attributes description inline]</p><h2>Attribute by
         Ability</h2><table><tbody><tr><th></th><th>INT</th><th>STR</th><th>MOV</th><th>SNK</th><th>PER
-        </th></tr><tr><td>-3</td><td><ul><li>@Identifier[ability:stupid-intelligence]{Stupid
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:no-strength]{No
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:stationary]{Stationary}</li></ul></td><td><ul><li>@Identifier[ability:lumbering]{Lumbering}</li></ul></td><td><ul><li>@Identifier[ability:oblivious]{Oblivious}</li></ul></td></tr><tr><td>-2</td><td><ul><li>@Identifier[ability:dense-intelligence]{Dense
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:tiny-strength]{Tiny
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:very-slow]{Very
-        Slow}</li></ul></td><td><ul><li>@Identifier[ability:bumbling]{Bumbling}</li></ul></td><td><ul><li>@Identifier[ability:unobservant]{Unobservant}</li></ul></td></tr><tr><td>-1</td><td><ul><li>@Identifier[ability:low-intelligence]{Low
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:low-strength]{Low
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:slow]{Slow}</li></ul></td><td><ul><li>@Identifier[ability:clumsy]{Clumsy}</li></ul></td><td><ul><li>@Identifier[ability:poor-perception]{Poor
-        Perception}</li></ul></td></tr><tr><td>0</td><td><ul><li>@Identifier[ability:normal-intelligence]{Normal
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:normal-strength]{Normal
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:normal-movement]{Normal
-        Movement}</li></ul></td><td><ul><li>@Identifier[ability:normal-sneak]{Normal
-        Sneak}</li></ul></td><td><ul><li>@Identifier[ability:normal-perception]{Normal
-        Perception}</li></ul></td></tr><tr><td>+1</td><td><ul><li>@Identifier[ability:bright]{Bright}</li></ul></td><td><ul><li>@Identifier[ability:beastly-carrying-capacity]{Beastly
-        Carrying Capacity}</li><li>@Identifier[ability:beastly-strength]{Beastly
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:fast]{Fast}</li></ul></td><td><ul><li>@Identifier[ability:hitman]{Hitman}</li><li>@Identifier[ability:sneaky]{Sneaky}</li></ul></td><td><ul><li>@Identifier[ability:berserker-tracking]{Berserker
-        Tracking}</li><li>@Identifier[ability:blind-fighting]{Blind
-        Fighting}</li><li>@Identifier[ability:observant]{Observant}</li><li>@Identifier[ability:track]{Track}</li></ul></td></tr><tr><td>+2</td><td><ul><li>@Identifier[ability:brilliant]{Brilliant}</li></ul></td><td><ul><li>@Identifier[ability:improved-carrying-capacity]{Improved
-        Carrying Capacity}</li><li>@Identifier[ability:improved-strength]{Improved
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:swift]{Swift}</li></ul></td><td><ul><li>@Identifier[ability:furtive]{Furtive}</li><li>@Identifier[ability:hide]{Hide}</li></ul></td><td><ul><li>@Identifier[ability:advanced-hearing]{Advanced
-        Hearing}</li><li>@Identifier[ability:advanced-smell]{Advanced Smell}</li><li>@Identifier[ability:cat-sense]{Cat
-        Sense}</li><li>@Identifier[ability:keen-eye]{Keen
-        Eye}</li><li>@Identifier[ability:scouting]{Scouting}</li><li>@Identifier[ability:sonar]{Sonar}</li></ul></td></tr><tr><td>+3</td><td><ul><li>@Identifier[ability:high-intelligence]{High
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:giant-carrying-capacity]{Giant Carrying
-        Capacity}</li><li>@Identifier[ability:giant-strength]{Giant
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:speed]{Speed}</li></ul></td><td><ul><li>@Identifier[ability:stealth]{Stealth}</li><li>@Identifier[ability:stealthy]{Stealthy}</li></ul></td><td><ul><li>@Identifier[ability:farsight]{Farsight}</li><li>@Identifier[ability:warded-scouting]{Warded
-        Scouting}</li></ul></td></tr><tr><td>+4</td><td><ul><li>@Identifier[ability:very-high-intelligence]{Very High
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:supernatural-carrying-capacity]{Supernatural
-        Carrying Capacity}</li><li>@Identifier[ability:supernatural-strength]{Supernatural
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:super-speed]{Super
-        Speed}</li></ul></td><td><ul><li>@Identifier[ability:elusive]{Elusive}</li></ul></td><td><ul><li>@Identifier[ability:extraordinary-perception]{Extraordinary
-        Perception}</li><li>@Identifier[ability:true-sight]{True
-        Sight}</li></ul></td></tr><tr><td>+5</td><td><ul><li>@Identifier[ability:extreme-intelligence]{Extreme
-        Intelligence}</li></ul></td><td><ul><li>@Identifier[ability:monstrous-carrying-capacity]{Monstrous Carrying
-        Capacity}</li><li>@Identifier[ability:monstrous-strength]{Monstrous
-        Strength}</li></ul></td><td><ul><li>@Identifier[ability:supersonic-speed]{Supersonic
-        Speed}</li></ul></td><td><ul><li>@Identifier[ability:ghostlike]{Ghostlike}</li></ul></td><td><ul><li>@Identifier[ability:dragon-sight]{Dragon
-        Sight}</li><li>@Identifier[ability:supernatural-perception]{Supernatural
-        Perception}</li></ul></td></tr></tbody></table><h2>Attributes and Feat
-        Saves</h2><p>@Identifier[core:feat-interaction]{Feat saves} always have an attribute associated with them. You
-        add the value of that attribute when making the [[/roll d20]] roll for that save. In addition, some abilities
-        grant @Identifier[core:proficiency-bonus]{proficiency} or @Identifier[core:fluency-bonus]{fluency} to the save
-        as well.</p><table><tbody><tr><th></th><th>INT</th><th>STR</th><th>MOV</th><th>SNK</th><th>PER
-        </th></tr><tr><td>@Identifier[core:proficiency-bonus]{Proficiency}</td><td><ul><li>@Identifier[ability:flame-disciplines]{Flame
-        Disciplines}</li><li>@Identifier[ability:life-disciplines]{Life
-        Disciplines}</li><li>@Identifier[ability:nature-disciplines]{Nature
-        Disciplines}</li><li>@Identifier[ability:necromancy-disciplines]{Necromancy
-        Disciplines}</li><li>@Identifier[ability:storm-disciplines]{Storm
-        Disciplines}</li></ul></td><td><ul><li>@Identifier[ability:military-and-battle-training]{Military and Battle
-        Training}</li></ul></td><td><ul><li>@Identifier[ability:acrobatics]{Acrobatics}</li><li>@Identifier[ability:reflexes]{Reflexes}</li></ul></td><td><ul><li>@Identifier[ability:hide]{Hide}</li></ul></td><td><ul><li>@Identifier[ability:alert]{Alert}</li><li>@Identifier[ability:scouting]{Scouting}</li><li>@Identifier[ability:warded-scouting]{Warded
-        Scouting}</li></ul></td></tr><tr><td>@Identifier[core:fluency-bonus]{Fluency}</td><td><ul><li>@Identifier[ability:mind-lock]{Mind
-        Lock}</li></ul></td><td><ul><li>@Identifier[ability:warrior-stance]{Warrior
-        Stance}</li></ul></td><td><ul><li>@Identifier[ability:escape]{Escape}</li></ul></td><td><ul><li>@Identifier[ability:stealth]{Stealth}</li></ul></td><td><ul><li>@Identifier[ability:hyperaware]{Hyperaware}</li></ul></td></tr></tbody></table>
+        </th></tr><tr><td>-3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>-2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>-1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>0</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+4</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+5</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><h2>Attributes
+        and Feat Saves</h2><p>@Identifier[interaction:feat]{Feat saves} always have an attribute associated with them.
+        You add the value of that attribute when making the [[/roll d20]] roll for that save. In addition, some
+        abilities grant @Identifier[core:proficiency-bonus]{proficiency} or @Identifier[core:fluency-bonus]{fluency} to
+        the save as well.</p><table><tbody><tr><th></th><th>INT</th><th>STR</th><th>MOV</th><th>SNK</th><th>PER
+        </th></tr><tr><td>@Identifier[core:proficiency-bonus]{Proficiency}</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>@Identifier[core:fluency-bonus]{Fluency}</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
     type: rule
   - _id: carryingCapacity
     _key: "!journal.pages!core000000000000.carryingCapacity"
@@ -446,29 +278,6 @@ pages:
         lb.</td><td>13585 lb.</td><td>13605 lb.</td><td>13625 lb.</td><td>13645 lb.</td><td>13665 lb.</td><td>13685 lb.
         </td></tr></tbody></table>
     type: rule
-  - _id: blockInteraction
-    _key: "!journal.pages!core000000000000.blockInteraction"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Block Interaction
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/block-interaction.webp
-      slug: block-interaction
-    text:
-      content: >-
-        <p>If an attack hits, but has not gone critical, then the defender has a chance to <b>block</b>. In addition to
-        the @Identifier[core:armor-class]{AV} of @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor},
-        every @Pack[teriock.equipment]{other item} has some <b>block value</b> (BV). If the defender attempts an
-        @Pack[teriock.abilities]{ability} that uses the <b>block interaction</b>, then they add the item's BV to their
-        @Identifier[core:armor-class]{armor class}. If the new total is <i>greater than</i> the attacker's attack roll,
-        then the block succeeds. If the new total is less than or equal to the attacker's attack roll, then the block
-        fails. The consequence of a successful or unsuccessful block are described in the "On success" and "On fail"
-        section of the @Identifier[core:block-interaction]{ability} that's used. For a
-        @Identifier[ability:basic-block]{Basic Block}, a successful block causes the attacking effect to
-        @Identifier[core:fizzles]{fizzle}.</p><p><img class="interaction-routine"
-        src="systems/teriock/src/assets/interaction-routines/complete-attack-block-interaction.svg"></p>
-    type: rule
   - _id: battleRating0000
     _key: "!journal.pages!core000000000000.battleRating0000"
     category: 1Smzp041j8EyzgSp
@@ -498,24 +307,6 @@ pages:
         the damage dealt, if a creature hits another with a @Identifier[ability:basic-attack]{Basic Attack}, it's player
         rolls this <b>damage die</b> and the target takes that much damage.</p>
     type: rule
-  - _id: biteDelivery0000
-    _key: "!journal.pages!core000000000000.biteDelivery0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Bite Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/bite-delivery.webp
-      slug: bite-delivery
-    text:
-      content: >-
-        <p>Abilities with the @Identifier[core:bite-delivery]{bite delivery source} are similar to
-        @Identifier[core:hand-delivery]{hand abilities}, but they are transmitted with something that at least
-        <i>resembles</i> a @Identifier[body:mouth]{mouth} rather than a @Identifier[body:hand]{hand}. These are
-        typically @Identifier[property:biting]{biting}.</p><p>The range of @Identifier[core:bite-delivery]{bite
-        delivered abilities} is the reach of the @Identifier[core:executor]{executor's} neck (or other similar body
-        part). This depends in part on the creature's @Identifier[core:size]{size}, but is usually 5 feet.</p>
-    type: rule
   - _id: combat0000000000
     _key: "!journal.pages!core000000000000.combat0000000000"
     category: 1dKVnGSJSxr3TFic
@@ -536,18 +327,18 @@ pages:
         this happens, everyone still rolls for initiative, but the creatures that benefit from the <b>surprise round</b>
         are the only ones that get to act. Everyone else has their turns skipped.</p><h2>Turns</h2><p>On a creature's
         <b>turn</b>, they may make up to <i>three</i><b>actions</b>. @Identifier[ability:move]{Moving},
-        @Identifier[core:attack-interaction]{attacking}, and so on typically use some number of these actions. Creatures
-        also have one <b>reaction</b> that can, in principle, be use at any time within a round. They regain their
-        reaction at the start of their turn. Creatures cannot "save up" their actions or reactions between rounds or
-        turns. Actions and reactions reset regardless of whether or not they're used.</p><p>In addition, some effects
-        may begin, apply, or cease at the start or end of a creature's turn. These are specified within the relevant
-        rules text.</p><h2>Maneuvers</h2><p>Everything a creature does in combat turn is codified in terms of
+        @Identifier[interaction:attack]{attacking}, and so on typically use some number of these actions. Creatures also
+        have one <b>reaction</b> that can, in principle, be use at any time within a round. They regain their reaction
+        at the start of their turn. Creatures cannot "save up" their actions or reactions between rounds or turns.
+        Actions and reactions reset regardless of whether or not they're used.</p><p>In addition, some effects may
+        begin, apply, or cease at the start or end of a creature's turn. These are specified within the relevant rules
+        text.</p><h2>Maneuvers</h2><p>Everything a creature does in combat turn is codified in terms of
         <b>@Identifier[core:abilities]{abilities}</b>. Each @Identifier[core:abilities]{ability}, in turn, has one of
         four possible <b>maneuvers</b> that determine when it can be used.</p><h3>Active
-        Maneuvers</h3><p>@Embed[core:active-maneuvers description inline]</p><h3>Reactive
-        Maneuvers</h3><p>@Embed[core:reactive-maneuvers description inline]</p><h3>Passive
-        Maneuvers</h3><p>@Embed[core:passive-maneuvers description inline]</p><h3>Slow
-        Maneuvers</h3><p>@Embed[core:slow-maneuvers description inline]</p>
+        Maneuvers</h3><p>@Embed[maneuver:active description inline]</p><h3>Reactive
+        Maneuvers</h3><p>@Embed[maneuver:reactive description inline]</p><h3>Passive
+        Maneuvers</h3><p>@Embed[maneuver:passive description inline]</p><h3>Slow Maneuvers</h3><p>@Embed[maneuver:slow
+        description inline]</p>
     type: rule
   - _id: competence000000
     _key: "!journal.pages!core000000000000.competence000000"
@@ -564,23 +355,6 @@ pages:
         A creature's <b>competency bonus</b> in something may be written as "C". It is
         @Identifier[core:fluency-bonus]{F} if they are "fluent" in it, @Identifier[core:proficiency-bonus]{P} if they
         are "proficient" in it, and is otherwise 0.</p>
-    type: rule
-  - _id: cascadeExpansion
-    _key: "!journal.pages!core000000000000.cascadeExpansion"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Cascade Expansion
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/cascade-expansion.webp
-      slug: cascade-expansion
-    text:
-      content: >-
-        <p>An @Pack[teriock.abilities]{ability} that <b>cascades</b> is one that executes again if it hits the target
-        and does not @Identifier[core:fizzles]{fizzle}. This can happen a maximum number of times equal to the value
-        specified in the expansion range and occur sequentially, each new target being within the expansion range of the
-        previous. You choose the additional targets. These extra executions do <i>not</i> count as new attacks for the
-        purposes of @Identifier[core:multiple-attacks]{attack penalties}, although they must still be rolled.</p>
     type: rule
   - _id: components000000
     _key: "!journal.pages!core000000000000.components000000"
@@ -604,22 +378,6 @@ pages:
         @Identifier[core:material-components]{ability's} description. Material components are consumed by the ability
         unless otherwise noted.</p>
     type: rule
-  - _id: creatureTarget00
-    _key: "!journal.pages!core000000000000.creatureTarget00"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Creature Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/creature-target.webp
-      slug: creature-target
-    text:
-      content: >-
-        <p>Abilities that target @Pack[teriock.creatures]{creatures} affect some sort of being. A "creature" doesn't
-        necessarily have to be an @Wiki[Category:Animal creatures]{animal}, it may be an animated statue or a sentient
-        @Wiki[Category:Plant creatures]{plant}. Check with your @Identifier[core:game-master]{GM} if in doubt of whether
-        something is a @Pack[teriock.creatures]{creature} or not.</p>
-    type: rule
   - _id: cover00000000000
     _key: "!journal.pages!core000000000000.cover00000000000"
     category: 1dKVnGSJSxr3TFic
@@ -630,8 +388,8 @@ pages:
     text:
       content: >-
         <dl><dt>Half Cover</dt><dd>+2 bonus to @Identifier[core:armor-class]{AC} and @Identifier[core:movement]{MOV}
-        @Identifier[core:feat-interaction]{feat saves}.</dd><dt>Three-quarters Cover</dt><dd>+5 bonus to
-        @Identifier[core:armor-class]{AC} and @Identifier[core:movement]{MOV} @Identifier[core:feat-interaction]{feat
+        @Identifier[interaction:feat]{feat saves}.</dd><dt>Three-quarters Cover</dt><dd>+5 bonus to
+        @Identifier[core:armor-class]{AC} and @Identifier[core:movement]{MOV} @Identifier[interaction:feat]{feat
         saves}.</dd><dt>Full Cover</dt><dd>Can't be targeted directly by @Pack[teriock.abilities]{abilities}.</dd></dl>
     type: rule
   - _id: costs00000000000
@@ -661,7 +419,7 @@ pages:
         the damage dealt, if a creature hits another with a @Identifier[ability:basic-attack]{Basic Attack}, it's player
         rolls this <b>damage die</b> and the target takes that much damage.</p><p>Many
         @Pack[teriock.abilities]{abilities} and other effects modify the amount of damage an
-        @Identifier[core:attack-interaction]{attack} deals (through @Identifier[keyword:boosted]{boosting},
+        @Identifier[interaction:attack]{attack} deals (through @Identifier[keyword:boosted]{boosting},
         @Identifier[keyword:deboosted]{deboosting}, @Identifier[ability:might-strike]{adding additional damage dice}, or
         other means). These damage dice may also have
         @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} associated with them that may incur
@@ -673,16 +431,16 @@ pages:
         (after applying all @Identifier[keyword:boosted]{boosts} and @Identifier[keyword:deboosted]{deboosts}) and deal
         that much damage instead. This doesn't automatically double static increases or decreases to the amount of
         damage dealt, unless explicitly stated (such as by @Identifier[ability:slay]{Slay}).</p><p>If someone is
-        @Identifier[condition:down]{dropped} by an @Identifier[core:attack-interaction]{attack} or other source of
-        damage that includes dice of several @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage
-        types}, then they are considered to have been @Identifier[condition:down]{dropped} by <i>all</i> those
+        @Identifier[condition:down]{dropped} by an @Identifier[interaction:attack]{attack} or other source of damage
+        that includes dice of several @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types}, then
+        they are considered to have been @Identifier[condition:down]{dropped} by <i>all</i> those
         @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types}.</p><aside class="notification info
-        theme-dark"><p>Not all @Identifier[core:attack-interaction]{attacks} deal damage (e.g.
+        theme-dark"><p>Not all @Identifier[interaction:attack]{attacks} deal damage (e.g.
         @Identifier[ability:snare]{Snare}. And, of those that do, not all deal standard damage (e.g.
-        @Identifier[ability:flame-ray]{Flame Ray}). The effect of an @Identifier[core:attack-interaction]{attack} is
-        that which is described in its "On hit" section. And the effect of a critical hit is that which is described in
-        its "On critical hit" section (if it has one). If an @Identifier[core:attack-interaction]{attack} does not say
-        it deals critical damage, then that is not something it does.</p></aside>
+        @Identifier[ability:flame-ray]{Flame Ray}). The effect of an @Identifier[interaction:attack]{attack} is that
+        which is described in its "On hit" section. And the effect of a critical hit is that which is described in its
+        "On critical hit" section (if it has one). If an @Identifier[interaction:attack]{attack} does not say it deals
+        critical damage, then that is not something it does.</p></aside>
     type: rule
   - _id: deathBag00000000
     _key: "!journal.pages!core000000000000.deathBag00000000"
@@ -703,7 +461,7 @@ pages:
         least 1 black stone, you forget the immediate circumstances of your @Identifier[condition:dead]{death} and have
         a shaky recollection of the 24 hours leading up to it. The first time you try and recall something from this
         time, you must make a @Identifier[core:difficulty-class]{DC} 10 @Identifier[core:intelligence]{INT}
-        @Identifier[core:feat-interaction]{feat save}. On a success, you can recollect the vague outline of what you're
+        @Identifier[interaction:feat]{feat save}. On a success, you can recollect the vague outline of what you're
         trying to remember. On a failure, you are unable to recall anything. On a critical success, you actually do
         remember the details of what you're trying to remember. And on a critical failure, you have an inaccurate memory
         given to you by the @Identifier[core:game-master]{GM}. You can only attempt this recollection once for any time
@@ -733,11 +491,11 @@ pages:
       slug: delivery-packages
     text:
       content: >-
-        <p>@Pack[teriock.abilities]{Abilities} may be listed as @Identifier[core:strike-delivery-package]{strikes},
-        @Wiki[Category:Ritual delivery abilities]{rituals}, @Identifier[core:touch-delivery-package]{touches},
-        @Identifier[core:ball-delivery-package]{balls}, or @Identifier[core:ray-delivery-package]{rays}. These represent
-        certain common deliveries composed out of the source and interaction primitives as well as other modifiers. What
-        exactly these mean is listed in parentheses in the "delivery" section of relevant
+        <p>@Pack[teriock.abilities]{Abilities} may be listed as @Identifier[package:strike]{strikes},
+        @Identifier[package:touch]{touches}, @Identifier[package:ball]{balls}, or @Identifier[package:ray]{rays}. These
+        represent certain common combinations of @Wiki[Category:Deliveries]{deliveries},
+        @Wiki[Category:Interactions]{interactions}, and other @Identifier[interaction:attack]{attack} modifications
+        primitives. What exactly these mean is listed in parentheses in the "delivery" section of relevant
         @Pack[teriock.abilities]{abilities}.</p>
     type: rule
   - _id: deathScars000000
@@ -773,23 +531,6 @@ pages:
         <p>A creature can hold it's breath for 30 seconds plus a length of time determined by it's available
         @Identifier[core:hit-points-and-mana-points]{hit dice}. For each [[/roll d10]], they can hold their breath for
         an additional 30 seconds. For each [[/roll d12]], they can hold their breath for an additional 1 minute.</p>
-    type: rule
-  - _id: detonateExpansio
-    _key: "!journal.pages!core000000000000.detonateExpansio"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Detonate Expansion
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/detonate-expansion.webp
-      slug: detonate-expansion
-    text:
-      content: >-
-        <p>An @Pack[teriock.abilities]{ability} that <b>detonates</b> is one that executes again as an
-        @Identifier[core:aura-delivery]{aura} if it hits its initial target and does not
-        @Identifier[core:fizzles]{fizzle}.</p><aside class="notification info theme-dark"><p>The detonating
-        @Pack[teriock.abilities]{ability} now has the @Identifier[core:aura-delivery]{aura delivery} instead of whatever
-        it had before.</p></aside>
     type: rule
   - _id: domains000000000
     _key: "!journal.pages!core000000000000.domains000000000"
@@ -869,7 +610,7 @@ pages:
         <p>The <b>duration</b> of an @Pack[teriock.abilities]{ability} is the <i>maximum</i> amount of time that
         @Pack[teriock.abilities]{ability's} effect applies for. Many abilities have an "end condition" that can apply
         before the full duration is reached. Other abilities have an "@Identifier[core:duration]{instant}" duration
-        which means the effect is simply applied at once. The duration of @Identifier[core:passive-maneuvers]{passive
+        which means the effect is simply applied at once. The duration of @Identifier[maneuver:passive]{passive
         abilities} describes the conditions under which they're in effect.</p>
     type: rule
   - _id: fluencyBonus0000
@@ -954,35 +695,6 @@ pages:
         @Identifier[core:proficiency-bonus]{proficiency bonus} (P) to the roll. The @Identifier[core:game-master]{GM}
         may also tailor the results of your check with regards to your fluency.</p>
     type: rule
-  - _id: featInteraction0
-    _key: "!journal.pages!core000000000000.featInteraction0"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Feat Interaction
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/feat-interaction.webp
-      slug: feat-interaction
-    text:
-      content: >-
-        <p>The <b>feat interaction</b> (or "feat save interaction") is used whenever a target would have the chance to
-        respond to an @Pack[teriock.abilities]{ability} that doesn't hit them physically (such as area of effect
-        abilities like @Identifier[core:aura-delivery]{auras}). Any @Pack[teriock.abilities]{ability} using the feat
-        interaction has a "saving feature" section which describes which @Identifier[core:attributes]{attribute} the
-        target must use to make the save. They then add two times that @Identifier[core:attributes]{attribute}. For
-        instance, if an ability requires a "feat of strength" to make the save, then the target will roll [[/roll 1d20]]
-        + (2 × @Identifier[core:strength]{STR}). If they are @Identifier[core:proficiency-bonus]{proficient} in the
-        attribute they are saving with, they will add their @Identifier[core:proficiency-bonus]{proficiency bonus} to
-        the roll as well. If the roll is greater than or equal to the <b>save @Identifier[core:difficulty-class]{DC}</b>
-        then the save <b>succeeds</b>. If the roll is less than the save @Identifier[core:difficulty-class]{DC} then the
-        save <b>fails</b>. The consequence of a successful or unsuccessful save are described in the "on success" and
-        "on fail" section of the @Pack[teriock.abilities]{ability} that's used. Some feats may also be able to "go
-        critical" if the save is a natural 1.</p><p>The save @Identifier[core:difficulty-class]{DC} depends on the
-        creature using the @Pack[teriock.abilities]{ability}. If they're @Identifier[core:proficiency-bonus]{proficient}
-        in the ability, then the save @Identifier[core:difficulty-class]{DC} is 10 +
-        @Identifier[core:proficiency-bonus]{P}. If not, then it's just 10.</p><p><img class="interaction-routine"
-        src="systems/teriock/src/assets/interaction-routines/complete-feat-interaction.svg"></p>
-    type: rule
   - _id: fizzles000000000
     _key: "!journal.pages!core000000000000.fizzles000000000"
     category: r4tTcH7lBCwTvDHQ
@@ -1003,19 +715,20 @@ pages:
     text:
       content: >-
         <p>An ability that <b>expands</b> is one that has special rules that may give it additional targets. These are
-        specific to the type of expansion (such as @Identifier[core:cascade-expansion]{cascades} and
-        @Identifier[core:detonate-expansion]{detonations}). If an ability has an <b>expansion cap</b> than that is the
+        specific to the type of expansion (such as @Identifier[expansion:cascade]{cascades} and
+        @Identifier[expansion:detonate]{detonations}). If an ability has an <b>expansion cap</b> than that is the
         maximum number of times that the expansion executes.</p><h3>Cascade Expansion</h3><p>An
-        @Pack[teriock.abilities]{ability} that <b>cascades</b> is one that executes again if it hits the target and does
-        not @Identifier[core:fizzles]{fizzle}. This can happen a maximum number of times equal to the value specified in
-        the expansion range and occur sequentially, each new target being within the expansion range of the previous.
-        You choose the additional targets. These extra executions do <i>not</i> count as new attacks for the purposes of
+        @Pack[teriock.abilities]{ability} that <b>cascades</b> is one that executes again as a
+        @Identifier[delivery:missile]{missile delivery} if it hits the target and does not
+        @Identifier[core:fizzles]{fizzle}. This can happen a maximum number of times equal to the value specified in the
+        expansion range and occur sequentially, each new target being within the expansion range of the previous. You
+        choose the additional targets. These extra executions do <i>not</i> count as new attacks for the purposes of
         @Identifier[core:multiple-attacks]{attack penalties}, although they must still be rolled.</p><h3>Detonate
         Expansion</h3><p>An @Pack[teriock.abilities]{ability} that <b>detonates</b> is one that executes again as an
-        @Identifier[core:aura-delivery]{aura} if it hits its initial target and does not
+        @Identifier[delivery:aura]{aura} if it hits its initial target and does not
         @Identifier[core:fizzles]{fizzle}.</p><aside class="notification info theme-dark"><p>The detonating
-        @Pack[teriock.abilities]{ability} now has the @Identifier[core:aura-delivery]{aura delivery} instead of whatever
-        it had before.</p></aside>
+        @Pack[teriock.abilities]{ability} now has the @Identifier[delivery:aura]{aura delivery} instead of whatever it
+        had before.</p></aside>
     type: rule
   - _id: elderSorcery0000
     _key: "!journal.pages!core000000000000.elderSorcery0000"
@@ -1229,29 +942,6 @@ pages:
         While most players will be playing individual characters and directing their actions, the game master will be
         deciding the actions' results and how the world responds.</p>
     type: rule
-  - _id: handDelivery0000
-    _key: "!journal.pages!core000000000000.handDelivery0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Hand Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/hand-delivery.webp
-      slug: hand-delivery
-    text:
-      content: >-
-        <p>Like with @Identifier[core:sight-delivery]{sight} and eyeballs, @Identifier[core:hand-delivery]{hand delivery
-        sourced abilities} don't require the user to physically have a dexterous humanoid hand with recognizable
-        fingers. Some creatures with claws, tentacles, or other appendages can use hand abilities without problem.
-        However, something of this nature is always required. Such @Pack[teriock.bodyParts]{body parts} have the
-        @Identifier[property:handy]{handy property}. If a creature that typically has @Identifier[body:hand]{literal
-        hands} has their arms @Identifier[ability:hack]{Hacked} or has their @Identifier[body:hand]{hands} cut off, then
-        they are unable to use @Identifier[core:hand-delivery]{hand delivered abilities}. It may be possible for them to
-        find other ways to use @Identifier[core:hand-delivery]{these abilities} in the future, but that's up to
-        @Identifier[core:game-master]{GM} discretion.</p><p>The range of @Identifier[core:hand-delivery]{hand delivery
-        sourced abilities} is the reach of the @Identifier[core:executor]{executor's} arm (or other appendage). This
-        depends in part on the creature's @Identifier[core:size]{size}, but is usually 5 feet.</p>
-    type: rule
   - _id: healing000000000
     _key: "!journal.pages!core000000000000.healing000000000"
     category: 6jXziMgNy9vbnbml
@@ -1264,10 +954,10 @@ pages:
         <p>Someone receiving <b>healing</b> may instantly spend a @Identifier[core:hit-points-and-mana-points]{hit die}
         to recover that many @Identifier[core:hit-points-and-mana-points]{HP} or may recover one
         @Identifier[damage:hack]{hack damage}. Healing may also typically be used for damage. If the target is capable
-        of taking healing for damage (such as if they're
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}), then they must roll their <i>largest</i>
-        hit die and take that much @Identifier[damage:holy]{holy damage}. This does not consume any of their hit dice.
-        If a creature that's @Identifier[condition:unconscious]{unconscious} receives healing, they are
+        of taking healing for damage (such as if they're @Wiki[Category:Undead creatures (page does not
+        exist)]{undead}), then they must roll their <i>largest</i> hit die and take that much
+        @Identifier[damage:holy]{holy damage}. This does not consume any of their hit dice. If a creature that's
+        @Identifier[condition:unconscious]{unconscious} receives healing, they are
         @Identifier[keyword:awaken]{awakened}.</p><p>@Identifier[core:damage]{Damage} that is healed more than 24 hours
         after it was dealt doesn't heal as fully as when it's fresh. All
         @Identifier[core:hit-points-and-mana-points]{HP} can still be restored, but visible scars remain. These scars
@@ -1288,8 +978,8 @@ pages:
         "Heightened" text. Abilities that don't have this text cannot be heightened. You can only heighten
         @Wiki[Category:Heightened abilities]{abilities} you are @Identifier[core:proficiency-bonus]{proficient} or
         @Identifier[core:fluency-bonus]{fluent} in and, even then, can only heighten up to the corresponding bonus. If
-        an @Identifier[core:attack-interaction]{attack ability} is heightened, it gets +1 to hit per level of
-        heightening. If a @Identifier[core:feat-interaction]{feat ability} is heightened, it gets +1 to the
+        an @Identifier[interaction:attack]{attack ability} is heightened, it gets +1 to hit per level of heightening. If
+        a @Identifier[interaction:feat]{feat ability} is heightened, it gets +1 to the
         @Identifier[core:difficulty-class]{DC} per level of heightening.</p>
     type: rule
   - _id: initiative000000
@@ -1417,42 +1107,7 @@ pages:
         intrinsic mechanical effects on its own. By default, a creature's INT is 0, but there are @Wiki[Category:INT
         setting abilities]{various abilities that set it to different values}.</p><table><caption>Abilities that affect
         INT </caption><tbody><tr><th>Value</th><th>Ability
-        </th></tr><tr><td>-3</td><td><ul><li>@Identifier[ability:stupid-intelligence]{Stupid
-        Intelligence}</li></ul></td></tr><tr><td>-2</td><td><ul><li>@Identifier[ability:dense-intelligence]{Dense
-        Intelligence}</li></ul></td></tr><tr><td>-1</td><td><ul><li>@Identifier[ability:low-intelligence]{Low
-        Intelligence}</li></ul></td></tr><tr><td>0</td><td><ul><li>@Identifier[ability:normal-intelligence]{Normal
-        Intelligence}</li></ul></td></tr><tr><td>+1</td><td><ul><li>@Identifier[ability:bright]{Bright}</li></ul></td></tr><tr><td>+2</td><td><ul><li>@Identifier[ability:brilliant]{Brilliant}</li></ul></td></tr><tr><td>+3</td><td><ul><li>@Identifier[ability:high-intelligence]{High
-        Intelligence}</li></ul></td></tr><tr><td>+4</td><td><ul><li>@Identifier[ability:very-high-intelligence]{Very
-        High
-        Intelligence}</li></ul></td></tr><tr><td>+5</td><td><ul><li>@Identifier[ability:extreme-intelligence]{Extreme
-        Intelligence}</li></ul></td></tr><tr><td>Proficiency</td><td><ul><li>@Identifier[ability:flame-disciplines]{Flame
-        Disciplines}</li><li>@Identifier[ability:life-disciplines]{Life
-        Disciplines}</li><li>@Identifier[ability:nature-disciplines]{Nature
-        Disciplines}</li><li>@Identifier[ability:necromancy-disciplines]{Necromancy
-        Disciplines}</li><li>@Identifier[ability:storm-disciplines]{Storm
-        Disciplines}</li></ul></td></tr><tr><td>Fluency</td><td><ul><li>@Identifier[ability:mind-lock]{Mind
-        Lock}</li></ul></td></tr></tbody></table>
-    type: rule
-  - _id: itemDelivery0000
-    _key: "!journal.pages!core000000000000.itemDelivery0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Item Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/item-delivery.webp
-      slug: item-delivery
-    text:
-      content: >-
-        <p><b>Item delivery</b> abilities are transmitted from the @Identifier[core:executor]{executor} to the
-        @Identifier[core:targets]{target} via one of the @Identifier[core:executor]{executor's} items. Some
-        @Identifier[core:item-delivery]{item delivery abilities} may only specify "item" as the source. Others may give
-        a more specific description such as "@UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}",
-        "@UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}", or
-        "@UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}". These are all considered to be delivered
-        with items and are just a shorthand for the type of item that can be used.</p><p>The
-        @Identifier[core:range]{range} of @Identifier[core:item-delivery]{item delivery abilities} is that of the
-        @Wiki[Category:Armaments]{item} that delivers it.</p>
+        </th></tr><tr><td>-3</td><td></td></tr><tr><td>-2</td><td></td></tr><tr><td>-1</td><td></td></tr><tr><td>0</td><td></td></tr><tr><td>+1</td><td></td></tr><tr><td>+2</td><td></td></tr><tr><td>+3</td><td></td></tr><tr><td>+4</td><td></td></tr><tr><td>+5</td><td></td></tr><tr><td>Proficiency</td><td></td></tr><tr><td>Fluency</td><td></td></tr></tbody></table>
     type: rule
   - _id: interactions0000
     _key: "!journal.pages!core000000000000.interactions0000"
@@ -1466,10 +1121,10 @@ pages:
         <p>Every @Pack[teriock.abilities]{ability} in <a target="_blank" rel="nofollow noreferrer noopener"
         class="external text" href="https://www.teriock.com/">Teriock Tabletop</a> is mediated by one of four
         <b>interactions</b>. There are also several responses that may come into
-        play.</p><h2>Interactions</h2><h3>Attack Interaction</h3><p>@Embed[core:attack-interaction description
-        inline]</p><h3>Block Interaction</h3><p>@Embed[core:block-interaction description inline]</p><h3>Feat
-        Interaction</h3><p>@Embed[core:feat-interaction description inline]</p><h3>Manifest
-        Interaction</h3><p>@Embed[core:manifest-interaction description
+        play.</p><h2>Interactions</h2><h3>Attack Interaction</h3><p>@Embed[interaction:attack description
+        inline]</p><h3>Block Interaction</h3><p>@Embed[interaction:block description inline]</p><h3>Feat
+        Interaction</h3><p>@Embed[interaction:feat description inline]</p><h3>Manifest
+        Interaction</h3><p>@Embed[interaction:manifest description
         inline]</p><h2>Responses</h2><h3>Resistances</h3><p>Some @Pack[teriock.abilities]{abilities} grant resistances
         to certain effects. Rather than being "absolute" like in live action <a target="_blank" rel="nofollow noreferrer
         noopener" class="external text" href="https://www.fanwar.com/">FanWar</a>, resistances in <a target="_blank"
@@ -1667,29 +1322,6 @@ pages:
         ([[/roll 1d10]]) / +6 MP ([[/roll 1d10]]) </td><td>+5 HP ([[/roll 1d8]]) / +7 MP ([[/roll 1d12]])
         </td></tr></tbody></table>
     type: rule
-  - _id: itemTarget000000
-    _key: "!journal.pages!core000000000000.itemTarget000000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Item Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/item-target.webp
-      slug: item-target
-    text:
-      content: >-
-        <p>@Identifier[core:item-target]{Attacks that target items} need different
-        @Identifier[core:attack-interaction]{hit rolls} depending on the @Pack[teriock.equipment]{type of
-        item}.</p><ul><li>Wielded items (such as @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} or
-        @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}): @Identifier[core:armor-class]{AC} + 3 -
-        @Identifier[core:block-interaction]{BV}</li><li>Large worn items (such as
-        @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} or @Identifier[equipment:cloak]{cloaks}):
-        @Identifier[core:armor-class]{AC}</li><li>@Identifier[property:small]{Small}
-        @Identifier[property:searchable]{searchable items} (such as rings or amulets): @Identifier[core:armor-class]{AC}
-        + 6</li></ul><p>If an @Identifier[core:item-target]{ability that targets an item} is successfully
-        @Identifier[core:block-interaction]{blocked}, it automatically hits the item that
-        @Identifier[core:block-interaction]{blocked} it.</p>
-    type: rule
   - _id: materialComponen
     _key: "!journal.pages!core000000000000.materialComponen"
     flags:
@@ -1706,22 +1338,6 @@ pages:
         @Identifier[core:material-components]{ability's} description. Material components are consumed by the ability
         unless otherwise noted.</p>
     type: rule
-  - _id: limbTarget000000
-    _key: "!journal.pages!core000000000000.limbTarget000000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Limb Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/limb-target.webp
-      slug: limb-target
-    text:
-      content: >-
-        <p>Rather than hitting an entire creature, some @Pack[teriock.abilities]{abilities} will say that they only hit
-        <b>arms</b>, <b>legs</b>, or <b>limbs</b>. If @Identifier[core:limb-target]{these abilities} are
-        @Identifier[core:attack-interaction]{attacks}, then they are slightly harder to land a hit with than ones that
-        can hit a creature anywhere. They require hitting that creature's @Identifier[core:armor-class]{AC} + 2.</p>
-    type: rule
   - _id: maneuvers0000000
     _key: "!journal.pages!core000000000000.maneuvers0000000"
     category: r4tTcH7lBCwTvDHQ
@@ -1734,10 +1350,10 @@ pages:
         <p>Everything a creature does in combat turn is codified in terms of
         <b>@Identifier[core:abilities]{abilities}</b>. Each @Identifier[core:abilities]{ability}, in turn, has one of
         four possible <b>maneuvers</b> that determine when it can be used.</p><h2>Active
-        Maneuvers</h2><p>@Embed[core:active-maneuvers description inline]</p><h2>Reactive
-        Maneuvers</h2><p>@Embed[core:reactive-maneuvers description inline]</p><h2>Passive
-        Maneuvers</h2><p>@Embed[core:passive-maneuvers description inline]</p><h2>Slow
-        Maneuvers</h2><p>@Embed[core:slow-maneuvers description inline]</p>
+        Maneuvers</h2><p>@Embed[maneuver:active description inline]</p><h2>Reactive
+        Maneuvers</h2><p>@Embed[maneuver:reactive description inline]</p><h2>Passive
+        Maneuvers</h2><p>@Embed[maneuver:passive description inline]</p><h2>Slow Maneuvers</h2><p>@Embed[maneuver:slow
+        description inline]</p>
     type: rule
   - _id: minions000000000
     _key: "!journal.pages!core000000000000.minions000000000"
@@ -1753,31 +1369,6 @@ pages:
         "@Wiki[Category:Control effects]{control}". Minions share their turn with their commander and take no actions
         unless directed to do so (such as with @Identifier[ability:basic-command]{Basic Command}). The start and end of
         a minion's turn is considered to happen simultaneously with their commander's.</p>
-    type: rule
-  - _id: missileDelivery0
-    _key: "!journal.pages!core000000000000.missileDelivery0"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Missile Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/missile-delivery.webp
-      slug: missile-delivery
-    text:
-      content: >-
-        <p>@Pack[teriock.abilities]{Abilities} with the <b>missile</b> source are those that would have spell stones in
-        live action <a target="_blank" rel="nofollow noreferrer noopener" class="external text"
-        href="https://www.fanwar.com/">FanWar</a>. These are most often @Identifier[core:attack-interaction]{attacks},
-        but do not have any physical @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} or other
-        @Wiki[Category:Armaments]{item} that mediates them. Instead, these @Pack[teriock.abilities]{abilities} may
-        correspond to a @Identifier[ability:fire-ball]{ball of fire}, a @Identifier[ability:lightning-ray]{bolt of
-        lightning}, a @Identifier[ability:wind-shuriken]{gust of wind}, or some other phenomenon. Missile
-        @Identifier[core:attack-interaction]{attacks} have a @Identifier[core:boons-and-banes]{bane} against a target if
-        their @Identifier[core:executor]{executor} is within that target's @Identifier[core:size]{reach}. Missile
-        sourced @Pack[teriock.abilities]{abilities} also require that the creature executing them have an open
-        hand.</p><aside class="notification info theme-dark"><p>A creature with @Identifier[ability:staff-touch]{Staff
-        Touch} wielding a @Identifier[property:magelore]{magelore item} in their hand, counts as having that hand
-        open.</p></aside>
     type: rule
   - _id: longRest00000000
     _key: "!journal.pages!core000000000000.longRest00000000"
@@ -1802,23 +1393,6 @@ pages:
         @Identifier[core:hit-points-and-mana-points]{MP}. The creature also regains all spent
         @Identifier[core:hit-points-and-mana-points]{hit dice and mana dice}.</p>
     type: rule
-  - _id: manifestInteract
-    _key: "!journal.pages!core000000000000.manifestInteract"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Manifest Interaction
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/manifest-interaction.webp
-      slug: manifest-interaction
-    text:
-      content: >-
-        <p>The final interaction is the <b>manifest Interaction</b>. It's by far the simplest and is used whenever an
-        effect "just happens". There's no built in way to deal with a manifest, only responses like
-        @Identifier[keyword:resistance]{resistances} and @Identifier[keyword:immunity]{immunities}.</p><p><img
-        class="interaction-routine"
-        src="systems/teriock/src/assets/interaction-routines/complete-manifest-interaction.svg"></p>
-    type: rule
   - _id: multipleAttacks0
     _key: "!journal.pages!core000000000000.multipleAttacks0"
     category: 1dKVnGSJSxr3TFic
@@ -1828,29 +1402,15 @@ pages:
       slug: multiple-attacks
     text:
       content: >-
-        <p>The first @Identifier[core:attack-interaction]{attack} you make in a given @Identifier[core:turns]{turn} has
-        no penalty to hit. Each subsequent @Identifier[core:attack-interaction]{attack} you make accrues some cumulative
+        <p>The first @Identifier[interaction:attack]{attack} you make in a given @Identifier[core:turns]{turn} has no
+        penalty to hit. Each subsequent @Identifier[interaction:attack]{attack} you make accrues some cumulative
         <b>attack penalty</b> (AP) which will apply to future attacks made in the same @Identifier[core:turns]{turn}.
         The value of the penalty that's added is the AP of the @Pack[teriock.equipment]{equipment} or
-        @Pack[teriock.bodyParts]{body part} you @Identifier[core:attack-interaction]{attack} with. Unless otherwise
-        noted, an @Identifier[core:attack-interaction]{attack} has an AP of -3. This is the AP for
-        @Identifier[core:missile-delivery]{missile attacks} as well as any other
-        @Identifier[core:attack-interaction]{attack} where an -3 isn't stated. Your attack penalty resets to 0 at the
-        end of each @Identifier[core:turns]{turn} (not just your own).</p>
-    type: rule
-  - _id: otherTarget00000
-    _key: "!journal.pages!core000000000000.otherTarget00000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Other Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/other-target.webp
-      slug: other-target
-    text:
-      content: >-
-        <p>Some @Pack[teriock.abilities]{ability} targets don't fit nearly into one of the predefined categories. In
-        these cases, the @Pack[teriock.abilities]{ability's} target will just say "<b>other</b>".</p>
+        @Pack[teriock.bodyParts]{body part} you @Identifier[interaction:attack]{attack} with. Unless otherwise noted, an
+        @Identifier[interaction:attack]{attack} has an AP of -3. This is the AP for
+        @Identifier[delivery:missile]{missile attacks} as well as any other @Identifier[interaction:attack]{attack}
+        where an -3 isn't stated. Your attack penalty resets to 0 at the end of each @Identifier[core:turns]{turn} (not
+        just your own).</p>
     type: rule
   - _id: movementSpeed000
     _key: "!journal.pages!core000000000000.movementSpeed000"
@@ -1911,11 +1471,7 @@ pages:
         <p>A creature's movement (abbreviated as <b>MOV</b>) is a measure of how quickly it can move. By default, a
         creature's MOV is 0, but there are @Wiki[Category:MOV setting abilities]{various abilities that set it to
         different values}.</p><table><caption>Abilities that affect MOV </caption><tbody><tr><th>Value</th><th>Ability
-        </th></tr><tr><td>-3</td><td><ul><li>@Identifier[ability:stationary]{Stationary}</li></ul></td></tr><tr><td>-2</td><td><ul><li>@Identifier[ability:very-slow]{Very
-        Slow}</li></ul></td></tr><tr><td>-1</td><td><ul><li>@Identifier[ability:slow]{Slow}</li></ul></td></tr><tr><td>0</td><td><ul><li>@Identifier[ability:normal-movement]{Normal
-        Movement}</li></ul></td></tr><tr><td>+1</td><td><ul><li>@Identifier[ability:fast]{Fast}</li></ul></td></tr><tr><td>+2</td><td><ul><li>@Identifier[ability:swift]{Swift}</li></ul></td></tr><tr><td>+3</td><td><ul><li>@Identifier[ability:speed]{Speed}</li></ul></td></tr><tr><td>+4</td><td><ul><li>@Identifier[ability:super-speed]{Super
-        Speed}</li></ul></td></tr><tr><td>+5</td><td><ul><li>@Identifier[ability:supersonic-speed]{Supersonic
-        Speed}</li></ul></td></tr><tr><td>Proficiency</td><td><ul><li>@Identifier[ability:acrobatics]{Acrobatics}</li><li>@Identifier[ability:reflexes]{Reflexes}</li></ul></td></tr><tr><td>Fluency</td><td><ul><li>@Identifier[ability:escape]{Escape}</li></ul></td></tr></tbody></table><h4>Movement
+        </th></tr><tr><td>-3</td><td></td></tr><tr><td>-2</td><td></td></tr><tr><td>-1</td><td></td></tr><tr><td>0</td><td></td></tr><tr><td>+1</td><td></td></tr><tr><td>+2</td><td></td></tr><tr><td>+3</td><td></td></tr><tr><td>+4</td><td></td></tr><tr><td>+5</td><td></td></tr><tr><td>Proficiency</td><td></td></tr><tr><td>Fluency</td><td></td></tr></tbody></table><h4>Movement
         Speed</h4><p>A creature's <b>base movement speed</b> determines the maximum amount they can
         @Identifier[ability:move]{Move} in a single action under normal conditions. It is determined by the creature's
         MOV attribute and is equal to 30 + (10 × MOV) in feet per action. A creature's base movement speed alone does
@@ -1965,37 +1521,7 @@ pages:
         around them. By default, a creature's PER is 0, but there are @Wiki[Category:PER setting abilities]{various
         abilities that set it to different values}.</p><table><caption>Abilities that affect PER
         </caption><tbody><tr><th>Value</th><th>Ability
-        </th></tr><tr><td>-3</td><td><ul><li>@Identifier[ability:oblivious]{Oblivious}</li></ul></td></tr><tr><td>-2</td><td><ul><li>@Identifier[ability:unobservant]{Unobservant}</li></ul></td></tr><tr><td>-1</td><td><ul><li>@Identifier[ability:poor-perception]{Poor
-        Perception}</li></ul></td></tr><tr><td>0</td><td><ul><li>@Identifier[ability:normal-perception]{Normal
-        Perception}</li></ul></td></tr><tr><td>+1</td><td><ul><li>@Identifier[ability:berserker-tracking]{Berserker
-        Tracking}</li><li>@Identifier[ability:blind-fighting]{Blind
-        Fighting}</li><li>@Identifier[ability:observant]{Observant}</li><li>@Identifier[ability:track]{Track}</li></ul></td></tr><tr><td>+2</td><td><ul><li>@Identifier[ability:advanced-hearing]{Advanced
-        Hearing}</li><li>@Identifier[ability:advanced-smell]{Advanced Smell}</li><li>@Identifier[ability:cat-sense]{Cat
-        Sense}</li><li>@Identifier[ability:keen-eye]{Keen
-        Eye}</li><li>@Identifier[ability:scouting]{Scouting}</li><li>@Identifier[ability:sonar]{Sonar}</li></ul></td></tr><tr><td>+3</td><td><ul><li>@Identifier[ability:farsight]{Farsight}</li><li>@Identifier[ability:warded-scouting]{Warded
-        Scouting}</li></ul></td></tr><tr><td>+4</td><td><ul><li>@Identifier[ability:extraordinary-perception]{Extraordinary
-        Perception}</li><li>@Identifier[ability:true-sight]{True
-        Sight}</li></ul></td></tr><tr><td>+5</td><td><ul><li>@Identifier[ability:dragon-sight]{Dragon
-        Sight}</li><li>@Identifier[ability:supernatural-perception]{Supernatural
-        Perception}</li></ul></td></tr><tr><td>Proficiency</td><td><ul><li>@Identifier[ability:alert]{Alert}</li><li>@Identifier[ability:scouting]{Scouting}</li><li>@Identifier[ability:warded-scouting]{Warded
-        Scouting}</li></ul></td></tr><tr><td>Fluency</td><td><ul><li>@Identifier[ability:hyperaware]{Hyperaware}</li></ul></td></tr></tbody></table>
-    type: rule
-  - _id: passiveManeuvers
-    _key: "!journal.pages!core000000000000.passiveManeuvers"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Passive Maneuvers
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/passive-maneuvers.webp
-      slug: passive-maneuvers
-    text:
-      content: >-
-        <p><b>Passive maneuvers</b> act in the background and don't require any decision to use.
-        @Identifier[core:passive-maneuvers]{passive abilities} will always have a <b>duration</b> listed that tell you
-        when they are and aren't in effect.</p><aside class="notification warning
-        theme-dark"><p>@Identifier[core:passive-maneuvers]{Passive abilities} are in effect whether you like them or
-        not. You can not simply choose to not use them.</p></aside>
+        </th></tr><tr><td>-3</td><td></td></tr><tr><td>-2</td><td></td></tr><tr><td>-1</td><td></td></tr><tr><td>0</td><td></td></tr><tr><td>+1</td><td></td></tr><tr><td>+2</td><td></td></tr><tr><td>+3</td><td></td></tr><tr><td>+4</td><td></td></tr><tr><td>+5</td><td></td></tr><tr><td>Proficiency</td><td></td></tr><tr><td>Fluency</td><td></td></tr></tbody></table>
     type: rule
   - _id: permanentDeath00
     _key: "!journal.pages!core000000000000.permanentDeath00"
@@ -2264,57 +1790,32 @@ pages:
     text:
       content: >-
         <h2>Armament Range</h2><p>An armament with a range can hit @Identifier[core:targets]{targets} at a distance when
-        used in a <b>ranged</b> @Identifier[core:attack-interaction]{attack}. Armaments that can do this have a range in
+        used in a <b>ranged</b> @Identifier[interaction:attack]{attack}. Armaments that can do this have a range in
         parentheses after specifying if it requires @Identifier[property:ammunition]{ammunition} or if is
         @Identifier[property:thrown]{thrown}. The range lists two numbers. The first is the item's normal range in feet,
         and the second indicates the item's long range. When attacking a @Identifier[core:targets]{target} beyond normal
-        range, you have a @Identifier[core:boons-and-banes]{bane} on the @Identifier[core:attack-interaction]{attack
-        roll}. You can't attack a @Identifier[core:targets]{target} beyond the item's long range. In some cases, the
+        range, you have a @Identifier[core:boons-and-banes]{bane} on the @Identifier[interaction:attack]{attack roll}.
+        You can't attack a @Identifier[core:targets]{target} beyond the item's long range. In some cases, the
         @Identifier[core:game-master]{GM} may allow a character to throw something that doesn't have a specified range.
         The long and short ranges are up to the @Identifier[core:game-master]{GM} but are 10 / 20 ft by
         default.</p><p>Armaments can also have a <b>reach</b>. This means they can be used to make
-        @Identifier[keyword:melee]{melee} @Identifier[core:attack-interaction]{attack} at creatures that are within
-        their @Identifier[keyword:using]{user's} @Identifier[core:size]{reach} plus the specified reach value. Most
-        armaments with a reach have a reach of 0, but some long
+        @Identifier[keyword:melee]{melee} @Identifier[interaction:attack]{attack} at creatures that are within their
+        @Identifier[keyword:using]{user's} @Identifier[core:size]{reach} plus the specified reach value. Most armaments
+        with a reach have a reach of 0, but some long
         @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} have a greater reach. An armament with no
         reach can't typically be used to make @Identifier[keyword:melee]{melee}
-        @Identifier[core:attack-interaction]{attacks}, but a @Identifier[core:game-master]{GM} may allow it on occasion
-        at their discretion.</p><h2>Ability Range</h2><p>Each @Pack[teriock.abilities]{ability} has some <b>range</b>
-        over which it can be used. If it is a @Identifier[core:missile-delivery]{missile},
-        @Identifier[core:sight-delivery]{sight}, or @Wiki[Category:Area of effect abilities]{area of effect ability},
-        then the range is specified by the @Wiki[Category:Ranged abilities]{ability} itself. For
-        @Identifier[core:item-delivery]{item delivery abilities}, the range is determined by the
-        @Wiki[Category:Armaments]{armament} that is being used. For a @Identifier[keyword:melee]{melee} attack, it's the
-        @Wiki[Category:Armaments]{armament's} @Identifier[core:armament-range]{reach} plus your
-        @Identifier[core:size]{reach}. This includes @Identifier[core:hand-delivery]{hand} and
-        @Identifier[core:bite-delivery]{bite delivery abilities}. For a @Identifier[keyword:ranged]{ranged} attack, it's
-        the @Wiki[Category:Armaments]{armament's} @Identifier[core:armament-range]{long or short range}. Some armaments
-        such as @Identifier[equipment:spear]{spears} may be used in both cases.</p>
-    type: rule
-  - _id: reactiveManeuver
-    _key: "!journal.pages!core000000000000.reactiveManeuver"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Reactive Maneuvers
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/reactive-maneuvers.webp
-      slug: reactive-maneuvers
-    text:
-      content: >-
-        <p><b>Reactive maneuvers</b> can only be done in response to some event that <b>triggers</b> them. Every
-        reactive maneuver will specify what its <b>triggering conditions</b> are. These could be
-        @Identifier[ability:tumble]{taking damage}, @Identifier[ability:resolve-conflict]{hearing another creature
-        speak}, @Identifier[ability:opportunity-attack]{another creature moving away from you}, or anything else. Each
-        creature has <i>only one</i> @Identifier[core:reactive-maneuvers]{reaction} per turn. However, some
-        @Identifier[core:reactive-maneuvers]{reactive abilities} are @Identifier[core:reactive-maneuvers]{free
-        reactions}. These have no limit on the number of times they can be used, so long as their triggering condition
-        is met every time.</p><p>The order of reactive maneuver resolution is determined by a "last in, first out"
-        stack. So if so if a creature casts @Identifier[ability:fire-ball]{Fire Ball}, and another casts
-        @Identifier[ability:dispel-magic]{Dispel Magic}, and the creature that first cast
-        @Identifier[ability:fire-ball]{Fire Ball} casts @Identifier[ability:dispel-magic]{Dispel Magic} on the first
-        dispel, then the @Identifier[ability:fire-ball]{Fire Ball} resolves. A given creature can only use a given
-        @Identifier[core:reactive-maneuvers]{reactive ability} once within a given stack.</p>
+        @Identifier[interaction:attack]{attacks}, but a @Identifier[core:game-master]{GM} may allow it on occasion at
+        their discretion.</p><h2>Ability Range</h2><p>Each @Pack[teriock.abilities]{ability} has some <b>range</b> over
+        which it can be used. If it is a @Identifier[delivery:missile]{missile}, @Identifier[delivery:sight]{sight}, or
+        @Wiki[Category:Area of effect abilities]{area of effect ability}, then the range is specified by the
+        @Wiki[Category:Ranged abilities]{ability} itself. For @Identifier[delivery:item]{item delivery abilities}, the
+        range is determined by the @Wiki[Category:Armaments]{armament} that is being used. For a
+        @Identifier[keyword:melee]{melee} attack, it's the @Wiki[Category:Armaments]{armament's}
+        @Identifier[core:armament-range]{reach} plus your @Identifier[core:size]{reach}. This includes
+        @Identifier[delivery:hand]{hand} and @Identifier[delivery:bite]{bite delivery abilities}. For a
+        @Identifier[keyword:ranged]{ranged} attack, it's the @Wiki[Category:Armaments]{armament's}
+        @Identifier[core:armament-range]{long or short range}. Some armaments such as
+        @Identifier[equipment:spear]{spears} may be used in both cases.</p>
     type: rule
   - _id: rounds0000000000
     _key: "!journal.pages!core000000000000.rounds0000000000"
@@ -2348,35 +1849,6 @@ pages:
         @Identifier[condition:unconscious]{unconscious} receives revitalizing, they are
         @Identifier[keyword:awaken]{awakened}.</p>
     type: rule
-  - _id: selfDelivery0000
-    _key: "!journal.pages!core000000000000.selfDelivery0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Self Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/self-delivery.webp
-      slug: self-delivery
-    text:
-      content: >-
-        <p><b>Self</b> sourced @Pack[teriock.abilities]{abilities} are the simplest ones. They have no special means of
-        transmission, but simply come from the @Identifier[core:executor]{executor}. This is sometimes used as a
-        catch-all for @Pack[teriock.abilities]{abilities} that don't fit with any other source.</p>
-    type: rule
-  - _id: selfTarget000000
-    _key: "!journal.pages!core000000000000.selfTarget000000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Self Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/self-target.webp
-      slug: self-target
-    text:
-      content: >-
-        <p><b>Self</b> targeted @Identifier[core:abilities]{abilities} affect @Identifier[core:executor]{the creature
-        that executes them}. They typically do not have a @Identifier[core:range]{range} specified.</p>
-    type: rule
   - _id: shatterCost00000
     _key: "!journal.pages!core000000000000.shatterCost00000"
     flags:
@@ -2389,7 +1861,7 @@ pages:
     text:
       content: >-
         <p>@Identifier[core:shatter-cost]{Abilities with the shatter cost} are always delivered with some sort of
-        @Identifier[core:item-delivery]{item}. As a cost of using the @Identifier[core:shatter-cost]{ability}, the
+        @Identifier[delivery:item]{item}. As a cost of using the @Identifier[core:shatter-cost]{ability}, the
         @Pack[teriock.equipment]{item} is @Identifier[property:shattered]{shattered}. If the item cannot be
         @Identifier[property:shattered]{shattered}, the @Identifier[core:shatter-cost]{ability} can still be used. The
         @Pack[teriock.equipment]{item} must not already be @Identifier[property:shattered]{shattered}.</p>
@@ -2410,34 +1882,13 @@ pages:
         SNK is determined by its @Identifier[core:size]{size}, but there are @Wiki[Category:SNK setting
         abilities]{various abilities that set it to different values}.</p><table><caption>Abilities that affect SNK
         </caption><tbody><tr><th>Value</th><th>Ability
-        </th></tr><tr><td>-3</td><td><ul><li>@Identifier[ability:lumbering]{Lumbering}</li></ul></td></tr><tr><td>-2</td><td><ul><li>@Identifier[ability:bumbling]{Bumbling}</li></ul></td></tr><tr><td>-1</td><td><ul><li>@Identifier[ability:clumsy]{Clumsy}</li></ul></td></tr><tr><td>0</td><td><ul><li>@Identifier[ability:normal-sneak]{Normal
-        Sneak}</li></ul></td></tr><tr><td>+1</td><td><ul><li>@Identifier[ability:hitman]{Hitman}</li><li>@Identifier[ability:sneaky]{Sneaky}</li></ul></td></tr><tr><td>+2</td><td><ul><li>@Identifier[ability:furtive]{Furtive}</li><li>@Identifier[ability:hide]{Hide}</li></ul></td></tr><tr><td>+3</td><td><ul><li>@Identifier[ability:stealth]{Stealth}</li><li>@Identifier[ability:stealthy]{Stealthy}</li></ul></td></tr><tr><td>+4</td><td><ul><li>@Identifier[ability:elusive]{Elusive}</li></ul></td></tr><tr><td>+5</td><td><ul><li>@Identifier[ability:ghostlike]{Ghostlike}</li></ul></td></tr><tr><td>Proficiency</td><td><ul><li>@Identifier[ability:hide]{Hide}</li></ul></td></tr><tr><td>Fluency</td><td><ul><li>@Identifier[ability:stealth]{Stealth}</li></ul></td></tr></tbody></table><h4>SNK
+        </th></tr><tr><td>-3</td><td></td></tr><tr><td>-2</td><td></td></tr><tr><td>-1</td><td></td></tr><tr><td>0</td><td></td></tr><tr><td>+1</td><td></td></tr><tr><td>+2</td><td></td></tr><tr><td>+3</td><td></td></tr><tr><td>+4</td><td></td></tr><tr><td>+5</td><td></td></tr><tr><td>Proficiency</td><td></td></tr><tr><td>Fluency</td><td></td></tr></tbody></table><h4>SNK
         by SIZE</h4><p>If there's no @Wiki[Category:SNK setting abilities]{ability} that sets a creature's SNK, it is
         determined by its @Identifier[core:size]{size} as
         follows.</p><table><tbody><tr><th>@Identifier[core:size]{Size}</th><th>SNK </th></tr><tr><td>20+</td><td>-4
         </td></tr><tr><td>10 - 19</td><td>-3 </td></tr><tr><td>6 - 9</td><td>-2 </td></tr><tr><td>4 - 5</td><td>-1
         </td></tr><tr><td>3</td><td>0 </td></tr><tr><td>2</td><td>+1 </td></tr><tr><td>1</td><td>+2
         </td></tr><tr><td>½</td><td>+3 </td></tr><tr><td>¼</td><td>+4 </td></tr></tbody></table>
-    type: rule
-  - _id: sightDelivery000
-    _key: "!journal.pages!core000000000000.sightDelivery000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Sight Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/sight-delivery.webp
-      slug: sight-delivery
-    text:
-      content: >-
-        <p>Abilities sourced by <b>sight</b> do <i>not</i> require the user to literally see the target with their
-        eyeballs. While that's still necessary in most cases, some creatures may have some sort of
-        "@Wiki[Category:Sensory effects]{blindsight}" that allows them to "see" other creatures even when there's no
-        light in the environment. Nevertheless, these abilities always require that the user have some sort of direct
-        "visibility" of the target akin to seeing them directly. Regardless of how exactly the user sees the target,
-        sight abilities can be used over some range that <i>may not</i> actually be as far as the user can see. For
-        instance, @Identifier[ability:duel]{Duel} operates by sight, but has a range of 30 feet even though the user may
-        see the target from much further away.</p>
     type: rule
   - _id: shortRest0000000
     _key: "!journal.pages!core000000000000.shortRest0000000"
@@ -2467,8 +1918,8 @@ pages:
     text:
       content: >-
         <p>A creature's size affects how @Identifier[core:sneak]{sneaky} it is, how much it weighs, how far it can reach
-        with its @Identifier[core:attack-interaction]{attacks}, and how much space it takes up on the battlefield. The
-        space it takes up is as follows.</p><table><tbody><tr><th>Size</th><th>Size Category</th><th>Space Taken
+        with its @Identifier[interaction:attack]{attacks}, and how much space it takes up on the battlefield. The space
+        it takes up is as follows.</p><table><tbody><tr><th>Size</th><th>Size Category</th><th>Space Taken
         Up</th><th>Reach </th></tr><tr><td>0 - ½</td><td>Tiny</td><td>2.5 × 2.5 feet</td><td>5 feet </td></tr><tr><td>1
         - 2</td><td>Small</td><td>5 × 5 feet</td><td>5 feet </td></tr><tr><td>3 - 4</td><td>Medium</td><td>5 × 5
         feet</td><td>5 feet </td></tr><tr><td>5 - 9</td><td>Large</td><td>10 × 10 feet</td><td>10 feet
@@ -2503,24 +1954,6 @@ pages:
         </td></tr><tr><td>27</td><td>25672 lb.</td><td>27000 lb.</td><td>28373 lb. </td></tr><tr><td>28</td><td>28373
         lb.</td><td>29791 lb.</td><td>31256 lb. </td></tr><tr><td>29</td><td>31256 lb.</td><td>32768 lb.</td><td>34328
         lb. </td></tr><tr><td>30</td><td>34328 lb.</td><td>35937 lb.</td><td>37595 lb. </td></tr></tbody></table>
-    type: rule
-  - _id: slowManeuvers000
-    _key: "!journal.pages!core000000000000.slowManeuvers000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Slow Maneuvers
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/slow-maneuvers.webp
-      slug: slow-maneuvers
-    text:
-      content: >-
-        <p><b>Slow maneuvers</b> are those that take longer than a single turn to execute. Some may be on the scale of a
-        @Identifier[core:short-rest]{short} or @Identifier[core:long-rest]{long rest}, in which case they cannot be used
-        in combat. Other @Identifier[core:slow-maneuvers]{slow abilities}, such as most @Wiki[Category:Ritual delivery
-        abilities]{rituals}, have a more precise <b>execution time</b> (or <b>casting time</b>) specified in seconds,
-        minutes, hours, or some other defined unit of time. These can be done during combat so long as a round doesn't
-        pass without the creature executing them using @Identifier[ability:sustain]{Sustain} at least once.</p>
     type: rule
   - _id: standardAbilitie
     _key: "!journal.pages!core000000000000.standardAbilitie"
@@ -2610,26 +2043,10 @@ pages:
         objects. By default, a creature's STR is 0, but there are @Wiki[Category:STR setting abilities]{various
         abilities that set it to different values}.</p><table><caption>Abilities that affect STR
         </caption><tbody><tr><th>Value</th><th>Ability
-        </th></tr><tr><td>-3</td><td><ul><li>@Identifier[ability:no-strength]{No
-        Strength}</li></ul></td></tr><tr><td>-2</td><td><ul><li>@Identifier[ability:tiny-strength]{Tiny
-        Strength}</li></ul></td></tr><tr><td>-1</td><td><ul><li>@Identifier[ability:low-strength]{Low
-        Strength}</li></ul></td></tr><tr><td>0</td><td><ul><li>@Identifier[ability:normal-strength]{Normal
-        Strength}</li></ul></td></tr><tr><td>+1</td><td><ul><li>@Identifier[ability:beastly-carrying-capacity]{Beastly
-        Carrying Capacity}</li><li>@Identifier[ability:beastly-strength]{Beastly
-        Strength}</li></ul></td></tr><tr><td>+2</td><td><ul><li>@Identifier[ability:improved-carrying-capacity]{Improved
-        Carrying Capacity}</li><li>@Identifier[ability:improved-strength]{Improved
-        Strength}</li></ul></td></tr><tr><td>+3</td><td><ul><li>@Identifier[ability:giant-carrying-capacity]{Giant
-        Carrying Capacity}</li><li>@Identifier[ability:giant-strength]{Giant
-        Strength}</li></ul></td></tr><tr><td>+4</td><td><ul><li>@Identifier[ability:supernatural-carrying-capacity]{Supernatural
-        Carrying Capacity}</li><li>@Identifier[ability:supernatural-strength]{Supernatural
-        Strength}</li></ul></td></tr><tr><td>+5</td><td><ul><li>@Identifier[ability:monstrous-carrying-capacity]{Monstrous
-        Carrying Capacity}</li><li>@Identifier[ability:monstrous-strength]{Monstrous
-        Strength}</li></ul></td></tr><tr><td>Proficiency</td><td><ul><li>@Identifier[ability:military-and-battle-training]{Military
-        and Battle
-        Training}</li></ul></td></tr><tr><td>Fluency</td><td><ul><li>@Identifier[ability:warrior-stance]{Warrior
-        Stance}</li></ul></td></tr></tbody></table><h4>Carrying Capacity</h4><p>How much a creature can lift and carry
-        is determined by its STR and @Identifier[core:size]{size}.</p><table><caption>Carrying Capacity Under Size 5
-        </caption><tbody><tr><th>Amount in Pounds</th><th>Effect Upon Hitting Threshold </th></tr><tr><td>65 + (20 ×
+        </th></tr><tr><td>-3</td><td></td></tr><tr><td>-2</td><td></td></tr><tr><td>-1</td><td></td></tr><tr><td>0</td><td></td></tr><tr><td>+1</td><td></td></tr><tr><td>+2</td><td></td></tr><tr><td>+3</td><td></td></tr><tr><td>+4</td><td></td></tr><tr><td>+5</td><td></td></tr><tr><td>Proficiency</td><td></td></tr><tr><td>Fluency</td><td></td></tr></tbody></table><h4>Carrying
+        Capacity</h4><p>How much a creature can lift and carry is determined by its STR and
+        @Identifier[core:size]{size}.</p><table><caption>Carrying Capacity Under Size 5 </caption><tbody><tr><th>Amount
+        in Pounds</th><th>Effect Upon Hitting Threshold </th></tr><tr><td>65 + (20 ×
         STR)</td><td>@Identifier[condition:encumbered]{Lightly Encumbered} </td></tr><tr><td>130 + (40 ×
         STR)</td><td>@Identifier[condition:encumbered]{Heavily Encumbered} </td></tr><tr><td>195 + (60 ×
         STR)</td><td>Cannot carry anything more </td></tr></tbody></table><table><caption>Carrying Capacity of Size 5
@@ -2705,120 +2122,60 @@ pages:
     text:
       content: >-
         <p>A <b>style bonus</b> (SB) is a +@Identifier[core:proficiency-bonus]{P} bonus to hit that
-        @Identifier[core:attack-interaction]{attacks} can gain when done in a certain way. Many
+        @Identifier[interaction:attack]{attacks} can gain when done in a certain way. Many
         @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} have criteria in which they get SB. You can
-        also get SB by using @Identifier[ability:aim]{Aim}. If an @Identifier[core:attack-interaction]{attack} would
-        have SB from multiple sources, it still only gets a +@Identifier[core:proficiency-bonus]{P} bonus to hit.
-        However, SB stacks with other bonuses, such as those granted by @Identifier[core:proficiency-bonus]{proficiency}
-        or @Identifier[keyword:armor-voiding]{AV0}.</p><table><tbody><tr><th>Style </th><th>When it grants SB
-        </th><th>What gets it </th></tr><tr><td>@Identifier[style:blunt-force]{Blunt Force}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with with a @Wiki[Category:Knockout
-        effects]{knockout effect}.</p></td><td><div>@Identifier[equipment:battle-staff]{Battle Staff},
-        @Identifier[equipment:rod]{Rod}, @Identifier[equipment:short-staff]{Short
-        Staff}</div></td></tr><tr><td>@Identifier[style:charging]{Charging}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a creature you moved at least 5 feet towards
-        this @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[body:bump]{Bump},
-        @Identifier[body:colossal-horn]{Colossal Horn}, @Identifier[body:goring-horn]{Goring Horn},
-        @Identifier[body:horn]{Horn}, @Identifier[body:piercing-horn]{Piercing Horn},
-        @Identifier[body:stabbing-horn]{Stabbing Horn}</div></td></tr><tr><td>@Identifier[style:gladiator]{Gladiator}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a @Identifier[condition:prone]{prone},
+        also get SB by using @Identifier[ability:aim]{Aim}. If an @Identifier[interaction:attack]{attack} would have SB
+        from multiple sources, it still only gets a +@Identifier[core:proficiency-bonus]{P} bonus to hit. However, SB
+        stacks with other bonuses, such as those granted by @Identifier[core:proficiency-bonus]{proficiency} or
+        @Identifier[keyword:armor-voiding]{AV0}.</p><table><tbody><tr><th>Style </th><th>When it grants SB </th><th>What
+        gets it </th></tr><tr><td>@Identifier[style:blunt-force]{Blunt Force}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with with a @Wiki[Category:Knockout effects]{knockout
+        effect}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:charging]{Charging}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature you moved at least 5 feet towards this
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:gladiator]{Gladiator}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a @Identifier[condition:prone]{prone},
         @Identifier[condition:snared]{snared}, @Identifier[condition:frightened]{frightened},
         @Identifier[condition:hacked]{hacked}, or @Identifier[condition:goaded]{goaded}
-        creature.</p></td><td><div>@Identifier[equipment:boulder]{Boulder}, @Identifier[equipment:halberd-axe]{Halberd
-        Axe}, @Identifier[equipment:pickaxe]{Pickaxe}, @Identifier[equipment:tall-axe]{Tall Axe},
-        @Identifier[equipment:throwing-axe]{Throwing Axe}, @Identifier[equipment:war-hammer]{War
-        Hammer}</div></td></tr><tr><td>@Identifier[style:great-kenjutsu]{Great Kenjutsu}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a creature smaller than you on another
-        creature's
-        @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[equipment:odachi]{Ōdachi}</div></td></tr><tr><td>@Identifier[style:great-swordsman]{Great
-        Swordsman} </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a creature smaller than you for the
-        first time on your
-        @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[equipment:claymore]{Claymore}</div></td></tr><tr><td>@Identifier[style:javelinier]{Javelinier}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with with a @Identifier[property:thrown]{thrown}
-        @Identifier[core:attack-interaction]{attack}.</p></td><td><div>@Identifier[equipment:javelin]{Javelin}</div></td></tr><tr><td>@Identifier[style:juttejutsu]{Juttejutsu}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a creature you've
-        @Identifier[core:block-interaction]{blocked} since the end of your last
-        @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[equipment:jitte]{Jitte}</div></td></tr><tr><td>@Identifier[style:kenjutsu]{Kenjutsu}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with on another creature's
-        @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[equipment:katana]{Katana},
-        @Identifier[equipment:ninjatu]{Ninjatu},
-        @Identifier[equipment:wakizashi]{Wakizashi}</div></td></tr><tr><td>@Identifier[style:knife]{Knife}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with on your @Identifier[core:turns]{turn} while
-        @Identifier[condition:hidden]{hidden}.</p></td><td><div>@Identifier[equipment:dagger]{Dagger},
-        @Identifier[equipment:knife]{Knife}</div></td></tr><tr><td>@Identifier[style:kunai]{Kunai}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with if this was sheathed at the start of your
-        @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[equipment:kunai]{Kunai}</div></td></tr><tr><td>@Identifier[style:phalanx]{Phalanx}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a creature if you have an ally using a
+        creature.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:great-kenjutsu]{Great Kenjutsu}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature smaller than you on another creature's
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:great-swordsman]{Great
+        Swordsman} </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature smaller than you for the first
+        time on your
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:javelinier]{Javelinier}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with with a @Identifier[property:thrown]{thrown}
+        @Identifier[interaction:attack]{attack}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:juttejutsu]{Juttejutsu}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature you've
+        @Identifier[interaction:block]{blocked} since the end of your last
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:kenjutsu]{Kenjutsu}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with on another creature's
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:knife]{Knife}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with on your @Identifier[core:turns]{turn} while
+        @Identifier[condition:hidden]{hidden}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:kunai]{Kunai}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with if this was sheathed at the start of your
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:phalanx]{Phalanx}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature if you have an ally using a
         @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield} directly between you and your
-        target.</p></td><td><div>@Identifier[equipment:spear]{Spear}</div></td></tr><tr><td>@Identifier[style:quickshot]{Quickshot}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with on your @Identifier[core:turns]{turn} if you
-        had three actions remaining prior to making this
-        @Identifier[core:attack-interaction]{attack}.</p></td><td><div>@Identifier[equipment:blowgun]{Blowgun},
-        @Identifier[equipment:dart]{Dart}, @Identifier[equipment:pistol]{Pistol},
-        @Identifier[equipment:shortbow]{Shortbow}</div></td></tr><tr><td>@Identifier[style:savage]{Savage}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a @Identifier[condition:prone]{prone},
+        target.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:quickshot]{Quickshot}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with on your @Identifier[core:turns]{turn} if you had
+        three actions remaining prior to making this
+        @Identifier[interaction:attack]{attack}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:savage]{Savage}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a @Identifier[condition:prone]{prone},
         @Identifier[condition:snared]{snared}, @Identifier[condition:frightened]{frightened},
         @Identifier[condition:suffocating]{suffocating}, or @Identifier[condition:immobilized]{immobilized}
-        creature.</p></td><td><div>@Identifier[body:air-tendril]{Air Tendril}, @Identifier[body:beak]{Beak},
-        @Identifier[equipment:boomerang]{Boomerang}, @Identifier[equipment:brass-knuckles]{Brass Knuckles},
-        @Identifier[equipment:chain]{Chain}, @Identifier[body:claw]{Claw}, @Identifier[equipment:cleaver]{Cleaver},
-        @Identifier[equipment:crowbar]{Crowbar}, @Identifier[body:crushing-beak]{Crushing Beak},
-        @Identifier[body:crushing-jaw]{Crushing Jaw}, @Identifier[body:devouring-beak]{Devouring Beak},
-        @Identifier[body:devouring-maw]{Devouring Maw}, @Identifier[body:earth-tendril]{Earth Tendril},
-        @Identifier[body:fanged-jaw]{Fanged Jaw}, @Identifier[body:ferocious-beak]{Ferocious Beak},
-        @Identifier[body:ferocious-jaw]{Ferocious Jaw}, @Identifier[body:fire-tendril]{Fire Tendril},
-        @Identifier[equipment:glove-claw]{Glove Claw}, @Identifier[equipment:hammer]{Hammer},
-        @Identifier[equipment:hook-hand]{Hook Hand}, @Identifier[body:jaw]{Jaw}, @Identifier[body:mouth]{Mouth},
-        @Identifier[body:nipper]{Nipper}, @Identifier[equipment:nunchucks]{Nunchucks}, @Identifier[body:paw]{Paw},
-        @Identifier[body:pecker]{Pecker}, @Identifier[body:pincer]{Pincer}, @Identifier[equipment:pipe]{Pipe},
-        @Identifier[body:prehensile-claw]{Prehensile Claw}, @Identifier[body:prehensile-rending-claw]{Prehensile Rending
-        Claw}, @Identifier[body:prehensile-ripping-claw]{Prehensile Ripping Claw},
-        @Identifier[body:prehensile-savage-claw]{Prehensile Savage Claw},
-        @Identifier[body:prehensile-sharp-claw]{Prehensile Sharp Claw}, @Identifier[body:rending-claw]{Rending Claw},
-        @Identifier[body:rending-pincer]{Rending Pincer}, @Identifier[body:ripping-claw]{Ripping Claw},
-        @Identifier[body:ripping-pincer]{Ripping Pincer}, @Identifier[body:savage-claw]{Savage Claw},
-        @Identifier[body:savage-pincer]{Savage Pincer}, @Identifier[equipment:saw]{Saw},
-        @Identifier[equipment:scythe]{Scythe}, @Identifier[body:shadow-tendril]{Shadow Tendril},
-        @Identifier[body:sharp-beak]{Sharp Beak}, @Identifier[body:sharp-claw]{Sharp Claw},
-        @Identifier[body:sharp-pincer]{Sharp Pincer}, @Identifier[equipment:shears]{Shears},
-        @Identifier[equipment:sickle]{Sickle}, @Identifier[body:water-tendril]{Water
-        Tendril}</div></td></tr><tr><td>@Identifier[style:shurikenjutsu]{Shurikenjutsu}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with on another creature's
-        @Identifier[core:turns]{turn} while
-        @Identifier[condition:hidden]{hidden}.</p></td><td><div>@Identifier[equipment:shuriken]{Shuriken}</div></td></tr><tr><td>@Identifier[style:sniper]{Sniper}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with on your @Identifier[core:turns]{turn} if you
-        have not @Identifier[ability:move]{moved} since the end of your last @Identifier[core:turns]{turn} and will have
-        no actions remaining after this
-        @Identifier[core:attack-interaction]{attack}.</p></td><td><div>@Identifier[equipment:crossbow]{Crossbow},
-        @Identifier[equipment:longbow]{Longbow}</div></td></tr><tr><td>@Identifier[style:swordsman]{Swordsman}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with for the first time on your
-        @Identifier[core:turns]{turn}.</p></td><td><div>@Identifier[equipment:broadsword]{Broadsword},
-        @Identifier[equipment:cutlass]{Cutlass}, @Identifier[equipment:longsword]{Longsword},
-        @Identifier[equipment:saber]{Saber}, @Identifier[equipment:scimitar]{Scimitar},
-        @Identifier[equipment:shortsword]{Shortsword}</div></td></tr><tr><td>@Identifier[style:trident]{Trident}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with from or into the
-        water.</p></td><td><div>@Identifier[equipment:trident]{Trident}</div></td></tr><tr><td>@Identifier[style:wraparound]{Wraparound}
-        </td><td><p>@Identifier[core:attack-interaction]{Attacking} with a creature with a
-        @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p></td><td><div>@Identifier[body:colossal-stinger]{Colossal
-        Stinger}, @Identifier[body:colossal-tail]{Colossal Tail}, @Identifier[body:crushing-stinger]{Crushing Stinger},
-        @Identifier[body:crushing-tail]{Crushing Tail}, @Identifier[body:crushing-tentacle]{Crushing Tentacle},
-        @Identifier[body:crushing-vine]{Crushing Vine}, @Identifier[body:enormous-vine]{Enormous Vine},
-        @Identifier[body:ferocious-tail]{Ferocious Tail}, @Identifier[body:grasping-tentacle]{Grasping Tentacle},
-        @Identifier[body:grasping-vine]{Grasping Vine}, @Identifier[equipment:long-flail]{Long Flail},
-        @Identifier[body:mighty-tail]{Mighty Tail}, @Identifier[equipment:net]{Net},
-        @Identifier[body:piercing-stinger]{Piercing Stinger}, @Identifier[body:prehensile-colossal-tail]{Prehensile
-        Colossal Tail}, @Identifier[body:prehensile-crushing-tail]{Prehensile Crushing Tail},
-        @Identifier[body:prehensile-ferocious-tail]{Prehensile Ferocious Tail},
-        @Identifier[body:prehensile-mighty-tail]{Prehensile Mighty Tail},
-        @Identifier[body:prehensile-swinging-tail]{Prehensile Swinging Tail},
-        @Identifier[body:prehensile-tail]{Prehensile Tail}, @Identifier[body:protruding-stinger]{Protruding Stinger},
-        @Identifier[equipment:rope]{Rope}, @Identifier[equipment:sail]{Sail}, @Identifier[equipment:short-flail]{Short
-        Flail}, @Identifier[body:stinger]{Stinger}, @Identifier[body:swinging-tail]{Swinging Tail},
-        @Identifier[body:swinging-trunk]{Swinging Trunk}, @Identifier[body:tail]{Tail},
-        @Identifier[body:tentacle]{Tentacle}, @Identifier[body:thorny-vine]{Thorny Vine},
-        @Identifier[body:thrashing-vine]{Thrashing Vine}, @Identifier[body:titanic-tentacle]{Titanic Tentacle},
-        @Identifier[body:trunk]{Trunk}, @Identifier[body:vine]{Vine}, @Identifier[body:wriggling-tentacle]{Wriggling
-        Tentacle}, @Identifier[body:writhing-tentacle]{Writhing Tentacle}</div></td></tr></tbody></table>
+        creature.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:shurikenjutsu]{Shurikenjutsu}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with on another creature's @Identifier[core:turns]{turn}
+        while
+        @Identifier[condition:hidden]{hidden}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:sniper]{Sniper}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with on your @Identifier[core:turns]{turn} if you have
+        not @Identifier[ability:move]{moved} since the end of your last @Identifier[core:turns]{turn} and will have no
+        actions remaining after this
+        @Identifier[interaction:attack]{attack}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:swordsman]{Swordsman}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with for the first time on your
+        @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:trident]{Trident}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with from or into the
+        water.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:wraparound]{Wraparound}
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature with a
+        @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p></td><td><p><br></p></td></tr></tbody></table>
     type: rule
   - _id: targets000000000
     _key: "!journal.pages!core000000000000.targets000000000"
@@ -2830,14 +2187,12 @@ pages:
     text:
       content: >-
         <p>An ability's <b>target</b> type determines what kinds of things can be affected by the ability. Some of the
-        most common ones are listed here.</p><h3>Creature</h3><p>@Embed[core:creature-target description
-        inline]</p><h4>Limb</h4><p>@Embed[core:limb-target description
-        inline]</p><h4>Vitals</h4><p>@Embed[core:vitals-target description
-        inline]</p><h3>Item</h3><p>@Embed[core:item-target description
-        inline]</p><h3>Area</h3><p>@Embed[core:area-target description
-        inline]</p><h3>Self</h3><p>@Embed[core:self-target description
-        inline]</p><h3>Ability</h3><p>@Embed[core:ability-target description
-        inline]</p><h3>Other</h3><p>@Embed[core:other-target description inline]</p>
+        most common ones are listed here.</p><h3>Creature</h3><p>@Embed[target:creature description
+        inline]</p><h4>Limb</h4><p>@Embed[target:limb description inline]</p><h4>Vitals</h4><p>@Embed[target:vitals
+        description inline]</p><h3>Item</h3><p>@Embed[target:item description
+        inline]</p><h3>Area</h3><p>@Embed[target:area description inline]</p><h3>Self</h3><p>@Embed[target:self
+        description inline]</p><h3>Ability</h3><p>@Embed[target:ability description
+        inline]</p><h3>Other</h3><p>@Embed[target:other description inline]</p>
     type: rule
   - _id: tradecraftFluenc
     _key: "!journal.pages!core000000000000.tradecraftFluenc"
@@ -3040,59 +2395,8 @@ pages:
         1d8]]) / +7 MP ([[/roll 1d12]]) </td></tr></tbody></table><h2>List of Tradecrafts</h2><p>What follows are the
         main tradecrafts that are available in <a target="_blank" rel="nofollow noreferrer noopener" class="external
         text" href="https://www.teriock.com/">Teriock Tabletop</a>. The @Identifier[core:game-master]{GM} will typically
-        pick checks that correspond to one of these.</p><h3>Artisan Tradecrafts</h3><table><tbody><tr><th>Tradecraft
-        </th><th>Description </th></tr><tr><td>@Identifier[tradecraft:artist]{Artist}
-        </td><td><p>@Embed[tradecraft:artist description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:blacksmith]{Blacksmith}
-        </td><td><p>@Embed[tradecraft:blacksmith description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:builder]{Builder} </td><td><p>@Embed[tradecraft:builder
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:chef]{Chef} </td><td><p>@Embed[tradecraft:chef
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:locksmith]{Locksmith}
-        </td><td><p>@Embed[tradecraft:locksmith description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:mariner]{Mariner} </td><td><p>@Embed[tradecraft:mariner
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:tailor]{Tailor}
-        </td><td><p>@Embed[tradecraft:tailor description inline]</p></td></tr></tbody></table><h3>Mediator
-        Tradecrafts</h3><table><tbody><tr><th>Tradecraft </th><th>Description
-        </th></tr><tr><td>@Identifier[tradecraft:courtier]{Courtier} </td><td><p>@Embed[tradecraft:courtier description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:enforcer]{Enforcer} </td><td><p>@Embed[tradecraft:enforcer
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:gambler]{Gambler}
-        </td><td><p>@Embed[tradecraft:gambler description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:innkeeper]{Innkeeper}
-        </td><td><p>@Embed[tradecraft:innkeeper description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:peacekeeper]{Peacekeeper}
-        </td><td><p>@Embed[tradecraft:peacekeeper description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:performer]{Performer}
-        </td><td><p>@Embed[tradecraft:performer description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:trader]{Trader} </td><td><p>@Embed[tradecraft:trader
-        description inline]</p></td></tr></tbody></table><h3>Scholarly Tradecrafts</h3><table><tbody><tr><th>Tradecraft
-        </th><th>Description </th></tr><tr><td>@Identifier[tradecraft:cartographer]{Cartographer}
-        </td><td><p>@Embed[tradecraft:cartographer description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:diplomat]{Diplomat} </td><td><p>@Embed[tradecraft:diplomat
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:historian]{Historian}
-        </td><td><p>@Embed[tradecraft:historian description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:messenger]{Messenger}
-        </td><td><p>@Embed[tradecraft:messenger description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:priest]{Priest} </td><td><p>@Embed[tradecraft:priest
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:scribe]{Scribe}
-        </td><td><p>@Embed[tradecraft:scribe description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:teacher]{Teacher} </td><td><p>@Embed[tradecraft:teacher
-        description inline]</p></td></tr></tbody></table><h3>Survivalist
-        Tradecrafts</h3><table><tbody><tr><th>Tradecraft </th><th>Description
-        </th></tr><tr><td>@Identifier[tradecraft:farmer]{Farmer} </td><td><p>@Embed[tradecraft:farmer description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:herbalist]{Herbalist}
-        </td><td><p>@Embed[tradecraft:herbalist description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:hunter]{Hunter} </td><td><p>@Embed[tradecraft:hunter
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:investigator]{Investigator}
-        </td><td><p>@Embed[tradecraft:investigator description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:miner]{Miner} </td><td><p>@Embed[tradecraft:miner
-        description inline]</p></td></tr><tr><td>@Identifier[tradecraft:tamer]{Tamer}
-        </td><td><p>@Embed[tradecraft:tamer description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:tracker]{Tracker} </td><td><p>@Embed[tradecraft:tracker
-        description inline]</p></td></tr></tbody></table><h3>Prestige Tradecrafts</h3><table><tbody><tr><th>Tradecraft
-        </th><th>Description </th></tr><tr><td>@Identifier[tradecraft:metaphysicist]{Metaphysicist}
-        </td><td><p>@Embed[tradecraft:metaphysicist description
-        inline]</p></td></tr><tr><td>@Identifier[tradecraft:tinkerer]{Tinkerer} </td><td><p>@Embed[tradecraft:tinkerer
-        description inline]</p></td></tr></tbody></table>
+        pick checks that correspond to one of these.</p><h3>Artisan Tradecrafts</h3><h3>Mediator
+        Tradecrafts</h3><h3>Scholarly Tradecrafts</h3><h3>Survivalist Tradecrafts</h3><h3>Prestige Tradecrafts</h3>
     type: rule
   - _id: verbalComponents
     _key: "!journal.pages!core000000000000.verbalComponents"
@@ -3118,28 +2422,12 @@ pages:
     text:
       content: >-
         <p>On a creature's <b>turn</b>, they may make up to <i>three</i><b>actions</b>.
-        @Identifier[ability:move]{Moving}, @Identifier[core:attack-interaction]{attacking}, and so on typically use some
+        @Identifier[ability:move]{Moving}, @Identifier[interaction:attack]{attacking}, and so on typically use some
         number of these actions. Creatures also have one <b>reaction</b> that can, in principle, be use at any time
         within a round. They regain their reaction at the start of their turn. Creatures cannot "save up" their actions
         or reactions between rounds or turns. Actions and reactions reset regardless of whether or not they're
         used.</p><p>In addition, some effects may begin, apply, or cease at the start or end of a creature's turn. These
         are specified within the relevant rules text.</p>
-    type: rule
-  - _id: vitalsTarget0000
-    _key: "!journal.pages!core000000000000.vitalsTarget0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Vitals Target
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/vitals-target.webp
-      slug: vitals-target
-    text:
-      content: >-
-        <p><b>Vitals</b> targeted @Pack[teriock.abilities]{abilities} need to hit a creature's head or other vital
-        organs rather than landing anywhere. If @Identifier[core:vitals-target]{these abilities} are
-        @Identifier[core:attack-interaction]{attacks}, then they require hitting a creature's
-        @Identifier[core:armor-class]{AC} + 3.</p>
     type: rule
   - _id: weight0000000000
     _key: "!journal.pages!core000000000000.weight0000000000"
@@ -3216,20 +2504,6 @@ pages:
         At @Identifier[core:game-master]{GM} discretion, players may be allowed to call a hold as well as needed. The
         phrase "game on" is used when a hold is ended.</p>
     type: rule
-  - _id: ballDeliveryPack
-    _key: "!journal.pages!core000000000000.ballDeliveryPack"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Ball Delivery Package
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/ball-delivery-package.webp
-      slug: ball-delivery-package
-    text:
-      content: >-
-        <p>A <b>ball</b> is a @Identifier[keyword:unblockable]{UB} @Identifier[core:missile-delivery]{missile
-        delivery}.</p>
-    type: rule
   - _id: executor00000000
     _key: "!journal.pages!core000000000000.executor00000000"
     category: r4tTcH7lBCwTvDHQ
@@ -3239,46 +2513,6 @@ pages:
       slug: executor
     text:
       content: <p>The <b>executor</b> (or user) of an @Pack[teriock.abilities]{ability} is the creature that executes it.</p>
-    type: rule
-  - _id: rayDeliveryPacka
-    _key: "!journal.pages!core000000000000.rayDeliveryPacka"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Ray Delivery Package
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/ray-delivery-package.webp
-      slug: ray-delivery-package
-    text:
-      content: >-
-        <p>A <b>ray</b> is an @Identifier[keyword:armor-voiding]{AV0} @Identifier[core:missile-delivery]{missile
-        delivery}.</p>
-    type: rule
-  - _id: strikeDeliveryPa
-    _key: "!journal.pages!core000000000000.strikeDeliveryPa"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Strike Delivery Package
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/strike-delivery-package.webp
-      slug: strike-delivery-package
-    text:
-      content: >-
-        <p>A <b>strike</b> is a @Identifier[core:item-delivery]{weapon delivery}
-        @Identifier[core:attack-interaction]{attack}.</p>
-    type: rule
-  - _id: touchDeliveryPac
-    _key: "!journal.pages!core000000000000.touchDeliveryPac"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Touch Delivery Package
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/touch-delivery-package.webp
-      slug: touch-delivery-package
-    text:
-      content: <p>A <b>touch</b> is a @Identifier[keyword:unblockable]{UB} @Identifier[core:hand-delivery]{hand delivery}.</p>
     type: rule
   - _id: deliveries000000
     _key: "!journal.pages!core000000000000.deliveries000000"
@@ -3293,15 +2527,13 @@ pages:
         two parts, a source and interaction.</p><h3>Source</h3><p>The source of an @Pack[teriock.abilities]{ability's}
         delivery is the means by which it is transmitted from the @Identifier[core:executor]{executor} to the
         @Identifier[core:targets]{target}. There are many possible sources, but the most common ones are as
-        follows.</p><h4>Item</h4><p>@Embed[core:item-delivery description
-        inline]</p><h4>Missile</h4><p>@Embed[core:missile-delivery description
-        inline]</p><h4>Sight</h4><p>@Embed[core:sight-delivery description
-        inline]</p><h4>Aura</h4><p>@Embed[core:aura-delivery description
-        inline]</p><h4>Cone</h4><p>@Embed[core:cone-delivery description
-        inline]</p><h4>Hand</h4><p>@Embed[core:hand-delivery description
-        inline]</p><h4>Bite</h4><p>@Embed[core:bite-delivery description
-        inline]</p><h4>Self</h4><p>@Embed[core:self-delivery description inline]</p><h3>Interaction</h3><p>In addition
-        to a source, every @Pack[teriock.abilities]{ability} is mediated by one of four
+        follows.</p><h4>Item</h4><p>@Embed[delivery:item description
+        inline]</p><h4>Missile</h4><p>@Embed[delivery:missile description
+        inline]</p><h4>Sight</h4><p>@Embed[delivery:sight description inline]</p><h4>Aura</h4><p>@Embed[delivery:aura
+        description inline]</p><h4>Cone</h4><p>@Embed[delivery:cone description
+        inline]</p><h4>Hand</h4><p>@Embed[delivery:hand description inline]</p><h4>Bite</h4><p>@Embed[delivery:bite
+        description inline]</p><h4>Self</h4><p>@Embed[delivery:self description inline]</p><h3>Interaction</h3><p>In
+        addition to a source, every @Pack[teriock.abilities]{ability} is mediated by one of four
         @Identifier[core:interactions]{interactions}. This determines what types of dice rolls, if any, need to be done
         for an @Pack[teriock.abilities]{ability} to affect its @Identifier[core:targets]{target}. See the
         @Identifier[core:interactions]{interactions} page for complete detail.</p><h3>Other Delivery
@@ -3320,7 +2552,7 @@ pages:
     text:
       content: >-
         <p>A <b>difficulty class</b> (or <b>DC</b>) is a numerical threshold that a [[/roll d20]] roll such as a
-        @Identifier[core:feat-interaction]{feat save}, @Identifier[core:tradecrafts]{tradecraft check}, or
+        @Identifier[interaction:feat]{feat save}, @Identifier[core:tradecrafts]{tradecraft check}, or
         @Identifier[keyword:resistance]{resistance save} is made against. If the value of the roll is greater than or
         equal to its DC, then the roll succeeds. If it is less than the DC, it fails. In some cases, there may be
         <b>critical successes</b> or <b>critical failures</b> depending on the exact value rolled and the type of roll
@@ -3390,8 +2622,9 @@ pages:
         @Identifier[property:mithril]{mithril} or @Identifier[property:spiga-silk]{spiga silk} may only be available
         from certain specialty dealers.</p><p>In most cases, multiple @Pack[teriock.properties]{properties} can be added
         to the same @Pack[teriock.equipment]{item} and the total price can be determined by multiplying all the
-        multipliers together. But @Identifier[source:material]{material properties} are typically compatible and cannot
-        be added to the same @Pack[teriock.equipment]{item}.</p><table><tbody><tr><th>Property </th><th>Price Multiplier
+        multipliers together. But @Wiki[Category:Material properties (page does not exist)]{material properties} are
+        typically compatible and cannot be added to the same
+        @Pack[teriock.equipment]{item}.</p><table><tbody><tr><th>Property </th><th>Price Multiplier
         </th><th>Restrictions </th></tr><tr><td>@Identifier[property:fragile]{Fragile} </td><td>×0.5 </td><td>Crafted
         @Pack[teriock.equipment]{equipment} only. </td></tr><tr><td>@Identifier[property:magelore]{Magelore} </td><td>×2
         </td><td>Crafted @Pack[teriock.equipment]{equipment} only.
@@ -3495,26 +2728,6 @@ pages:
     text:
       content: <p><br></p><p>@Embed[table:common-elder-sorcery-words elements=storm inline search]</p>
     type: rule
-  - _id: coneDelivery0000
-    _key: "!journal.pages!core000000000000.coneDelivery0000"
-    flags:
-      teriock:
-        hiddenSubpage: true
-    name: Cone Delivery
-    system:
-      img: systems/teriock/src/assets/thumbnails/core/cone-delivery.webp
-      slug: cone-delivery
-    text:
-      content: >-
-        <p>@Pack[teriock.abilities]{Abilities} with the <b>cone</b> delivery source are ones that could affect every
-        target within some specified radius, originating from the @Identifier[core:executor]{executor}. Rather than
-        extending uniformly from the @Identifier[core:executor]{executor} like an @Identifier[core:aura-delivery]{aura},
-        these spread in a 60 degree arc centered along a direction of @Identifier[core:executor]{executor's} choice. Any
-        targeted creatures that are at least partially within the area are affected. Any targeted items
-        @Identifier[keyword:bearing]{bared} by creatures at least partially within the area are affected as well. Unless
-        specifically noted by the @Pack[teriock.abilities]{ability}, the @Identifier[core:executor]{executor} is not
-        affected.</p>
-    type: rule
   - _id: mpCosts000000000
     _key: "!journal.pages!core000000000000.mpCosts000000000"
     flags:
@@ -3608,8 +2821,8 @@ pages:
     text:
       content: >-
         <p>At the start of each game session, every player character gets one <b>spark of agency</b> (or
-        "<b>spark</b>"). This can be spent at any time to re-roll an @Identifier[core:attack-interaction]{attack roll},
-        @Identifier[core:feat-interaction]{feat save}, @Identifier[core:tradecrafts]{tradecraft check}, or
+        "<b>spark</b>"). This can be spent at any time to re-roll an @Identifier[interaction:attack]{attack roll},
+        @Identifier[interaction:feat]{feat save}, @Identifier[core:tradecrafts]{tradecraft check}, or
         @Identifier[keyword:resistance]{resistance save}. This has @Identifier[core:boons-and-banes]{boons} and
         @Identifier[core:boons-and-banes]{banes} in accordance with the original roll. Once re-rolled, the player can
         select which of the two rolls they keep. Sparks of agency must be spent in the session they are given or they
@@ -3725,9 +2938,8 @@ pages:
         @Identifier[condition:dead]{death} upon falling @Identifier[condition:asleep]{asleep} or
         @Identifier[condition:unconscious]{unconscious} </td></tr></tbody></table><p>Adventurers are typically assumed
         to start at their <b>age of adulthood</b> which, unless otherwise specified, has them at 20 LP.</p><aside
-        class="notification info theme-dark"><p>Some creatures, such as
-        @UUID[Compendium.teriock.tables.RollTable.de1d9513b900de6e]{elves} and
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, have an
+        class="notification info theme-dark"><p>Some creatures, such as @Wiki[Category:Elves (page does not
+        exist)]{elves} and @Wiki[Category:Undead creatures (page does not exist)]{undead}, have an
         @Identifier[ability:infinite-lifespan]{Infinite Lifespan}. However, they can still suffer the consequences of
         old age if they are sufficiently @Identifier[drain:wither]{withered}.</p></aside>
     type: rule
@@ -3742,47 +2954,45 @@ pages:
       content: >-
         <p>When there are many similar creatures in the same combat, the @Identifier[core:game-master]{GM} may elect to
         run those creatures collectively as a <b>mob</b>. All members of a mob share their @Identifier[core:turns]{turn}
-        and their @Identifier[core:active-maneuvers]{actions}, but not their
-        @Identifier[core:reactive-maneuvers]{reactions}. On their turn, all members of a mob use the same
-        @Pack[teriock.abilities]{ability} at once, although the typically resolve them independently (the main exception
-        is listed below). Any members of the mob that are unable to use the chosen @Pack[teriock.abilities]{ability} do
-        not get to substitute it with a different @Pack[teriock.abilities]{ability}.</p><h2>Mob Attacks</h2><p>Any
-        members of a mob that make an @Identifier[core:attack-interaction]{attack} against the same creature share the
-        same @Identifier[core:attack-interaction]{attack roll}, although their
-        @Identifier[core:attack-interaction]{attacks} still resolve separately. This is referred to as a <b>mob
-        @Identifier[core:attack-interaction]{attack}</b>. For each additional member of the mob participating in the
-        @Identifier[core:attack-interaction]{attack}, add +1 to the value of the initial roll. Each subsequent
-        resolution of that roll has a -2 added to the rolled value in determining if it hits. If the original roll would
-        @Identifier[core:attack-interaction]{go critical}, then <i>all</i> @Identifier[core:attack-interaction]{attacks}
-        sharing the roll do as well. If any member of mob participating in the shared roll would have
-        @Identifier[core:boons-and-banes]{boons} or @Identifier[core:boons-and-banes]{banes} then they all do. This
-        applies to both @Identifier[core:active-maneuvers]{active maneuvers} such as
-        @Identifier[ability:basic-attack]{Basic Attack} and @Identifier[core:reactive-maneuvers]{reactive maneuvers}
-        such as @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p><p>If multiple members of the same mob
-        @Identifier[core:attack-interaction]{attack} would have different bonuses to hit or
+        and their @Identifier[maneuver:active]{actions}, but not their @Identifier[maneuver:reactive]{reactions}. On
+        their turn, all members of a mob use the same @Pack[teriock.abilities]{ability} at once, although the typically
+        resolve them independently (the main exception is listed below). Any members of the mob that are unable to use
+        the chosen @Pack[teriock.abilities]{ability} do not get to substitute it with a different
+        @Pack[teriock.abilities]{ability}.</p><h2>Mob Attacks</h2><p>Any members of a mob that make an
+        @Identifier[interaction:attack]{attack} against the same creature share the same
+        @Identifier[interaction:attack]{attack roll}, although their @Identifier[interaction:attack]{attacks} still
+        resolve separately. This is referred to as a <b>mob @Identifier[interaction:attack]{attack}</b>. For each
+        additional member of the mob participating in the @Identifier[interaction:attack]{attack}, add +1 to the value
+        of the initial roll. Each subsequent resolution of that roll has a -2 added to the rolled value in determining
+        if it hits. If the original roll would @Identifier[interaction:attack]{go critical}, then <i>all</i>
+        @Identifier[interaction:attack]{attacks} sharing the roll do as well. If any member of mob participating in the
+        shared roll would have @Identifier[core:boons-and-banes]{boons} or @Identifier[core:boons-and-banes]{banes} then
+        they all do. This applies to both @Identifier[maneuver:active]{active maneuvers} such as
+        @Identifier[ability:basic-attack]{Basic Attack} and @Identifier[maneuver:reactive]{reactive maneuvers} such as
+        @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p><p>If multiple members of the same mob
+        @Identifier[interaction:attack]{attack} would have different bonuses to hit or
         @Identifier[core:multiple-attacks]{attack penalties}, select one value and apply that to all the rolls. The
         @Identifier[core:multiple-attacks]{attack penalty} is changed by the same amount for all participants in the
-        @Identifier[core:attack-interaction]{attack}. In practice, this is best handled by selecting just one member of
-        the mob to make all the @Identifier[core:attack-interaction]{attacks} in a single
-        @Identifier[core:active-maneuvers]{action} and continuing to use their values for
-        @Identifier[core:multiple-attacks]{further attacks} afterwards as well.</p><p>At
-        @Identifier[core:game-master]{GM} discretion, these collective roll rules may be applied to shared
-        @Identifier[core:feat-interaction]{feat saves}, @Identifier[keyword:resistance]{resistance saves},
+        @Identifier[interaction:attack]{attack}. In practice, this is best handled by selecting just one member of the
+        mob to make all the @Identifier[interaction:attack]{attacks} in a single @Identifier[maneuver:active]{action}
+        and continuing to use their values for @Identifier[core:multiple-attacks]{further attacks} afterwards as
+        well.</p><p>At @Identifier[core:game-master]{GM} discretion, these collective roll rules may be applied to
+        shared @Identifier[interaction:feat]{feat saves}, @Identifier[keyword:resistance]{resistance saves},
         @Identifier[core:tradecrafts]{tradecraft checks}, or other rolls.</p><table
         style="text-align:center"><caption>Mob Shared Roll Modifiers </caption><tbody><tr><th>Mob Size</th><th>1st
         Attack</th><th>2nd Attack</th><th>3rd Attack</th><th>4th Attack</th><th>5th Attack</th><th>6th
         Attack</th><th>7th Attack</th><th>8th Attack</th><th>⋯
         </th></tr><tr><td><b>1</b></td><td>0</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><b>2</b></td><td>+1</td><td>−1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><b>3</b></td><td>+2</td><td>0</td><td>−2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><b>4</b></td><td>+3</td><td>+1</td><td>−1</td><td>−3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><b>5</b></td><td>+4</td><td>+2</td><td>0</td><td>−2</td><td>−4</td><td></td><td></td><td></td><td></td></tr><tr><td><b>6</b></td><td>+5</td><td>+3</td><td>+1</td><td>−1</td><td>−3</td><td>−5</td><td></td><td></td><td></td></tr><tr><td><b>7</b></td><td>+6</td><td>+4</td><td>+2</td><td>0</td><td>−2</td><td>−4</td><td>−6</td><td></td><td></td></tr><tr><td><b>8</b></td><td>+7</td><td>+5</td><td>+3</td><td>+1</td><td>−1</td><td>−3</td><td>−5</td><td>−7</td><td></td></tr><tr><td><b>⋮</b></td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋱
         </td></tr></tbody></table><p>Where possible, any @Identifier[core:damage]{damage rolls} or similar rolls made as
-        a result of a mob @Identifier[core:attack-interaction]{attack} are only made once and all hits share the same
+        a result of a mob @Identifier[interaction:attack]{attack} are only made once and all hits share the same
         value.</p><h2>Mob Abilities</h2><p>The @Identifier[core:game-master]{GM} may elect to give a mob additional
         @Wiki[Category:Mob abilities]{mob abilities} that they can use collectively even if the individual creatures in
         it wouldn't have it on their own. For instance, a mob of @Identifier[creature:merfolk]{merfolk} may be able swim
         together in such a way as to cause a @Identifier[ability:whirlpool-aura]{Whirlpool Aura}. Or perhaps a mob of
         @Identifier[creature:big-spider]{big spiders} can collective use a @Identifier[ability:web-capture]{Web
         Capture}. Any of these <b>mob abilities</b> can be used once per @Identifier[core:rounds]{round} and take one
-        less @Identifier[core:active-maneuvers]{action} than or @Identifier[core:reactive-maneuvers]{reaction} than they
-        would otherwise. Mob abilities are often predicated on the mob having enough members in order to fulfill it, as
+        less @Identifier[maneuver:active]{action} than or @Identifier[maneuver:reactive]{reaction} than they would
+        otherwise. Mob abilities are often predicated on the mob having enough members in order to fulfill it, as
         determined by the @Identifier[core:game-master]{GM}. There is no standard list of mob abilities that different
         @Pack[teriock.creatures]{creature types} have access to, but they are typically large, splashy, and
         unconventional.</p><p>The value M is used to specify the number of participants in a @Wiki[Category:Mob
@@ -3826,16 +3036,15 @@ pages:
     text:
       content: >-
         <p>Each @Pack[teriock.abilities]{ability} has some <b>range</b> over which it can be used. If it is a
-        @Identifier[core:missile-delivery]{missile}, @Identifier[core:sight-delivery]{sight}, or @Wiki[Category:Area of
-        effect abilities]{area of effect ability}, then the range is specified by the @Wiki[Category:Ranged
-        abilities]{ability} itself. For @Identifier[core:item-delivery]{item delivery abilities}, the range is
-        determined by the @Wiki[Category:Armaments]{armament} that is being used. For a
-        @Identifier[keyword:melee]{melee} attack, it's the @Wiki[Category:Armaments]{armament's}
-        @Identifier[core:armament-range]{reach} plus your @Identifier[core:size]{reach}. This includes
-        @Identifier[core:hand-delivery]{hand} and @Identifier[core:bite-delivery]{bite delivery abilities}. For a
-        @Identifier[keyword:ranged]{ranged} attack, it's the @Wiki[Category:Armaments]{armament's}
-        @Identifier[core:armament-range]{long or short range}. Some armaments such as
-        @Identifier[equipment:spear]{spears} may be used in both cases.</p>
+        @Identifier[delivery:missile]{missile}, @Identifier[delivery:sight]{sight}, or @Wiki[Category:Area of effect
+        abilities]{area of effect ability}, then the range is specified by the @Wiki[Category:Ranged abilities]{ability}
+        itself. For @Identifier[delivery:item]{item delivery abilities}, the range is determined by the
+        @Wiki[Category:Armaments]{armament} that is being used. For a @Identifier[keyword:melee]{melee} attack, it's the
+        @Wiki[Category:Armaments]{armament's} @Identifier[core:armament-range]{reach} plus your
+        @Identifier[core:size]{reach}. This includes @Identifier[delivery:hand]{hand} and
+        @Identifier[delivery:bite]{bite delivery abilities}. For a @Identifier[keyword:ranged]{ranged} attack, it's the
+        @Wiki[Category:Armaments]{armament's} @Identifier[core:armament-range]{long or short range}. Some armaments such
+        as @Identifier[equipment:spear]{spears} may be used in both cases.</p>
     type: rule
   - _id: armamentRange000
     _key: "!journal.pages!core000000000000.armamentRange000"
@@ -3847,24 +3056,23 @@ pages:
     text:
       content: >-
         <p>An armament with a range can hit @Identifier[core:targets]{targets} at a distance when used in a
-        <b>ranged</b> @Identifier[core:attack-interaction]{attack}. Armaments that can do this have a
+        <b>ranged</b> @Identifier[interaction:attack]{attack}. Armaments that can do this have a
         @Identifier[core:range]{range} in parentheses after specifying if it requires
         @Identifier[property:ammunition]{ammunition} or if is @Identifier[property:thrown]{thrown}. The
         @Identifier[core:range]{range} lists two numbers. The first is the item's normal @Identifier[core:range]{range}
         in feet, and the second indicates the item's long range. When attacking a @Identifier[core:targets]{target}
         beyond normal @Identifier[core:range]{range}, you have a @Identifier[core:boons-and-banes]{bane} on the
-        @Identifier[core:attack-interaction]{attack roll}. You can't attack a @Identifier[core:targets]{target} beyond
-        the item's long @Identifier[core:range]{range}. In some cases, the @Identifier[core:game-master]{GM} may allow a
+        @Identifier[interaction:attack]{attack roll}. You can't attack a @Identifier[core:targets]{target} beyond the
+        item's long @Identifier[core:range]{range}. In some cases, the @Identifier[core:game-master]{GM} may allow a
         character to throw something that doesn't have a specified range. The long and short ranges are up to the
         @Identifier[core:game-master]{GM} but are 10 / 20 ft by default.</p><p>Armaments can also have a <b>reach</b>.
-        This means they can be used to make @Identifier[keyword:melee]{melee}
-        @Identifier[core:attack-interaction]{attack} at creatures that are within their
-        @Identifier[keyword:using]{user's} @Identifier[core:size]{reach} plus the specified reach value. Most armaments
-        with a reach have a reach of 0, but some long
+        This means they can be used to make @Identifier[keyword:melee]{melee} @Identifier[interaction:attack]{attack} at
+        creatures that are within their @Identifier[keyword:using]{user's} @Identifier[core:size]{reach} plus the
+        specified reach value. Most armaments with a reach have a reach of 0, but some long
         @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} have a greater reach. An armament with no
         reach can't typically be used to make @Identifier[keyword:melee]{melee}
-        @Identifier[core:attack-interaction]{attacks}, but a @Identifier[core:game-master]{GM} may allow it on occasion
-        at their discretion.</p>
+        @Identifier[interaction:attack]{attacks}, but a @Identifier[core:game-master]{GM} may allow it on occasion at
+        their discretion.</p>
     type: rule
   - _id: armamentReach000
     _key: "!journal.pages!core000000000000.armamentReach000"
@@ -3876,13 +3084,12 @@ pages:
     text:
       content: >-
         <p>Armaments can have a <b>reach</b>. This means they can be used to make @Identifier[keyword:melee]{melee}
-        @Identifier[core:attack-interaction]{attack} at creatures that are within their
-        @Identifier[keyword:using]{user's} @Identifier[core:size]{reach} plus the specified reach value. Most armaments
-        with a reach have a reach of 0, but some long
-        @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} have a greater reach. An armament with no
-        reach can't typically be used to make @Identifier[keyword:melee]{melee}
-        @Identifier[core:attack-interaction]{attacks}, but a @Identifier[core:game-master]{GM} may allow it on occasion
-        at their discretion.</p>
+        @Identifier[interaction:attack]{attack} at creatures that are within their @Identifier[keyword:using]{user's}
+        @Identifier[core:size]{reach} plus the specified reach value. Most armaments with a reach have a reach of 0, but
+        some long @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} have a greater reach. An armament
+        with no reach can't typically be used to make @Identifier[keyword:melee]{melee}
+        @Identifier[interaction:attack]{attacks}, but a @Identifier[core:game-master]{GM} may allow it on occasion at
+        their discretion.</p>
     type: rule
   - _id: boonsAndBanes000
     _key: "!journal.pages!core000000000000.boonsAndBanes000"
@@ -3893,24 +3100,23 @@ pages:
       slug: boons-and-banes
     text:
       content: >-
-        <p>Sometimes an effect will provide a <b>boon</b> or <b>bane</b> on an
-        @Identifier[core:attack-interaction]{attack}, @Identifier[core:feat-interaction]{feat save},
-        @Identifier[keyword:resistance]{resistance save}, or some other dice roll involving a single die. When this is
-        the case, you roll that die twice. If you had a boon, you take the higher of the two rolls. If you had a bane,
-        you take the lower. If multiple sources would grant you a boon or bane, you still only roll the die twice. If
-        you have both a boon and bane, then you roll normally. This is the case even if you have different numbers of
-        sources of boons or banes. In rare occasions, you may have such overwhelmingly positive support when doing
-        something that you can roll with a <b>double boon</b>. In this case you roll with <i>three</i> dice and take the
-        highest of the results. This does not come about just by stacking boons, but when there is some distinctly
-        stronger force assisting you. Similar circumstances exist for <b>double banes</b> where you roll three dice and
-        take the lowest.</p>
+        <p>Sometimes an effect will provide a <b>boon</b> or <b>bane</b> on an @Identifier[interaction:attack]{attack},
+        @Identifier[interaction:feat]{feat save}, @Identifier[keyword:resistance]{resistance save}, or some other dice
+        roll involving a single die. When this is the case, you roll that die twice. If you had a boon, you take the
+        higher of the two rolls. If you had a bane, you take the lower. If multiple sources would grant you a boon or
+        bane, you still only roll the die twice. If you have both a boon and bane, then you roll normally. This is the
+        case even if you have different numbers of sources of boons or banes. In rare occasions, you may have such
+        overwhelmingly positive support when doing something that you can roll with a <b>double boon</b>. In this case
+        you roll with <i>three</i> dice and take the highest of the results. This does not come about just by stacking
+        boons, but when there is some distinctly stronger force assisting you. Similar circumstances exist for <b>double
+        banes</b> where you roll three dice and take the lowest.</p>
     type: rule
   - _id: flowRolls0000000
     _key: "!journal.pages!core000000000000.flowRolls0000000"
     category: 6jXziMgNy9vbnbml
     name: Flow Rolls
     system:
-      img: systems/teriock/src/assets/thumbnails/core/flow-rolls.webp
+      img: icons/sundries/gaming/gaming-set-dice.webp
       slug: flow-rolls
     text:
       content: >-

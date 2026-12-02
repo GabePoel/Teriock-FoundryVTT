@@ -479,8 +479,7 @@ items:
               <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
               @Identifier[keyword:boosted]{boosted} with all melee
               @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[core:attack-interaction]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for
-              you.</p>
+              @Identifier[interaction:attack]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -600,15 +599,15 @@ items:
           maneuver: reactive
           overview:
             base: >-
-              <p>You may @Identifier[core:block-interaction]{block} with a @Identifier[core:block-interaction]{BV} equal
-              to your @Identifier[core:armor-class]{AV} for the purpose of [[lookup name]].</p>
+              <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
+              @Identifier[core:armor-class]{AV} for the purpose of [[lookup name]].</p>
           powerSources:
             - magical
           results:
             fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
             save: >-
-              <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[core:attack-interaction]{attack} you
-              @Identifier[core:block-interaction]{block} becomes @Identifier[property:shattered]{shattered}.</p>
+              <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[interaction:attack]{attack} you
+              @Identifier[interaction:block]{block} becomes @Identifier[property:shattered]{shattered}.</p>
           slug: shattering-armor
           targets:
             - item
@@ -1388,10 +1387,10 @@ items:
           maneuver: reactive
           overview:
             base: >-
-              <p>You may spend an unused @Identifier[core:active-maneuvers]{action} to
-              @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage}.</p>
+              <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+              triggering @Identifier[core:damage]{damage}.</p>
             proficient: >-
-              <p>You may spend an additional unused @Identifier[core:active-maneuvers]{action} to
+              <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
               @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
           powerSources:
             - martial
@@ -1400,7 +1399,7 @@ items:
           standard: true
           trigger: >-
             <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[core:item-delivery]{weapon} @Identifier[core:attack-interaction]{attack}.</p>
+            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: XtuyfISaiTpm1ubF
         _key: "!actors.items.effects!473f20c17be52eb5.473f20c17be52eb5.XtuyfISaiTpm1ubF"
@@ -1499,7 +1498,7 @@ items:
               @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
               @Identifier[keyword:deboosted]{deboost} any melee
               @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[core:attack-interaction]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+              @Identifier[interaction:attack]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -1656,7 +1655,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[core:bite-delivery]{bite delivery
+          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
           abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
@@ -1698,7 +1697,7 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
           <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
-          @Identifier[core:attack-interaction]{attack}.</p>
+          @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
         system:
@@ -1774,7 +1773,7 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
           <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[core:hand-delivery]{hand delivery abilities}.</p>
+          @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -1832,7 +1831,7 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
           <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
-          @Identifier[core:attack-interaction]{attack}.</p>
+          @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
         system:
@@ -1889,13 +1888,12 @@ items:
               <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack}
               instead. All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If
               the hit was critical, you instead take it as <i>two</i> @Identifier[damage:hack]{limb hacks}. If you
-              attempted to @Identifier[core:block-interaction]{block} the triggering
-              @Identifier[core:attack-interaction]{attack}, then a limb that @Identifier[keyword:using]{used} whatever
-              @Wiki[Category:Armaments]{item} you @Identifier[core:block-interaction]{blocked} with is the one that's
-              @Identifier[damage:hack]{hacked}. Otherwise, if the @Identifier[core:damage]{damage} was dealt by a
-              creature, they choose which limb is affected. If not, it is random. Only an
-              un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take the
-              @Identifier[core:damage]{damage} normally.</p>
+              attempted to @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack},
+              then a limb that @Identifier[keyword:using]{used} whatever @Wiki[Category:Armaments]{item} you
+              @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}.
+              Otherwise, if the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is
+              affected. If not, it is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If
+              that's not possible, you take the @Identifier[core:damage]{damage} normally.</p>
           powerSources:
             - martial
           range:
@@ -1906,8 +1904,8 @@ items:
           targets:
             - self
           trigger: >-
-            <p>You are hit by an @Identifier[core:attack-interaction]{attack} that would
-            @Identifier[core:damage]{damage} you.</p>
+            <p>You are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
+            you.</p>
         type: ability
       - _id: vYfWfB2gqCDhVYD9
         _key: "!actors.items.effects!473f20c17be52eb5.N92gKyLMFokW3Z8z.vYfWfB2gqCDhVYD9"
@@ -2161,8 +2159,8 @@ items:
             - self
           trigger: >-
             <p>You or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear} would be hit by an
-            @Identifier[core:active-maneuvers]{active} or @Identifier[core:reactive-maneuvers]{reactive}
-            @Identifier[core:attack-interaction]{attack} you can see.</p>
+            @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive}
+            @Identifier[interaction:attack]{attack} you can see.</p>
         type: ability
       - _id: jvjQqGr5JQAC23oS
         _key: "!actors.items.effects!473f20c17be52eb5.T1r5vGnW2N92gyuF.jvjQqGr5JQAC23oS"

@@ -5,7 +5,7 @@ export default {
   levels: {
     0: {
       icon: icons.manifest.piercing.none,
-      identifier: "core:attack-interaction",
+      identifier: "interaction:attack",
       label: "TERIOCK.MODELS.Piercing.MENU.0",
     },
     1: {

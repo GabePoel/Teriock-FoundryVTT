@@ -1,0 +1,78 @@
+_id: maneuver00000000
+_key: "!journal!maneuver00000000"
+flags:
+  core:
+    locked: true
+    viewMode: 2
+  teriock:
+    ruleIcon: ms-start
+    ruleType: maneuver
+name: Maneuvers
+pages:
+  - _id: active0000000000
+    _key: "!journal.pages!maneuver00000000.active0000000000"
+    name: Active
+    system:
+      img: systems/teriock/src/assets/thumbnails/maneuver/active.webp
+      slug: active
+    text:
+      content: >-
+        <p><b>Active maneuvers</b> are done proactively within the time scale of a single turn. On each creature's turn,
+        they may take up to <i>three</i> Actions in total. Every @Identifier[maneuver:active]{active ability} will
+        specify how many of these actions it consumes. They may be @Identifier[maneuver:active]{single actions},
+        @Identifier[maneuver:active]{double actions}, or @Identifier[maneuver:active]{triple actions}. Some
+        @Identifier[maneuver:active]{active abilities} may also be @Identifier[maneuver:active]{free actions}. These not
+        only don't consume a creature's actions, but can be done at <i>any</i> time (even on other creatures' turns)!
+        However, they cannot be used in reaction to other @Pack[teriock.abilities]{abilities}.</p>
+    type: rule
+  - _id: passive000000000
+    _key: "!journal.pages!maneuver00000000.passive000000000"
+    name: Passive
+    system:
+      img: systems/teriock/src/assets/thumbnails/maneuver/passive.webp
+      slug: passive
+    text:
+      content: >-
+        <p><b>Passive maneuvers</b> act in the background and don't require any decision to use.
+        @Identifier[maneuver:passive]{passive abilities} will always have a <b>duration</b> listed that tell you when
+        they are and aren't in effect.</p><aside class="notification warning
+        theme-dark"><p>@Identifier[maneuver:passive]{Passive abilities} are in effect whether you like them or not. You
+        can not simply choose to not use them.</p></aside>
+    type: rule
+  - _id: reactive00000000
+    _key: "!journal.pages!maneuver00000000.reactive00000000"
+    name: Reactive
+    system:
+      img: systems/teriock/src/assets/thumbnails/maneuver/reactive.webp
+      slug: reactive
+    text:
+      content: >-
+        <p><b>Reactive maneuvers</b> can only be done in response to some event that <b>triggers</b> them. Every
+        reactive maneuver will specify what its <b>triggering conditions</b> are. These could be
+        @Identifier[ability:tumble]{taking damage}, @Identifier[ability:resolve-conflict]{hearing another creature
+        speak}, @Identifier[ability:opportunity-attack]{another creature moving away from you}, or anything else. Each
+        creature has <i>only one</i> @Identifier[maneuver:reactive]{reaction} per turn. However, some
+        @Identifier[maneuver:reactive]{reactive abilities} are @Identifier[maneuver:reactive]{free reactions}. These
+        have no limit on the number of times they can be used, so long as their triggering condition is met every
+        time.</p><p>The order of reactive maneuver resolution is determined by a "last in, first out" stack. So if so if
+        a creature casts @Identifier[ability:fire-ball]{Fire Ball}, and another casts
+        @Identifier[ability:dispel-magic]{Dispel Magic}, and the creature that first cast
+        @Identifier[ability:fire-ball]{Fire Ball} casts @Identifier[ability:dispel-magic]{Dispel Magic} on the first
+        dispel, then the @Identifier[ability:fire-ball]{Fire Ball} resolves. A given creature can only use a given
+        @Identifier[maneuver:reactive]{reactive ability} once within a given stack.</p>
+    type: rule
+  - _id: slow000000000000
+    _key: "!journal.pages!maneuver00000000.slow000000000000"
+    name: Slow
+    system:
+      img: systems/teriock/src/assets/thumbnails/maneuver/slow.webp
+      slug: slow
+    text:
+      content: >-
+        <p><b>Slow maneuvers</b> are those that take longer than a single turn to execute. Some may be on the scale of a
+        @Identifier[core:short-rest]{short} or @Identifier[core:long-rest]{long rest}, in which case they cannot be used
+        in combat. Other @Identifier[maneuver:slow]{slow abilities}, such as most @Wiki[Category:Ritual delivery
+        abilities]{rituals}, have a more precise <b>execution time</b> (or <b>casting time</b>) specified in seconds,
+        minutes, hours, or some other defined unit of time. These can be done during combat so long as a round doesn't
+        pass without the creature executing them using @Identifier[ability:sustain]{Sustain} at least once.</p>
+    type: rule

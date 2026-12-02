@@ -16,6 +16,7 @@ export default {
     interaction: "ms-swords",
     notOnUse: "ms-sync",
     onUse: "ms-sync-disabled",
+    package: "ms-stacks",
     range: "ms-square-foot",
     scroll: "mdi-script",
     target: "ms-location-searching",

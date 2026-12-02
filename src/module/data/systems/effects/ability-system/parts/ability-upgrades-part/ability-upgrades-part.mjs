@@ -96,7 +96,7 @@ export default function AbilityUpgradesPart(Base) {
         const level = TERIOCK.CONFIG.competence.levels[amount].label;
         const upgrade = `@Identifier[${identifier}]{${level.toLocaleLowerCase(game.i18n.lang)}}`;
         const savesLabel = _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.saves");
-        const saves = `@Identifier[core:feat-interaction]{${savesLabel}}`;
+        const saves = `@Identifier[interaction:feat]{${savesLabel}}`;
         this.upgrades.competence.text = `<p>${
           _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })
         }</p>`;

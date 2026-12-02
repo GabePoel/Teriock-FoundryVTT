@@ -25,21 +25,21 @@ effects:
       interaction: manifest
       overview:
         base: >-
-          <p>You aim your weapon with deadly precision, causing @Identifier[core:item-delivery]{weapon attacks} you make
-          to be @Identifier[keyword:warded]{warded}.</p>
+          <p>You aim your weapon with deadly precision, causing @Identifier[delivery:item]{weapon attacks} you make to
+          be @Identifier[keyword:warded]{warded}.</p>
         fluent: >-
-          <p>If the @Identifier[core:item-delivery]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-          then its range is instead tripled.</p>
+          <p>If the @Identifier[delivery:item]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack}, then
+          its range is instead tripled.</p>
         proficient: >-
-          <p>If the @Identifier[core:item-delivery]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-          then its range is doubled.</p>
+          <p>If the @Identifier[delivery:item]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack}, then
+          its range is doubled.</p>
       powerSources:
         - martial
       range:
         unit: self
       requirements: >-
         <p>You must remain stationary until you make the @Identifier[keyword:warded]{warded}
-        @Identifier[core:attack-interaction]{attack}.</p>
+        @Identifier[interaction:attack]{attack}.</p>
       skill: true
       slug: accuracy
       standard: true
@@ -148,27 +148,26 @@ effects:
         base: passive
       improvement: >-
         <p>Your @Identifier[equipment:wheel]{wheel} counts as part of your body, it has no minimum
-        @Identifier[core:strength]{strength} requirement, and you may @Identifier[core:attack-interaction]{attack} with
-        it as though it were a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
+        @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with it as
+        though it were a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
       interaction: manifest
       maneuver: passive
       overview:
         base: >-
           <p>You count as an @Pack[teriock.equipment]{item} for the purposes of certain
-          @Identifier[core:item-target]{abilities that target them}. The relevant
-          @Identifier[core:item-target]{abilities} are those would apply one of the following
-          @Pack[teriock.properties]{properties} to a piece of @Pack[teriock.equipment]{equipment}. You take the effect
-          listed below instead. If the @Identifier[core:item-target]{ability} was @Identifier[source:magical]{magically
-          powered}, then any @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to
-          its other @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-          @Identifier[core:item-target]{ability} was delivered by a @Identifier[core:item-delivery]{weapon}, then the
-          @Identifier[core:damage]{damage} has all the
+          @Identifier[target:item]{abilities that target them}. The relevant @Identifier[target:item]{abilities} are
+          those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
+          @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
+          @Identifier[target:item]{ability} was @Identifier[source:magical]{magically powered}, then any
+          @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
+          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the @Identifier[target:item]{ability}
+          was delivered by a @Identifier[delivery:item]{weapon}, then the @Identifier[core:damage]{damage} has all the
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
           @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} would deal in addition to its other
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
           Take [[/damage 1d10]] @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}:
           Take a @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
-          @Identifier[core:self-delivery]{self delivery ability} you use is
+          @Identifier[delivery:self]{self delivery ability} you use is
           @Identifier[keyword:warded]{warded}.</li></ul><p>For any other passive @Pack[teriock.properties]{properties}
           that the @Pack[teriock.equipment]{equipment} may gain, your @Pack[teriock.bodyParts]{body parts} gain those
           @Pack[teriock.properties]{properties}. Additionally, any @Wiki[Category:AV granting abilities]{natural AV} you
@@ -495,7 +494,7 @@ effects:
           <p>[[lookup name]] only counts as a @Wiki[Category:Mental effects]{mental effect} on your enemies and a
           @Wiki[Category:Healing effects]{healing effect} on your allies. The @Identifier[core:healing]{healing's}
           duration is @Identifier[core:duration]{instant}.</p><aside class="notification info theme-dark"><p>People may
-          choose to fail @Identifier[core:feat-interaction]{feat saves}.</p></aside>
+          choose to fail @Identifier[interaction:feat]{feat saves}.</p></aside>
       powerSources:
         - magical
         - martial
@@ -606,10 +605,9 @@ effects:
           @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
           target abilities]{abilities that target them} (although they cannot be
           @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-          @Identifier[core:block-interaction]{block} with them and their @Identifier[core:block-interaction]{BV} is
-          +1.</p>
-        fluent: <p>The @Identifier[core:block-interaction]{BV} is now +3.</p>
-        proficient: <p>The @Identifier[core:block-interaction]{BV} is now +2.</p>
+          @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is +1.</p>
+        fluent: <p>The @Identifier[interaction:block]{BV} is now +3.</p>
+        proficient: <p>The @Identifier[interaction:block]{BV} is now +2.</p>
       powerSources:
         - martial
       range:
@@ -767,9 +765,9 @@ effects:
         base: >-
           <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy items} count as
           @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} for the purposes of @Wiki[Category:Weapon
-          target abilities]{abilities that target} or are @Identifier[core:item-delivery]{delivered by} them (although
-          they cannot be @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You
-          may @Identifier[core:attack-interaction]{attack} with them and their damage die is now [[/damage 1d4]].</p>
+          target abilities]{abilities that target} or are @Identifier[delivery:item]{delivered by} them (although they
+          cannot be @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+          @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]].</p>
         fluent: <p>The damage die is instead [[/damage 1d8]].</p>
         proficient: <p>The damage die is instead [[/damage 1d6]].</p>
       powerSources:

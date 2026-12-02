@@ -481,8 +481,7 @@ items:
               <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
               @Identifier[keyword:boosted]{boosted} with all melee
               @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[core:attack-interaction]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for
-              you.</p>
+              @Identifier[interaction:attack]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -602,15 +601,15 @@ items:
           maneuver: reactive
           overview:
             base: >-
-              <p>You may @Identifier[core:block-interaction]{block} with a @Identifier[core:block-interaction]{BV} equal
-              to your @Identifier[core:armor-class]{AV} for the purpose of [[lookup name]].</p>
+              <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
+              @Identifier[core:armor-class]{AV} for the purpose of [[lookup name]].</p>
           powerSources:
             - magical
           results:
             fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
             save: >-
-              <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[core:attack-interaction]{attack} you
-              @Identifier[core:block-interaction]{block} becomes @Identifier[property:shattered]{shattered}.</p>
+              <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[interaction:attack]{attack} you
+              @Identifier[interaction:block]{block} becomes @Identifier[property:shattered]{shattered}.</p>
           slug: shattering-armor
           targets:
             - item
@@ -1390,10 +1389,10 @@ items:
           maneuver: reactive
           overview:
             base: >-
-              <p>You may spend an unused @Identifier[core:active-maneuvers]{action} to
-              @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage}.</p>
+              <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+              triggering @Identifier[core:damage]{damage}.</p>
             proficient: >-
-              <p>You may spend an additional unused @Identifier[core:active-maneuvers]{action} to
+              <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
               @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
           powerSources:
             - martial
@@ -1402,7 +1401,7 @@ items:
           standard: true
           trigger: >-
             <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[core:item-delivery]{weapon} @Identifier[core:attack-interaction]{attack}.</p>
+            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: Zh3MD6QJw4j8MxK5
         _key: "!actors.items.effects!76aaa2dca1f8df7f.76aaa2dca1f8df7f.Zh3MD6QJw4j8MxK5"
@@ -1501,7 +1500,7 @@ items:
               @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
               @Identifier[keyword:deboosted]{deboost} any melee
               @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[core:attack-interaction]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+              @Identifier[interaction:attack]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -1701,7 +1700,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[core:bite-delivery]{bite delivery
+          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
           abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
@@ -1743,7 +1742,7 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
           <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
-          @Identifier[core:attack-interaction]{attack}.</p>
+          @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
         system:
@@ -1819,7 +1818,7 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
           <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[core:hand-delivery]{hand delivery abilities}.</p>
+          @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -1877,7 +1876,7 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
           <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
-          @Identifier[core:attack-interaction]{attack}.</p>
+          @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
         system:
@@ -3020,17 +3019,17 @@ items:
               <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator
               spells]{spells} created by others. When you come across a fully created spell using only words you are
               @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
-              @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT}
-              @Identifier[core:feat-interaction]{feat save} to attempt to learn it over the course of a
-              @Identifier[core:long-rest]{long rest}. If you succeed, you can add it to your rotator spell list. If you
-              fail, you are @Identifier[keyword:incapable]{incapable} of attempting to learn that spell again. The
-              @Identifier[core:game-master]{GM} may modify the @Identifier[core:difficulty-class]{DC} based on the
-              spell's complexity, your knowledge of the spell, any special training you receive, if the spell's creator
-              is there to assist you, or for any other factors they see fit. You may also attempt to learn words that
-              you come across as long as they are of elements you are @Identifier[core:fluency-bonus]{fluent} in. The
-              @Identifier[core:game-master]{GM} may adjust the @Identifier[core:difficulty-class]{DC} for these as they
-              see fit as well, but the default is @Identifier[core:difficulty-class]{DC} 15 + OP
-              @Identifier[core:intelligence]{INT} @Identifier[core:feat-interaction]{feat save}.</p>
+              @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat
+              save} to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed,
+              you can add it to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable}
+              of attempting to learn that spell again. The @Identifier[core:game-master]{GM} may modify the
+              @Identifier[core:difficulty-class]{DC} based on the spell's complexity, your knowledge of the spell, any
+              special training you receive, if the spell's creator is there to assist you, or for any other factors they
+              see fit. You may also attempt to learn words that you come across as long as they are of elements you are
+              @Identifier[core:fluency-bonus]{fluent} in. The @Identifier[core:game-master]{GM} may adjust the
+              @Identifier[core:difficulty-class]{DC} for these as they see fit as well, but the default is
+              @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
+              @Identifier[interaction:feat]{feat save}.</p>
             proficient: >-
               <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:elder-sorcery-creation]{Elder
               Sorcery Creation}, @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
@@ -3142,13 +3141,12 @@ items:
               <p>The triggering @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} is "transformed"
               into a @Identifier[damage:hack]{hack} instead of its normal effect. The type of the
               @Identifier[damage:hack]{hack} is determined by the target of the triggering
-              ability.</p><dl><dt>@Identifier[core:creature-target]{Creature target abilities}</dt><dd>Transformed into
-              a body hack.</dd><dt>@Identifier[core:vitals-target]{Vitals target abilities}</dt><dd>Transformed into a
-              vitals hack of your choice.</dd><dt>@Identifier[core:limb-target]{Arm target
-              abilities}</dt><dd>Transformed into an arm hack.</dd><dt>@Identifier[core:limb-target]{Leg target
-              abilities}</dt><dd>Transformed into a leg hack.</dd><dt>@Identifier[core:limb-target]{Limb target
-              abilities}</dt><dd>If no limb is specified in either the target or the effect, it is transformed into a
-              limb hack of your choice.</dd></dl><p>If the triggering
+              ability.</p><dl><dt>@Identifier[target:creature]{Creature target abilities}</dt><dd>Transformed into a
+              body hack.</dd><dt>@Identifier[target:vitals]{Vitals target abilities}</dt><dd>Transformed into a vitals
+              hack of your choice.</dd><dt>@Identifier[target:limb]{Arm target abilities}</dt><dd>Transformed into an
+              arm hack.</dd><dt>@Identifier[target:limb]{Leg target abilities}</dt><dd>Transformed into a leg
+              hack.</dd><dt>@Identifier[target:limb]{Limb target abilities}</dt><dd>If no limb is specified in either
+              the target or the effect, it is transformed into a limb hack of your choice.</dd></dl><p>If the triggering
               @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} was
               @Identifier[keyword:unblockable]{UB}, but you otherwise would have been able to
               @Identifier[ability:basic-block]{Block} it, you may treat it as though it
@@ -3212,12 +3210,11 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>When you @Identifier[core:attack-interaction]{attack} with @Identifier[ability:empathic-ray]{Empathic
-              Ray} or @Identifier[ability:treeform-ball]{Treeform Ball}, you may @Identifier[core:targets]{target} an
+              <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:empathic-ray]{Empathic Ray}
+              or @Identifier[ability:treeform-ball]{Treeform Ball}, you may @Identifier[core:targets]{target} an
               additional creature or the same creature twice. Any costs you pay must be paid twice and be the same for
-              both @Identifier[core:attack-interaction]{attacks}. These incur
-              @Identifier[core:attack-interaction]{attack penalties} as though they were two separate
-              @Identifier[core:attack-interaction]{attacks}.</p>
+              both @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack
+              penalties} as though they were two separate @Identifier[interaction:attack]{attacks}.</p>
             fluent: <p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p>
           powerSources:
             - martial
@@ -3337,8 +3334,8 @@ items:
               <p>You may select an additional @Identifier[core:targets]{target} within 30 feet of the triggering
               @Identifier[keyword:spell]{spell's} original @Identifier[core:targets]{target}. Your
               @Identifier[keyword:spell]{spell} @Identifier[core:targets]{targets} them as well. Any
-              @Identifier[core:attack-interaction]{attack rolls}, @Identifier[core:feat-interaction]{feat saves}, or
-              other necessary rolls must be made for the new @Identifier[core:targets]{target} as well.</p>
+              @Identifier[interaction:attack]{attack rolls}, @Identifier[interaction:feat]{feat saves}, or other
+              necessary rolls must be made for the new @Identifier[core:targets]{target} as well.</p>
           powerSources:
             - magical
           range:
@@ -3350,7 +3347,7 @@ items:
             - spell
           trigger: >-
             <p>A @Identifier[keyword:spell]{spell} you cast affects at least one target other than
-            @Identifier[core:self-target]{yourself}.</p>
+            @Identifier[target:self]{yourself}.</p>
         type: ability
       - _id: LdNKP8BhzOFhS7y4
         _key: "!actors.items.effects!76aaa2dca1f8df7f.nNYNMDLB23QAc92H.LdNKP8BhzOFhS7y4"
@@ -3416,7 +3413,7 @@ items:
           interaction: manifest
           maneuver: reactive
           overview:
-            base: <p>You cast a @Identifier[core:active-maneuvers]{single action spell} at the triggering creature.</p>
+            base: <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering creature.</p>
           powerSources:
             - magical
           range:
@@ -3579,10 +3576,9 @@ items:
           maneuver: reactive
           overview:
             base: >-
-              <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a
-              @Identifier[core:missile-delivery]{missile spell} that you are
-              @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical hit, then the
-              @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p>
+              <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile
+              spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a
+              critical hit, then the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p>
           powerSources:
             - magical
           preservedPaths:
@@ -3591,9 +3587,8 @@ items:
           slug: spell-strike
           standard: true
           trigger: >-
-            <p>You have just landed a hit with a @Identifier[core:item-delivery]{weapon} or
-            @Identifier[core:bite-delivery]{bite} @Identifier[core:attack-interaction]{attack} on another creature and
-            the effect has successfully applied.</p>
+            <p>You have just landed a hit with a @Identifier[delivery:item]{weapon} or @Identifier[delivery:bite]{bite}
+            @Identifier[interaction:attack]{attack} on another creature and the effect has successfully applied.</p>
         type: ability
     folder: 997cd433ccad17d7
     img: systems/teriock/src/assets/thumbnails/rank/rank-5-nature-mage.webp
