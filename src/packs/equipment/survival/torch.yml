@@ -11,8 +11,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/bashing.webp
     name: Bashing
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: bashing
     type: property
@@ -26,8 +29,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/flaming.webp
     name: Flaming
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: flaming
     type: property
@@ -42,11 +48,14 @@ effects:
     name: Burning
     system:
       _sup: W7zBwBVrBOlOAAnp
-      applyIfDampened: true
-      applyIfDeattuned: true
       damageType: fire
       elements:
         - flame
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: burning
     type: property
@@ -63,8 +72,6 @@ effects:
     name: Glowing
     system:
       _sup: W7zBwBVrBOlOAAnp
-      applyIfDeattuned: true
-      applyIfUnequipped: false
       automations:
         - _id: MwpH0UCfGn6VqfN8
           light:
@@ -74,6 +81,9 @@ effects:
             dim: 10
           type: light
       badge: "10"
+      ignoredSuppressions:
+        - dampened
+        - deattuned
       kind: intrinsic
       slug: glowing
     type: property

@@ -13,8 +13,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/ammunition.webp
     name: Ammunition
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -26,6 +24,11 @@ effects:
               type: override
               value: "true"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: ammunition
     type: property
@@ -39,8 +42,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/loading.webp
     name: Loading
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       slug: loading
     type: property
@@ -54,8 +60,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/two-handed.webp
     name: Two-Handed
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       slug: two-handed
     type: property
@@ -67,8 +76,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

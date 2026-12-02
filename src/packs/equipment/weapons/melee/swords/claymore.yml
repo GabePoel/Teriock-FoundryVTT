@@ -11,8 +11,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/armor-piercing.webp
     name: Armor Piercing
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: armor-piercing
     type: property
@@ -32,9 +35,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/cumbersome.webp
     name: Cumbersome
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
-      applyIfUnequipped: false
       automations:
         - _id: parameterChanges
           changes:
@@ -46,6 +46,9 @@ effects:
               type: add
               value: "1"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
       kind: flaw
       slug: cumbersome
     type: property
@@ -59,8 +62,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/two-handed.webp
     name: Two-Handed
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       slug: two-handed
     type: property
@@ -72,8 +78,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

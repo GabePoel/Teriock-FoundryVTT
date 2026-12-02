@@ -206,7 +206,6 @@ export default class AbilitySystem
       "system.grantOnly",
       "system.grantUse",
       ...super._displayToggles,
-      "system.applyIfDeattuned",
     ];
   }
 

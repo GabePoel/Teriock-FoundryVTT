@@ -13,8 +13,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/bashing.webp
     name: Bashing
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: bashing
     type: property
@@ -34,9 +37,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/cumbersome.webp
     name: Cumbersome
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
-      applyIfUnequipped: false
       automations:
         - _id: parameterChanges
           changes:
@@ -48,6 +48,9 @@ effects:
               type: add
               value: "1"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
       kind: flaw
       slug: cumbersome
     type: property
@@ -59,8 +62,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
     name: Unblockable
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -72,6 +73,11 @@ effects:
               type: upgrade
               value: "2"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: unblockable
     type: property

@@ -10,9 +10,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/shattered.webp
 name: Shattered
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
-  applyIfShattered: true
   automations:
     - _id: parameterChanges
       changes:
@@ -58,6 +55,12 @@ system:
           target: Item
           type: override
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
+    - shattered
   kind: intrinsic
   slug: shattered
 type: property

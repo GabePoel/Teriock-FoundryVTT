@@ -6,8 +6,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/dragon-scale.webp
 name: Dragon Scale
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: parameterChanges
       changes:
@@ -19,6 +17,11 @@ system:
           type: upgrade
           value: "2"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   slug: dragon-scale
 type: property

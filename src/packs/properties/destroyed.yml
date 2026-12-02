@@ -6,10 +6,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/destroyed.webp
 name: Destroyed
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
-  applyIfDestroyed: true
-  applyIfShattered: true
   automations:
     - _id: parameterChanges
       changes:
@@ -63,6 +59,13 @@ system:
           type: override
           value: "0"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentDestroyed
+    - parentUnequipped
+    - shattered
   kind: intrinsic
   slug: destroyed
 type: property

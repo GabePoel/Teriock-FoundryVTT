@@ -18,9 +18,6 @@ export default class ImbuementSystem extends mixClasses(ExecutedEffectSystem, Gr
 
   /** @inheritDoc */
   get _formPaths() {
-    return [...super._formPaths, {
-      legend: "TERIOCK.COMMON.Suppression",
-      paths: ["applyIfDampened", "applyIfDeattuned", "applyIfDestroyed", "applyIfShattered", "applyIfUnequipped"],
-    }];
+    return [...super._formPaths, "ignoredSuppressions"];
   }
 }

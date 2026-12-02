@@ -14,8 +14,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/mithril.webp
     name: Mithril
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -51,6 +49,11 @@ effects:
               type: multiply
               value: "40000"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       powerSources:
         - material
@@ -68,8 +71,11 @@ effects:
     name: Durable
     system:
       _sup: k1kdbn6dX7zSRgwb
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: durable
     type: property
@@ -84,8 +90,6 @@ effects:
     name: Unbreachable
     system:
       _sup: k1kdbn6dX7zSRgwb
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -97,6 +101,11 @@ effects:
               type: upgrade
               value: "1"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: unbreachable
     type: property

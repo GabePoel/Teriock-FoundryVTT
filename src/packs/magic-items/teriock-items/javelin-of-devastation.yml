@@ -48,7 +48,6 @@ effects:
           category: other
           name: Storms
           type: takeBoost
-      applyIfDeattuned: true
       delivery: self
       duration:
         unit: unlimited
@@ -58,6 +57,8 @@ effects:
         - storm
       executionTime:
         base: passive
+      ignoredSuppressions:
+        - deattuned
       interaction: manifest
       kind: flaw
       maneuver: passive
@@ -161,8 +162,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/thrown.webp
     name: Thrown
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: thrown
     type: property
@@ -215,8 +219,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

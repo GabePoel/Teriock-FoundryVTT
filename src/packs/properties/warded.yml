@@ -6,7 +6,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/warded.webp
 name: Warded
 system:
-  applyIfDeattuned: true
   automations:
     - _id: parameterChanges
       changes:
@@ -18,6 +17,10 @@ system:
           type: override
           value: "true"
       type: changes
+  ignoredSuppressions:
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   powerSources:
     - magical
   slug: warded

@@ -45,6 +45,9 @@ effects:
     img: icons/magic/light/explosion-star-large-teal-purple.webp
     name: Conditional Glowing
     system:
+      ignoredSuppressions:
+        - elderInactive
+        - parentUnequipped
       powerSources:
         - magical
       slug: clamis-cleaver-conditional-glowing
@@ -63,7 +66,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/runic.webp
     name: Runic
     system:
-      applyIfShattered: true
       automations:
         - _id: VNRGd9o4tkopLIeA
           changes:
@@ -88,6 +90,10 @@ effects:
           triggers:
             - turnEnd
           type: roll
+      ignoredSuppressions:
+        - elderInactive
+        - parentUnequipped
+        - shattered
       powerSources:
         - magical
       slug: runic
@@ -151,8 +157,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

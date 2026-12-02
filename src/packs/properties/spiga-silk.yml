@@ -8,8 +8,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/spiga-silk.webp
 name: Spiga Silk
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: parameterChanges
       changes:
@@ -31,6 +29,11 @@ system:
           type: multiply
           value: "180000"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   powerSources:
     - material

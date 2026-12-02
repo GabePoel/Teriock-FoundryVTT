@@ -1,7 +1,7 @@
 import { getSystemClass, mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { BaseSystemMixin, ChildSystemMixin } from "../../../mixins/_module.mjs";
 
-const { ActiveEffectTypeDataModel, fields } = foundry.data;
+const { ActiveEffectTypeDataModel } = foundry.data;
 
 /**
  * @import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
@@ -28,15 +28,22 @@ export default class BaseEffectSystem extends mixClasses(ActiveEffectTypeDataMod
   });
 
   /** @inheritDoc */
-  static defineSchema() {
-    return Object.assign(super.defineSchema(), { applyIfDeattuned: new fields.BooleanField() });
-  }
-
-  /** @inheritDoc */
   static migrateData(source, options) {
     for (const c of source.changes ?? []) {
       if (c.phase === "derived") { c.phase = "main"; }
       else if (c.phase === "special") { c.phase = "final"; }
+    }
+    const legacy = {
+      applyIfDampened: "dampened",
+      applyIfDeattuned: "deattuned",
+      applyIfDestroyed: "parentDestroyed",
+      applyIfShattered: "shattered",
+      applyIfUnequipped: "parentUnequipped",
+    };
+    if (!("ignoredSuppressions" in source) && Object.keys(legacy).some(k => k in source)) {
+      source.ignoredSuppressions = Object.entries(legacy).filter(([k]) =>
+        source[k] ?? (k === "applyIfUnequipped" && this.metadata.tags.granted)
+      ).map(([_k, v]) => v);
     }
     return super.migrateData(source, options);
   }
@@ -94,7 +101,7 @@ export default class BaseEffectSystem extends mixClasses(ActiveEffectTypeDataMod
    * @returns {boolean}
    */
   get needsAttunement() {
-    return (!this.applyIfDeattuned
+    return (!this.ignoredSuppressions.has("deattuned")
       && this.parent.parent?.metadata?.tags?.attunable
       && Boolean(this.parent.parent?.system.needsAttunement));
   }

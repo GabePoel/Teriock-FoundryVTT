@@ -10,8 +10,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/silver.webp
 name: Silver
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: JejFn57s6KSz53xM
       changes:
@@ -24,6 +22,11 @@ system:
           value: "2"
       type: changes
   damageType: silver
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   powerSources:
     - material

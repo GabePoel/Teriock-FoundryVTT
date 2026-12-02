@@ -419,7 +419,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       origin: this.source.uuid,
       system: {
         affinities: this.affinities.active.filter(applies).map(a => a.getEffectData(this)),
-        applyIfDeattuned: true,
         blocks: (await this.source.system.getPanelParts()).blocks,
         competence: { raw: this.competence.raw },
         critical: ["resultsAltCrit", "resultsBaseCrit"].includes(toggle.id),
@@ -428,6 +427,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
         executor: this.actor?.uuid ?? null,
         expirations: this.expirations.active.filter(applies).map(e => e.getEffectData(this)),
         heightened: this.heightened,
+        ignoredSuppressions: ["deattuned"],
         illusionLevel: this.source.system.illusionLevel,
         powerSources: this.source.system.powerSources.toObject(),
         slug: `${this.source.system.slug}-effect`,

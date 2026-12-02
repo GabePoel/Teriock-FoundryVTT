@@ -359,14 +359,12 @@ function getMenuSettings() {
         error: {
           icon: TERIOCK.DISPLAY.icons.manifest.ui.error,
           settings: {
-            errorMessages: {
+            hiddenErrorMessages: {
               columns: 2,
               inputType: "checkboxes",
               scope: "client",
               stacked: true,
-              type: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.error }), {
-                initial: Object.keys(TERIOCK.CONFIG.tip.error),
-              }),
+              type: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.error })),
               onChange: () => game.teriock.render({ applications: true, tooltips: true }),
             },
             showErrorTipsOnSheets: {
@@ -386,6 +384,22 @@ function getMenuSettings() {
         suppression: {
           icon: TERIOCK.DISPLAY.icons.manifest.ui.suppression,
           settings: {
+            hiddenSuppressionMessages: {
+              columns: 3,
+              inputType: "checkboxes",
+              scope: "client",
+              stacked: true,
+              type: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression })),
+              onChange: () => game.teriock.render({ applications: true }),
+            },
+            hiddenSuppressionMessageTypes: {
+              columns: 5,
+              inputType: "checkboxes",
+              scope: "client",
+              stacked: true,
+              type: new fields.SetField(new fields.StringField({ choices: childTypeChoices })),
+              onChange: () => game.teriock.render({ applications: true }),
+            },
             showSuppressionTipsOnSheets: {
               default: true,
               scope: "client",
@@ -397,26 +411,6 @@ function getMenuSettings() {
               scope: "client",
               type: Boolean,
               onChange: () => game.teriock.render({ tooltips: true }),
-            },
-            suppressionMessages: {
-              columns: 3,
-              inputType: "checkboxes",
-              scope: "client",
-              stacked: true,
-              type: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression }), {
-                initial: Object.keys(TERIOCK.CONFIG.tip.suppression),
-              }),
-              onChange: () => game.teriock.render({ applications: true }),
-            },
-            suppressionMessageTypes: {
-              columns: 5,
-              inputType: "checkboxes",
-              scope: "client",
-              stacked: true,
-              type: new fields.SetField(new fields.StringField({ choices: childTypeChoices }), {
-                initial: () => Object.keys(childTypeChoices()),
-              }),
-              onChange: () => game.teriock.render({ applications: true }),
             },
           },
         },

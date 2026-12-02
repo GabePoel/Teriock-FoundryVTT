@@ -9,8 +9,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
     name: Armor Voiding
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -22,6 +20,11 @@ effects:
               type: upgrade
               value: "1"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: armor-voiding
     type: property
@@ -41,9 +44,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/cumbersome.webp
     name: Cumbersome
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
-      applyIfUnequipped: false
       automations:
         - _id: parameterChanges
           changes:
@@ -55,6 +55,9 @@ effects:
               type: add
               value: "1"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
       kind: flaw
       slug: cumbersome
     type: property

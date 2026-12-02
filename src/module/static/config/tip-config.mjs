@@ -1,31 +1,97 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 
 const suppression = {
-  armor: "TERIOCK.SYSTEMS.Rank.MESSAGES.suppression.armor",
-  consumed: "TERIOCK.SYSTEMS.Consumable.MESSAGES.suppression.consumed",
-  dampened: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.dampened",
-  deattuned: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.deattuned",
-  dependee: "TERIOCK.SYSTEMS.BaseItem.MESSAGES.suppression.dependee",
-  destroyed: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.destroyed",
-  disabled: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.disabled",
-  elder: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.elder",
-  forced: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.forced",
-  inactiveMorph: "TERIOCK.SYSTEMS.Species.MESSAGES.suppression.inactiveMorph",
-  inactiveRanks: "TERIOCK.SYSTEMS.Archetype.MESSAGES.suppression.inactiveRanks",
-  notPrimary: "TERIOCK.SYSTEMS.Morph.MESSAGES.suppression.notPrimary",
-  parentDestroyed: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.destroyed",
-  parentStashed: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.stashed",
-  parentUnequipped: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.unequipped",
-  shattered: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.shattered",
-  stashed: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.stashed",
-  unequipped: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.unequipped",
-  unmounted: "TERIOCK.SYSTEMS.Mount.MESSAGES.suppression.unmounted",
-  unsustained: "TERIOCK.SYSTEMS.Executed.MESSAGES.suppression.unsustained",
+  armor: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.armor",
+    message: "TERIOCK.SYSTEMS.Rank.MESSAGES.suppression.armor",
+  },
+  consumed: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.consumed",
+    message: "TERIOCK.SYSTEMS.Consumable.MESSAGES.suppression.consumed",
+  },
+  dampened: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.dampened",
+    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.dampened",
+  },
+  deattuned: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.deattuned",
+    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.deattuned",
+  },
+  dependee: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.dependee",
+    message: "TERIOCK.SYSTEMS.BaseItem.MESSAGES.suppression.dependee",
+  },
+  destroyed: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.destroyed",
+    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.destroyed",
+  },
+  disabled: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.disabled",
+    message: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.disabled",
+  },
+  elderInactive: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.elderInactive",
+    message: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.elderInactive",
+  },
+  forced: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.forced",
+    message: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.forced",
+  },
+  inactiveMorph: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.inactiveMorph",
+    message: "TERIOCK.SYSTEMS.Species.MESSAGES.suppression.inactiveMorph",
+  },
+  inactiveRanks: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.inactiveRanks",
+    message: "TERIOCK.SYSTEMS.Archetype.MESSAGES.suppression.inactiveRanks",
+  },
+  notPrimary: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.notPrimary",
+    message: "TERIOCK.SYSTEMS.Morph.MESSAGES.suppression.notPrimary",
+  },
+  parentDestroyed: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.parentDestroyed",
+    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.destroyed",
+  },
+  parentStashed: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.parentStashed",
+    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.stashed",
+  },
+  parentUnequipped: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.parentUnequipped",
+    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.unequipped",
+  },
+  shattered: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.shattered",
+    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.shattered",
+  },
+  stashed: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.stashed",
+    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.stashed",
+  },
+  unequipped: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.unequipped",
+    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.unequipped",
+  },
+  unmounted: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.unmounted",
+    message: "TERIOCK.SYSTEMS.Mount.MESSAGES.suppression.unmounted",
+  },
+  unsustained: {
+    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.unsustained",
+    message: "TERIOCK.SYSTEMS.Executed.MESSAGES.suppression.unsustained",
+  },
 };
 
 const error = {
-  overCarriedCount: "TERIOCK.SYSTEMS.Equipment.MESSAGES.error.overCarriedCount",
-  overCarriedWeight: "TERIOCK.SYSTEMS.Equipment.MESSAGES.error.overCarriedWeight",
+  overCarriedCount: {
+    label: "TERIOCK.SYSTEMS.Child.ERRORS.overCarriedCount",
+    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.error.overCarriedCount",
+  },
+  overCarriedWeight: {
+    label: "TERIOCK.SYSTEMS.Child.ERRORS.overCarriedWeight",
+    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.error.overCarriedWeight",
+  },
 };
 
 const settings = {
@@ -35,5 +101,5 @@ const settings = {
 
 export default { error, settings, suppression };
 
-preLocalizeObject("CONFIG.tip.suppression");
-preLocalizeObject("CONFIG.tip.error");
+preLocalizeObject("CONFIG.tip.suppression", { keys: ["label", "message"], sort: true });
+preLocalizeObject("CONFIG.tip.error", { keys: ["label", "message"], sort: true });

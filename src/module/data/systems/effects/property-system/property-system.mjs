@@ -69,15 +69,7 @@ export default class PropertySystem
 
   /** @inheritDoc */
   get _displayToggles() {
-    return [
-      "system.applyIfDampened",
-      "system.applyIfDeattuned",
-      "system.applyIfDestroyed",
-      "system.applyIfShattered",
-      "system.applyIfUnequipped",
-      "system.consumption.enabled",
-      ...super._displayToggles,
-    ];
+    return ["system.consumption.enabled", ...super._displayToggles];
   }
 
   /** @inheritDoc */

@@ -9,7 +9,6 @@ folder: tym9EnqKfu692d6V
 img: systems/teriock/src/assets/thumbnails/ability/ward.webp
 name: Ward Hand Effect
 system:
-  applyIfDeattuned: true
   automations:
     - _id: kFO9JycS17x7ZrNe
       changeType: upgrade
@@ -27,6 +26,10 @@ system:
       triggers:
         - executeAbility
       type: trigger
+  ignoredSuppressions:
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   powerSources:
     - magical
   slug: ward-hand-effect

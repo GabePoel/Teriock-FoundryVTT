@@ -1569,10 +1569,13 @@ items:
         img: systems/teriock/src/assets/thumbnails/property/freezing.webp
         name: Freezing
         system:
-          applyIfDampened: true
           damageType: ice
           elements:
             - storm
+          ignoredSuppressions:
+            - dampened
+            - elderInactive
+            - parentUnequipped
           kind: intrinsic
           slug: freezing
         type: property
@@ -1586,8 +1589,11 @@ items:
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
-          applyIfDampened: true
-          applyIfDeattuned: true
+          ignoredSuppressions:
+            - dampened
+            - deattuned
+            - elderInactive
+            - parentUnequipped
           kind: intrinsic
           powerSources:
             - martial
@@ -1603,8 +1609,11 @@ items:
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
         system:
-          applyIfDampened: true
-          applyIfDeattuned: true
+          ignoredSuppressions:
+            - dampened
+            - deattuned
+            - elderInactive
+            - parentUnequipped
           kind: intrinsic
           slug: weapon
         type: property

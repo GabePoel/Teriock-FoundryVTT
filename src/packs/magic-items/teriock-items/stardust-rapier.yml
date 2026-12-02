@@ -40,8 +40,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/indestructible.webp
     name: Indestructible
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: indestructible
     type: property
@@ -60,8 +63,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/powered.webp
     name: Powered
     system:
-      applyIfDampened: true
       badge: "2"
+      ignoredSuppressions:
+        - dampened
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       powerSources:
         - magical
@@ -80,6 +86,10 @@ effects:
       damageType: holy
       elements:
         - life
+      ignoredSuppressions:
+        - dampened
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       powerSources:
         - divine
@@ -96,8 +106,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/silveel.webp
     name: Silveel
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: XAxhYA656zk0o2Hu
           changes:
@@ -124,6 +132,11 @@ effects:
               value: silver
           type: changes
       damageType: silveel
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       powerSources:
         - material
@@ -168,8 +181,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property
@@ -276,8 +292,11 @@ effects:
     name: Durable
     system:
       _sup: 2FKfXOsSOOSMyvJx
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: durable
     type: property
@@ -293,8 +312,6 @@ effects:
     name: Mithril
     system:
       _sup: V6z4x05KVTdARszh
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -330,6 +347,11 @@ effects:
               type: multiply
               value: "40000"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       powerSources:
         - material
@@ -350,8 +372,6 @@ effects:
     name: Silver
     system:
       _sup: V6z4x05KVTdARszh
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: JejFn57s6KSz53xM
           changes:
@@ -364,6 +384,11 @@ effects:
               value: "2"
           type: changes
       damageType: silver
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       powerSources:
         - material
@@ -380,8 +405,6 @@ effects:
     name: Unbreachable
     system:
       _sup: 2FKfXOsSOOSMyvJx
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -393,6 +416,11 @@ effects:
               type: upgrade
               value: "1"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: unbreachable
     type: property

@@ -17,8 +17,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/dirtydark.webp
 name: Dirtydark
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: Hc7Fidc1BDRoPpGj
       changes:
@@ -31,6 +29,11 @@ system:
           value: "150"
       type: changes
   damageType: dirtydark
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   powerSources:
     - material

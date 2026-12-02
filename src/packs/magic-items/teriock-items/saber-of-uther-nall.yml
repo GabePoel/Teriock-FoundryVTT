@@ -74,6 +74,9 @@ effects:
     img: icons/magic/control/debuff-chains-shackle-movement-red.webp
     name: Not Usable by Neutral Creatures
     system:
+      ignoredSuppressions:
+        - elderInactive
+        - parentUnequipped
       kind: flaw
     type: property
   - _id: ZBmupzN5yrmjo8qp
@@ -176,8 +179,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

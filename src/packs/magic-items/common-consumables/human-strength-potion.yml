@@ -55,8 +55,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/fragile.webp
     name: Fragile
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: XPChViJ1wli48yom
           activeQualifier: >-
@@ -76,6 +74,11 @@ effects:
               type: multiply
               value: "0.5"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       slug: fragile
     type: property
@@ -127,8 +130,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/searchable.webp
     name: Searchable
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       slug: searchable
     type: property
@@ -142,8 +148,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/small.webp
     name: Small
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: small
     type: property

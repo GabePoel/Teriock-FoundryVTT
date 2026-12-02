@@ -8,8 +8,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/ammunition.webp
 name: Ammunition
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: parameterChanges
       changes:
@@ -21,6 +19,11 @@ system:
           type: override
           value: "true"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   slug: ammunition
 type: property

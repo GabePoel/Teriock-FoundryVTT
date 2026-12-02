@@ -6,8 +6,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/unbreachable.webp
 name: Unbreachable
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: parameterChanges
       changes:
@@ -19,6 +17,11 @@ system:
           type: upgrade
           value: "1"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   slug: unbreachable
 type: property

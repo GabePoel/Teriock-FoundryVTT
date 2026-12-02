@@ -7,8 +7,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/spider-silk.webp
 name: Spider Silk
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: parameterChanges
       changes:
@@ -30,6 +28,11 @@ system:
           type: multiply
           value: "3000"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   powerSources:
     - material

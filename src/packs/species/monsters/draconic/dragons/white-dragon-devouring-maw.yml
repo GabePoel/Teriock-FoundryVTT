@@ -13,8 +13,11 @@ effects:
     img: icons/creatures/abilities/mouth-teeth-long-red.webp
     name: Biting
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       powerSources:
         - martial
@@ -28,8 +31,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
     name: Unblockable
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: parameterChanges
           changes:
@@ -41,6 +42,11 @@ effects:
               type: upgrade
               value: "2"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: unblockable
     type: property
@@ -52,8 +58,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

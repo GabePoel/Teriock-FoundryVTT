@@ -9,8 +9,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/fragile.webp
 name: Fragile
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: XPChViJ1wli48yom
       activeQualifier: >-
@@ -30,6 +28,11 @@ system:
           type: multiply
           value: "0.5"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: flaw
   slug: fragile
 type: property

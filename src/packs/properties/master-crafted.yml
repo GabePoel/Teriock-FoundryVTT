@@ -6,8 +6,6 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/master-crafted.webp
 name: Master Crafted
 system:
-  applyIfDampened: true
-  applyIfDeattuned: true
   automations:
     - _id: WIIqGsP8w6e6eQbp
       changes:
@@ -19,6 +17,11 @@ system:
           type: multiply
           value: "2"
       type: changes
+  ignoredSuppressions:
+    - dampened
+    - deattuned
+    - elderInactive
+    - parentUnequipped
   kind: intrinsic
   slug: master-crafted
 type: property

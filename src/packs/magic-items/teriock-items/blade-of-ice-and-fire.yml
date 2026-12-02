@@ -11,11 +11,14 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/burning.webp
     name: Burning
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       damageType: fire
       elements:
         - flame
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: burning
     type: property
@@ -196,8 +199,11 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: intrinsic
       slug: weapon
     type: property

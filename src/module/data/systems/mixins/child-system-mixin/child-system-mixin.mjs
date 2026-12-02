@@ -66,6 +66,7 @@ export default function ChildSystemMixin(Base) {
           { persisted: false },
         ),
         forceSuppressed: initialBoolean(),
+        ignoredSuppressions: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression })),
         kind: new fields.StringField({
           blank: false,
           choices: objectMap(this.metadata.kinds, v => v.label, { localize: true }),
@@ -83,9 +84,9 @@ export default function ChildSystemMixin(Base) {
     #getTipErrorMessages() {
       return new Set(
         Object.entries(this._getTipErrors()).filter(([k, v]) =>
-          game.settings.get("teriock", "errorMessages").has(k) && v()
+          !game.settings.get("teriock", "hiddenErrorMessages").has(k) && v()
         ).map(([k, _v]) => k),
-      ).map(k => TERIOCK.CONFIG.tip.error[k]);
+      ).map(k => TERIOCK.CONFIG.tip.error[k].message);
     }
 
     /**
@@ -93,17 +94,26 @@ export default function ChildSystemMixin(Base) {
      * @returns {Set<string>}
      */
     #getTipSuppressionMessages() {
-      if (!game.settings.get("teriock", "suppressionMessageTypes").has(this.parent.type)) { return new Set(); }
+      if (game.settings.get("teriock", "hiddenSuppressionMessageTypes").has(this.parent.type)) { return new Set(); }
       return new Set(
         Object.entries(this._getTipSuppressions()).filter(([k, v]) =>
-          game.settings.get("teriock", "suppressionMessages").has(k) && v()
+          !game.settings.get("teriock", "hiddenSuppressionMessages").has(k) && !this.ignoredSuppressions.has(k) && v()
         ).map(([k, _v]) => k),
-      ).map(k => TERIOCK.CONFIG.tip.suppression[k]);
+      ).map(k => TERIOCK.CONFIG.tip.suppression[k].message);
     }
 
     /** @inheritDoc */
     get _color() {
       return this._kindEntry.color;
+    }
+
+    /** @inheritDoc */
+    get _displayInputs() {
+      const suppressions = this._getTipSuppressions();
+      return [...super._displayInputs, {
+        choices: Object.fromEntries(Object.entries(TERIOCK.CONFIG.tip.suppression).filter(([k]) => k in suppressions)),
+        path: "system.ignoredSuppressions",
+      }];
     }
 
     /** @inheritDoc */
@@ -191,7 +201,7 @@ export default function ChildSystemMixin(Base) {
      * @returns {boolean}
      */
     get isSuppressed() {
-      return Object.values(this._getTipSuppressions()).some(s => s());
+      return Object.entries(this._getTipSuppressions()).some(([k, s]) => !this.ignoredSuppressions.has(k) && s());
     }
 
     /** @returns {boolean} */
@@ -229,7 +239,7 @@ export default function ChildSystemMixin(Base) {
     _getTipSuppressions() {
       return {
         disabled: this._isSuppressedDisabled.bind(this),
-        elder: this._isSuppressedElder.bind(this),
+        elderInactive: this._isSuppressedElder.bind(this),
         forced: this._isSuppressedForced.bind(this),
       };
     }

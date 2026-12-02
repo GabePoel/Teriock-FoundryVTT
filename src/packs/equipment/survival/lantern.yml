@@ -14,8 +14,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/fragile.webp
     name: Fragile
     system:
-      applyIfDampened: true
-      applyIfDeattuned: true
       automations:
         - _id: XPChViJ1wli48yom
           activeQualifier: >-
@@ -35,6 +33,11 @@ effects:
               type: multiply
               value: "0.5"
           type: changes
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
       kind: flaw
       slug: fragile
     type: property
@@ -50,8 +53,6 @@ effects:
     img: systems/teriock/src/assets/thumbnails/property/glowing.webp
     name: Glowing
     system:
-      applyIfDeattuned: true
-      applyIfUnequipped: false
       automations:
         - _id: MwpH0UCfGn6VqfN8
           light:
@@ -60,6 +61,9 @@ effects:
             color: "#c64600"
             dim: 10
           type: light
+      ignoredSuppressions:
+        - dampened
+        - deattuned
       kind: intrinsic
       preservedPaths:
         - system.badge
