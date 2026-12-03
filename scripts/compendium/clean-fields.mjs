@@ -33,7 +33,7 @@ const PROTECTED = new Set(["_id", "_key", "_stats", "name", "type"]);
 export function cleanDocument(doc) {
   delete doc.author;
   delete doc.ownership;
-  if (doc.type) { delete doc.sort; }
+  if (doc.type && !doc._key.startsWith("!journal.pages!")) { delete doc.sort; }
   if (["damage", "drain", "tradecraft"].includes(doc.type)) { delete doc.flags; }
   if (doc._stats) {
     delete doc._stats.createdTime;

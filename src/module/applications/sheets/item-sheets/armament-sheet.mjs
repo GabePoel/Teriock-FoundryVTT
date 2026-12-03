@@ -62,8 +62,10 @@ export default class ArmamentSheet extends ChildSheet {
  * @see {@link hookEvents.updateWorldTime}
  */
 async function refreshImbuementDurations() {
-  for (const app of ArmamentSheet.instances()) {
-    if (app.document.previewedTypes.imbuement.filter(i => i.isTemporary).length) { app.render(); }
-  }
+  await teriock.utils.renderApplications(
+    ArmamentSheet,
+    { parts: ["content"] },
+    (a) => a.document.previewedTypes.imbuement.some(i => i.isTemporary),
+  );
 }
 Hooks.on("updateWorldTime", refreshImbuementDurations);

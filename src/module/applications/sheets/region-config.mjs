@@ -51,8 +51,6 @@ export default class TeriockRegionConfig extends RegionConfig {
  * @see {@link hookEvents.updateWorldTime}
  */
 async function updateRegionDurations() {
-  for (const app of foundry.applications.instances.values()) {
-    if (app instanceof TeriockRegionConfig) { app.render({ parts: ["duration"] }); }
-  }
+  await teriock.utils.renderApplications(TeriockRegionConfig, { parts: ["duration"] });
 }
 Hooks.on("updateWorldTime", updateRegionDurations);

@@ -104,8 +104,10 @@ export default function PlayableActorSheetEffectsPart(Base) {
  * @see {@link hookEvents.updateWorldTime}
  */
 async function refreshEffectDurations() {
-  for (const app of foundry.applications.sheets.ActorSheetV2.instances()) {
-    if (app.document.previewedTags.applicable.filter(a => a.isTemporary).length) { app.render({ parts: ["effects"] }); }
-  }
+  await teriock.utils.renderApplications(
+    foundry.applications.sheets.ActorSheetV2,
+    { parts: ["effects"] },
+    (a) => a.document.previewedTags.applicable.some(e => e.isTemporary),
+  );
 }
 Hooks.on("updateWorldTime", refreshEffectDurations);

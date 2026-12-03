@@ -150,8 +150,6 @@ export default class ApplicableEffectSheet
  * @see {@link hookEvents.updateWorldTime}
  */
 async function refreshEffectDurations() {
-  for (const app of ApplicableEffectSheet.instances()) {
-    if (app.document.isTemporary) { app.render({ parts: ["duration"] }); }
-  }
+  await teriock.utils.renderApplications(ApplicableEffectSheet, { parts: ["duration"] }, (a) => a.document.isTemporary);
 }
 Hooks.on("updateWorldTime", refreshEffectDurations);

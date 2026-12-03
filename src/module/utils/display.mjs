@@ -1,4 +1,6 @@
 /**
+ * @import { ApplicationRenderOptions } from "@client/applications/_types.mjs";
+ * @import { ApplicationV2 } from "@client/applications/api/_module.mjs";
  * @import { DataField } from "@client/data/fields.mjs";
  * @import { DataModel } from "@client/abstract/data.mjs";
  * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
@@ -111,4 +113,16 @@ export function checkFieldVisibility(field, model) {
     }
   }
   return true;
+}
+
+/**
+ * Re-render all applications of a given class.
+ * @template {typeof ApplicationV2} TApplication
+ * @param {TApplication} applicationClass
+ * @param {boolean|ApplicationRenderOptions} [options=false]
+ * @param {(app: InstanceType<TApplication>) => boolean} [filter=Boolean]
+ * @returns {Promise<InstanceType<TApplication>[]>}
+ */
+export async function renderApplications(applicationClass, options = false, filter = Boolean) {
+  return Promise.all([...applicationClass.instances()].filter(filter).map(a => a.render(options)));
 }

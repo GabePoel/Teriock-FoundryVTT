@@ -5,7 +5,7 @@ import { terrainsField, tradecraftsField } from "../data/fields/tools/builders.m
 import { userSettingsModels } from "../data/models/settings-models/_module.mjs";
 import { TimeUnitModel } from "../data/models/unit-models/_module.mjs";
 import * as documents from "../documents/_module.mjs";
-import { objectMap } from "../utils/_module.mjs";
+import { objectMap, renderApplications } from "../utils/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -205,20 +205,20 @@ function getMenuSettings() {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             openConditionsAsJournalEntryPages: { default: true, scope: "user", type: Boolean },
             showInfoIcons: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             showUpdaterStates: {
               default: false,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             unlockSheetsByDefault: { default: false, scope: "user", type: Boolean },
           },
@@ -230,13 +230,19 @@ function getMenuSettings() {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ compendiums: true, tooltips: true }),
+              onChange: async () => {
+                await renderApplications(foundry.applications.sidebar.apps.Compendium);
+                game.tooltip.reactivate();
+              },
             },
             contentLinkTooltips: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ applications: true, tooltips: true }),
+              onChange: async () => {
+                await renderApplications(foundry.applications.api.ApplicationV2);
+                game.tooltip.reactivate();
+              },
             },
             documentTooltips: {
               columns: 2,
@@ -256,13 +262,19 @@ function getMenuSettings() {
                   ).map(d => d.documentName),
                 },
               ),
-              onChange: () => game.teriock.render({ applications: true, tooltips: true }),
+              onChange: async () => {
+                await renderApplications(foundry.applications.api.ApplicationV2);
+                game.tooltip.reactivate();
+              },
             },
             sidebarTooltips: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ sidebar: true, tooltips: true }),
+              onChange: async () => {
+                await renderApplications(foundry.applications.sidebar.AbstractSidebarTab);
+                game.tooltip.reactivate();
+              },
             },
           },
         },
@@ -289,12 +301,7 @@ function getMenuSettings() {
           icon: TERIOCK.DISPLAY.icons.manifest.ui.settings,
           settings: {
             playerMacrosFolderName: { default: "Player Macros", scope: "world", type: String },
-            preserveTargetRegions: {
-              default: true,
-              scope: "world",
-              type: Boolean,
-              onChange: () => game.teriock.render({ sidebar: true }),
-            },
+            preserveTargetRegions: { default: true, scope: "world", type: Boolean },
             sortNewPlayerMacros: { default: true, scope: "world", type: Boolean },
             triggerFireScope: {
               choices: {
@@ -349,6 +356,12 @@ function getMenuSettings() {
           settings: {
             developerMode: { default: false, scope: "world", type: Boolean },
             dontDropUuidsInTables: { default: false, scope: "world", type: Boolean },
+            showHiddenSubpages: {
+              default: false,
+              scope: "client",
+              type: Boolean,
+              onChange: () => renderApplications(teriock.applications.sheets.TeriockJournalEntrySheet),
+            },
           },
         },
       },
@@ -365,19 +378,19 @@ function getMenuSettings() {
               scope: "client",
               stacked: true,
               type: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.error })),
-              onChange: () => game.teriock.render({ applications: true, tooltips: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             showErrorTipsOnSheets: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             showErrorTipsOnTooltips: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ tooltips: true }),
+              onChange: () => game.tooltip.reactivate(),
             },
           },
         },
@@ -390,7 +403,7 @@ function getMenuSettings() {
               scope: "client",
               stacked: true,
               type: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression })),
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             hiddenSuppressionMessageTypes: {
               columns: 5,
@@ -398,19 +411,19 @@ function getMenuSettings() {
               scope: "client",
               stacked: true,
               type: new fields.SetField(new fields.StringField({ choices: childTypeChoices })),
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             showSuppressionTipsOnSheets: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ applications: true }),
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
             showSuppressionTipsOnTooltips: {
               default: true,
               scope: "client",
               type: Boolean,
-              onChange: () => game.teriock.render({ tooltips: true }),
+              onChange: () => game.tooltip.reactivate(),
             },
           },
         },
