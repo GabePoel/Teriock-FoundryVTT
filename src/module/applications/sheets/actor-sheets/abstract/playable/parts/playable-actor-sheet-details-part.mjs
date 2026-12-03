@@ -1,4 +1,4 @@
-import { asInf, createElement } from "../../../../../../utils/_module.mjs";
+import { asInf, checkEditable, createElement } from "../../../../../../utils/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
@@ -19,7 +19,7 @@ export default function PlayableActorSheetDetailsPart(Base) {
      * @returns {Promise<void>}
      */
     static async #onSetMovementAction(_event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       const tokens = this.document.token ? [this.document.token] : this.document.getActiveTokens(true, true);
       const updates = tokens.map(t => ({ _id: t.id, movementAction: target.dataset.movementAction }));
       await tokens[0]?.parent.updateEmbeddedDocuments("Token", updates);

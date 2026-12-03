@@ -6,7 +6,7 @@ import {
   ResourceSystem,
 } from "../../../../../data/systems/effects/_module.mjs";
 import { PowerSystem, RankSystem, SorcerySystem } from "../../../../../data/systems/items/_module.mjs";
-import { consolidateWriteOperations, makeIconClass, mixClasses } from "../../../../../utils/_module.mjs";
+import { checkEditable, consolidateWriteOperations, makeIconClass, mixClasses } from "../../../../../utils/_module.mjs";
 import { DocumentSelector } from "../../../../dialogs/_module.mjs";
 import BaseActorSheet from "../base-actor-sheet.mjs";
 import * as parts from "./parts/_module.mjs";
@@ -82,7 +82,7 @@ export default class TeriockPlayableActorSheet
    * @returns {Promise<void>}
    */
   static async #onToggleDocs(_event, target) {
-    if (!game.teriock.checkEditable(this)) { return; }
+    if (!checkEditable(this)) { return; }
     const docs = foundry.utils.getProperty(this.document, target.dataset.path) ?? [];
     const enabled = await DocumentSelector.selectMulti(docs, {
       checked: docs.filter(d => !d.disabled).map(r => r.uuid),

@@ -1,6 +1,6 @@
 import { UnitField } from "../../../data/fields/_module.mjs";
 import { TimeUnitModel } from "../../../data/models/unit-models/_module.mjs";
-import { makeIconClass } from "../../../utils/_module.mjs";
+import { checkActors, makeIconClass } from "../../../utils/_module.mjs";
 import { TeriockDialog } from "../../api/_module.mjs";
 import { DocumentSelector } from "../../dialogs/_module.mjs";
 import { HTMLDocumentIdElement } from "../../elements/_module.mjs";
@@ -168,7 +168,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
    */
   static async #onWorldEffects(event, target) {
     const actors = game.actors.selected;
-    if (!game.teriock.checkActors(actors)) { return; }
+    if (!checkActors(actors)) { return; }
     const setting = game.settings.get("teriock", "worldEffects", { document: true });
     const prefix = "TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS";
     if ((target.dataset.action === "removeWorldEffects") !== (event.button === 2)) {

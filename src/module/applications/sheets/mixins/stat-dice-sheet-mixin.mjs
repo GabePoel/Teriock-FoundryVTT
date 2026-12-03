@@ -1,3 +1,4 @@
+import { checkEditable } from "../../../utils/_module.mjs";
 import { StatDiceUpdater } from "../../dialogs/updaters/_module.mjs";
 
 /**
@@ -21,7 +22,7 @@ export default function StatDiceSheetMixin(Base) {
      * @returns {Promise<void>}
      */
     static async #onUpdateStatDice(_event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       await StatDiceUpdater.create({ pool: this.document.system.statDice[target.dataset.stat] });
     }
 

@@ -73,13 +73,4 @@ export default class TeriockActors extends Actors {
   get visible() {
     return Array.from(new Set(game.scenes.viewed?.tokens.map(token => token.actor).filter(Boolean) ?? []));
   }
-
-  /**
-   * Convenient alias for {@link TeriockManager.checkActors}.
-   * @param {Teriock.System.Existable<TeriockActor>} actors
-   * @returns {boolean}
-   */
-  check(actors) {
-    return game.teriock.checkActors(actors);
-  }
 }

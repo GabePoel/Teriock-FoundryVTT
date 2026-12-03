@@ -1,3 +1,4 @@
+export * from "./check.mjs";
 export * from "./config.mjs";
 export * from "./construction.mjs";
 export * from "./display.mjs";

@@ -1,6 +1,6 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { localizeChoices } from "../../../../helpers/localization.mjs";
-import { mergeMetadata, safeInf } from "../../../../utils/_module.mjs";
+import { checkScene, mergeMetadata, safeInf } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
 
@@ -206,7 +206,7 @@ export default class TargetAutomation extends BaseAutomation {
 
   /** @inheritDoc */
   async interactOnExecutionInput(execution) {
-    if (!game.teriock.checkScene()) { return; }
+    if (!checkScene()) { return; }
     this.#targetIds = game.user.targets.map(t => t.id);
     const data = await this.getRegionData({ execution, rollData: execution.getRollData() });
     data.color = game.user.color;

@@ -1,4 +1,4 @@
-import { toId } from "../../../../../../utils/_module.mjs";
+import { checkEditable, toId } from "../../../../../../utils/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
@@ -25,7 +25,7 @@ export default function PlayableActorSheetEffectsPart(Base) {
         await document?.sheet.render(true);
       }
       if (event.button === 0) {
-        if (!game.teriock.checkEditable(this)) { return; }
+        if (!checkEditable(this)) { return; }
         await this.document.toggleStatusEffect(target.dataset.condition);
       }
     }

@@ -1,3 +1,5 @@
+import { checkEditable } from "../../utils/_module.mjs";
+
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
  */
@@ -32,7 +34,7 @@ export default function HackStatApplicationMixin(Base) {
      * @this {HackStatApplication}
      */
     static async _onRollStatDie(event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       if (event.button === 2) { return this._unrollStatDie(event, target); }
       await this._rollStatDie(event, this._getStatDie(target));
     }
@@ -45,7 +47,7 @@ export default function HackStatApplicationMixin(Base) {
      * @this {HackStatApplication}
      */
     static async _onTakeCommand(_event, target) {
-      if (target.dataset.disable !== "false" && !game.teriock.checkEditable(this)) { return; }
+      if (target.dataset.disable !== "false" && !checkEditable(this)) { return; }
       await this.document.run(target.dataset.command, { showDialog: true });
     }
 
@@ -57,7 +59,7 @@ export default function HackStatApplicationMixin(Base) {
      * @this {HackStatApplication}
      */
     static async _onTakeHack(event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       const forward = this._hackForward !== (event.button === 2);
       await (forward ? onTakeHack : onTakeUnhack)(this.document, event, target);
     }

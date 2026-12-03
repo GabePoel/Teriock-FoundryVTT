@@ -1,4 +1,4 @@
-import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
+import { checkScene, mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
 import { localSelectionSchema } from "../../fields/tools/builders.mjs";
 import { SelectionPseudoDocumentMixin } from "../mixins/_module.mjs";
 import { BaseActivation } from "./abstract/_module.mjs";
@@ -39,7 +39,7 @@ export default class RegionActivation extends mixClasses(BaseActivation, Selecti
    * @returns {Promise<TeriockRegionDocument|null>}
    */
   async primaryAction() {
-    if (!game.teriock.checkScene()) { return null; }
+    if (!checkScene()) { return null; }
     const data = foundry.utils.mergeObject(this.data, {
       flags: { teriock: { createdBy: this.uuid, placedBy: game.user.id } },
       ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
@@ -70,7 +70,7 @@ export default class RegionActivation extends mixClasses(BaseActivation, Selecti
 
   /** @inheritDoc */
   async secondaryAction() {
-    if (!game.teriock.checkScene()) { return; }
+    if (!checkScene()) { return; }
     await canvas.scene.deleteEmbeddedDocuments(
       "Region",
       canvas.scene.regions.filter(r =>

@@ -1,4 +1,4 @@
-import { mergeMetadata, toClass } from "../../../../../utils/_module.mjs";
+import { checkActors, checkTokens, mergeMetadata, toClass } from "../../../../../utils/_module.mjs";
 import { BasePseudoDocument } from "../../../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -215,7 +215,7 @@ export default class BaseActivation extends BasePseudoDocument {
    * @returns {boolean}
    */
   checkActors() {
-    return game.teriock.checkActors(this.actors);
+    return checkActors(this.actors);
   }
 
   /**
@@ -223,7 +223,7 @@ export default class BaseActivation extends BasePseudoDocument {
    * @returns {boolean}
    */
   checkTokens() {
-    return game.teriock.checkTokens(this.tokens);
+    return checkTokens(this.tokens);
   }
 
   /**

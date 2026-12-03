@@ -1,4 +1,4 @@
-import { makeIconClass, mixClasses } from "../../../utils/_module.mjs";
+import { checkEditable, makeIconClass, mixClasses } from "../../../utils/_module.mjs";
 import { BaseDocumentSheetMixin } from "../../api/_module.mjs";
 import { RulebookUpdater } from "../../dialogs/_module.mjs";
 import {
@@ -49,7 +49,7 @@ export default class BasePageSheet
    * @this {BasePageSheet}
    */
   static async #onUpdateRulebook() {
-    if (!game.teriock.checkEditable(this)) { return; }
+    if (!checkEditable(this)) { return; }
     await RulebookUpdater.create({
       document: this.document,
       paths: ["flags.teriock.ruleType", "flags.teriock.ruleIcon", "flags.teriock.hiddenSubpage"],

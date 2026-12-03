@@ -1,5 +1,5 @@
 import { TeriockActor, TeriockFolder, TeriockTokenDocument } from "../../../documents/_module.mjs";
-import { mergeMetadata, mixClasses, toId } from "../../../utils/_module.mjs";
+import { checkScene, mergeMetadata, mixClasses, toId } from "../../../utils/_module.mjs";
 import { SelectionPseudoDocumentMixin } from "../mixins/_module.mjs";
 import { BaseActivation } from "./abstract/_module.mjs";
 
@@ -199,7 +199,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
    * @returns {Promise<TeriockTokenDocument[]>}
    */
   async primaryAction() {
-    if (!game.teriock.checkScene()) { return []; }
+    if (!checkScene()) { return []; }
     await game.teriock.minimizeStart();
     try {
       const tokens = await this.#placeTokens();
@@ -214,7 +214,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
 
   /** @inheritDoc */
   async secondaryAction() {
-    if (!game.teriock.checkScene()) { return []; }
+    if (!checkScene()) { return []; }
     await canvas.scene.deleteEmbeddedDocuments(
       "Token",
       canvas.scene.tokens.filter(t =>

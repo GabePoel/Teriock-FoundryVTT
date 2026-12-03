@@ -2,7 +2,7 @@ import { TeriockDialog } from "../../applications/api/_module.mjs";
 import { interpretTerm, parsePayload } from "../../applications/ux/enrichment-helpers.mjs";
 import { BaseRoll } from "../../dice/rolls/_module.mjs";
 import { DealCommandExecution } from "../../executions/activity-executions/_module.mjs";
-import { batchWrite, makeIconClass, toCamelCase } from "../../utils/_module.mjs";
+import { batchWrite, checkActors, makeIconClass, toCamelCase } from "../../utils/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -181,7 +181,7 @@ export default class CommandManager {
     }
     if (typeof entry?.reverse === "string") { return this.run(entry.reverse, actors, options); }
     if (typeof entry?.reverse !== "function") { return null; }
-    if (!entry.noActor && !game.actors.check(actors)) { return null; }
+    if (!entry.noActor && !checkActors(actors)) { return null; }
     await this.#write(entry.reverse, actors, await this.#resolve(entry, actors, options));
     return { actors, amount: options.amount };
   }
@@ -199,7 +199,7 @@ export default class CommandManager {
     if (entry.numeric && options.formula != null && !options.apply) {
       return this.#deal(key, actors, options, game.settings.get("teriock", "showRollDialogs"));
     }
-    if (!entry.noActor && !game.actors.check(actors)) { return null; }
+    if (!entry.noActor && !checkActors(actors)) { return null; }
     options = { ...options };
     if (entry.numeric) { options.morganti = Boolean(entry.numeric.morganti && options.morganti); }
     if (entry.numeric && options.showDialog) {

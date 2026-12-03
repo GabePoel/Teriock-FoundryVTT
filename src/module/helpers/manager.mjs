@@ -5,10 +5,8 @@ import { CommandManager } from "./interaction/_module.mjs";
  * @import { ApplicationV2 } from "@client/applications/api/_module.mjs";
  */
 
-// TODO: Checking things by running them through here is goofy and it should probably be utils helpers or something
-
 /**
- * Singleton class that manages Teriock-specific states and functionality.
+ * Singleton class that manages Teriock-specific states and functionality since editing `Game` itself is prolly bad.
  */
 export default class TeriockManager {
   constructor() {
@@ -23,23 +21,6 @@ export default class TeriockManager {
 
   /** @type {ApplicationV2[]} */
   #minimizedApplications = [];
-
-  /**
-   * Check if what's provided exists or is an empty array or set.
-   * @param {Teriock.System.Existable<*>} existable
-   * @param {string} [message]
-   * @param {string} [type]
-   * @param {object} [options]
-   * @returns {boolean}
-   */
-  #check(existable, message, type = "error", options = { localize: true }) {
-    let valid = true;
-    if (!existable) { valid = false; }
-    if (Array.isArray(existable) && !existable.length) { valid = false; }
-    if (existable instanceof Set && existable.size === 0) { valid = false; }
-    if (message && !valid) { ui.notifications.notify(message, type, options); }
-    return valid;
-  }
 
   /**
    * Actors that need basic abilities added to them once ready.
@@ -77,46 +58,6 @@ export default class TeriockManager {
    */
   get basicAbilities() {
     return this.#basicAbilities;
-  }
-
-  /**
-   * Check if there's actors and give a warning if not.
-   * @param {Teriock.System.Existable<TeriockActor>} actors
-   * @returns {boolean}
-   */
-  checkActors(actors) {
-    return this.#check(actors, "TERIOCK.DIALOGS.Common.ERRORS.noActor");
-  }
-
-  /**
-   * Check if a sheet or document is editable and give a warning if not.
-   * @param {ApplicationV2|TeriockDocument} appOrDoc
-   * @returns {boolean}
-   */
-  checkEditable(appOrDoc) {
-    const sheet = appOrDoc instanceof foundry.abstract.Document ? appOrDoc.sheet : appOrDoc;
-    const valid = Boolean(sheet.isEditable);
-    if (!valid) { ui.notifications.notify("TERIOCK.DIALOGS.Common.ERRORS.notEditable", "error", { localize: true }); }
-    return valid;
-  }
-
-  /**
-   * Check if there's an active scene and give a warning if not.
-   * @returns {boolean}
-   */
-  checkScene() {
-    const valid = Boolean(canvas?.scene);
-    if (!valid) { ui.notifications.notify("TERIOCK.DIALOGS.Common.ERRORS.noScene", "error", { localize: true }); }
-    return valid;
-  }
-
-  /**
-   * Check if there's tokens and give a warning if not.
-   * @param {Teriock.System.Existable<TeriockToken|TeriockTokenDocument>} tokens
-   * @returns {boolean}
-   */
-  checkTokens(tokens) {
-    return this.#check(tokens, "TERIOCK.DIALOGS.Common.ERRORS.noToken");
   }
 
   /**

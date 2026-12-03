@@ -1,3 +1,4 @@
+import { checkEditable } from "../../../../../../utils/_module.mjs";
 import { DocumentSelector } from "../../../../../dialogs/_module.mjs";
 
 /**
@@ -18,7 +19,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
      * @returns {Promise<void>}
      */
     static async #onIncreaseCover(event) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       if (event.button === 0) {
         if (this.document.system.cover < 3) { await this.document.run("cover"); }
         else { await this.document.run("uncover", { amount: 3 }); }
@@ -59,7 +60,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
      */
     static async #onResetAttackPenalty() {
       const combatant = this.document.defaultCombatant;
-      if (!combatant || !game.teriock.checkEditable(this)) { return; }
+      if (!combatant || !checkEditable(this)) { return; }
       await combatant.update({ "system.attackPenalty": 0 });
     }
 
@@ -121,7 +122,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
      */
     static async #onToggleReaction() {
       const combatant = this.document.defaultCombatant;
-      if (!combatant || !game.teriock.checkEditable(this)) { return; }
+      if (!combatant || !checkEditable(this)) { return; }
       await combatant.update({
         "system.reactions": combatant.system.reactions ? 0 : TERIOCK.CONFIG.combat.maxReactions,
       });
@@ -147,7 +148,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
      * @returns {Promise<void>}
      */
     static async #onToggleSb() {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       await this.document.update({ "system.offense.sb": !this.document._source.system.offense.sb });
     }
 
@@ -195,7 +196,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
     async #onChangeCombatantInput(event) {
       event.stopPropagation();
       const combatant = this.document.defaultCombatant;
-      if (!combatant || !game.teriock.checkEditable(this)) { return; }
+      if (!combatant || !checkEditable(this)) { return; }
       const input = /** @type {HTMLInputElement} */ (event.currentTarget);
       await combatant.update({ [input.dataset.name]: Number(input.value) });
     }

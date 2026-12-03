@@ -1,4 +1,4 @@
-import { makeIconClass, mixClasses } from "../../utils/_module.mjs";
+import { checkEditable, makeIconClass, mixClasses } from "../../utils/_module.mjs";
 import { BaseApplicationMixin } from "../api/mixins/_module.mjs";
 import { RulebookUpdater } from "../dialogs/_module.mjs";
 
@@ -15,7 +15,7 @@ export default class TeriockJournalEntrySheet extends mixClasses(JournalEntryShe
    * @this {TeriockJournalEntrySheet}
    */
   static async #onUpdateRulebook() {
-    if (!game.teriock.checkEditable(this)) { return; }
+    if (!checkEditable(this)) { return; }
     await RulebookUpdater.create({
       document: this.document,
       paths: ["flags.teriock.ruleType", "flags.teriock.ruleIcon", "flags.core.viewMode"],

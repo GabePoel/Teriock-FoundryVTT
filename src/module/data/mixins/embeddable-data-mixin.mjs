@@ -1,5 +1,5 @@
 import { TeriockContextMenu, TeriockTextEditor } from "../../applications/ux/_module.mjs";
-import { makeIcon } from "../../utils/_module.mjs";
+import { checkEditable, makeIcon } from "../../utils/_module.mjs";
 
 /**
  * @import { ApplicationHeaderControlsEntry } from "@client/applications/_types.mjs";
@@ -12,7 +12,6 @@ import { makeIcon } from "../../utils/_module.mjs";
  * Mixin that provides support for embedding as a card.
  * @template {MixinBase} T
  * @param {T} Base
- * @todo Turn into data mixin.
  */
 export default function EmbeddableDataMixin(Base) {
   /**
@@ -82,7 +81,7 @@ export default function EmbeddableDataMixin(Base) {
             if (!fn) { return; }
             ev.stopImmediatePropagation();
             ev.preventDefault();
-            if (["chatDoc", "openDoc", "useDoc"].includes(action) || game.teriock.checkEditable(relative)) {
+            if (["chatDoc", "openDoc", "useDoc"].includes(action) || checkEditable(relative)) {
               await fn(ev, relative);
             }
           });

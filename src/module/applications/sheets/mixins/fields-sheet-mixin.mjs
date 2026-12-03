@@ -1,4 +1,4 @@
-import { makeIconClass } from "../../../utils/_module.mjs";
+import { checkEditable, makeIconClass } from "../../../utils/_module.mjs";
 import * as updaters from "../../dialogs/updaters/_module.mjs";
 
 /**
@@ -24,7 +24,7 @@ export default function FieldsSheetMixin(Base) {
      * @this {DocumentSheetV2}
      */
     static async #onOpenFieldUpdater(_event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       const path = target.dataset.path ?? target.getAttribute("name");
       if (!this.document.getFieldForProperty(path)) { return; }
       await updaters.BaseUpdater.create({ document: this.document, parentApp: this, paths: [path] });
@@ -38,7 +38,7 @@ export default function FieldsSheetMixin(Base) {
      * @this {DocumentSheetV2}
      */
     static async #onOpenUpdater(_event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       await updaters[target.dataset.updater]?.create({ document: this.document, parentApp: this });
     }
 
@@ -50,7 +50,7 @@ export default function FieldsSheetMixin(Base) {
      * @this {DocumentSheetV2}
      */
     static async #onUpdatePaths(_event, target) {
-      if (!game.teriock.checkEditable(this)) { return; }
+      if (!checkEditable(this)) { return; }
       const paths = target.dataset.paths?.split(/\s+/).filter(Boolean);
       if (!paths?.length) { return; }
       await updaters.BaseUpdater.create({
