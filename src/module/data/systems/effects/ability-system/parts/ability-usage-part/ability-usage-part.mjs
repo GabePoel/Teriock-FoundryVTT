@@ -76,6 +76,13 @@ export default function AbilityUsagePart(Base) {
       });
     }
 
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      if (source.delivery === "item") { source.delivery = "armament"; }
+      if (Array.isArray(source.targets)) { source.targets = source.targets.map(t => (t === "item" ? "armament" : t)); }
+      return super.migrateData(source, options);
+    }
+
     /**
      * Execution wrappers.
      * @returns {string[]}
@@ -183,11 +190,11 @@ export default function AbilityUsagePart(Base) {
     }
 
     /**
-     * If this ability needs an item.
+     * If this ability needs an armament.
      * @returns {boolean}
      */
-    get needsItem() {
-      return Boolean(TERIOCK.CONFIG.ability.delivery[this.delivery]?.needsItem);
+    get needsArmament() {
+      return Boolean(TERIOCK.CONFIG.ability.delivery[this.delivery]?.needsArmament);
     }
 
     /** @inheritDoc */
@@ -203,7 +210,7 @@ export default function AbilityUsagePart(Base) {
       if (this.delivery) { data[`delivery.${this.delivery}`] = 1; }
       data["delivery.ball"] = Number(this.isBall);
       data["delivery.contact"] = Number(this.isContact);
-      data["delivery.item"] = Number(this.needsItem);
+      data["delivery.item"] = Number(this.needsArmament);
       data["delivery.ranged"] = Number(this.isRanged);
       data["delivery.ray"] = Number(this.isRay);
       data["delivery.strike"] = Number(this.isStrike);

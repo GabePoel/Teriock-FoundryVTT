@@ -165,8 +165,8 @@ export default {
   elderSorcery: { addWord: "ms-text-increase", words: "ms-dictionary" },
   equipment: {
     ammunition: "mdi-arrow-projectile-multiple",
+    classifications: "ms-flag",
     dampen: "ms-notifications-off",
-    equipmentClasses: "ms-flag",
     equipmentType: "ms-shapes",
     glue: "ms-link",
     identify: "ms-visibility",

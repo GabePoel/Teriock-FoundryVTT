@@ -6,8 +6,8 @@ const categoryConfig = {
   body: { label: "TYPES.Item.body", suggestions: "registry" },
   class: { label: "TYPES.JournalEntryPage.class", suggestions: "registry" },
   classification: {
-    label: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentClasses.label",
-    suggestions: "CONFIG.equipment.equipmentClasses",
+    label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
+    suggestions: "CONFIG.equipment.classifications",
   },
   condition: { label: "TYPES.ActiveEffect.condition", suggestions: "registry" },
   damage: { label: "TYPES.JournalEntryPage.damage", suggestions: "registry" },

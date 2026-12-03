@@ -44,6 +44,7 @@ export default function ArmamentSystemMixin(Base) {
       return Object.assign(super.defineSchema(), {
         av: defenseField(),
         bv: defenseField(),
+        classifications: slugSetField(TERIOCK.CONFIG.equipment.classifications),
         commands: new fields.SetField(
           new fields.StringField({
             choices: objectMap(TERIOCK.CONFIG.command, i => i.numeric?.take, {
@@ -58,7 +59,6 @@ export default function ArmamentSystemMixin(Base) {
           twoHanded: rollableFormulaField({ placeholder: _loc("COMMON.None") }),
           types: new fields.SetField(new SlugField()),
         }, { multiChangePaths: ["base", "twoHanded"] }),
-        equipmentClasses: slugSetField(TERIOCK.CONFIG.equipment.equipmentClasses),
         range: new MultiChangeField({
           long: new UnitField(ArmamentRangeUnitModel),
           reach: new UnitField(ArmamentReachUnitModel),
@@ -85,6 +85,7 @@ export default function ArmamentSystemMixin(Base) {
 
     /** @inheritDoc */
     static migrateData(source, options) {
+      foundry.abstract.Document._addDataFieldMigration(source, "equipmentClasses", "classifications");
       const range = source.range;
       if (range && !("reach" in range) && (range.melee === false || range.long?.unit === "self")) {
         range.reach = { unit: "none" };
@@ -137,6 +138,19 @@ export default function ArmamentSystemMixin(Base) {
             : "",
         ],
       };
+    }
+
+    /**
+     * Equipment classes tags.
+     * @returns {Teriock.Display.DisplayTag[]}
+     */
+    get _classificationTags() {
+      return Array.from(this.classifications).map(t => {
+        return {
+          label: TERIOCK.CONFIG.equipment.classifications[t]?.label,
+          tooltip: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
+        };
+      });
     }
 
     /** @returns {Teriock.Panels.PanelBar} */
@@ -218,20 +232,7 @@ export default function ArmamentSystemMixin(Base) {
 
     /** @inheritDoc */
     get _displayTags() {
-      return [...super._displayTags, ...this._equipmentClassesTags, ...this._armamentTags];
-    }
-
-    /**
-     * Equipment classes tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _equipmentClassesTags() {
-      return Array.from(this.equipmentClasses).map(t => {
-        return {
-          label: TERIOCK.CONFIG.equipment.equipmentClasses[t]?.label,
-          tooltip: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentClasses.label",
-        };
-      });
+      return [...super._displayTags, ...this._classificationTags, ...this._armamentTags];
     }
 
     /**
@@ -441,7 +442,7 @@ export default function ArmamentSystemMixin(Base) {
         data[`property.${p.system.slug}`] = 1;
       }
       for (const command of this.commands) { data[`command.${TERIOCK.CONFIG.command[command].slug}`] = 1; }
-      for (const equipmentClass of this.equipmentClasses) { data[`classification.${equipmentClass}`] = 1; }
+      for (const classification of this.classifications) { data[`classification.${classification}`] = 1; }
       return data;
     }
 

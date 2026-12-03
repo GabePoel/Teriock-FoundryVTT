@@ -102,7 +102,7 @@ export default class EquipmentSystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    return ["system.equipmentClasses", ...super._displayInputs];
+    return ["system.classifications", ...super._displayInputs];
   }
 
   /** @inheritDoc */

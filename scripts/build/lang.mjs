@@ -79,7 +79,7 @@ const LANG = base;
 
 if (!fs.existsSync(DIR)) { fs.mkdirSync(DIR); }
 
-const WIKI_TITLE_SUFFIXES = [" creatures", "ly powered abilities", " powered abilities", " effects"];
+const WIKI_TITLE_SUFFIXES = [" classification armaments", " family creatures", " trait creatures", " effects"];
 
 /**
  * Capitalize each word.
@@ -117,10 +117,10 @@ statuses.TERIOCK.STATUSES.Conditions = wikiKeys(index.condition);
 
 Object.assign(terms.TERIOCK.TERMS, {
   Classes: wikiKeys(index.class),
+  Classifications: wikiKeys(index.classification, true),
   EffectTypes: wikiKeys(index.effect, true),
   Elements: wikiKeys(index.element),
-  EquipmentClasses: wikiKeys(index.classification, true),
-  Families: Object.fromEntries(Object.keys(index.family).map(k => [toCamelCase(k), toTitleCase(k)])),
+  Families: wikiKeys(index.family, true),
   PowerSources: wikiKeys(index.source),
   Tradecrafts: wikiKeys(index.tradecraft),
   Traits: { ...wikiKeys(index.trait, true), corporeal: "Corporeal", skeletal: "Skeletal", spectral: "Spectral" },

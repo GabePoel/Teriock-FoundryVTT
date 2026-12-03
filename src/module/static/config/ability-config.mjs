@@ -8,12 +8,19 @@ export default {
     },
   },
   delivery: {
+    armament: /** @type {Teriock.Config.DeliveryEntry} */ {
+      allowPiercing: true,
+      contact: true,
+      identifier: "delivery:armament",
+      label: "TERIOCK.TERMS.Delivery.armament",
+      needsArmament: true,
+    },
     armor: /** @type {Teriock.Config.DeliveryEntry} */ {
       allowPiercing: true,
       contact: true,
       identifier: "delivery:armor",
       label: "TERIOCK.TERMS.Delivery.armor",
-      needsItem: true,
+      needsArmament: true,
     },
     aura: /** @type {Teriock.Config.DeliveryEntry} */ {
       aoe: true,
@@ -43,19 +50,12 @@ export default {
       identifier: "delivery:hand",
       label: "TERIOCK.TERMS.Delivery.hand",
     },
-    item: /** @type {Teriock.Config.DeliveryEntry} */ {
-      allowPiercing: true,
-      contact: true,
-      identifier: "delivery:item",
-      label: "TERIOCK.TERMS.Delivery.item",
-      needsItem: true,
-    },
     magelore: /** @type {Teriock.Config.DeliveryEntry} */ {
       allowPiercing: true,
       contact: true,
       identifier: "delivery:magelore",
       label: "TERIOCK.TERMS.Delivery.magelore",
-      needsItem: true,
+      needsArmament: true,
     },
     missile: /** @type {Teriock.Config.DeliveryEntry} */ {
       allowPiercing: true,
@@ -72,7 +72,7 @@ export default {
       contact: true,
       identifier: "delivery:shield",
       label: "TERIOCK.TERMS.Delivery.shield",
-      needsItem: true,
+      needsArmament: true,
     },
     sight: /** @type {Teriock.Config.DeliveryEntry} */ {
       identifier: "delivery:sight",
@@ -84,7 +84,7 @@ export default {
       contact: true,
       identifier: "delivery:weapon",
       label: "TERIOCK.TERMS.Delivery.weapon",
-      needsItem: true,
+      needsArmament: true,
     },
   },
   deliveryPackage: {
@@ -207,10 +207,10 @@ export default {
     ability: { label: "TERIOCK.TERMS.Targets.ability" },
     area: { label: "TERIOCK.TERMS.Targets.area" },
     arm: { label: "TERIOCK.TERMS.Targets.arm", targetsActor: true },
+    armament: { label: "TERIOCK.TERMS.Targets.armament", targetsArmament: true },
     armor: { label: "TERIOCK.TERMS.Targets.armor", targetsArmament: true },
     attack: { label: "TERIOCK.TERMS.Targets.attack" },
     creature: { label: "TERIOCK.TERMS.Targets.creature", targetsActor: true },
-    item: { label: "TERIOCK.TERMS.Targets.item", targetsArmament: true },
     leg: { label: "TERIOCK.TERMS.Targets.leg", targetsActor: true },
     self: { label: "TERIOCK.TERMS.Targets.self", targetsActor: true },
     ship: { label: "TERIOCK.TERMS.Targets.ship" },

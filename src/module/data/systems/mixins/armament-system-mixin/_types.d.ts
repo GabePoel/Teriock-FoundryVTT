@@ -17,7 +17,7 @@ declare global {
         types: Set<Slug>;
       };
       /** <schema> Equipment Classes */
-      equipmentClasses: Set<Teriock.Keys.Classification>;
+      classifications: Set<Teriock.Keys.Classification>;
       /** <schema> Flaws */
       flaws: string;
       /** <schema> The commands this deals */

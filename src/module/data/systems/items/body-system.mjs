@@ -38,11 +38,11 @@ export default class BodySystem
     return {
       ...(await super.getPanelParts()),
       bars: this._withKindBar([this._attackBar, this._defenseBar, {
-        icon: TERIOCK.DISPLAY.icons.manifest.equipment.equipmentClasses,
-        label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentClasses.label"),
+        icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
+        label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label"),
         wrappers: [
           this.range.description,
-          ...Panel.simplifyTags(this._equipmentClassesTags),
+          ...Panel.simplifyTags(this._classificationTags),
           ...Panel.simplifyTags(this._armamentTags),
         ],
       }]),
@@ -51,8 +51,8 @@ export default class BodySystem
 
   /** @inheritDoc */
   prepareSpecialData() {
-    this.equipmentClasses.add("body-parts");
-    if (this.av.value) { this.equipmentClasses.add("armor"); }
+    this.classifications.add("body-parts");
+    if (this.av.value) { this.classifications.add("armor"); }
     super.prepareSpecialData();
   }
 }

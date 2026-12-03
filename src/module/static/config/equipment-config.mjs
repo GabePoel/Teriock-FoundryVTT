@@ -4,7 +4,7 @@ import { colors, icons } from "../display/_module.mjs";
 import kindConfig from "./kind-config.mjs";
 
 export default {
-  equipmentClasses: wikiIndexToConfig("classification", "TERIOCK.TERMS.EquipmentClasses"),
+  classifications: wikiIndexToConfig("classification", "TERIOCK.TERMS.Classifications"),
   kind: /** @enum {Teriock.Config.KindEntry} */ {
     enchanted: {
       color: colors.palette.blue,
@@ -27,5 +27,5 @@ export default {
   unidentifiedProperties: ["cumbersome", "destroyed", "glowing", "master-crafted", "morganti", "shattered", "small"],
 };
 
-preLocalizeObject("CONFIG.equipment.equipmentClasses", { key: "label" });
+preLocalizeObject("CONFIG.equipment.classifications", { key: "label" });
 preLocalizeObject("CONFIG.equipment.kind", { keys: ["label"] });

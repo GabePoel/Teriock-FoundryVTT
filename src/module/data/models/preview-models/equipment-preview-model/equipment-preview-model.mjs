@@ -37,11 +37,11 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
       attuned: new TernaryField({ label: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned" }),
-      consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),
-      equipmentClasses: nullStringField({
-        choices: TERIOCK.CONFIG.equipment.equipmentClasses,
-        label: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentClasses.label",
+      classifications: nullStringField({
+        choices: TERIOCK.CONFIG.equipment.classifications,
+        label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
       }),
+      consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),
       equipped: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipped.label" }),
       identified: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label" }),
       kind: nullStringField({
@@ -73,7 +73,7 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
   get _formPathsSelect() {
     return [
       ...super._formPathsSelect,
-      "filters.equipmentClasses",
+      "filters.classifications",
       "filters.properties",
       "filters.style",
       "filters.kind",
@@ -107,7 +107,7 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
         && this._checkTernaryFilter(f.identified, system?.identification?.identified)
         && this._checkTernaryFilter(f.consumable, system?.consumption?.enabled)
         && (!f.kind || system?.kind === f.kind)
-        && (!f.equipmentClasses || (system?.equipmentClasses || new Set()).has(f.equipmentClasses))
+        && (!f.classifications || (system?.classifications || new Set()).has(f.classifications))
         && (!f.style || system?.style === f.style)
       ) { yield document; }
     }

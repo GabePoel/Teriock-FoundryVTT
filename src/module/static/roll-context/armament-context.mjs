@@ -62,7 +62,7 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.values(TERIOCK.CONFIG.command).filter(v => v.numeric).forEach(v => {
     armamentContext[`command.${v.slug}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.command", { name: v.label });
   });
-  Object.entries(TERIOCK.CONFIG.equipment.equipmentClasses).forEach(([k, v]) => {
+  Object.entries(TERIOCK.CONFIG.equipment.classifications).forEach(([k, v]) => {
     armamentContext[`classification.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.classification", { name: v.label });
   });
   game.teriock.identifiers.equipmentTypes.entries().filter(([, e]) => e.name).forEach(([k, e]) => {

@@ -380,8 +380,8 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
     }
     armament = this._reselectArmamentForProperties(armament, "hand", handPropertySlugs);
     armament = this._reselectArmamentForProperties(armament, "magelore", ["magelore"]);
-    armament = this._reselectArmamentForEquipmentClass(armament, "armor", "armor");
-    armament = this._reselectArmamentForEquipmentClass(armament, "shield", "shields");
+    armament = this._reselectArmamentForClassification(armament, "armor", "armor");
+    armament = this._reselectArmamentForClassification(armament, "shield", "shields");
     return armament;
   }
 
@@ -522,12 +522,12 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
    * Find the armament that matches a certain equipment class.
    * @param {TeriockItem<"body"|"equipment">|null} armament
    * @param {Teriock.Keys.Delivery} delivery
-   * @param {Teriock.Keys.Classification} equipmentClass
+   * @param {Teriock.Keys.Classification} classification
    * @returns {TeriockItem<"body"|"equipment">|null}
    */
-  _reselectArmamentForEquipmentClass(armament, delivery, equipmentClass) {
-    if (this.source.system.delivery === delivery && !armament?.system.equipmentClasses.has(equipmentClass)) {
-      armament = this.actor.previewedTags.armament.find(a => a.active && a.system.equipmentClasses.has(equipmentClass));
+  _reselectArmamentForClassification(armament, delivery, classification) {
+    if (this.source.system.delivery === delivery && !armament?.system.classifications.has(classification)) {
+      armament = this.actor.previewedTags.armament.find(a => a.active && a.system.classifications.has(classification));
     }
     return armament;
   }

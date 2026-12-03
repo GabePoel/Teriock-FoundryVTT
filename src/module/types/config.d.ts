@@ -202,7 +202,7 @@ declare global {
       contact?: boolean;
       identifier: Identifier;
       label: string;
-      needsItem?: boolean;
+      needsArmament?: boolean;
       ranged?: boolean;
       sizes?: string;
       template?: string;

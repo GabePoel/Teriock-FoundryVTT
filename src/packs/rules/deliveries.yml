@@ -19,10 +19,10 @@ pages:
       content: >-
         <p>@Pack[teriock.abilities]{Abilities} with the <b>aura</b> delivery source are ones that could affect every
         target within some specified radius, centered on the @Identifier[core:executor]{executor}. Any targeted
-        creatures that are at least partially within the area are affected. Any targeted items
-        @Identifier[keyword:bearing]{bared} by creatures at least partially within the area are affected as well. Unless
-        specifically noted by the @Pack[teriock.abilities]{ability}, the @Identifier[core:executor]{executor} is not
-        affected.</p>
+        creatures that are at least partially within the area are affected. Any targeted
+        @Pack[teriock.equipment]{armaments} @Identifier[keyword:bearing]{bared} by creatures at least partially within
+        the area are affected as well. Unless specifically noted by the @Pack[teriock.abilities]{ability}, the
+        @Identifier[core:executor]{executor} is not affected.</p>
     type: rule
   - _id: bite000000000000
     _key: "!journal.pages!delivery00000000.bite000000000000"
@@ -51,10 +51,10 @@ pages:
         target within some specified radius, originating from the @Identifier[core:executor]{executor}. Rather than
         extending uniformly from the @Identifier[core:executor]{executor} like an @Identifier[delivery:aura]{aura},
         these spread in a 60 degree arc centered along a direction of @Identifier[core:executor]{executor's} choice. Any
-        targeted creatures that are at least partially within the area are affected. Any targeted items
-        @Identifier[keyword:bearing]{bared} by creatures at least partially within the area are affected as well. Unless
-        specifically noted by the @Pack[teriock.abilities]{ability}, the @Identifier[core:executor]{executor} is not
-        affected.</p>
+        targeted creatures that are at least partially within the area are affected. Any targeted
+        @Pack[teriock.equipment]{armaments} @Identifier[keyword:bearing]{bared} by creatures at least partially within
+        the area are affected as well. Unless specifically noted by the @Pack[teriock.abilities]{ability}, the
+        @Identifier[core:executor]{executor} is not affected.</p>
     type: rule
   - _id: hand000000000000
     _key: "!journal.pages!delivery00000000.hand000000000000"
@@ -76,24 +76,6 @@ pages:
         sourced abilities} is the reach of the @Identifier[core:executor]{executor's} arm (or other appendage). This
         depends in part on the creature's @Identifier[core:size]{size}, but is usually 5 feet.</p>
     type: rule
-  - _id: item000000000000
-    _key: "!journal.pages!delivery00000000.item000000000000"
-    name: Item
-    system:
-      img: systems/teriock/src/assets/thumbnails/delivery/item.webp
-      slug: item
-    text:
-      content: >-
-        <p><b>Item delivery</b> abilities are transmitted from the @Identifier[core:executor]{executor} to the
-        @Identifier[core:targets]{target} via one of the @Identifier[core:executor]{executor's} items. Some
-        @Identifier[delivery:item]{item delivery abilities} may only specify "item" as the source. Others may give a
-        more specific description such as "@Identifier[delivery:weapon]{weapon}",
-        "@Identifier[delivery:shield]{shield}", "@Identifier[delivery:armor]{armor}", or
-        "@Identifier[delivery:magelore]{magelore}". These are all considered to be delivered with items and are just a
-        shorthand for the type of item that can be used.</p><p>The @Identifier[core:range]{range} of
-        @Identifier[delivery:item]{item delivery abilities} is that of the @Wiki[Category:Armaments]{item} that delivers
-        it.</p>
-    type: rule
   - _id: missile000000000
     _key: "!journal.pages!delivery00000000.missile000000000"
     name: Missile
@@ -105,15 +87,15 @@ pages:
         <p>@Pack[teriock.abilities]{Abilities} with the <b>missile</b> source are those that would have spell stones in
         live action <a target="_blank" rel="nofollow noreferrer noopener" class="external text"
         href="https://www.fanwar.com/">FanWar</a>. These are most often @Identifier[interaction:attack]{attacks}, but do
-        not have any physical @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} or other
-        @Wiki[Category:Armaments]{item} that mediates them. Instead, these @Pack[teriock.abilities]{abilities} may
-        correspond to a @Identifier[ability:fire-ball]{ball of fire}, a @Identifier[ability:lightning-ray]{bolt of
-        lightning}, a @Identifier[ability:wind-shuriken]{gust of wind}, or some other phenomenon. Missile
+        not have any physical @Identifier[property:weapon]{weapon} or other @Pack[teriock.equipment]{armament} that
+        mediates them. Instead, these @Pack[teriock.abilities]{abilities} may correspond to a
+        @Identifier[ability:fire-ball]{ball of fire}, a @Identifier[ability:lightning-ray]{bolt of lightning}, a
+        @Identifier[ability:wind-shuriken]{gust of wind}, or some other phenomenon. Missile
         @Identifier[interaction:attack]{attacks} have a @Identifier[core:boons-and-banes]{bane} against a target if
         their @Identifier[core:executor]{executor} is within that target's @Identifier[core:size]{reach}. Missile
         sourced @Pack[teriock.abilities]{abilities} also require that the creature executing them have an open
         hand.</p><aside class="notification info theme-dark"><p>A creature with @Identifier[ability:staff-touch]{Staff
-        Touch} wielding a @Identifier[property:magelore]{magelore item} in their hand, counts as having that hand
+        Touch} wielding a @Identifier[property:magelore]{magelore armament} in their hand, counts as having that hand
         open.</p></aside>
     type: rule
   - _id: self000000000000
@@ -155,10 +137,10 @@ pages:
       content: >-
         <p><b>Magelore delivery</b> @Pack[teriock.abilities]{abilities} are transmitted from the
         @Identifier[core:executor]{executor} to the @Identifier[core:targets]{target} via one of the
-        @Identifier[core:executor]{executor's} @Identifier[property:magelore]{magelore} items. This is a more specific
-        kind of @Identifier[delivery:item]{item delivery}.</p><p>The @Identifier[core:range]{range} of a magelore
-        delivery @Pack[teriock.abilities]{ability} is that of the @Identifier[property:magelore]{magelore} item that
-        delivers it.</p>
+        @Identifier[core:executor]{executor's} @Identifier[property:magelore]{magelore}
+        @Pack[teriock.equipment]{armaments}. This is a more specific kind of @Identifier[delivery:armament]{armament
+        delivery}.</p><p>The @Identifier[core:range]{range} of a magelore delivery @Pack[teriock.abilities]{ability} is
+        that of the @Identifier[property:magelore]{magelore} armament that delivers it.</p>
     type: rule
   - _id: shield0000000000
     _key: "!journal.pages!delivery00000000.shield0000000000"
@@ -170,10 +152,10 @@ pages:
       content: >-
         <p><b>Shield delivery</b> @Pack[teriock.abilities]{abilities} are transmitted from the
         @Identifier[core:executor]{executor} to the @Identifier[core:targets]{target} via one of the
-        @Identifier[core:executor]{executor's} @Wiki[Category:Shield classification armaments (page does not
-        exist)]{shields}..</p><p>The @Identifier[core:range]{range} of @Identifier[delivery:shield]{shield delivery
-        abilities} is that of the @Wiki[Category:Shield classification armaments (page does not exist)]{shield} that
-        delivers it.</p>
+        @Identifier[core:executor]{executor's}
+        @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}..</p><p>The @Identifier[core:range]{range}
+        of @Identifier[delivery:shield]{shield delivery abilities} is that of the
+        @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield} that delivers it.</p>
     type: rule
   - _id: armor00000000000
     _key: "!journal.pages!delivery00000000.armor00000000000"
@@ -185,10 +167,10 @@ pages:
       content: >-
         <p><b>Armor delivery</b> @Pack[teriock.abilities]{abilities} are transmitted from the
         @Identifier[core:executor]{executor} to the @Identifier[core:targets]{target} via the
-        @Identifier[core:executor]{executor's} @Wiki[Category:Armor classification armaments]{armor}. This is a more
-        specific kind of @Identifier[delivery:item]{item delivery}.</p><p>The @Identifier[core:range]{range} of
-        @Identifier[delivery:armor]{armor delivery abilities} is that of the @Wiki[Category:Armor classification
-        armaments]{armor} that delivers it.</p>
+        @Identifier[core:executor]{executor's} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}. This
+        is a more specific kind of @Identifier[delivery:armament]{armament delivery}.</p><p>The
+        @Identifier[core:range]{range} of @Identifier[delivery:armor]{armor delivery abilities} is that of the
+        @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} that delivers it.</p>
     type: rule
   - _id: weapon0000000000
     _key: "!journal.pages!delivery00000000.weapon0000000000"
@@ -200,8 +182,26 @@ pages:
       content: >-
         <p><b>Weapon delivery</b> @Pack[teriock.abilities]{abilities} are transmitted from the
         @Identifier[core:executor]{executor} to the @Identifier[core:targets]{target} via one of the
-        @Identifier[core:executor]{executor's} @Wiki[Category:Weapon property armaments (page does not exist)]{weapons}.
-        This is a more specific kind of @Identifier[delivery:item]{item delivery}.</p><p>The
-        @Identifier[core:range]{range} of @Identifier[delivery:weapon]{weapon delivery abilities} is that of the
-        @Wiki[Category:Weapon property armaments (page does not exist)]{weapon} that delivers it.</p>
+        @Identifier[core:executor]{executor's} @Identifier[property:weapon]{weapons}. This is a more specific kind of
+        @Identifier[delivery:armament]{armament delivery}.</p><p>The @Identifier[core:range]{range} of
+        @Identifier[delivery:weapon]{weapon delivery abilities} is that of the @Identifier[property:weapon]{weapon} that
+        delivers it.</p>
+    type: rule
+  - _id: armament00000000
+    _key: "!journal.pages!delivery00000000.armament00000000"
+    name: Armament
+    system:
+      img: systems/teriock/src/assets/thumbnails/delivery/item.webp
+      slug: armament
+    text:
+      content: >-
+        <p><b>Armament delivery</b> abilities are transmitted from the @Identifier[core:executor]{executor} to the
+        @Identifier[core:targets]{target} via one of the @Identifier[core:executor]{executor's} armaments. Some
+        @Identifier[delivery:armament]{armament delivery abilities} may only specify "armament" as the source. Others
+        may give a more specific description such as "@Identifier[delivery:weapon]{weapon}",
+        "@Identifier[delivery:shield]{shield}", "@Identifier[delivery:armor]{armor}", or
+        "@Identifier[delivery:magelore]{magelore}". These are all considered to be delivered with armaments and are just
+        a shorthand for the type of armament that can be used.</p><p>The @Identifier[core:range]{range} of
+        @Identifier[delivery:armament]{armament delivery abilities} is that of the @Pack[teriock.equipment]{armament}
+        that delivers it.</p>
     type: rule

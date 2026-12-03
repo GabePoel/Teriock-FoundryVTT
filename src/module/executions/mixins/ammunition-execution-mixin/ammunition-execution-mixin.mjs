@@ -40,7 +40,7 @@ export default function AmmunitionExecutionMixin(Base) {
       return {
         document: this.ammunition,
         editable: true,
-        label: _loc("TERIOCK.TERMS.EquipmentClasses.ammunition"),
+        label: _loc("TERIOCK.TERMS.Classifications.ammunition"),
         nullable: true,
         getChoices: () =>
           this.actor?.previewedTypes.equipment.filter(e =>
