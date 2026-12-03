@@ -167,3 +167,22 @@
     }
   }
 }
+
+body:not(.teriock-docked-tabs, .detached)
+  .application:has(> .window-content > .teriock-vertical-tabs):not(.minimized, .minimizing, .maximizing) {
+  &,
+  .window-content {
+    overflow: unset;
+  }
+
+  .window-header {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+  }
+
+  .window-content,
+  .window-content > :not(.teriock-vertical-tabs) {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+  }
+}

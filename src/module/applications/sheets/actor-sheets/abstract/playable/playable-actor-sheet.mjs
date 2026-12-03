@@ -110,6 +110,7 @@ export default class TeriockPlayableActorSheet
     },
     position: { height: 600, width: 800 },
     window: {
+      contentClasses: ["teriock-horizontal-parts"],
       controls: [{
         action: "deathBagPull",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.execution.deathBag, "contextMenu"),
