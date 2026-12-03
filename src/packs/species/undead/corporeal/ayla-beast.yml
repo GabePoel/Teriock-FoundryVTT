@@ -356,9 +356,9 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-          @Identifier[keyword:boosted]{boosted} with all melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attacks}
-          and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
       powerSources:
         - martial
       range:
@@ -729,8 +729,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       range:
@@ -799,7 +799,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -926,7 +928,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: K3GUbwisoRqE8nnI
       competence:
@@ -950,8 +953,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: grQDHIjVBZ4q8evo
     _key: "!items.effects!3cb6131a0fbfc2b7.grQDHIjVBZ4q8evo"
@@ -1010,9 +1013,9 @@ effects:
         base: >-
           <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
           @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-          @Identifier[keyword:deboosted]{deboost} any melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attack} to
-          make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
       powerSources:
         - martial
       range:
@@ -1125,19 +1128,21 @@ img: systems/teriock/src/assets/thumbnails/creature/ayla-beast.webp
 name: Ayla Beast
 system:
   appearance: >-
-    <p>These creatures take the look of the @Wiki[Category:Animal creatures]{animals} they inhabit. Most often, they
-    have been seen as walruses, polar bears, or @Identifier[creature:roc]{rocs}. But, they could be any
-    @Wiki[Category:Animal creatures]{animal}. Parts of [[lookup name style=lc]]s appear black and rotten. Their eyes
-    often appear hollow and oozing. They are hulking mutants of what they were but are often two to five
+    <p>These creatures take the look of the @Wiki[Category:Animal trait creatures]{animals} they inhabit. Most often,
+    they have been seen as walruses, polar bears, or @Identifier[creature:roc]{rocs}. But, they could be any
+    @Wiki[Category:Animal trait creatures]{animal}. Parts of [[lookup name style=lc]]s appear black and rotten. Their
+    eyes often appear hollow and oozing. They are hulking mutants of what they were but are often two to five
     @Identifier[core:size]{sizes} larger.</p>
   br: 18
   description: >-
     <p>Ayla creatures are thought to be infected by some ancient Dagdeoth magic adrift in the high mountains of Northern
-    Teriock. They maintain all @Pack[teriock.abilities]{abilities} of the @Wiki[Category:Animal creatures]{animal} they
-    inhabit.</p>
+    Teriock. They maintain all @Pack[teriock.abilities]{abilities} of the @Wiki[Category:Animal trait creatures]{animal}
+    they inhabit.</p>
+  effectTypes:
+    - disease
   instructions: >-
     <p>This does not describe all of a creature's @Pack[teriock.abilities]{abilities}. It should always be paired with
-    another @Wiki[Category:Animal creatures]{animal creature type} which it modifies.</p>
+    another @Wiki[Category:Animal trait creatures]{animal creature type} which it modifies.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/ayla-beast.webp
     ring: true

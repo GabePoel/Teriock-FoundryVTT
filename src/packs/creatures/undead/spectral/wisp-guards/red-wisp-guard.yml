@@ -62,18 +62,18 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} items as though they were your
-              @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
               @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
               nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} items.</p>
+              @Identifier[property:magelore]{magelore} armaments.</p>
             fluent: >-
               <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} items, you regain the
+              through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
             proficient: >-
               <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} items, you regain the
+              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
@@ -90,10 +90,10 @@ items:
     name: Mage
     system:
       description: >-
-        <p>Mages wield powerful @Wiki[Category:Magically powered spells]{magical spells} and each class has a different
-        approach, but are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages
-        prefer to hang back and cast at their enemies from afar or use their magic to control the flow of a battle while
-        avoiding messy melees.</p>
+        <p>Mages wield powerful @Identifier[keyword:spell]{magical spells} and each class has a different approach, but
+        are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
+        back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
+        melees.</p>
       slug: mage
     type: archetype
   - _id: 7e14d563534e10ca
@@ -886,8 +886,8 @@ items:
       description: >-
         <p>These lights are used to keep @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} armies up
         and running. They have no attacks except @Identifier[keyword:spell]{spells}, but are very hard to deal with.</p>
-      elements:
-        - flame
+      families:
+        - wisp-guard
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:flame-mage]{Flame Mage}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/red-wisp-guard.webp
@@ -1138,20 +1138,21 @@ items:
             base: >-
               <p>@Identifier[core:targets]{Target} is set on fire or is put out. If the
               @Identifier[core:targets]{target} is on fire, it is considered to be
-              @Identifier[property:flaming]{flaming}. Your @Identifier[property:handy]{handy} items count as a
+              @Identifier[property:flaming]{flaming}. Your @Identifier[property:handy]{handy} armaments count as a
               @Identifier[equipment:torch]{torch} for the purpose of [[lookup name]]. The fire produced by [[lookup
               name]] does not harm you while it is burning.</p>
           powerSources:
             - magical
           requirements: >-
             <p>@Identifier[core:targets]{Target} must be a @Identifier[equipment:torch]{torch},
-            @Identifier[equipment:candle]{candle}, or some other item that designed to be lit on fire.</p>
+            @Identifier[equipment:candle]{candle}, or some other @Pack[teriock.equipment]{armament} that designed to be
+            lit on fire.</p>
           slug: ignite
           spell: true
           standard: true
           sustained: true
           targets:
-            - item
+            - armament
         type: ability
       - _id: GqFMBH8Gex1rjDnA
         _key: "!actors.items.effects!7e14d563534e10ca.1YcqlwwcsA0PYIyU.GqFMBH8Gex1rjDnA"

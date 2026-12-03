@@ -793,8 +793,8 @@ items:
       description: >-
         <p>These lights are used to keep @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} armies up
         and running. They have no attacks except @Identifier[keyword:spell]{spells}, but are very hard to deal with.</p>
-      elements:
-        - storm
+      families:
+        - wisp-guard
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:storm-mage]{Storm Mage}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/blue-wisp-guard.webp
@@ -872,18 +872,18 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} items as though they were your
-              @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
               @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
               nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} items.</p>
+              @Identifier[property:magelore]{magelore} armaments.</p>
             fluent: >-
               <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} items, you regain the
+              through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
             proficient: >-
               <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} items, you regain the
+              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
@@ -900,10 +900,10 @@ items:
     name: Mage
     system:
       description: >-
-        <p>Mages wield powerful @Wiki[Category:Magically powered spells]{magical spells} and each class has a different
-        approach, but are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages
-        prefer to hang back and cast at their enemies from afar or use their magic to control the flow of a battle while
-        avoiding messy melees.</p>
+        <p>Mages wield powerful @Identifier[keyword:spell]{magical spells} and each class has a different approach, but
+        are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
+        back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
+        melees.</p>
       slug: mage
     type: archetype
   - _id: LgCSZtwvpGd2cICL
@@ -1009,11 +1009,12 @@ items:
           maneuver: slow
           overview:
             base: >-
-              <p>If the @Identifier[core:targets]{target} is an item, you know if it is
+              <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
               @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
-              @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the item. You
-              also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a creature,
-              you learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting it.</p>
+              @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament.
+              You also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a
+              creature, you learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting
+              it.</p>
           powerSources:
             - magical
           range:
@@ -1024,8 +1025,8 @@ items:
           spell: true
           standard: true
           targets:
+            - armament
             - creature
-            - item
         type: ability
       - _id: XGWcDOE95PgdyWli
         _key: "!actors.items.effects!24e9b2c5646602ad.LgCSZtwvpGd2cICL.XGWcDOE95PgdyWli"
@@ -1125,8 +1126,8 @@ items:
           standard: true
           targets:
             - area
+            - armament
             - creature
-            - item
         type: ability
       - _id: nl5moFt1YGstLxP4
         _key: "!actors.items.effects!24e9b2c5646602ad.LgCSZtwvpGd2cICL.nl5moFt1YGstLxP4"

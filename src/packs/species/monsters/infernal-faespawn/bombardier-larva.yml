@@ -21,9 +21,8 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>Any @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} that deals
-          @Identifier[core:damage]{damage} to you becomes @Identifier[property:shattered]{shattered} at the start of
-          your next @Identifier[core:turns]{turn}.</p>
+          <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+          @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - alchemical
       range:
@@ -77,12 +76,13 @@ effects:
         fail: >-
           <p>@Identifier[core:targets]{Target} creatures take [[/damage 1d10[fire]]] @Identifier[core:damage]{damage}
           and @Pack[teriock.equipment]{equipment} they @Identifier[keyword:bearing]{bare} becomes
-          @Identifier[property:shattered]{shattered}. @Identifier[core:targets]{Target} items that are not
-          @Identifier[keyword:bearing]{bared} by a creature are @Identifier[property:shattered]{shattered}.</p>
+          @Identifier[property:shattered]{shattered}. @Identifier[core:targets]{Target}
+          @Pack[teriock.equipment]{armaments} that are not @Identifier[keyword:bearing]{bared} by a creature are
+          @Identifier[property:shattered]{shattered}.</p>
       slug: combusting
       targets:
+        - armament
         - creature
-        - item
       trigger: >-
         <p>You @Identifier[condition:down]{drop}. This triggers automatically. You cannot choose to not use it if you
         are able to.</p>

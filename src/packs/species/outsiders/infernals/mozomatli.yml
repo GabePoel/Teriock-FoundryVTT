@@ -132,7 +132,7 @@ effects:
           All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
           critical, you instead take it as <i>two</i> @Identifier[damage:hack]{limb hacks}. If you attempted to
           @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-          @Identifier[keyword:using]{used} whatever @Wiki[Category:Armaments]{item} you
+          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
           @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
           the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
           is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
@@ -198,7 +198,7 @@ effects:
       automations:
         - _id: ZkR5pZwt5ewC31z2
           key: system.costs.tweaks.adept
-          qualifier: "@element.flame"
+          qualifier: and(@effect.magical, @element.flame)
           type: childChange
           value: "1"
       competence:
@@ -317,8 +317,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       preservedPaths:
@@ -774,7 +774,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -803,7 +805,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -854,7 +858,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: Q5ybnfCZgf3Sybyz
       competence:
@@ -878,8 +883,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
 folder: 69c46aee850a3137
 img: systems/teriock/src/assets/thumbnails/creature/mozomatli.webp
@@ -889,9 +894,6 @@ system:
     <p>Enormous @Identifier[creature:ape]{gorillas} with crusty stone backs and volcanic jets bursting from their
     skin.</p>
   br: 28
-  elements:
-    - flame
-    - nature
   families:
     - primate
   innateRanks: >-
@@ -901,8 +903,6 @@ system:
     img: systems/teriock/src/assets/thumbnails/creature/mozomatli.webp
     ring: true
     ringImg: systems/teriock/src/assets/thumbnails/token/mozomatli.webp
-  powerSources:
-    - magical
   size:
     max: 20
     min: 5

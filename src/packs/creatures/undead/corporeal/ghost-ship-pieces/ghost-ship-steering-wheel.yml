@@ -32,14 +32,14 @@ items:
           interaction: manifest
           overview:
             base: >-
-              <p>You aim your weapon with deadly precision, causing @Identifier[delivery:item]{weapon attacks} you make
-              to be @Identifier[keyword:warded]{warded}.</p>
+              <p>You aim your weapon with deadly precision, causing @Identifier[delivery:weapon]{weapon attacks} you
+              make to be @Identifier[keyword:warded]{warded}.</p>
             fluent: >-
-              <p>If the @Identifier[delivery:item]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-              then its range is instead tripled.</p>
+              <p>If the @Identifier[delivery:weapon]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged
+              attack}, then its range is instead tripled.</p>
             proficient: >-
-              <p>If the @Identifier[delivery:item]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-              then its range is doubled.</p>
+              <p>If the @Identifier[delivery:weapon]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged
+              attack}, then its range is doubled.</p>
           powerSources:
             - martial
           range:
@@ -156,22 +156,23 @@ items:
           improvement: >-
             <p>Your @Identifier[equipment:wheel]{wheel} counts as part of your body, it has no minimum
             @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with
-            it as though it were a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
+            it as though it were a @Identifier[property:weapon]{weapon}.</p>
           interaction: manifest
           maneuver: passive
           overview:
             base: >-
-              <p>You count as an @Pack[teriock.equipment]{item} for the purposes of certain
-              @Identifier[target:item]{abilities that target them}. The relevant @Identifier[target:item]{abilities} are
-              those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-              @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-              @Identifier[target:item]{ability} was @Identifier[source:magical]{magically powered}, then any
-              @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
+              <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
+              @Identifier[target:armament]{abilities that target them}. The relevant
+              @Identifier[target:armament]{abilities} are those would apply one of the following
+              @Pack[teriock.properties]{properties} to a piece of @Pack[teriock.equipment]{equipment}. You take the
+              effect listed below instead. If the @Identifier[target:armament]{ability} was
+              @Identifier[source:magical]{magically powered}, then any @Identifier[core:damage]{damage} dealt is
+              @Identifier[damage:magic]{magic} in addition to its other
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-              @Identifier[target:item]{ability} was delivered by a @Identifier[delivery:item]{weapon}, then the
+              @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
               @Identifier[core:damage]{damage} has all the
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} would deal in addition to its other
+              @Identifier[property:weapon]{weapon} would deal in addition to its other
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
               Take [[/damage 1d10]]
               @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}: Take a
@@ -773,12 +774,11 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy items} count as
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} for the purposes of
-              @Wiki[Category:Weapon target abilities]{abilities that target} or are @Identifier[delivery:item]{delivered
-              by} them (although they cannot be @Identifier[property:shattered]{shattered} or
-              @Identifier[property:destroyed]{destroyed}). You may @Identifier[interaction:attack]{attack} with them and
-              their damage die is now [[/damage 1d4]].</p>
+              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
+              @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target
+              abilities]{abilities that target} or are @Identifier[delivery:weapon]{delivered by} them (although they
+              cannot be @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You
+              may @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]].</p>
             fluent: <p>The damage die is instead [[/damage 1d8]].</p>
             proficient: <p>The damage die is instead [[/damage 1d6]].</p>
           powerSources:
@@ -800,6 +800,8 @@ items:
       description: >-
         <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost
         ship pieces} that collectively make up a complete ship.</p>
+      families:
+        - ghost-ship-piece
       innateRanks: >-
         <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:knight]{Knight}. Gain 1 innate
         @Pack[teriock.classes]{rank} in @Identifier[class:corsair]{Corsair} per
@@ -941,7 +943,7 @@ items:
     name: Warrior
     system:
       description: >-
-        <p>Warriors are primarily fighters and can handle themselves well in heavy melee
+        <p>Warriors are primarily fighters and can handle themselves well in heavy @Identifier[keyword:melee]{mêlée}
         @Identifier[core:combat]{combat}. Though they all have similar combat strength, they achieve different goals in
         battle in order to win their objective.</p>
       instructions: >-
@@ -960,6 +962,11 @@ items:
       _sup: 9eb20816b3972d46
       av:
         raw: 2
+      classifications:
+        - armor
+        - bark
+        - body-parts
+        - natural-armor
       range:
         reach:
           unit: none
@@ -1067,11 +1074,11 @@ items:
           maneuver: slow
           overview:
             base: >-
-              <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1 melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}. It is
-              @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane} items can
-              typically be made in this way, but the @Identifier[core:game-master]{GM} may specify if other options are
-              available to you.</p>
+              <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
+              @Identifier[keyword:melee]{mêlée} @Identifier[property:weapon]{weapon}. It is
+              @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
+              @Pack[teriock.equipment]{equipment} can typically be made in this way, but the
+              @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
             fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p>
             proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} weapons.</p>
           powerSources:
@@ -1170,7 +1177,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -1207,7 +1216,7 @@ items:
     name: Wheel
     system:
       _sup: 9eb20816b3972d46
-      equipmentClasses:
+      classifications:
         - objects
       equipmentType: wheel
       equipped: true

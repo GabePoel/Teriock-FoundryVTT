@@ -111,7 +111,7 @@ effects:
       automations:
         - _id: ZkR5pZwt5ewC31z2
           key: system.costs.tweaks.adept
-          qualifier: "@element.flame"
+          qualifier: and(@effect.magical, @element.flame)
           type: childChange
           value: "1"
       competence:
@@ -323,9 +323,9 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-          @Identifier[keyword:boosted]{boosted} with all melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attacks}
-          and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
       powerSources:
         - martial
       range:
@@ -635,8 +635,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       range:
@@ -669,7 +669,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -720,7 +722,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: 4840TVPZdGW1TTTb
       competence:
@@ -744,8 +747,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: 09tQN9JMncZfVjQ0
     _key: "!items.effects!d7a45eb9c172ad2c.09tQN9JMncZfVjQ0"
@@ -804,9 +807,9 @@ effects:
         base: >-
           <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
           @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-          @Identifier[keyword:deboosted]{deboost} any melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attack} to
-          make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
       powerSources:
         - martial
       range:
@@ -826,16 +829,12 @@ system:
   appearance: <p>A huge red-orange bird with feathers made of fire.</p>
   br: 26
   description: <p>[[lookup name]]es are not native to this plane.</p>
-  elements:
-    - flame
   families:
     - bird
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/phoenix.webp
     ring: true
     ringImg: systems/teriock/src/assets/thumbnails/token/phoenix.webp
-  powerSources:
-    - magical
   size:
     value: 10
   slug: phoenix

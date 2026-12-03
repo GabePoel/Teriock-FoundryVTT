@@ -32,8 +32,9 @@ effects:
       powerSources:
         - magical
       requirements: >-
-        <p>The @Identifier[keyword:invoke]{invoked} item must be @Identifier[property:mana-storing]{mana storing} and
-        have more than 0 stored @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+        <p>The @Identifier[keyword:invoke]{invoked} @Pack[teriock.equipment]{armament} must be
+        @Identifier[property:mana-storing]{mana storing} and have more than 0 stored
+        @Identifier[core:hit-points-and-mana-points]{MP}.</p>
       slug: access-stored-mana
       targets:
         - ability
@@ -108,8 +109,8 @@ effects:
       kind: intrinsic
       overview:
         base: >-
-          <p>You gain @Identifier[core:style-bonus]{SB} with all your
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} until the start of your next turn.</p>
+          <p>You gain @Identifier[core:style-bonus]{SB} with all your @Identifier[property:weapon]{weapons} until the
+          start of your next turn.</p>
       powerSources:
         - martial
       range:
@@ -267,13 +268,13 @@ effects:
       range:
         unit: self
       requirements: >-
-        <p>You are using @Identifier[core:targets]{target} item or mounted on @Identifier[core:targets]{target}
-        creature.</p>
+        <p>You are using @Identifier[core:targets]{target} @Pack[teriock.equipment]{armament} or mounted on
+        @Identifier[core:targets]{target} creature.</p>
       slug: attune
       sustained: true
       targets:
+        - armament
         - creature
-        - item
     type: ability
   - _id: LfyEGosBLJgI1GD2
     _key: "!items.effects!fb31c853fddd91bb.LfyEGosBLJgI1GD2"
@@ -297,8 +298,8 @@ effects:
         base: >-
           <aside class="notification info theme-dark"><p>There are many @Pack[teriock.abilities]{abilities},
           @Pack[teriock.properties]{properties}, and other effects that alter the amount or type of
-          @Identifier[core:damage]{damage} your @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} may
-          deal. These typically apply to this and other @Identifier[interaction:attack]{attack abilities}.</p></aside>
+          @Identifier[core:damage]{damage} your @Identifier[property:weapon]{weapon} may deal. These typically apply to
+          this and other @Identifier[interaction:attack]{attacks}.</p></aside>
       powerSources:
         - martial
       results:
@@ -378,7 +379,7 @@ effects:
       powerSources:
         - martial
       requirements: >-
-        <p>The item you're @Identifier[core:deliveries]{delivering} this with has the
+        <p>The @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
         @Identifier[property:blocking]{blocking property}.</p>
       results:
         fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
@@ -419,7 +420,7 @@ effects:
       powerSources:
         - martial
       requirements: >-
-        <p>The item you're @Identifier[core:deliveries]{delivering} this with has the
+        <p>The @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
         @Identifier[property:blocking]{blocking property}. The @Pack[teriock.abilities]{ability}
         @Identifier[core:targets]{targeting} you is a @Identifier[delivery:cone]{cone}.</p>
       results:
@@ -456,7 +457,7 @@ effects:
       powerSources:
         - martial
       requirements: >-
-        <p>The item you're @Identifier[core:deliveries]{delivering} this with has the
+        <p>The @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
         @Identifier[property:burning]{burning property}.</p>
       slug: burn
     type: ability
@@ -509,9 +510,9 @@ effects:
       maneuver: reactive
       overview:
         base: >-
-          <p>You catch the item. If multiple creatures are all trying to catch the same item, they all roll [[/roll
-          1d20]]. The creature with the highest roll catches the item. Ties are resolved by conducting additional rolls
-          until there is a winner.</p>
+          <p>You catch the equipment. If multiple creatures are all trying to catch the same equipment, they all roll
+          [[/roll 1d20]]. The creature with the highest roll catches the equipment. Ties are resolved by conducting
+          additional rolls until there is a winner.</p>
         fluent: <p>You instead roll [[/roll 1d20 + @f]].</p>
         proficient: <p>You instead roll [[/roll 1d20 + @p]].</p>
       powerSources:
@@ -519,7 +520,9 @@ effects:
       slug: catch-item
       targets:
         - item
-      trigger: <p>An item within @Identifier[core:range]{range} is falling or flying by.</p>
+      trigger: >-
+        <p>A @Pack[teriock.equipment]{piece of equipment} within @Identifier[core:range]{range} is falling or flying
+        by.</p>
     type: ability
   - _id: FGLipV3PVHtAIM3u
     _key: "!items.effects!fb31c853fddd91bb.FGLipV3PVHtAIM3u"
@@ -827,8 +830,8 @@ effects:
           form.</p>
       slug: force-revert
       targets:
+        - armament
         - creature
-        - item
     type: ability
   - _id: DbayMYsnFvfiLKnL
     _key: "!items.effects!fb31c853fddd91bb.DbayMYsnFvfiLKnL"
@@ -859,9 +862,9 @@ effects:
       overview:
         base: >-
           <p>You use your hand or hands to manipulate an object or the terrain. You can grab an unattended or stored
-          object, draw a weapon, swap a held item for another, open a door, or achieve a similar effect. On rare
-          occasions, the @Identifier[core:game-master]{GM} may request some sort of check or dice roll to see if your
-          [[lookup name]]ion was successful.</p>
+          object, draw a weapon, swap a held @Pack[teriock.equipment]{armament} for another, open a door, or achieve a
+          similar effect. On rare occasions, the @Identifier[core:game-master]{GM} may request some sort of check or
+          dice roll to see if your [[lookup name]]ion was successful.</p>
       powerSources:
         - martial
       slug: interact
@@ -893,54 +896,11 @@ effects:
           to below 0.</p>
       powerSources:
         - martial
-      requirements: <p>This @Identifier[interaction:attack]{attack} must be melee.</p>
+      requirements: <p>This @Identifier[interaction:attack]{attack} must be @Identifier[keyword:melee]{mêlée}.</p>
       results:
         critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
         hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       slug: knockout-attack
-    type: ability
-  - _id: ihmQZ7DtNTInHjET
-    _key: "!items.effects!fb31c853fddd91bb.ihmQZ7DtNTInHjET"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.a4763220481e88cc
-    img: systems/teriock/src/assets/thumbnails/ability/melee-dodge.webp
-    name: Melee Dodge
-    system:
-      automations:
-        - _id: 96383c76a745415d
-          status: melee-dodging
-          type: status
-      basic: true
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        raw: "10"
-        unit: second
-      effectTypes:
-        - movement
-      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
-      expirations:
-        - _id: 66672059c7a29a30
-          relation: executor
-          type: combat
-      interaction: manifest
-      kind: intrinsic
-      overview:
-        base: >-
-          <p>You are @Identifier[condition:melee-dodging]{melee dodging} until the start of your next
-          @Identifier[core:turns]{turn}.</p>
-      powerSources:
-        - martial
-      range:
-        unit: self
-      requirements: >-
-        <p>You are not @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
-        @Identifier[condition:immobilized]{immobilized}.</p>
-      slug: melee-dodge
-      sustained: true
-      targets:
-        - self
     type: ability
   - _id: abmIBDAp1NZH9KOt
     _key: "!items.effects!fb31c853fddd91bb.abmIBDAp1NZH9KOt"
@@ -1037,17 +997,17 @@ effects:
       maneuver: reactive
       overview:
         base: >-
-          <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:item]{weapon} or
+          <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
           @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature using
-          a different @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} or hand than the triggering
+          a different @Identifier[property:weapon]{weapon} or hand than the triggering
           @Identifier[interaction:attack]{attack}.</p>
       powerSources:
         - martial
       range:
         unit: self
       requirements: >-
-        <p>You have a second @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} or hand that is capable
-        of making an @Identifier[interaction:attack]{attack} and that did not make the triggering
+        <p>You have a second @Identifier[property:weapon]{weapon} or hand that is capable of making an
+        @Identifier[interaction:attack]{attack} and that did not make the triggering
         @Identifier[interaction:attack]{attack}.</p>
       slug: off-hand-attack
       targets:
@@ -1077,7 +1037,7 @@ effects:
       maneuver: reactive
       overview:
         base: >-
-          <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:item]{weapon} or
+          <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
           @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature.</p>
       powerSources:
         - martial
@@ -1089,7 +1049,8 @@ effects:
       trigger: >-
         <p>A creature moves outside of your reach. This is also triggered when a creature
         @Identifier[ability:reload]{reloads}, @Identifier[interaction:attack]{attacks} with, or
-        @Identifier[ability:interact]{interacts} to activate an @Identifier[property:involved]{involved} item.</p>
+        @Identifier[ability:interact]{interacts} to activate an @Identifier[property:involved]{involved}
+        @Pack[teriock.equipment]{armament}.</p>
     type: ability
   - _id: CeQm0KAZm1TxPRKP
     _key: "!items.effects!fb31c853fddd91bb.CeQm0KAZm1TxPRKP"
@@ -1150,8 +1111,8 @@ effects:
       slug: pay-mana
       targets:
         - area
+        - armament
         - creature
-        - item
     type: ability
   - _id: QC2SlrNo7gXmKkEx
     _key: "!items.effects!fb31c853fddd91bb.QC2SlrNo7gXmKkEx"
@@ -1273,14 +1234,14 @@ effects:
         - magical
       results:
         hit: >-
-          <p>If the @Identifier[core:targets]{target} is an item, you know if it is @Identifier[property:magic]{magical}
-          or not. If it is a creature, then you know if they have any @Identifier[core:sustained]{sustained}
-          @Identifier[source:magical]{magical abilities} currently active on them or if they themselves are
-          intrinsically magical in some way.</p>
+          <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
+          @Identifier[property:magic]{magical} or not. If it is a creature, then you know if they have any
+          @Identifier[core:sustained]{sustained} @Identifier[source:magical]{magical abilities} currently active on them
+          or if they themselves are intrinsically magical in some way.</p>
       slug: read-magic
       targets:
+        - armament
         - creature
-        - item
     type: ability
   - _id: 5fCeEbbdHSiknGCj
     _key: "!items.effects!fb31c853fddd91bb.5fCeEbbdHSiknGCj"
@@ -1440,7 +1401,9 @@ effects:
       interaction: manifest
       kind: intrinsic
       overview:
-        base: <p>You take all of one type of @Identifier[property:searchable]{searchable} item from target.</p>
+        base: >-
+          <p>You take all of one type of @Identifier[property:searchable]{searchable} @Pack[teriock.equipment]{armament}
+          from target.</p>
       powerSources:
         - martial
       requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>

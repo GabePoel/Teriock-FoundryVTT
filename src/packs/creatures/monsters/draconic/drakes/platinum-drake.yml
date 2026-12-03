@@ -218,7 +218,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -325,8 +325,8 @@ items:
               @Identifier[core:damage]{damage} if they are
               @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}. If this
               @Identifier[condition:dead]{kills} the target, they are instantly "exorcised" (as though an
-              @Identifier[ability:exorcism]{Exorcism} @Wiki[Category:Ritual delivery abilities]{ritual} had just been
-              completed on them).</p>
+              @Identifier[ability:exorcism]{Exorcism} @Wiki[Category:Ritual abilities]{ritual} had just been completed
+              on them).</p>
           slug: platinum-drake-breath
         type: ability
       - _id: DlkYZO92CymK4a2n
@@ -504,7 +504,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -526,9 +528,10 @@ items:
         created by @Identifier[core:elder-sorcery]{Elder Sorcery}.
         @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} hate these beasts, who possess little
         intelligence beyond the desire to kill. Drakes can be ridden and are often found as mounts for imperial guards.
-        They spawn drakespawn.</p>
+        They spawn @Wiki[Category:Drakespawn trait creatures]{drakespawn}.</p>
       families:
         - drake
+        - normal-drake
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:paladin]{Paladin}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/platinum-drake.webp
@@ -662,7 +665,7 @@ items:
     name: Warrior
     system:
       description: >-
-        <p>Warriors are primarily fighters and can handle themselves well in heavy melee
+        <p>Warriors are primarily fighters and can handle themselves well in heavy @Identifier[keyword:melee]{mêlée}
         @Identifier[core:combat]{combat}. Though they all have similar combat strength, they achieve different goals in
         battle in order to win their objective.</p>
       instructions: >-
@@ -679,7 +682,9 @@ items:
         _key: "!actors.items.effects!42df0d58e38b42f4.9KyxIO30y3ZldTnK.dyRYEEhB3N7j2eaE"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -707,8 +712,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -727,7 +732,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -747,6 +752,9 @@ items:
       _sup: 42df0d58e38b42f4
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d8
       slug: ferocious-jaw
@@ -762,8 +770,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.294cd7a4f1545ed9
         description: >-
-          <p>An item with the <b>[[lookup name style=lc]]</b> property is not a @Identifier[property:weapon]{weapon},
-          but can still be used to make a @Identifier[ability:basic-attack]{Basic Attack}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with the <b>[[lookup name style=lc]]</b> property is not a
+          @Identifier[property:weapon]{weapon}, but can still be used to make a @Identifier[ability:basic-attack]{Basic
+          Attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/bashing.webp
         name: Bashing
         system:
@@ -780,8 +789,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An item with this property is easily concealed and can often be used in the same hand as a
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
+          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -798,6 +807,8 @@ items:
     name: Foot
     system:
       _sup: 42df0d58e38b42f4
+      classifications:
+        - body-parts
       damage:
         base: "1"
       slug: foot
@@ -1056,15 +1067,15 @@ items:
           maneuver: slow
           overview:
             base: >-
-              <p>Choose a @Wiki[Category:Weapon classes]{class of weapons}. All
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} you use of the chosen
-              @Wiki[Category:Weapon classes]{class} deal either an additional [[/damage 1d4[holy]]]
+              <p>Choose a @Wiki[Category:Armaments by classification]{weapon classification}. All
+              @Identifier[property:weapon]{weapons} you use of the chosen @Wiki[Category:Armaments by
+              classification]{classification} deal either an additional [[/damage 1d4[holy]]]
               @Identifier[core:damage]{damage} or [[/damage 1d4]] @Identifier[core:damage]{damage} of a type
               corresponding to the @Identifier[core:domains]{domain} of your deity. You may decide which of these
-              benefits a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} gets every time you attempt
-              an @Identifier[interaction:attack]{attack} with it. In addition, all @Identifier[core:damage]{damage}
-              dealt by a single chosen @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} of that
-              @Wiki[Category:Weapon classes]{class} is @Identifier[damage:magic]{magic} as long as you are
+              benefits a @Identifier[property:weapon]{weapon} gets every time you attempt an
+              @Identifier[interaction:attack]{attack} with it. In addition, all @Identifier[core:damage]{damage} dealt
+              by a single chosen @Identifier[property:weapon]{weapon} of that @Wiki[Category:Armaments by
+              classification]{classification} is @Identifier[damage:magic]{magic} as long as you are
               @Identifier[core:presence]{attuned} to it.</p><table><caption>Benefits by Domain
               </caption><tbody><tr><th>Domain</th><th>[[lookup name]] Damage Type
               </th></tr><tr><td>Celestial</td><td>@Identifier[damage:silver]{Silver}
@@ -1081,8 +1092,8 @@ items:
               </td></tr><tr><td>Value</td><td>@Identifier[damage:financial]{Financial}
               </td></tr><tr><td>Weather</td><td>@Identifier[damage:ice]{Ice} </td></tr></tbody></table>
             fluent: >-
-              <p>This also makes attacks with the chosen @Wiki[Category:Weapon classes]{weapon class}
-              @Identifier[keyword:armor-voiding]{AV0} and @Identifier[keyword:boosted]{boosted}.</p>
+              <p>This also makes attacks with the chosen @Wiki[Category:Armaments by classification]{weapon
+              classification} @Identifier[keyword:armor-voiding]{AV0} and @Identifier[keyword:boosted]{boosted}.</p>
           powerSources:
             - divine
           range:
@@ -1158,8 +1169,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -1178,7 +1189,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -1198,6 +1209,9 @@ items:
       _sup: 42df0d58e38b42f4
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d6
       slug: sharp-claw

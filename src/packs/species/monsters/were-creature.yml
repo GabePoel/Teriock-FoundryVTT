@@ -114,11 +114,11 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>Your @Identifier[body:mouth]{mouth} and other @Identifier[property:biting]{biting items} count as a
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} for the purposes of abilities that
-          @Identifier[core:targets]{target} or are delivered by it (although it cannot be
-          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-          @Identifier[interaction:attack]{attack} with it and its damage die is now [[/damage 1d4]].</p>
+          <p>Your @Identifier[body:mouth]{mouth} and other @Identifier[property:biting]{biting armaments} count as a
+          @Identifier[property:weapon]{weapon} for the purposes of abilities that @Identifier[core:targets]{target} or
+          are delivered by it (although it cannot be @Identifier[property:shattered]{shattered} or
+          @Identifier[property:destroyed]{destroyed}). You may @Identifier[interaction:attack]{attack} with it and its
+          damage die is now [[/damage 1d4]].</p>
         fluent: <p>The damage die is instead [[/damage 1d8]].</p>
         proficient: <p>The damage die is instead [[/damage 1d6]].</p>
       powerSources:
@@ -242,8 +242,8 @@ effects:
           @Identifier[ability:were-creature-transformation]{transform} for the first time.</p>
       slug: were-creature-infect
       trigger: >-
-        <p>You have just @Identifier[core:damage]{damaged} a @Wiki[Category:Humanoid creatures]{humanoid creature} with
-        your @Identifier[property:biting]{bite}.</p>
+        <p>You have just @Identifier[core:damage]{damaged} a @Wiki[Category:Humanoid trait creatures]{humanoid creature}
+        with your @Identifier[property:biting]{bite}.</p>
     type: ability
   - _id: qnlkGPNVyfUROxTp
     _key: "!items.effects!b9a89312847ea5a2.qnlkGPNVyfUROxTp"
@@ -320,6 +320,7 @@ effects:
       effectTypes:
         - automatic
         - disease
+        - magical
         - transformation
       executionTime:
         base: 10 Minutes
@@ -341,7 +342,7 @@ effects:
           You also have @Identifier[ability:impure-durability]{Impure Durability}, and become
           @Identifier[ability:aggressive]{Aggressive} while @Identifier[condition:transformed]{transformed}.</p>
       powerSources:
-        - magical
+        - primal
       range:
         unit: self
       slug: were-creature-transformation
@@ -359,14 +360,15 @@ name: Were-Creature
 system:
   appearance: >-
     <p>A monstrous cross between an @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{animal} and a
-    @Wiki[Category:Humanoid creatures]{humanoid species}.</p>
+    @Wiki[Category:Humanoid trait creatures]{humanoid species}.</p>
   br: 15
   description: >-
     <p>Were-creatures change during their particular moon phase into a chaotic half-beast of themselves and begin
-    attacking everything nearby. The rest of the time they appear as a normal @Wiki[Category:Humanoid
+    attacking everything nearby. The rest of the time they appear as a normal @Wiki[Category:Humanoid trait
     creatures]{humanoid}, except they still have the @Pack[teriock.abilities]{abilities} listed here.</p>
   effectTypes:
     - disease
+    - magical
   instructions: >-
     <p>This does not describe all of a creature's @Pack[teriock.abilities]{abilities}. It should always be paired with
     another @Pack[teriock.creatures]{creature type} which it modifies.</p>
@@ -374,6 +376,8 @@ system:
     img: systems/teriock/src/assets/thumbnails/creature/were-creature.webp
     ring: true
     ringImg: systems/teriock/src/assets/thumbnails/token/were-creature.webp
+  powerSources:
+    - primal
   size:
     enabled: false
   slug: were-creature

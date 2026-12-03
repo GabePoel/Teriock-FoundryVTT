@@ -62,18 +62,18 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} items as though they were your
-              @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
               @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
               nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} items.</p>
+              @Identifier[property:magelore]{magelore} armaments.</p>
             fluent: >-
               <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} items, you regain the
+              through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
             proficient: >-
               <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} items, you regain the
+              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
@@ -90,10 +90,10 @@ items:
     name: Mage
     system:
       description: >-
-        <p>Mages wield powerful @Wiki[Category:Magically powered spells]{magical spells} and each class has a different
-        approach, but are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages
-        prefer to hang back and cast at their enemies from afar or use their magic to control the flow of a battle while
-        avoiding messy melees.</p>
+        <p>Mages wield powerful @Identifier[keyword:spell]{magical spells} and each class has a different approach, but
+        are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
+        back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
+        melees.</p>
       slug: mage
     type: archetype
   - _id: 89d03d5b6dcd5216
@@ -426,7 +426,7 @@ items:
           kind: special
           overview:
             base: >-
-              <p>You take on a @Wiki[Category:Humanoid creatures]{humanoid} form. While in this state you have
+              <p>You take on a @Wiki[Category:Humanoid trait creatures]{humanoid} form. While in this state you have
               @Identifier[body:hand]{hands}, @Identifier[body:foot]{feet}, and a @Identifier[body:mouth]{mouth}. You
               keep all the innate @Pack[teriock.abilities]{abilities} of your
               @Identifier[ability:take-amorphous-elemental-form]{amorphous elemental form}, but lose all innate
@@ -485,6 +485,8 @@ items:
       br: 10
       elements:
         - storm
+      families:
+        - elemental
       hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:storm-mage]{Storm Mage}.</p>
       morph:
@@ -610,11 +612,12 @@ items:
           maneuver: slow
           overview:
             base: >-
-              <p>If the @Identifier[core:targets]{target} is an item, you know if it is
+              <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
               @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
-              @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the item. You
-              also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a creature,
-              you learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting it.</p>
+              @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament.
+              You also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a
+              creature, you learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting
+              it.</p>
           powerSources:
             - magical
           range:
@@ -625,8 +628,8 @@ items:
           spell: true
           standard: true
           targets:
+            - armament
             - creature
-            - item
         type: ability
       - _id: XGWcDOE95PgdyWli
         _key: "!actors.items.effects!89d03d5b6dcd5216.t7YXaNR6ZCUNLasu.XGWcDOE95PgdyWli"
@@ -726,8 +729,8 @@ items:
           standard: true
           targets:
             - area
+            - armament
             - creature
-            - item
         type: ability
       - _id: 2GazbqUjML7zLrFn
         _key: "!actors.items.effects!89d03d5b6dcd5216.t7YXaNR6ZCUNLasu.2GazbqUjML7zLrFn"
@@ -802,7 +805,9 @@ items:
         _key: "!actors.items.effects!89d03d5b6dcd5216.3GxpRLxoST1GK01e.7D3SNVhkQusZSk0I"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.11f2f03550e6dc85
-        description: <p>An item that is <b>[[lookup name style=lc]]</b>, deals @Identifier[damage:ice]{ice damage}.</p>
+        description: >-
+          <p>An @Pack[teriock.equipment]{armament} that is <b>[[lookup name style=lc]]</b>, deals
+          @Identifier[damage:ice]{ice damage}.</p>
         img: systems/teriock/src/assets/thumbnails/property/freezing.webp
         name: Freezing
         system:
@@ -821,8 +826,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -841,7 +846,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -861,6 +866,9 @@ items:
       _sup: 89d03d5b6dcd5216
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - tendrils
       damage:
         base: 1d6
       slug: water-tendril

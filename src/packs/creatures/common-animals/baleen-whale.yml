@@ -92,9 +92,9 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-              @Identifier[keyword:boosted]{boosted} with all melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[interaction:attack]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+              @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+              @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -125,7 +125,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -430,8 +430,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -464,7 +464,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -515,7 +517,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: G9fbyF38BVF6XjYc
           competence:
@@ -539,8 +542,9 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: flTHDHMkvkLKAeGx
         _key: "!actors.items.effects!119c564799b92e6d.119c564799b92e6d.flTHDHMkvkLKAeGx"
@@ -574,7 +578,7 @@ items:
           requirements: <p>You are holding the target.</p>
           slug: shattering-grip
           targets:
-            - item
+            - armament
         type: ability
       - _id: fCMOiXFxfxdL8LGd
         _key: "!actors.items.effects!119c564799b92e6d.119c564799b92e6d.fCMOiXFxfxdL8LGd"
@@ -598,9 +602,9 @@ items:
             base: >-
               <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
               @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-              @Identifier[keyword:deboosted]{deboost} any melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[interaction:attack]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+              @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+              @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -700,7 +704,9 @@ items:
         _key: "!actors.items.effects!119c564799b92e6d.dnP9Mf4jd4GO54f3.dyRYEEhB3N7j2eaE"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -728,8 +734,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -748,7 +754,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -768,6 +774,9 @@ items:
       _sup: 119c564799b92e6d
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d8
       slug: ferocious-jaw
@@ -784,6 +793,11 @@ items:
       _sup: 119c564799b92e6d
       av:
         raw: 4
+      classifications:
+        - armor
+        - body-parts
+        - natural-armor
+        - skin
       range:
         reach:
           unit: none

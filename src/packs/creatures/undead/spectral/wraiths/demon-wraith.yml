@@ -174,17 +174,18 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You may use your melee items as though they were your @Identifier[equipment:hand]{hand}. You are not
-              @Identifier[core:proficiency-bonus]{proficient} nor @Identifier[core:fluency-bonus]{fluent} with
-              @Pack[teriock.abilities]{abilities} you use through your items.</p>
+              <p>You may @Identifier[keyword:using]{use} any @Identifier[keyword:melee]{mêlée}
+              @Pack[teriock.equipment]{armaments} as though they were your @Identifier[equipment:hand]{hand}. You are
+              not @Identifier[core:proficiency-bonus]{proficient} nor @Identifier[core:fluency-bonus]{fluent} with
+              @Pack[teriock.abilities]{abilities} you use through your @Pack[teriock.equipment]{armaments} this way.</p>
             fluent: >-
               <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your melee items, you regain the @Identifier[core:fluency-bonus]{fluency bonus} for that
-              @Pack[teriock.abilities]{ability}.</p>
+              through your @Identifier[keyword:melee]{mêlée} @Pack[teriock.equipment]{armaments}, you regain the
+              @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
             proficient: >-
               <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your melee items, you regain the @Identifier[core:proficiency-bonus]{proficiency bonus}
-              for that @Pack[teriock.abilities]{ability}.</p>
+              you use through your @Identifier[keyword:melee]{mêlée} @Pack[teriock.equipment]{armaments}, you regain the
+              @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
           range:
@@ -391,7 +392,7 @@ items:
               type: hacks
           competence:
             raw: 1
-          limitation: <p>Melee @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} only.</p>
+          limitation: <p>Mêlée @Identifier[property:weapon]{weapons} only.</p>
           overview:
             base: >-
               <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
@@ -878,8 +879,8 @@ items:
     name: Demon Wraith
     system:
       appearance: >-
-        <p>Transparent @Wiki[Category:Infernal creatures]{infernal creatures} with glowing red eyes, long claws, and
-        black strands of darkness blowing around them.</p>
+        <p>Transparent @Wiki[Category:Infernal trait creatures]{infernal creatures} with glowing red eyes, long claws,
+        and black strands of darkness blowing around them.</p>
       br: 30
       description: <p>Demon wraiths are thought to be demons from the @Identifier[condition:ethereal]{Ethereal plane}.</p>
       families:
@@ -911,7 +912,9 @@ items:
         _key: "!actors.items.effects!354477f72ff10733.HztXLi5gUPxUb1Ga.rkWfpVjpx5uC0zqt"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -939,8 +942,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -959,8 +962,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An item can be used to grasp, hold, or manipulate objects, such as while using
-          @Identifier[ability:interact]{Interact}.</p>
+          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
+          using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -979,7 +982,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -999,6 +1002,9 @@ items:
       _sup: 354477f72ff10733
       bv:
         raw: 2
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d10
       slug: prehensile-ripping-claw

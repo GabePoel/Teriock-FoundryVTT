@@ -163,13 +163,13 @@ items:
             unit: ft
           results:
             fail: >-
-              <p>All @Identifier[property:magic]{magic} @Pack[teriock.equipment]{items}
+              <p>All @Identifier[property:magic]{magic} @Pack[teriock.equipment]{equipment}
               @Identifier[core:targets]{targeted} and @Identifier[keyword:bearing]{beared} by
-              @Identifier[core:targets]{targets} are @Identifier[property:destroyed]{destroyed}.</p>
+              @Identifier[core:targets]{targets} is @Identifier[property:destroyed]{destroyed}.</p>
           slug: green-drake-breath
           targets:
+            - armament
             - creature
-            - item
         type: ability
       - _id: 85FHgSe57c6OLqkG
         _key: "!actors.items.effects!9f811e5f41d3b07d.9f811e5f41d3b07d.85FHgSe57c6OLqkG"
@@ -264,7 +264,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -502,7 +502,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -524,9 +526,10 @@ items:
         created by @Identifier[core:elder-sorcery]{Elder Sorcery}.
         @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} hate these beasts, who possess little
         intelligence beyond the desire to kill. Drakes can be ridden and are often found as mounts for imperial guards.
-        They spawn drakespawn.</p>
+        They spawn @Wiki[Category:Drakespawn trait creatures]{drakespawn}.</p>
       families:
         - drake
+        - normal-drake
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature Mage}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/green-drake.webp
@@ -601,18 +604,18 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} items as though they were your
-              @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
               @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
               nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} items.</p>
+              @Identifier[property:magelore]{magelore} armaments.</p>
             fluent: >-
               <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} items, you regain the
+              through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
             proficient: >-
               <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} items, you regain the
+              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
@@ -629,10 +632,10 @@ items:
     name: Mage
     system:
       description: >-
-        <p>Mages wield powerful @Wiki[Category:Magically powered spells]{magical spells} and each class has a different
-        approach, but are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages
-        prefer to hang back and cast at their enemies from afar or use their magic to control the flow of a battle while
-        avoiding messy melees.</p>
+        <p>Mages wield powerful @Identifier[keyword:spell]{magical spells} and each class has a different approach, but
+        are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
+        back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
+        melees.</p>
       slug: mage
     type: archetype
   - _id: J9NLMOOzKocEeRLV
@@ -644,7 +647,9 @@ items:
         _key: "!actors.items.effects!9f811e5f41d3b07d.J9NLMOOzKocEeRLV.dyRYEEhB3N7j2eaE"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -672,8 +677,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -692,7 +697,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -712,6 +717,9 @@ items:
       _sup: 9f811e5f41d3b07d
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d8
       slug: ferocious-jaw
@@ -727,8 +735,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.294cd7a4f1545ed9
         description: >-
-          <p>An item with the <b>[[lookup name style=lc]]</b> property is not a @Identifier[property:weapon]{weapon},
-          but can still be used to make a @Identifier[ability:basic-attack]{Basic Attack}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with the <b>[[lookup name style=lc]]</b> property is not a
+          @Identifier[property:weapon]{weapon}, but can still be used to make a @Identifier[ability:basic-attack]{Basic
+          Attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/bashing.webp
         name: Bashing
         system:
@@ -745,8 +754,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An item with this property is easily concealed and can often be used in the same hand as a
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
+          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -763,6 +772,8 @@ items:
     name: Foot
     system:
       _sup: 9f811e5f41d3b07d
+      classifications:
+        - body-parts
       damage:
         base: "1"
       slug: foot
@@ -1057,8 +1068,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -1077,7 +1088,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -1097,6 +1108,9 @@ items:
       _sup: 9f811e5f41d3b07d
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d6
       slug: sharp-claw

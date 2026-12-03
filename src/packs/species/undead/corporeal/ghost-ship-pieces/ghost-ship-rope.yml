@@ -72,21 +72,22 @@ effects:
       improvement: >-
         <p>Your @Identifier[equipment:rope]{rope} counts as part of your body, it has no minimum
         @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with it as
-        though it were a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
+        though it were a @Identifier[property:weapon]{weapon}.</p>
       interaction: manifest
       maneuver: passive
       overview:
         base: >-
-          <p>You count as an @Pack[teriock.equipment]{item} for the purposes of certain
-          @Identifier[target:item]{abilities that target them}. The relevant @Identifier[target:item]{abilities} are
-          those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
+          <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
+          @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities}
+          are those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
           @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-          @Identifier[target:item]{ability} was @Identifier[source:magical]{magically powered}, then any
+          @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
           @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the @Identifier[target:item]{ability}
-          was delivered by a @Identifier[delivery:item]{weapon}, then the @Identifier[core:damage]{damage} has all the
+          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
+          @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
+          @Identifier[core:damage]{damage} has all the
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} would deal in addition to its other
+          @Identifier[property:weapon]{weapon} would deal in addition to its other
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
           Take [[/damage 1d10]] @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}:
           Take a @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
@@ -476,9 +477,8 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{melee}
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} and
-          @Identifier[interaction:attack]{attacks} increases by 5 feet.</p>
+          <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapons} and @Identifier[interaction:attack]{attacks} increases by 5 feet.</p>
       powerSources:
         - martial
       range:
@@ -694,7 +694,7 @@ effects:
         proficient: >-
           <p>If the @Identifier[interaction:attack]{attack} was @Identifier[core:deliveries]{delivered} by a
           @Identifier[keyword:ranged]{ranged weapon} that you could carry, you may choose to catch the
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
+          @Identifier[property:weapon]{weapon}.</p>
       powerSources:
         - martial
       requirements: >-
@@ -707,8 +707,8 @@ effects:
       slug: missile-reflexes
       standard: true
       targets:
+        - armament
         - attack
-        - item
       trigger: >-
         <p>You would be hit by a @Identifier[keyword:ranged]{ranged weapon} or @Identifier[delivery:missile]{missile
         delivery} @Identifier[interaction:attack]{attack}.</p>
@@ -722,6 +722,8 @@ system:
   description: >-
     <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost ship
     pieces} that collectively make up a complete ship.</p>
+  families:
+    - ghost-ship-piece
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-rope.webp
     ring: true

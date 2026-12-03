@@ -28,9 +28,8 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>Any @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} that deals
-              @Identifier[core:damage]{damage} to you becomes @Identifier[property:shattered]{shattered} at the start of
-              your next @Identifier[core:turns]{turn}.</p>
+              <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+              @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
           powerSources:
             - alchemical
           range:
@@ -58,7 +57,7 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You can drag and carry other creatures and @Pack[teriock.equipment]{items} around even if you don't
+              <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
               have @Identifier[property:prehensile]{prehensile body parts}.</p>
           powerSources:
             - martial
@@ -144,8 +143,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -285,9 +284,9 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{melee}
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} and
-              @Identifier[interaction:attack]{attacks} increases by 5 feet.</p>
+              <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapons} and @Identifier[interaction:attack]{attacks} increases by 5
+              feet.</p>
           powerSources:
             - martial
           range:
@@ -402,7 +401,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -453,7 +454,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: cxo2paC3Eoaf9Gyc
           competence:
@@ -477,14 +479,15 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
     folder: bd20345e7214a088
     img: systems/teriock/src/assets/thumbnails/creature/hydra-head.webp
     name: Hydra Head
     system:
-      appearance: <p>A massive lizard with multiple @Wiki[Category:Snakes]{snake}-like heads.</p>
+      appearance: <p>A massive lizard with multiple @Wiki[Category:Snake family creatures]{snake}-like heads.</p>
       br: 8
       description: >-
         <p>A single hydra is represented by multiple different creatures at once. There is one
@@ -520,7 +523,9 @@ items:
         _key: "!actors.items.effects!899e9f4b24c50e9f.tgAZjaysW10XP3aS.dyRYEEhB3N7j2eaE"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -548,8 +553,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -568,7 +573,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -588,6 +593,9 @@ items:
       _sup: 899e9f4b24c50e9f
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d8
       slug: ferocious-jaw
@@ -604,6 +612,11 @@ items:
       _sup: 899e9f4b24c50e9f
       av:
         raw: 2
+      classifications:
+        - armor
+        - body-parts
+        - natural-armor
+        - scales
       range:
         reach:
           unit: none

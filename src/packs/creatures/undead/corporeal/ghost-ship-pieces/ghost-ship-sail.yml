@@ -108,22 +108,23 @@ items:
           improvement: >-
             <p>Your @Identifier[equipment:sail]{sail} counts as part of your body, it has no minimum
             @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with
-            it as though it were a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
+            it as though it were a @Identifier[property:weapon]{weapon}.</p>
           interaction: manifest
           maneuver: passive
           overview:
             base: >-
-              <p>You count as an @Pack[teriock.equipment]{item} for the purposes of certain
-              @Identifier[target:item]{abilities that target them}. The relevant @Identifier[target:item]{abilities} are
-              those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-              @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-              @Identifier[target:item]{ability} was @Identifier[source:magical]{magically powered}, then any
-              @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
+              <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
+              @Identifier[target:armament]{abilities that target them}. The relevant
+              @Identifier[target:armament]{abilities} are those would apply one of the following
+              @Pack[teriock.properties]{properties} to a piece of @Pack[teriock.equipment]{equipment}. You take the
+              effect listed below instead. If the @Identifier[target:armament]{ability} was
+              @Identifier[source:magical]{magically powered}, then any @Identifier[core:damage]{damage} dealt is
+              @Identifier[damage:magic]{magic} in addition to its other
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-              @Identifier[target:item]{ability} was delivered by a @Identifier[delivery:item]{weapon}, then the
+              @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
               @Identifier[core:damage]{damage} has all the
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} would deal in addition to its other
+              @Identifier[property:weapon]{weapon} would deal in addition to its other
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
               Take [[/damage 1d10]]
               @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}: Take a
@@ -429,7 +430,7 @@ items:
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
               critical, you instead take it as <i>two</i> @Identifier[damage:hack]{limb hacks}. If you attempted to
               @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb
-              that @Identifier[keyword:using]{used} whatever @Wiki[Category:Armaments]{item} you
+              that @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
               @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}.
               Otherwise, if the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is
               affected. If not, it is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If
@@ -745,6 +746,8 @@ items:
       description: >-
         <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost
         ship pieces} that collectively make up a complete ship.</p>
+      families:
+        - ghost-ship-piece
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-sail.webp
         ring: true
@@ -772,7 +775,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.eac47e503515cd7d
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{item} <i>always</i> makes its user
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} <i>always</i> makes its user
           @Identifier[condition:encumbered]{encumbered}, regardless of how much they are
           @Identifier[core:carrying-capacity]{carrying}. If the user would have not been
           @Identifier[condition:encumbered]{encumbered} otherwise, they are @Identifier[condition:encumbered]{lightly
@@ -805,10 +808,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.7b3e6d546e3b26f7
         description: >-
-          <p>An item that's <b>[[lookup name style=lc]]</b> is easily broken. It becomes
+          <p>An @Pack[teriock.equipment]{armament} that's <b>[[lookup name style=lc]]</b> is easily broken. It becomes
           @Identifier[property:shattered]{shattered} if it is used to @Identifier[interaction:block]{block} or if it is
-          the @Identifier[target:item]{target of an ability} that deals it @Identifier[core:damage]{damage}. If it would
-          become @Identifier[property:shattered]{shattered} through some other means, it is instead
+          the @Identifier[target:armament]{target of an ability} that deals it @Identifier[core:damage]{damage}. If it
+          would become @Identifier[property:shattered]{shattered} through some other means, it is instead
           @Identifier[property:destroyed]{destroyed}.</p>
         img: systems/teriock/src/assets/thumbnails/property/fragile.webp
         name: Fragile
@@ -846,7 +849,7 @@ items:
     system:
       _sup: 1de4d2621aca6827
       attackPenalty: "-4"
-      equipmentClasses:
+      classifications:
         - supplies
       equipmentType: sail
       equipped: true

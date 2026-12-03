@@ -169,8 +169,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -396,7 +396,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -447,7 +449,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: kMJYhxl4X0IxH4Hl
           competence:
@@ -471,8 +474,9 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
     folder: dbf885a327caa735
     img: systems/teriock/src/assets/thumbnails/creature/noble-snake.webp
@@ -620,7 +624,7 @@ items:
     name: Warrior
     system:
       description: >-
-        <p>Warriors are primarily fighters and can handle themselves well in heavy melee
+        <p>Warriors are primarily fighters and can handle themselves well in heavy @Identifier[keyword:melee]{mêlée}
         @Identifier[core:combat]{combat}. Though they all have similar combat strength, they achieve different goals in
         battle in order to win their objective.</p>
       instructions: >-
@@ -638,8 +642,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -657,7 +661,9 @@ items:
         _key: "!actors.items.effects!50c587cb2e6cad6f.jpRY5Xpht7fj4nMy.o67ZRFEWF4mU4Mxj"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.7de0d6d87ef04c0b
-        description: <p>An item with this property is always @Identifier[keyword:unblockable]{UB}.</p>
+        description: >-
+          <p>An @Pack[teriock.equipment]{armament} with this property is always
+          @Identifier[keyword:unblockable]{UB}.</p>
         img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
         name: Unblockable
         system:
@@ -685,7 +691,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -705,6 +711,9 @@ items:
       _sup: 50c587cb2e6cad6f
       bv:
         raw: 2
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d12
       slug: devouring-maw
@@ -807,7 +816,7 @@ items:
               without consuming it. Additionally, any allies @Identifier[condition:dueling]{dueled} with you or with you
               in a staged fight may pay 1 @Identifier[core:hit-points-and-mana-points]{MP} at the beginning of the fight
               to gain @Identifier[ability:hack]{Hack} for that fight. @Wiki[Category:Gladiator fighting style
-              weapons]{Weapons you use with the gladiator fighting style} are @Identifier[property:armor-voiding]{AV0}
+              armaments]{Weapons you use with the gladiator fighting style} are @Identifier[property:armor-voiding]{AV0}
               as well.</p>
           powerSources:
             - martial
@@ -1067,12 +1076,13 @@ items:
               @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}. It is
               @Identifier[property:improvised]{improvised}. Any
               @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} you make in this way counts as a number
-              of items equal to the @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor's}
-              @Identifier[core:armor-class]{AV} for the purpose of this ability. Only common
-              @Identifier[damage:mundane]{mundane} items can typically be made in this way, but the
-              @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
-            fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} items.</p>
-            proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} items.</p>
+              of @Pack[teriock.equipment]{pieces of equipment} equal to the
+              @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor's} @Identifier[core:armor-class]{AV} for
+              the purpose of this ability. Only common @Identifier[damage:mundane]{mundane} equipment can typically be
+              made in this way, but the @Identifier[core:game-master]{GM} may specify if other options are available to
+              you.</p>
+            fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} pieces of equipment.</p>
+            proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} pieces of equipment.</p>
           powerSources:
             - martial
           range:
@@ -1099,7 +1109,9 @@ items:
                   auto: true
                   competence:
                     raw: 0
-                  data: "{\"system\":{\"limitation\":\"<p>Only usable on the other participant in the Partner Awaken.</p>\"}}"
+                  data: >-
+                    {"system":{"limitation":"<p>Only usable on the other participant in the Partner
+                    Awaken.</p>","preservedPaths":["system.limitation"]}}
                   globalIdentifiers:
                     - ability:instant-awaken
                   multi: false
@@ -1115,7 +1127,9 @@ items:
                   auto: true
                   competence:
                     raw: 0
-                  data: "{\"system\":{\"limitation\":\"<p>Only usable on the other participant in the Partner Awaken.</p>\"}}"
+                  data: >-
+                    {"system":{"limitation":"<p>Only usable on the other participant in the Partner
+                    Awaken.</p>","preservedPaths":["system.limitation"]}}
                   globalIdentifiers:
                     - ability:reactive-awaken
                   multi: false
@@ -1330,7 +1344,7 @@ items:
           overview:
             base: >-
               <p>You are @Identifier[keyword:resistance]{resistant} to all @Identifier[keyword:ranged]{ranged}
-              @Identifier[interaction:attack]{attacks} made with @Wiki[Category:Armaments]{armaments}.</p>
+              @Identifier[interaction:attack]{attacks} made with @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - primal
           range:
@@ -1721,6 +1735,11 @@ items:
       _sup: 50c587cb2e6cad6f
       av:
         raw: 4
+      classifications:
+        - armor
+        - body-parts
+        - natural-armor
+        - scales
       range:
         reach:
           unit: none

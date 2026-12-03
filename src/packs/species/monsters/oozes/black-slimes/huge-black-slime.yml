@@ -21,9 +21,8 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>Any @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} that deals
-          @Identifier[core:damage]{damage} to you becomes @Identifier[property:shattered]{shattered} at the start of
-          your next @Identifier[core:turns]{turn}.</p>
+          <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+          @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - alchemical
       range:
@@ -235,8 +234,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       range:
@@ -298,7 +297,7 @@ effects:
       automations:
         - _id: zdyROdgMEmXDLZXr
           key: system.costs.tweaks.adept
-          qualifier: "@element.necromancy"
+          qualifier: and(@effect.magical, @element.necromancy)
           type: childChange
           value: "1"
       competence:
@@ -637,7 +636,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -688,7 +689,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: TvHgDmzTYy03LpR9
       competence:
@@ -712,8 +714,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: kWi4DEkGSDtcrfbz
     _key: "!items.effects!6d7f9b36c6c6bff1.kWi4DEkGSDtcrfbz"
@@ -772,6 +774,8 @@ system:
   description: <p>Slimes are a conglomeration of semi-sentient ooze.</p>
   elements:
     - necromancy
+  families:
+    - slime
   hpIncrease: <p>Gain another 2 hit dice for every 1 additional size.</p>
   innateRanks: <p>Innately @Pack[teriock.classes]{rank} 5 @Identifier[class:necromancer]{Necromancer}.</p>
   morph:

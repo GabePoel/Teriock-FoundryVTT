@@ -26,7 +26,7 @@ items:
             slow:
               unit: shortRest
           interaction: manifest
-          limitation: <p>@Wiki[Category:Aquatic creatures]{Aquatic creatures} only.</p>
+          limitation: <p>@Wiki[Category:Aquatic trait creatures]{Aquatic creatures} only.</p>
           maneuver: slow
           overview:
             base: >-
@@ -141,7 +141,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -359,14 +359,15 @@ items:
             unit: ft
           results:
             fail: >-
-              <p>The target gets covered with a pitch black ink. Creatures and items take [[/damage 2d10[terror]]]
-              @Identifier[core:damage]{damage} and become @Identifier[condition:hidden]{hidden} with a hidden
-              @Identifier[core:difficulty-class]{DC} of 15 while in affected areas until this is cleaned off.</p>
+              <p>The target gets covered with a pitch black ink. Creatures and @Pack[teriock.equipment]{armaments} take
+              [[/damage 2d10[terror]]] @Identifier[core:damage]{damage} and become @Identifier[condition:hidden]{hidden}
+              with a hidden @Identifier[core:difficulty-class]{DC} of 15 while in affected areas until this is cleaned
+              off.</p>
           slug: terror-ink-spray
           targets:
             - area
+            - armament
             - creature
-            - item
         type: ability
       - _id: oaM1mYTwCKW2qzFx
         _key: "!actors.items.effects!2a3800fd23679f7c.2a3800fd23679f7c.oaM1mYTwCKW2qzFx"
@@ -568,8 +569,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -588,7 +589,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -606,6 +607,9 @@ items:
     name: Beak
     system:
       _sup: 2a3800fd23679f7c
+      classifications:
+        - beaks
+        - body-parts
       damage:
         base: 1d4
       slug: beak
@@ -621,8 +625,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.294cd7a4f1545ed9
         description: >-
-          <p>An item with the <b>[[lookup name style=lc]]</b> property is not a @Identifier[property:weapon]{weapon},
-          but can still be used to make a @Identifier[ability:basic-attack]{Basic Attack}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with the <b>[[lookup name style=lc]]</b> property is not a
+          @Identifier[property:weapon]{weapon}, but can still be used to make a @Identifier[ability:basic-attack]{Basic
+          Attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/bashing.webp
         name: Bashing
         system:
@@ -639,8 +644,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -659,8 +664,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An item with this property is easily concealed and can often be used in the same hand as a
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
+          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -677,6 +682,9 @@ items:
     name: Tentacle
     system:
       _sup: 2a3800fd23679f7c
+      classifications:
+        - body-parts
+        - tentacles
       damage:
         base: "1"
       slug: tentacle

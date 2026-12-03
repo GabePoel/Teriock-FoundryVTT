@@ -170,7 +170,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -307,14 +307,15 @@ items:
             unit: ft
           results:
             fail: >-
-              <p>The target gets covered with a pitch black ink. Creatures and items take [[/damage 2d10[terror]]]
-              @Identifier[core:damage]{damage} and become @Identifier[condition:hidden]{hidden} with a hidden
-              @Identifier[core:difficulty-class]{DC} of 15 while in affected areas until this is cleaned off.</p>
+              <p>The target gets covered with a pitch black ink. Creatures and @Pack[teriock.equipment]{armaments} take
+              [[/damage 2d10[terror]]] @Identifier[core:damage]{damage} and become @Identifier[condition:hidden]{hidden}
+              with a hidden @Identifier[core:difficulty-class]{DC} of 15 while in affected areas until this is cleaned
+              off.</p>
           slug: terror-ink-spray
           targets:
             - area
+            - armament
             - creature
-            - item
         type: ability
       - _id: FycsL9pIyINETNRd
         _key: "!actors.items.effects!ec2292f7606bb719.ec2292f7606bb719.FycsL9pIyINETNRd"
@@ -531,8 +532,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -551,7 +552,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -569,6 +570,9 @@ items:
     name: Beak
     system:
       _sup: ec2292f7606bb719
+      classifications:
+        - beaks
+        - body-parts
       damage:
         base: 1d4
       slug: beak
@@ -584,8 +588,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -604,7 +608,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -624,6 +628,9 @@ items:
       _sup: ec2292f7606bb719
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - tentacles
       damage:
         base: 1d6
       slug: grasping-tentacle

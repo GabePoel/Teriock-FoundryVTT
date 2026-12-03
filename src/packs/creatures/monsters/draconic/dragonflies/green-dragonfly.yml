@@ -184,18 +184,18 @@ items:
             unit: ft
           results:
             fail: >-
-              <p>All @Identifier[property:magic]{magic} @Pack[teriock.equipment]{items}
+              <p>All @Identifier[property:magic]{magic} @Pack[teriock.equipment]{equipment}
               @Identifier[core:targets]{targeted} and @Identifier[keyword:bearing]{beared} by
-              @Identifier[core:targets]{targets} are @Identifier[property:destroyed]{destroyed}.</p>
+              @Identifier[core:targets]{targets} is @Identifier[property:destroyed]{destroyed}.</p>
             save: >-
-              <p>Only the @Identifier[property:magic]{magic} @Pack[teriock.equipment]{items} that are not being
-              @Identifier[keyword:using]{used} are @Identifier[property:destroyed]{destroyed}. Target takes half as much
+              <p>Only the @Identifier[property:magic]{magic} @Pack[teriock.equipment]{equipment} that is not being
+              @Identifier[keyword:using]{used} is @Identifier[property:destroyed]{destroyed}. Target takes half as much
               @Identifier[core:damage]{damage} from this as they would otherwise. This is calculated after any
               @Identifier[keyword:boosted]{boosts} or @Identifier[keyword:deboosted]{deboosts}.</p>
           slug: green-dragonfly-breath
           targets:
+            - armament
             - creature
-            - item
         type: ability
       - _id: PWl1K6Crjm9t7WjR
         _key: "!actors.items.effects!9a8e3f22d106ab84.9a8e3f22d106ab84.PWl1K6Crjm9t7WjR"
@@ -697,12 +697,11 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy items} count as
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} for the purposes of
-              @Wiki[Category:Weapon target abilities]{abilities that target} or are @Identifier[delivery:item]{delivered
-              by} them (although they cannot be @Identifier[property:shattered]{shattered} or
-              @Identifier[property:destroyed]{destroyed}). You may @Identifier[interaction:attack]{attack} with them and
-              their damage die is now [[/damage 1d4]].</p>
+              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
+              @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target
+              abilities]{abilities that target} or are @Identifier[delivery:weapon]{delivered by} them (although they
+              cannot be @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You
+              may @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]].</p>
             fluent: <p>The damage die is instead [[/damage 1d8]].</p>
             proficient: <p>The damage die is instead [[/damage 1d6]].</p>
           powerSources:
@@ -760,6 +759,11 @@ items:
       _sup: 9a8e3f22d106ab84
       av:
         raw: 4
+      classifications:
+        - armor
+        - body-parts
+        - exoskeletons
+        - natural-armor
       range:
         reach:
           unit: none
@@ -774,7 +778,9 @@ items:
         _key: "!actors.items.effects!9a8e3f22d106ab84.GabY6D5j3PgfdO5I.N3v2gCnZl7LzFaYE"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -802,8 +808,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -822,7 +828,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -842,6 +848,9 @@ items:
       _sup: 9a8e3f22d106ab84
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d8
       slug: rending-claw

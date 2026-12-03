@@ -401,7 +401,8 @@ items:
             base: >-
               <p>Your @Pack[teriock.bodyParts]{body parts} are @Identifier[property:morganti]{morganti}.</p><aside
               class="notification morganti theme-dark"><p>This does not make you @Identifier[keyword:immunity]{immune}
-              to @Identifier[damage:morganti]{morganti damage} or @Identifier[drain:morganti]{drain}.</p></aside>
+              to @Identifier[damage:morganti]{morganti damage}, @Identifier[drain:morganti]{morganti drain}, or other
+              @Wiki[Category:Morganti effects]{morganti effects}.</p></aside>
           powerSources:
             - material
             - unknown
@@ -479,6 +480,7 @@ items:
             raw: 2
           powerSources:
             - magical
+            - unknown
           results:
             critHit: >-
               <p>Deal [[/drain 2d8[morganti morganti]]] @Identifier[core:drain]{drain} to the target. If this
@@ -907,10 +909,11 @@ items:
     name: Morganti Wraith
     system:
       appearance: >-
-        <p>Transparent @Wiki[Category:Humanoid creatures]{humanoids} with red glowing eyes, long
+        <p>Transparent @Wiki[Category:Humanoid trait creatures]{humanoids} with red glowing eyes, long
         @Identifier[property:morganti]{morganti} claws, and black strands of darkness blowing around them.</p>
       br: 20
       effectTypes:
+        - magical
         - morganti
       families:
         - wraith
@@ -919,7 +922,7 @@ items:
         ring: true
         ringImg: systems/teriock/src/assets/thumbnails/token/morganti-wraith.webp
       powerSources:
-        - magical
+        - unknown
       slug: morganti-wraith
       statDice:
         hp:
@@ -938,7 +941,9 @@ items:
         _key: "!actors.items.effects!b1c33155f61cf279.cj23vL3BKRhEmvME.up27i6uO2YFqMy5x"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -966,8 +971,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -986,8 +991,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An item can be used to grasp, hold, or manipulate objects, such as while using
-          @Identifier[ability:interact]{Interact}.</p>
+          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
+          using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -1006,7 +1011,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -1026,6 +1031,9 @@ items:
       _sup: b1c33155f61cf279
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d8
       slug: prehensile-rending-claw

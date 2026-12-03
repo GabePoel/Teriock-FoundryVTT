@@ -233,7 +233,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -456,6 +456,7 @@ items:
         ability to fly faster than @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons}.</p>
       families:
         - drake
+        - speed-drake
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:archer]{Archer}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/needle-speed-drake.webp
@@ -510,10 +511,9 @@ items:
     system:
       description: >-
         <p>Semis are classes that fill tactical or support roles in @Identifier[core:combat]{combat}. Some are very
-        skilled in close combat and have a variety of @Wiki[Category:Semi archetype skills]{skills} to achieve their
-        aim, and others are more suited to fighting at range. All are classes that combine well with either
-        @Identifier[archetype:warrior]{warriors} or @Identifier[archetype:mage]{mages}, making semis the most versatile
-        class archetype.</p>
+        skilled in close combat and have a variety of skills to achieve their aim, and others are more suited to
+        fighting at range. All are classes that combine well with either @Identifier[archetype:warrior]{warriors} or
+        @Identifier[archetype:mage]{mages}, making semis the most versatile class archetype.</p>
       instructions: >-
         <p>Add @Pack[teriock.abilities]{abilities} from @Identifier[ability:semi-techniques] here when you gain
         them.</p>
@@ -528,7 +528,9 @@ items:
         _key: "!actors.items.effects!2d211e49fe7e8f88.YdZV0VVyJwqwXq3C.dyRYEEhB3N7j2eaE"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -556,8 +558,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -576,7 +578,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -596,6 +598,9 @@ items:
       _sup: 2d211e49fe7e8f88
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d8
       slug: ferocious-jaw
@@ -611,8 +616,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.294cd7a4f1545ed9
         description: >-
-          <p>An item with the <b>[[lookup name style=lc]]</b> property is not a @Identifier[property:weapon]{weapon},
-          but can still be used to make a @Identifier[ability:basic-attack]{Basic Attack}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with the <b>[[lookup name style=lc]]</b> property is not a
+          @Identifier[property:weapon]{weapon}, but can still be used to make a @Identifier[ability:basic-attack]{Basic
+          Attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/bashing.webp
         name: Bashing
         system:
@@ -629,8 +635,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An item with this property is easily concealed and can often be used in the same hand as a
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
+          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -647,6 +653,8 @@ items:
     name: Foot
     system:
       _sup: 2d211e49fe7e8f88
+      classifications:
+        - body-parts
       damage:
         base: "1"
       slug: foot
@@ -723,11 +731,11 @@ items:
           overview:
             base: >-
               <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with
-              an item to be @Identifier[keyword:boosted]{boosted}. This @Identifier[interaction:attack]{attack} must hit
-              the @Identifier[core:targets]{target's} @Identifier[target:vitals]{vitals}
-              (@Identifier[core:armor-class]{AC} + 3) or the @Identifier[interaction:attack]{attack} does nothing. Only
-              the @Identifier[core:damage]{damage} from the item itself can be @Identifier[keyword:boosted]{boosted} in
-              this way.</p>
+              an @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
+              @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
+              @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
+              @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the
+              armament itself can be @Identifier[keyword:boosted]{boosted} in this way.</p>
           powerSources:
             - martial
           range:
@@ -811,9 +819,10 @@ items:
             base: >-
               <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
               @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bow} a set of 5
-              @Identifier[equipment:arrow]{arrows} (these count as "1 item" for the purpose of [[lookup name]]), general
-              @Wiki[Category:Supplies]{supplies}. They are @Identifier[property:improvised]{improvised}. Only common
-              @Identifier[damage:mundane]{mundane} items can typically be made in this way, but the
+              @Identifier[equipment:arrow]{arrows} (these count as "1 piece of equipment" for the purpose of [[lookup
+              name]]), general @Wiki[Category:Supply classification armaments]{supplies}. They are
+              @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
+              @Pack[teriock.equipment]{equipment} can typically be made in this way, but the
               @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
             fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p>
             proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} weapons.</p>
@@ -893,8 +902,8 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>@UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{Bows} you use have their
-              @Identifier[interaction:block]{BV} increased by 2.</p>
+              <p>@UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{Bow classification armaments} you use have
+              their @Identifier[interaction:block]{BV} increased by 2.</p>
           powerSources:
             - martial
           range:
@@ -930,7 +939,7 @@ items:
           slug: free-reload
           standard: true
           targets:
-            - item
+            - armament
         type: ability
     folder: c2095fb63315614f
     img: systems/teriock/src/assets/thumbnails/rank/rank-1-archer.webp
@@ -953,8 +962,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -973,7 +982,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -993,6 +1002,9 @@ items:
       _sup: 2d211e49fe7e8f88
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d6
       slug: sharp-claw

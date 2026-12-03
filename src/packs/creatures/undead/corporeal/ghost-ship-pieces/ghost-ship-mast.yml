@@ -108,22 +108,23 @@ items:
           improvement: >-
             <p>Your @Identifier[equipment:mast]{mast} counts as part of your body, it has no minimum
             @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with
-            it as though it were a @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}.</p>
+            it as though it were a @Identifier[property:weapon]{weapon}.</p>
           interaction: manifest
           maneuver: passive
           overview:
             base: >-
-              <p>You count as an @Pack[teriock.equipment]{item} for the purposes of certain
-              @Identifier[target:item]{abilities that target them}. The relevant @Identifier[target:item]{abilities} are
-              those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-              @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-              @Identifier[target:item]{ability} was @Identifier[source:magical]{magically powered}, then any
-              @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
+              <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
+              @Identifier[target:armament]{abilities that target them}. The relevant
+              @Identifier[target:armament]{abilities} are those would apply one of the following
+              @Pack[teriock.properties]{properties} to a piece of @Pack[teriock.equipment]{equipment}. You take the
+              effect listed below instead. If the @Identifier[target:armament]{ability} was
+              @Identifier[source:magical]{magically powered}, then any @Identifier[core:damage]{damage} dealt is
+              @Identifier[damage:magic]{magic} in addition to its other
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-              @Identifier[target:item]{ability} was delivered by a @Identifier[delivery:item]{weapon}, then the
+              @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
               @Identifier[core:damage]{damage} has all the
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} would deal in addition to its other
+              @Identifier[property:weapon]{weapon} would deal in addition to its other
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
               Take [[/damage 1d10]]
               @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}: Take a
@@ -198,8 +199,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -388,9 +389,9 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{melee}
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} and
-              @Identifier[interaction:attack]{attacks} increases by 5 feet.</p>
+              <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapons} and @Identifier[interaction:attack]{attacks} increases by 5
+              feet.</p>
           powerSources:
             - martial
           range:
@@ -599,7 +600,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -650,7 +653,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: ToKS23V91wDjc2Ju
           competence:
@@ -674,8 +678,9 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
     folder: b7395e9186081f19
     img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-mast.webp
@@ -686,6 +691,8 @@ items:
       description: >-
         <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost
         ship pieces} that collectively make up a complete ship.</p>
+      families:
+        - ghost-ship-piece
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-mast.webp
         ring: true
@@ -716,6 +723,11 @@ items:
       _sup: 86303e91a9a3ddbf
       av:
         raw: 2
+      classifications:
+        - armor
+        - bark
+        - body-parts
+        - natural-armor
       range:
         reach:
           unit: none
@@ -730,7 +742,9 @@ items:
         _key: "!actors.items.effects!86303e91a9a3ddbf.SXt4slGDWPfgL8AO.mgHSaJkA0TN7nfFz"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
-        description: <p>An <b>[[lookup name style=lc]]</b> item is always @Identifier[keyword:armor-voiding]{AV0}.</p>
+        description: >-
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} is always
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
         name: Armor Voiding
         system:
@@ -758,7 +772,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.eac47e503515cd7d
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{item} <i>always</i> makes its user
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} <i>always</i> makes its user
           @Identifier[condition:encumbered]{encumbered}, regardless of how much they are
           @Identifier[core:carrying-capacity]{carrying}. If the user would have not been
           @Identifier[condition:encumbered]{encumbered} otherwise, they are @Identifier[condition:encumbered]{lightly
@@ -792,10 +806,10 @@ items:
     system:
       _sup: 86303e91a9a3ddbf
       attackPenalty: "-4"
+      classifications:
+        - objects
       damage:
         base: 1d12
-      equipmentClasses:
-        - objects
       equipmentType: mast
       equipped: true
       minStr: 3

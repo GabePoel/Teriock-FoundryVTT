@@ -21,9 +21,8 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>Any @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} that deals
-          @Identifier[core:damage]{damage} to you becomes @Identifier[property:shattered]{shattered} at the start of
-          your next @Identifier[core:turns]{turn}.</p>
+          <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+          @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - alchemical
       range:
@@ -290,9 +289,9 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-          @Identifier[keyword:boosted]{boosted} with all melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attacks}
-          and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
       powerSources:
         - martial
       range:
@@ -581,8 +580,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       range:
@@ -615,7 +614,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -666,7 +667,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: 5EPWqp2k7u5TEEtJ
       competence:
@@ -690,8 +692,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: 0JKh0PYmbaiLEZV6
     _key: "!items.effects!5d6a05d5838f3c84.0JKh0PYmbaiLEZV6"
@@ -750,9 +752,9 @@ effects:
         base: >-
           <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
           @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-          @Identifier[keyword:deboosted]{deboost} any melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attack} to
-          make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
       powerSources:
         - martial
       range:
@@ -780,6 +782,7 @@ system:
   elements:
     - flame
   families:
+    - rift-troll
     - troll
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/flame-rift-troll.webp

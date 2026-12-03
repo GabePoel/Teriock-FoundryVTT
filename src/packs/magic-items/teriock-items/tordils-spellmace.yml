@@ -27,7 +27,8 @@ effects:
                 {"system":{"improvement":"<p>You are considered to have and be
                 @Identifier[core:proficiency-bonus]{proficient} in the stored @Identifier[delivery:missile]{spell} for
                 this purpose.</p>","limitation":"<p>Can only be used with the stored
-                @Identifier[delivery:missile]{spell} and the item it is stored in.</p>","costs":{"tweaks":{"adept":1}}}}
+                @Identifier[delivery:missile]{spell} and the @Pack[teriock.equipment]{armament} it is stored
+                in.</p>","costs":{"tweaks":{"adept":1}},"preservedPaths":["system.improvement","system.limitation","system.costs.tweaks.adept"]}}
               globalIdentifiers:
                 - ability:spell-strike
               multi: false
@@ -56,12 +57,12 @@ effects:
         save: >-
           <p>The @Identifier[core:targets]{target} @Identifier[core:interactions]{attack}
           @Identifier[delivery:missile]{spell} @Identifier[core:fizzles]{fizzles} and gets "stored" in the
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} used to deliver [[lookup name]]. For the
-          duration of [[lookup name]], you gain @Identifier[keyword:adept]{Adept} @Identifier[keyword:limited]{Limited}
+          @Identifier[property:weapon]{weapon} used to deliver [[lookup name]]. For the duration of [[lookup name]], you
+          gain @Identifier[keyword:adept]{Adept} @Identifier[keyword:limited]{Limited}
           @Identifier[keyword:improved]{Improved} @Identifier[ability:spell-strike]{Spell Strike} with the stored
           @Identifier[delivery:missile]{spell}. You are considered to be @Identifier[core:proficiency-bonus]{proficient}
           with it. Only one @Identifier[delivery:missile]{spell} can be stored in the
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} at a time.</p>
+          @Identifier[property:weapon]{weapon} at a time.</p>
       slug: spell-catch
       targets:
         - spell
@@ -85,8 +86,9 @@ effects:
               data: >-
                 {"system":{"improvement":"<p>You are considered to have and be
                 @Identifier[core:proficiency-bonus]{proficient} in the stored spell for this
-                purpose.</p>","limitation":"<p>Can only be used with the stored spell and the item it is stored
-                in.</p>"}}
+                purpose.</p>","limitation":"<p>Can only be used with the stored spell and the
+                @Pack[teriock.equipment]{armament} it is stored
+                in.</p>","preservedPaths":["system.improvement","system.limitation"]}}
               globalIdentifiers:
                 - ability:spell-strike
               multi: false
@@ -116,12 +118,12 @@ effects:
         base: >-
           <p>You "store" a @Identifier[delivery:missile]{missile attack spell} that you can cast and are
           @Identifier[core:proficiency-bonus]{proficient} in in the @Identifier[core:targets]{target}
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}. For the duration of [[lookup name]], you
-          gain @Identifier[keyword:limited]{Limited} @Identifier[keyword:improved]{Improved}
+          @Identifier[property:weapon]{weapon}. For the duration of [[lookup name]], you gain
+          @Identifier[keyword:limited]{Limited} @Identifier[keyword:improved]{Improved}
           @Identifier[ability:spell-strike]{Spell Strike} with that @Identifier[delivery:missile]{spell}. You are
           considered to be @Identifier[core:proficiency-bonus]{proficient} in it. Only one
           @Identifier[delivery:missile]{spell} can be stored in the @Identifier[core:targets]{target}
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} at a time.</p>
+          @Identifier[property:weapon]{weapon} at a time.</p>
       powerSources:
         - magical
       preservedPaths:
@@ -138,7 +140,9 @@ effects:
     _key: "!items.effects!21b38d71792642dd.QfYIvnVdhSo69Db6"
     _stats:
       compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
-    description: <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to @Identifier[interaction:attack]{attack}.</p>
+    description: >-
+      <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
+      @Identifier[interaction:attack]{attack}.</p>
     img: systems/teriock/src/assets/thumbnails/property/weapon.webp
     name: Weapon
     system:
@@ -157,6 +161,9 @@ system:
   attackPenalty: "-2"
   bv:
     raw: 1
+  classifications:
+    - flails
+    - impact-weapons
   damage:
     base: 1d6
   description: >-

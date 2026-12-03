@@ -62,18 +62,18 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} items as though they were your
-              @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
               @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
               nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} items.</p>
+              @Identifier[property:magelore]{magelore} armaments.</p>
             fluent: >-
               <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} items, you regain the
+              through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
             proficient: >-
               <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} items, you regain the
+              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
               @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
@@ -90,10 +90,10 @@ items:
     name: Mage
     system:
       description: >-
-        <p>Mages wield powerful @Wiki[Category:Magically powered spells]{magical spells} and each class has a different
-        approach, but are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages
-        prefer to hang back and cast at their enemies from afar or use their magic to control the flow of a battle while
-        avoiding messy melees.</p>
+        <p>Mages wield powerful @Identifier[keyword:spell]{magical spells} and each class has a different approach, but
+        are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
+        back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
+        melees.</p>
       slug: mage
     type: archetype
   - _id: 482da026cc94996f
@@ -121,9 +121,8 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>Any @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} that deals
-              @Identifier[core:damage]{damage} to you becomes @Identifier[property:shattered]{shattered} at the start of
-              your next @Identifier[core:turns]{turn}.</p>
+              <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+              @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
           powerSources:
             - alchemical
           range:
@@ -306,9 +305,9 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-              @Identifier[keyword:boosted]{boosted} with all melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[interaction:attack]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+              @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+              @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -375,7 +374,7 @@ items:
           automations:
             - _id: zdyROdgMEmXDLZXr
               key: system.costs.tweaks.adept
-              qualifier: "@element.necromancy"
+              qualifier: and(@effect.magical, @element.necromancy)
               type: childChange
               value: "1"
           competence:
@@ -535,7 +534,7 @@ items:
           effectTypes:
             - poison
           endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
-          limitation: <p>@Identifier[property:biting]{Biting items} only.</p>
+          limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
           overview:
             fluent: >-
               <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]
@@ -767,8 +766,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -801,7 +800,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -930,7 +931,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: 42QH4x53qYiWQgYm
           competence:
@@ -954,8 +956,9 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: UeVR1dNKi30KN9bo
         _key: "!actors.items.effects!482da026cc94996f.482da026cc94996f.UeVR1dNKi30KN9bo"
@@ -989,7 +992,7 @@ items:
           requirements: <p>You are holding the target.</p>
           slug: shattering-grip
           targets:
-            - item
+            - armament
         type: ability
       - _id: VJCukBELpoInRSjn
         _key: "!actors.items.effects!482da026cc94996f.482da026cc94996f.VJCukBELpoInRSjn"
@@ -1115,9 +1118,9 @@ items:
             base: >-
               <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
               @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-              @Identifier[keyword:deboosted]{deboost} any melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[interaction:attack]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+              @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+              @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -1135,17 +1138,20 @@ items:
     name: Veil Spiga
     system:
       appearance: >-
-        <p>Monstrous metallic gunmetal-grey @Wiki[Category:Spiders]{spider}-like creature with a
+        <p>Monstrous metallic gunmetal-grey @Wiki[Category:Spider family creatures]{spider}-like creature with a
         @Identifier[creature:human]{human}-like face.</p>
       br: 26
       families:
         - spider
+        - spiga
       hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
       innateRanks: <p>Innately @Pack[teriock.classes]{rank} 3 @Identifier[class:necromancer]{Necromancer}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/veil-spiga.webp
         ring: true
         ringImg: systems/teriock/src/assets/thumbnails/token/veil-spiga.webp
+      powerSources:
+        - magical
       size:
         max: 20
         min: 10
@@ -1170,8 +1176,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -1190,7 +1196,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -1210,6 +1216,9 @@ items:
       _sup: 482da026cc94996f
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - jaws
       damage:
         base: 1d6
       slug: fanged-jaw
@@ -1225,8 +1234,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -1245,8 +1254,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An item can be used to grasp, hold, or manipulate objects, such as while using
-          @Identifier[ability:interact]{Interact}.</p>
+          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
+          using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -1265,7 +1274,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -1285,6 +1294,9 @@ items:
       _sup: 482da026cc94996f
       bv:
         raw: 1
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d6
       slug: prehensile-sharp-claw
@@ -1387,11 +1399,11 @@ items:
               120 feet.</p>
             fluent: >-
               <p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-              @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual delivery spells]{ritual spells} such as
+              @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual abilities]{ritual spells} such as
               @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p>
             proficient: >-
               <p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-              @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual delivery spells]{ritual spells} such as
+              @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells} such as
               @Identifier[ability:summon-the-dead]{Summon the Dead}.</p>
           powerSources:
             - magical
@@ -1618,15 +1630,15 @@ items:
               @Identifier[keyword:spell]{spells} of your own, they get added to this list. However, just because you
               "know" how to cast these spells, doesn't mean you are always prepared to. Although all
               @Identifier[archetype:mage]{mage classes} grant their own @Identifier[core:elder-sorcery]{Elder Sorcery}
-              and @Wiki[Category:Rotator spells]{rotator spells}, you may only have a maximum of
+              and @Wiki[Category:Rotator abilities]{rotator spells}, you may only have a maximum of
               @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any given time across
               <i>all</i> classes. @Identifier[archetype:mage]{MR} refers to the number of
               @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}. During a
               @Identifier[core:long-rest]{long rest}, you can "rotate" which spells you have prepared. The
-              @Wiki[Category:Rotator spells]{rotator spells} automatically available to you are
+              @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you are
               @Identifier[ability:crown-of-fear]{Crown of Fear}, @Identifier[ability:death-rattle]{Death Rattle},
               @Identifier[ability:ethereal-shift]{Ethereal Shift}, @Identifier[ability:spirit-bury]{Spirit Bury}, and
-              @Identifier[ability:undead-reanimation]{Undead Reanimation}.</p><div class="expandable-table"></div>
+              @Identifier[ability:undead-reanimation]{Undead Reanimation}.</p>
             fluent: >-
               <p>You may instead prepare 2 × (MR - 1) + @Identifier[core:proficiency-bonus]{P} of these
               @Identifier[keyword:spell]{spells}.</p>
@@ -1694,9 +1706,9 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You know @Identifier[core:elder-sorcery]{OP} 1
-              @Identifier[core:celestial-elder-sorcery-words]{Celestial Elder Sorcery
-              words}.</p><p>@Embed[table:common-elder-sorcery-words elements=celestial ops=1 caption=false]</p>
+              <p>You know @Identifier[core:elder-sorcery]{OP} 1 @Identifier[table:common-elder-sorcery-words]{Celestial
+              Elder Sorcery words}.</p><p>@Embed[table:common-elder-sorcery-words elements=celestial ops=1
+              caption=false]</p>
             fluent: >-
               <p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
               @Identifier[core:fluency-bonus]{F}).</p>
@@ -1903,8 +1915,8 @@ items:
               mp:
                 description: >-
                   <p>Creation cost is at least 1 @Identifier[core:hit-points-and-mana-points]{MP} per
-                  @Identifier[core:elder-sorcery]{OP} of <i>each</i> @Identifier[core:elder-sorcery-words]{word} in the
-                  spell plus 3 × @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p>
+                  @Identifier[core:elder-sorcery]{OP} of <i>each</i> @Identifier[table:common-elder-sorcery-words]{word}
+                  in the spell plus 3 × @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p>
           delivery: sight
           elderSorcery: true
           executionTime:
@@ -1917,13 +1929,13 @@ items:
           overview:
             base: >-
               <p>You may create 1 custom "rotator" @Identifier[keyword:spell]{spell} using
-              @Identifier[core:elder-sorcery-words]{elder sorcery words} that you know using whatever
+              @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
               @Identifier[core:elder-sorcery]{Elder Sorcery} creation rules are dictated to you by your
-              @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator spells]{rotators}, this spell is
-              not always available to you. You have to "rotate" into having it prepared. This spell may have a maximum
-              number of @Identifier[core:elder-sorcery-words]{words} equal to your @Identifier[core:leveling-up]{level}.
-              Your @Identifier[core:game-master]{GM} may allow you to "improvise" @Identifier[keyword:spell]{spells} as
-              well, using whatever rules they wish.</p>
+              @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this spell
+              is not always available to you. You have to "rotate" into having it prepared. This spell may have a
+              maximum number of @Identifier[table:common-elder-sorcery-words]{words} equal to your
+              @Identifier[core:leveling-up]{level}. Your @Identifier[core:game-master]{GM} may allow you to "improvise"
+              @Identifier[keyword:spell]{spells} as well, using whatever rules they wish.</p>
             fluent: >-
               <p>In addition to the spells that you create, you can learn @Identifier[core:proficiency-bonus]{P}
               additional spells from other @Identifier[core:elder-sorcery]{Elder Sorcery} users. See
@@ -2035,9 +2047,9 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You know @Identifier[core:elder-sorcery]{OP} 1
-              @Identifier[core:necromancy-elder-sorcery-words]{Necromancy Elder Sorcery
-              words}.</p><p>@Embed[table:common-elder-sorcery-words elements=necromancy ops=1 caption=false]</p>
+              <p>You know @Identifier[core:elder-sorcery]{OP} 1 @Identifier[table:common-elder-sorcery-words]{Necromancy
+              Elder Sorcery words}.</p><p>@Embed[table:common-elder-sorcery-words elements=necromancy ops=1
+              caption=false]</p>
             fluent: >-
               <p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
               @Identifier[core:fluency-bonus]{F}).</p>
@@ -2225,7 +2237,7 @@ items:
           overview:
             base: >-
               <p>Add @Identifier[ability:augment-undead]{Augment Undead} and @Identifier[ability:spirit-pact]{Spirit
-              Pact} to your list of possible @Wiki[Category:Rotator spells]{rotator spells}.</p>
+              Pact} to your list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
           powerSources:
             - martial
           range:
@@ -2312,7 +2324,7 @@ items:
           overview:
             base: >-
               <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator
-              spells]{spells} created by others. When you come across a fully created spell using only words you are
+              abilities]{spells} created by others. When you come across a fully created spell using only words you are
               @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
               @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat
               save} to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed,
@@ -2531,6 +2543,11 @@ items:
       _sup: 482da026cc94996f
       av:
         raw: 4
+      classifications:
+        - armor
+        - body-parts
+        - exoskeletons
+        - natural-armor
       range:
         reach:
           unit: none

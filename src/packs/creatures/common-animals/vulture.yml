@@ -126,11 +126,11 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>Your @Identifier[body:mouth]{mouth} and other @Identifier[property:biting]{biting items} count as a
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} for the purposes of abilities that
-              @Identifier[core:targets]{target} or are delivered by it (although it cannot be
-              @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-              @Identifier[interaction:attack]{attack} with it and its damage die is now [[/damage 1d4]].</p>
+              <p>Your @Identifier[body:mouth]{mouth} and other @Identifier[property:biting]{biting armaments} count as a
+              @Identifier[property:weapon]{weapon} for the purposes of abilities that @Identifier[core:targets]{target}
+              or are delivered by it (although it cannot be @Identifier[property:shattered]{shattered} or
+              @Identifier[property:destroyed]{destroyed}). You may @Identifier[interaction:attack]{attack} with it and
+              its damage die is now [[/damage 1d4]].</p>
             fluent: <p>The damage die is instead [[/damage 1d8]].</p>
             proficient: <p>The damage die is instead [[/damage 1d6]].</p>
           powerSources:
@@ -283,7 +283,7 @@ items:
           kind: flaw
           maneuver: passive
           overview:
-            base: <p>You cannot use items in your @Identifier[equipment:hand]{hands}.</p>
+            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -510,8 +510,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -530,7 +530,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -548,6 +548,9 @@ items:
     name: Beak
     system:
       _sup: 4da6bb08e7a28182
+      classifications:
+        - beaks
+        - body-parts
       damage:
         base: 1d4
       slug: beak
@@ -563,8 +566,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -583,7 +586,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -601,6 +604,9 @@ items:
     name: Claw
     system:
       _sup: 4da6bb08e7a28182
+      classifications:
+        - body-parts
+        - claws
       damage:
         base: 1d4
       slug: claw

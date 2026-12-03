@@ -20,17 +20,18 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>You may use your melee items as though they were your @Identifier[equipment:hand]{hand}. You are not
+          <p>You may @Identifier[keyword:using]{use} any @Identifier[keyword:melee]{mêlée}
+          @Pack[teriock.equipment]{armaments} as though they were your @Identifier[equipment:hand]{hand}. You are not
           @Identifier[core:proficiency-bonus]{proficient} nor @Identifier[core:fluency-bonus]{fluent} with
-          @Pack[teriock.abilities]{abilities} you use through your items.</p>
+          @Pack[teriock.abilities]{abilities} you use through your @Pack[teriock.equipment]{armaments} this way.</p>
         fluent: >-
           <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-          through your melee items, you regain the @Identifier[core:fluency-bonus]{fluency bonus} for that
-          @Pack[teriock.abilities]{ability}.</p>
+          through your @Identifier[keyword:melee]{mêlée} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
         proficient: >-
           <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability} you
-          use through your melee items, you regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
-          @Pack[teriock.abilities]{ability}.</p>
+          use through your @Identifier[keyword:melee]{mêlée} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
       powerSources:
         - magical
       range:
@@ -123,8 +124,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       range:
@@ -206,7 +207,7 @@ effects:
           type: hacks
       competence:
         raw: 1
-      limitation: <p>Melee @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} only.</p>
+      limitation: <p>Melee @Identifier[property:weapon]{weapons} only.</p>
       overview:
         base: >-
           <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
@@ -244,7 +245,7 @@ effects:
       automations:
         - _id: zdyROdgMEmXDLZXr
           key: system.costs.tweaks.adept
-          qualifier: "@element.necromancy"
+          qualifier: and(@effect.magical, @element.necromancy)
           type: childChange
           value: "1"
       competence:
@@ -629,7 +630,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -756,7 +759,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: EMywA5clOPyxaPqs
       competence:
@@ -780,8 +784,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: fCBYsspfzZFTpYKD
     _key: "!items.effects!6bdf88e06086c102.fCBYsspfzZFTpYKD"

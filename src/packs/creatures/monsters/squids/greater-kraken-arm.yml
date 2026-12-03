@@ -54,7 +54,7 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>You can drag and carry other creatures and @Pack[teriock.equipment]{items} around even if you don't
+              <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
               have @Identifier[property:prehensile]{prehensile body parts}.</p>
           powerSources:
             - martial
@@ -125,7 +125,7 @@ items:
               instead. All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If
               the hit was critical, you instead take it as <i>two</i> @Identifier[damage:hack]{limb hacks}. If you
               attempted to @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack},
-              then a limb that @Identifier[keyword:using]{used} whatever @Wiki[Category:Armaments]{item} you
+              then a limb that @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
               @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}.
               Otherwise, if the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is
               affected. If not, it is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If
@@ -223,9 +223,9 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-              @Identifier[keyword:boosted]{boosted} with all melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[interaction:attack]{attacks} and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+              @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+              @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -344,9 +344,9 @@ items:
           maneuver: passive
           overview:
             base: >-
-              <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{melee}
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapons} and
-              @Identifier[interaction:attack]{attacks} increases by 5 feet.</p>
+              <p>The @Identifier[core:armament-range]{reach} of your @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapons} and @Identifier[interaction:attack]{attacks} increases by 5
+              feet.</p>
           powerSources:
             - martial
           range:
@@ -465,8 +465,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -499,7 +499,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -550,7 +552,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: VddHS7P6cKq4kAj2
           competence:
@@ -574,8 +577,9 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: KXGGUgsNiJnWvvTh
         _key: "!actors.items.effects!702d508d81d863eb.702d508d81d863eb.KXGGUgsNiJnWvvTh"
@@ -609,7 +613,7 @@ items:
           requirements: <p>You are holding the target.</p>
           slug: shattering-grip
           targets:
-            - item
+            - armament
         type: ability
       - _id: 3FHMf6G6g5MY7e9y
         _key: "!actors.items.effects!702d508d81d863eb.702d508d81d863eb.3FHMf6G6g5MY7e9y"
@@ -633,9 +637,9 @@ items:
             base: >-
               <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
               @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-              @Identifier[keyword:deboosted]{deboost} any melee
-              @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon}
-              @Identifier[interaction:attack]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+              @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+              @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -690,6 +694,11 @@ items:
       _sup: 702d508d81d863eb
       av:
         raw: 2
+      classifications:
+        - armor
+        - body-parts
+        - natural-armor
+        - scales
       range:
         reach:
           unit: none
@@ -705,8 +714,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
         description: >-
-          <p>An <b>[[lookup name style=lc]]</b> item can be @Identifier[keyword:using]{used} to deliver
-          @Identifier[delivery:hand]{hand delivery abilities}.</p>
+          <p>An <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be
+          @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
         img: systems/teriock/src/assets/thumbnails/property/handy.webp
         name: Handy
         system:
@@ -724,7 +733,9 @@ items:
         _key: "!actors.items.effects!702d508d81d863eb.eGMwM1fjY09mx7cS.AwFlLhTd5Mwi3R7m"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.7de0d6d87ef04c0b
-        description: <p>An item with this property is always @Identifier[keyword:unblockable]{UB}.</p>
+        description: >-
+          <p>An @Pack[teriock.equipment]{armament} with this property is always
+          @Identifier[keyword:unblockable]{UB}.</p>
         img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
         name: Unblockable
         system:
@@ -752,7 +763,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -772,6 +783,9 @@ items:
       _sup: 702d508d81d863eb
       bv:
         raw: 2
+      classifications:
+        - body-parts
+        - tentacles
       damage:
         base: 1d12
       slug: titanic-tentacle

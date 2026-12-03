@@ -21,9 +21,8 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>Any @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} that deals
-          @Identifier[core:damage]{damage} to you becomes @Identifier[property:shattered]{shattered} at the start of
-          your next @Identifier[core:turns]{turn}.</p>
+          <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+          @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - alchemical
       range:
@@ -206,9 +205,9 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-          @Identifier[keyword:boosted]{boosted} with all melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attacks}
-          and they are @Identifier[keyword:armor-voiding]{AV0} for you.</p>
+          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
       powerSources:
         - martial
       range:
@@ -274,7 +273,7 @@ effects:
       automations:
         - _id: zdyROdgMEmXDLZXr
           key: system.costs.tweaks.adept
-          qualifier: "@element.necromancy"
+          qualifier: and(@effect.magical, @element.necromancy)
           type: childChange
           value: "1"
       competence:
@@ -434,7 +433,7 @@ effects:
       effectTypes:
         - poison
       endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
-      limitation: <p>@Identifier[property:biting]{Biting items} only.</p>
+      limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
       overview:
         fluent: >-
           <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]
@@ -666,8 +665,8 @@ effects:
       overview:
         base: >-
           <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       range:
@@ -700,7 +699,9 @@ effects:
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+        base: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
       powerSources:
         - martial
       range:
@@ -829,7 +830,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-    name: Melee Damage Boost
+    name: Mêlée Damage Boost
+    showIcon: 0
     system:
       _sup: 42QH4x53qYiWQgYm
       competence:
@@ -853,8 +855,8 @@ effects:
       slug: melee-damage-boost
       standard: true
       trigger: >-
-        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-        @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+        <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} @Identifier[keyword:melee]{mêlée}
+        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: UeVR1dNKi30KN9bo
     _key: "!items.effects!482da026cc94996f.UeVR1dNKi30KN9bo"
@@ -1012,9 +1014,9 @@ effects:
         base: >-
           <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
           @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-          @Identifier[keyword:deboosted]{deboost} any melee
-          @UUID[Compendium.teriock.tables.RollTable.63e9a3bd88895816]{weapon} @Identifier[interaction:attack]{attack} to
-          make it @Identifier[keyword:armor-voiding]{AV0}.</p>
+          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
       powerSources:
         - martial
       range:
@@ -1032,17 +1034,20 @@ img: systems/teriock/src/assets/thumbnails/creature/veil-spiga.webp
 name: Veil Spiga
 system:
   appearance: >-
-    <p>Monstrous metallic gunmetal-grey @Wiki[Category:Spiders]{spider}-like creature with a
+    <p>Monstrous metallic gunmetal-grey @Wiki[Category:Spider family creatures]{spider}-like creature with a
     @Identifier[creature:human]{human}-like face.</p>
   br: 26
   families:
     - spider
+    - spiga
   hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
   innateRanks: <p>Innately @Pack[teriock.classes]{rank} 3 @Identifier[class:necromancer]{Necromancer}.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/veil-spiga.webp
     ring: true
     ringImg: systems/teriock/src/assets/thumbnails/token/veil-spiga.webp
+  powerSources:
+    - magical
   size:
     max: 20
     min: 10

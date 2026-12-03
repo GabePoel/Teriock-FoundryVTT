@@ -55,8 +55,8 @@ items:
           overview:
             base: >-
               <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Melee Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} items.</p>
+              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
           range:
@@ -218,7 +218,7 @@ items:
               @Identifier[interaction:block]{block} becomes @Identifier[property:shattered]{shattered}.</p>
           slug: shattering-armor
           targets:
-            - item
+            - armament
         type: ability
       - _id: uNzm24JFEGH5614G
         _key: "!actors.items.effects!9f51323872c554d1.9f51323872c554d1.uNzm24JFEGH5614G"
@@ -350,7 +350,9 @@ items:
           interaction: manifest
           maneuver: passive
           overview:
-            base: <p>Melee weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+            base: >-
+              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+              piercing}.</p>
           powerSources:
             - martial
           range:
@@ -401,7 +403,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
-        name: Melee Damage Boost
+        name: Mêlée Damage Boost
+        showIcon: 0
         system:
           _sup: ad9b9eBOCaYJVbVq
           competence:
@@ -425,8 +428,9 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging} melee
-            @Identifier[delivery:item]{weapon} @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
+            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+            @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: yTrO867ZLkX5kXyc
         _key: "!actors.items.effects!9f51323872c554d1.9f51323872c554d1.yTrO867ZLkX5kXyc"
@@ -526,8 +530,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.870df3b7da4ce4b8
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> item can be used to deliver @Identifier[delivery:bite]{bite delivery
-          abilities}.</p>
+          <p>A <b>[[lookup name style=lc]]</b> @Pack[teriock.equipment]{armament} can be used to deliver
+          @Identifier[delivery:bite]{bite delivery abilities}.</p>
         img: icons/creatures/abilities/mouth-teeth-long-red.webp
         name: Biting
         system:
@@ -545,7 +549,9 @@ items:
         _key: "!actors.items.effects!9f51323872c554d1.ps33H4hfPba1hZL0.VR88rxT6PzLjbIRz"
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.7de0d6d87ef04c0b
-        description: <p>An item with this property is always @Identifier[keyword:unblockable]{UB}.</p>
+        description: >-
+          <p>An @Pack[teriock.equipment]{armament} with this property is always
+          @Identifier[keyword:unblockable]{UB}.</p>
         img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
         name: Unblockable
         system:
@@ -573,7 +579,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
         description: >-
-          <p>A <b>[[lookup name style=lc]]</b> is an item that can be used to
+          <p>A <b>[[lookup name style=lc]]</b> is an @Pack[teriock.equipment]{armament} that can be used to
           @Identifier[interaction:attack]{attack}.</p>
         img: systems/teriock/src/assets/thumbnails/property/weapon.webp
         name: Weapon
@@ -593,6 +599,9 @@ items:
       _sup: 9f51323872c554d1
       bv:
         raw: 2
+      classifications:
+        - beaks
+        - body-parts
       damage:
         base: 1d12
       slug: devouring-beak
@@ -609,6 +618,11 @@ items:
       _sup: 9f51323872c554d1
       av:
         raw: 3
+      classifications:
+        - armor
+        - body-parts
+        - natural-armor
+        - scales
       range:
         reach:
           unit: none
