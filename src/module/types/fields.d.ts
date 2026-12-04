@@ -1,4 +1,5 @@
 import { DataModel } from "@common/abstract/_module.mjs";
+import { ChoiceInputConfig } from "@common/data/_types.mjs";
 
 declare global {
   namespace Teriock.Fields {
@@ -21,16 +22,18 @@ declare global {
       filter?: (doc: TeriockDocument, model: DataModel) => boolean;
     };
 
-    /** Suggestions for an identifier input. `true` pulls names from {@link IdentifiersRegistry}. */
-    export type IdentifierSuggestions =
-      | (() => Record<string, string> | string[])
-      | true
-      | Record<string, string>
-      | string[];
+    /** Basically {@link ChoiceInputConfig}, with `suggestions` in place of `choices`. */
+    export type SuggestionsInputConfig = Partial<Pick<ChoiceInputConfig, "labelAttr" | "valueAttr">> & {
+      suggestions?: ChoiceInputConfig["choices"];
+      /** Prefix registry identifiers with their type. */
+      typed?: boolean;
+      /** Identifier types to pull registry names from when no explicit suggestions are given. */
+      types?: string[];
+    };
 
     export type _SlugFieldOptions = {
       generate?: string | null;
-      suggestions?: IdentifierSuggestions | null;
+      suggestions?: ChoiceInputConfig["choices"];
       types?: string[];
       validateChoices?: boolean;
     };
@@ -39,7 +42,7 @@ declare global {
       /** When true, only one identifier may be attached. */
       single?: boolean;
       /** Optional suggestions to offer in the input. */
-      suggestions?: IdentifierSuggestions | null;
+      suggestions?: ChoiceInputConfig["choices"];
       /** Allowed document type prefixes. */
       types?: string[];
     };

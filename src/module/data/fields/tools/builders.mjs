@@ -454,7 +454,6 @@ export function terrainsField(options = {}) {
   return new SlugSetField({
     hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
     label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
-    suggestions: true,
     types: ["terrain"],
     ...options,
   });

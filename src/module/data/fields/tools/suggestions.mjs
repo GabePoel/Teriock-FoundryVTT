@@ -23,32 +23,24 @@ export function categorySuggestions(category) {
 
 /**
  * Resolve a field's `suggestions` option into Autocomplete options.
- * @param {Teriock.Fields.IdentifierSuggestions|null} [suggestions]
- * @param {object} [options]
- * @param {string[]} [options.types] - Identifier types to pull registry names from when `suggestions` is `true`.
- * @param {boolean} [options.typed] - Whether to key registry names by identifier.
+ * @param {Teriock.Fields.SuggestionsInputConfig} config
  * @returns {FormSelectOption[]|undefined}
  * @category Identifiers
  */
-export function prepareSuggestions(suggestions, { typed = false, types = [] } = {}) {
-  /** @type {Record<string, string>|string[]|null|undefined} */
-  let resolved;
-  if (suggestions === true) {
-    resolved = {};
+export function prepareSuggestions({ labelAttr, suggestions, typed = false, types = [], valueAttr }) {
+  let choices = typeof suggestions === "function" ? suggestions() : suggestions;
+  if (!choices) {
+    choices = {};
     for (const type of types) {
       for (
         const [identifier, name] of Object.entries(game.teriock.identifiers.getNames(type, { permission: "LIMITED" }))
       ) {
-        resolved[typed ? `${type}:${identifier}` : identifier] = name;
+        choices[typed ? `${type}:${identifier}` : identifier] = name;
       }
     }
-  } else if (typeof suggestions === "function") { resolved = suggestions(); }
-  else { resolved = suggestions; }
-  let options;
-  if (Array.isArray(resolved)) { options = resolved.map(value => ({ label: value, value })); }
-  else if (resolved && typeof resolved === "object") {
-    options = Object.entries(resolved).map(([value, label]) => ({ label, value }));
-  }
-  if (!options?.length) { return undefined; }
-  return options.sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
+  } else if (Array.isArray(choices) && !valueAttr) { choices = Object.fromEntries(choices.map(c => [c, c])); }
+  const config = { choices, labelAttr, valueAttr };
+  foundry.data.fields.StringField._prepareChoiceConfig(config);
+  if (!config.options?.length) { return undefined; }
+  return config.options.sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang));
 }

@@ -15,18 +15,20 @@ export default class IdentifierField extends StringField {
       blank: true,
       nullable: true,
       single: true,
-      suggestions: null,
+      suggestions: undefined,
       types: undefined,
     });
   }
 
   /** @inheritDoc */
   _toInput(config) {
-    Object.assign(config, { single: config.single ?? this.single, types: config.types ?? this.types });
-    config.options ??= prepareSuggestions(config.suggestions ?? this.suggestions, {
+    Object.assign(config, {
+      single: config.single ?? this.single,
+      suggestions: config.suggestions ?? this.suggestions,
       typed: true,
-      types: config.types ?? [],
+      types: config.types ?? this.types,
     });
+    config.options ??= prepareSuggestions(config);
     return HTMLIdentifierTagsElement.create(config);
   }
 

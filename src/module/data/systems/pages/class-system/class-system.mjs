@@ -29,11 +29,7 @@ export default class ClassSystem extends mixClasses(BasePageSystem, WikiSystemMi
         required: true,
         types: ["archetype"],
       }),
-      ranks: new IdentifierSetField({
-        label: "TERIOCK.DOCUMENTS.Item.rank.plural",
-        suggestions: true,
-        types: ["rank"],
-      }),
+      ranks: new IdentifierSetField({ label: "TERIOCK.DOCUMENTS.Item.rank.plural", types: ["rank"] }),
     });
   }
 

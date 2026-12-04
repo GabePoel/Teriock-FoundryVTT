@@ -19,7 +19,7 @@ export default class FallExecution extends BaseExecution {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      damageTypes: new IdentifierSetField({ suggestions: true, types: ["damage"] }),
+      damageTypes: new IdentifierSetField({ types: ["damage"] }),
       distance: new fields.NumberField({ blank: true, min: 0, placeholder: "0" }),
       water: new fields.BooleanField(),
     });

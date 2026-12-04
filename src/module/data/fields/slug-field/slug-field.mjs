@@ -19,7 +19,7 @@ export default class SlugField extends StringField {
       blank: true,
       generate: null,
       nullable: true,
-      suggestions: null,
+      suggestions: undefined,
       types: undefined,
       validateChoices: true,
     });
@@ -38,9 +38,9 @@ export default class SlugField extends StringField {
   _toInput(config) {
     config.generate ??= this.generate;
     if (config.choices ?? this.choices) { return super._toInput(config); }
-    config.options ??= prepareSuggestions(config.suggestions ?? this.suggestions, {
-      types: config.types ?? this.types ?? [],
-    });
+    config.suggestions ??= this.suggestions;
+    config.types ??= this.types;
+    config.options ??= prepareSuggestions(config);
     if (config.single === false) { return HTMLSlugTagsElement.create(config); }
     return HTMLSlugInputElement.create(config);
   }

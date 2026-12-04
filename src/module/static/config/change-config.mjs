@@ -195,7 +195,7 @@ const render = (context) => {
   return foundry.applications.handlebars.renderTemplate("templates/sheets/active-effect/change.hbs", context);
 };
 
-const harmTypesField = () => new teriock.data.fields.SlugSetField({ suggestions: true, types: ["damage", "drain"] });
+const harmTypesField = () => new teriock.data.fields.SlugSetField({ types: ["damage", "drain"] });
 
 /** @satisfies {Record<string, Teriock.Config.ChangeTypeEntry>} */
 const types = {
