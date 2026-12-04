@@ -3,7 +3,7 @@ import { terrainSchema } from "../../../fields/tools/builders.mjs";
 import BaseBehaviorSystem from "../base-behavior-system.mjs";
 
 /** @category Terrain */
-export default class TerrainSystem extends BaseBehaviorSystem {
+export default class SetTerrainSystem extends BaseBehaviorSystem {
   /** @inheritDoc */
   static events = {
     [CONST.REGION_EVENTS.TOKEN_ENTER]: this._onTokenEvent,
@@ -11,7 +11,10 @@ export default class TerrainSystem extends BaseBehaviorSystem {
   };
 
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { icon: TERIOCK.DISPLAY.icons.manifest.ui.terrain, type: "terrain" });
+  static metadata = mergeMetadata(super.metadata, {
+    icon: TERIOCK.DISPLAY.icons.manifest.ui.terrain,
+    type: "setTerrain",
+  });
 
   /** @inheritDoc */
   static defineSchema() {

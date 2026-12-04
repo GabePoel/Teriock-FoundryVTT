@@ -157,6 +157,11 @@ export default function TagSetElementMixin(Base) {
       return keys;
     }
 
+    /** @inheritDoc */
+    _isSuggestionAvailable(value) {
+      return !Object.hasOwn(this._value, value);
+    }
+
     /**
      * Handle clicking the button in the input group.
      * @abstract

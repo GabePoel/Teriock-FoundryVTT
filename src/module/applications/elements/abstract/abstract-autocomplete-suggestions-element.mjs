@@ -73,9 +73,11 @@ export default class AbstractAutocompleteSuggestionsElement extends AbstractTags
   #refreshSuggestions() {
     if (!this.editable) { return this._dismissSuggestions(); }
     const query = AbstractAutocompleteSuggestionsElement.#normalize(this._primaryInput.value);
-    const entries = this.#suggestions.filter(s => s.search.includes(query));
+    const entries = this.#suggestions.filter(s =>
+      s.search.includes(query) && this._isSuggestionAvailable(s.identifier)
+    );
     if (entries.length) {
-      const { width } = this._primaryInput.getBoundingClientRect();
+      const { width } = this._primaryInput.parentElement.getBoundingClientRect();
       this.#autocomplete.activate(this._primaryInput, entries, { position: { width } });
     } else { this._dismissSuggestions(); }
   }
@@ -94,7 +96,8 @@ export default class AbstractAutocompleteSuggestionsElement extends AbstractTags
     this.#autocomplete = new Autocomplete.implementation({ onSelect: this._onSelectSuggestion.bind(this) });
     const refresh = this.#refreshSuggestions.bind(this);
     this._primaryInput.addEventListener("click", refresh);
-    this._primaryInput.addEventListener("focus", refresh);
+    // Foundry's normal `HTMLAutocompleteTagsElement` has this, but it's so annoying and not how selects work.
+    // this._primaryInput.addEventListener("focus", refresh);
     this._primaryInput.addEventListener("input", refresh);
     const body = this.ownerDocument.body;
     body.addEventListener("click", this.#onClickAway.bind(this), { signal: this.abortSignal });
@@ -129,6 +132,15 @@ export default class AbstractAutocompleteSuggestionsElement extends AbstractTags
    */
   _getSuggestionLabel(value) {
     return this.#suggestions.find(s => s.identifier === value)?.label;
+  }
+
+  /**
+   * Whether a suggestion can be offered.
+   * @param {string} _value
+   * @returns {boolean}
+   */
+  _isSuggestionAvailable(_value) {
+    return true;
   }
 
   /**

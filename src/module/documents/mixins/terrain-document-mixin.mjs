@@ -1,3 +1,5 @@
+import { isSlug } from "../../utils/_module.mjs";
+
 /**
  * Mixin for documents that put tokens in terrains.
  * @template {MixinBase} T
@@ -18,13 +20,11 @@ export default function TerrainDocumentMixin(Base) {
 
     /**
      * Terrains to change.
-     * @returns {Set<Teriock.Keys.Terrain>}
+     * @returns {Set<Slug>}
      */
     get terrains() {
       const terrains = this.getFlag("teriock", "terrains");
-      return new Set(
-        Array.isArray(terrains) ? terrains.filter(t => Object.hasOwn(TERIOCK.CONFIG.terrain.terrains, t)) : [],
-      );
+      return new Set(Array.isArray(terrains) ? terrains.filter(isSlug) : []);
     }
 
     /** @inheritDoc */

@@ -55,7 +55,7 @@ declare global {
       /** Previously-prepared token suppress behaviors. This is retained so suppress regions can find what changed. */
       suppressBehaviors?: Set<RegionBehavior>;
       /** Previously-prepared token terrains. This is retained so terrain regions can find what changed. */
-      terrains?: Set<Teriock.Keys.Terrain>;
+      terrains?: Set<Slug>;
     };
   }
 }

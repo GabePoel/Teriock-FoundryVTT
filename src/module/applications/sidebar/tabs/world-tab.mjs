@@ -364,3 +364,5 @@ function renderWorldTime() {
   ui.world?.render({ parts: ["header"] });
 }
 Hooks.on("updateWorldTime", renderWorldTime);
+
+Hooks.once("teriock.identifiersInit", () => ui.world?.render({ parts: ["settings"] }));

@@ -9,6 +9,12 @@ const { RegionBehavior } = foundry.documents;
  * @mixes BaseDocument
  */
 export default class TeriockRegionBehavior extends mixClasses(RegionBehavior, BaseDocumentMixin) {
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.type === "terrain") { source.type = "setTerrain"; }
+    return super.migrateData(source, options);
+  }
+
   /**
    * The qualifier this checks actors against.
    * @returns {Teriock.System.FormulaString}

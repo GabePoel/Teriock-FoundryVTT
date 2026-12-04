@@ -1,4 +1,4 @@
-import { ChangeValueField, FormulaField, IdentifierSetField, SlugField } from "../_module.mjs";
+import { ChangeValueField, FormulaField, IdentifierSetField, SlugField, SlugSetField } from "../_module.mjs";
 import { _sloc } from "../../../helpers/localization.mjs";
 import { formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
 import { DefenseModel } from "../../models/_module.mjs";
@@ -447,13 +447,15 @@ export function tradecraftsField(options = {}) {
  * - [Terrain Types](https://wiki.teriock.com/index.php?title=Core:Terrain_Types)
  *
  * @param {ArrayFieldOptions} [options]
- * @returns {SetField}
+ * @returns {SlugSetField}
  * @category Terrain
  */
 export function terrainsField(options = {}) {
-  return new SetField(new StringField({ choices: TERIOCK.CONFIG.terrain.terrains }), {
+  return new SlugSetField({
     hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
     label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
+    suggestions: true,
+    types: ["terrain"],
     ...options,
   });
 }

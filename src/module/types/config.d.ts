@@ -184,8 +184,6 @@ declare global {
       results: { alt: string, altCrit?: string, base: string, baseCrit?: string };
     };
 
-    export type TerrainEntry = { img: string, label: string };
-
     export type TerrainModeEntry = { label: string };
 
     export type ExecutionTimeEntry = { actions?: number, label: string, reactions?: number, slug: Slug };

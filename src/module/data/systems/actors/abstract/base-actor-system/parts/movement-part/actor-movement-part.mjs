@@ -51,7 +51,7 @@ export default function ActorMovementPart(Base) {
 
     /**
      * The stuff from regions and scenes this actor's tokens are in.
-     * @returns {{ difficultTerrain: boolean, suppressBehaviors: Set<RegionBehavior>, terrains: Set<Teriock.Keys.Terrain> }}
+     * @returns {{ difficultTerrain: boolean, suppressBehaviors: Set<RegionBehavior>, terrains: Set<Slug> }}
      * @remarks This might differ from the actor's terrains because changes could modify it.
      * @category Terrain
      */

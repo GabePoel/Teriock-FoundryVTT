@@ -137,7 +137,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
 
   /**
    * The types of terrain this is in.
-   * @returns {Set<Teriock.Keys.Terrain>}
+   * @returns {Set<Slug>}
    * @category Terrain
    */
   get terrains() {
@@ -145,7 +145,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
     const layers = [
       [this.parent],
       [this.parent?.levels.get(this.level)],
-      ...Array.from(this.regions ?? [], r => r.getQualifiedBehaviors("terrain", this).map(b => b.system)),
+      ...Array.from(this.regions ?? [], r => r.getQualifiedBehaviors("setTerrain", this).map(b => b.system)),
     ];
     for (const layer of layers) {
       let subtracted = new Set();
