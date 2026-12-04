@@ -1,5 +1,5 @@
 import { mergeMetadata } from "../../../../utils/_module.mjs";
-import { IdentifierSetField } from "../../../fields/_module.mjs";
+import { ExtendedSetField, IdentifierField } from "../../../fields/_module.mjs";
 import { WrappedBehaviorSystemMixin } from "../../mixins/_module.mjs";
 
 const { ApplyActiveEffectRegionBehaviorType } = foundry.data.regionBehaviors;
@@ -19,11 +19,10 @@ export default class ApplyActiveEffectSystem extends WrappedBehaviorSystemMixin(
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      identifiers: new IdentifierSetField({
-        hint: "TERIOCK.SCHEMA.EffectIdentifiers.hint",
-        label: "TERIOCK.SCHEMA.EffectIdentifiers.label",
-        types: ActiveEffect.implementation.TYPES.filter(t => t !== "base"),
-      }),
+      identifiers: new ExtendedSetField(
+        new IdentifierField({ types: ActiveEffect.implementation.TYPES.filter(t => t !== "base") }),
+        { hint: "TERIOCK.SCHEMA.EffectIdentifiers.hint", label: "TERIOCK.SCHEMA.EffectIdentifiers.label" },
+      ),
     });
   }
 

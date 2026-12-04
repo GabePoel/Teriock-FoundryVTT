@@ -1,7 +1,7 @@
 import { AttackSystemMixin } from "../_module.mjs";
 import { listFormat, secondaryFormat } from "../../../../helpers/localization.mjs";
 import { dotJoin, getName, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
-import { FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
+import { ExtendedSetField, FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
 import { defenseField, rollableFormulaField, slugSetField } from "../../../fields/tools/builders.mjs";
 import { initialText } from "../../../fields/tools/initializers.mjs";
 import { ArmamentRangeUnitModel, ArmamentReachUnitModel, documentSettingsModels } from "../../../models/_module.mjs";
@@ -57,7 +57,7 @@ export default function ArmamentSystemMixin(Base) {
         damage: new MultiChangeField({
           base: rollableFormulaField({ placeholder: _loc("COMMON.None") }),
           twoHanded: rollableFormulaField({ placeholder: _loc("COMMON.None") }),
-          types: new fields.SetField(new SlugField()),
+          types: new ExtendedSetField(new SlugField()),
         }, { multiChangePaths: ["base", "twoHanded"] }),
         range: new MultiChangeField({
           long: new UnitField(ArmamentRangeUnitModel),

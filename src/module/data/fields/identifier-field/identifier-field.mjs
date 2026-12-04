@@ -14,7 +14,6 @@ export default class IdentifierField extends StringField {
     return foundry.utils.mergeObject(super._defaults, {
       blank: true,
       nullable: true,
-      single: true,
       suggestions: undefined,
       types: undefined,
     });
@@ -23,7 +22,7 @@ export default class IdentifierField extends StringField {
   /** @inheritDoc */
   _toInput(config) {
     Object.assign(config, {
-      single: config.single ?? this.single,
+      single: config.single ?? true,
       suggestions: config.suggestions ?? this.suggestions,
       typed: true,
       types: config.types ?? this.types,

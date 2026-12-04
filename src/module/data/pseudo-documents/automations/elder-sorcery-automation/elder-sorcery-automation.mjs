@@ -1,6 +1,6 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { ElderSorceryWordsField, FormulaField, IdentifierSetField } from "../../../fields/_module.mjs";
+import { ElderSorceryWordsField, ExtendedSetField, FormulaField, IdentifierField } from "../../../fields/_module.mjs";
 import { slugSetField } from "../../../fields/tools/builders.mjs";
 import ElderSorceryWordsModel from "../../../models/elder-sorcery-words-model/elder-sorcery-words-model.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -27,7 +27,7 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
       elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements, {
         initial: Object.keys(TERIOCK.CONFIG.metaphysics.elements),
       }),
-      globalIdentifiers: new IdentifierSetField({ types: ["table"] }),
+      globalIdentifiers: new ExtendedSetField(new IdentifierField({ types: ["table"] })),
       globalUuids: new fields.SetField(new fields.DocumentUUIDField({ type: "JournalEntryPage" })),
       maxOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
       minOp: new FormulaField({ placeholder: _loc("COMMON.None") }),

@@ -1,5 +1,5 @@
 import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { IdentifierSetField, SlugField } from "../../../fields/_module.mjs";
+import { ExtendedSetField, IdentifierField, SlugField } from "../../../fields/_module.mjs";
 import { RankSystem } from "../../items/_module.mjs";
 import { WikiSystemMixin } from "../../mixins/_module.mjs";
 import { BasePageSystem } from "../abstract/_module.mjs";
@@ -29,7 +29,9 @@ export default class ClassSystem extends mixClasses(BasePageSystem, WikiSystemMi
         required: true,
         types: ["archetype"],
       }),
-      ranks: new IdentifierSetField({ label: "TERIOCK.DOCUMENTS.Item.rank.plural", types: ["rank"] }),
+      ranks: new ExtendedSetField(new IdentifierField({ types: ["rank"] }), {
+        label: "TERIOCK.DOCUMENTS.Item.rank.plural",
+      }),
     });
   }
 

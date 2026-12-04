@@ -39,8 +39,6 @@ declare global {
     };
 
     export type _IdentifierFieldOptions = {
-      /** When true, only one identifier may be attached. */
-      single?: boolean;
       /** Optional suggestions to offer in the input. */
       suggestions?: ChoiceInputConfig["choices"];
       /** Allowed document type prefixes. */

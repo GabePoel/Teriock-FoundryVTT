@@ -1,5 +1,5 @@
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { IdentifierSetField } from "../../../fields/_module.mjs";
+import { ExtendedSetField, IdentifierField } from "../../../fields/_module.mjs";
 import { automationMorphFields } from "../../../fields/tools/morph-fields.mjs";
 import { OverrideCompetencePseudoDocumentMixin, SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -20,9 +20,9 @@ export default class MorphAutomation
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       ...automationMorphFields(),
-      globalIdentifiers: new IdentifierSetField({
-        types: [...Actor.implementation.TYPES.filter(t => t !== "base"), "species"],
-      }),
+      globalIdentifiers: new ExtendedSetField(
+        new IdentifierField({ types: [...Actor.implementation.TYPES.filter(t => t !== "base"), "species"] }),
+      ),
     });
   }
 

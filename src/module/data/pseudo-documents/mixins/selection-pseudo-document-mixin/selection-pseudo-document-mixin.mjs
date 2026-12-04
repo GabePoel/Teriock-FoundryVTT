@@ -1,5 +1,5 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
-import { FormulaField, IdentifierSetField } from "../../../fields/_module.mjs";
+import { ExtendedSetField, FormulaField, IdentifierField } from "../../../fields/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -39,7 +39,7 @@ export default function SelectionPseudoDocumentMixin(Base) {
       return Object.assign(super.defineSchema(), {
         all: new fields.BooleanField(),
         auto: new fields.BooleanField({ initial: true }),
-        globalIdentifiers: new IdentifierSetField(),
+        globalIdentifiers: new ExtendedSetField(new IdentifierField()),
         globalUuids: new fields.SetField(new fields.DocumentUUIDField()),
         multi: new fields.BooleanField(),
         random: new fields.BooleanField(),

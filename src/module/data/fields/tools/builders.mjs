@@ -1,4 +1,4 @@
-import { ChangeValueField, FormulaField, IdentifierSetField, SlugField, SlugSetField } from "../_module.mjs";
+import { ChangeValueField, ExtendedSetField, FormulaField, IdentifierField, SlugField } from "../_module.mjs";
 import { _sloc } from "../../../helpers/localization.mjs";
 import { formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
 import { DefenseModel } from "../../models/_module.mjs";
@@ -330,7 +330,7 @@ export function expandSelectionSchema() {
  */
 export function localSelectionSchema() {
   return {
-    localIdentifiers: new IdentifierSetField(),
+    localIdentifiers: new ExtendedSetField(new IdentifierField()),
     localQualifier: qualifierField(),
     localUuids: new SetField(new DocumentUUIDField({ relative: true })),
   };
@@ -447,14 +447,13 @@ export function tradecraftsField(options = {}) {
  * - [Terrain Types](https://wiki.teriock.com/index.php?title=Core:Terrain_Types)
  *
  * @param {ArrayFieldOptions} [options]
- * @returns {SlugSetField}
+ * @returns {ExtendedSetField}
  * @category Terrain
  */
 export function terrainsField(options = {}) {
-  return new SlugSetField({
+  return new ExtendedSetField(new SlugField({ types: ["terrain"] }), {
     hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
     label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
-    types: ["terrain"],
     ...options,
   });
 }
@@ -481,10 +480,10 @@ export function terrainSchema() {
  * Field for selecting identifiers from a config table.
  * @param {Record<Slug, { label: string }>} table
  * @param {ArrayFieldOptions} [options]
- * @returns {SetField}
+ * @returns {ExtendedSetField}
  */
 export function slugSetField(table, options = {}) {
-  return new SetField(new SlugField({ blank: false, choices: table, nullable: false }), options);
+  return new ExtendedSetField(new SlugField({ choices: table }), options);
 }
 
 /**
