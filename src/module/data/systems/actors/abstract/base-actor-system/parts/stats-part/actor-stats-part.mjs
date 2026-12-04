@@ -266,10 +266,10 @@ function statField(options = {}) {
   };
   if (options.temp) {
     schema.causes = new fields.SchemaField({
-      criticallyWounded: new initialBoolean(),
-      dead: new initialBoolean(),
-      down: new initialBoolean(),
-      unconscious: new initialBoolean(),
+      criticallyWounded: initialBoolean(true),
+      dead: initialBoolean(true),
+      down: initialBoolean(true),
+      unconscious: initialBoolean(true),
     }, { persisted: false });
     schema.poolLimit = initialNumber();
     schema.temp = new fields.NumberField({ initial: 0, integer: true, min: 0 });
