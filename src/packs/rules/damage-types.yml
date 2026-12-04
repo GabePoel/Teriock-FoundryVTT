@@ -12,21 +12,6 @@ pages:
     sort: 3000
     system:
       automations:
-        - _id: S1RJ14Ausf3URVd8
-          constructionNodes:
-            aa8ad535372293d0:
-              _id: aa8ad535372293d0
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:dirtydark-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: jNmjOzQaSSJ6WNQc
           primaryMacro: Compendium.teriock.execution.Macro.2HrGdsMYsIC0Apmw
           secondaryMacro: Compendium.teriock.execution.Macro.e6r2iwOurCKiqwdN
@@ -44,6 +29,8 @@ pages:
               "texture": "skulls"
             }
           type: rollStyle
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
       img: systems/teriock/src/assets/thumbnails/damage/dirtydark.webp
@@ -89,6 +76,18 @@ pages:
     name: Astamori
     sort: 1000
     system:
+      automations:
+        - _id: 3lezv92DD2py6Mr6
+          changes:
+            - applyIfSuppressed: false
+              key: system.hp.max
+              phase: final
+              target: Actor
+              type: subtract
+              value: "@a"
+          type: changes
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
       img: systems/teriock/src/assets/thumbnails/damage/astamori.webp
@@ -108,31 +107,28 @@ pages:
     sort: 8000
     system:
       automations:
-        - _id: tKBIE1ROLvsS7fFf
-          constructionNodes:
-            f3420bced044d2de:
-              _id: f3420bced044d2de
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:ice-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: 219S0zdsdatH5TmW
           style: |-
             {
               "colorset": "ice"
             }
           type: rollStyle
+        - _id: AJhYIueaW5U1s3IJ
+          status: frozen
+          type: status
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
       elements:
         - storm
+      expirations:
+        - _id: 7nadJ9RerwkuruRI
+          method: automatic
+          statuses:
+            absent:
+              - down
+          type: status
       img: systems/teriock/src/assets/thumbnails/damage/ice.webp
       slug: ice
     text:
@@ -147,31 +143,28 @@ pages:
     sort: 5000
     system:
       automations:
-        - _id: 62kD7gHUKoJ4HnwO
-          constructionNodes:
-            efd8340452b19e8c:
-              _id: efd8340452b19e8c
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:fire-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: R8LByQFDPf9p2FaR
           style: |-
             {
               "colorset": "fire"
             }
           type: rollStyle
+        - _id: gf5GMIPtATVNwOAu
+          status: burned
+          type: status
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
       elements:
         - flame
+      expirations:
+        - _id: Cu4jFQqJuQCh3TIT
+          method: automatic
+          statuses:
+            absent:
+              - down
+          type: status
       img: systems/teriock/src/assets/thumbnails/damage/fire.webp
       slug: fire
     text:
@@ -264,32 +257,29 @@ pages:
     sort: 7000
     system:
       automations:
-        - _id: MW14yyTXmjosMFoX
-          constructionNodes:
-            8ffe995a1aff9c90:
-              _id: 8ffe995a1aff9c90
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:holy-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: 5W3cqtthqxwKSbHY
           style: |-
             {
               "colorset": "radiant"
             }
           type: rollStyle
+        - _id: 5UQfUA9RwEs0sxfT
+          status: hollied
+          type: status
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
         - divine
       elements:
         - life
+      expirations:
+        - _id: BZXmLx5fYUHhEsLw
+          method: automatic
+          statuses:
+            absent:
+              - down
+          type: status
       img: systems/teriock/src/assets/thumbnails/damage/holy.webp
       slug: holy
     text:
@@ -455,31 +445,27 @@ pages:
     sort: 20000
     system:
       automations:
-        - _id: DyCp1gKHzR6M10MA
-          constructionNodes:
-            eb54a666be0a3c4f:
-              _id: eb54a666be0a3c4f
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:terror-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: iKkDjQzi07Q0dSjX
           style: |-
             {
               "colorset": "poison"
             }
           type: rollStyle
+        - _id: z2GSsREgPz1PmFZ1
+          relation: apply
+          status: terrored
+          type: status
       effectTypes:
         - damaging
       elements:
         - necromancy
+      expirations:
+        - _id: 00d4Vawhrc70YEfy
+          method: automatic
+          statuses:
+            absent:
+              - down
+          type: status
       img: systems/teriock/src/assets/thumbnails/damage/terror.webp
       slug: terror
     text:
@@ -546,21 +532,6 @@ pages:
     sort: 4000
     system:
       automations:
-        - _id: PpgIe9DoMwE5PGQI
-          constructionNodes:
-            9fb2b80b7d1a6e00:
-              _id: 9fb2b80b7d1a6e00
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:financial-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: kOrLGeLUER3d08JL
           style: |-
             {
@@ -572,13 +543,36 @@ pages:
               "material": "metal"
             }
           type: rollStyle
-        - _id: VXjGiLaeITEk2iGa
-          localIdentifiers:
+        - _id: tV8ACqIK9hW198l1
+          status: hollied
+          type: status
+        - _id: L4XUWvpGGfKfwE02
+          status: terrored
+          type: status
+        - _id: YYYJ7txlJs7fuCUl
+          command: pay
+          display:
+            label: Take Debt
+          toDebt: true
+          type: take
+        - _id: H2RzuiPMqKUPKXBz
+          globalIdentifiers:
             - ability:pay-gold
           type: useDocuments
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
         - financial
+      expirations:
+        - _id: fnSGFQp9joXcGcMY
+          activeQualifier: "1"
+          qualifier: eq(@money.debt, 0)
+          roll:
+            comparison: gte
+            formula: 2d4kh1
+            threshold: "4"
+          type: qualifier
       img: icons/commodities/stone/stone-nugget-gold.webp
       slug: financial
     text:
@@ -588,39 +582,37 @@ pages:
         effects]{financial effect}. When a creature is @Identifier[condition:down]{dropped} with financial damage, they
         are "indebted" an amount equal to the amount of damage dealt. The indebted creature is
         @Identifier[condition:hollied]{hollied} and @Identifier[condition:terrored]{terrored}. Anyone touching the
-        indebted creature may take the @Identifier[ability:pay-gold]{Pay Gold} action to pay off a portion of the debt.
-        Once the debt is less than or equal to zero, the conditions are removed.</p>
+        indebted creature may use @Identifier[ability:pay-gold]{Pay Gold} to pay off a portion of the debt. Once the
+        debt is less than or equal to zero, the conditions are removed.</p>
     type: damage
   - _id: spiritual0000000
     _key: "!journal.pages!damage0000000000.spiritual0000000"
     name: Spiritual
     sort: 18000
     system:
+      affinities:
+        - _id: IgJJ7td81Zx9qoWG
+          category: other
+          img: systems/teriock/src/assets/thumbnails/damage/spiritual.webp
+          name: The Creature That Dropped You
+          type: vulnerability
       automations:
-        - _id: NjOGZ8piHl0nM1IA
-          constructionNodes:
-            26067a0e55d93a8b:
-              _id: 26067a0e55d93a8b
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:spiritual-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: 0u5aWsVIbLSXsNJL
           style: |-
             {
               "colorset": "thunder"
             }
           type: rollStyle
+      duration:
+        unit: unlimited
       effectTypes:
         - damaging
         - spiritual
+      expirations:
+        - _id: oB4v6Dsts9CWJTEr
+          triggers:
+            - dawn
+          type: trigger
       img: systems/teriock/src/assets/thumbnails/damage/spiritual.webp
       slug: spiritual
     text:
@@ -637,31 +629,27 @@ pages:
     sort: 22000
     system:
       automations:
-        - _id: 7U1isIidgURmBIxG
-          constructionNodes:
-            31742a3c6cc842ac:
-              _id: 31742a3c6cc842ac
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:vine-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
         - _id: 62QlaADBTIRzEcqz
           style: |-
             {
               "colorset": "earth"
             }
           type: rollStyle
+        - _id: XzjEviLLWJQEyKUd
+          relation: apply
+          status: snared
+          type: status
       effectTypes:
         - damaging
       elements:
         - nature
+      expirations:
+        - _id: rsm0eEd1msIMEC5s
+          method: automatic
+          statuses:
+            absent:
+              - down
+          type: status
       img: systems/teriock/src/assets/thumbnails/damage/vine.webp
       slug: vine
     text:
@@ -762,21 +750,16 @@ pages:
     name: Agantine
     system:
       automations:
-        - _id: JudlHRNVP6Q4jiD8
-          constructionNodes:
-            u6yoiwb9D8WACs1G:
-              _id: u6yoiwb9D8WACs1G
-              all: false
-              auto: true
-              competence:
-                raw: 0
-              globalIdentifiers:
-                - consequence:agantine-damage-effect
-              multi: false
-              overrideData: false
-              random: false
-              type: base
-          type: addDocuments
+        - _id: rsxF15QNeQWh3GUB
+          changes:
+            - applyIfSuppressed: false
+              key: system.deathBag.pull
+              phase: main
+              priority: 20
+              target: Actor
+              type: add
+              value: "1"
+          type: changes
       effectTypes:
         - damaging
       img: systems/teriock/src/assets/thumbnails/damage/agantine.webp
@@ -796,6 +779,37 @@ pages:
     name: Ristarwa
     sort: 14000
     system:
+      automations:
+        - _id: CEHO5CApRvWPXKkR
+          changes:
+            - applyIfSuppressed: false
+              key: system.hp.max
+              phase: final
+              target: Actor
+              type: subtract
+              value: "@a"
+          type: changes
+        - _id: ERk2tUcypncWmOYq
+          allowNone: false
+          choices:
+            nTbUanTnkcaZqdFf:
+              label: "Yes"
+              value: (3 * @f) * (3 * @f)
+            ss8tgEQc6WPxGdgv:
+              label: "No"
+              value: "0"
+          description: <p>Are you the creature that caused this source of @Identifier[damage:ristarwa]{ristarwa} to exist?</p>
+          name: Set Ristarwa Strength
+          namespace: ristarwa
+          type: choices
+        - _id: d9x7hWTRGVyULq2I
+          duration:
+            raw: "@choice.ristarwa"
+            unit: week
+          type: duration
+      duration:
+        raw: "1"
+        unit: day
       effectTypes:
         - damaging
       img: systems/teriock/src/assets/thumbnails/damage/ristarwa.webp
