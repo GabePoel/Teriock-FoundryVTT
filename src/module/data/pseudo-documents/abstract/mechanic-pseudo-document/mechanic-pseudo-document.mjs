@@ -1,6 +1,6 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { mergeMetadata, mixClasses, prefixObject, toId } from "../../../../utils/_module.mjs";
-import { FormulaField } from "../../../fields/_module.mjs";
+import { ChangeValueField, FormulaField } from "../../../fields/_module.mjs";
 import { qualifierField } from "../../../fields/tools/builders.mjs";
 import { PropagationDataMixin } from "../../../mixins/_module.mjs";
 import BasePseudoDocument from "../base-pseudo-document/base-pseudo-document.mjs";
@@ -208,7 +208,7 @@ export default class MechanicPseudoDocument extends mixClasses(BasePseudoDocumen
     this.schema.apply(function(value) {
       if (!(this instanceof fields.SchemaField) || !value || typeof value !== "object") { return; }
       for (const [key, field] of this.entries()) {
-        if (field instanceof FormulaField && typeof value[key] === "string") {
+        if ((field instanceof FormulaField || field instanceof ChangeValueField) && typeof value[key] === "string") {
           value[key] = execution._resolveString(value[key]);
         }
       }

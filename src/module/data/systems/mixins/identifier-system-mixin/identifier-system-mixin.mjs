@@ -42,6 +42,13 @@ export default function IdentifierSystemMixin(Base) {
     }
 
     /** @inheritDoc */
+    async getEffectData(execution, toggle) {
+      return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
+        system: { slug: `${this.slug}-effect` },
+      });
+    }
+
+    /** @inheritDoc */
     prepareBaseData() {
       if (!this.slug) { this.slug = this.parent.constructor.getIdentifierSlug({ name: this.parent.name }); }
       super.prepareBaseData();

@@ -112,6 +112,12 @@ declare global {
       /** Updates to apply after the selection is changed. */
       update?: (document: TeriockDocument | TeriockDocument[] | null) => Promise<void> | void;
     };
+
+    export type EffectSource = {
+      source: TeriockDocument;
+      targets: ("actor" | "armament")[];
+      toggles: Teriock.Mechanics.MechanicToggleEntry[];
+    };
   }
 }
 

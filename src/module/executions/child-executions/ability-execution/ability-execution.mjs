@@ -1,8 +1,5 @@
 import { CostPayer } from "../../../applications/dialogs/_module.mjs";
 import { FormulaField } from "../../../data/fields/_module.mjs";
-import { BaseAffinity } from "../../../data/pseudo-documents/affinities/abstract/_module.mjs";
-import { ExecutionPseudoCollection } from "../../../data/pseudo-documents/collections/_module.mjs";
-import { BaseExpiration } from "../../../data/pseudo-documents/expirations/abstract/_module.mjs";
 import { BaseRoll } from "../../../dice/rolls/_module.mjs";
 import { formatDynamicSelectOptions, mixClasses, objectMap, omit, prefixObject } from "../../../utils/_module.mjs";
 import { DocumentExecution } from "../../abstract/_module.mjs";
@@ -62,16 +59,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
    */
   get #paidCosts() {
     return Object.keys(TERIOCK.CONFIG.stat).filter(c => this.costs[c] > 0 && !this.options[`no${c.capitalize()}`]);
-  }
-
-  /**
-   * Get the default effect duration.
-   * @returns {Promise<undefined|number>}
-   */
-  async #getDuration() {
-    const durationFormula = this.source.system.duration.formula;
-    const durationValue = await BaseRoll.getValue(durationFormula, this.getRollData());
-    return durationValue >= TERIOCK.CONST.INF / 10 ? undefined : durationValue;
   }
 
   /**
@@ -353,12 +340,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
     super._configure(options);
     this.costs = objectMap(TERIOCK.CONFIG.stat, () => 0);
     this.costSources = {};
-    this.affinities = new ExecutionPseudoCollection("affinities", this, this.source.system.affinities.values(), {
-      documentClass: BaseAffinity,
-    });
-    this.expirations = new ExecutionPseudoCollection("expirations", this, this.source.system.expirations.values(), {
-      documentClass: BaseExpiration,
-    });
   }
 
   /**
@@ -406,35 +387,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       this.heightened = result.heightened;
     }
     return result;
-  }
-
-  /** @inheritDoc */
-  async _getEffectData(toggle) {
-    const applies = m => !m.disabledToggles.has(toggle.id);
-    return {
-      changes: [],
-      children: this.source.subs.map(s => s.toObject()),
-      duration: { expiry: null, seconds: await this.#getDuration() },
-      img: this.source.img,
-      origin: this.source.uuid,
-      system: {
-        affinities: this.affinities.active.filter(applies).map(a => a.getEffectData(this)),
-        blocks: (await this.source.system.getPanelParts()).blocks,
-        competence: { raw: this.competence.raw },
-        critical: ["resultsAltCrit", "resultsBaseCrit"].includes(toggle.id),
-        effectTypes: this.source.system.effectTypes.toObject(),
-        elements: this.source.system.elements.toObject(),
-        executor: this.actor?.uuid ?? null,
-        expirations: this.expirations.active.filter(applies).map(e => e.getEffectData(this)),
-        heightened: this.heightened,
-        ignoredSuppressions: ["deattuned"],
-        illusionLevel: this.source.system.illusionLevel,
-        powerSources: this.source.system.powerSources.toObject(),
-        slug: `${this.source.system.slug}-effect`,
-        sustained: this.source.system.sustained,
-        transformationLevel: this.source.system.transformationLevel,
-      },
-    };
   }
 
   /** @inheritDoc */

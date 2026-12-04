@@ -5,6 +5,7 @@ declare module "./take-automation.mjs" {
     showDialog: boolean;
     amount: number | null;
     options: object;
+    toDebt: boolean;
   }
 }
 

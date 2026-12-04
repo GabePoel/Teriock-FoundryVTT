@@ -34,7 +34,12 @@ export default class CommandManager {
       crit: options.crit,
       deboosts: Math.max(-netBoosts, 0),
       formula: options.formula || "0",
-    }, { actor: actors[0] ?? null, document: options.document, rollData: options.rollData, showDialog });
+    }, {
+      actor: options.actor ?? actors[0] ?? null,
+      document: options.document,
+      rollData: options.rollData,
+      showDialog,
+    });
     return { actors };
   }
 
@@ -44,9 +49,10 @@ export default class CommandManager {
    * @param {object} options
    * @param {number|null} [options.amount]
    * @param {boolean} [options.morganti]
-   * @returns {Promise<{ amount: number|null, morganti: boolean }|null>}
+   * @param {boolean} [options.toDebt]
+   * @returns {Promise<{ amount: number|null, morganti: boolean, toDebt: boolean }|null>}
    */
-  async #prompt(entry, { amount, morganti }) {
+  async #prompt(entry, { amount, morganti, toDebt }) {
     const initialAmount = amount ?? (entry.numeric.nullable ? null : 0);
     const amountField = new fields.NumberField({
       initial: initialAmount,
@@ -60,11 +66,20 @@ export default class CommandManager {
       initial: Boolean(morganti),
       label: _loc("TERIOCK.TERMS.DamageTypes.morganti"),
     });
+    const showToDebt = Boolean(entry.numeric.options?.includes("toDebt"));
+    const toDebtField = new fields.BooleanField({
+      hint: _loc("TERIOCK.EXECUTIONS.Boost.FIELDS.toDebt.hint"),
+      initial: Boolean(toDebt),
+      label: _loc("TERIOCK.EXECUTIONS.Boost.FIELDS.toDebt.label"),
+    });
     const rootId = foundry.utils.randomID();
     const content = document.createElement("div");
     content.append(amountField.toFormGroup({ rootId }, { name: "amount", value: initialAmount }));
     if (entry.numeric.morganti) {
       content.append(morgantiField.toFormGroup({ rootId }, { name: "morganti", value: Boolean(morganti) }));
+    }
+    if (showToDebt) {
+      content.append(toDebtField.toFormGroup({ rootId }, { name: "toDebt", value: Boolean(toDebt) }));
     }
     return TeriockDialog.prompt({
       content,
@@ -75,6 +90,7 @@ export default class CommandManager {
           return {
             amount: typeof value === "string" && value.length > 0 ? Number(value) : null,
             morganti: Boolean(entry.numeric.morganti && button.form.elements.namedItem("morganti")?.checked),
+            toDebt: Boolean(showToDebt && button.form.elements.namedItem("toDebt")?.checked),
           };
         },
       },

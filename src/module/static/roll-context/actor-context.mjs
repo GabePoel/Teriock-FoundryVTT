@@ -51,6 +51,7 @@ const actorContext = {
   "carry.max": "TERIOCK.SHEETS.Actor.Inventory.carrying.maxCapacity",
   "carry.max.hit": "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.3",
 
+  a: "TERIOCK.ROLL_CONTEXT.Execution.a",
   ac: "TERIOCK.SYSTEMS.BaseActor.FIELDS.defense.ac.label",
   ap: "TERIOCK.SYSTEMS.Attack.FIELDS.attackPenalty.label",
   av: "TERIOCK.SYSTEMS.BaseActor.FIELDS.defense.av.value.label",

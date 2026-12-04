@@ -46,6 +46,8 @@ declare global {
       difficultTerrain?: boolean;
       /** Lowest passive illusion and transformation levels the actor's tokens were last refreshed with. */
       lowestLevels?: { illusionLevel: number, transformationLevel: number };
+      /** Previously-prepared roll data. This is retained so qualifier expirations can find what changed. */
+      previousRollData?: object;
       /** Roll data from the last completed data prep. */
       rollData?: object;
       /** Previously-prepared statuses. This is retained so status expirations can find what changed. */

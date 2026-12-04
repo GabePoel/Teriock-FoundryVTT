@@ -99,6 +99,7 @@ export default class CommandsRoll extends BaseRoll {
         amount: this.total,
         command,
         options: this.options.commandOptions,
+        toDebt: Boolean(this.options.commandOptions.toDebt),
         type: "take",
       })
     );

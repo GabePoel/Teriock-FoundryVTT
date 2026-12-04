@@ -2,6 +2,7 @@ import { mergeMetadata } from "../../../../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../../../../fields/_module.mjs";
 import { BaseAffinity } from "../../../../../../pseudo-documents/affinities/abstract/_module.mjs";
 import { BaseAutomation } from "../../../../../../pseudo-documents/automations/abstract/_module.mjs";
+import { QualifierExpiration } from "../../../../../../pseudo-documents/expirations/_module.mjs";
 import { BaseExpiration } from "../../../../../../pseudo-documents/expirations/abstract/_module.mjs";
 
 /**
@@ -32,6 +33,25 @@ export default function ActorPseudoDocumentsPart(Base) {
         automations: new PseudoCollectionField(BaseAutomation, { persisted: false }),
         expirations: new PseudoCollectionField(BaseExpiration, { persisted: false }),
       });
+    }
+
+    /**
+     * The roll data from the last time this was called.
+     * @returns {object}
+     */
+    #consumePreviousRollData() {
+      const previous = this.parent._cache.previousRollData;
+      this.parent._cache.previousRollData = this.parent._cache.rollData;
+      return previous;
+    }
+
+    /** @inheritDoc */
+    async postUpdate(userId) {
+      await super.postUpdate(userId);
+      const previousRollData = this.#consumePreviousRollData();
+      if (previousRollData !== this.parent._cache.rollData && this.parent.checkEditor(userId)) {
+        await BaseExpiration.massExpire([this.parent], QualifierExpiration.metadata.type, { previousRollData });
+      }
     }
   }
 

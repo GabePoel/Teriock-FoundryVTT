@@ -115,6 +115,19 @@ export default function MetaphysicsSystemMixin(Base) {
     }
 
     /** @inheritDoc */
+    async getEffectData(execution, toggle) {
+      return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
+        system: {
+          effectTypes: this.effectTypes.toObject(),
+          elements: this.elements.toObject(),
+          illusionLevel: this.illusionLevel,
+          powerSources: this.powerSources.toObject(),
+          transformationLevel: this.transformationLevel,
+        },
+      });
+    }
+
+    /** @inheritDoc */
     getLocalRollData() {
       const data = super.getLocalRollData();
       // Add power sources

@@ -81,6 +81,7 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
       amount: this.#amount,
       morganti: this.morganti,
       showDialog: this.#showDialog,
+      toDebt: this.toDebt,
     });
     this.#notify(result, "applied");
   }
@@ -88,7 +89,11 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
   /** @inheritDoc */
   async secondaryAction() {
     this.#notify(
-      await game.teriock.commands.reverse(this.command, this.actors, { ...this.options, amount: this.#amount }),
+      await game.teriock.commands.reverse(this.command, this.actors, {
+        ...this.options,
+        amount: this.#amount,
+        toDebt: this.toDebt,
+      }),
       "reversed",
     );
   }

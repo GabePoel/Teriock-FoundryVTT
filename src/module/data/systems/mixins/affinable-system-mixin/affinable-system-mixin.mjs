@@ -1,6 +1,7 @@
 import { mergeMetadata } from "../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../fields/_module.mjs";
 import { BaseAffinity } from "../../../pseudo-documents/affinities/abstract/_module.mjs";
+import { ExecutionPseudoCollection } from "../../../pseudo-documents/collections/_module.mjs";
 
 /**
  * @template {MixinBase} T
@@ -18,6 +19,20 @@ export default function AffinableSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), { affinities: new PseudoCollectionField(BaseAffinity) });
+    }
+
+    /** @inheritDoc */
+    async getEffectData(execution, toggle) {
+      const collection = new ExecutionPseudoCollection("affinities", execution, this.affinities.values(), {
+        documentClass: BaseAffinity,
+      });
+      return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
+        system: {
+          affinities: collection.active.filter(m => !m.disabledToggles.has(toggle.id)).map(m =>
+            m.getEffectData(execution)
+          ),
+        },
+      });
     }
   }
 

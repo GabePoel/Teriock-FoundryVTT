@@ -344,10 +344,9 @@ foundry.helpers.Hooks.once("init", function() {
   rs(d.TeriockJournalEntry, s.TeriockJournalEntrySheet, "Journal");
 
   // Journal Entry Page
-  rs(d.TeriockJournalEntryPage, sp.BasePageSheet, "Page", {
-    types: ["damage", "drain", "rule", "style", "tradecraft"],
-  });
+  rs(d.TeriockJournalEntryPage, sp.BasePageSheet, "Page", { types: ["rule", "style", "tradecraft"] });
   rs(d.TeriockJournalEntryPage, sp.ClassSheet, "Class", { types: ["class"] });
+  rs(d.TeriockJournalEntryPage, sp.HarmSheet, "Harm", { types: ["damage", "drain"] });
   rs(d.TeriockJournalEntryPage, sp.TableSheet, "Table", { types: ["table"] });
 
   // Level

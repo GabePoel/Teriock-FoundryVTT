@@ -6,7 +6,7 @@ import { CompetenceModel } from "../../../data/models/_module.mjs";
 import { AddDocumentsActivation } from "../../../data/pseudo-documents/activations/_module.mjs";
 import { BaseAutomation } from "../../../data/pseudo-documents/automations/abstract/_module.mjs";
 import { ExecutionPseudoCollection } from "../../../data/pseudo-documents/collections/_module.mjs";
-import { BaseRoll } from "../../../dice/rolls/_module.mjs";
+import { BaseRoll, HarmRoll } from "../../../dice/rolls/_module.mjs";
 import { TeriockChatMessage } from "../../../documents/_module.mjs";
 import { prefixObject } from "../../../utils/_module.mjs";
 
@@ -62,6 +62,9 @@ export default class BaseExecution extends BaseDataModel {
   /** @type {Record<string, string>} */
   choices = {};
 
+  /** @type {TeriockJournalEntryPage<"damage"|"drain">[]} */
+  harms = [];
+
   /** @type {TeriockChatMessage|undefined} */
   message;
 
@@ -104,6 +107,31 @@ export default class BaseExecution extends BaseDataModel {
       });
     }
     return docs;
+  }
+
+  /**
+   * Documents that generate effects in this execution.
+   * @returns {Teriock.Execution.EffectSource[]}
+   */
+  get _effectSources() {
+    const sources = [];
+    const targets = [this.targetsActor && "actor", this.targetsArmament && "armament"].filter(Boolean);
+    if (this.makeEffect && targets.length && this.source) {
+      sources.push({
+        source: this.source,
+        targets,
+        toggles: (this.source.system?.mechanicToggles ?? []).filter(t => t.variant),
+      });
+    }
+    const toggleId = this.crit ? "resultsBaseCrit" : "resultsBase";
+    for (const harm of this.harms.filter(h => h.system.makesEffectData)) {
+      sources.push({
+        source: harm,
+        targets: ["actor"],
+        toggles: harm.system.mechanicToggles.filter(t => t.id === toggleId),
+      });
+    }
+    return sources;
   }
 
   /** @inheritDoc */
@@ -194,6 +222,14 @@ export default class BaseExecution extends BaseDataModel {
   }
 
   /**
+   * The total of this execution's evaluated harm roll.
+   * @returns {number|undefined}
+   */
+  get harmAmount() {
+    return this.rolls.find(r => r instanceof HarmRoll && r._evaluated)?.total;
+  }
+
+  /**
    * An icon for this execution to show in its input dialog.
    * @returns {string}
    */
@@ -254,9 +290,12 @@ export default class BaseExecution extends BaseDataModel {
    * @returns {Promise<false|void>}
    */
   async _buildActivations() {
-    if ((this.targetsActor || this.targetsArmament) && this.makeEffect) {
-      if ((await this._buildEffectActivations()) === false) { return false; }
+    const harms = (await Promise.all(this.rolls.map(r => r.getHarmArray?.() ?? []))).flat();
+    this.harms = Array.from(new Map(harms.map(h => [h.uuid, h])).values());
+    for (const a of this._orderedAutomations.filter(a => this.harms.includes(a.getNearestDocument()))) {
+      if ((await a.interactOnExecutionInput(this)) === false) { return false; }
     }
+    if ((await this._buildEffectActivations()) === false) { return false; }
     const rollData = this.getRollData();
     const fetched = await Promise.all(
       this.automations.active.map(a => a.getActivations({ execution: this, rollData })),
@@ -275,55 +314,56 @@ export default class BaseExecution extends BaseDataModel {
    * @returns {Promise<void>}
    */
   async _buildEffectActivations() {
-    if ((await this._callAutomations(a => a.interactOnExecutionEffectData(this))) === false) { return false; }
-    /** @type {Teriock.Mechanics.MechanicToggleEntry[]} */
-    const toggles = (this.source?.system.mechanicToggles ?? []).filter(t => t.variant);
-    const variants = [];
-    for (const toggle of toggles) {
-      const name = _loc(toggle.name, { name: this.source.name });
-      variants.push({ data: { ...(await this._getEffectData(toggle)), name }, name, toggle });
-    }
-    if (!variants.length) { return; }
-    for (const v of variants) {
-      for (const automation of this._orderedAutomations.filter(a => !a.disabledToggles?.has(v.toggle.id))) {
-        await automation.modifyExecutionEffectData(this, v.data);
-      }
-    }
-    const { CONDITIONAL, NEVER } = CONST.ACTIVE_EFFECT_SHOW_ICON;
-    const makeNodes = type =>
-      variants.map(v => {
-        const showIcon = type === "consequence" ? CONDITIONAL : NEVER;
-        const data = foundry.utils.mergeObject(v.data, { showIcon, type }, { inplace: false });
-        return {
-          _id: foundry.utils.randomID(),
-          competence: { raw: foundry.utils.getProperty(data, "system.competence.raw") ?? 0 },
-          data,
-          name: v.name,
-          overrideData: true,
-          parentId: null,
-          setCompetence: "override",
-        };
-      });
-    const addActivation = async (target, type, namedLabel, label) => {
-      const nodes = makeNodes(type);
-      const name = variants.length === 1 ? variants[0].name : null;
-      const activation = new AddDocumentsActivation({
-        all: false,
-        auto: true,
-        constructionNodes: nodes,
-        display: { label: name ? _loc(namedLabel, { name }) : _loc(label) },
-        multi: false,
-        target,
-      });
-      await this._callAutomations(a => a.modifyExecutionEffectActivation(this, activation));
-      this.activations.push(activation);
-    };
     const labels = "TERIOCK.COMMANDS.ApplyEffect";
-    if (this.targetsActor) {
-      await addActivation("actor", "consequence", `${labels}.applyNamed`, `${labels}.label`);
-    }
-    if (this.targetsArmament) {
-      await addActivation("armament", "imbuement", `${labels}.applyArmamentNamed`, `${labels}.armament`);
+    for (const { source, targets, toggles } of this._effectSources) {
+      const automations = this._orderedAutomations.filter(a => a.getNearestDocument() === source);
+      for (const a of automations) { if ((await a.interactOnExecutionEffectData(this)) === false) { return false; } }
+      const variants = [];
+      for (const toggle of toggles) {
+        const data = foundry.utils.mergeObject(await source.system.getEffectData(this, toggle), {
+          system: {
+            competence: { raw: this.competence.raw },
+            critical: ["resultsAltCrit", "resultsBaseCrit"].includes(toggle.id),
+            executor: this.actor?.uuid ?? null,
+          },
+        });
+        variants.push({ data, name: data.name, toggle });
+      }
+      if (!variants.length) { continue; }
+      for (const v of variants) {
+        for (const a of automations.filter(a => !a.disabledToggles?.has(v.toggle.id))) {
+          await a.modifyExecutionEffectData(this, v.data);
+        }
+      }
+      const name = variants.length === 1 ? variants[0].name : null;
+      for (const target of targets) {
+        const type = TERIOCK.CONFIG.effect.applicationTargets[target].effectType;
+        const showIcon = type === "consequence"
+          ? CONST.ACTIVE_EFFECT_SHOW_ICON.CONDITIONAL
+          : CONST.ACTIVE_EFFECT_SHOW_ICON.NEVER;
+        const [namedLabel, label] = target === "actor" ? ["applyNamed", "label"] : ["applyArmamentNamed", "armament"];
+        const activation = new AddDocumentsActivation({
+          all: false,
+          auto: true,
+          constructionNodes: variants.map(v => {
+            const data = foundry.utils.mergeObject(v.data, { showIcon, type }, { inplace: false });
+            return {
+              _id: foundry.utils.randomID(),
+              competence: { raw: foundry.utils.getProperty(data, "system.competence.raw") ?? 0 },
+              data,
+              name: v.name,
+              overrideData: true,
+              parentId: null,
+              setCompetence: "override",
+            };
+          }),
+          display: { label: name ? _loc(`${labels}.${namedLabel}`, { name }) : _loc(`${labels}.${label}`) },
+          multi: false,
+          target,
+        });
+        for (const a of automations) { await a.modifyExecutionEffectActivation(this, activation); }
+        this.activations.push(activation);
+      }
     }
   }
 
@@ -465,15 +505,6 @@ export default class BaseExecution extends BaseDataModel {
   }
 
   /**
-   * Get the initial data for an effect variant.
-   * @param {Teriock.Mechanics.MechanicToggleEntry} _toggle
-   * @returns {Promise<object>}
-   */
-  async _getEffectData(_toggle) {
-    return {};
-  }
-
-  /**
    * Get any user input that is relevant for staging this execution.
    * @returns {Promise<false|void>}
    */
@@ -574,12 +605,12 @@ export default class BaseExecution extends BaseDataModel {
   }
 
   /**
-   * Replace `@choice.*` with chosen values in a string.
+   * Replace `@a` and `@choice.*` with this execution's values in a string.
    * @param {string} formula
    * @returns {string}
    */
   _resolveString(formula) {
-    return BaseRoll.replaceFormulaData(formula, { choice: this.choices });
+    return BaseRoll.replaceFormulaData(formula, { a: this.harmAmount, choice: this.choices });
   }
 
   /**
@@ -633,6 +664,7 @@ export default class BaseExecution extends BaseDataModel {
    */
   getRollData() {
     return Object.assign(this.actor?.getRollData() || {}, foundry.utils.deepClone(this._rollData), {
+      a: this.harmAmount,
       c: this.competence.value,
     }, prefixObject(this.choices, "choice"));
   }

@@ -21,6 +21,8 @@ declare global {
     export type FormulaOptions = UseOptions & { formula?: string };
 
     export type DealOptions = FormulaOptions & {
+      /** The actor dealing this command */
+      actor?: TeriockActor;
       apply?: boolean;
       boost?: boolean;
       boosts?: number;
@@ -40,6 +42,8 @@ declare global {
       equipmentTypes?: Identifier[] | null;
       /** Exact change or greedily round upwards (keep the change) */
       mode?: Teriock.Keys.PayMode;
+      /** Whether the amount goes directly to debt instead of currencies */
+      toDebt?: boolean;
     };
 
     export type StatusOptions = UseOptions & { status?: Teriock.Keys.Condition };

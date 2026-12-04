@@ -25,19 +25,17 @@ export default class StatusExpiration extends BaseExpiration {
 
   /** @inheritDoc */
   static defineSchema() {
-    const schema = Object.assign(super.defineSchema(), {
+    return Object.assign(super.defineSchema(), {
       statuses: new fields.SchemaField({
         absent: new fields.SetField(conditionField()),
         present: new fields.SetField(conditionField()),
       }),
     });
-    delete schema.method;
-    return schema;
   }
 
   /** @inheritDoc */
   get _formPaths() {
-    return ["statuses.absent", "statuses.present"];
+    return [...super._formPaths, "statuses.absent", "statuses.present"];
   }
 
   /**
@@ -65,11 +63,5 @@ export default class StatusExpiration extends BaseExpiration {
     return super._validateExpirationAttempt(type, context)
       && this._isRelevantChange(context.changedStatuses)
       && this.shouldExpire;
-  }
-
-  /** @inheritDoc */
-  prepareData() {
-    super.prepareData();
-    this.method = "automatic";
   }
 }

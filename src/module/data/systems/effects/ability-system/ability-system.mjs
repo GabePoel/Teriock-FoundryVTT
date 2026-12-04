@@ -340,6 +340,20 @@ export default class AbilitySystem
   }
 
   /** @inheritDoc */
+  async getEffectData(execution, toggle) {
+    return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
+      children: this.parent.subs.map(s => s.toObject()),
+      name: _loc(toggle.name, { name: this.parent.name }),
+      system: {
+        blocks: (await this.getPanelParts()).blocks,
+        heightened: execution.heightened,
+        ignoredSuppressions: ["deattuned"],
+        sustained: this.sustained,
+      },
+    });
+  }
+
+  /** @inheritDoc */
   getRollData() {
     const rollData = super.getRollData();
     return Object.assign(rollData, {

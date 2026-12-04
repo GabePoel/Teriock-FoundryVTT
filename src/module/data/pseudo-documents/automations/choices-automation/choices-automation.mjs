@@ -18,7 +18,7 @@ export default class ChoicesAutomation extends BaseAutomation {
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Choices"];
 
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { tags: { ability: true }, type: "choices" });
+  static metadata = mergeMetadata(super.metadata, { tags: { ability: true, harm: true }, type: "choices" });
 
   /** @inheritDoc */
   static defineSchema() {
@@ -137,6 +137,8 @@ export default class ChoicesAutomation extends BaseAutomation {
       required: true,
     });
     if (id === null) { return false; }
-    execution.choices[this.namespace] = this.preset || !id ? id : this.choices[id].value;
+    execution.choices[this.namespace] = this.preset || !id
+      ? id
+      : BaseRoll.replaceFormulaData(this.choices[id].value, execution.getRollData());
   }
 }

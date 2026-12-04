@@ -36,7 +36,7 @@ export default class BaseActivation extends BasePseudoDocument {
   #checkValidActor(actor) {
     let valid = true;
     if (this.onlyPlayable) { valid &&= actor.system.metadata.playable; }
-    if (this.onlyArmaments) { valid &&= actor.system.metadata.childTypes.has("equipment"); }
+    if (this.onlyArmaments) { valid &&= actor.system.metadata.childTypes.includes("equipment"); }
     return valid;
   }
 

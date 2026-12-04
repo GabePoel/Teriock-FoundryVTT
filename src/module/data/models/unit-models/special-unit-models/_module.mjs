@@ -4,6 +4,7 @@ export { default as ArmamentRangeUnitModel } from "./armament-range-unit-model.m
 export { default as ArmamentReachUnitModel } from "./armament-reach-unit-model.mjs";
 export { default as EffectDurationUnitModel } from "./effect-duration-unit-model.mjs";
 export { default as EquipmentWeightUnitModel } from "./equipment-weight-unit-model.mjs";
+export { default as ExecutedDurationUnitModel } from "./executed-duration-unit-model.mjs";
 export { default as RangeUnitModel } from "./range-unit-model.mjs";
 export { default as RegionDurationUnitModel } from "./region-duration-unit-model.mjs";
 export { default as SlowExecutionTimeUnitModel } from "./slow-execution-time-unit-model.mjs";

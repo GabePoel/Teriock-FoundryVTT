@@ -4,6 +4,7 @@ import { RulebookUpdater } from "../../dialogs/_module.mjs";
 import {
   DisplaySheetMixin,
   DragDropSheetMixin,
+  FieldsSheetMixin,
   ImageEditingSheetMixin,
   LockingSheetMixin,
   MechanicsSheetMixin,
@@ -24,6 +25,7 @@ const { JournalEntryPageProseMirrorSheet } = foundry.applications.sheets.journal
  * @mixes DisplaySheet
  * @mixes SystemSettingsButtonSheet
  * @mixes DragDropSheet
+ * @mixes FieldsSheet
  * @mixes ImageEditingSheet
  * @mixes LockingSheet
  * @mixes MechanicsSheet
@@ -37,6 +39,7 @@ export default class BasePageSheet
     DisplaySheetMixin,
     SystemSettingsButtonSheetMixin,
     DragDropSheetMixin,
+    FieldsSheetMixin,
     ImageEditingSheetMixin,
     LockingSheetMixin,
     MechanicsSheetMixin,

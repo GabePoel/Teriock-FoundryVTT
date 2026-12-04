@@ -1,3 +1,4 @@
+import { BaseRoll } from "../../../../../../dice/rolls/_module.mjs";
 import { UnitField } from "../../../../../fields/_module.mjs";
 import { AbilityDurationUnitModel } from "../../../../../models/unit-models/_module.mjs";
 
@@ -22,6 +23,14 @@ export default function AbilityDurationPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), { duration: new UnitField(AbilityDurationUnitModel) });
+    }
+
+    /** @inheritDoc */
+    async getEffectData(execution, toggle) {
+      const seconds = await BaseRoll.getValue(this.duration.formula, execution.getRollData());
+      return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
+        duration: { expiry: null, seconds: seconds >= TERIOCK.CONST.INF / 10 ? undefined : seconds },
+      });
     }
 
     /** @inheritDoc */

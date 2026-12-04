@@ -9,11 +9,15 @@ const { fields } = foundry.data;
  * @extends {BaseExecution}
  * @mixes CommandsExecution
  * @property {object} commandOptions
+ * @property {boolean} toDebt
  */
 export default class DealCommandExecution extends mixClasses(BaseExecution, CommandsExecutionMixin) {
   /** @inheritDoc */
   static defineSchema() {
-    return Object.assign(super.defineSchema(), { commandOptions: new fields.ObjectField() });
+    return Object.assign(super.defineSchema(), {
+      commandOptions: new fields.ObjectField(),
+      toDebt: new fields.BooleanField(),
+    });
   }
 
   /** @inheritDoc */
@@ -29,13 +33,22 @@ export default class DealCommandExecution extends mixClasses(BaseExecution, Comm
   }
 
   /** @inheritDoc */
+  get _formPaths() {
+    const paths = super._formPaths;
+    if (this.commands.some(c => TERIOCK.CONFIG.command[c]?.numeric?.options?.includes("toDebt"))) {
+      paths.push("toDebt");
+    }
+    return paths;
+  }
+
+  /** @inheritDoc */
   get name() {
     return _loc("TERIOCK.DIALOGS.Boost.title");
   }
 
   /** @inheritDoc */
   get rollOptions() {
-    return Object.assign(super.rollOptions, { commandOptions: this.commandOptions });
+    return Object.assign(super.rollOptions, { commandOptions: { ...this.commandOptions, toDebt: this.toDebt } });
   }
 
   /**
@@ -56,6 +69,7 @@ export default class DealCommandExecution extends mixClasses(BaseExecution, Comm
    */
   _initializeSource(data, options = {}) {
     data.formula ??= "0";
+    data.toDebt ??= Boolean(data.commandOptions?.toDebt);
     return super._initializeSource(data, options);
   }
 }

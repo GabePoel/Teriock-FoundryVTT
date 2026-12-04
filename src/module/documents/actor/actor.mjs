@@ -380,6 +380,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
     const wasDefeated = this.statuses.has(CONFIG.specialStatusEffects.DEFEATED);
     super.prepareData();
     this._cache.rollData = this.getRollData();
+    this._cache.previousRollData ??= this._cache.rollData;
     this.system.checkSurroundings?.();
     if (!game.ready || this.statuses.has(CONFIG.specialStatusEffects.DEFEATED) === wasDefeated) { return; }
     // Let CombatantGroups pass their place in the turn order to a different member.

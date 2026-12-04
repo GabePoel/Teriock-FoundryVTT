@@ -28,6 +28,7 @@ export default class TakeAutomation extends mixClasses(BaseAutomation, TriggerAu
       }),
       morganti: new fields.BooleanField(),
       options: new fields.ObjectField(),
+      toDebt: new fields.BooleanField(),
     });
   }
 
@@ -35,19 +36,21 @@ export default class TakeAutomation extends mixClasses(BaseAutomation, TriggerAu
   get _formPaths() {
     const paths = ["command", "amount"];
     if (TERIOCK.CONFIG.command[this.command]?.numeric?.morganti) { paths.push("morganti"); }
+    if (TERIOCK.CONFIG.command[this.command]?.numeric?.options?.includes("toDebt")) { paths.push("toDebt"); }
     paths.push("hr", ...this._triggerDisplayPaths);
     return paths;
   }
 
   /** @inheritDoc */
-  async _getActivations() {
+  async _getActivations({ execution } = {}) {
     if (this.command) {
       return [
         new TakeActivation({
-          amount: this.amount,
+          amount: this.amount ?? execution?.rolls.find(r => r._harms?.includes(this.getNearestDocument()))?.total,
           command: this.command,
           morganti: this.morganti,
           options: this.options,
+          toDebt: this.toDebt,
         }),
       ];
     }

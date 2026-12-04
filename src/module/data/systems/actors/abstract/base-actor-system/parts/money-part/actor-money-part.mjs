@@ -71,8 +71,9 @@ export default function ActorMoneyPart(Base) {
      */
     getMoneyExchangeUpdate(
       amount,
-      { currencies: currencyKeys = null, debt = true, equipmentTypes = null, mode = "exact" } = {},
+      { currencies: currencyKeys = null, debt = true, equipmentTypes = null, mode = "exact", toDebt = false } = {},
     ) {
+      if (toDebt) { return { "system.money.debt": Math.max(0, this.money.debt + (amount || 0)).toNearest(0.01) }; }
       const currencies = Object.entries(TERIOCK.CONFIG.currency).filter(([key, config]) =>
         (!currencyKeys || currencyKeys.some(c => [config.code, config.slug, key].includes(c)))
         && (!equipmentTypes || equipmentTypes.includes(config.equipmentType))

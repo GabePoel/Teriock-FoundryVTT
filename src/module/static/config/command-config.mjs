@@ -353,7 +353,7 @@ const commandConfig = {
     label: "TERIOCK.COMMANDS.Earn.label",
     numeric: {
       deal: "TERIOCK.COMMANDS.Earn.deal",
-      options: ["currencies", "debt", "equipmentTypes", "mode"],
+      options: ["currencies", "debt", "equipmentTypes", "mode", "toDebt"],
       take: "TERIOCK.COMMANDS.Earn.take",
       tooltip: ({ amount }) => _loc("TERIOCK.COMMANDS.Earn.tooltip", { amount: formatGp(amount) }),
     },
@@ -362,11 +362,11 @@ const commandConfig = {
     trigger: true,
     operations: (
       actor,
-      { amount = 0, currencies, debt, equipmentTypes, mode },
+      { amount = 0, currencies, debt, equipmentTypes, mode, toDebt },
     ) => [
       buildUpdateOperation(
         actor,
-        actor.system.getMoneyExchangeUpdate(-amount, { currencies, debt, equipmentTypes, mode }),
+        actor.system.getMoneyExchangeUpdate(-amount, { currencies, debt, equipmentTypes, mode, toDebt }),
       ),
     ],
   },
@@ -392,7 +392,7 @@ const commandConfig = {
     label: "TERIOCK.COMMANDS.Pay.label",
     numeric: {
       deal: "TERIOCK.COMMANDS.Pay.deal",
-      options: ["currencies", "debt", "equipmentTypes", "mode"],
+      options: ["currencies", "debt", "equipmentTypes", "mode", "toDebt"],
       take: "TERIOCK.COMMANDS.Pay.take",
       tooltip: ({ amount }) => _loc("TERIOCK.COMMANDS.Pay.tooltip", { amount: formatGp(amount) }),
     },
@@ -401,11 +401,11 @@ const commandConfig = {
     trigger: true,
     operations: (
       actor,
-      { amount = 0, currencies, debt, equipmentTypes, mode },
+      { amount = 0, currencies, debt, equipmentTypes, mode, toDebt },
     ) => [
       buildUpdateOperation(
         actor,
-        actor.system.getMoneyExchangeUpdate(amount, { currencies, debt, equipmentTypes, mode }),
+        actor.system.getMoneyExchangeUpdate(amount, { currencies, debt, equipmentTypes, mode, toDebt }),
       ),
     ],
   },

@@ -28,6 +28,7 @@ export default class RollActivation extends AutomationActivationFactory(RollAuto
     }
     const origin = this.getNearestDocument()?.system?.origin;
     await game.teriock.commands[action](this.command, this.actors, {
+      actor: this.actor,
       boosts: this.boosts,
       document: origin ? await fromUuid(origin) : null,
       formula: this.formula ?? "",
