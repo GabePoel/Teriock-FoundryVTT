@@ -32,6 +32,11 @@ declare global {
       system?: string;
     };
 
+    export type TimeUnitEntry = UnitEntry & {
+      /** Seconds in this unit for the world or earth calendar */
+      convert: (earth?: boolean) => number;
+    };
+
     export type CategoryEntry = {
       format?: string;
       imgCategory?: string;

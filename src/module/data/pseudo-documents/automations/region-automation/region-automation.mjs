@@ -3,7 +3,7 @@ import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { createElement, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { FormulaField, UnitField } from "../../../fields/_module.mjs";
 import { localSelectionSchema } from "../../../fields/tools/builders.mjs";
-import { EffectDurationUnitModel, RegionDurationUnitModel } from "../../../models/unit-models/_module.mjs";
+import { EffectDurationUnitModel, UnlimitedTimeUnitModel } from "../../../models/unit-models/_module.mjs";
 import { RegionActivation } from "../../activations/_module.mjs";
 import { OverrideDataPseudoDocumentMixin } from "../../mixins/_module.mjs";
 import { SelectionAutomationMixin, TriggerAutomationMixin } from "../mixins/_module.mjs";
@@ -149,7 +149,7 @@ export default class RegionAutomation
       displayMeasurements: false,
       flags: {
         teriock: {
-          ...(Number.isFinite(seconds) ? { duration: RegionDurationUnitModel.castNumber(seconds) } : {}),
+          ...(Number.isFinite(seconds) ? { duration: UnlimitedTimeUnitModel.castNumber(seconds) } : {}),
           targetRegion: false,
         },
       },

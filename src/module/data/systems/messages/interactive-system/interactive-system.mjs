@@ -55,8 +55,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
     const defaultCollapse = game.settings.get("teriock", "defaultPanelCollapseState");
     if (defaultCollapse === "closed") { return true; }
     else if (defaultCollapse === "open") { return false; }
-    return this.parent.timestamp
-      < Date.now() - (game.settings.get("teriock", "autoPanelCollapseTime") ?? Infinity) * 60 * 1000;
+    return this.age >= game.settings.get("teriock", "autoPanelCollapseTime").value * 1000;
   }
 
   /**

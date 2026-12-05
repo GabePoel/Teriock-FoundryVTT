@@ -17,6 +17,14 @@ export default class BaseMessageSystem extends mixClasses(TypeDataModel, BaseSys
   });
 
   /**
+   * How old this message is in milliseconds.
+   * @returns {number}
+   */
+  get age() {
+    return Date.now() - this.parent.timestamp;
+  }
+
+  /**
    * Whether this message is visible.
    * @returns {boolean}
    */

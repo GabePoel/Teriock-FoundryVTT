@@ -42,6 +42,11 @@ declare global {
 
     export type _SlugFieldOptions = _SuggestionFieldOptions & { generate?: string | null };
 
+    export type _UnitFieldOptions = {
+      /** Use the earth calendar instead of the world calendar for time conversions */
+      earth?: boolean;
+    };
+
     /**
      * A single group that will be given the corresponding label in a generated `<select>` element.
      * @see {DynamicChoices}

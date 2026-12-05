@@ -3,7 +3,7 @@ import { PlayableActorSheet } from "../applications/sheets/actor-sheets/_module.
 import { ExtendedSetField, IdentifierField, UnitField } from "../data/fields/_module.mjs";
 import { terrainsField, tradecraftsField } from "../data/fields/tools/builders.mjs";
 import { userSettingsModels } from "../data/models/settings-models/_module.mjs";
-import { TimeUnitModel } from "../data/models/unit-models/_module.mjs";
+import { TimeUnitModel, UnlimitedTimeUnitModel } from "../data/models/unit-models/_module.mjs";
 import * as documents from "../documents/_module.mjs";
 import { objectMap, renderApplications } from "../utils/_module.mjs";
 
@@ -145,11 +145,11 @@ function getMenuSettings() {
           settings: {
             autoPanelCollapseTime: {
               scope: "client",
-              type: new fields.ExtendedNumberField({ initial: 5, min: 0, required: true }),
+              type: new UnitField(UnlimitedTimeUnitModel, { earth: true, initial: { raw: 5, unit: "minute" } }),
             },
             autoTriggerDeleteTime: {
               scope: "client",
-              type: new fields.ExtendedNumberField({ initial: 5, min: 0, required: true }),
+              type: new UnitField(UnlimitedTimeUnitModel, { earth: true, initial: { raw: 5, unit: "minute" } }),
             },
             defaultPanelCollapseState: {
               choices: {

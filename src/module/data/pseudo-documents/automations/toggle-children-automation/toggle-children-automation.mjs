@@ -18,9 +18,13 @@ export default class ToggleChildrenAutomation extends BaseAutomation {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      add: new ExtendedSetField(new IdentifierField({ types: teriock.data.systems.items.SpeciesSystem.metadata.childTypes })),
+      add: new ExtendedSetField(
+        new IdentifierField({ types: teriock.data.systems.items.SpeciesSystem.metadata.childTypes }),
+      ),
       qualifier: qualifierField(),
-      remove: new ExtendedSetField(new IdentifierField({ types: teriock.data.systems.items.SpeciesSystem.metadata.childTypes })),
+      remove: new ExtendedSetField(
+        new IdentifierField({ types: teriock.data.systems.items.SpeciesSystem.metadata.childTypes }),
+      ),
     });
   }
 

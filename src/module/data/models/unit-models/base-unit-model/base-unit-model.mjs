@@ -56,7 +56,7 @@ export default class BaseUnitModel extends BaseDataModel {
     const grouped = new Set(entries.map(e => e.type)).size > 1;
     return Object.fromEntries(
       entries.map(
-        e => [e.id, { group: grouped ? _loc(this.metadata.groupLabels[e.type]) : undefined, label: _loc(e.label) }]
+        e => [e.id, { group: grouped ? _loc(this.metadata.groupLabels[e.type]) : undefined, label: _loc(e.plural ?? e.label) }]
       ),
     );
   }

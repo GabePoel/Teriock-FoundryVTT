@@ -19,6 +19,11 @@ const BASE_UNIT_CHANGE_TYPES = new Set(["add", "downgrade", "override", "subtrac
  */
 export default class UnitField extends EmbeddedDataField {
   /** @inheritDoc */
+  static get _defaults() {
+    return Object.assign(super._defaults, { earth: false });
+  }
+
+  /** @inheritDoc */
   _cast(value) {
     return super._cast(typeof value === "number" ? this.model.castNumber(value) : value);
   }

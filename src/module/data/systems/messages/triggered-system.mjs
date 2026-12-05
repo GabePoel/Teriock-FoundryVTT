@@ -13,8 +13,7 @@ export default class TriggeredSystem extends InteractiveSystem {
   _onUpdateTimestamp() {
     super._onUpdateTimestamp();
     if (
-      this.parent.timestamp
-        < Date.now() - (game.settings.get("teriock", "autoTriggerDeleteTime") ?? Infinity) * 60 * 1000
+      this.age >= game.settings.get("teriock", "autoTriggerDeleteTime").value * 1000
       && this.parent.isAuthor
       && this.parent.trackable
     ) {

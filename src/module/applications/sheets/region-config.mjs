@@ -1,5 +1,5 @@
 import { UnitField } from "../../data/fields/_module.mjs";
-import { RegionDurationUnitModel } from "../../data/models/unit-models/_module.mjs";
+import { UnlimitedTimeUnitModel } from "../../data/models/unit-models/_module.mjs";
 import { makeIconClass, omit } from "../../utils/_module.mjs";
 
 const { RegionConfig } = foundry.applications.sheets;
@@ -36,7 +36,7 @@ export default class TeriockRegionConfig extends RegionConfig {
     const startTime = this.document.getFlag("teriock", "startTime");
     const remaining = this.document.secondsRemaining;
     return Object.assign(context, {
-      durationField: new UnitField(RegionDurationUnitModel, {
+      durationField: new UnitField(UnlimitedTimeUnitModel, {
         label: _loc("TERIOCK.SHEETS.Region.FIELDS.duration.label"),
       }),
       durationValue: this.document.duration.toObject(),

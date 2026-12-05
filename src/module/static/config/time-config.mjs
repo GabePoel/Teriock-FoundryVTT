@@ -1,16 +1,22 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 
 /**
- * @import { CalendarConfigDays } from "@client/data/_types.mjs";
+ * @import { CalendarData } from "@client/data/_module.mjs";
  */
 
 // TODO: Custom calendar data
 // TODO: Rename units to match Foundry's active effect duration units
 
-/** @returns {CalendarConfigDays|null} */
-const days = () => game?.time?.calendar?.days ?? null;
+/** Used before {@link game.time} exists. */
+const fallbackCalendar = new CONFIG.time.earthCalendarClass(foundry.utils.deepClone(CONFIG.time.earthCalendarConfig));
 
-/** @enum {Teriock.Config.UnitEntry} */
+/**
+ * @param {boolean} [earth] - Use the earth calendar instead of the world calendar.
+ * @returns {CalendarData}
+ */
+const calendar = (earth = false) => (earth ? game.time?.earthCalendar : game.time?.calendar) ?? fallbackCalendar;
+
+/** @enum {Teriock.Config.TimeUnitEntry} */
 // no sort
 const timeConfig = {
   second: {
@@ -18,13 +24,19 @@ const timeConfig = {
     label: "TERIOCK.TIME.second.label",
     plural: "TERIOCK.TIME.second.plural",
     symbol: "TERIOCK.TIME.second.symbol",
+    convert() {
+      return 1;
+    },
   },
   minute: {
     label: "TERIOCK.TIME.minute.label",
     plural: "TERIOCK.TIME.minute.plural",
     symbol: "TERIOCK.TIME.minute.symbol",
     get conversion() {
-      return days()?.secondsPerMinute ?? 60;
+      return this.convert();
+    },
+    convert(earth = false) {
+      return calendar(earth).days.secondsPerMinute;
     },
   },
   hour: {
@@ -32,7 +44,10 @@ const timeConfig = {
     plural: "TERIOCK.TIME.hour.plural",
     symbol: "TERIOCK.TIME.hour.symbol",
     get conversion() {
-      return timeConfig.minute.conversion * (days()?.minutesPerHour ?? 60);
+      return this.convert();
+    },
+    convert(earth = false) {
+      return timeConfig.minute.convert(earth) * calendar(earth).days.minutesPerHour;
     },
   },
   day: {
@@ -40,7 +55,10 @@ const timeConfig = {
     plural: "TERIOCK.TIME.day.plural",
     symbol: "TERIOCK.TIME.day.symbol",
     get conversion() {
-      return timeConfig.hour.conversion * (days()?.hoursPerDay ?? 24);
+      return this.convert();
+    },
+    convert(earth = false) {
+      return timeConfig.hour.convert(earth) * calendar(earth).days.hoursPerDay;
     },
   },
   week: {
@@ -48,7 +66,10 @@ const timeConfig = {
     plural: "TERIOCK.TIME.week.plural",
     symbol: "TERIOCK.TIME.week.symbol",
     get conversion() {
-      return timeConfig.day.conversion * (days()?.values.length || 7);
+      return this.convert();
+    },
+    convert(earth = false) {
+      return timeConfig.day.convert(earth) * (calendar(earth).days.values.length || 7);
     },
   },
   year: {
@@ -56,9 +77,12 @@ const timeConfig = {
     plural: "TERIOCK.TIME.year.plural",
     symbol: "TERIOCK.TIME.year.symbol",
     get conversion() {
-      const { daysPerLeapYear, daysPerYear = 365.25 } = days() ?? {};
-      const interval = game?.time?.calendar?.years.leapYear?.leapInterval;
-      return timeConfig.day.conversion
+      return this.convert();
+    },
+    convert(earth = false) {
+      const { days: { daysPerLeapYear, daysPerYear }, years } = calendar(earth);
+      const interval = years.leapYear?.leapInterval;
+      return timeConfig.day.convert(earth)
         * (interval ? daysPerYear + (daysPerLeapYear - daysPerYear) / interval : daysPerYear);
     },
   },

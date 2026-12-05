@@ -1,4 +1,4 @@
-import { RegionDurationUnitModel } from "../../data/models/unit-models/_module.mjs";
+import { UnlimitedTimeUnitModel } from "../../data/models/unit-models/_module.mjs";
 import { batchWrite, mixClasses } from "../../utils/_module.mjs";
 import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
@@ -15,7 +15,7 @@ const { RegionDocument } = foundry.documents;
  * @mixes BaseDocument
  */
 export default class TeriockRegionDocument extends mixClasses(RegionDocument, BaseDocumentMixin) {
-  /** @type {RegionDurationUnitModel} */
+  /** @type {UnlimitedTimeUnitModel} */
   duration;
 
   /**
@@ -58,7 +58,7 @@ export default class TeriockRegionDocument extends mixClasses(RegionDocument, Ba
   /** @inheritDoc */
   prepareBaseData() {
     super.prepareBaseData();
-    this.duration = new RegionDurationUnitModel(this.getFlag("teriock", "duration"));
+    this.duration = new UnlimitedTimeUnitModel(this.getFlag("teriock", "duration"));
   }
 }
 
