@@ -9,7 +9,7 @@ import ApplicableEffectSheet from "./applicable-effect-sheet.mjs";
 /**
  * Dependee sheet.
  * @property {TeriockActiveEffect} document
- * @mixes MechanicsSheet
+ * @mixes WidgetsSheet
  */
 export default class DependeeSheet extends ApplicableEffectSheet {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */

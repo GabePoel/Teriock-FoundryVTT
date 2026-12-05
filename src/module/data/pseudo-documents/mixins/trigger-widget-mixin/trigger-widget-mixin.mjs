@@ -9,24 +9,22 @@ const { fields } = foundry.data;
  */
 
 /**
- * Adds the trigger events a {@link MechanicPseudoDocument} responds to.
+ * Adds the trigger events a {@link WidgetPseudoDocument} responds to.
  * @template {MixinBase} T
  * @param {T} Base
  * @category Triggers
  */
-export default function TriggerMechanicMixin(Base) {
+export default function TriggerWidgetMixin(Base) {
   /**
    * @mixin
-   * @implements {Teriock.PseudoDocuments.TriggerMechanicData}
+   * @implements {Teriock.PseudoDocuments.TriggerWidgetData}
    */
-  class TriggerMechanic
-    extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.TriggerMechanicData>} */ (Base)
-  {
+  class TriggerWidget extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.TriggerWidgetData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MECHANICS.Trigger"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.WIDGETS.Trigger"];
 
     /**
-     * Format the trigger groups a mechanic can choose from into options for a select.
+     * Format the trigger groups a widget can choose from into options for a select.
      * @param {boolean} granted - Whether groups reserved for granted documents are included.
      * @returns {Record<string, FormSelectOption>}
      */
@@ -118,5 +116,5 @@ export default function TriggerMechanicMixin(Base) {
     }
   }
 
-  return TriggerMechanic;
+  return TriggerWidget;
 }

@@ -1,9 +1,9 @@
 import { mergeMetadata } from "../../../../../utils/_module.mjs";
-import MechanicPseudoDocument from "../../../abstract/mechanic-pseudo-document/mechanic-pseudo-document.mjs";
+import WidgetPseudoDocument from "../../../abstract/widget-pseudo-document/widget-pseudo-document.mjs";
 
 const { fields } = foundry.data;
 
-export default class BaseAutomation extends MechanicPseudoDocument {
+export default class BaseAutomation extends WidgetPseudoDocument {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Base"];
 

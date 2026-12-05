@@ -3,9 +3,9 @@ import { TeriockDocumentSheet } from "../../api/_module.mjs";
 import {
   CommonSheetMixin,
   DisplaySheetMixin,
-  MechanicsSheetMixin,
-  MechanicsTabsSheetMixin,
   StatDiceSheetMixin,
+  WidgetsSheetMixin,
+  WidgetsTabsSheetMixin,
 } from "../mixins/_module.mjs";
 
 /**
@@ -18,8 +18,8 @@ import {
  * @extends {TeriockDocumentSheet}
  * @mixes DisplaySheet
  * @mixes CommonSheet
- * @mixes MechanicsSheet
- * @mixes MechanicsTabsSheet
+ * @mixes WidgetsSheet
+ * @mixes WidgetsTabsSheet
  * @mixes StatDiceSheet
  */
 export default class ChildSheet
@@ -27,8 +27,8 @@ export default class ChildSheet
     TeriockDocumentSheet,
     DisplaySheetMixin,
     CommonSheetMixin,
-    MechanicsSheetMixin,
-    MechanicsTabsSheetMixin,
+    WidgetsSheetMixin,
+    WidgetsTabsSheetMixin,
     StatDiceSheetMixin,
   )
 {

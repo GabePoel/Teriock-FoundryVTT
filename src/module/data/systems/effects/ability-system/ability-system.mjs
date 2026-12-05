@@ -290,23 +290,23 @@ export default class AbilitySystem
 
   /**
    * @inheritDoc
-   * @returns {Teriock.Mechanics.MechanicToggleEntry[]}
+   * @returns {Teriock.Widgets.WidgetToggleEntry[]}
    */
-  get mechanicToggles() {
+  get widgetToggles() {
     const keys = TERIOCK.CONFIG.ability.interaction[this.interaction].results;
     const hasAlt = Boolean(this.results[keys.alt]);
     /**
      * @param {"alt"|"altCrit"|"base"|"baseCrit"} slot
      * @param {string} key
-     * @returns {Teriock.Mechanics.MechanicToggleEntry}
+     * @returns {Teriock.Widgets.WidgetToggleEntry}
      */
     const resultToggle = (slot, key) => ({
       group: "results",
       icon: TERIOCK.DISPLAY.icons.manifest.results[slot],
       id: `results${slot.capitalize()}`,
-      name: `TERIOCK.MECHANIC_TOGGLES.Results.${key}.name`,
-      off: `TERIOCK.MECHANIC_TOGGLES.Results.${key}.off`,
-      on: `TERIOCK.MECHANIC_TOGGLES.Results.${key}.on`,
+      name: `TERIOCK.WIDGET_TOGGLES.Results.${key}.name`,
+      off: `TERIOCK.WIDGET_TOGGLES.Results.${key}.off`,
+      on: `TERIOCK.WIDGET_TOGGLES.Results.${key}.on`,
       variant: true,
       visible: pseudo => pseudo.modifiesEffectData,
     });
@@ -320,17 +320,17 @@ export default class AbilitySystem
       group: "heightening",
       icon: TERIOCK.DISPLAY.icons.manifest.ability.unheightened,
       id: "unheightened",
-      off: "TERIOCK.MECHANIC_TOGGLES.Heightening.unheightened.off",
-      on: "TERIOCK.MECHANIC_TOGGLES.Heightening.unheightened.on",
+      off: "TERIOCK.WIDGET_TOGGLES.Heightening.unheightened.off",
+      on: "TERIOCK.WIDGET_TOGGLES.Heightening.unheightened.on",
       visible: pseudo => pseudo.canToggleHeightening,
     }, {
       group: "heightening",
       icon: TERIOCK.DISPLAY.icons.manifest.ability.heightened,
       id: "heightened",
-      off: "TERIOCK.MECHANIC_TOGGLES.Heightening.heightened.off",
-      on: "TERIOCK.MECHANIC_TOGGLES.Heightening.heightened.on",
+      off: "TERIOCK.WIDGET_TOGGLES.Heightening.heightened.off",
+      on: "TERIOCK.WIDGET_TOGGLES.Heightening.heightened.on",
       visible: pseudo => pseudo.canToggleHeightening,
-    }, ...super.mechanicToggles];
+    }, ...super.widgetToggles];
   }
 
   /**

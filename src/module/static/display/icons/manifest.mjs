@@ -273,7 +273,7 @@ export default {
     affinity: "ms-shield-question",
     automation: "ms-automation",
     expiration: "ms-av-timer",
-    mechanic: "ms-settings-b-roll",
+    widget: "ms-widgets",
   },
   rank: {
     combatAbility: "ms-swords",

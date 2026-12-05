@@ -8,7 +8,7 @@ const { fields } = foundry.data;
 /**
  * @extends {BaseAutomation}
  * @mixes OverrideDataPseudoDocument
- * @mixes OverrideCompetenceMechanic
+ * @mixes OverrideCompetenceWidget
  */
 export default class OverrideAutomation
   extends mixClasses(BaseAutomation, OverrideDataPseudoDocumentMixin, OverrideCompetencePseudoDocumentMixin)

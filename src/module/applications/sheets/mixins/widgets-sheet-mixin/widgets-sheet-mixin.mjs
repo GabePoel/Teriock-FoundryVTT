@@ -12,22 +12,22 @@ import * as parts from "./parts/_module.mjs";
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function MechanicsSheetMixin(Base) {
+export default function WidgetsSheetMixin(Base) {
   /**
-   * @mixes MechanicsSheetChangesPart
-   * @mixes MechanicsSheetChoicesPart
-   * @mixes MechanicsSheetConstructionNodesPart
-   * @mixes MechanicsSheetRegionBehaviorsPart
+   * @mixes WidgetsSheetChangesPart
+   * @mixes WidgetsSheetChoicesPart
+   * @mixes WidgetsSheetConstructionNodesPart
+   * @mixes WidgetsSheetRegionBehaviorsPart
    * @mixin
    * @property {TeriockActiveEffect|TeriockActor|TeriockItem} document
    */
-  class MechanicsSheet
+  class WidgetsSheet
     extends mixClasses(
       Base,
-      parts.MechanicsSheetChangesPart,
-      parts.MechanicsSheetChoicesPart,
-      parts.MechanicsSheetConstructionNodesPart,
-      parts.MechanicsSheetRegionBehaviorsPart,
+      parts.WidgetsSheetChangesPart,
+      parts.WidgetsSheetChoicesPart,
+      parts.WidgetsSheetConstructionNodesPart,
+      parts.WidgetsSheetRegionBehaviorsPart,
     )
   {
     /**
@@ -36,7 +36,7 @@ export default function MechanicsSheetMixin(Base) {
      * @param {HTMLElement} target
      * @returns {Promise<void>}
      */
-    static async #onCopyMechanicUuid(event, target) {
+    static async #onCopyWidgetUuid(event, target) {
       const pseudo = await fromUuid(target.dataset.uuid);
       if (!pseudo) { return; }
       const id = event.button === 2 ? pseudo.id : pseudo.uuid;
@@ -49,9 +49,9 @@ export default function MechanicsSheetMixin(Base) {
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
     static DEFAULT_OPTIONS = {
       actions: {
-        copyMechanicUuid: { buttons: [0, 2], handler: this.#onCopyMechanicUuid, suppressContextMenu: true },
-        createMechanic: this._onCreateMechanic,
-        deleteMechanic: this._onDeleteMechanic,
+        copyWidgetUuid: { buttons: [0, 2], handler: this.#onCopyWidgetUuid, suppressContextMenu: true },
+        createWidget: this._onCreateWidget,
+        deleteWidget: this._onDeleteWidget,
         editActiveQualifier: this._onEditActiveQualifier,
         setToggle: this._onSetToggle,
       },
@@ -60,7 +60,7 @@ export default function MechanicsSheetMixin(Base) {
     /** @type {Record<string, Partial<ApplicationTabsConfiguration>>} */
     static TABS = {
       ...super.TABS,
-      mechanics: {
+      widgets: {
         initial: "automations",
         labelPrefix: "EFFECT.TABS",
         tabs: [
@@ -72,14 +72,14 @@ export default function MechanicsSheetMixin(Base) {
     };
 
     /**
-     * Create a mechanic in one of the document's mechanic collections.
+     * Create a widget in one of the document's widget collections.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
      * @returns {Promise<void>}
-     * @this {MechanicsSheet}
+     * @this {WidgetsSheet}
      */
-    static async _onCreateMechanic(_event, target) {
-      const config = this._mechanicCollections[target.dataset.collection];
+    static async _onCreateWidget(_event, target) {
+      const config = this._widgetCollections[target.dataset.collection];
       if (!config) { return; }
       const types = Object.keys(config.types);
       if (!types.length) { return; }
@@ -90,32 +90,32 @@ export default function MechanicsSheetMixin(Base) {
     }
 
     /**
-     * Delete a mechanic.
+     * Delete a widget.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
      * @returns {Promise<void>}
      */
-    static async _onDeleteMechanic(_event, target) {
-      const mechanic = await fromUuid(target.dataset.uuid);
-      await mechanic?.deleteDialog({ modal: true });
+    static async _onDeleteWidget(_event, target) {
+      const widget = await fromUuid(target.dataset.uuid);
+      await widget?.deleteDialog({ modal: true });
     }
 
     /**
-     * Edit a mechanic's active qualifier.
+     * Edit a widget's active qualifier.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
      * @returns {Promise<void>}
      */
     static async _onEditActiveQualifier(_event, target) {
-      const mechanic = await fromUuid(target.dataset.uuid);
-      if (!mechanic) { return; }
+      const widget = await fromUuid(target.dataset.uuid);
+      if (!widget) { return; }
       const editor = new foundry.applications.apps.FormulaEditor({
-        context: mechanic._inputContextKey,
-        formula: mechanic.activeQualifier,
-        window: { title: mechanic.getFieldForProperty("activeQualifier")?.label },
+        context: widget._inputContextKey,
+        formula: widget.activeQualifier,
+        window: { title: widget.getFieldForProperty("activeQualifier")?.label },
       });
       editor.addEventListener("close", async () => {
-        await mechanic.update({ activeQualifier: editor.formula });
+        await widget.update({ activeQualifier: editor.formula });
       });
       await this.renderChild(editor);
     }
@@ -134,8 +134,8 @@ export default function MechanicsSheetMixin(Base) {
     }
 
     /**
-     * The next sort value for a newly added mechanic in a collection.
-     * @param {Collection<MechanicPseudoDocument>} collection
+     * The next sort value for a newly added widget in a collection.
+     * @param {Collection<WidgetPseudoDocument>} collection
      * @returns {number}
      */
     #nextSort(collection) {
@@ -148,13 +148,13 @@ export default function MechanicsSheetMixin(Base) {
     }
 
     /**
-     * Configuration for each mechanic collection that can be rendered on this document.
-     * @returns {Record<string, Teriock.Sheet.MechanicCollectionConfig>}
+     * Configuration for each widget collection that can be rendered on this document.
+     * @returns {Record<string, Teriock.Sheet.WidgetCollectionConfig>}
      */
-    get _mechanicCollections() {
+    get _widgetCollections() {
       return Object.fromEntries(
         Object.entries(this.document.pseudoCollections).filter(([_documentName, collection]) =>
-          collection.documentClass?.metadata?.tags?.mechanic && collection.types.length
+          collection.documentClass?.metadata?.tags?.widget && collection.types.length
         ).map(([documentName, collection]) => {
           const name = _loc(`DOCUMENT.${documentName}`);
           return [collection.name, {
@@ -162,7 +162,7 @@ export default function MechanicsSheetMixin(Base) {
             baseClass: collection.documentClass,
             collection,
             icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument[documentName.toLowerCase()]
-              ?? TERIOCK.DISPLAY.icons.manifest.pseudoDocument.mechanic,
+              ?? TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget,
             id: collection.name,
             types: this.document.getFieldForProperty(this.document.metadata.pseudos[documentName])?.options?.types
               ?? {},
@@ -174,45 +174,35 @@ export default function MechanicsSheetMixin(Base) {
     /** @inheritDoc */
     _getTabsConfig(group) {
       const config = super._getTabsConfig(group);
-      if (group !== "mechanics" || !config) { return config; }
-      const collections = this._mechanicCollections;
+      if (group !== "widgets" || !config) { return config; }
+      const collections = this._widgetCollections;
       const tabs = config.tabs.filter(t => collections[t.id]);
-      if (!tabs.some(t => t.id === this.tabGroups.mechanics)) { this.tabGroups.mechanics = null; }
+      if (!tabs.some(t => t.id === this.tabGroups.widgets)) { this.tabGroups.widgets = null; }
       return { ...config, initial: tabs[0]?.id ?? null, tabs };
-    }
-
-    /**
-     * The mechanic collection a dropped document name belongs to, if any of them accept it.
-     * @param {string} documentName
-     * @returns {Teriock.Sheet.MechanicCollectionConfig|undefined}
-     */
-    _mechanicCollectionFor(documentName) {
-      if (!documentName) { return undefined; }
-      return Object.values(this._mechanicCollections).find(c => c.baseClass.metadata.documentName === documentName);
     }
 
     /** @inheritDoc */
     async _onDragOver(event) {
       await super._onDragOver(event);
       if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
-      const tabId = this._mechanicCollectionFor(TeriockDragDrop.payload?.type)?.id;
-      if (tabId) { this._revealDragTab(tabId, "mechanics"); }
+      const tabId = this._widgetCollectionFor(TeriockDragDrop.payload?.type)?.id;
+      if (tabId) { this._revealDragTab(tabId, "widgets"); }
     }
 
     /** @inheritDoc */
     async _onDropData(event, dropData) {
       await super._onDropData(event, dropData);
-      await this._onDropMechanic(event, dropData);
+      await this._onDropWidget(event, dropData);
     }
 
     /**
-     * Create a mechanic from drop data on whichever of the document's mechanic collections it belongs to.
+     * Create a widget from drop data on whichever of the document's widget collections it belongs to.
      * @param {DragEvent} _event
-     * @param {Teriock.Application.DropData<MechanicPseudoDocument>} dropData
+     * @param {Teriock.Application.DropData<WidgetPseudoDocument>} dropData
      * @returns {Promise<boolean>} Whether the drop was handled.
      */
-    async _onDropMechanic(_event, dropData) {
-      const config = this._mechanicCollectionFor(dropData.type);
+    async _onDropWidget(_event, dropData) {
+      const config = this._widgetCollectionFor(dropData.type);
       if (!config) { return false; }
       const pseudo = await config.baseClass.fromDropData(dropData);
       if (!pseudo || !this._validateDrop({ document: pseudo })) { return false; }
@@ -233,8 +223,8 @@ export default function MechanicsSheetMixin(Base) {
           onClick: async (_ev, el) => {
             const uuid = el.dataset.uuid;
             if (!uuid) { return; }
-            const mechanic = await fromUuid(uuid);
-            await mechanic?.duplicate();
+            const widget = await fromUuid(uuid);
+            await widget?.duplicate();
           },
           visible: () => this.isEditable,
         }, {
@@ -243,12 +233,12 @@ export default function MechanicsSheetMixin(Base) {
           onClick: async (_ev, el) => {
             const uuid = el.dataset.uuid;
             if (!uuid) { return; }
-            const mechanic = await fromUuid(uuid);
-            await mechanic?.deleteDialog({ modal: true });
+            const widget = await fromUuid(uuid);
+            await widget?.deleteDialog({ modal: true });
           },
           visible: () => this.isEditable,
         }],
-        ".teriock-mechanic-header",
+        ".teriock-widget-header",
         { eventName: "contextmenu", fixed: true, jQuery: false },
       );
     }
@@ -256,34 +246,34 @@ export default function MechanicsSheetMixin(Base) {
     /** @inheritDoc */
     async _prepareContext(options = {}) {
       const context = await super._prepareContext(options);
-      const groups = Object.keys(this.constructor.TABS).filter(g => g !== "mechanics");
+      const groups = Object.keys(this.constructor.TABS).filter(g => g !== "widgets");
       if (groups.length === 1) { context.tabs ??= this._prepareTabs(groups[0]); }
-      const tabs = this._prepareTabs("mechanics");
-      context.mechanicSections = await Promise.all(
-        Object.values(this._mechanicCollections).map(async config => {
+      const tabs = this._prepareTabs("widgets");
+      context.widgetSections = await Promise.all(
+        Object.values(this._widgetCollections).map(async config => {
           return {
             active: tabs[config.id]?.active ?? false,
             addLabel: config.addLabel,
-            entries: await this._prepareMechanicEntries(config.collection),
+            entries: await this._prepareWidgetEntries(config.collection),
             id: config.id,
           };
         }),
       );
-      context.mechanicsTabs = tabs;
-      context.splitMechanics = context.mechanicSections.length > 1;
-      context.soleMechanicSection = context.mechanicSections.length === 1 ? context.mechanicSections[0] : null;
+      context.widgetsTabs = tabs;
+      context.splitWidgets = context.widgetSections.length > 1;
+      context.soleWidgetSection = context.widgetSections.length === 1 ? context.widgetSections[0] : null;
       return context;
     }
 
     /**
-     * Build the entries for a mechanic collection.
-     * @param {Collection<MechanicPseudoDocument>} collection
-     * @returns {Promise<Teriock.Sheet.MechanicEntry[]>}
+     * Build the entries for a widget collection.
+     * @param {Collection<WidgetPseudoDocument>} collection
+     * @returns {Promise<Teriock.Sheet.WidgetEntry[]>}
      */
-    async _prepareMechanicEntries(collection) {
+    async _prepareWidgetEntries(collection) {
       const config = { rootId: this.id };
-      return Promise.all(collection.map(async mechanic => {
-        return { formEditor: (await mechanic.getEditor(config)).outerHTML, mechanic, tips: mechanic.formTips };
+      return Promise.all(collection.map(async widget => {
+        return { formEditor: (await widget.getEditor(config)).outerHTML, tips: widget.formTips, widget };
       }));
     }
 
@@ -291,40 +281,50 @@ export default function MechanicsSheetMixin(Base) {
     _validateDropDocument(options) {
       if (!super._validateDropDocument(options)) { return false; }
       if (Object.hasOwn(this.document.pseudoCollections, options.document.documentName)) {
-        return this._validateDropMechanic(options);
+        return this._validateDropWidget(options);
       }
       return true;
     }
 
     /**
-     * Validates dropping a mechanic.
+     * Validates dropping a widget.
      * @param {Teriock.Application.DropValidationOptions} options
      * @returns {boolean}
      */
-    _validateDropMechanic({ document, notify }) {
-      const config = this._mechanicCollectionFor(document.documentName);
+    _validateDropWidget({ document, notify }) {
+      const config = this._widgetCollectionFor(document.documentName);
       if (!config || !Object.hasOwn(config.types, document.type)) {
-        return this._rejectDrop(notify, "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropMechanic");
+        return this._rejectDrop(notify, "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropWidget");
       }
       return true;
     }
+
+    /**
+     * The widget collection a dropped document name belongs to, if any of them accept it.
+     * @param {string} documentName
+     * @returns {Teriock.Sheet.WidgetCollectionConfig|undefined}
+     */
+    _widgetCollectionFor(documentName) {
+      if (!documentName) { return undefined; }
+      return Object.values(this._widgetCollections).find(c => c.baseClass.metadata.documentName === documentName);
+    }
   }
 
-  return MechanicsSheet;
+  return WidgetsSheet;
 }
 
 /**
- * Adds a right-click option to the delete button of mechanics.
- * @param {MechanicsSheet} application
+ * Adds a right-click option to the delete button of widgets.
+ * @param {WidgetsSheet} application
  * @param {HTMLElement} _element
  * @param {object} _context
  * @param {ApplicationRenderOptions} options
  * @see {@link hookEvents.renderApplicationV2}
  */
-function addMechanicDebugListener(application, _element, _context, options) {
+function addWidgetDebugListener(application, _element, _context, options) {
   if (!options.isFirstRender) { return; }
   application.element.addEventListener("contextmenu", async e => {
-    const el = e.target.closest("[data-action=deleteMechanic]");
+    const el = e.target.closest("[data-action=deleteWidget]");
     if (!el || !game.settings.get("teriock", "developerMode")) { return; }
     e.preventDefault();
     e.stopPropagation();
@@ -334,4 +334,4 @@ function addMechanicDebugListener(application, _element, _context, options) {
     if (pseudo) { console.log("Pseudo-Document", pseudo); }
   }, { capture: true });
 }
-Hooks.on("renderMechanicsSheet", addMechanicDebugListener);
+Hooks.on("renderWidgetsSheet", addWidgetDebugListener);

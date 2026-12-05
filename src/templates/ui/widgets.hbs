@@ -1,0 +1,32 @@
+{{#if splitWidgets}}
+  <div class="teriock-widgets">
+    {{> "templates/generic/tab-navigation.hbs"
+      tabs=widgetsTabs
+      tabClasses="teriock-widgets-tabs"
+    }}
+    {{#each widgetSections as |s|}}
+      <section
+        class="
+          tab
+          {{#if s.active}}
+            active
+          {{/if}}
+        "
+        data-group="widgets"
+        data-tab="{{ s.id }}"
+      >
+        {{> "teriock/ui/widget-collection"
+          entries=s.entries
+          collection=s.id
+          addLabel=s.addLabel
+        }}
+      </section>
+    {{/each}}
+  </div>
+{{else if soleWidgetSection}}
+  {{> "teriock/ui/widget-collection"
+    entries=soleWidgetSection.entries
+    collection=soleWidgetSection.id
+    addLabel=soleWidgetSection.addLabel
+  }}
+{{/if}}

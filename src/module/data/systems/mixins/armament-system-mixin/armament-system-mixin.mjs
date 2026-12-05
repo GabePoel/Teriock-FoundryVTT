@@ -324,14 +324,6 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /**
-     * @inheritDoc
-     * @returns {Teriock.Mechanics.MechanicToggleEntry[]}
-     */
-    get mechanicToggles() {
-      return [...this._mechanicTogglesHit, ...super.mechanicToggles];
-    }
-
-    /**
      * Formatted melee reach.
      * @returns {string}
      */
@@ -395,6 +387,14 @@ export default function ArmamentSystemMixin(Base) {
      */
     get summarizedBlock() {
       return _loc("TERIOCK.SYSTEMS.Armament.PANELS.bv", { value: this.bv.value });
+    }
+
+    /**
+     * @inheritDoc
+     * @returns {Teriock.Widgets.WidgetToggleEntry[]}
+     */
+    get widgetToggles() {
+      return [...this._widgetTogglesHit, ...super.widgetToggles];
     }
 
     /**

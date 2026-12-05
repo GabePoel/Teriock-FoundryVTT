@@ -7,7 +7,7 @@ import { BaseAutomation } from "../abstract/_module.mjs";
 /**
  * @extends {BaseAutomation}
  * @mixes SelectionPseudoDocument
- * @mixes OverrideCompetenceMechanic
+ * @mixes OverrideCompetenceWidget
  * @category Morph
  */
 export default class MorphAutomation

@@ -7,9 +7,9 @@
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function MechanicsSheetChoicesPart(Base) {
+export default function WidgetsSheetChoicesPart(Base) {
   /** @mixin */
-  class MechanicsSheetChoicesPart extends Base {
+  class WidgetsSheetChoicesPart extends Base {
     /**
      * Add a blank choice to a choice automation.
      * @param {PointerEvent} _event
@@ -42,5 +42,5 @@ export default function MechanicsSheetChoicesPart(Base) {
     static DEFAULT_OPTIONS = { actions: { createChoice: this.#onCreateChoice, deleteChoice: this.#onDeleteChoice } };
   }
 
-  return MechanicsSheetChoicesPart;
+  return WidgetsSheetChoicesPart;
 }

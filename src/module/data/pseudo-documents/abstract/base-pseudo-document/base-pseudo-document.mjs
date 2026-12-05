@@ -25,7 +25,7 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
   static metadata = mergeMetadata(super.metadata, {
     documentName: "",
     icon: TERIOCK.DISPLAY.icons.manifest.ui.document,
-    tags: { mechanic: false },
+    tags: { widget: false },
     type: "base",
     typed: false,
   });

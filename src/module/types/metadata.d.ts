@@ -30,7 +30,7 @@ declare global {
 
     export type TypeMetadata = ModelMetadata & { documentName: string, icon: string, type: string };
 
-    type PseudoDocumentTags = { mechanic: boolean };
+    type PseudoDocumentTags = { widget: boolean };
 
     export type PseudoDocumentMetadata = TypeMetadata & { tags: PseudoDocumentTags, typed: boolean };
 

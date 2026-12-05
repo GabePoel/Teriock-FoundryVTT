@@ -120,7 +120,7 @@ export default class BaseExecution extends BaseDataModel {
       sources.push({
         source: this.source,
         targets,
-        toggles: (this.source.system?.mechanicToggles ?? []).filter(t => t.variant),
+        toggles: (this.source.system?.widgetToggles ?? []).filter(t => t.variant),
       });
     }
     const toggleId = this.crit ? "resultsBaseCrit" : "resultsBase";
@@ -128,7 +128,7 @@ export default class BaseExecution extends BaseDataModel {
       sources.push({
         source: harm,
         targets: ["actor"],
-        toggles: harm.system.mechanicToggles.filter(t => t.id === toggleId),
+        toggles: harm.system.widgetToggles.filter(t => t.id === toggleId),
       });
     }
     return sources;

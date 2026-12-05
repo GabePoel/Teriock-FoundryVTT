@@ -1,22 +1,22 @@
-import { MechanicPseudoDocument } from "../data/pseudo-documents/abstract/_module.mjs";
+import { WidgetPseudoDocument } from "../data/pseudo-documents/abstract/_module.mjs";
 import { PseudoCollection } from "../data/pseudo-documents/collections/_module.mjs";
 
 declare global {
   namespace Teriock.Sheet {
-    export type MechanicCollectionConfig = {
+    export type WidgetCollectionConfig = {
       addLabel: string;
-      baseClass: typeof MechanicPseudoDocument;
-      collection: PseudoCollection<MechanicPseudoDocument>;
+      baseClass: typeof WidgetPseudoDocument;
+      collection: PseudoCollection<WidgetPseudoDocument>;
       icon: string;
       id: string;
-      types: Record<string, typeof MechanicPseudoDocument>;
+      types: Record<string, typeof WidgetPseudoDocument>;
     };
 
-    export type MechanicEntry = {
+    export type WidgetEntry = {
       collapsed: boolean;
       formEditor: string;
-      mechanic: Teriock.PseudoDocuments.MechanicPseudoDocumentData;
       tips: Teriock.UI.Tip[];
+      widget: Teriock.PseudoDocuments.WidgetPseudoDocumentData;
     };
 
     export type _TemplatePart = { teriock?: { previews?: string[] } };

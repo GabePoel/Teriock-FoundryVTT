@@ -116,7 +116,7 @@ declare global {
     export type EffectSource = {
       source: TeriockDocument;
       targets: ("actor" | "armament")[];
-      toggles: Teriock.Mechanics.MechanicToggleEntry[];
+      toggles: Teriock.Widgets.WidgetToggleEntry[];
     };
   }
 }

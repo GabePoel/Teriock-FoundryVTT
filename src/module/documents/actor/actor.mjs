@@ -215,7 +215,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
   }
 
   /**
-   * Fire a trigger on every mechanic of this actor and create the resulting messages.
+   * Fire a trigger on every widget of this actor and create the resulting messages.
    * @param {Teriock.System.Trigger} trigger
    * @param {Teriock.System.TriggerScope} scope
    * @returns {Promise<void>}
@@ -224,11 +224,11 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
    */
   async _dispatchTrigger(trigger, scope) {
     scope.chatDataBySource ??= {};
-    for (const mechanic of [...this.system.automations, ...this.system.expirations]) {
+    for (const widget of [...this.system.automations, ...this.system.expirations]) {
       try {
-        if (mechanic.validateTrigger?.(trigger, scope)) { await mechanic._onFire(scope); }
+        if (widget.validateTrigger?.(trigger, scope)) { await widget._onFire(scope); }
       } catch (err) {
-        console.error(`Failed to fire ${trigger} on ${mechanic.uuid}.`, err);
+        console.error(`Failed to fire ${trigger} on ${widget.uuid}.`, err);
       }
     }
     await this.createTriggeredMessages(scope);

@@ -8,40 +8,40 @@ import { TeriockDragDrop } from "../../ux/_module.mjs";
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function MechanicsTabsSheetMixin(Base) {
+export default function WidgetsTabsSheetMixin(Base) {
   /**
    * @mixin
    * @property {TeriockActiveEffect|TeriockActor|TeriockItem} document
    */
-  class MechanicsTabsSheet extends Base {
+  class WidgetsTabsSheet extends Base {
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
-    static DEFAULT_OPTIONS = { actions: { toggleMechanics: this._onToggleMechanics } };
+    static DEFAULT_OPTIONS = { actions: { toggleWidgets: this._onToggleWidgets } };
 
     /**
-     * Toggles between the overview and mechanics tabs.
+     * Toggles between the overview and widgets tabs.
      * @param {PointerEvent} _event
      * @param {HTMLBaseElement} target
      * @returns {Promise<void>}
-     * @this {MechanicsTabsSheet}
+     * @this {WidgetsTabsSheet}
      */
-    static async _onToggleMechanics(_event, target) {
-      await this._safeToggleMechanics();
-      if (target.classList.contains("teriock-sheet-menu-mechanics-container")) {
-        this.element.querySelector(".teriock-sheet-mechanics-close")?.focus();
+    static async _onToggleWidgets(_event, target) {
+      await this._safeToggleWidgets();
+      if (target.classList.contains("teriock-sheet-menu-widgets-container")) {
+        this.element.querySelector(".teriock-sheet-widgets-close")?.focus();
       }
-      if (target.classList.contains("teriock-sheet-mechanics-close")) {
-        this.element.querySelector(".teriock-sheet-menu-mechanics-container")?.focus();
+      if (target.classList.contains("teriock-sheet-widgets-close")) {
+        this.element.querySelector(".teriock-sheet-menu-widgets-container")?.focus();
       }
     }
 
     constructor(...args) {
       super(...args);
       this._tab = "overview";
-      this.#canHaveMechanics = !foundry.utils.isEmpty(this._mechanicCollections);
+      this.#canHaveWidgets = !foundry.utils.isEmpty(this._widgetCollections);
     }
 
     /** @type {boolean} */
-    #canHaveMechanics;
+    #canHaveWidgets;
 
     /** @type {string|null} */
     #tabBeforeDrag = null;
@@ -49,11 +49,11 @@ export default function MechanicsTabsSheetMixin(Base) {
     /** @inheritDoc */
     _dropEffect(event) {
       const dropEffect = super._dropEffect(event);
-      if (dropEffect === "none" || this._tab !== "mechanics" || TeriockDragDrop.dragStartApplication === this) {
+      if (dropEffect === "none" || this._tab !== "widgets" || TeriockDragDrop.dragStartApplication === this) {
         return dropEffect;
       }
-      // While the mechanics tab is shown, only mechanics can be dropped on the sheet itself.
-      return this._mechanicCollectionFor(TeriockDragDrop.payload?.type) ? dropEffect : "none";
+      // While the widgets tab is shown, only widgets can be dropped on the sheet itself.
+      return this._widgetCollectionFor(TeriockDragDrop.payload?.type) ? dropEffect : "none";
     }
 
     /** @inheritDoc */
@@ -62,16 +62,16 @@ export default function MechanicsTabsSheetMixin(Base) {
       if (!this.#tabBeforeDrag) { return; }
       const tab = this.#tabBeforeDrag;
       this.#tabBeforeDrag = null;
-      await this._safeToggleMechanics(tab);
+      await this._safeToggleWidgets(tab);
     }
 
     /** @inheritDoc */
     async _onDragOver(event) {
       await super._onDragOver(event);
-      if (this._tab === "mechanics" || event.dataTransfer.dropEffect === "none") { return; }
-      if (this._fieldDropTarget(event) || !this._mechanicCollectionFor(TeriockDragDrop.payload?.type)) { return; }
+      if (this._tab === "widgets" || event.dataTransfer.dropEffect === "none") { return; }
+      if (this._fieldDropTarget(event) || !this._widgetCollectionFor(TeriockDragDrop.payload?.type)) { return; }
       this.#tabBeforeDrag = this._tab;
-      await this._safeToggleMechanics("mechanics");
+      await this._safeToggleWidgets("widgets");
     }
 
     /** @inheritDoc */
@@ -83,7 +83,7 @@ export default function MechanicsTabsSheetMixin(Base) {
     /** @inheritDoc */
     async _onRender(context, options) {
       await super._onRender(context, options);
-      this.element.querySelectorAll("[data-action='toggleMechanics']").forEach(
+      this.element.querySelectorAll("[data-action='toggleWidgets']").forEach(
         /** @param {HTMLButtonElement} el */ el => {
           el.disabled = false;
         },
@@ -93,22 +93,22 @@ export default function MechanicsTabsSheetMixin(Base) {
     /** @inheritDoc */
     async _prepareContext(options = {}) {
       return Object.assign(await super._prepareContext(options), {
-        canHaveMechanics: this.#canHaveMechanics,
+        canHaveWidgets: this.#canHaveWidgets,
         tab: this._tab,
       });
     }
 
     /**
-     * Safely switch between the overview and mechanics tabs.
+     * Safely switch between the overview and widgets tabs.
      * @param {string} [tab] - The tab to show. Defaults to whichever isn't currently shown.
      * @returns {Promise<void>}
      */
-    async _safeToggleMechanics(tab) {
-      this._tab = tab ?? (this._tab === "mechanics" ? "overview" : "mechanics");
+    async _safeToggleWidgets(tab) {
+      this._tab = tab ?? (this._tab === "widgets" ? "overview" : "widgets");
       await this.render();
       this._toggleCollapsed("menu", true);
     }
   }
 
-  return MechanicsTabsSheet;
+  return WidgetsTabsSheet;
 }

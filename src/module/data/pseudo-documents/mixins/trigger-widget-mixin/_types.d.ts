@@ -1,6 +1,6 @@
 declare global {
   namespace Teriock.PseudoDocuments {
-    export interface TriggerMechanicData {
+    export interface TriggerWidgetData {
       triggerQualifier: Teriock.System.FormulaString;
       triggers: Set<Teriock.System.Trigger>;
     }

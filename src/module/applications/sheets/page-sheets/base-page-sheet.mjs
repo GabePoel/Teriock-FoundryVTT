@@ -7,9 +7,9 @@ import {
   FieldsSheetMixin,
   ImageEditingSheetMixin,
   LockingSheetMixin,
-  MechanicsSheetMixin,
-  MechanicsTabsSheetMixin,
   SystemSettingsButtonSheetMixin,
+  WidgetsSheetMixin,
+  WidgetsTabsSheetMixin,
 } from "../mixins/_module.mjs";
 
 const { JournalEntryPageProseMirrorSheet } = foundry.applications.sheets.journal;
@@ -28,8 +28,8 @@ const { JournalEntryPageProseMirrorSheet } = foundry.applications.sheets.journal
  * @mixes FieldsSheet
  * @mixes ImageEditingSheet
  * @mixes LockingSheet
- * @mixes MechanicsSheet
- * @mixes MechanicsTabsSheet
+ * @mixes WidgetsSheet
+ * @mixes WidgetsTabsSheet
  * @property {TeriockJournalEntryPage} document
  */
 export default class BasePageSheet
@@ -42,8 +42,8 @@ export default class BasePageSheet
     FieldsSheetMixin,
     ImageEditingSheetMixin,
     LockingSheetMixin,
-    MechanicsSheetMixin,
-    MechanicsTabsSheetMixin,
+    WidgetsSheetMixin,
+    WidgetsTabsSheetMixin,
   )
 {
   /**

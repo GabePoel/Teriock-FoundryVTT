@@ -175,7 +175,7 @@ function cleanEntry(doc) {
           for (const n of Object.values(m.constructionNodes ?? {})) { delete n.sort; }
           for (const b of m.behaviors ?? []) { delete b._stats; }
         }
-        const sorted = sortMechanics(doc.system[key]);
+        const sorted = sortWidgets(doc.system[key]);
         if (sorted) { doc.system[key] = sorted; }
       }
     }
@@ -269,18 +269,18 @@ function conformDataValues(obj) {
 }
 
 /**
- * @typedef MinimalMechanicData
+ * @typedef MinimalWidgetData
  * @property {string} type
  * @property {string} _id
  * @property {string[]} [disabledToggles]
  */
 
 /**
- * Sorts mechanics consistently.
- * @param {Record<string, MinimalMechanicData>} mechanics
- * @returns {MinimalMechanicData[]}
+ * Sorts widgets consistently.
+ * @param {Record<string, MinimalWidgetData>} widgets
+ * @returns {MinimalWidgetData[]}
  */
-function sortMechanics(mechanics) {
+function sortWidgets(widgets) {
   const COMPETENCY_MAP = {
     0: [0, 0, 0],
     1: [1, 0, 0],
@@ -297,7 +297,7 @@ function sortMechanics(mechanics) {
 
   const activeString = (m, ids) => ids.map(id => Number(!m.disabledToggles?.includes(id))).join("");
 
-  const sortableArray = Object.values(mechanics).map((m) => {
+  const sortableArray = Object.values(widgets).map((m) => {
     const compSort = STRING_MAP[activeString(m, ["competenceNone", "competenceProficient", "competenceFluent"])];
     const hSort = PAIR_STRING_MAP[activeString(m, ["unheightened", "heightened"])];
     const cSort = PAIR_STRING_MAP[activeString(m, ["resultsBase", "resultsBaseCrit"])];

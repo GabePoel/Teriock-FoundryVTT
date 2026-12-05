@@ -11,7 +11,7 @@ const { fields } = foundry.data;
 /**
  * @extends {ThresholdAutomation}
  * @mixes TriggerAutomation
- * @mixes OverrideCompetenceMechanic
+ * @mixes OverrideCompetenceWidget
  */
 export default class TradecraftAutomation
   extends mixClasses(ThresholdAutomation, TriggerAutomationMixin, OverrideCompetencePseudoDocumentMixin)

@@ -1,10 +1,10 @@
 <div
-  class="teriock-mechanic-container collapsible teriock-full-width"
+  class="teriock-widget-container collapsible teriock-full-width"
   data-collapsible-id="construction-node-{{ collapsibleId }}"
   data-uuid="{{ node.uuid }}"
 >
-  <header class="teriock-mechanic-header draggable" data-action="toggleCollapse" data-uuid="{{ node.uuid }}">
-    <div class="teriock-mechanic-header-name">
+  <header class="teriock-widget-header draggable" data-action="toggleCollapse" data-uuid="{{ node.uuid }}">
+    <div class="teriock-widget-header-name">
       {{!-- {{localize "DOCUMENT.ConstructionNode"}} --}}
       {{localize
         "TERIOCK.AUTOMATIONS.AddDocuments.NAME"
@@ -12,13 +12,13 @@
         name=node.name
       }}
     </div>
-    <div class="teriock-mechanic-header-buttons" data-collapsible-ignore>
-      <div class="teriock-mechanic-header-button-group">
+    <div class="teriock-widget-header-buttons" data-collapsible-ignore>
+      <div class="teriock-widget-header-button-group">
         {{!-- prettier-ignore --}}
         <button
           type="button"
           data-tooltip='{{localize "APPLICATION.ACTIONS.CopyUuid"}}'
-          data-action="copyMechanicUuid"
+          data-action="copyWidgetUuid"
           data-id="{{ node.id }}"
           data-uuid="{{ node.uuid }}"
           data-disable="false"
@@ -26,12 +26,12 @@
           {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.copyUuid "button"}}
         </button>
       </div>
-      <div class="teriock-mechanic-header-button-group">
+      <div class="teriock-widget-header-button-group">
         {{!-- prettier-ignore --}}
         <button
           type="button"
           data-tooltip='{{localize "COMMON.Delete"}}'
-          data-action="deleteMechanic"
+          data-action="deleteWidget"
           data-id="{{ node.id }}"
           data-uuid="{{ node.uuid }}"
         >
@@ -40,9 +40,9 @@
       </div>
     </div>
   </header>
-  <div class="teriock-mechanic-collapse-target">
-    <div class="teriock-mechanic-spacer">
-      <div class="teriock-mechanic-content teriock-full-width">
+  <div class="teriock-widget-collapse-target">
+    <div class="teriock-widget-spacer">
+      <div class="teriock-widget-content teriock-full-width">
         {{> "teriock/ui/construction-node-content"}}
       </div>
     </div>

@@ -1,12 +1,12 @@
 import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { TriggerMechanicMixin } from "../mixins/_module.mjs";
+import { TriggerWidgetMixin } from "../mixins/_module.mjs";
 import { BaseExpiration } from "./abstract/_module.mjs";
 
 /**
  * @extends {BaseExpiration}
- * @mixes TriggerMechanic
+ * @mixes TriggerWidget
  */
-export default class TriggerExpiration extends mixClasses(BaseExpiration, TriggerMechanicMixin) {
+export default class TriggerExpiration extends mixClasses(BaseExpiration, TriggerWidgetMixin) {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "trigger" });
 

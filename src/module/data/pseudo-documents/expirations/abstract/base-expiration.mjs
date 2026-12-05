@@ -2,7 +2,7 @@ import { ExpirationExecution } from "../../../../executions/child-executions/_mo
 import { mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../fields/tools/builders.mjs";
-import MechanicPseudoDocument from "../../abstract/mechanic-pseudo-document/mechanic-pseudo-document.mjs";
+import WidgetPseudoDocument from "../../abstract/widget-pseudo-document/widget-pseudo-document.mjs";
 import { ExpirationActivation } from "../../activations/_module.mjs";
 
 const { fields } = foundry.data;
@@ -17,7 +17,7 @@ const { fields } = foundry.data;
  * @property {ID<BaseExpiration>} _id
  * @property {ExpirationType} type
  */
-export default class BaseExpiration extends MechanicPseudoDocument {
+export default class BaseExpiration extends WidgetPseudoDocument {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATIONS.Base"];
 

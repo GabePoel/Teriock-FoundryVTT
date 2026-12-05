@@ -17,13 +17,13 @@ const { RegionBehavior, RegionDocument } = foundry.documents;
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function MechanicsSheetRegionBehaviorsPart(Base) {
+export default function WidgetsSheetRegionBehaviorsPart(Base) {
   /** @mixin */
-  class MechanicsSheetRegionBehaviorsPart extends Base {
+  class WidgetsSheetRegionBehaviorsPart extends Base {
     /**
      * Create a new region behavior.
      * @param {PointerEvent} event
-     * @this {MechanicsSheetRegionBehaviorsPart}
+     * @this {WidgetsSheetRegionBehaviorsPart}
      */
     static async #onBehaviorAdd(event) {
       const { behaviors, uuid } = await this.#getControlBehavior(event);
@@ -46,7 +46,7 @@ export default function MechanicsSheetRegionBehaviorsPart(Base) {
     /**
      * Handle button clicks to delete a behavior.
      * @param {PointerEvent} event
-     * @this {MechanicsSheetRegionBehaviorsPart}
+     * @this {WidgetsSheetRegionBehaviorsPart}
      */
     static async #onBehaviorDelete(event) {
       const { behavior, index, uuid } = await this.#getControlBehavior(event);
@@ -56,7 +56,7 @@ export default function MechanicsSheetRegionBehaviorsPart(Base) {
     /**
      * Handle button clicks to edit a behavior.
      * @param {PointerEvent} event
-     * @this {MechanicsSheetRegionBehaviorsPart}
+     * @this {WidgetsSheetRegionBehaviorsPart}
      */
     static async #onBehaviorEdit(event) {
       const target = event.target;
@@ -68,7 +68,7 @@ export default function MechanicsSheetRegionBehaviorsPart(Base) {
     /**
      * Handle button clicks to toggle a behavior.
      * @param {PointerEvent} event
-     * @this {MechanicsSheetRegionBehaviorsPart}
+     * @this {WidgetsSheetRegionBehaviorsPart}
      */
     static async #onBehaviorToggle(event) {
       const { behavior, index, uuid } = await this.#getControlBehavior(event);
@@ -93,7 +93,7 @@ export default function MechanicsSheetRegionBehaviorsPart(Base) {
     async #getControlBehavior(event) {
       const button = event.target;
       const li = button.closest(".region-behavior");
-      const uuid = button.closest(".teriock-mechanic-container").dataset.uuid;
+      const uuid = button.closest(".teriock-widget-container").dataset.uuid;
       const behaviors = (await fromUuid(uuid)).toObject().behaviors;
       const index = Number(li.dataset.behaviorId);
       return {
@@ -131,5 +131,5 @@ export default function MechanicsSheetRegionBehaviorsPart(Base) {
     }
   }
 
-  return MechanicsSheetRegionBehaviorsPart;
+  return WidgetsSheetRegionBehaviorsPart;
 }

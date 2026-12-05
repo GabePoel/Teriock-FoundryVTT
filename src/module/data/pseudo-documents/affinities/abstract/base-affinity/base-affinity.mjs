@@ -2,7 +2,7 @@ import { dotJoin, makeIcon, mergeMetadata, mixClasses, toCamelCase } from "../..
 import { SlugField } from "../../../../fields/_module.mjs";
 import { categorySuggestions } from "../../../../fields/tools/suggestions.mjs";
 import { EmbeddableDataMixin, ExecutableDataMixin, PanelDataMixin } from "../../../../mixins/_module.mjs";
-import { MechanicPseudoDocument } from "../../../abstract/_module.mjs";
+import { WidgetPseudoDocument } from "../../../abstract/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -12,7 +12,7 @@ const { fields } = foundry.data;
  * Relevant wiki pages:
  * - [Affinity keywords](https://wiki.teriock.com/index.php?title=Category:Affinity_keywords)
  *
- * @extends {MechanicPseudoDocument}
+ * @extends {WidgetPseudoDocument}
  * @mixes PanelData
  * @mixes EmbeddableData
  * @mixes ExecutableData
@@ -20,7 +20,7 @@ const { fields } = foundry.data;
  * @property {TeriockActiveEffect} document
  */
 export default class BaseAffinity
-  extends mixClasses(MechanicPseudoDocument, PanelDataMixin, EmbeddableDataMixin, ExecutableDataMixin)
+  extends mixClasses(WidgetPseudoDocument, PanelDataMixin, EmbeddableDataMixin, ExecutableDataMixin)
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITIES.Base"];

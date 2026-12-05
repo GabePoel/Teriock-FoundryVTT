@@ -1,5 +1,5 @@
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { TriggerMechanicMixin } from "../../mixins/_module.mjs";
+import { TriggerWidgetMixin } from "../../mixins/_module.mjs";
 
 /**
  * Automation that hooks this into triggers.
@@ -9,10 +9,10 @@ import { TriggerMechanicMixin } from "../../mixins/_module.mjs";
  */
 export default function TriggerAutomationMixin(Base) {
   /**
-   * @mixes TriggerMechanic
+   * @mixes TriggerWidget
    * @mixin
    */
-  class TriggerAutomation extends mixClasses(Base, TriggerMechanicMixin) {
+  class TriggerAutomation extends mixClasses(Base, TriggerWidgetMixin) {
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { tags: { triggered: true } });
 

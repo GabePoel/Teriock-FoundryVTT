@@ -23,8 +23,6 @@ import { default as format } from "../../src/en/format.json" with { type: "json"
 import { default as hotbar } from "../../src/en/hotbar.json" with { type: "json" };
 import { default as length } from "../../src/en/length.json" with { type: "json" };
 import { default as macros } from "../../src/en/macros.json" with { type: "json" };
-import { default as mechanicToggles } from "../../src/en/mechanic-toggles.json" with { type: "json" };
-import { default as mechanics } from "../../src/en/mechanics.json" with { type: "json" };
 import { default as menus } from "../../src/en/menus.json" with { type: "json" };
 import { default as message } from "../../src/en/message.json" with { type: "json" };
 import { default as models } from "../../src/en/models.json" with { type: "json" };
@@ -44,6 +42,8 @@ import { default as terms } from "../../src/en/terms.json" with { type: "json" }
 import { default as time } from "../../src/en/time.json" with { type: "json" };
 import { default as triggers } from "../../src/en/triggers.json" with { type: "json" };
 import { default as weight } from "../../src/en/weight.json" with { type: "json" };
+import { default as widgetToggles } from "../../src/en/widget-toggles.json" with { type: "json" };
+import { default as widgets } from "../../src/en/widgets.json" with { type: "json" };
 import { default as index } from "../../src/json/wiki-index.json" with { type: "json" };
 import { toCamelCase } from "../../src/module/utils/string.mjs";
 import { sortObject } from "../script-utils.mjs";
@@ -149,8 +149,6 @@ mergeObjects(
   hotbar,
   length,
   macros,
-  mechanicToggles,
-  mechanics,
   menus,
   message,
   models,
@@ -170,6 +168,8 @@ mergeObjects(
   time,
   triggers,
   weight,
+  widgetToggles,
+  widgets,
 );
 
 // Write and then rename after so Foundry's hot reload never deals with a partially written file.

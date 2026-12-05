@@ -156,39 +156,39 @@ export default function CommonSystemMixin(Base) {
     }
 
     /**
-     * @inheritDoc
-     * @returns {Teriock.Mechanics.MechanicToggleEntry[]}
-     */
-    get mechanicToggles() {
-      if (!this.competence) { return super.mechanicToggles; }
-      const { levels } = TERIOCK.CONFIG.competence;
-      return [{
-        group: "competence",
-        icon: levels[0].icon,
-        id: levels[0].toggle,
-        off: "TERIOCK.MECHANIC_TOGGLES.Competence.none.off",
-        on: "TERIOCK.MECHANIC_TOGGLES.Competence.none.on",
-      }, {
-        group: "competence",
-        icon: levels[1].icon,
-        id: levels[1].toggle,
-        off: "TERIOCK.MECHANIC_TOGGLES.Competence.proficient.off",
-        on: "TERIOCK.MECHANIC_TOGGLES.Competence.proficient.on",
-      }, {
-        group: "competence",
-        icon: levels[2].icon,
-        id: levels[2].toggle,
-        off: "TERIOCK.MECHANIC_TOGGLES.Competence.fluent.off",
-        on: "TERIOCK.MECHANIC_TOGGLES.Competence.fluent.on",
-      }, ...super.mechanicToggles];
-    }
-
-    /**
      * A single icon which denotes something about this document.
      * @returns {Teriock.Embeds.EmbedIcon|null}
      */
     get tagIcon() {
       return null;
+    }
+
+    /**
+     * @inheritDoc
+     * @returns {Teriock.Widgets.WidgetToggleEntry[]}
+     */
+    get widgetToggles() {
+      if (!this.competence) { return super.widgetToggles; }
+      const { levels } = TERIOCK.CONFIG.competence;
+      return [{
+        group: "competence",
+        icon: levels[0].icon,
+        id: levels[0].toggle,
+        off: "TERIOCK.WIDGET_TOGGLES.Competence.none.off",
+        on: "TERIOCK.WIDGET_TOGGLES.Competence.none.on",
+      }, {
+        group: "competence",
+        icon: levels[1].icon,
+        id: levels[1].toggle,
+        off: "TERIOCK.WIDGET_TOGGLES.Competence.proficient.off",
+        on: "TERIOCK.WIDGET_TOGGLES.Competence.proficient.on",
+      }, {
+        group: "competence",
+        icon: levels[2].icon,
+        id: levels[2].toggle,
+        off: "TERIOCK.WIDGET_TOGGLES.Competence.fluent.off",
+        on: "TERIOCK.WIDGET_TOGGLES.Competence.fluent.on",
+      }, ...super.widgetToggles];
     }
 
     /**

@@ -7,9 +7,9 @@
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function MechanicsSheetChangesPart(Base) {
+export default function WidgetsSheetChangesPart(Base) {
   /** @mixin */
-  class MechanicsSheetChangesPart extends Base {
+  class WidgetsSheetChangesPart extends Base {
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
     static DEFAULT_OPTIONS = {
       actions: {
@@ -88,5 +88,5 @@ export default function MechanicsSheetChangesPart(Base) {
     }
   }
 
-  return MechanicsSheetChangesPart;
+  return WidgetsSheetChangesPart;
 }

@@ -6,9 +6,9 @@ import {
   DragDropSheetMixin,
   FieldsSheetMixin,
   LockingSheetMixin,
-  MechanicsSheetMixin,
   PreviewSheetMixin,
   SystemSettingsButtonSheetMixin,
+  WidgetsSheetMixin,
 } from "../mixins/_module.mjs";
 
 const { ActiveEffectConfig } = foundry.applications.sheets;
@@ -28,7 +28,7 @@ const { ActiveEffectConfig } = foundry.applications.sheets;
  * @mixes DragDropSheet
  * @mixes FieldsSheet
  * @mixes LockingSheet
- * @mixes MechanicsSheet
+ * @mixes WidgetsSheet
  * @mixes PreviewSheet
  * @property {TeriockActiveEffect<"consequence">} document
  */
@@ -41,7 +41,7 @@ export default class ApplicableEffectSheet
     DragDropSheetMixin,
     FieldsSheetMixin,
     LockingSheetMixin,
-    MechanicsSheetMixin,
+    WidgetsSheetMixin,
     PreviewSheetMixin,
   )
 {
@@ -61,9 +61,9 @@ export default class ApplicableEffectSheet
       template: "teriock/sheets/effects/consequence/children-tab",
       teriock: { previews: ["children"] },
     },
-    mechanics: {
+    widgets: {
       scrollable: [""],
-      template: "teriock/sheets/effects/consequence/mechanics-tab",
+      template: "teriock/sheets/effects/consequence/widgets-tab",
       templates: ["templates/generic/tab-navigation.hbs"],
     },
   };
@@ -77,7 +77,7 @@ export default class ApplicableEffectSheet
       tabs: [...super.TABS.sheet.tabs, {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.document, "solid"),
         id: "children",
-      }, { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.mechanic, "solid"), id: "mechanics" }],
+      }, { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget, "solid"), id: "widgets" }],
     },
   };
 
@@ -94,8 +94,8 @@ export default class ApplicableEffectSheet
   async _onDragOver(event) {
     await super._onDragOver(event);
     if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
-    if (!this._mechanicCollectionFor(TeriockDragDrop.payload?.type)) { return; }
-    this._revealDragTab("mechanics", "sheet");
+    if (!this._widgetCollectionFor(TeriockDragDrop.payload?.type)) { return; }
+    this._revealDragTab("widgets", "sheet");
   }
 
   /** @inheritDoc */

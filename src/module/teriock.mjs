@@ -485,7 +485,7 @@ Hooks.once("teriock.identifiersInit", () => {
     namespaced(effectLabels, "this.effect"),
     namespaced(itemLabels, "this.item"),
   );
-  // Mechanic formulas may also run from a fired trigger
+  // Widget formulas may also run from a fired trigger
   Object.assign(rc.trigger, rc.document);
 });
 

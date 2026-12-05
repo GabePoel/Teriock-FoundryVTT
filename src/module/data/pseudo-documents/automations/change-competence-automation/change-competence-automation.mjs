@@ -5,7 +5,7 @@ import { BaseAutomation } from "../abstract/_module.mjs";
 
 /**
  * @extends {BaseAutomation}
- * @mixes OverrideCompetenceMechanic
+ * @mixes OverrideCompetenceWidget
  */
 export default class ChangeCompetenceAutomation
   extends mixClasses(BaseAutomation, OverrideCompetencePseudoDocumentMixin)

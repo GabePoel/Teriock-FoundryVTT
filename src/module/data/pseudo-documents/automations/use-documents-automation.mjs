@@ -9,7 +9,7 @@ import { SelectionAutomationMixin, TriggerAutomationMixin } from "./mixins/_modu
  * @extends {BaseAutomation}
  * @mixes SelectionAutomation
  * @mixes TriggerAutomation
- * @mixes OverrideCompetenceMechanic
+ * @mixes OverrideCompetenceWidget
  * @mixes OverrideDataPseudoDocument
  */
 export default class UseDocumentsAutomation

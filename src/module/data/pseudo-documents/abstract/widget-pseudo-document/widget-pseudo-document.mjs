@@ -13,7 +13,7 @@ const { fields } = foundry.data;
  */
 const SCOPE_FLAG_PREFIXES = { attribute: "feat", mode: "mode", part: "hack", tradecraft: "tradecraft" };
 
-/** Scope keys whose documents are compared against this mechanic's own as `@this.<relation>` flags. */
+/** Scope keys whose documents are compared against this widget's own as `@this.<relation>` flags. */
 const SCOPE_RELATIONS = {
   ability: "ability",
   actor: "actor",
@@ -27,12 +27,12 @@ const SCOPE_RELATIONS = {
  * @extends {BasePseudoDocument}
  * @mixes PropagationData
  */
-export default class MechanicPseudoDocument extends mixClasses(BasePseudoDocument, PropagationDataMixin) {
+export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument, PropagationDataMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MECHANICS.Base"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.WIDGETS.Base"];
 
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { tags: { mechanic: true } });
+  static metadata = mergeMetadata(super.metadata, { tags: { widget: true } });
 
   /** @inheritDoc */
   static defineSchema() {
@@ -132,13 +132,13 @@ export default class MechanicPseudoDocument extends mixClasses(BasePseudoDocumen
 
   /**
    * Grouped toggles that will be displayed on this.
-   * @returns {Record<string, Teriock.Mechanics.MechanicToggleState[]>}
+   * @returns {Record<string, Teriock.Widgets.WidgetToggleState[]>}
    */
   get toggles() {
     const doc = this.getNearestDocument();
     if (!doc) { return {}; }
-    /** @type {Teriock.Mechanics.MechanicToggleEntry[]} */
-    const entries = doc.system?.mechanicToggles ?? [];
+    /** @type {Teriock.Widgets.WidgetToggleEntry[]} */
+    const entries = doc.system?.widgetToggles ?? [];
     return Object.groupBy(
       entries.filter(t => t.visible?.(this, doc) ?? true).map(t => ({ ...t, active: !this.disabledToggles.has(t.id) })),
       t => t.group,
@@ -146,7 +146,7 @@ export default class MechanicPseudoDocument extends mixClasses(BasePseudoDocumen
   }
 
   /**
-   * The roll data used to evaluate a fired trigger. The event is under `@exec` and this mechanic is under `@this`.
+   * The roll data used to evaluate a fired trigger. The event is under `@exec` and this widget is under `@this`.
    * @param {Partial<Teriock.System.TriggerScope>} [scope]
    * @returns {object}
    */
@@ -167,7 +167,7 @@ export default class MechanicPseudoDocument extends mixClasses(BasePseudoDocumen
   }
 
   /**
-   * The roll data of this mechanic's own nearest effect and item under `this.effect` and `this.item`.
+   * The roll data of this widget's own nearest effect and item under `this.effect` and `this.item`.
    * @returns {object}
    */
   _getOwnRollData() {

@@ -4,7 +4,7 @@ import { CompetenceModel } from "../../../models/_module.mjs";
 const { fields } = foundry.data;
 
 /**
- * Adds an optional competence override to a {@link MechanicPseudoDocument}.
+ * Adds an optional competence override to a {@link WidgetPseudoDocument}.
  * @template {MixinBase} T
  * @param {T} Base
  */
@@ -13,7 +13,7 @@ export default function OverrideCompetencePseudoDocumentMixin(Base) {
    * @mixin
    * @implements {Teriock.PseudoDocuments.OverrideCompetencePseudoDocumentData}
    */
-  class OverrideCompetenceMechanic
+  class OverrideCompetenceWidget
     extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.OverrideCompetencePseudoDocumentData>} */ (Base)
   {
     /** @inheritDoc */
@@ -72,5 +72,5 @@ export default function OverrideCompetencePseudoDocumentMixin(Base) {
     }
   }
 
-  return OverrideCompetenceMechanic;
+  return OverrideCompetenceWidget;
 }

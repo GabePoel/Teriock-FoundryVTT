@@ -107,7 +107,7 @@ function stripPseudoDefaults(doc) {
   for (const [collection, types] of Object.entries(DEFAULTS.pseudos)) {
     const stored = doc.system[collection];
     if (!stored || typeof stored !== "object") { continue; }
-    for (const mechanic of Object.values(stored)) { stripDefaults(mechanic, types[mechanic?.type]); }
+    for (const widget of Object.values(stored)) { stripDefaults(widget, types[widget?.type]); }
   }
 }
 

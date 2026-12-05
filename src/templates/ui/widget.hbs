@@ -1,21 +1,21 @@
 <div
-  class="teriock-mechanic-container collapsible"
-  data-collapsible-id="mechanic-{{ mechanic.documentName }}-{{ mechanic.id }}"
-  data-uuid="{{ mechanic.uuid }}"
+  class="teriock-widget-container collapsible"
+  data-collapsible-id="widget-{{ widget.documentName }}-{{ widget.id }}"
+  data-uuid="{{ widget.uuid }}"
 >
-  <header class="teriock-mechanic-header draggable" data-action="toggleCollapse" data-uuid="{{ mechanic.uuid }}">
-    <div class="teriock-mechanic-header-name">{{localize mechanic.label}}</div>
-    <div class="teriock-mechanic-header-buttons" data-collapsible-ignore>
-      {{#each mechanic.toggles as |toggles|}}
-        <div class="teriock-mechanic-header-button-group">
+  <header class="teriock-widget-header draggable" data-action="toggleCollapse" data-uuid="{{ widget.uuid }}">
+    <div class="teriock-widget-header-name">{{localize widget.label}}</div>
+    <div class="teriock-widget-header-buttons" data-collapsible-ignore>
+      {{#each widget.toggles as |toggles|}}
+        <div class="teriock-widget-header-button-group">
           {{#each toggles as |toggle|}}
             {{!-- prettier-ignore --}}
             <button
               data-action="setToggle"
-              data-path="{{ ../../mechanic.localPath }}.disabledToggles"
+              data-path="{{ ../../widget.localPath }}.disabledToggles"
               data-term="{{ toggle.id }}"
               data-tooltip='{{ifThen toggle.active toggle.on toggle.off}}'
-              id="{{ ../../mechanic.uuid }}.{{ toggle.id }}"
+              id="{{ ../../widget.uuid }}.{{ toggle.id }}"
               type="button"
             >
               {{makeIcon
@@ -26,27 +26,27 @@
           {{/each}}
         </div>
       {{/each}}
-      <div class="teriock-mechanic-header-button-group">
+      <div class="teriock-widget-header-button-group">
         {{!-- prettier-ignore --}}
         <button
           data-action="editActiveQualifier"
-          data-id="{{ mechanic.id }}"
-          data-tooltip="TERIOCK.MECHANICS.Base.FIELDS.activeQualifier.edit"
-          data-uuid="{{ mechanic.uuid }}"
+          data-id="{{ widget.id }}"
+          data-tooltip="TERIOCK.WIDGETS.Base.FIELDS.activeQualifier.edit"
+          data-uuid="{{ widget.uuid }}"
           type="button"
         >
           {{makeIcon
             @root/TERIOCK.DISPLAY.icons.manifest.ui.qualifier
-            (ifThen mechanic.hasActiveQualifierSet "solid" "light")
+            (ifThen widget.hasActiveQualifierSet "solid" "light")
           }}
         </button>
         {{!-- prettier-ignore --}}
         <button
-          data-action="copyMechanicUuid"
+          data-action="copyWidgetUuid"
           data-disable="false"
-          data-id="{{ mechanic.id }}"
+          data-id="{{ widget.id }}"
           data-tooltip="APPLICATION.ACTIONS.CopyUuid"
-          data-uuid="{{ mechanic.uuid }}"
+          data-uuid="{{ widget.uuid }}"
           type="button"
         >
           {{makeIcon
@@ -55,13 +55,13 @@
           }}
         </button>
       </div>
-      <div class="teriock-mechanic-header-button-group">
+      <div class="teriock-widget-header-button-group">
         {{!-- prettier-ignore --}}
         <button
-          data-action="deleteMechanic"
-          data-id="{{ mechanic.id }}"
+          data-action="deleteWidget"
+          data-id="{{ widget.id }}"
           data-tooltip="COMMON.Delete"
-          data-uuid="{{ mechanic.uuid }}"
+          data-uuid="{{ widget.uuid }}"
           type="button"
         >
           {{makeIcon
@@ -72,9 +72,9 @@
       </div>
     </div>
   </header>
-  <div class="teriock-mechanic-collapse-target">
-    <div class="teriock-mechanic-spacer">
-      <div class="teriock-mechanic-content teriock-form-container">
+  <div class="teriock-widget-collapse-target">
+    <div class="teriock-widget-spacer">
+      <div class="teriock-widget-content teriock-form-container">
         {{> "teriock/ui/tips"
           tips=tips
         }}

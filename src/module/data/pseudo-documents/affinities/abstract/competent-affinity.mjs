@@ -5,7 +5,7 @@ import BaseAffinity from "./base-affinity/base-affinity.mjs";
 /**
  * An affinity that is rolled, and so applies at the competence of whatever it comes from.
  * @extends {BaseAffinity}
- * @mixes OverrideCompetenceMechanic
+ * @mixes OverrideCompetenceWidget
  */
 export default class CompetentAffinity extends mixClasses(BaseAffinity, OverrideCompetencePseudoDocumentMixin) {
   /** @inheritDoc */

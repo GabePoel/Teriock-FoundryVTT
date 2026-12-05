@@ -86,10 +86,10 @@ export default class PropertySystem
 
   /**
    * @inheritDoc
-   * @returns {Teriock.Mechanics.MechanicToggleEntry[]}
+   * @returns {Teriock.Widgets.WidgetToggleEntry[]}
    */
-  get mechanicToggles() {
-    return [...this._mechanicTogglesHit, ...super.mechanicToggles];
+  get widgetToggles() {
+    return [...this._widgetTogglesHit, ...super.widgetToggles];
   }
 
   /** @inheritDoc */
