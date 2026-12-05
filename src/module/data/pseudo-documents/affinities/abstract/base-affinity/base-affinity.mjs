@@ -33,7 +33,7 @@ export default class BaseAffinity
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.activity.AffinityExecution;
   }
 

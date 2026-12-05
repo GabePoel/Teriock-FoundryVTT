@@ -27,7 +27,7 @@ export default class VirtualCondition
   }
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.child.ExpirationExecution;
   }
 

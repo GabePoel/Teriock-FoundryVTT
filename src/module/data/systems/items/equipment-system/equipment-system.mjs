@@ -73,7 +73,7 @@ export default class EquipmentSystem
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.child.EquipmentExecution;
   }
 

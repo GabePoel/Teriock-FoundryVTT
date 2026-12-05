@@ -30,8 +30,8 @@ export default function AffinityFactory(type) {
     static metadata = mergeMetadata(super.metadata, { type });
 
     /** @inheritDoc */
-    static get Execution() {
-      return config.competence ? teriock.executions.activity.ResistanceExecution : super.Execution;
+    static get executionClass() {
+      return config.competence ? teriock.executions.activity.ResistanceExecution : super.executionClass;
     }
 
     /** @inheritDoc */

@@ -25,7 +25,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.child.AttunementExecution;
   }
 

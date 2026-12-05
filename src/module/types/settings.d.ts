@@ -20,7 +20,7 @@ declare global {
     };
 
     export type MenuEntry = {
-      application?: typeof BaseMenu;
+      applicationClass?: typeof BaseMenu;
       groups: Record<string, GroupEntry>;
       hint?: string;
       icon: string;

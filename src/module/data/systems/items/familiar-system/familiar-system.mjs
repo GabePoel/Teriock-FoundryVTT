@@ -20,7 +20,7 @@ export default class FamiliarSystem extends ContractItemSystem {
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.child.FamiliarExecution;
   }
 

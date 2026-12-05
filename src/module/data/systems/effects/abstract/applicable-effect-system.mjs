@@ -34,7 +34,7 @@ export default class ApplicableEffectSystem
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.child.ExpirationExecution;
   }
 

@@ -39,7 +39,7 @@ export default function ArmamentSystemMixin(Base) {
     });
 
     /** @inheritDoc */
-    static get Execution() {
+    static get executionClass() {
       return teriock.executions.child.ArmamentExecution;
     }
 

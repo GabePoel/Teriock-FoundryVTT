@@ -7,7 +7,7 @@ import BaseModifierModel from "./base-modifier-model/base-modifier-model.mjs";
  */
 export default class TradecraftModifierModel extends BaseModifierModel {
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.activity.TradecraftCheckExecution;
   }
 

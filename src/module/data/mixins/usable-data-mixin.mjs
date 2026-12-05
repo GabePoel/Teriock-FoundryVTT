@@ -15,7 +15,7 @@ export default function UsableDataMixin(Base) {
      * The type of execution this uses.
      * @returns {typeof DocumentExecution}
      */
-    static get Execution() {
+    static get executionClass() {
       return teriock.executions.abstract.BaseExecution;
     }
 
@@ -73,7 +73,7 @@ export default function UsableDataMixin(Base) {
     async _use(data = {}, options = {}) {
       options.actor ??= this.actor;
       options.source ??= this;
-      await this.constructor.Execution.create(data, options);
+      await this.constructor.executionClass.create(data, options);
     }
 
     /** @inheritDoc */
@@ -86,7 +86,7 @@ export default function UsableDataMixin(Base) {
     }
 
     /**
-     * Uses this, including all hook and trigger calls.
+     * Use this.
      * @param {Teriock.Command.UseOptions} options
      * @returns {Promise<void>}
      */

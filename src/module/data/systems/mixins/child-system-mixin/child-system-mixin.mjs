@@ -49,7 +49,7 @@ export default function ChildSystemMixin(Base) {
     });
 
     /** @inheritDoc */
-    static get Execution() {
+    static get executionClass() {
       return teriock.executions.abstract.DocumentExecution;
     }
 
@@ -271,7 +271,7 @@ export default function ChildSystemMixin(Base) {
     async _use(data = {}, options = {}) {
       options.actor ??= this.actor;
       options.source = this.parent;
-      await this.constructor.Execution.create(data, options);
+      await this.constructor.executionClass.create(data, options);
     }
 
     /**

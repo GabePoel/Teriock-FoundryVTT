@@ -10,7 +10,7 @@ export default class AttributeModifierModel extends BaseModifierModel {
   static metadata = mergeMetadata(super.metadata, { initialMultiplier: 2, initialScore: -3 });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.activity.FeatExecution;
   }
 

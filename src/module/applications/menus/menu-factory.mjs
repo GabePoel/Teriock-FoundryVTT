@@ -11,7 +11,7 @@ export default function MenuFactory(key, menu) {
   const groups = Object.entries(menu.groups);
   const tabbed = groups.length > 1;
   const template = tabbed ? "teriock/menus/tabbed-menu" : "teriock/menus/base-menu";
-  return class SettingsMenu extends (menu.application ?? BaseMenu) {
+  return class SettingsMenu extends (menu.applicationClass ?? BaseMenu) {
     /** @inheritDoc */
     static DEFAULT_OPTIONS = { window: { icon: makeIconClass(menu.icon, "title"), title: menu.title } };
 

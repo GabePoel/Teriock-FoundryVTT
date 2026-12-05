@@ -93,7 +93,7 @@ function getMenuSettings() {
       icon: TERIOCK.DISPLAY.icons.manifest.settings.alternateRules,
     },
     compendiumPriority: {
-      application: CompendiumPriorityMenu,
+      applicationClass: CompendiumPriorityMenu,
       groups: {
         identifierSources: {
           settings: {

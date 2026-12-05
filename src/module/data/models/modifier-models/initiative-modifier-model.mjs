@@ -12,7 +12,7 @@ export default class InitiativeModifierModel extends BaseModifierModel {
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.activity.InitiativeExecution;
   }
 

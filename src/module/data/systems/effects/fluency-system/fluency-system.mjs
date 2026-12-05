@@ -42,7 +42,7 @@ export default class FluencySystem
   });
 
   /** @inheritDoc */
-  static get Execution() {
+  static get executionClass() {
     return teriock.executions.child.FluencyExecution;
   }
 
