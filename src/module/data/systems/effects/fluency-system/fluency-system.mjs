@@ -2,7 +2,7 @@ import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { dotJoin, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { fieldField, tradecraftField } from "../../../fields/tools/builders.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
-import { CompetenceDisplaySystemMixin, RevealableSystemMixin, WikiSystemMixin } from "../../mixins/_module.mjs";
+import { CompetenceDisplaySystemMixin, RevealableSystemMixin } from "../../mixins/_module.mjs";
 import { CleanedEffectSystem } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -14,19 +14,12 @@ const { fields } = foundry.data;
  * - [Tradecraft Fluencies](https://wiki.teriock.com/index.php/Core:Tradecraft_Fluencies)
  *
  * @extends {CleanedEffectSystem}
- * @mixes WikiSystem
  * @mixes RevealableSystem
  * @mixes CompetenceDisplaySystem
  * @mixes ThresholdData
  */
 export default class FluencySystem
-  extends mixClasses(
-    CleanedEffectSystem,
-    WikiSystemMixin,
-    RevealableSystemMixin,
-    CompetenceDisplaySystemMixin,
-    ThresholdDataMixin,
-  )
+  extends mixClasses(CleanedEffectSystem, RevealableSystemMixin, CompetenceDisplaySystemMixin, ThresholdDataMixin)
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Fluency"];
@@ -109,11 +102,6 @@ export default class FluencySystem
   /** @inheritDoc */
   get isPassive() {
     return false;
-  }
-
-  /** @inheritDoc */
-  get wikiIdentifier() {
-    return `tradecraft:${this.tradecraft}`;
   }
 
   /** @inheritDoc */

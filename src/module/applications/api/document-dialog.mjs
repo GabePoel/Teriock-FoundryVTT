@@ -13,7 +13,7 @@ import { TemporaryApplicationMixin } from "./mixins/_module.mjs";
  */
 export default class DocumentDialog extends mixClasses(TeriockDocumentSheet, TemporaryApplicationMixin) {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
-  static DEFAULT_OPTIONS = { teriock: { autoIcon: false, embedEntries: false, rollData: false, wiki: false } };
+  static DEFAULT_OPTIONS = { teriock: { autoIcon: false, embedEntries: false, reference: false, rollData: false } };
 
   /**
    * A prefix to use in sheet titles.

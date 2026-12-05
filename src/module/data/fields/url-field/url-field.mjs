@@ -14,7 +14,7 @@ export default class URLField extends SuggestionField {
 
   /** @inheritDoc */
   static get _defaults() {
-    return foundry.utils.mergeObject(super._defaults, { base: null });
+    return foundry.utils.mergeObject(super._defaults, { base: undefined, initial: null, nullable: true });
   }
 
   /**

@@ -1,5 +1,4 @@
-import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { WikiSystemMixin } from "../mixins/_module.mjs";
+import { mergeMetadata } from "../../../utils/_module.mjs";
 import { PlayableActorSystem } from "./abstract/_module.mjs";
 
 /**
@@ -10,9 +9,8 @@ import { PlayableActorSystem } from "./abstract/_module.mjs";
  * - [Size](https://wiki.teriock.com/index.php/Core:Size)
  *
  * @extends {PlayableActorSystem}
- * @mixes WikiSystem
  */
-export default class CreatureSystem extends mixClasses(PlayableActorSystem, WikiSystemMixin) {
+export default class CreatureSystem extends PlayableActorSystem {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.creature,

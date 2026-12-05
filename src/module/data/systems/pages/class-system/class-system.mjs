@@ -1,14 +1,12 @@
-import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { getName, mergeMetadata } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, IdentifierField, SlugField } from "../../../fields/_module.mjs";
 import { RankSystem } from "../../items/_module.mjs";
-import { WikiSystemMixin } from "../../mixins/_module.mjs";
 import { BasePageSystem } from "../abstract/_module.mjs";
 
 /**
  * @extends {BasePageSystem}
- * @mixes WikiSystem
  */
-export default class ClassSystem extends mixClasses(BasePageSystem, WikiSystemMixin) {
+export default class ClassSystem extends BasePageSystem {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Rank"];
 

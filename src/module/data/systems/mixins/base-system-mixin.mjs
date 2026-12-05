@@ -41,12 +41,12 @@ export default function BaseSystemMixin(Base) {
         granted: false,
         hierarchy: false,
         morph: false,
+        reference: false,
         revealable: false,
         simple: false,
         statted: false,
         triggerable: false,
         untrackable: false,
-        wiki: false,
       },
       type: "",
     });

@@ -11,3 +11,4 @@ export { default as SuggestionField } from "./suggestion-field/suggestion-field.
 export { default as TernaryField } from "./ternary-field.mjs";
 export * as tools from "./tools/_module.mjs";
 export { default as UnitField } from "./unit-field/unit-field.mjs";
+export { default as URLField } from "./url-field/url-field.mjs";

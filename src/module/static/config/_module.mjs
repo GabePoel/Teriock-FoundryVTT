@@ -25,6 +25,7 @@ import metaphysicsConfig from "./metaphysics-config.mjs";
 import morphConfig from "./morph-config.mjs";
 import pathConfig from "./path-config.mjs";
 import piercingConfig from "./piercing-config.mjs";
+import referenceConfig from "./reference-config.mjs";
 import speciesConfig from "./species-config.mjs";
 import statConfig from "./stat-config.mjs";
 import terrainConfig from "./terrain-config.mjs";
@@ -33,7 +34,6 @@ import tipConfig from "./tip-config.mjs";
 import tradecraftConfig from "./tradecraft-config.mjs";
 import triggerConfig from "./trigger-config.mjs";
 import weightConfig from "./weight-config.mjs";
-import wikiConfig from "./wiki-config.mjs";
 
 const config = {
   ability: abilityConfig,
@@ -63,6 +63,7 @@ const config = {
   morph: morphConfig,
   path: pathConfig,
   piercing: piercingConfig,
+  reference: referenceConfig,
   species: speciesConfig,
   stat: statConfig,
   terrain: terrainConfig,
@@ -71,7 +72,6 @@ const config = {
   tradecraft: tradecraftConfig,
   trigger: triggerConfig,
   weight: weightConfig,
-  wiki: wikiConfig,
 
   Activation:
     /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseActivation>} */ ({

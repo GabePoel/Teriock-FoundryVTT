@@ -56,9 +56,9 @@ export default class TeriockJournalEntrySheet extends mixClasses(JournalEntryShe
   _getEntryContextOptions() {
     return [...super._getEntryContextOptions(), {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.wiki, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Common.MENU.viewOnWiki"),
-      onClick: (_ev, li) => this.#getPage(li)?.system?.wikiOpen(),
-      visible: li => this.#getPage(li)?.system?.isOnWiki,
+      label: _loc("TERIOCK.SYSTEMS.Reference.MENU.view"),
+      onClick: (_ev, li) => this.#getPage(li)?.system?.openReference(),
+      visible: li => this.#getPage(li)?.system?.referenceUrl,
     }];
   }
 

@@ -1,6 +1,6 @@
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ElderSorceryWordsField } from "../../../fields/_module.mjs";
-import { BaseSystemMixin, IdentifierSystemMixin } from "../../mixins/_module.mjs";
+import { BaseSystemMixin, IdentifierSystemMixin, ReferenceSystemMixin } from "../../mixins/_module.mjs";
 
 const { TypeDataModel } = foundry.abstract;
 
@@ -8,9 +8,12 @@ const { TypeDataModel } = foundry.abstract;
  * Elder Sorcery table.
  * @extends {TypeDataModel}
  * @mixes BaseSystem
+ * @mixes ReferenceSystem
  * @category Sorcery
  */
-export default class TableSystem extends mixClasses(TypeDataModel, BaseSystemMixin, IdentifierSystemMixin) {
+export default class TableSystem
+  extends mixClasses(TypeDataModel, BaseSystemMixin, IdentifierSystemMixin, ReferenceSystemMixin)
+{
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     documentName: "JournalEntryPage",

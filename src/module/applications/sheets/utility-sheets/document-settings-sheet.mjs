@@ -1,4 +1,4 @@
-import { makeIconClass } from "../../../utils/_module.mjs";
+import { createElement, makeIconClass } from "../../../utils/_module.mjs";
 import { DocumentDialog } from "../../api/_module.mjs";
 
 /**
@@ -16,7 +16,7 @@ export default class DocumentSettingsSheet extends DocumentDialog {
     window: {
       contentClasses: ["standard-form", "teriock-settings"],
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.configure, "title"),
-      resizable: true,
+      resizable: false,
     },
   };
 
@@ -53,7 +53,20 @@ export default class DocumentSettingsSheet extends DocumentDialog {
       paths: Object.values(TERIOCK.CONFIG.path).map(c => c.fieldPath).filter(p => doc.getFieldForProperty(p)),
       sources: doc._stats?.compendiumSource === undefined || doc.isSecret
         ? []
-        : ["system.slug", "_stats.compendiumSource", "_stats.duplicateSource"],
+        : [
+          "system.slug",
+          "_stats.compendiumSource",
+          "_stats.duplicateSource",
+          ...doc.system?.metadata?.tags.reference
+            ? ["system.reference.wiki", "system.reference.url", "system.reference.license"]
+            : [],
+        ],
+    };
+    const placeholders = {
+      "system.reference.license": _loc("TERIOCK.SYSTEMS.Reference.FIELDS.reference.license.placeholder"),
+      "system.reference.url": _loc("TERIOCK.COMMON.None"),
+      "system.reference.wiki": _loc("TERIOCK.COMMON.None"),
+      "system.slug": slug,
     };
     const tabFields = {};
     for (const [id, paths] of Object.entries(tabPaths)) {
@@ -61,9 +74,10 @@ export default class DocumentSettingsSheet extends DocumentDialog {
       tabFields[id] = paths.map(path => ({
         field: doc.getFieldForProperty(path),
         generate: path === "system.slug" ? slug : undefined,
+        hint: id === "sources" && path !== "system.slug" ? "" : undefined,
         localize: true,
         name: path,
-        placeholder: path === "system.slug" ? slug : undefined,
+        placeholder: placeholders[path],
         value: foundry.utils.getProperty(doc._source, path),
       }));
     }
@@ -92,6 +106,26 @@ export default class DocumentSettingsSheet extends DocumentDialog {
     const tabs = config.tabs.filter(t => tabFields[t.id]);
     if (!tabs.some(t => t.id === this.tabGroups.primary)) { this.tabGroups.primary = tabs[0]?.id ?? null; }
     return { ...config, tabs };
+  }
+
+  /** @inheritDoc */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    const license = this.element.querySelector("[name='system.reference.license']");
+    if (!license || !options.parts.includes("sources")) { return; }
+    const getUrl = () => TERIOCK.CONFIG.reference.licenses[license.value]?.url;
+    const button = createElement("button", {
+      ariaLabel: _loc("TERIOCK.SYSTEMS.Reference.MENU.viewLicense"),
+      className: `icon ${makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.license, "button")}`,
+      dataset: { tooltip: "TERIOCK.SYSTEMS.Reference.MENU.viewLicense" },
+      type: "button",
+    });
+    button.addEventListener("click", () => window.open(getUrl(), "_blank"));
+    license.addEventListener("change", () => {
+      button.hidden = !getUrl();
+    });
+    button.hidden = !getUrl();
+    license.querySelector(".input-group").append(button);
   }
 
   /** @inheritDoc */

@@ -10,7 +10,6 @@ import {
   MetaphysicsSystemMixin,
   StattedSystemMixin,
   TaxonomySystemMixin,
-  WikiSystemMixin,
 } from "../../mixins/_module.mjs";
 import { BaseItemSystem } from "../abstract/_module.mjs";
 import { SpeciesMorphPart, SpeciesPanelPart } from "./parts/_module.mjs";
@@ -31,7 +30,6 @@ const POOL_STATS = Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.s
  *
  * @extends {BaseItemSystem}
  * @mixes AppearanceSystem
- * @mixes WikiSystem
  * @mixes CompetenceDisplaySystem
  * @mixes MetaphysicsSystem
  * @mixes TaxonomySystem
@@ -43,7 +41,6 @@ export default class SpeciesSystem
   extends mixClasses(
     BaseItemSystem,
     AppearanceSystemMixin,
-    WikiSystemMixin,
     CompetenceDisplaySystemMixin,
     MetaphysicsSystemMixin,
     TaxonomySystemMixin,
@@ -153,11 +150,6 @@ export default class SpeciesSystem
     parts.text = dotJoin([...Panel.simplifyTags(this._taxonomyTags), parts.text]);
     parts.subtitle = _loc("TYPES.Item.species");
     return parts;
-  }
-
-  /** @inheritDoc */
-  get wikiIdentifier() {
-    return `creature:${this.slug}`;
   }
 
   /** @inheritDoc */

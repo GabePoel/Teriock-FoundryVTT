@@ -1,6 +1,11 @@
 import { mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { nullIdField } from "../../../../fields/tools/builders.mjs";
-import { BaseSystemMixin, ChildSystemMixin, InstructionsSystemMixin } from "../../../mixins/_module.mjs";
+import {
+  BaseSystemMixin,
+  ChildSystemMixin,
+  InstructionsSystemMixin,
+  ReferenceSystemMixin,
+} from "../../../mixins/_module.mjs";
 
 const { fields } = foundry.data;
 const { TypeDataModel } = foundry.abstract;
@@ -10,9 +15,10 @@ const { TypeDataModel } = foundry.abstract;
  * @extends {TypeDataModel}
  * @mixes InstructionsSystem
  * @mixes ChildSystem
+ * @mixes ReferenceSystem
  */
 export default class BaseItemSystem
-  extends mixClasses(TypeDataModel, BaseSystemMixin, ChildSystemMixin, InstructionsSystemMixin)
+  extends mixClasses(TypeDataModel, BaseSystemMixin, ChildSystemMixin, InstructionsSystemMixin, ReferenceSystemMixin)
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BaseItem"];

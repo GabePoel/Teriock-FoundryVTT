@@ -28,10 +28,10 @@ declare global {
     export type PartOfSpeech = keyof typeof CONFIG.elderSorcery.partsOfSpeech;
 
     // Metaphysics Keys
-    export type Domain = keyof typeof CONFIG.wiki.index.domain;
-    export type Effect = keyof typeof CONFIG.wiki.index.effect;
+    export type Domain = keyof typeof CONFIG.reference.wiki.domain;
+    export type Effect = keyof typeof CONFIG.reference.wiki.effect;
     export type Element = keyof typeof CONFIG.metaphysics.elements;
-    export type Source = keyof typeof CONFIG.wiki.index.source;
+    export type Source = keyof typeof CONFIG.reference.wiki.source;
     export type IllusionLevel = keyof typeof CONFIG.metaphysics.illusionLevels;
     export type TransformationLevel = keyof typeof CONFIG.metaphysics.transformationLevels;
 
@@ -53,18 +53,18 @@ declare global {
     export type Command = keyof typeof CONFIG.command;
 
     // Armament Keys
-    export type Classification = keyof typeof CONFIG.wiki.index.classification;
-    export type Style = keyof typeof CONFIG.wiki.index.style;
+    export type Classification = keyof typeof CONFIG.reference.wiki.classification;
+    export type Style = keyof typeof CONFIG.reference.wiki.style;
     export type EquipmentKind = keyof typeof CONFIG.equipment.kind;
     /** @deprecated Use {@link EquipmentKind} */
     export type PowerLevel = EquipmentKind;
 
     // Property Keys
-    export type Property = keyof typeof CONFIG.wiki.index.property;
+    export type Property = keyof typeof CONFIG.reference.wiki.property;
 
     // Species Keys
-    export type Family = keyof typeof CONFIG.wiki.index.family;
-    export type Trait = keyof typeof CONFIG.wiki.index.trait;
+    export type Family = keyof typeof CONFIG.reference.wiki.family;
+    export type Trait = keyof typeof CONFIG.reference.wiki.trait;
     export type UndeadLevel = keyof typeof CONFIG.species.undeadLevels;
 
     // Kind Keys

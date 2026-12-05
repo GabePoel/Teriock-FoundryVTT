@@ -1,4 +1,7 @@
-import { makeIconClass, mergeMetadata, parseIdentifier } from "../../../utils/_module.mjs";
+import { makeIconClass, mergeMetadata } from "../../../../utils/_module.mjs";
+import { SuggestionField, URLField } from "../../../fields/_module.mjs";
+
+const { fields } = foundry.data;
 
 /**
  * @import { ApplicationHeaderControlsEntry } from "@client/applications/_types.mjs";
@@ -6,75 +9,77 @@ import { makeIconClass, mergeMetadata, parseIdentifier } from "../../../utils/_m
  */
 
 /**
- * Mixin that makes it easy to access documents on the [wiki](https://wiki.teriock.com).
+ * Mixin for documents that reference a page on the [wiki](https://wiki.teriock.com) or another source.
  * @template {MixinBase} T
  * @param {T} Base
- * @remarks A better way to handle this might just be to save wiki page links as part of the document's data IMO.
  */
-export default function WikiSystemMixin(Base) {
-  /** @mixin */
-  class WikiSystem extends Base {
+export default function ReferenceSystemMixin(Base) {
+  /**
+   * @mixin
+   * @implements {Teriock.Models.ReferenceSystemData}
+   */
+  class ReferenceSystem extends /** @type {InitializedDataModel<T, Teriock.Models.ReferenceSystemData>} */ (Base) {
     /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, { tags: { wiki: true } });
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Reference"];
 
-    /**
-     * Whether this document is on the [wiki](https://wiki.teriock.com).
-     * @returns {boolean}
-     */
-    get isOnWiki() {
-      return Boolean(this.wikiPage);
+    /** @inheritDoc */
+    static metadata = mergeMetadata(super.metadata, { tags: { reference: true } });
+
+    /** @inheritDoc */
+    static defineSchema() {
+      return Object.assign(super.defineSchema(), {
+        reference: new fields.SchemaField({
+          license: new SuggestionField({
+            initial: null,
+            nullable: true,
+            suggestions: () => TERIOCK.CONFIG.reference.licenses,
+          }),
+          url: new URLField(),
+          wiki: new URLField({ base: TERIOCK.CONST.WIKI_URL }),
+        }),
+      });
     }
 
     /**
-     * The identifier of this document's [wiki](https://wiki.teriock.com) page.
-     * @returns {Identifier}
-     */
-    get wikiIdentifier() {
-      return this.parent.identifier;
-    }
-
-    /**
-     * Gets the full name of this document's [wiki](https://wiki.teriock.com) page.
+     * The URL of this document's reference.
      * @returns {string}
      */
-    get wikiPage() {
-      const { slug, type } = parseIdentifier(this.wikiIdentifier);
-      return TERIOCK.CONFIG.wiki.index[type]?.[slug] ?? "";
+    get referenceUrl() {
+      const { url, wiki } = this.reference;
+      if (url) { return url; }
+      return wiki ? `${TERIOCK.CONST.WIKI_URL}/${encodeURIComponent(wiki)}` : "";
     }
 
     /**
-     * Opens the [wiki](https://wiki.teriock.com) page in the default browser.
+     * Opens this document's reference in the default browser.
      */
-    wikiOpen() {
-      const title = this.wikiPage;
-      if (this.isOnWiki) {
-        ui.notifications.info("TERIOCK.SYSTEMS.Wiki.DIALOG.open.opening", { format: { value: title }, localize: true });
-        const pageUrl = `${TERIOCK.CONST.WIKI_URL}/${encodeURIComponent(title)}`;
-        window.open(pageUrl, "_blank");
-      } else {
-        ui.notifications.error("TERIOCK.SYSTEMS.Wiki.DIALOG.open.error", { format: { value: title }, localize: true });
-      }
+    openReference() {
+      ui.notifications.info("TERIOCK.SYSTEMS.Reference.DIALOG.opening", {
+        format: { value: this.reference.wiki || this.referenceUrl },
+        localize: true,
+      });
+      window.open(this.referenceUrl, "_blank");
     }
   }
 
-  return WikiSystem;
+  return ReferenceSystem;
 }
 
 /**
- * Add a wiki open button to the sheet header.
+ * Add a reference open button to the sheet header.
  * @param {DocumentSheetV2 & { document: TeriockDocument }} application
  * @param {ApplicationHeaderControlsEntry[]} controls
  * @see {getHeaderControlsApplicationV2}
  */
-function addWikiOpenToHeader(application, controls) {
-  if (!application.window.header || !foundry.utils.getProperty(application, "options.teriock.wiki")) { return; }
-  if (application.document.system?.metadata?.tags?.wiki && application.document.system.isOnWiki) {
+function addReferenceOpenToHeader(application, controls) {
+  if (!application.window.header || !foundry.utils.getProperty(application, "options.teriock.reference")) { return; }
+  if (application.document.system?.referenceUrl) {
     controls.push({
-      action: "wikiOpenThis",
+      action: "openReference",
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.wiki, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Common.MENU.viewOnWiki"),
-      onClick: () => application.document.system.wikiOpen(),
+      label: _loc("TERIOCK.SYSTEMS.Reference.MENU.view"),
+      onClick: () => application.document.system.openReference(),
     });
   }
 }
-Hooks.on("getHeaderControlsDocumentSheetV2", addWikiOpenToHeader);
+Hooks.on("getHeaderControlsDocumentSheetV2", addReferenceOpenToHeader);

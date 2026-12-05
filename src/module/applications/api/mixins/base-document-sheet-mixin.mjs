@@ -25,8 +25,8 @@ export default function BaseDocumentSheetMixin(Base) {
         autoIcon: true,
         dragDrop: { style: { maximizeOnDragEnter: true, minimizeOnDragStart: true } },
         embedEntries: true,
+        reference: true,
         rollData: true,
-        wiki: true,
       },
     };
 

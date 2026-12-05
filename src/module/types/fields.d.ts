@@ -54,6 +54,11 @@ declare global {
       earth?: boolean;
     };
 
+    export type _URLFieldOptions = _SuggestionFieldOptions & {
+      /** A base URL that set values just add to. */
+      base?: string;
+    };
+
     /**
      * A single group that will be given the corresponding label in a generated `<select>` element.
      * @see {DynamicChoices}

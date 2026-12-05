@@ -1,5 +1,5 @@
 import { mixClasses } from "../../../../../utils/_module.mjs";
-import { BaseSystemMixin, CommonSystemMixin } from "../../../mixins/_module.mjs";
+import { BaseSystemMixin, CommonSystemMixin, ReferenceSystemMixin } from "../../../mixins/_module.mjs";
 
 const { TypeDataModel } = foundry.abstract;
 
@@ -7,8 +7,11 @@ const { TypeDataModel } = foundry.abstract;
  * @extends {TypeDataModel}
  * @mixes BaseSystem
  * @mixes CommonSystem
+ * @mixes ReferenceSystem
  */
-export default class AbstractActorSystem extends mixClasses(TypeDataModel, BaseSystemMixin, CommonSystemMixin) {
+export default class AbstractActorSystem
+  extends mixClasses(TypeDataModel, BaseSystemMixin, CommonSystemMixin, ReferenceSystemMixin)
+{
   /** @inheritDoc */
   get _inputContextKey() {
     return "actor";

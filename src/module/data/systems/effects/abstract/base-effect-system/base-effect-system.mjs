@@ -1,5 +1,5 @@
 import { getSystemClass, mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
-import { BaseSystemMixin, ChildSystemMixin } from "../../../mixins/_module.mjs";
+import { BaseSystemMixin, ChildSystemMixin, ReferenceSystemMixin } from "../../../mixins/_module.mjs";
 
 const { ActiveEffectTypeDataModel } = foundry.data;
 
@@ -12,8 +12,11 @@ const { ActiveEffectTypeDataModel } = foundry.data;
  * @extends {ActiveEffectTypeDataModel}
  * @mixes BaseSystem
  * @mixes ChildSystem
+ * @mixes ReferenceSystem
  */
-export default class BaseEffectSystem extends mixClasses(ActiveEffectTypeDataModel, BaseSystemMixin, ChildSystemMixin) {
+export default class BaseEffectSystem
+  extends mixClasses(ActiveEffectTypeDataModel, BaseSystemMixin, ChildSystemMixin, ReferenceSystemMixin)
+{
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BaseEffect"];
 

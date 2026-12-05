@@ -21,7 +21,6 @@ const { fields } = foundry.data;
  * @mixes CompetenceDisplaySystem
  * @mixes MetaphysicsSystem
  * @mixes RevealableSystem
- * @mixes WikiSystem
  * @mixes AdjustableSystem
  * @mixes AffinableSystem
  * @mixes ExpirableSystem
@@ -46,7 +45,6 @@ export default class AbilitySystem
     systemMixins.CompetenceDisplaySystemMixin,
     systemMixins.MetaphysicsSystemMixin,
     systemMixins.RevealableSystemMixin,
-    systemMixins.WikiSystemMixin,
     systemMixins.AdjustableSystemMixin,
     systemMixins.AffinableSystemMixin,
     systemMixins.ExpirableSystemMixin,

@@ -1,13 +1,11 @@
-import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { WikiSystemMixin } from "../mixins/_module.mjs";
+import { mergeMetadata } from "../../../utils/_module.mjs";
 import { BasePageSystem } from "./abstract/_module.mjs";
 
 /**
  * Rules text for a weapon fighting style.
  * @extends {BasePageSystem}
- * @mixes WikiSystem
  */
-export default class StyleSystem extends mixClasses(BasePageSystem, WikiSystemMixin) {
+export default class StyleSystem extends BasePageSystem {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.style,

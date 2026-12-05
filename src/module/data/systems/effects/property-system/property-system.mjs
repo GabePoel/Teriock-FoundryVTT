@@ -7,7 +7,6 @@ import {
   GrantedSystemMixin,
   MetaphysicsSystemMixin,
   RevealableSystemMixin,
-  WikiSystemMixin,
 } from "../../mixins/_module.mjs";
 import { CleanedEffectSystem } from "../abstract/_module.mjs";
 
@@ -23,7 +22,6 @@ import { CleanedEffectSystem } from "../abstract/_module.mjs";
  * @mixes GrantedSystem
  * @mixes MetaphysicsSystem
  * @mixes RevealableSystem
- * @mixes WikiSystem
  */
 export default class PropertySystem
   extends mixClasses(
@@ -33,7 +31,6 @@ export default class PropertySystem
     GrantedSystemMixin,
     MetaphysicsSystemMixin,
     RevealableSystemMixin,
-    WikiSystemMixin,
   )
 {
   /** @inheritDoc */

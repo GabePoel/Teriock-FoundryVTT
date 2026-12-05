@@ -7,7 +7,6 @@ import {
   AttunableSystemMixin,
   ConsumableSystemMixin,
   PriceSystemMixin,
-  WikiSystemMixin,
 } from "../../mixins/_module.mjs";
 import { BaseItemSystem } from "../abstract/_module.mjs";
 import {
@@ -32,7 +31,6 @@ const { fields } = foundry.data;
  * @mixes AttunableSystem
  * @mixes ConsumableSystem
  * @mixes PriceSystem
- * @mixes WikiSystem
  * @mixes EquipmentIdentificationPart
  * @mixes EquipmentPanelPart
  * @mixes EquipmentStoragePart
@@ -47,7 +45,6 @@ export default class EquipmentSystem
     AttunableSystemMixin,
     ConsumableSystemMixin,
     PriceSystemMixin,
-    WikiSystemMixin,
     EquipmentIdentificationPart,
     EquipmentPanelPart,
     EquipmentStoragePart,
@@ -141,11 +138,6 @@ export default class EquipmentSystem
         parts.text,
       ]),
     });
-  }
-
-  /** @inheritDoc */
-  get wikiIdentifier() {
-    return `equipment:${this.equipmentType}`;
   }
 
   /** @inheritDoc */

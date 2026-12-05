@@ -8,6 +8,7 @@ import HTMLSuggestionTagsElement from "./suggestion-tags-element.mjs";
 import HTMLTernaryButtonElement from "./ternary-button-element.mjs";
 import HTMLToggleButtonElement from "./toggle-button-element.mjs";
 import HTMLUnitInputElement from "./unit-input-element.mjs";
+import HTMLURLInputElement from "./url-input-element.mjs";
 
 export * from "./abstract/_module.mjs";
 export { default as HTMLDocumentIdElement } from "./document-id-element.mjs";
@@ -20,6 +21,7 @@ export { default as HTMLSuggestionTagsElement } from "./suggestion-tags-element.
 export { default as HTMLTernaryButtonElement } from "./ternary-button-element.mjs";
 export { default as HTMLToggleButtonElement } from "./toggle-button-element.mjs";
 export { default as HTMLUnitInputElement } from "./unit-input-element.mjs";
+export { default as HTMLURLInputElement } from "./url-input-element.mjs";
 
 window.customElements.define(HTMLDocumentIdElement.tagName, HTMLDocumentIdElement);
 window.customElements.define(HTMLElderSorceryWordsElement.tagName, HTMLElderSorceryWordsElement);
@@ -31,3 +33,4 @@ window.customElements.define(HTMLSuggestionTagsElement.tagName, HTMLSuggestionTa
 window.customElements.define(HTMLTernaryButtonElement.tagName, HTMLTernaryButtonElement);
 window.customElements.define(HTMLToggleButtonElement.tagName, HTMLToggleButtonElement);
 window.customElements.define(HTMLUnitInputElement.tagName, HTMLUnitInputElement);
+window.customElements.define(HTMLURLInputElement.tagName, HTMLURLInputElement);

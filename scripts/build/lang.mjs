@@ -22,6 +22,7 @@ import { default as fields } from "../../src/en/fields.json" with { type: "json"
 import { default as format } from "../../src/en/format.json" with { type: "json" };
 import { default as hotbar } from "../../src/en/hotbar.json" with { type: "json" };
 import { default as length } from "../../src/en/length.json" with { type: "json" };
+import { default as license } from "../../src/en/license.json" with { type: "json" };
 import { default as macros } from "../../src/en/macros.json" with { type: "json" };
 import { default as menus } from "../../src/en/menus.json" with { type: "json" };
 import { default as message } from "../../src/en/message.json" with { type: "json" };
@@ -149,6 +150,7 @@ mergeObjects(
   format,
   hotbar,
   length,
+  license,
   macros,
   menus,
   message,

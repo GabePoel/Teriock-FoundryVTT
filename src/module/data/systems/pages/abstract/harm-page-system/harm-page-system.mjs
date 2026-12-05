@@ -7,7 +7,6 @@ import {
   AutomatableSystemMixin,
   ExpirableSystemMixin,
   MetaphysicsSystemMixin,
-  WikiSystemMixin,
 } from "../../../mixins/_module.mjs";
 import BasePageSystem from "../base-page-system/base-page-system.mjs";
 
@@ -15,7 +14,6 @@ import BasePageSystem from "../base-page-system/base-page-system.mjs";
  * @extends {BasePageSystem}
  * @mixes AutomatableSystem
  * @mixes MetaphysicsSystem
- * @mixes WikiSystem
  * @mixes AffinableSystem
  * @mixes ExpirableSystem
  */
@@ -24,7 +22,6 @@ export default class HarmPageSystem
     BasePageSystem,
     AutomatableSystemMixin,
     MetaphysicsSystemMixin,
-    WikiSystemMixin,
     AffinableSystemMixin,
     ExpirableSystemMixin,
   )

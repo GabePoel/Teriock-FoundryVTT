@@ -3,6 +3,7 @@ import {
   BaseSystemMixin,
   IdentifierSystemMixin,
   InstructionsSystemMixin,
+  ReferenceSystemMixin,
   UncommonSystemMixin,
 } from "../../../mixins/_module.mjs";
 
@@ -16,6 +17,7 @@ const { TypeDataModel } = foundry.abstract;
  * @mixes UncommonSystem
  * @mixes IdentifierSystem
  * @mixes InstructionsSystem
+ * @mixes ReferenceSystem
  */
 export default class BasePageSystem
   extends mixClasses(
@@ -24,6 +26,7 @@ export default class BasePageSystem
     UncommonSystemMixin,
     IdentifierSystemMixin,
     InstructionsSystemMixin,
+    ReferenceSystemMixin,
   )
 {
   /** @inheritDoc */

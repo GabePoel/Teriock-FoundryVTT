@@ -61,12 +61,12 @@ declare global {
       granted: boolean;
       hierarchy: boolean;
       morph: boolean;
+      reference: boolean;
       revealable: boolean;
       simple: boolean;
       statted: boolean;
       triggerable: boolean;
       untrackable: boolean;
-      wiki: boolean;
     };
 
     export type SystemMetadata = TypeMetadata & {

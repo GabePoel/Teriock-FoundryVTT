@@ -423,6 +423,7 @@ export default {
     interest: "ms-percent",
     layout: "ms-view-list",
     level: "ms-stairs",
+    license: "ms-contract",
     linked: "ms-link",
     loading: "ms-progress-activity",
     locked: "ms-lock",

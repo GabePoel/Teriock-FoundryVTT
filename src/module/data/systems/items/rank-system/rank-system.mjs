@@ -5,7 +5,6 @@ import {
   ArmorSuppressionSystemMixin,
   CompetenceDisplaySystemMixin,
   StattedSystemMixin,
-  WikiSystemMixin,
 } from "../../mixins/_module.mjs";
 import { BaseItemSystem } from "../abstract/_module.mjs";
 
@@ -20,17 +19,10 @@ const { fields } = foundry.data;
  * @extends {BaseItemSystem}
  * @mixes ArmorSuppressionSystem
  * @mixes CompetenceDisplaySystem
- * @mixes WikiSystem
  * @mixes StattedSystem
  */
 export default class RankSystem
-  extends mixClasses(
-    BaseItemSystem,
-    ArmorSuppressionSystemMixin,
-    CompetenceDisplaySystemMixin,
-    WikiSystemMixin,
-    StattedSystemMixin,
-  )
+  extends mixClasses(BaseItemSystem, ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin, StattedSystemMixin)
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Rank"];
@@ -202,16 +194,6 @@ export default class RankSystem
     parts.subtitle = getName(`archetype:${this.archetype}`);
     parts.text ||= _loc(this._kindEntry.label);
     return parts;
-  }
-
-  /** @inheritDoc */
-  get isOnWiki() {
-    return super.wikiPage && this.number.between(1, 5);
-  }
-
-  /** @inheritDoc */
-  get wikiIdentifier() {
-    return `class:${this.class}`;
   }
 
   /** @inheritDoc */

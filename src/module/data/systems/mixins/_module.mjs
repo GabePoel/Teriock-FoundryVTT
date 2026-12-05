@@ -19,10 +19,10 @@ export { default as InstructionsSystemMixin } from "./instructions-system-mixin/
 export { default as MetaphysicsSystemMixin } from "./metaphysics-system-mixin/metaphysics-system-mixin.mjs";
 export { default as MorphSystemMixin } from "./morph-system-mixin/morph-system-mixin.mjs";
 export { default as PriceSystemMixin } from "./price-system-mixin/price-system-mixin.mjs";
+export { default as ReferenceSystemMixin } from "./reference-system-mixin/reference-system-mixin.mjs";
 export { default as RefreshSystemMixin } from "./refresh-system-mixin/refresh-system-mixin.mjs";
 export { default as RevealableSystemMixin } from "./revealable-system-mixin/revealable-system-mixin.mjs";
 export { default as StattedSystemMixin } from "./statted-system-mixin/statted-system-mixin.mjs";
 export { default as TaxonomySystemMixin } from "./taxonomy-system-mixin/taxonomy-system-mixin.mjs";
 export { default as UncommonSystemMixin } from "./uncommon-system-mixin.mjs";
-export { default as WikiSystemMixin } from "./wiki-system-mixin.mjs";
 export { default as WrappedBehaviorSystemMixin } from "./wrapped-behavior-system-mixin.mjs";
