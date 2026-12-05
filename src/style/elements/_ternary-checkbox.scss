@@ -1,0 +1,44 @@
+ternary-checkbox {
+  display: flex;
+  flex: none;
+
+  > input[type="checkbox"] {
+    &:not(:checked, :indeterminate) {
+      isolation: isolate;
+      position: relative;
+
+      &::before,
+      &::after {
+        font-family: var(--font-awesome);
+        font-weight: 900;
+      }
+
+      &::before {
+        color: var(--checkbox-checked-color);
+        content: "\f2d3";
+        position: absolute;
+        z-index: 1;
+      }
+
+      &::after {
+        color: var(--checkbox-checkmark-color);
+        content: "\f0c8";
+        display: inline-block;
+        transform: scale(0.75);
+        width: auto;
+      }
+    }
+
+    &:indeterminate:not([disabled]) {
+      &::before {
+        color: var(--color-text-subtle);
+      }
+
+      &::after {
+        color: var(--checkbox-background-color);
+        content: "\f0c8";
+        font-family: var(--font-awesome);
+      }
+    }
+  }
+}

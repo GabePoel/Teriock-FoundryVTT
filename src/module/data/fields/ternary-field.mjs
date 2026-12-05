@@ -1,4 +1,4 @@
-import { HTMLTernaryButtonElement } from "../../applications/elements/_module.mjs";
+import { HTMLTernaryCheckboxElement } from "../../applications/elements/_module.mjs";
 
 const { BooleanField } = foundry.data.fields;
 
@@ -7,8 +7,8 @@ const { BooleanField } = foundry.data.fields;
  */
 
 /**
- * A nullable boolean field rendered as a three-state toggle represented as `true`, `false`, or `null`.
- * Uses {@link HTMLTernaryButtonElement} for form input.
+ * A nullable boolean field rendered as a three-state checkbox represented as `true`, `false`, or `null`.
+ * Uses {@link HTMLTernaryCheckboxElement} for form input.
  */
 export default class TernaryField extends BooleanField {
   /** @inheritDoc */
@@ -25,9 +25,9 @@ export default class TernaryField extends BooleanField {
 
   /**
    * @inheritDoc
-   * @returns {HTMLTernaryButtonElement}
+   * @returns {HTMLTernaryCheckboxElement}
    */
   _toInput(config) {
-    return HTMLTernaryButtonElement.create(config);
+    return HTMLTernaryCheckboxElement.create(config);
   }
 }

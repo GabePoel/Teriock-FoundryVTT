@@ -4,7 +4,7 @@ import HTMLIdentifierTagsElement from "./identifier-tags-element.mjs";
 import HTMLSlugInputElement from "./slug-input-element.mjs";
 import HTMLSlugTagsElement from "./slug-tags-element.mjs";
 import HTMLSuggestionsTagsElement from "./suggestions-tags-element.mjs";
-import HTMLTernaryButtonElement from "./ternary-button-element.mjs";
+import HTMLTernaryCheckboxElement from "./ternary-checkbox-element.mjs";
 import HTMLToggleButtonElement from "./toggle-button-element.mjs";
 import HTMLUnitInputElement from "./unit-input-element.mjs";
 
@@ -15,7 +15,7 @@ export { default as HTMLIdentifierTagsElement } from "./identifier-tags-element.
 export { default as HTMLSlugInputElement } from "./slug-input-element.mjs";
 export { default as HTMLSlugTagsElement } from "./slug-tags-element.mjs";
 export { default as HTMLSuggestionsTagsElement } from "./suggestions-tags-element.mjs";
-export { default as HTMLTernaryButtonElement } from "./ternary-button-element.mjs";
+export { default as HTMLTernaryCheckboxElement } from "./ternary-checkbox-element.mjs";
 export { default as HTMLToggleButtonElement } from "./toggle-button-element.mjs";
 export { default as HTMLUnitInputElement } from "./unit-input-element.mjs";
 
@@ -25,6 +25,6 @@ window.customElements.define(HTMLIdentifierTagsElement.tagName, HTMLIdentifierTa
 window.customElements.define(HTMLSlugInputElement.tagName, HTMLSlugInputElement);
 window.customElements.define(HTMLSlugTagsElement.tagName, HTMLSlugTagsElement);
 window.customElements.define(HTMLSuggestionsTagsElement.tagName, HTMLSuggestionsTagsElement);
-window.customElements.define(HTMLTernaryButtonElement.tagName, HTMLTernaryButtonElement);
+window.customElements.define(HTMLTernaryCheckboxElement.tagName, HTMLTernaryCheckboxElement);
 window.customElements.define(HTMLToggleButtonElement.tagName, HTMLToggleButtonElement);
 window.customElements.define(HTMLUnitInputElement.tagName, HTMLUnitInputElement);
