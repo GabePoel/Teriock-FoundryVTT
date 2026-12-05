@@ -121,6 +121,7 @@ Object.assign(terms.TERIOCK.TERMS, {
   Elements: wikiKeys(index.element),
   Families: wikiKeys(index.family, true),
   PowerSources: wikiKeys(index.source),
+  Terrains: wikiKeys(index.terrain),
   Tradecrafts: wikiKeys(index.tradecraft),
   Traits: { ...wikiKeys(index.trait, true), corporeal: "Corporeal", skeletal: "Skeletal", spectral: "Spectral" },
 });

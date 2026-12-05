@@ -75,10 +75,7 @@ export default function PlayableActorSheetDetailsPart(Base) {
           }];
         }),
       );
-      context.terrains = Array.from(
-        this.document.system.terrains,
-        t => game.teriock.identifiers.getName(`terrain:${t}`, { forced: true }),
-      );
+      context.terrains = Array.from(this.document.system.terrains, t => TERIOCK.CONFIG.terrain.terrains[t]?.label ?? t);
       context.taxonomy = this.document.system._taxonomyTags.map(t => ({ ...t, tooltip: _loc(t.tooltip) }));
       const sourceWeight = this.document.system.weight.self.clone();
       context.weight = {

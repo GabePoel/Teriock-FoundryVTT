@@ -2,8 +2,13 @@ import { AttackSystemMixin } from "../_module.mjs";
 import { listFormat, secondaryFormat } from "../../../../helpers/localization.mjs";
 import { dotJoin, getName, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
-import { defenseField, rollableFormulaField, slugSetField } from "../../../fields/tools/builders.mjs";
-import { ArmamentRangeUnitModel, ArmamentReachUnitModel, documentSettingsModels } from "../../../models/_module.mjs";
+import { rollableFormulaField, slugSetField } from "../../../fields/tools/builders.mjs";
+import {
+  ArmamentRangeUnitModel,
+  ArmamentReachUnitModel,
+  DefenseModel,
+  documentSettingsModels,
+} from "../../../models/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -41,8 +46,8 @@ export default function ArmamentSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        av: defenseField(),
-        bv: defenseField(),
+        av: new fields.EmbeddedDataField(DefenseModel),
+        bv: new fields.EmbeddedDataField(DefenseModel),
         classifications: slugSetField(TERIOCK.CONFIG.equipment.classifications),
         commands: new fields.SetField(
           new fields.StringField({

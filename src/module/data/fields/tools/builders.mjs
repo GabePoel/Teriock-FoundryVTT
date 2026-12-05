@@ -1,7 +1,6 @@
 import { ChangeValueField, ExtendedSetField, FormulaField, IdentifierField, SlugField } from "../_module.mjs";
 import { _sloc } from "../../../helpers/localization.mjs";
 import { formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
-import { DefenseModel } from "../../models/_module.mjs";
 
 const {
   ArrayField,
@@ -9,7 +8,6 @@ const {
   ColorField,
   DocumentIdField,
   DocumentUUIDField,
-  EmbeddedDataField,
   FilePathField,
   HTMLField,
   JSONField,
@@ -407,15 +405,6 @@ export function elderSorceryCreationSchema() {
 }
 
 /**
- * Field for a defense.
- * @param {DataFieldOptions} [options]
- * @returns {EmbeddedDataField}
- */
-export function defenseField(options = {}) {
-  return new EmbeddedDataField(DefenseModel, options);
-}
-
-/**
  * Field for selecting a tradecraft.
  * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
  * @returns {SlugField}
@@ -451,7 +440,7 @@ export function tradecraftsField(options = {}) {
  * @category Terrain
  */
 export function terrainsField(options = {}) {
-  return new ExtendedSetField(new SlugField({ types: ["terrain"] }), {
+  return slugSetField(TERIOCK.CONFIG.terrain.terrains, {
     hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
     label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
     ...options,
@@ -483,7 +472,7 @@ export function terrainSchema() {
  * @returns {ExtendedSetField}
  */
 export function slugSetField(table, options = {}) {
-  return new ExtendedSetField(new SlugField({ choices: table }), options);
+  return new ExtendedSetField(new SlugField({ choices: table, validateChoices: false }), options);
 }
 
 /**
@@ -498,6 +487,7 @@ export function fieldField(options = {}) {
     label: _sloc("TERIOCK.COMMON.Field"),
     nullable: false,
     types: ["field"],
+    validateChoices: false,
     ...options,
   });
 }
@@ -514,6 +504,7 @@ export function classField(options = {}) {
     label: _sloc("TERIOCK.SYSTEMS.Rank.FIELDS.class.label"),
     nullable: false,
     types: ["class"],
+    validateChoices: false,
     ...options,
   });
 }
@@ -566,6 +557,7 @@ export function archetypeField(options = {}) {
     label: _sloc("TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label"),
     nullable: false,
     types: ["archetype"],
+    validateChoices: false,
     ...options,
   });
 }

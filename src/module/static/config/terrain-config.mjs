@@ -1,4 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import { wikiIndexToConfig } from "../../utils/_module.mjs";
 
 /** @category Terrain */
 const terrainConfig = {
@@ -8,8 +9,10 @@ const terrainConfig = {
     override: { label: "EFFECT.CHANGES.TYPES.override" },
     subtract: { label: "EFFECT.CHANGES.TYPES.subtract" },
   },
+  terrains: wikiIndexToConfig("terrain", "TERIOCK.TERMS.Terrains"),
 };
 
 export default terrainConfig;
 
 preLocalizeObject("CONFIG.terrain.modes", { keys: ["label"] });
+preLocalizeObject("CONFIG.terrain.terrains", { key: "label" });
