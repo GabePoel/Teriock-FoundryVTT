@@ -27,8 +27,10 @@ export default class RulebookUpdater extends BaseUpdater {
         hint: "TERIOCK.SHEETS.Journal.rulebook.ruleType.hint",
         label: "TERIOCK.SHEETS.Journal.rulebook.ruleType.label",
         placeholder: this.document.parent?.getFlag("teriock", "ruleType") ?? "rule",
+        suggestions: game.packs.get("teriock.rules").map(r => r.flags?.teriock?.ruleType).filter(Boolean),
       });
     } else if (path === "flags.teriock.ruleIcon") {
+      game.packs.get("teriock.rules")
       context.field = nullStringField({
         hint: "TERIOCK.SHEETS.Journal.rulebook.ruleIcon.hint",
         label: "TERIOCK.SHEETS.Journal.rulebook.ruleIcon.label",
