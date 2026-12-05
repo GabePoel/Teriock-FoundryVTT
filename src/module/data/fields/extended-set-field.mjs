@@ -1,5 +1,4 @@
-import IdentifierField from "./identifier-field/identifier-field.mjs";
-import SlugField from "./slug-field/slug-field.mjs";
+import SuggestionsField from "./suggestions-field/suggestions-field.mjs";
 
 const { SetField } = foundry.data.fields;
 
@@ -10,7 +9,7 @@ export default class ExtendedSetField extends SetField {
   /** @inheritDoc */
   _toInput(config) {
     const element = this.element;
-    if ((config.choices ?? element.choices) || !(element instanceof SlugField || element instanceof IdentifierField)) {
+    if ((config.choices ?? element.choices) || !(element instanceof SuggestionsField)) {
       return super._toInput(config);
     }
     return element._toInput(Object.assign(config, { single: false }));

@@ -1,14 +1,14 @@
 import { validateIdentifier } from "../../data/fields/tools/validators.mjs";
 import { listFormat } from "../../helpers/localization.mjs";
 import { getTypeLabel, isSlug, parseIdentifier, toSlug } from "../../utils/_module.mjs";
-import { AbstractAutocompleteSuggestionsElement, TagSetMixin } from "./abstract/_module.mjs";
+import HTMLSuggestionsTagsElement from "./suggestions-tags-element.mjs";
 
 const { fromUuid } = foundry.utils;
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
- * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-autocomplete-suggestions.mjs";
- * @import { TagSetInputConfig } from "./abstract/tag-set-mixin.mjs";
+ * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-tags-element.mjs";
+ * @import { TagSetInputConfig } from "./suggestions-tags-element.mjs";
  */
 
 /**
@@ -20,7 +20,7 @@ const { fromUuid } = foundry.utils;
  * A custom HTMLElement used to render a set of associated documents referenced by identifier.
  * @category Identifiers
  */
-export default class HTMLIdentifierTagsElement extends TagSetMixin(AbstractAutocompleteSuggestionsElement) {
+export default class HTMLIdentifierTagsElement extends HTMLSuggestionsTagsElement {
   /** @inheritDoc */
   static icons = { ...super.icons, add: "fa-solid fa-magnifying-glass-plus" };
 
@@ -35,7 +35,7 @@ export default class HTMLIdentifierTagsElement extends TagSetMixin(AbstractAutoc
   static tagName = "identifier-tags";
 
   /**
-   * Create a HTMLIdentifierTagsElement using provided configuration data.
+   * @inheritDoc
    * @param {FormInputConfig & IdentifierTagsInputConfig & TagSetInputConfig & AutocompleteSuggestionsInputConfig} config
    * @returns {HTMLIdentifierTagsElement}
    */
@@ -46,7 +46,6 @@ export default class HTMLIdentifierTagsElement extends TagSetMixin(AbstractAutoc
     });
     const tags = super.create(config);
     tags.types = types;
-    this._appendSuggestions(tags, config.options);
     return tags;
   }
 
@@ -73,20 +72,10 @@ export default class HTMLIdentifierTagsElement extends TagSetMixin(AbstractAutoc
   }
 
   /** @inheritDoc */
-  _activateListeners() {
-    super._activateListeners();
-  }
-
-  /** @inheritDoc */
   _formatInput(value) {
     const [type, ...rest] = value.split(":");
     if (!rest.length) { return toSlug(type, { partial: true }); }
     return `${toSlug(type)}:${toSlug(rest.join("-"), { partial: true })}`;
-  }
-
-  /** @inheritDoc */
-  _onClickButton() {
-    this._tryAdd(this._primaryInput.value);
   }
 
   /** @inheritDoc */
@@ -104,11 +93,6 @@ export default class HTMLIdentifierTagsElement extends TagSetMixin(AbstractAutoc
       return;
     }
     ui.notifications.error("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.noIdentifier", { localize: true });
-  }
-
-  /** @inheritDoc */
-  _onSelectSuggestion(identifier) {
-    this._tryAdd(identifier);
   }
 
   /** @inheritDoc */

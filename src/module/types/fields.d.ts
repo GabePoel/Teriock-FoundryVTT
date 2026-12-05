@@ -31,19 +31,16 @@ declare global {
       types?: string[];
     };
 
-    export type _SlugFieldOptions = {
-      generate?: string | null;
+    export type _SuggestionsFieldOptions = {
+      /** Optional suggestions to offer in the input. */
       suggestions?: ChoiceInputConfig["choices"];
+      /** Identifier types to pull registry names from when no explicit suggestions are given. */
       types?: string[];
+      /** Whether values must be one of the field's `choices`. */
       validateChoices?: boolean;
     };
 
-    export type _IdentifierFieldOptions = {
-      /** Optional suggestions to offer in the input. */
-      suggestions?: ChoiceInputConfig["choices"];
-      /** Allowed document type prefixes. */
-      types?: string[];
-    };
+    export type _SlugFieldOptions = _SuggestionsFieldOptions & { generate?: string | null };
 
     /**
      * A single group that will be given the corresponding label in a generated `<select>` element.

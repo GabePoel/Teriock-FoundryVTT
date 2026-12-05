@@ -1,33 +1,22 @@
-import { HTMLIdentifierTagsElement } from "../../../applications/elements/_module.mjs";
-import { prepareSuggestions } from "../tools/suggestions.mjs";
-import { validateIdentifier } from "../tools/validators.mjs";
-
-const { StringField } = foundry.data.fields;
+import { HTMLIdentifierTagsElement } from "../../applications/elements/_module.mjs";
+import SuggestionsField from "./suggestions-field/suggestions-field.mjs";
+import { validateIdentifier } from "./tools/validators.mjs";
 
 /**
- * A special {@link StringField} for an {@link Identifier}.
+ * A special {@link SuggestionsField} for an {@link Identifier}.
  * @category Identifiers
  */
-export default class IdentifierField extends StringField {
+export default class IdentifierField extends SuggestionsField {
   /** @inheritDoc */
   static get _defaults() {
-    return foundry.utils.mergeObject(super._defaults, {
-      blank: true,
-      nullable: true,
-      suggestions: undefined,
-      types: undefined,
-    });
+    return foundry.utils.mergeObject(super._defaults, { blank: true, nullable: true });
   }
 
   /** @inheritDoc */
   _toInput(config) {
-    Object.assign(config, {
-      single: config.single ?? true,
-      suggestions: config.suggestions ?? this.suggestions,
-      typed: true,
-      types: config.types ?? this.types,
-    });
-    config.options ??= prepareSuggestions(config);
+    config.typed = true;
+    const input = super._toInput(config);
+    if (input instanceof HTMLSelectElement) { return input; }
     return HTMLIdentifierTagsElement.create(config);
   }
 

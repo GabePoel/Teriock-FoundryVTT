@@ -1,11 +1,11 @@
 import { createElement, makeIconClass, toSlug } from "../../utils/_module.mjs";
-import { AbstractAutocompleteSuggestionsElement } from "./abstract/_module.mjs";
+import { AbstractTagsElement } from "./abstract/_module.mjs";
 
 const { setInputAttributes } = foundry.applications.fields;
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
- * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-autocomplete-suggestions.mjs";
+ * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-tags-element.mjs";
  */
 
 /**
@@ -17,7 +17,7 @@ const { setInputAttributes } = foundry.applications.fields;
  * A text input for slugs with an optional generate button.
  * @category Identifiers
  */
-export default class HTMLSlugInputElement extends AbstractAutocompleteSuggestionsElement {
+export default class HTMLSlugInputElement extends AbstractTagsElement {
   /** @inheritDoc */
   static tagName = "slug-input";
 

@@ -1,4 +1,4 @@
-import { AbstractTagsElement, TagSetMixin } from "./abstract/_module.mjs";
+import HTMLSuggestionsTagsElement from "./suggestions-tags-element.mjs";
 
 const { fromUuidSync } = foundry.utils;
 
@@ -14,7 +14,7 @@ const { fromUuidSync } = foundry.utils;
 /**
  * A picker for documents referenced by ID. Documents are chosen with a {@link DocumentSelector}.
  */
-export default class HTMLDocumentIdElement extends TagSetMixin(AbstractTagsElement) {
+export default class HTMLDocumentIdElement extends HTMLSuggestionsTagsElement {
   /** @inheritDoc */
   static icons = { ...super.icons, add: "fa-solid fa-file-import" };
 
@@ -29,7 +29,7 @@ export default class HTMLDocumentIdElement extends TagSetMixin(AbstractTagsEleme
   static tagName = "document-id";
 
   /**
-   * Create an HTMLDocumentIdElement using provided configuration data.
+   * @inheritDoc
    * @param {FormInputConfig<string> & DocumentIdInputConfig} config
    * @returns {HTMLDocumentIdElement}
    */
