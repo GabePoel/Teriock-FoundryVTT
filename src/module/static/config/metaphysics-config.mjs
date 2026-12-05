@@ -3,6 +3,7 @@ import { wikiIndexToConfig } from "../../utils/_module.mjs";
 import { thumbnails } from "../display/_module.mjs";
 
 export default {
+  domains: wikiIndexToConfig("domain", "TERIOCK.TERMS.Domains"),
   effectTypes: wikiIndexToConfig("effect", "TERIOCK.TERMS.EffectTypes"),
   elements: {
     celestial: { img: thumbnails.manifest.element.celestial, label: "TERIOCK.TERMS.Elements.celestial", special: true },
@@ -27,6 +28,7 @@ export default {
   },
 };
 
+preLocalizeObject("CONFIG.metaphysics.domains", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.effectTypes", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.elements", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.illusionLevels", { keys: ["label", "short"] });

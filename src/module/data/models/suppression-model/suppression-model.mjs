@@ -18,6 +18,7 @@ export default class SuppressionModel extends BaseDataModel {
     const { attunement, class: rank, effect, equipment, kind } = TERIOCK.CONFIG;
     const kinds = { ...kind.default, ...effect.kind, ...rank.kind, ...equipment.kind, ...attunement.kind };
     return {
+      domains: slugSetField(TERIOCK.CONFIG.metaphysics.domains),
       effectTypes: slugSetField(TERIOCK.CONFIG.metaphysics.effectTypes),
       elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements),
       families: slugSetField(TERIOCK.CONFIG.species.families),
@@ -39,6 +40,7 @@ export default class SuppressionModel extends BaseDataModel {
     return [
       "identifiers",
       "powerSources",
+      "domains",
       "elements",
       "effectTypes",
       "traits",
@@ -57,7 +59,7 @@ export default class SuppressionModel extends BaseDataModel {
   suppresses(child) {
     const system = child.system;
     return this.identifiers.has(child.identifier)
-      || ["effectTypes", "elements", "families", "powerSources", "traits"].some(k =>
+      || ["domains", "effectTypes", "elements", "families", "powerSources", "traits"].some(k =>
         system[k] instanceof Set && !this[k].isDisjointFrom(system[k])
       )
       || this.kinds.has(system.kind)

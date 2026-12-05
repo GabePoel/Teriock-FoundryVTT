@@ -1,5 +1,7 @@
 declare module "./suppression-model.mjs" {
   export default interface SuppressionModel {
+    /** <schema> Domains to suppress */
+    domains: Set<Teriock.Keys.Domain>;
     /** <schema> Effect types to suppress */
     effectTypes: Set<Teriock.Keys.Effect>;
     /** <schema> Elements to suppress */

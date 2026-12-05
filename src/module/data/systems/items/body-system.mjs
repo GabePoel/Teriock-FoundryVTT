@@ -45,7 +45,7 @@ export default class BodySystem
           ...Panel.simplifyTags(this._classificationTags),
           ...Panel.simplifyTags(this._armamentTags),
         ],
-      }]),
+      }, this._metaphysicsBar]),
     };
   }
 

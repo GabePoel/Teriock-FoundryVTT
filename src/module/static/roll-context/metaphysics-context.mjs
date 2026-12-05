@@ -5,6 +5,9 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.metaphysics.elements).forEach(([k, v]) => {
     metaphysicsContext[`element.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.element", { name: v.label });
   });
+  Object.entries(TERIOCK.CONFIG.metaphysics.domains).forEach(([k, v]) => {
+    metaphysicsContext[`domain.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.domain", { name: v.label });
+  });
   Object.entries(TERIOCK.CONFIG.metaphysics.effectTypes).forEach(([k, v]) => {
     metaphysicsContext[`effect.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.effectType", { name: v.label });
   });

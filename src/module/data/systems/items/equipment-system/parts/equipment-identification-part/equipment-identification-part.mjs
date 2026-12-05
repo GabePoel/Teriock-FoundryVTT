@@ -42,6 +42,11 @@ export default function EquipmentIdentificationPart(Base) {
       };
     }
 
+    /** @inheritDoc */
+    get _displayInputsMetaphysics() {
+      return this.parent.isSecret ? [] : super._displayInputsMetaphysics;
+    }
+
     /**
      * Identification tags.
      * @returns {Teriock.Display.DisplayTag[]}
@@ -66,6 +71,11 @@ export default function EquipmentIdentificationPart(Base) {
         }
       }
       return tags;
+    }
+
+    /** @inheritDoc */
+    get _metaphysicsTags() {
+      return this.parent.isSecret ? [] : super._metaphysicsTags;
     }
 
     /** @inheritDoc */

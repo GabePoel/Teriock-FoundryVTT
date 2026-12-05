@@ -109,7 +109,7 @@ export default class RollDataViewer extends DocumentDialog {
 function addRollDataViewerToHeader(application, controls) {
   if (
     !application.window.header || typeof application.document.getRollData !== "function"
-    || !foundry.utils.getProperty(application, "options.teriock.rollData")
+    || !foundry.utils.getProperty(application, "options.teriock.rollData") || application.document.isSecret
   ) { return; }
   controls.push({
     action: "viewRollData",

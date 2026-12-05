@@ -117,6 +117,7 @@ statuses.TERIOCK.STATUSES.Conditions = wikiKeys(index.condition);
 Object.assign(terms.TERIOCK.TERMS, {
   Classes: wikiKeys(index.class),
   Classifications: wikiKeys(index.classification, true),
+  Domains: wikiKeys(index.domain),
   EffectTypes: wikiKeys(index.effect, true),
   Elements: wikiKeys(index.element),
   Families: wikiKeys(index.family, true),

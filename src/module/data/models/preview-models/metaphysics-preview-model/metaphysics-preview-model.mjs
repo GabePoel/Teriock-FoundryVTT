@@ -9,6 +9,10 @@ export default class MetaphysicsPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
+      domain: nullStringField({
+        choices: TERIOCK.CONFIG.metaphysics.domains,
+        label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
+      }),
       effectType: nullStringField({
         choices: TERIOCK.CONFIG.metaphysics.effectTypes,
         label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
@@ -27,14 +31,22 @@ export default class MetaphysicsPreviewModel extends BasePreviewModel {
 
   /** @inheritDoc */
   get _formPathsSelect() {
-    return [...super._formPathsSelect, "filters.effectType", "filters.element", "filters.kind", "filters.powerSource"];
+    return [
+      ...super._formPathsSelect,
+      "filters.domain",
+      "filters.effectType",
+      "filters.element",
+      "filters.kind",
+      "filters.powerSource",
+    ];
   }
 
   /** @inheritDoc */
   *filterDocuments(documents) {
     for (const document of super.filterDocuments(documents)) {
       if (
-        this._checkValueFilter(this.filters.effectType, document?.system?.effectTypes)
+        this._checkValueFilter(this.filters.domain, document?.system?.domains)
+        && this._checkValueFilter(this.filters.effectType, document?.system?.effectTypes)
         && this._checkValueFilter(this.filters.element, document?.system?.elements)
         && this._checkValueFilter(this.filters.kind, document?.system?.kind)
         && this._checkValueFilter(this.filters.powerSource, document?.system?.powerSources)

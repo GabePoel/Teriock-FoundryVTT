@@ -113,6 +113,7 @@ export default {
     core: "ms-book-2",
     creature: "ms-owl",
     curse: "ms-skull-list",
+    domain: "ms-temple-hindu",
     effect: "ms-microbiology",
     element: "ms-triangle-circle",
     environment: "ms-thunderstorm",

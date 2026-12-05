@@ -28,6 +28,7 @@ declare global {
     export type PartOfSpeech = keyof typeof CONFIG.elderSorcery.partsOfSpeech;
 
     // Metaphysics Keys
+    export type Domain = keyof typeof CONFIG.wiki.index.domain;
     export type Effect = keyof typeof CONFIG.wiki.index.effect;
     export type Element = keyof typeof CONFIG.metaphysics.elements;
     export type Source = keyof typeof CONFIG.wiki.index.source;

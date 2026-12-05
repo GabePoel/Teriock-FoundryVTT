@@ -1,4 +1,4 @@
-import { AttackSystemMixin } from "../_module.mjs";
+import { AttackSystemMixin, MetaphysicsSystemMixin } from "../_module.mjs";
 import { listFormat, secondaryFormat } from "../../../../helpers/localization.mjs";
 import { dotJoin, getName, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
@@ -19,6 +19,7 @@ const { fields } = foundry.data;
 export default function ArmamentSystemMixin(Base) {
   /**
    * @mixes AttackSystem
+   * @mixes MetaphysicsSystem
    * @mixin
    * @implements {Teriock.Models.ArmamentSystemData}
    */
@@ -26,6 +27,7 @@ export default function ArmamentSystemMixin(Base) {
     extends mixClasses(
       /** @type {InitializedDataModel<T, Teriock.Models.ArmamentSystemData>} */ (Base),
       AttackSystemMixin,
+      MetaphysicsSystemMixin,
     )
   {
     /** @inheritDoc */

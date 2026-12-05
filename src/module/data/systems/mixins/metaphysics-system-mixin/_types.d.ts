@@ -1,6 +1,8 @@
 declare global {
   namespace Teriock.Models {
     export interface MetaphysicsSystemData {
+      /** <schema> Domains of this */
+      domains: Set<Teriock.Keys.Domain>;
       /**
        * <schema> Tags that describe what type of effect this is
        * ("effect" in the Teriock rules sense, not in the Foundry VTT sense)

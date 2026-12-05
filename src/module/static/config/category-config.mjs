@@ -11,6 +11,7 @@ const categoryConfig = {
   },
   condition: { label: "TYPES.ActiveEffect.condition", suggestions: "registry" },
   damage: { label: "TYPES.JournalEntryPage.damage", suggestions: "registry" },
+  domain: { label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label", suggestions: "CONFIG.metaphysics.domains" },
   drain: { label: "TYPES.JournalEntryPage.drain", suggestions: "registry" },
   effect: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",

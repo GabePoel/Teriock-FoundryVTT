@@ -36,6 +36,7 @@ export default function EquipmentPanelPart(Base) {
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label"),
           wrappers: [...Panel.simplifyTags(this._classificationTags)],
         },
+        this._metaphysicsBar,
         {
           icon: TERIOCK.DISPLAY.icons.manifest.armament.load,
           label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.load"),

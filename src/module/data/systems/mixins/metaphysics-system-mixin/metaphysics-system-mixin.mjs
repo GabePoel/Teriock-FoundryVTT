@@ -18,6 +18,7 @@ export default function MetaphysicsSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
+        domains: slugSetField(TERIOCK.CONFIG.metaphysics.domains),
         effectTypes: slugSetField(TERIOCK.CONFIG.metaphysics.effectTypes),
         elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements),
         illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
@@ -38,6 +39,7 @@ export default function MetaphysicsSystemMixin(Base) {
     get _displayInputsMetaphysics() {
       return [
         "system.powerSources",
+        "system.domains",
         "system.elements",
         "system.effectTypes",
         "system.illusionLevel",
@@ -60,7 +62,7 @@ export default function MetaphysicsSystemMixin(Base) {
      * @returns {string[]}
      */
     get _formPathsMetaphysics() {
-      return ["powerSources", "elements", "effectTypes", "illusionLevel", "transformationLevel"];
+      return ["powerSources", "domains", "elements", "effectTypes", "illusionLevel", "transformationLevel"];
     }
 
     /**
@@ -85,6 +87,12 @@ export default function MetaphysicsSystemMixin(Base) {
           return {
             label: TERIOCK.CONFIG.metaphysics.powerSources[t]?.label,
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",
+          };
+        }),
+        ...Array.from(this.domains).map(t => {
+          return {
+            label: TERIOCK.CONFIG.metaphysics.domains[t]?.label,
+            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
           };
         }),
         ...Array.from(this.elements).map(t => {
@@ -118,6 +126,7 @@ export default function MetaphysicsSystemMixin(Base) {
     async getEffectData(execution, toggle) {
       return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
         system: {
+          domains: this.domains.toObject(),
           effectTypes: this.effectTypes.toObject(),
           elements: this.elements.toObject(),
           illusionLevel: this.illusionLevel,
@@ -132,6 +141,7 @@ export default function MetaphysicsSystemMixin(Base) {
       const data = super.getLocalRollData();
       // Add power sources
       for (const powerSource of this.powerSources) { data[`source.${powerSource}`] = 1; }
+      for (const domain of this.domains) { data[`domain.${domain}`] = 1; }
       // Add elements
       for (const element of this.elements) { data[`element.${element}`] = 1; }
       // Add effect types
