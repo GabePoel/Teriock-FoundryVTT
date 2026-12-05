@@ -1,7 +1,6 @@
 import { ThresholdRoll } from "../../../../../../../dice/rolls/_module.mjs";
 import { prefixObject } from "../../../../../../../utils/_module.mjs";
 import { LocalDocumentField } from "../../../../../../fields/_module.mjs";
-import { initialNumber, initialSchema } from "../../../../../../fields/tools/initializers.mjs";
 import { PiercingModel } from "../../../../../../models/_module.mjs";
 import InitiativeModifierModel from "../../../../../../models/modifier-models/initiative-modifier-model.mjs";
 
@@ -41,14 +40,14 @@ export default function ActorCombatPart(Base) {
       return Object.assign(super.defineSchema(), {
         defense: new fields.SchemaField({
           ac: new fields.NumberField({ initial: null, integer: true, nullable: true }),
-          av: initialSchema({
-            base: initialNumber(),
-            natural: initialNumber(),
-            value: initialNumber(),
-            worn: initialNumber(),
-          }),
+          av: new fields.SchemaField({
+            base: new fields.NumberField({ initial: 0 }),
+            natural: new fields.NumberField({ initial: 0 }),
+            value: new fields.NumberField({ initial: 0 }),
+            worn: new fields.NumberField({ initial: 0 }),
+          }, { persisted: false }),
           bv: new fields.NumberField({ initial: null, integer: true, nullable: true }),
-          cc: initialNumber(TERIOCK.CONFIG.actor.defaults.ac),
+          cc: new fields.NumberField({ initial: TERIOCK.CONFIG.actor.defaults.ac, persisted: false }),
         }),
         initiative: new fields.EmbeddedDataField(InitiativeModifierModel),
         offense: new fields.SchemaField({

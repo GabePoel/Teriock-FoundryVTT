@@ -1,5 +1,4 @@
 import { BaseDataModel } from "../../abstract/_module.mjs";
-import { initialNumber } from "../../fields/tools/initializers.mjs";
 
 const { fields } = foundry.data;
 
@@ -7,7 +6,7 @@ export default class DefenseModel extends BaseDataModel {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      bonus: initialNumber(0),
+      bonus: new fields.NumberField({ initial: 0, persisted: false }),
       raw: new fields.NumberField({ initial: 0, nullable: false, placeholder: _loc("COMMON.None") }),
     });
   }

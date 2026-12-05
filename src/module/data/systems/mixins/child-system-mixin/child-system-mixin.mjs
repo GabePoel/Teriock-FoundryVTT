@@ -2,7 +2,6 @@ import { AutomatableSystemMixin, CommonSystemMixin, HierarchySystemMixin } from 
 import { TeriockChatMessage } from "../../../../documents/_module.mjs";
 import { makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { FormulaField, MultiChangeField } from "../../../fields/_module.mjs";
-import { initialBoolean } from "../../../fields/tools/initializers.mjs";
 import { UsableDataMixin } from "../../../mixins/_module.mjs";
 import { CommonDocumentSettingsModel } from "../../../models/settings-models/_module.mjs";
 
@@ -65,7 +64,7 @@ export default function ChildSystemMixin(Base) {
           ),
           { persisted: false },
         ),
-        forceSuppressed: initialBoolean(),
+        forceSuppressed: new fields.BooleanField({ persisted: false }),
         ignoredSuppressions: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression })),
         kind: new fields.StringField({
           blank: false,

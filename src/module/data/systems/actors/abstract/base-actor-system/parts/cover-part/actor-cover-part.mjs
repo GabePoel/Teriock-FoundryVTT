@@ -1,9 +1,10 @@
 import { FormulaField } from "../../../../../../fields/_module.mjs";
-import { initialNumber } from "../../../../../../fields/tools/initializers.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */
+
+const { fields } = foundry.data;
 
 /**
  * Actor data model that handles cover.
@@ -23,7 +24,7 @@ export default function ActorCoverPart(Base) {
   class ActorCoverPart extends /** @type {InitializedDataModel<T, Teriock.Models.ActorCoverPartData>} */ (Base) {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), { cover: initialNumber() });
+      return Object.assign(super.defineSchema(), { cover: new fields.NumberField({ initial: 0, persisted: false }) });
     }
 
     /** @inheritDoc */

@@ -3,7 +3,6 @@ import { listFormat, secondaryFormat } from "../../../../helpers/localization.mj
 import { dotJoin, getName, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
 import { defenseField, rollableFormulaField, slugSetField } from "../../../fields/tools/builders.mjs";
-import { initialText } from "../../../fields/tools/initializers.mjs";
 import { ArmamentRangeUnitModel, ArmamentReachUnitModel, documentSettingsModels } from "../../../models/_module.mjs";
 
 const { fields } = foundry.data;
@@ -78,7 +77,7 @@ export default function ArmamentSystemMixin(Base) {
               game.teriock.identifiers.getNames("style", { permission: "LIMITED" }),
             ),
         }),
-        styleDescription: initialText(),
+        styleDescription: new fields.HTMLField({ persisted: false }),
         vitals: new fields.BooleanField(),
       });
     }

@@ -1,5 +1,3 @@
-import { initialBoolean, initialNumber, initialSchema } from "../../../../../../fields/tools/initializers.mjs";
-
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */
@@ -26,12 +24,12 @@ export default function ActorScalingPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        presence: initialSchema({
-          max: initialNumber(TERIOCK.CONFIG.actor.defaults.maxPresence),
-          min: initialNumber(),
-          over: initialBoolean(),
-          value: initialNumber(),
-        }),
+        presence: new fields.SchemaField({
+          max: new fields.NumberField({ initial: TERIOCK.CONFIG.actor.defaults.maxPresence }),
+          min: new fields.NumberField({ initial: 0 }),
+          over: new fields.BooleanField(),
+          value: new fields.NumberField({ initial: 0 }),
+        }, { persisted: false }),
         scaling: new fields.SchemaField({
           basis: new fields.StringField({
             blank: false,
@@ -40,11 +38,11 @@ export default function ActorScalingPart(Base) {
             required: true,
           }),
           br: new fields.NumberField({ initial: null, nullable: true }),
-          f: initialNumber(),
+          f: new fields.NumberField({ initial: 0, persisted: false }),
           lvl: new fields.NumberField({ initial: 1, integer: true, min: 1 }),
-          p: initialNumber(),
-          rank: initialNumber(),
-          scale: initialNumber(),
+          p: new fields.NumberField({ initial: 0, persisted: false }),
+          rank: new fields.NumberField({ initial: 0, persisted: false }),
+          scale: new fields.NumberField({ initial: 0, persisted: false }),
         }),
       });
     }

@@ -1,6 +1,5 @@
 import { TeriockItem } from "../../../../../../documents/_module.mjs";
 import { fromIdentifier, getName, makeIcon } from "../../../../../../utils/_module.mjs";
-import { initialText } from "../../../../../fields/tools/initializers.mjs";
 
 const { fields } = foundry.data;
 
@@ -25,11 +24,11 @@ export default function AbilityEquipmentPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         consumeSource: new fields.BooleanField(),
-        consumeSourceText: initialText(),
+        consumeSourceText: new fields.HTMLField({ persisted: false }),
         grantOnly: new fields.BooleanField(),
-        grantOnlyText: initialText(),
+        grantOnlyText: new fields.HTMLField({ persisted: false }),
         grantUse: new fields.BooleanField(),
-        grantUseText: initialText(),
+        grantUseText: new fields.HTMLField({ persisted: false }),
       });
     }
 

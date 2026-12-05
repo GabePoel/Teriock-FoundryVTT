@@ -1,9 +1,10 @@
 import { objectMap } from "../../../../../../../utils/_module.mjs";
-import { initialBar, initialSchema } from "../../../../../../fields/tools/initializers.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */
+
+const { fields } = foundry.data;
 
 /**
  * Actor data model mixin that handles hacks.
@@ -24,7 +25,15 @@ export default function ActorHacksPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        hacks: initialSchema(objectMap(TERIOCK.CONFIG.hack, conf => initialBar({ max: conf.max }))),
+        hacks: new fields.SchemaField(
+          objectMap(TERIOCK.CONFIG.hack, conf =>
+            new fields.SchemaField({
+              max: new fields.NumberField({ initial: conf.max }),
+              min: new fields.NumberField({ initial: 0 }),
+              value: new fields.NumberField({ initial: 0 }),
+            })),
+          { persisted: false },
+        ),
       });
     }
 

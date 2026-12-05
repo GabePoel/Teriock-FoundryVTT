@@ -1,5 +1,4 @@
 import { makeIcon } from "../../../../../../utils/_module.mjs";
-import { initialBoolean } from "../../../../../fields/tools/initializers.mjs";
 
 const { fields } = foundry.data;
 
@@ -26,9 +25,9 @@ export default function EquipmentSuppressionPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        dampened: initialBoolean(),
-        destroyed: initialBoolean(),
-        shattered: initialBoolean(),
+        dampened: new fields.BooleanField({ persisted: false }),
+        destroyed: new fields.BooleanField({ persisted: false }),
+        shattered: new fields.BooleanField({ persisted: false }),
         stashed: new fields.BooleanField({ initial: false }),
       });
     }

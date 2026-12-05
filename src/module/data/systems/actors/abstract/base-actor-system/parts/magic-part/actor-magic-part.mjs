@@ -1,7 +1,6 @@
 import { safeInf } from "../../../../../../../utils/_module.mjs";
 import { ElderSorceryWordsField } from "../../../../../../fields/_module.mjs";
 import { elderSorceryCreationSchema } from "../../../../../../fields/tools/builders.mjs";
-import { initialBoolean, initialNumber } from "../../../../../../fields/tools/initializers.mjs";
 import { ElderSorceryWordsModel } from "../../../../../../models/_module.mjs";
 
 /**
@@ -39,16 +38,16 @@ export default function ActorMagicPart(Base) {
             min: 0,
             required: true,
           }),
-          min: initialNumber(),
-          over: initialBoolean(),
-          value: initialNumber(),
+          min: new fields.NumberField({ initial: 0, persisted: false }),
+          over: new fields.BooleanField({ persisted: false }),
+          value: new fields.NumberField({ initial: 0, persisted: false }),
         }),
         elderSorceryCreation: new fields.SchemaField(elderSorceryCreationSchema()),
         rotators: new fields.SchemaField({
           max: new fields.ExtendedNumberField({ initial: 0, integer: true, min: 0, required: true }),
-          min: initialNumber(),
-          over: initialBoolean(),
-          value: initialNumber(),
+          min: new fields.NumberField({ initial: 0, persisted: false }),
+          over: new fields.BooleanField({ persisted: false }),
+          value: new fields.NumberField({ initial: 0, persisted: false }),
         }),
         words: new ElderSorceryWordsField(),
       });

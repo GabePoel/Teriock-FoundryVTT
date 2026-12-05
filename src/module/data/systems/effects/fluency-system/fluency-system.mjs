@@ -1,10 +1,11 @@
 import { selectDocument } from "../../../../applications/dialogs/_module.mjs";
 import { dotJoin, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { fieldField, tradecraftField } from "../../../fields/tools/builders.mjs";
-import { initialText } from "../../../fields/tools/initializers.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
 import { CompetenceDisplaySystemMixin, RevealableSystemMixin, WikiSystemMixin } from "../../mixins/_module.mjs";
 import { CleanedEffectSystem } from "../abstract/_module.mjs";
+
+const { fields } = foundry.data;
 
 /**
  * Fluency-specific effect data model.
@@ -59,7 +60,7 @@ export default class FluencySystem
     return Object.assign(super.defineSchema(), {
       field: fieldField({ required: true }),
       tradecraft: tradecraftField({ required: true }),
-      tradecraftDescription: initialText({ label: "TERIOCK.COMMON.Tradecraft" }),
+      tradecraftDescription: new fields.HTMLField({ label: "TERIOCK.COMMON.Tradecraft", persisted: false }),
     });
   }
 

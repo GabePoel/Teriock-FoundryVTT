@@ -1,6 +1,5 @@
 import { getEnsureNoChildrenOperations, makeIcon, mergeMetadata } from "../../../../../../utils/_module.mjs";
 import { equipmentTypeField } from "../../../../../fields/tools/builders.mjs";
-import { initialBoolean } from "../../../../../fields/tools/initializers.mjs";
 
 const { fields } = foundry.data;
 
@@ -38,11 +37,11 @@ export default function EquipmentWieldingPart(Base) {
             placeholder: "1",
             required: true,
           }),
-          enabled: initialBoolean(),
+          enabled: new fields.BooleanField({ persisted: false }),
           type: equipmentTypeField(),
         }),
         equipped: new fields.BooleanField({ initial: false }),
-        glued: initialBoolean(),
+        glued: new fields.BooleanField({ persisted: false }),
         minStr: new fields.NumberField({
           initial: -3,
           integer: true,

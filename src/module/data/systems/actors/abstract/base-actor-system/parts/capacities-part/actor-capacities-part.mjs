@@ -1,5 +1,4 @@
 import { UnitField } from "../../../../../../fields/_module.mjs";
-import { initialNumber, initialString } from "../../../../../../fields/tools/initializers.mjs";
 import { ActorWeightUnitModel } from "../../../../../../models/_module.mjs";
 
 /**
@@ -33,24 +32,24 @@ export default function ActorCapacitiesPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         carryingCapacity: new fields.SchemaField({
-          factor: initialNumber(),
-          heavy: initialNumber(),
-          light: initialNumber(),
-          max: initialNumber(),
+          factor: new fields.NumberField({ initial: 0 }),
+          heavy: new fields.NumberField({ initial: 0 }),
+          light: new fields.NumberField({ initial: 0 }),
+          max: new fields.NumberField({ initial: 0 }),
         }, { persisted: false }),
-        encumbranceLevel: initialNumber(),
+        encumbranceLevel: new fields.NumberField({ initial: 0, persisted: false }),
         size: new fields.SchemaField({
-          label: initialString(),
-          length: initialNumber(),
-          reach: initialNumber(),
+          label: new fields.StringField({ initial: "", persisted: false }),
+          length: new fields.NumberField({ initial: 0, persisted: false }),
+          reach: new fields.NumberField({ initial: 0, persisted: false }),
           value: new fields.NumberField({ initial: 3, max: 30, min: 0.25, nullable: false, placeholder: "3" }),
         }),
         weight: new fields.SchemaField({
-          carried: initialNumber(),
-          equipment: initialNumber(),
-          money: initialNumber(),
+          carried: new fields.NumberField({ initial: 0, persisted: false }),
+          equipment: new fields.NumberField({ initial: 0, persisted: false }),
+          money: new fields.NumberField({ initial: 0, persisted: false }),
           self: new UnitField(ActorWeightUnitModel),
-          value: initialNumber(),
+          value: new fields.NumberField({ initial: 0, persisted: false }),
         }),
       });
     }

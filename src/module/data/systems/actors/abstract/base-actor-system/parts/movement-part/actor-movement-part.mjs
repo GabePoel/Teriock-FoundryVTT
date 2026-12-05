@@ -1,7 +1,6 @@
 import { objectMap } from "../../../../../../../utils/_module.mjs";
 import { MultiChangeField } from "../../../../../../fields/_module.mjs";
 import { terrainsField } from "../../../../../../fields/tools/builders.mjs";
-import { initialBoolean } from "../../../../../../fields/tools/initializers.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
@@ -32,7 +31,7 @@ export default function ActorMovementPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        difficultTerrain: initialBoolean(),
+        difficultTerrain: new fields.BooleanField({ persisted: false }),
         movementSpeed: new fields.NumberField({ initial: null, nullable: true, units: "TERIOCK.LENGTH.ft.symbol" }),
         speedAdjustments: new MultiChangeField(
           objectMap(TERIOCK.CONFIG.actor.movement, e => speedField(e.initial, e.label)),

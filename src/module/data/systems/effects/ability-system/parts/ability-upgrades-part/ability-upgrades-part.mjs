@@ -1,5 +1,4 @@
 import { attributeField, competenceField } from "../../../../../fields/tools/builders.mjs";
-import { initialText } from "../../../../../fields/tools/initializers.mjs";
 
 const { fields } = foundry.data;
 
@@ -28,12 +27,12 @@ export default function AbilityUpgradesPart(Base) {
         upgrades: new fields.SchemaField({
           competence: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: true }),
-            text: initialText(),
+            text: new fields.HTMLField({ persisted: false }),
             value: competenceField({ initial: 1 }),
           }),
           score: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: false }),
-            text: initialText(),
+            text: new fields.HTMLField({ persisted: false }),
             value: new fields.NumberField({ initial: 0, max: 5, min: -3, nullable: false }),
           }),
         }),
