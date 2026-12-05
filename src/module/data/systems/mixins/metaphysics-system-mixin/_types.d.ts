@@ -12,6 +12,8 @@ declare global {
       elements: Set<Teriock.Keys.Element>;
       /** <schema> Level of illusion this causes */
       illusionLevel: Teriock.Keys.IllusionLevel;
+      /** <schema> Level of insanity this causes */
+      insanityLevel: Teriock.Keys.InsanityLevel;
       /** <schema> Power sources that must be available in order for this to work */
       powerSources: Set<Teriock.Keys.Source>;
       /** <schema> Level of transformation this causes */

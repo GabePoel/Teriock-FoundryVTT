@@ -19,6 +19,12 @@ export default {
     2: { label: "TERIOCK.EFFECTS.IllusionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.IllusionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
+  insanityLevels: {
+    0: { label: "COMMON.None", short: "COMMON.None" },
+    1: { label: "TERIOCK.EFFECTS.InsanityLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
+    2: { label: "TERIOCK.EFFECTS.InsanityLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
+    3: { label: "TERIOCK.EFFECTS.InsanityLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
+  },
   powerSources: wikiIndexToConfig("source", "TERIOCK.TERMS.PowerSources"),
   transformationLevels: {
     0: { label: "COMMON.None", short: "COMMON.None" },
@@ -32,5 +38,6 @@ preLocalizeObject("CONFIG.metaphysics.domains", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.effectTypes", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.elements", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.illusionLevels", { keys: ["label", "short"] });
+preLocalizeObject("CONFIG.metaphysics.insanityLevels", { keys: ["label", "short"] });
 preLocalizeObject("CONFIG.metaphysics.powerSources", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.transformationLevels", { keys: ["label", "short"] });

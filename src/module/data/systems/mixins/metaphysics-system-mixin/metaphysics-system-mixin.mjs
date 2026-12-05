@@ -22,6 +22,7 @@ export default function MetaphysicsSystemMixin(Base) {
         effectTypes: slugSetField(TERIOCK.CONFIG.metaphysics.effectTypes),
         elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements),
         illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
+        insanityLevel: levelField(TERIOCK.CONFIG.metaphysics.insanityLevels),
         powerSources: slugSetField(TERIOCK.CONFIG.metaphysics.powerSources),
         transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
       });
@@ -43,6 +44,7 @@ export default function MetaphysicsSystemMixin(Base) {
         "system.elements",
         "system.effectTypes",
         "system.illusionLevel",
+        "system.insanityLevel",
         "system.transformationLevel",
       ].map(path => ({ group: "metaphysics", path }));
     }
@@ -62,7 +64,15 @@ export default function MetaphysicsSystemMixin(Base) {
      * @returns {string[]}
      */
     get _formPathsMetaphysics() {
-      return ["powerSources", "domains", "elements", "effectTypes", "illusionLevel", "transformationLevel"];
+      return [
+        "powerSources",
+        "domains",
+        "elements",
+        "effectTypes",
+        "illusionLevel",
+        "insanityLevel",
+        "transformationLevel",
+      ];
     }
 
     /**
@@ -113,6 +123,12 @@ export default function MetaphysicsSystemMixin(Base) {
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.illusionLevel.label",
           }]
           : []),
+        ...(this.insanityLevel
+          ? [{
+            label: TERIOCK.CONFIG.metaphysics.insanityLevels[this.insanityLevel].label,
+            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.insanityLevel.label",
+          }]
+          : []),
         ...(this.transformationLevel
           ? [{
             label: TERIOCK.CONFIG.metaphysics.transformationLevels[this.transformationLevel].label,
@@ -130,6 +146,7 @@ export default function MetaphysicsSystemMixin(Base) {
           effectTypes: this.effectTypes.toObject(),
           elements: this.elements.toObject(),
           illusionLevel: this.illusionLevel,
+          insanityLevel: this.insanityLevel,
           powerSources: this.powerSources.toObject(),
           transformationLevel: this.transformationLevel,
         },
@@ -147,6 +164,7 @@ export default function MetaphysicsSystemMixin(Base) {
       // Add effect types
       for (const effectType of this.effectTypes) { data[`effect.${effectType}`] = 1; }
       data.illusion = this.illusionLevel;
+      data.insanity = this.insanityLevel;
       data.transformation = this.transformationLevel;
       return data;
     }
