@@ -1,6 +1,7 @@
+import { TeriockTextEditor } from "../../applications/ux/_module.mjs";
 import { PanelDataMixin } from "../../data/mixins/_module.mjs";
 import { Panel } from "../../data/pseudo-documents/_module.mjs";
-import { mixClasses } from "../../utils/_module.mjs";
+import { getIcon, makeIconClass, mixClasses } from "../../utils/_module.mjs";
 import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
 const { TableResult } = foundry.documents;
@@ -19,6 +20,22 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
   get documentIdentifier() {
     if (this.type !== "document") { return null; }
     return this.getFlag("teriock", "documentIdentifier") || null;
+  }
+
+  /** @inheritDoc */
+  documentToAnchor() {
+    if (this.type === "text" || !this.documentUuid) { return null; }
+    const { collection, embedded, id, type } = foundry.utils.parseUuid(this.documentUuid) ?? {};
+    if (!(collection instanceof foundry.documents.collections.CompendiumCollection) || !embedded?.length) {
+      return super.documentToAnchor();
+    }
+    return TeriockTextEditor.createAnchor({
+      attrs: { draggable: "true" },
+      classes: ["content-link"],
+      dataset: { id, link: "", pack: collection.collection, type, uuid: this.documentUuid },
+      icon: makeIconClass(getIcon(this.documentIdentifier), "inline"),
+      name: this.name || _loc("COMMON.Unknown"),
+    });
   }
 
   /**
@@ -87,10 +104,19 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
     return parts;
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @version 370
+   */
   prepareBaseData() {
-    super.prepareBaseData();
     this.prepareIdentifiersData();
+    if (this.type === "text") { this.documentUuid &&= null; }
+    else if (this.type === "document" && game._documentsReady) {
+      const resultDocument = fromUuidSync(this.documentUuid, { strict: false });
+      const identifiers = game.teriock.identifiers;
+      this.name ||= resultDocument?.name || identifiers.getName(this.documentIdentifier) || "";
+      this.img ??= resultDocument?.img ?? identifiers.getImg(this.documentIdentifier) ?? null;
+    }
   }
 
   /**
