@@ -1,9 +1,9 @@
-import { objectMap, safeInf } from "../../../../../../../utils/_module.mjs";
-import { MultiChangeField } from "../../../../../../fields/_module.mjs";
+import { objectMap } from "../../../../../../../utils/_module.mjs";
+import { MultiChangeField, UnitField } from "../../../../../../fields/_module.mjs";
 import { levelField } from "../../../../../../fields/tools/builders.mjs";
+import { UnlimitedLengthUnitModel } from "../../../../../../models/_module.mjs";
 
 /**
- * @import { ExtendedNumberField } from "@common/data/fields.mjs";
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */
 
@@ -54,9 +54,17 @@ export default function ActorSensesPart(Base) {
           transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
         }),
         senses: new MultiChangeField({
-          ...objectMap(TERIOCK.CONFIG.actor.senses, c => senseField(0, c.label), { filter: c => !c?.hidden }),
+          ...objectMap(TERIOCK.CONFIG.actor.senses, c => senseField(c.label), { filter: c => !c?.hidden }),
         }),
       });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      for (const [k, v] of Object.entries(source.senses ?? {})) {
+        if (v === null) { source.senses[k] = { unit: "unlimited" }; }
+      }
+      return super.migrateData(source, options);
     }
 
     /** @inheritDoc */
@@ -66,7 +74,7 @@ export default function ActorSensesPart(Base) {
         "detection.hiding": this.detection.hiding ?? this.attributes.snk.passive,
         "detection.perceiving": this.detection.perceiving ?? this.attributes.per.passive,
       });
-      for (const [k, v] of Object.entries(this.senses)) { rollData[`sense.${k}`] = safeInf(v); }
+      for (const [k, v] of Object.entries(this.senses)) { rollData[`sense.${k}`] = v.rollValue; }
       return rollData;
     }
 
@@ -102,18 +110,12 @@ export default function ActorSensesPart(Base) {
 }
 
 /**
- * Creates a number field for a specific sense.
- * @param {number} initial
+ * Creates a unit field for a specific sense.
  * @param {string} label
- * @returns {ExtendedNumberField}
+ * @returns {UnitField}
  */
-function senseField(initial, label) {
-  return new fields.ExtendedNumberField({
-    initial,
-    integer: true,
+function senseField(label) {
+  return new UnitField(UnlimitedLengthUnitModel, {
     label: _loc("TERIOCK.SYSTEMS.BaseActor.FIELDS.senses.subLabel", { name: _loc(label) }),
-    min: 0,
-    required: true,
-    units: "TERIOCK.LENGTH.ft.symbol",
   });
 }

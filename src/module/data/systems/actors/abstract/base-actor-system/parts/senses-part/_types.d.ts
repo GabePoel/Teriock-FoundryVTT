@@ -1,3 +1,5 @@
+import { UnlimitedLengthUnitModel } from "../../../../../../models/_module.mjs";
+
 declare global {
   namespace Teriock.Models {
     export interface ActorSensesPartData {
@@ -15,29 +17,29 @@ declare global {
       /** <schema> Senses */
       senses: {
         /** <schema> Blind fighting */
-        blind: number;
+        blind: UnlimitedLengthUnitModel;
         /** <schema> Dark vision */
-        dark: number;
+        dark: UnlimitedLengthUnitModel;
         /** <schema> Ethereal vision */
-        ethereal: number;
+        ethereal: UnlimitedLengthUnitModel;
         /** <schema> Advanced hearing */
-        hearing: number;
+        hearing: UnlimitedLengthUnitModel;
         /** <schema> See illusion */
-        illusion: number;
+        illusion: UnlimitedLengthUnitModel;
         /** <schema> See invisible */
-        invisible: number;
+        invisible: UnlimitedLengthUnitModel;
         /** <schema> Night vision */
-        night: number;
+        night: UnlimitedLengthUnitModel;
         /** <schema> Advanced sight */
-        sight: number;
+        sight: UnlimitedLengthUnitModel;
         /** <schema> Advanced smell */
-        smell: number;
+        smell: UnlimitedLengthUnitModel;
         /** <schema> Spectral (ethereal lighting) */
-        spectral: number;
+        spectral: UnlimitedLengthUnitModel;
         /** <schema> See transformation */
-        transformation: number;
+        transformation: UnlimitedLengthUnitModel;
         /** <schema> True sight */
-        truth: number;
+        truth: UnlimitedLengthUnitModel;
       };
     }
   }

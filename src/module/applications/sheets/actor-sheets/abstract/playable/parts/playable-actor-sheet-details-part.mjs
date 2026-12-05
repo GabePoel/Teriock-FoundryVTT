@@ -39,11 +39,8 @@ export default function PlayableActorSheetDetailsPart(Base) {
       context = await super._preparePartContext(partId, context, options);
       if (partId !== "details") { return context; }
       context.senses = {};
-      for (const key of Object.keys(TERIOCK.CONFIG.actor.senses)) {
-        context.senses[key] = {
-          source: toRangeHTML(this.document.system._source.senses[key]),
-          value: toRangeHTML(this.document.system.senses[key]),
-        };
+      for (const [key, sense] of Object.entries(this.document.system.senses)) {
+        context.senses[key] = { source: sense.clone().tag, value: sense.tag };
       }
       context.sizeDetails = {
         reach: toRangeHTML(this.document.system.size.reach),

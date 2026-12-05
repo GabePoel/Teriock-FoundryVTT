@@ -82,8 +82,9 @@ export default function ActorTokenPart(Base) {
       let maxRange = 0;
       let sightRange = 0;
       let visionMode = "basic";
-      for (const [k, v] of Object.entries(this.senses)) {
+      for (const [k, sense] of Object.entries(this.senses)) {
         const config = TERIOCK.CONFIG.actor.senses[k];
+        const v = sense.value;
         if (config?.visionMode && v > maxRange) {
           maxRange = v;
           visionMode = config.visionMode;

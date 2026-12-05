@@ -124,25 +124,8 @@ export default class BaseUnitModel extends BaseDataModel {
     const unitType = this.unitType;
     if (unitType === "zero") { return 0; }
     if (unitType === "infinite") { return Infinity; }
-    const value = this.metadata.formula ? this.#evaluateFormula(rollData) : this.#evaluateNumber();
-    return value.toNearest(TERIOCK.CONST.UNIT_PRECISION);
-  }
-
-  /**
-   * Derive the value of the formula.
-   * @param {object} [rollData]
-   * @returns {number}
-   */
-  #evaluateFormula(rollData = {}) {
-    return BaseRoll.minValue(this.formula, rollData);
-  }
-
-  /**
-   * Derive the value of the number.
-   * @returns {number}
-   */
-  #evaluateNumber() {
-    return (this.raw ?? 0) * this.conversion;
+    const value = this.metadata.formula ? BaseRoll.minValue(this.raw || "0", rollData) : (this.raw ?? 0);
+    return value.toNearest(TERIOCK.CONST.UNIT_PRECISION) * this.conversion;
   }
 
   /**
@@ -183,7 +166,7 @@ export default class BaseUnitModel extends BaseDataModel {
     if (unitType === "zero") { return "0"; }
     if (unitType === "infinite") { return TERIOCK.CONST.INF.toString(); }
 
-    if (!this.metadata.formula) { return String(this.#evaluateNumber()); }
+    if (!this.metadata.formula) { return String((this.raw ?? 0) * this.conversion); }
     const formula = this.raw || "0";
     const conversion = this.conversion;
     if (conversion === 1) { return formula; }
