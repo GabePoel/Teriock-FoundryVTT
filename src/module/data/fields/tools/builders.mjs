@@ -1,6 +1,6 @@
 import { ChangeValueField, ExtendedSetField, FormulaField, IdentifierField, SlugField } from "../_module.mjs";
 import { _sloc } from "../../../helpers/localization.mjs";
-import { formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
+import { changeTypeChoices, formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
 
 const {
   ArrayField,
@@ -66,11 +66,8 @@ function getClassChoices() {
  * @returns {StringField}
  */
 function changeTypeField(types = null) {
-  const allowed = types
-    ? Object.fromEntries(Object.entries(ActiveEffect.CHANGE_TYPES).filter(([k]) => types.includes(k)))
-    : ActiveEffect.CHANGE_TYPES;
   return new StringField({
-    choices: objectMap(allowed, t => t.label, { localize: true }),
+    choices: changeTypeChoices(types),
     initial: types && !types.includes("add") ? types[0] : "add",
     label: "EFFECT.FIELDS.changes.element.type.label",
     required: true,

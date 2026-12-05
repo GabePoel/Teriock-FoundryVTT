@@ -1,4 +1,4 @@
-import { formatDynamicSelectOptions, mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
+import { changeTypeChoices, formatDynamicSelectOptions, mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
 import { ChangeValueField } from "../../../fields/_module.mjs";
 import { qualifierField } from "../../../fields/tools/builders.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -23,11 +23,7 @@ export default class ChildChangeAutomation extends BaseAutomation {
     const initialKey = Object.keys(paths).find(k => paths[k].initial);
     const initialChangeType = paths[initialKey].types?.[0] ?? "override";
     return Object.assign(super.defineSchema(), {
-      changeType: new fields.StringField({
-        choices: objectMap(ActiveEffect.CHANGE_TYPES, t => t.label, { localize: true }),
-        initial: initialChangeType,
-        required: true,
-      }),
+      changeType: new fields.StringField({ choices: changeTypeChoices(), initial: initialChangeType, required: true }),
       key: new fields.StringField({ choices: TERIOCK.CONFIG.change.child.paths, initial: initialKey, required: true }),
       phase: new fields.StringField({ blank: false, initial: TERIOCK.CONFIG.change.defaultPhase, required: true }),
       priority: new fields.NumberField(),
@@ -41,17 +37,9 @@ export default class ChildChangeAutomation extends BaseAutomation {
     });
   }
 
-  /** @returns {Record<string, string>} */
+  /** @returns {Record<string, FormSelectOption>} */
   get _changeTypeChoices() {
-    const types = TERIOCK.CONFIG.change.child.paths[this.key]?.types;
-    if (types) {
-      return Object.fromEntries(
-        Object.entries(ActiveEffect.CHANGE_TYPES).filter(([k, _v]) => types.includes(k)).map((
-          [_k, v],
-        ) => [_k, _loc(v.label)]).sort((a, b) => a[1].localeCompare(b[1], game.i18n.lang)),
-      );
-    }
-    return objectMap(ActiveEffect.CHANGE_TYPES, t => t.label, { localize: true });
+    return changeTypeChoices(TERIOCK.CONFIG.change.child.paths[this.key]?.types);
   }
 
   /** @returns {number} */

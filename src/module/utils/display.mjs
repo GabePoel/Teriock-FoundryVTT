@@ -1,3 +1,6 @@
+import { _sloc } from "../helpers/localization.mjs";
+import { objectMap } from "./object.mjs";
+
 /**
  * @import { ApplicationRenderOptions } from "@client/applications/_types.mjs";
  * @import { ApplicationV2 } from "@client/applications/api/_module.mjs";
@@ -65,6 +68,25 @@ export function formatDynamicSelectOptions(choices = {}, options = {}) {
     }
   }
   return options.none ? teriock.helpers.localization.choicesWithNone(out) : out;
+}
+
+/**
+ * Grouped change type choices.
+ * @param {Teriock.Changes.Type[]} [types] - Restricts the choices to this subset of change types.
+ * @returns {Record<string, FormSelectOption>}
+ */
+export function changeTypeChoices(types) {
+  const config = TERIOCK.CONFIG.change.types;
+  const allowed = types ? Object.fromEntries(types.map(t => [t, config[t]])) : config;
+  return formatDynamicSelectOptions(
+    objectMap(TERIOCK.CONFIG.change.typeGroups, (label, group) => ({
+      choices: objectMap(allowed, t => t.label, {
+        localize: true,
+        filter: t => t.group === group,
+      }),
+      label: _sloc(label),
+    })),
+  );
 }
 
 /**

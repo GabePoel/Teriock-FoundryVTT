@@ -1,4 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import { changeTypeChoices } from "../../utils/_module.mjs";
 import commandConfig from "./command-config.mjs";
 
 /**
@@ -191,8 +192,17 @@ const render = (context) => {
     const { value } = context.change;
     context.change.value = [foundry.data.validators.isJSON(value) ? JSON.parse(value) : value].flat().filter(Boolean);
   }
+  context.changeTypes = changeTypeChoices();
   context.fields = { ...context.fields, value: field };
   return foundry.applications.handlebars.renderTemplate("templates/sheets/active-effect/change.hbs", context);
+};
+
+// no sort
+const typeGroups = {
+  arithmetic: "TERIOCK.CHANGES.TypeGroup.arithmetic",
+  replacement: "TERIOCK.CHANGES.TypeGroup.replacement",
+  formula: "TERIOCK.CHANGES.TypeGroup.formula",
+  harm: "TERIOCK.CHANGES.TypeGroup.harm",
 };
 
 const harmTypesField = () =>
@@ -204,6 +214,7 @@ const types = {
     simpleTypes.map(
       type => [type, {
         defaultPriority: CONST.ACTIVE_EFFECT_CHANGE_TYPES[type],
+        group: booleanTypes.includes(type) ? "replacement" : "arithmetic",
         label: `EFFECT.CHANGES.TYPES.${type}`,
         render,
         value: () => new teriock.data.fields.FormulaField(),
@@ -213,25 +224,34 @@ const types = {
   /** @category Boosting */
   boost: {
     defaultPriority: 60,
-    label: "TERIOCK.EFFECTS.Changes.boost",
+    group: "formula",
+    label: "TERIOCK.CHANGES.Type.boost",
     render,
     value: () => new teriock.data.fields.FormulaField(),
   },
   multiply: {
     defaultPriority: CONST.ACTIVE_EFFECT_CHANGE_TYPES.multiply,
+    group: "arithmetic",
     label: "EFFECT.CHANGES.TYPES.multiply",
     render,
     value: () => new teriock.data.fields.FormulaField({ deterministic: true }),
   },
   substitute: {
     defaultPriority: 70,
-    label: "TERIOCK.EFFECTS.Changes.substitute",
+    group: "formula",
+    label: "TERIOCK.CHANGES.Type.substitute",
     render,
     value: () => new teriock.data.fields.FormulaField({ placeholder: "@base" }),
   },
-  typeAdd: { defaultPriority: 15, label: "TERIOCK.EFFECTS.Changes.typeAdd", render, value: harmTypesField },
-  typeRemove: { defaultPriority: 15, label: "TERIOCK.EFFECTS.Changes.typeRemove", render, value: harmTypesField },
-  typeSet: { defaultPriority: 45, label: "TERIOCK.EFFECTS.Changes.typeSet", render, value: harmTypesField },
+  typeAdd: { defaultPriority: 15, group: "harm", label: "TERIOCK.CHANGES.Type.typeAdd", render, value: harmTypesField },
+  typeRemove: {
+    defaultPriority: 15,
+    group: "harm",
+    label: "TERIOCK.CHANGES.Type.typeRemove",
+    render,
+    value: harmTypesField,
+  },
+  typeSet: { defaultPriority: 45, group: "harm", label: "TERIOCK.CHANGES.Type.typeSet", render, value: harmTypesField },
 };
 
 const parentTargets = { Actor: "DOCUMENT.Actor", Item: "DOCUMENT.Item" };
@@ -242,10 +262,11 @@ const defaultPhase = Object.entries(phase).find(([_k, v]) => v.default)[0];
 
 const tokenPhase = "initial";
 
-export default { child, defaultPhase, parent, phase, tokenPhase, types };
+export default { child, defaultPhase, parent, phase, tokenPhase, typeGroups, types };
 
 preLocalizeObject("CONFIG.change.child.groups");
 preLocalizeObject("CONFIG.change.child.paths", { key: "label", sort: true });
 preLocalizeObject("CONFIG.change.parent.target");
 preLocalizeObject("CONFIG.change.phase", { keys: ["hint", "label"] });
+preLocalizeObject("CONFIG.change.typeGroups");
 preLocalizeObject("CONFIG.change.types", { keys: ["label"] });
