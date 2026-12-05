@@ -416,7 +416,7 @@ export default function ArmamentSystemMixin(Base) {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.twoHanded, "contextMenu"),
         label: _loc("TERIOCK.SYSTEMS.Equipment.USAGE.twoHanded"),
-        onClick: this.use.bind(this, { twoHanded: true }),
+        onClick: this.execute.bind(this, { twoHanded: true }),
         visible: this.parent.isOwner && this.hasTwoHandedAttack,
       }];
       return [...entries, ...super.getEmbedContextMenuEntries(doc)];

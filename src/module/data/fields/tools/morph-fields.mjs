@@ -1,4 +1,4 @@
-import { LocalDocumentField, TernaryField } from "../_module.mjs";
+import { ExtendedSetField, LocalDocumentField, TernaryField } from "../_module.mjs";
 import { CompetenceModel } from "../../models/_module.mjs";
 
 const { fields } = foundry.data;
@@ -50,24 +50,31 @@ export function actorMorphFields() {
  */
 export function automationMorphFields() {
   return Object.assign(speciesMorphFields(), {
-    attributes: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.attribute }), {
+    attributes: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.attribute }), {
+      columns: 3,
       hint: "TERIOCK.SCHEMA.Morph.attributes.hint",
+      inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.attributes.label",
-      initial: () =>
-        Object.keys(TERIOCK.CONFIG.attribute).filter(k => TERIOCK.CONFIG.attribute[k].morphReset.initial),
+      initial: () => Object.keys(TERIOCK.CONFIG.attribute).filter(k => TERIOCK.CONFIG.attribute[k].morphReset.initial),
     }),
-    override: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.override }), {
+    override: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.override }), {
+      columns: 2,
       hint: "TERIOCK.SCHEMA.Morph.override.hint",
+      inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.override.label",
       initial: () => Object.keys(TERIOCK.CONFIG.morph.override).filter(k => TERIOCK.CONFIG.morph.override[k].initial),
     }),
-    resets: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.stat }), {
+    resets: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.stat }), {
+      columns: 4,
       hint: "TERIOCK.SCHEMA.Morph.resets.hint",
+      inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.resets.label",
       initial: () => Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.stat[k].morphReset.initial),
     }),
-    suppress: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.suppress }), {
+    suppress: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.suppress }), {
+      columns: 4,
       hint: "TERIOCK.SCHEMA.Morph.suppress.hint",
+      inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.suppress.label",
       initial: () => Object.keys(TERIOCK.CONFIG.morph.suppress).filter(k => TERIOCK.CONFIG.morph.suppress[k].initial),
     }),

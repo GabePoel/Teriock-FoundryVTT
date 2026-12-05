@@ -89,7 +89,7 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
       group: "usage",
       icon: makeIcon(this.executionIcon, "contextMenu"),
       label: this.executionLabel,
-      onClick: this.use.bind(this),
+      onClick: this.execute.bind(this),
       visible: this.parent.isOwner,
     }]);
   }

@@ -14,7 +14,6 @@ const config = {
     size: { phase: "setup", priority: 5 },
     token: { phase: "initial", priority: 5 },
   },
-  multiCheckboxPaths: ["attributes", "override", "resets", "suppress"],
   override: {
     art: { initial: true, label: "TERIOCK.SCHEMA.Morph.override.choices.art" },
     size: { initial: true, label: "TERIOCK.SCHEMA.Morph.override.choices.size" },

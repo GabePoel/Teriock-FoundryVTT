@@ -48,23 +48,13 @@ export default class DependeeSheet extends ApplicableEffectSheet {
       if (this.document.actor) { morphPaths.push("primary"); }
     }
     return Object.assign(await super._prepareContext(options), {
-      morph: morphPaths.map(p => {
-        const entry = {
-          field: this.document.system.schema.getField(`morph.${p}`),
-          localize: true,
-          model: this.document.system,
-          placeholder: p === "primary" ? undefined : this.document.system.morph[p],
-          value: this.document.system._source.morph[p],
-        };
-        if (TERIOCK.CONFIG.morph.multiCheckboxPaths.includes(p)) {
-          entry.input = (field, ic) => {
-            ic.choices = field.element.choices;
-            foundry.data.fields.StringField._prepareChoiceConfig(ic);
-            return foundry.applications.elements.HTMLMultiCheckboxElement.create(ic);
-          };
-        }
-        return entry;
-      }),
+      morph: morphPaths.map(p => ({
+        field: this.document.system.schema.getField(`morph.${p}`),
+        localize: true,
+        model: this.document.system,
+        placeholder: p === "primary" ? undefined : this.document.system.morph[p],
+        value: this.document.system._source.morph[p],
+      })),
     });
   }
 }

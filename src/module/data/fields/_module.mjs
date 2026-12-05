@@ -1,6 +1,6 @@
 export { default as ChangeValueField } from "./change-value-field.mjs";
 export { default as ElderSorceryWordsField } from "./elder-sorcery-words-field.mjs";
-export { default as ExtendedSetField } from "./extended-set-field.mjs";
+export { default as ExtendedSetField } from "./extended-set-field/extended-set-field.mjs";
 export { default as FormulaField } from "./formula-field/formula-field.mjs";
 export { default as IdentifierField } from "./identifier-field.mjs";
 export { default as LocalDocumentField } from "./local-document-field/local-document-field.mjs";

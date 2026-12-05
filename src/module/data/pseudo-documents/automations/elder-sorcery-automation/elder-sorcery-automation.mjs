@@ -26,13 +26,16 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
     return Object.assign(super.defineSchema(), {
       elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements, {
         initial: Object.keys(TERIOCK.CONFIG.metaphysics.elements),
+        inputType: "checkboxes",
       }),
       globalIdentifiers: new ExtendedSetField(new IdentifierField({ types: ["table"] })),
       globalUuids: new fields.SetField(new fields.DocumentUUIDField({ type: "JournalEntryPage" })),
       maxOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
       minOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
       parts: slugSetField(TERIOCK.CONFIG.elderSorcery.partsOfSpeech, {
+        columns: 4,
         initial: Object.keys(TERIOCK.CONFIG.elderSorcery.partsOfSpeech),
+        inputType: "checkboxes",
       }),
       words: new ElderSorceryWordsField(),
     });
@@ -61,7 +64,6 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
   /** @inheritDoc */
   _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
     if (path === "words") { groupConfig.stacked = true; }
-    if (["elements", "parts"].includes(path)) { inputConfig.type = "checkboxes"; }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);
   }
 

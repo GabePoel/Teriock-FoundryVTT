@@ -3,6 +3,13 @@ import { ChoiceInputConfig } from "@common/data/_types.mjs";
 
 declare global {
   namespace Teriock.Fields {
+    export type _ExtendedSetFieldOptions = {
+      /** Number of columns for checkbox inputs */
+      columns?: number;
+      /** Multi-select input type */
+      inputType?: "autocomplete" | "checkboxes" | "multi-select";
+    };
+
     export type _FormulaFieldOptions = {
       /** Is this formula deterministic? */
       deterministic?: boolean;

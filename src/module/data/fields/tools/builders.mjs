@@ -468,7 +468,7 @@ export function terrainSchema() {
 /**
  * Field for selecting identifiers from a config table.
  * @param {Record<Slug, { label: string }>} table
- * @param {ArrayFieldOptions} [options]
+ * @param {ArrayFieldOptions & Teriock.Fields._ExtendedSetFieldOptions} [options]
  * @returns {ExtendedSetField}
  */
 export function slugSetField(table, options = {}) {
