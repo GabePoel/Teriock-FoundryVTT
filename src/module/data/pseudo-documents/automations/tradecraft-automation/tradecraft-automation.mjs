@@ -78,7 +78,7 @@ export default class TradecraftAutomation
       multi: this.multi,
     }, {
       nullable: !this.multi,
-      title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: _loc("TYPES.JournalEntryPage.tradecraft") }),
+      title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: _loc("TERIOCK.COMMON.Tradecraft") }),
     });
     if (documents === false) { return false; }
     return (documents ?? []).map(d => d.system.slug);

@@ -1,4 +1,4 @@
-import { selectDocument } from "../../../../applications/dialogs/_module.mjs";
+import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { dotJoin, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { fieldField, tradecraftField } from "../../../fields/tools/builders.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
@@ -66,10 +66,14 @@ export default class FluencySystem
 
   /** @inheritDoc */
   static async importDocument(createOptions = {}) {
-    const tc = await selectDocument("tradecraft", {
+    const selected = await DocumentSelector.selectFromConfig({
       globalIdentifiers: Object.keys(TERIOCK.CONFIG.tradecraft.tradecrafts).map(t => `tradecraft:${t}`),
-      globalTypes: [],
+    }, {
+      openable: true,
+      resolve: true,
+      title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: _loc("TERIOCK.COMMON.Tradecraft") }),
     });
+    const tc = selected?.[0];
     if (!tc) { return null; }
     return {
       img: tc.img,

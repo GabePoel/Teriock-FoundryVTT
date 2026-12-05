@@ -1,4 +1,4 @@
-import { fromIdentifier, getName } from "../../../utils/_module.mjs";
+import { fromIdentifier, getName, pathSorterFactory } from "../../../utils/_module.mjs";
 import BasePageSheet from "./base-page-sheet.mjs";
 
 export default class ClassSheet extends BasePageSheet {
@@ -21,7 +21,7 @@ export default class ClassSheet extends BasePageSheet {
     }
     const ranks = (await Promise.all(Array.from(this.document.system.ranks).map(r => fromIdentifier(r)))).filter(
       Boolean,
-    );
+    ).sort(pathSorterFactory("system.number"));
     if (ranks.length) {
       context.rankPanels = await Promise.all(ranks.map(async r => {
         const panel = await r?.toPanel();

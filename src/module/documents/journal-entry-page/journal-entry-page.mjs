@@ -43,6 +43,15 @@ export default class TeriockJournalEntryPage
     return super.getIdentifierType(doc);
   }
 
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.type === "tradecraft") {
+      source.type = "rule";
+      foundry.utils.setProperty(source, "flags.teriock.ruleType", "tradecraft");
+    }
+    return super.migrateData(source, options);
+  }
+
   /**
    * Whether to temporarily override the `hiddenSubpage` flag.
    * @type {boolean}

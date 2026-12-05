@@ -39,15 +39,7 @@ import {
   SpeciesSystem,
 } from "./items/_module.mjs";
 import { BaseMessageSystem, InteractiveSystem, SharedSystem, TriggeredSystem } from "./messages/_module.mjs";
-import {
-  ClassSystem,
-  DamageSystem,
-  DrainSystem,
-  RuleSystem,
-  StyleSystem,
-  TableSystem,
-  TradecraftSystem,
-} from "./pages/_module.mjs";
+import { ClassSystem, DamageSystem, DrainSystem, RuleSystem, StyleSystem, TableSystem } from "./pages/_module.mjs";
 
 declare global {
   export interface ActiveEffectSystemMap {
@@ -119,7 +111,6 @@ declare global {
     rule: RuleSystem;
     style: StyleSystem;
     table: TableSystem;
-    tradecraft: TradecraftSystem;
   }
 
   export type ActiveEffectType = TypeMapKey<ActiveEffectSystemMap>;
