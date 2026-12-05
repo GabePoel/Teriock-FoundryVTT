@@ -1,5 +1,5 @@
 import { HTMLSlugInputElement, HTMLSlugTagsElement } from "../../../applications/elements/_module.mjs";
-import SuggestionsField from "../suggestions-field/suggestions-field.mjs";
+import SuggestionField from "../suggestion-field/suggestion-field.mjs";
 import { validateSlug } from "../tools/validators.mjs";
 
 /**
@@ -7,10 +7,16 @@ import { validateSlug } from "../tools/validators.mjs";
  */
 
 /**
- * A special {@link SuggestionsField} for a {@link Slug}.
+ * A special {@link SuggestionField} for a {@link Slug}.
  * @category Identifiers
  */
-export default class SlugField extends SuggestionsField {
+export default class SlugField extends SuggestionField {
+  /** @inheritDoc */
+  static inputElementClass = HTMLSlugInputElement;
+
+  /** @inheritDoc */
+  static tagsElementClass = HTMLSlugTagsElement;
+
   /** @inheritDoc */
   static get _defaults() {
     return foundry.utils.mergeObject(super._defaults, { blank: true, generate: null, nullable: true });
@@ -22,9 +28,7 @@ export default class SlugField extends SuggestionsField {
    */
   _toInput(config) {
     config.generate ??= this.generate;
-    const input = super._toInput(config);
-    if (input instanceof HTMLSelectElement) { return input; }
-    return config.single ? HTMLSlugInputElement.create(config) : HTMLSlugTagsElement.create(config);
+    return super._toInput(config);
   }
 
   /** @inheritDoc */

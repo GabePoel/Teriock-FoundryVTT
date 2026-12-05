@@ -1,7 +1,7 @@
 import { createElement } from "../../../utils/_module.mjs";
 
-const { AbstractFormInputElement, HTMLStringTagsElement } = foundry.applications.elements;
-const { Autocomplete, TextEditor } = foundry.applications.ux;
+const { AbstractFormInputElement } = foundry.applications.elements;
+const { Autocomplete } = foundry.applications.ux;
 
 /**
  * @import { AutocompleteEntry } from "@client/applications/ux/_types.mjs";
@@ -14,11 +14,10 @@ const { Autocomplete, TextEditor } = foundry.applications.ux;
  */
 
 /**
- * Abstract form element which displays tags above a text input. The text input offers an Autocomplete menu of
- * suggestions declared as `<option>` children. The big idea is this allows for "choices"-like set of options without
- * strictly requiring them.
+ * Abstract form element with a text input that offers an Autocomplete menu of suggestions declared as `<option>`
+ * children. The big idea is this allows for "choices"-like set of options without strictly requiring them.
  */
-export default class AbstractTagsElement extends AbstractFormInputElement {
+export default class AbstractSuggestionElement extends AbstractFormInputElement {
   /**
    * Standardize text for matching.
    * @param {string} text
@@ -27,12 +26,6 @@ export default class AbstractTagsElement extends AbstractFormInputElement {
   static #normalize(text) {
     return text.trim().stripDiacritics().toLocaleLowerCase(game.i18n.lang);
   }
-
-  /** @see {HTMLStringTagsElement.icons} */
-  static icons = { remove: "fa-solid fa-xmark" };
-
-  /** @see {HTMLStringTagsElement.labels} */
-  static labels = { remove: "ELEMENTS.TAGS.Remove" };
 
   /**
    * Append suggestion `<option>` children to an element.
@@ -43,20 +36,6 @@ export default class AbstractTagsElement extends AbstractFormInputElement {
     for (const { label, value } of options) {
       element.append(createElement("option", { textContent: label, value }));
     }
-  }
-
-  /**
-   * Create an HTML element fragment for a single tag.
-   * @param {string} key
-   * @param {string} label
-   * @param {boolean} [editable=true]
-   * @returns {HTMLDivElement}
-   */
-  static renderTag(key, label, editable = true) {
-    const truncated = TextEditor.truncateText(label, { maxLength: 32 });
-    const tag = HTMLStringTagsElement.renderTag.call(this, key, truncated, editable);
-    tag.querySelector("span").dataset.tooltipText = key;
-    return tag;
   }
 
   /**
@@ -93,7 +72,7 @@ export default class AbstractTagsElement extends AbstractFormInputElement {
    */
   #refreshSuggestions() {
     if (!this.editable) { return this._dismissSuggestions(); }
-    const query = AbstractTagsElement.#normalize(this._primaryInput.value);
+    const query = AbstractSuggestionElement.#normalize(this._primaryInput.value);
     const entries = this.#suggestions.filter(s =>
       s.search.includes(query) && this._isSuggestionAvailable(s.identifier)
     );
@@ -102,12 +81,6 @@ export default class AbstractTagsElement extends AbstractFormInputElement {
       this.#autocomplete.activate(this._primaryInput, entries, { position: { width } });
     } else { this._dismissSuggestions(); }
   }
-
-  /**
-   * The list of tags.
-   * @type {HTMLDivElement|null}
-   */
-  _tags = null;
 
   /** @inheritDoc */
   _activateListeners() {
@@ -133,11 +106,10 @@ export default class AbstractTagsElement extends AbstractFormInputElement {
 
   /** @inheritDoc */
   _buildElements() {
-    this._tags = createElement("div", { className: "tags input-element-tags" });
     this._primaryInput = createElement("input", { placeholder: this.getAttribute("placeholder") ?? "", type: "text" });
     const group = createElement("div", { className: "input-group" });
     group.append(this._primaryInput);
-    return [this._tags, group];
+    return [group];
   }
 
   /** @inheritDoc */
@@ -200,7 +172,7 @@ export default class AbstractTagsElement extends AbstractFormInputElement {
       hint: o.value === o.textContent ? undefined : o.value,
       identifier: o.value,
       label: o.textContent,
-      search: AbstractTagsElement.#normalize(`${o.textContent} ${o.value}`),
+      search: AbstractSuggestionElement.#normalize(`${o.textContent} ${o.value}`),
     }));
     super.connectedCallback();
   }

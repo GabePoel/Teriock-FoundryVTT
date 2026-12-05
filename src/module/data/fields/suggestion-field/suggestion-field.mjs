@@ -1,15 +1,28 @@
-import { HTMLSuggestionsTagsElement } from "../../../applications/elements/_module.mjs";
+import { HTMLSuggestionInputElement, HTMLSuggestionTagsElement } from "../../../applications/elements/_module.mjs";
 
 const { StringField } = foundry.data.fields;
 
 /**
  * @import { FormInputConfig, StringFieldInputConfig, StringFieldOptions } from "@common/data/_types.mjs";
+ * @import { AbstractSuggestionElement } from "../../../applications/elements/_module.mjs";
  */
 
 /**
  * A {@link StringField} whose input offers suggestions without requiring them.
  */
-export default class SuggestionsField extends StringField {
+export default class SuggestionField extends StringField {
+  /**
+   * Element for a single value whose suggestions have no labels.
+   * @type {typeof AbstractSuggestionElement}
+   */
+  static inputElementClass = HTMLSuggestionInputElement;
+
+  /**
+   * Element for multiple values or suggestions with labels.
+   * @type {typeof AbstractSuggestionElement}
+   */
+  static tagsElementClass = HTMLSuggestionTagsElement;
+
   /** @inheritDoc */
   static get _defaults() {
     return foundry.utils.mergeObject(super._defaults, {
@@ -59,7 +72,9 @@ export default class SuggestionsField extends StringField {
     config.single ??= true;
     config.suggestions ??= this.suggestions;
     config.types ??= this.types;
-    SuggestionsField._prepareSuggestionConfig(config);
-    return HTMLSuggestionsTagsElement.create(config);
+    SuggestionField._prepareSuggestionConfig(config);
+    const { inputElementClass, tagsElementClass } = this.constructor;
+    const labeled = config.options?.some(o => o.label !== o.value);
+    return (config.single && !labeled ? inputElementClass : tagsElementClass).create(config);
   }
 }

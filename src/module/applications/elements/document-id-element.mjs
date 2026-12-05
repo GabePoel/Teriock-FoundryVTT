@@ -1,4 +1,4 @@
-import HTMLSuggestionsTagsElement from "./suggestions-tags-element.mjs";
+import HTMLSuggestionTagsElement from "./suggestion-tags-element.mjs";
 
 const { fromUuidSync } = foundry.utils;
 
@@ -14,7 +14,7 @@ const { fromUuidSync } = foundry.utils;
 /**
  * A picker for documents referenced by ID. Documents are chosen with a {@link DocumentSelector}.
  */
-export default class HTMLDocumentIdElement extends HTMLSuggestionsTagsElement {
+export default class HTMLDocumentIdElement extends HTMLSuggestionTagsElement {
   /** @inheritDoc */
   static icons = { ...super.icons, add: "fa-solid fa-file-import" };
 

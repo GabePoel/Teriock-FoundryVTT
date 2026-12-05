@@ -1,14 +1,14 @@
 import { validateIdentifier } from "../../data/fields/tools/validators.mjs";
 import { listFormat } from "../../helpers/localization.mjs";
 import { getTypeLabel, isSlug, parseIdentifier, toSlug } from "../../utils/_module.mjs";
-import HTMLSuggestionsTagsElement from "./suggestions-tags-element.mjs";
+import HTMLSuggestionTagsElement from "./suggestion-tags-element.mjs";
 
 const { fromUuid } = foundry.utils;
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
- * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-tags-element.mjs";
- * @import { TagSetInputConfig } from "./suggestions-tags-element.mjs";
+ * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-suggestion-element.mjs";
+ * @import { TagSetInputConfig } from "./suggestion-tags-element.mjs";
  */
 
 /**
@@ -20,7 +20,7 @@ const { fromUuid } = foundry.utils;
  * A custom HTMLElement used to render a set of associated documents referenced by identifier.
  * @category Identifiers
  */
-export default class HTMLIdentifierTagsElement extends HTMLSuggestionsTagsElement {
+export default class HTMLIdentifierTagsElement extends HTMLSuggestionTagsElement {
   /** @inheritDoc */
   static icons = { ...super.icons, add: "fa-solid fa-magnifying-glass-plus" };
 

@@ -1,5 +1,4 @@
-import { SlugField } from "../../../data/fields/_module.mjs";
-import { nullStringField } from "../../../data/fields/tools/builders.mjs";
+import { SlugField, SuggestionField } from "../../../data/fields/_module.mjs";
 import { makeIconClass } from "../../../utils/_module.mjs";
 import BaseUpdater from "./base-updater.mjs";
 
@@ -30,12 +29,12 @@ export default class RulebookUpdater extends BaseUpdater {
         suggestions: game.packs.get("teriock.rules").map(r => r.flags?.teriock?.ruleType).filter(Boolean),
       });
     } else if (path === "flags.teriock.ruleIcon") {
-      game.packs.get("teriock.rules")
-      context.field = nullStringField({
+      context.field = new SuggestionField({
         hint: "TERIOCK.SHEETS.Journal.rulebook.ruleIcon.hint",
         label: "TERIOCK.SHEETS.Journal.rulebook.ruleIcon.label",
         placeholder: this.document.parent?.getFlag("teriock", "ruleIcon")
           ?? TERIOCK.DISPLAY.icons.manifest.document.core,
+        suggestions: game.packs.get("teriock.rules").map(r => r.flags?.teriock?.ruleIcon).filter(Boolean),
       });
     } else if (path === "flags.teriock.hiddenSubpage") {
       context.field = new BooleanField({

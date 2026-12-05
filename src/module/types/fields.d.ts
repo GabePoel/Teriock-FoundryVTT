@@ -31,7 +31,7 @@ declare global {
       types?: string[];
     };
 
-    export type _SuggestionsFieldOptions = {
+    export type _SuggestionFieldOptions = {
       /** Optional suggestions to offer in the input. */
       suggestions?: ChoiceInputConfig["choices"];
       /** Identifier types to pull registry names from when no explicit suggestions are given. */
@@ -40,7 +40,7 @@ declare global {
       validateChoices?: boolean;
     };
 
-    export type _SlugFieldOptions = _SuggestionsFieldOptions & { generate?: string | null };
+    export type _SlugFieldOptions = _SuggestionFieldOptions & { generate?: string | null };
 
     /**
      * A single group that will be given the corresponding label in a generated `<select>` element.

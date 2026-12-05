@@ -1,11 +1,9 @@
 import { createElement, makeIconClass, toSlug } from "../../utils/_module.mjs";
-import { AbstractTagsElement } from "./abstract/_module.mjs";
-
-const { setInputAttributes } = foundry.applications.fields;
+import HTMLSuggestionInputElement from "./suggestion-input-element.mjs";
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
- * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-tags-element.mjs";
+ * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-suggestion-element.mjs";
  */
 
 /**
@@ -17,7 +15,7 @@ const { setInputAttributes } = foundry.applications.fields;
  * A text input for slugs with an optional generate button.
  * @category Identifiers
  */
-export default class HTMLSlugInputElement extends AbstractTagsElement {
+export default class HTMLSlugInputElement extends HTMLSuggestionInputElement {
   /** @inheritDoc */
   static tagName = "slug-input";
 
@@ -27,11 +25,8 @@ export default class HTMLSlugInputElement extends AbstractTagsElement {
    * @returns {HTMLSlugInputElement}
    */
   static create(config) {
-    const el = document.createElement(this.tagName);
+    const el = super.create(config);
     if (config.generate) { el.setAttribute("generate", config.generate); }
-    if (config.value != null) { el.setAttribute("value", String(config.value)); }
-    setInputAttributes(el, config);
-    this._appendSuggestions(el, config.options);
     return el;
   }
 
@@ -52,16 +47,6 @@ export default class HTMLSlugInputElement extends AbstractTagsElement {
   }
 
   /**
-   * Label the current identifier with its suggestion's name.
-   */
-  #refreshTag() {
-    if (!this._tags) { return; }
-    const value = this._getValue();
-    const label = this._getSuggestionLabel(value);
-    this._tags.replaceChildren(...label ? [this.constructor.renderTag(value, label, false)] : []);
-  }
-
-  /**
    * The slug applied when the generate button is clicked.
    * @returns {Slug|null}
    */
@@ -73,18 +58,11 @@ export default class HTMLSlugInputElement extends AbstractTagsElement {
   _activateListeners() {
     super._activateListeners();
     this.#generateButton?.addEventListener("click", this.#onGenerate.bind(this));
-    this._primaryInput.addEventListener("change", event => {
-      event.stopPropagation();
-      this._primaryInput.value = toSlug(this._primaryInput.value);
-      this.dispatchEvent(new Event("change", { bubbles: true, cancelable: true }));
-    });
-    this.addEventListener("change", this.#refreshTag.bind(this), { signal: this.abortSignal });
   }
 
   /** @inheritDoc */
   _buildElements() {
-    const [tags, group] = super._buildElements();
-    this._applyInputAttributes(this._primaryInput);
+    const [group] = super._buildElements();
     if (this.generate) {
       this.#generateButton = createElement("button", {
         ariaLabel: _loc("TERIOCK.ELEMENTS.SLUG_INPUT.generate"),
@@ -94,7 +72,7 @@ export default class HTMLSlugInputElement extends AbstractTagsElement {
       });
       group.append(this.#generateButton);
     }
-    return [tags, group];
+    return [group];
   }
 
   /** @inheritDoc */
@@ -105,20 +83,5 @@ export default class HTMLSlugInputElement extends AbstractTagsElement {
   /** @inheritDoc */
   _getValue() {
     return toSlug(this._primaryInput?.value ?? "") || null;
-  }
-
-  /** @inheritDoc */
-  _refresh() {
-    if (!this._primaryInput) { return; }
-    const initial = this.getAttribute("value");
-    if (initial != null) { this._primaryInput.value = initial; }
-    this.removeAttribute("value");
-    this.#refreshTag();
-  }
-
-  /** @inheritDoc */
-  _setValue(value) {
-    if (this._primaryInput) { this._primaryInput.value = value ?? ""; }
-    this.#refreshTag();
   }
 }

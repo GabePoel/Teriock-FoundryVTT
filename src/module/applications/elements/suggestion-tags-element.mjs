@@ -1,13 +1,14 @@
 import { createElement } from "../../utils/_module.mjs";
-import { AbstractTagsElement } from "./abstract/_module.mjs";
+import { AbstractSuggestionElement } from "./abstract/_module.mjs";
 
+const { HTMLStringTagsElement } = foundry.applications.elements;
 const { setInputAttributes } = foundry.applications.fields;
 const { TextEditor } = foundry.applications.ux;
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
  * @import { HTMLDocumentTagsElement } from "@client/applications/elements/_module.mjs";
- * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-tags-element.mjs";
+ * @import { AutocompleteSuggestionsInputConfig } from "./abstract/abstract-suggestion-element.mjs";
  */
 
 /**
@@ -19,20 +20,20 @@ const { TextEditor } = foundry.applications.ux;
  * A form element whose value is a set of removable tags like `HTMLStringTagsElement` or `HTMLDocumentTagsElement`.
  * Based on {@link HTMLDocumentTagsElement}.
  */
-export default class HTMLSuggestionsTagsElement extends AbstractTagsElement {
-  /** @inheritDoc */
-  static icons = { ...super.icons, add: "fa-solid fa-plus" };
+export default class HTMLSuggestionTagsElement extends AbstractSuggestionElement {
+  /** @see {HTMLStringTagsElement.icons} */
+  static icons = { add: "fa-solid fa-plus", remove: "fa-solid fa-xmark" };
+
+  /** @see {HTMLStringTagsElement.labels} */
+  static labels = { add: "ELEMENTS.TAGS.Add", remove: "ELEMENTS.TAGS.Remove" };
 
   /** @inheritDoc */
-  static labels = { ...super.labels, add: "ELEMENTS.TAGS.Add" };
-
-  /** @inheritDoc */
-  static tagName = "suggestions-tags";
+  static tagName = "suggestion-tags";
 
   /**
    * Create an element using provided configuration data.
    * @param {FormInputConfig & TagSetInputConfig & AutocompleteSuggestionsInputConfig} config
-   * @returns {HTMLSuggestionsTagsElement}
+   * @returns {HTMLSuggestionTagsElement}
    */
   static create(config) {
     const el = document.createElement(this.tagName);
@@ -42,6 +43,20 @@ export default class HTMLSuggestionsTagsElement extends AbstractTagsElement {
     setInputAttributes(el, config);
     this._appendSuggestions(el, config.options);
     return el;
+  }
+
+  /**
+   * Create an HTML element fragment for a single tag.
+   * @param {string} key
+   * @param {string} label
+   * @param {boolean} [editable=true]
+   * @returns {HTMLDivElement}
+   */
+  static renderTag(key, label, editable = true) {
+    const truncated = TextEditor.truncateText(label, { maxLength: 32 });
+    const tag = HTMLStringTagsElement.renderTag.call(this, key, truncated, editable);
+    tag.querySelector("span").dataset.tooltipText = key;
+    return tag;
   }
 
   /**
@@ -106,6 +121,12 @@ export default class HTMLSuggestionsTagsElement extends AbstractTagsElement {
   }
 
   /**
+   * The list of tags.
+   * @type {HTMLDivElement|null}
+   */
+  _tags = null;
+
+  /**
    * @inheritDoc
    * @type {Record<string, string>}
    */
@@ -137,7 +158,8 @@ export default class HTMLSuggestionsTagsElement extends AbstractTagsElement {
 
   /** @inheritDoc */
   _buildElements() {
-    const [tags, group] = super._buildElements();
+    const [group] = super._buildElements();
+    this._tags = createElement("div", { className: "tags input-element-tags" });
     const { icons, labels } = this.constructor;
     this.#button = createElement("button", {
       ariaLabel: _loc(labels.add),
@@ -146,7 +168,7 @@ export default class HTMLSuggestionsTagsElement extends AbstractTagsElement {
       type: "button",
     });
     group.append(this.#button);
-    return [tags, group];
+    return [this._tags, group];
   }
 
   /** @inheritDoc */
@@ -198,7 +220,7 @@ export default class HTMLSuggestionsTagsElement extends AbstractTagsElement {
    */
   _resolveTag(key) {
     key = key.trim();
-    if (!key) { throw new Error(_loc("TERIOCK.ELEMENTS.SUGGESTIONS_TAGS.errorBlank")); }
+    if (!key) { throw new Error(_loc("TERIOCK.ELEMENTS.SUGGESTION_TAGS.errorBlank")); }
     return [key, this._getSuggestionLabel(key) ?? key];
   }
 
