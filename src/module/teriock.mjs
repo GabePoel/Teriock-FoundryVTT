@@ -229,6 +229,7 @@ foundry.helpers.Hooks.once("init", function() {
   CONFIG.Folder.documentClass = documents.TeriockFolder;
 
   // Item
+  CONFIG.Item.collection = documents.collections.TeriockItems;
   CONFIG.Item.compendiumIndexFields = hierarchyCompendiumIndexFields;
   CONFIG.Item.defaultType = "power";
   CONFIG.Item.documentClass = documents.TeriockItem;

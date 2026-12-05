@@ -530,7 +530,13 @@ export default function BaseDocumentMixin(Base) {
         TERIOCK.CONST.EMBED_TYPES.find(t =>
           config.values.includes(t) || (t === "path" && typeof config.path === "string")
         ) ?? this._defaultEmbedType;
-      return super.toEmbed(config, options);
+      const embed = await super.toEmbed(config, options);
+      if (embed && config.tables === false) {
+        for (const table of embed.querySelectorAll("table")) {
+          (table.closest(".teriock-panel-table") ?? table).remove();
+        }
+      }
+      return embed;
     }
   }
 

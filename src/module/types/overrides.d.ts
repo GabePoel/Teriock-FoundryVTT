@@ -23,7 +23,7 @@ import {
   TeriockScene,
   TeriockUser,
 } from "../documents/_module.mjs";
-import { TeriockActors, TeriockUsers } from "../documents/collections/_module.mjs";
+import { TeriockActors, TeriockItems, TeriockUsers } from "../documents/collections/_module.mjs";
 import { TeriockManager } from "../helpers/_module.mjs";
 import { TeriockTooltipManager } from "../helpers/interaction/_module.mjs";
 
@@ -70,7 +70,7 @@ declare global {
     actors: TeriockActors;
     canvas: Canvas & { lighting: TeriockLightingLayer, tokens: TeriockTokenLayer };
     folders: WorldCollection<TeriockFolder> & Folders;
-    items: WorldCollection<TeriockItem> & Items;
+    items: TeriockItems;
     journal: WorldCollection<TeriockJournalEntry> & Journal;
     macros: WorldCollection<TeriockMacro> & Macros;
     messages: WorldCollection<TeriockChatMessage> & ChatMessages;

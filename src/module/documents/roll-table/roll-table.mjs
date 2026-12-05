@@ -82,14 +82,14 @@ export default class TeriockRollTable extends mixClasses(RollTable, BaseDocument
   async getPanelParts() {
     const results = [...this.results].sort(pathSorterFactory("range"));
     return Object.assign(await super.getPanelParts(), {
-      associations: results.length
+      associations: results.length && results.length <= 20
         ? [{
           cards: results.map(r => ({
             badge: TeriockRollTable.formatResultRange(r.range),
             id: r._id,
             img: r.img,
             makeTooltip: true,
-            name: r.name,
+            name: r.name || _loc("TERIOCK.COMMON.Unnamed"),
             type: r.documentName,
             uuid: r.uuid,
           })),
