@@ -38,6 +38,9 @@ pages:
     name: Abbreviations
     system:
       img: icons/sundries/documents/document-official-capital.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Abbreviations
       slug: abbreviations
     text:
       content: >-
@@ -103,6 +106,9 @@ pages:
     sort: 5000
     system:
       img: icons/sundries/documents/document-official-capital.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Alternate Rules
       slug: alternate-rules
     text:
       content: >-
@@ -116,6 +122,9 @@ pages:
     sort: 1000
     system:
       img: systems/teriock/src/assets/thumbnails/core/abilities.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Abilities
       slug: abilities
     text:
       content: >-
@@ -156,6 +165,9 @@ pages:
     sort: 8000
     system:
       img: systems/teriock/src/assets/thumbnails/core/armor-class.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Armor Class
       slug: armor-class
     text:
       content: >-
@@ -177,6 +189,9 @@ pages:
     sort: 9000
     system:
       img: systems/teriock/src/assets/thumbnails/core/attributes.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Attributes
       slug: attributes
     text:
       content: >-
@@ -238,8 +253,8 @@ pages:
         Speed}</td><td>@Identifier[ability:ghostlike]{Ghostlike}</td><td>@Identifier[ability:dragon-sight]{Dragon
         Sight}, @Identifier[ability:supernatural-perception]{Supernatural Perception}
         </td></tr></tbody></table><h2>Attributes and Feat Saves</h2><p>@Identifier[interaction:feat]{Feat saves} always
-        have an attribute associated with them. You add the value of that attribute when making the [[/roll d20]] roll
-        for that save. In addition, some abilities grant @Identifier[core:proficiency-bonus]{proficiency} or
+        have an attribute associated with them. You add the value of that attribute when making the [[/roll d20]]{d20}
+        roll for that save. In addition, some abilities grant @Identifier[core:proficiency-bonus]{proficiency} or
         @Identifier[core:fluency-bonus]{fluency} to the save as
         well.</p><table><tbody><tr><th></th><th>INT</th><th>STR</th><th>MOV</th><th>SNK</th><th>PER
         </th></tr><tr><td>@Identifier[core:proficiency-bonus]{Proficiency}</td><td>@Identifier[ability:flame-disciplines]{Flame
@@ -263,6 +278,9 @@ pages:
     sort: 9969
     system:
       img: systems/teriock/src/assets/thumbnails/core/carrying-capacity.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Carrying Capacity
       slug: carrying-capacity
     text:
       content: >-
@@ -348,6 +366,9 @@ pages:
     sort: 13000
     system:
       img: icons/sundries/documents/document-official-capital.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Battle Rating
       slug: battle-rating
     text:
       content: >-
@@ -364,13 +385,16 @@ pages:
     sort: 11000
     system:
       img: systems/teriock/src/assets/thumbnails/core/base-damage.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Base Damage
       slug: base-damage
     text:
       content: >-
         <p>Every @Identifier[property:weapon]{weapon} has a <b>base damage</b> it deals. This is represented by some die
-        ([[/roll d4]], [[/roll d6]], [[/roll d8]], etc.). Assuming nothing else modifies the damage dealt, if a creature
-        hits another with a @Identifier[ability:basic-attack]{Basic Attack}, it's player rolls this <b>damage die</b>
-        and the target takes that much damage.</p>
+        ([[/roll d4]]{1d4}, [[/roll d6]]{1d6}, [[/roll d8]]{1d8}, etc.). Assuming nothing else modifies the damage
+        dealt, if a creature hits another with a @Identifier[ability:basic-attack]{Basic Attack}, it's player rolls this
+        <b>damage die</b> and the target takes that much damage.</p>
     type: rule
   - _id: combat0000000000
     _key: "!journal.pages!core000000000000.combat0000000000"
@@ -379,26 +403,29 @@ pages:
     sort: 15000
     system:
       img: systems/teriock/src/assets/thumbnails/core/combat.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Combat
       slug: combat
     text:
       content: >-
         <p><b>Combat</b> in <a target="_blank" rel="nofollow noreferrer noopener" class="external text"
         href="https://www.teriock.com/">Teriock Tabletop</a> is broken into rounds and turns.</p><h2>Rounds</h2><p>Each
         <b>round</b> of combat is considered to take 5 seconds.</p><h3>Initiative</h3><p>At the start of combat, every
-        participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov + @p]]). This determines the combatants' turn
-        order, with the higher rollers acting first. If another creature joins the combat partway through, they roll
-        initiative as well and can act at times in accordance with their roll.</p><h3>Surprise Rounds</h3><p>Sometimes
-        abilities or other circumstances will allow some combatants to get the upper hand on their foes by surprising
-        them at the start of combat. When this happens, everyone still rolls for initiative, but the creatures that
-        benefit from the <b>surprise round</b> are the only ones that get to act. Everyone else has their turns
-        skipped.</p><h2>Turns</h2><p>On a creature's <b>turn</b>, they may make up to <i>three</i><b>actions</b>.
-        @Identifier[ability:move]{Moving}, @Identifier[interaction:attack]{attacking}, and so on typically use some
-        number of these actions. Creatures also have one <b>reaction</b> that can, in principle, be use at any time
-        within a round. They regain their reaction at the start of their turn. Creatures cannot "save up" their actions
-        or reactions between rounds or turns. Actions and reactions reset regardless of whether or not they're
-        used.</p><p>In addition, some effects may begin, apply, or cease at the start or end of a creature's turn. These
-        are specified within the relevant rules text.</p><h2>Maneuvers</h2><p>Everything a creature does in combat turn
-        is codified in terms of <b>@Identifier[core:abilities]{abilities}</b>. Each
+        participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov.score + @p]]{1d20 + MOV + P}). This determines the
+        combatants' turn order, with the higher rollers acting first. If another creature joins the combat partway
+        through, they roll initiative as well and can act at times in accordance with their roll.</p><h3>Surprise
+        Rounds</h3><p>Sometimes abilities or other circumstances will allow some combatants to get the upper hand on
+        their foes by surprising them at the start of combat. When this happens, everyone still rolls for initiative,
+        but the creatures that benefit from the <b>surprise round</b> are the only ones that get to act. Everyone else
+        has their turns skipped.</p><h2>Turns</h2><p>On a creature's <b>turn</b>, they may make up to
+        <i>three</i><b>actions</b>. @Identifier[ability:move]{Moving}, @Identifier[interaction:attack]{attacking}, and
+        so on typically use some number of these actions. Creatures also have one <b>reaction</b> that can, in
+        principle, be use at any time within a round. They regain their reaction at the start of their turn. Creatures
+        cannot "save up" their actions or reactions between rounds or turns. Actions and reactions reset regardless of
+        whether or not they're used.</p><p>In addition, some effects may begin, apply, or cease at the start or end of a
+        creature's turn. These are specified within the relevant rules text.</p><h2>Maneuvers</h2><p>Everything a
+        creature does in combat turn is codified in terms of <b>@Identifier[core:abilities]{abilities}</b>. Each
         @Identifier[core:abilities]{ability}, in turn, has one of four possible <b>maneuvers</b> that determine when it
         can be used.</p><h3>Active Maneuvers</h3><p>@Embed[maneuver:active description inline]</p><h3>Reactive
         Maneuvers</h3><p>@Embed[maneuver:reactive description inline]</p><h3>Passive
@@ -412,6 +439,9 @@ pages:
     sort: 16000
     system:
       img: systems/teriock/src/assets/thumbnails/core/competence.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Competence
       slug: competence
     text:
       content: >-
@@ -429,6 +459,9 @@ pages:
     sort: 17000
     system:
       img: systems/teriock/src/assets/thumbnails/core/components.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Components
       slug: components
     text:
       content: >-
@@ -452,6 +485,9 @@ pages:
     sort: 20000
     system:
       img: icons/magic/nature/vines-thorned-entwined-green.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Cover
       slug: cover
     text:
       content: >-
@@ -467,6 +503,9 @@ pages:
     sort: 19000
     system:
       img: systems/teriock/src/assets/thumbnails/core/costs.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Costs
       slug: costs
     text:
       content: >-
@@ -481,14 +520,17 @@ pages:
     sort: 21000
     system:
       img: icons/creatures/abilities/stinger-spine-horn-blood.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Damage
       slug: damage
     text:
       content: >-
         <p>Every @Identifier[property:weapon]{weapon} has a <b>base damage</b> it deals. This is represented by some die
-        ([[/roll d4]], [[/roll d6]], [[/roll d8]], etc.). Assuming nothing else modifies the damage dealt, if a creature
-        hits another with a @Identifier[ability:basic-attack]{Basic Attack}, it's player rolls this <b>damage die</b>
-        and the target takes that much damage.</p><p>Many @Pack[teriock.abilities]{abilities} and other effects modify
-        the amount of damage an @Identifier[interaction:attack]{attack} deals (through
+        ([[/roll d4]]{1d4}, [[/roll d6]]{1d6}, [[/roll d8]]{1d8}, etc.). Assuming nothing else modifies the damage
+        dealt, if a creature hits another with a @Identifier[ability:basic-attack]{Basic Attack}, it's player rolls this
+        <b>damage die</b> and the target takes that much damage.</p><p>Many @Pack[teriock.abilities]{abilities} and
+        other effects modify the amount of damage an @Identifier[interaction:attack]{attack} deals (through
         @Identifier[keyword:boosted]{boosting}, @Identifier[keyword:deboosted]{deboosting},
         @Identifier[ability:might-strike]{adding additional damage dice}, or other means). These damage dice may also
         have @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} associated with them that may
@@ -518,6 +560,9 @@ pages:
     sort: 22000
     system:
       img: icons/containers/bags/sack-twisted-skull-purple.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Death Bag
       slug: death-bag
     text:
       content: >-
@@ -559,6 +604,9 @@ pages:
     sort: 25000
     system:
       img: systems/teriock/src/assets/thumbnails/core/delivery-packages.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Delivery Packages
       slug: delivery-packages
     text:
       content: >-
@@ -578,6 +626,9 @@ pages:
     sort: 23000
     system:
       img: systems/teriock/src/assets/thumbnails/core/death-scars.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Death Scars
       slug: death-scars
     text:
       content: >-
@@ -598,12 +649,16 @@ pages:
     sort: 30000
     system:
       img: systems/teriock/src/assets/thumbnails/core/drowning.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Drowning
       slug: drowning
     text:
       content: >-
         <p>A creature can hold it's breath for 30 seconds plus a length of time determined by it's available
-        @Identifier[core:hit-points-and-mana-points]{hit dice}. For each [[/roll d10]], they can hold their breath for
-        an additional 30 seconds. For each [[/roll d12]], they can hold their breath for an additional 1 minute.</p>
+        @Identifier[core:hit-points-and-mana-points]{hit dice}. For each [[/roll d10]]{d10}, they can hold their breath
+        for an additional 30 seconds. For each [[/roll d12]]{d12}, they can hold their breath for an additional 1
+        minute.</p>
     type: rule
   - _id: domains000000000
     _key: "!journal.pages!core000000000000.domains000000000"
@@ -612,6 +667,9 @@ pages:
     sort: 28000
     system:
       img: icons/magic/holy/prayer-hands-glowing-yellow.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Domains
       slug: domains
     text:
       content: >-
@@ -634,6 +692,9 @@ pages:
     sort: 32000
     system:
       img: icons/sundries/documents/document-official-capital.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Effects
       slug: effects
     text:
       content: >-
@@ -652,6 +713,9 @@ pages:
     sort: 31000
     system:
       img: systems/teriock/src/assets/thumbnails/core/duration.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Duration
       slug: duration
     text:
       content: >-
@@ -668,6 +732,9 @@ pages:
     sort: 70750
     system:
       img: systems/teriock/src/assets/thumbnails/core/fluency-bonus.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Fluency Bonus
       slug: fluency-bonus
     text:
       content: >-
@@ -685,8 +752,8 @@ pages:
         @Identifier[power:basic-abilities]{basic abilities} </td></tr><tr><td>3 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>4 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">2
-        </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td></tr><tr><th
-        rowspan="5">1 </th><td>6 </td><td
+        </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP)
+        </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
@@ -694,49 +761,50 @@ pages:
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">+2
         </td></tr><tr><td>8 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>9 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">2
+        </th><td>11 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1 fluency bonus
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">+3
         </td></tr><tr><td>13 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>14 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">3
+        </th><td>16 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 fluency bonus </td><td rowspan="10">+2 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">+4
         </td></tr><tr><td>18 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>19 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">4
+        </th><td>21 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1 fluency bonus
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">+5
         </td></tr><tr><td>23 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>24 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">5
+        </th><td>26 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 fluency bonus </td><td rowspan="10">+3 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">+6
         </td></tr><tr><td>28 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>29 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr></tbody></table><h2>Tradecraft Fluencies</h2><p>As you rank up, you
-        get the option to take additional tradecrafts, or gain a <b>fluency</b> in a tradecraft you already have. A
-        tradecraft fluency is a more tailored form of the tradecraft it corresponds to. For instance, you could be a
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP)
+        </td></tr></tbody></table><h2>Tradecraft Fluencies</h2><p>As you rank up, you get the option to take additional
+        tradecrafts, or gain a <b>fluency</b> in a tradecraft you already have. A tradecraft fluency is a more tailored
+        form of the tradecraft it corresponds to. For instance, you could be a
         @Identifier[tradecraft:historian]{historian} with a fluency in ancient Shaloban history, a
         @Identifier[tradecraft:tailor]{tailor} with a fluency in wizard robes, or an
         @Identifier[tradecraft:enforcer]{enforcer} with a fluency in intimidating homeless people. When you make a
@@ -753,6 +821,9 @@ pages:
     sort: 38000
     system:
       img: systems/teriock/src/assets/thumbnails/core/fizzles.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Fizzles
       slug: fizzles
     text:
       content: <p>If an @Pack[teriock.abilities]{ability} or something else <b>fizzles</b>, then it has no effect.</p>
@@ -764,6 +835,9 @@ pages:
     sort: 36000
     system:
       img: systems/teriock/src/assets/thumbnails/core/expansions.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Expansions
       slug: expansions
     text:
       content: >-
@@ -782,6 +856,9 @@ pages:
     sort: 33000
     system:
       img: systems/teriock/src/assets/thumbnails/core/elder-sorcery.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Elder Sorcery
       slug: elder-sorcery
     text:
       content: >-
@@ -873,7 +950,7 @@ pages:
         lists.</p><h3>Spell Creation Rolls</h3><p>Since creating and casting Elder Sorcery is working with raw magic
         itself, it caries substantial risks when compared to @Identifier[keyword:conjured]{conjured} spells. Any time
         someone creates an Elder Sorcery spell, there is some chance of "fumbling". To determine if a spell fumbles,
-        roll [[/roll 1d100]] four times, once for each of the following categories. For each category, the
+        roll [[/roll 1d100]]{1d100} four times, once for each of the following categories. For each category, the
         @Identifier[core:game-master]{GM} rates the spell on a scale from 0 to 10, based on the answers to the
         corresponding questions.</p><ol><li><b>Incantation</b><dl><dd>How well does the incantation match the intention
         of the spell. Are there other interpretations that the incant could have? Is the intended meaning the most
@@ -892,7 +969,7 @@ pages:
         Cost</b><dl><dd>How appropriate is the casting cost given the intention of the spell? If it seems perfect, then
         a score of 10 is possible. If spell is under-costed <i>or over-costed</i>, then the score goes
         down.</dd></dl></li></ol><p>For each category, you will need to roll at least the corresponding "spell creation
-        @Identifier[core:difficulty-class]{DC}" on your [[/roll 1d100]] roll. The base
+        @Identifier[core:difficulty-class]{DC}" on your [[/roll 1d100]]{1d100} roll. The base
         @Identifier[core:difficulty-class]{DC} is 25 + 10 * (10 - score) - @Identifier[core:leveling-up]{LVL}. However,
         the @Identifier[core:game-master]{GM} can choose to give bonuses or minuses for spell creation. These are
         categorized as a "experience bonus", an "assistance bonus", an "effort bonus", and a "metaphysics penalty". The
@@ -984,6 +1061,9 @@ pages:
     sort: 40000
     system:
       img: systems/teriock/src/assets/thumbnails/core/game-master.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Game Master
       slug: game-master
     text:
       content: >-
@@ -998,6 +1078,9 @@ pages:
     sort: 41000
     system:
       img: systems/teriock/src/assets/thumbnails/core/healing.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Healing
       slug: healing
     text:
       content: >-
@@ -1020,6 +1103,9 @@ pages:
     sort: 42000
     system:
       img: systems/teriock/src/assets/thumbnails/core/heightening.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Heightening
       slug: heightening
     text:
       content: >-
@@ -1040,12 +1126,16 @@ pages:
     sort: 46000
     system:
       img: systems/teriock/src/assets/thumbnails/core/initiative.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Initiative
       slug: initiative
     text:
       content: >-
-        <p>At the start of combat, every participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov + @p]]). This
-        determines the combatants' turn order, with the higher rollers acting first. If another creature joins the
-        combat partway through, they roll initiative as well and can act at times in accordance with their roll.</p>
+        <p>At the start of combat, every participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov.score + @p]]{1d20
+        + MOV + P}). This determines the combatants' turn order, with the higher rollers acting first. If another
+        creature joins the combat partway through, they roll initiative as well and can act at times in accordance with
+        their roll.</p>
     type: rule
   - _id: hitPointsAndMana
     _key: "!journal.pages!core000000000000.hitPointsAndMana"
@@ -1054,6 +1144,9 @@ pages:
     sort: 43000
     system:
       img: systems/teriock/src/assets/thumbnails/core/hit-points-and-mana-points.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Hit Points and Mana Points
       slug: hit-points-and-mana-points
     text:
       content: >-
@@ -1061,15 +1154,15 @@ pages:
         href="https://www.fanwar.com/">live action FanWar</a>, characters in <a target="_blank" rel="nofollow noreferrer
         noopener" class="external text" href="https://www.teriock.com/">Teriock Tabletop</a> have many <b>Hit Points</b>
         (HP) and <b>Mana Points</b> (MP). And as characters level up, they continue to gain more. Partway through every
-        rank, characters gain a <b>hit die</b> and a <b>mana die</b>. The type of die ([[/roll 1d8]] (5 HP), [[/roll
-        1d10]] (6 HP), or [[/roll 1d12]] (7 HP)) determines how much a character's maximum HP or MP increases by with
-        each rank (3, 4, and 5 respectively). Which type of die is determined by the type of class
+        rank, characters gain a <b>hit die</b> and a <b>mana die</b>. The type of die ([[/roll 1d8]]{1d8} (5 HP),
+        [[/roll 1d10]]{1d10} (6 HP), or [[/roll 1d12]]{1d12} (7 HP)) determines how much a character's maximum HP or MP
+        increases by with each rank (3, 4, and 5 respectively). Which type of die is determined by the type of class
         (@Identifier[archetype:warrior]{warrior}, @Identifier[archetype:semi]{semi}, or
         @Identifier[archetype:mage]{mage}) that the character is. Journeymen count as @Identifier[archetype:semi]{semis}
         for this purpose. At @Identifier[core:leveling-up]{level 1}, characters have maximum HP and MP of 1 each. They
-        get their first hit die and mana die at level 5 (both [[/roll 1d10]] (6 HP)), and then get different ones as
-        they keep ranking up.</p><p>Hit and mana dice can be expended during a @Identifier[core:short-rest]{short rest}
-        to @Identifier[core:healing]{heal} and @Identifier[core:revitalizing]{revitalize} by using
+        get their first hit die and mana die at level 5 (both [[/roll 1d10]]{1d10} (6 HP)), and then get different ones
+        as they keep ranking up.</p><p>Hit and mana dice can be expended during a @Identifier[core:short-rest]{short
+        rest} to @Identifier[core:healing]{heal} and @Identifier[core:revitalizing]{revitalize} by using
         @Identifier[ability:recover]{Recover}. They are regained during a @Identifier[core:long-rest]{long
         rest}.</p><p>The levels at which characters gain HP and MP are shown highlighted in the table
         below.</p><table><caption>Bonuses By Level </caption><tbody><tr><th>Rank </th><th>Level
@@ -1083,8 +1176,8 @@ pages:
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>4 </td><td colspan="3">+1
         @Identifier[core:presence]{presence tier} </td><td rowspan="5">2 </td></tr><tr><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">5 </td><td
-        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+[[/roll 1d10]]
-        (6 HP) / +[[/roll 1d10]] (6 MP) </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
@@ -1092,11 +1185,11 @@ pages:
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>9 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">3
         </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">10 </td><td
-        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d12]] (7 HP) /
-        +[[/roll 1d8]] (5 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
-        transparent)">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td style="background-color:color-mix(in
-        srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">2 </th><td>11 </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d12]]{1d12} (7 HP)
+        / +[[/roll 1d8]]{1d8} (5 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
+        transparent)">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+3 </td></tr><tr><td>13 </td><td
@@ -1104,22 +1197,22 @@ pages:
         fluency} </td></tr><tr><td>14 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
         rowspan="5">4 </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
         transparent)">15 </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
-        transparent)">+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td style="background-color:color-mix(in srgb,
-        var(--color-warning) 10%, transparent)">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td
-        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]] (5 HP) /
-        +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
+        transparent)">+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d10]]{1d10} (6 HP)
+        / +[[/roll 1d10]]{1d10} (6 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
+        transparent)">+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">3
+        </th><td>16 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+2 </td><td rowspan="5">+4 </td></tr><tr><td>18 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>19 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">5
         </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">20 </td><td
-        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d12]] (7 HP) /
-        +[[/roll 1d8]] (5 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
-        transparent)">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td style="background-color:color-mix(in
-        srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">4 </th><td>21 </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d12]]{1d12} (7 HP)
+        / +[[/roll 1d8]]{1d8} (5 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
+        transparent)">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+5 </td></tr><tr><td>23 </td><td
@@ -1127,22 +1220,22 @@ pages:
         fluency} </td></tr><tr><td>24 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
         rowspan="5">6 </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
         transparent)">25 </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
-        transparent)">+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td style="background-color:color-mix(in srgb,
-        var(--color-warning) 10%, transparent)">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td
-        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]] (5 HP) /
-        +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
+        transparent)">+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d10]]{1d10} (6 HP)
+        / +[[/roll 1d10]]{1d10} (6 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
+        transparent)">+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">5
+        </th><td>26 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+3 </td><td rowspan="5">+6 </td></tr><tr><td>28 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>29 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">7
         </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">30 </td><td
-        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d12]] (7 HP) /
-        +[[/roll 1d8]] (5 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
-        transparent)">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td style="background-color:color-mix(in
-        srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP)
-        </td></tr></tbody></table>
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d12]]{1d12} (7 HP)
+        / +[[/roll 1d8]]{1d8} (5 MP) </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%,
+        transparent)">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td
+        style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr></tbody></table>
     type: rule
   - _id: intelligence0000
     _key: "!journal.pages!core000000000000.intelligence0000"
@@ -1154,6 +1247,9 @@ pages:
     sort: 9250
     system:
       img: systems/teriock/src/assets/thumbnails/core/intelligence.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Intelligence
       slug: intelligence
     text:
       content: >-
@@ -1185,6 +1281,9 @@ pages:
     sort: 47000
     system:
       img: systems/teriock/src/assets/thumbnails/core/interactions.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Interactions
       slug: interactions
     text:
       content: >-
@@ -1217,6 +1316,9 @@ pages:
     sort: 48000
     system:
       img: systems/teriock/src/assets/thumbnails/core/leveling-up.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Leveling Up
       slug: leveling-up
     text:
       content: >-
@@ -1230,168 +1332,178 @@ pages:
         in @Identifier[power:basic-abilities]{basic abilities} </td></tr><tr><td>3 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>4 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">2
-        </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td></tr><tr><th
-        rowspan="5">1 </th><td>6 </td><td
+        </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP)
+        </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+1 </td><td rowspan="5">+2 </td></tr><tr><td>8 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>9 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">3
-        </td></tr><tr><td>10 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">2
-        </th><td>11 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
+        </td></tr><tr><td>10 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+3 </td></tr><tr><td>13 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>14 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">3 </th><td>16 </td><td
+        rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+2 </td><td rowspan="5">+4 </td></tr><tr><td>18 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>19 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">5
-        </td></tr><tr><td>20 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">4
-        </th><td>21 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
+        </td></tr><tr><td>20 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+5 </td></tr><tr><td>23 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>24 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">5 </th><td>26 </td><td
+        rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+3 </td><td rowspan="5">+6 </td></tr><tr><td>28 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>29 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">7
-        </td></tr><tr><td>30 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">6
-        </th><td>31 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>32 </td><td colspan="3">+1
+        </td></tr><tr><td>30 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">6 </th><td>31 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>32 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+7 </td></tr><tr><td>33 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>34 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">8 </td></tr><tr><td>35 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">7 </th><td>36 </td><td
+        rowspan="5">8 </td></tr><tr><td>35 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">7 </th><td>36 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>37 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+4 </td><td rowspan="5">+8 </td></tr><tr><td>38 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>39 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">9
-        </td></tr><tr><td>40 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">8
-        </th><td>41 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>42 </td><td colspan="3">+1
+        </td></tr><tr><td>40 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">8 </th><td>41 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>42 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+9 </td></tr><tr><td>43 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>44 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">10 </td></tr><tr><td>45 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">9 </th><td>46 </td><td
+        rowspan="5">10 </td></tr><tr><td>45 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">9 </th><td>46 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>47 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+5 </td><td rowspan="5">+10 </td></tr><tr><td>48 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>49 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">11
-        </td></tr><tr><td>50 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">10
-        </th><td>51 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>52 </td><td colspan="3">+1
+        </td></tr><tr><td>50 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">10 </th><td>51 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>52 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+11 </td></tr><tr><td>53 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>54 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">12 </td></tr><tr><td>55 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">11 </th><td>56 </td><td
+        rowspan="5">12 </td></tr><tr><td>55 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">11 </th><td>56 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>57 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+6 </td><td rowspan="5">+12 </td></tr><tr><td>58 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>59 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">13
-        </td></tr><tr><td>60 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">12
-        </th><td>61 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>62 </td><td colspan="3">+1
+        </td></tr><tr><td>60 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">12 </th><td>61 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>62 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+13 </td></tr><tr><td>63 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>64 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">14 </td></tr><tr><td>65 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">13 </th><td>66 </td><td
+        rowspan="5">14 </td></tr><tr><td>65 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">13 </th><td>66 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>67 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+7 </td><td rowspan="5">+14 </td></tr><tr><td>68 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>69 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">15
-        </td></tr><tr><td>70 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">14
-        </th><td>71 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>72 </td><td colspan="3">+1
+        </td></tr><tr><td>70 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">14 </th><td>71 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>72 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+15 </td></tr><tr><td>73 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>74 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">16 </td></tr><tr><td>75 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">15 </th><td>76 </td><td
+        rowspan="5">16 </td></tr><tr><td>75 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">15 </th><td>76 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>77 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+8 </td><td rowspan="5">+16 </td></tr><tr><td>78 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>79 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">17
-        </td></tr><tr><td>80 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">16
-        </th><td>81 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>82 </td><td colspan="3">+1
+        </td></tr><tr><td>80 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">16 </th><td>81 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>82 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+17 </td></tr><tr><td>83 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>84 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">18 </td></tr><tr><td>85 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">17 </th><td>86 </td><td
+        rowspan="5">18 </td></tr><tr><td>85 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">17 </th><td>86 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>87 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+9 </td><td rowspan="5">+18 </td></tr><tr><td>88 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>89 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">19
-        </td></tr><tr><td>90 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">18
-        </th><td>91 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>92 </td><td colspan="3">+1
+        </td></tr><tr><td>90 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">18 </th><td>91 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>92 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+19 </td></tr><tr><td>93 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>94 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">20 </td></tr><tr><td>95 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">19 </th><td>96 </td><td
+        rowspan="5">20 </td></tr><tr><td>95 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">19 </th><td>96 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>97 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+10 </td><td rowspan="5">+20 </td></tr><tr><td>98 </td><td colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
         </td></tr><tr><td>99 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">21
-        </td></tr><tr><td>100 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">20
-        </th><td>101 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>102 </td><td colspan="3">+1
+        </td></tr><tr><td>100 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">20 </th><td>101 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>102 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+21 </td></tr><tr><td>103 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>104 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">22 </td></tr><tr><td>105 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP)
-        </td></tr></tbody></table>
+        rowspan="5">22 </td></tr><tr><td>105 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr></tbody></table>
     type: rule
   - _id: materialComponen
     _key: "!journal.pages!core000000000000.materialComponen"
@@ -1402,6 +1514,9 @@ pages:
     sort: 51000
     system:
       img: systems/teriock/src/assets/thumbnails/core/material-components.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Material Components
       slug: material-components
     text:
       content: >-
@@ -1417,6 +1532,9 @@ pages:
     sort: 50000
     system:
       img: systems/teriock/src/assets/thumbnails/core/maneuvers.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Maneuvers
       slug: maneuvers
     text:
       content: >-
@@ -1435,6 +1553,9 @@ pages:
     sort: 52000
     system:
       img: systems/teriock/src/assets/thumbnails/core/minions.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Minions
       slug: minions
     text:
       content: >-
@@ -1453,6 +1574,9 @@ pages:
     sort: 49000
     system:
       img: systems/teriock/src/assets/thumbnails/core/long-rest.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Long Rest
       slug: long-rest
     text:
       content: >-
@@ -1475,6 +1599,9 @@ pages:
     sort: 56000
     system:
       img: systems/teriock/src/assets/thumbnails/core/multiple-attacks.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Multiple Attacks
       slug: multiple-attacks
     text:
       content: >-
@@ -1497,6 +1624,9 @@ pages:
     sort: 54000
     system:
       img: systems/teriock/src/assets/thumbnails/core/movement-speed.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Movement Speed
       slug: movement-speed
     text:
       content: >-
@@ -1543,6 +1673,9 @@ pages:
     sort: 9500
     system:
       img: systems/teriock/src/assets/thumbnails/core/movement.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Movement
       slug: movement
     text:
       content: >-
@@ -1606,6 +1739,9 @@ pages:
     sort: 9750
     system:
       img: systems/teriock/src/assets/thumbnails/core/perception.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Perception
       slug: perception
     text:
       content: >-
@@ -1643,6 +1779,9 @@ pages:
     sort: 58000
     system:
       img: systems/teriock/src/assets/thumbnails/core/permanent-death.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Permanent Death
       slug: permanent-death
     text:
       content: >-
@@ -1671,6 +1810,9 @@ pages:
     sort: 59000
     system:
       img: icons/sundries/documents/document-official-capital.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Power Sources
       slug: power-sources
     text:
       content: >-
@@ -1692,6 +1834,9 @@ pages:
     sort: 70250
     system:
       img: systems/teriock/src/assets/thumbnails/core/presence.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Presence
       slug: presence
     text:
       content: >-
@@ -1721,8 +1866,8 @@ pages:
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">4 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1 presence tier
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">2
-        </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td></tr><tr><th
-        rowspan="5">1 </th><td>6 </td><td
+        </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP)
+        </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
@@ -1731,18 +1876,19 @@ pages:
         </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">9 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1 presence tier
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">3
-        </td></tr><tr><td>10 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">2
-        </th><td>11 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
+        </td></tr><tr><td>10 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+3 </td></tr><tr><td>13 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">14
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
         presence tier </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)"
-        rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">3 </th><td>16 </td><td
+        rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
@@ -1751,18 +1897,19 @@ pages:
         </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">19 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1 presence tier
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">5
-        </td></tr><tr><td>20 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">4
-        </th><td>21 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
-        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
+        </td></tr><tr><td>20 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
+        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
+        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+5 </td></tr><tr><td>23 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">24
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
         presence tier </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)"
-        rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">5 </th><td>26 </td><td
+        rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
@@ -1771,8 +1918,9 @@ pages:
         </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">29 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1 presence tier
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="5">7
-        </td></tr><tr><td>30 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) /
-        +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr></tbody></table>
+        </td></tr><tr><td>30 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr></tbody></table>
     title:
       level: 2
     type: rule
@@ -1783,11 +1931,14 @@ pages:
     sort: 70500
     system:
       img: systems/teriock/src/assets/thumbnails/core/proficiency-bonus.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Proficiency Bonus
       slug: proficiency-bonus
     text:
       content: >-
-        <p>A character's <b>proficiency bonus</b> is a static bonus that applies to any [[/roll d20]] rolls that they
-        are proficient in. Players can be proficient in
+        <p>A character's <b>proficiency bonus</b> is a static bonus that applies to any [[/roll d20]]{d20} rolls that
+        they are proficient in. Players can be proficient in
         @UUID[Compendium.teriock.rules.JournalEntry.tradecraft000000]{tradecrafts}, @Pack[teriock.abilities]{abilities},
         any many other things. However, the proficiency bonus is always the same and scales as a character levels
         up.</p><p>If you train in a @Pack[teriock.classes]{class}, you are automatically proficient in its abilities so
@@ -1805,8 +1956,8 @@ pages:
         colspan="3">Proficiency in @Identifier[power:basic-abilities]{basic abilities} </td></tr><tr><td>3 </td><td
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft
         fluency} </td></tr><tr><td>4 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">2 </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP)
-        </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
+        rowspan="5">2 </td></tr><tr><td>5 </td><td colspan="3">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6
+        MP) </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and proficiency in
         them </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">7
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
@@ -1814,16 +1965,17 @@ pages:
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="10">+1 </td><td
         rowspan="5">+2 </td></tr><tr><td>8 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>9 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and proficiency in
-        them </td></tr><tr><td>12 </td><td colspan="3">+1 @Identifier[core:fluency-bonus]{fluency bonus} </td><td
-        rowspan="5">+3 </td></tr><tr><td>13 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
-        @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>14 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">2
+        </th><td>11 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and proficiency in them </td></tr><tr><td>12 </td><td colspan="3">+1 @Identifier[core:fluency-bonus]{fluency
+        bonus} </td><td rowspan="5">+3 </td></tr><tr><td>13 </td><td colspan="3">New
+        @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
+        </td></tr><tr><td>14 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">4
+        </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and proficiency in
         them </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">17
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
@@ -1831,16 +1983,17 @@ pages:
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="10">+2 </td><td
         rowspan="5">+4 </td></tr><tr><td>18 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>19 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and proficiency in
-        them </td></tr><tr><td>22 </td><td colspan="3">+1 @Identifier[core:fluency-bonus]{fluency bonus} </td><td
-        rowspan="5">+5 </td></tr><tr><td>23 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
-        @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>24 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">4
+        </th><td>21 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and proficiency in them </td></tr><tr><td>22 </td><td colspan="3">+1 @Identifier[core:fluency-bonus]{fluency
+        bonus} </td><td rowspan="5">+5 </td></tr><tr><td>23 </td><td colspan="3">New
+        @Identifier[core:tradecrafts]{tradecraft} or @Identifier[core:tradecraft-fluencies]{tradecraft fluency}
+        </td></tr><tr><td>24 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">6
+        </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll
+        1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12}
+        (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and proficiency in
         them </td></tr><tr><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">27
         </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">+1
@@ -1848,9 +2001,9 @@ pages:
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" rowspan="10">+3 </td><td
         rowspan="5">+6 </td></tr><tr><td>28 </td><td colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>29 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr></tbody></table>
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr></tbody></table>
     title:
       level: 2
     type: rule
@@ -1861,6 +2014,9 @@ pages:
     sort: 63000
     system:
       img: systems/teriock/src/assets/thumbnails/core/resting.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Resting
       slug: resting
     text:
       content: >-
@@ -1892,6 +2048,9 @@ pages:
     sort: 61000
     system:
       img: systems/teriock/src/assets/thumbnails/core/properties.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Properties
       slug: properties
     text:
       content: >-
@@ -1908,6 +2067,9 @@ pages:
     sort: 62000
     system:
       img: icons/skills/ranged/arrow-flying-white-blue.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Range
       slug: range
     text:
       content: >-
@@ -1945,17 +2107,20 @@ pages:
     sort: 65000
     system:
       img: systems/teriock/src/assets/thumbnails/core/rounds.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Rounds
       slug: rounds
     text:
       content: >-
         <p>Each <b>round</b> of combat is considered to take 5 seconds.</p><h2>Initiative</h2><p>At the start of combat,
-        every participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov + @p]]). This determines the combatants' turn
-        order, with the higher rollers acting first. If another creature joins the combat partway through, they roll
-        initiative as well and can act at times in accordance with their roll.</p><h2>Surprise Rounds</h2><p>Sometimes
-        abilities or other circumstances will allow some combatants to get the upper hand on their foes by surprising
-        them at the start of combat. When this happens, everyone still rolls for initiative, but the creatures that
-        benefit from the <b>surprise round</b> are the only ones that get to act. Everyone else has their turns
-        skipped.</p>
+        every participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov.score + @p]]{1d20 + MOV + P}). This
+        determines the combatants' turn order, with the higher rollers acting first. If another creature joins the
+        combat partway through, they roll initiative as well and can act at times in accordance with their
+        roll.</p><h2>Surprise Rounds</h2><p>Sometimes abilities or other circumstances will allow some combatants to get
+        the upper hand on their foes by surprising them at the start of combat. When this happens, everyone still rolls
+        for initiative, but the creatures that benefit from the <b>surprise round</b> are the only ones that get to act.
+        Everyone else has their turns skipped.</p>
     type: rule
   - _id: revitalizing0000
     _key: "!journal.pages!core000000000000.revitalizing0000"
@@ -1964,6 +2129,9 @@ pages:
     sort: 64000
     system:
       img: systems/teriock/src/assets/thumbnails/core/revitalizing.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Revitalizing
       slug: revitalizing
     text:
       content: >-
@@ -1981,6 +2149,9 @@ pages:
     sort: 66000
     system:
       img: systems/teriock/src/assets/thumbnails/core/shatter-cost.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Shatter Cost
       slug: shatter-cost
     text:
       content: >-
@@ -2000,6 +2171,9 @@ pages:
     sort: 9875
     system:
       img: systems/teriock/src/assets/thumbnails/core/sneak.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Sneak
       slug: sneak
     text:
       content: >-
@@ -2036,6 +2210,9 @@ pages:
     sort: 67000
     system:
       img: systems/teriock/src/assets/thumbnails/core/short-rest.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Short Rest
       slug: short-rest
     text:
       content: >-
@@ -2053,6 +2230,9 @@ pages:
     sort: 68000
     system:
       img: systems/teriock/src/assets/thumbnails/core/size.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Size
       slug: size
     text:
       content: >-
@@ -2101,6 +2281,9 @@ pages:
     sort: 71000
     system:
       img: icons/sundries/documents/document-official-capital.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Standard Abilities
       slug: standard-abilities
     text:
       content: >-
@@ -2127,6 +2310,9 @@ pages:
     sort: 69000
     system:
       img: systems/teriock/src/assets/thumbnails/core/somatic-components.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Somatic Components
       slug: somatic-components
     text:
       content: >-
@@ -2144,6 +2330,9 @@ pages:
     sort: 72000
     system:
       img: systems/teriock/src/assets/thumbnails/core/standard-and-critical-damage.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Standard and Critical Damage
       slug: standard-and-critical-damage
     text:
       content: >-
@@ -2162,6 +2351,9 @@ pages:
     sort: 74000
     system:
       img: systems/teriock/src/assets/thumbnails/core/surprise-rounds.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Surprise Rounds
       slug: surprise-rounds
     text:
       content: >-
@@ -2180,6 +2372,9 @@ pages:
     sort: 9938
     system:
       img: systems/teriock/src/assets/thumbnails/core/strength.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Strength
       slug: strength
     text:
       content: >-
@@ -2279,6 +2474,9 @@ pages:
     sort: 73000
     system:
       img: systems/teriock/src/assets/thumbnails/core/style-bonus.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Style Bonus
       slug: style-bonus
     text:
       content: >-
@@ -2345,6 +2543,9 @@ pages:
     sort: 76000
     system:
       img: systems/teriock/src/assets/thumbnails/core/targets.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Targets
       slug: targets
     text:
       content: >-
@@ -2365,6 +2566,9 @@ pages:
     sort: 77000
     system:
       img: systems/teriock/src/assets/thumbnails/core/tradecraft-fluencies.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Tradecraft Fluencies
       slug: tradecraft-fluencies
     text:
       content: >-
@@ -2389,55 +2593,55 @@ pages:
         transparent)">3 </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)"
         colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or tradecraft fluency </td></tr><tr><td>4 </td><td
         colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">2 </td></tr><tr><td>5 </td><td
-        colspan="3">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td></tr><tr><th rowspan="5">1 </th><td>6 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
+        colspan="3">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td></tr><tr><th rowspan="5">1
+        </th><td>6 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+1 </td><td rowspan="5">+2 </td></tr><tr><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)">8 </td><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)" colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or tradecraft
         fluency </td></tr><tr><td>9 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">2 </th><td>11 </td><td
+        rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+3 </td></tr><tr><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">13 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or tradecraft fluency </td></tr><tr><td>14 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">3
+        </th><td>16 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+2 </td><td rowspan="5">+4 </td></tr><tr><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)">18 </td><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)" colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or tradecraft
         fluency </td></tr><tr><td>19 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th
-        rowspan="5">4 </th><td>21 </td><td
+        rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
         colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
         @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+5 </td></tr><tr><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">23 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">New
         @Identifier[core:tradecrafts]{tradecraft} or tradecraft fluency </td></tr><tr><td>24 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">5
+        </th><td>26 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+3 </td><td rowspan="5">+6 </td></tr><tr><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)">28 </td><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)" colspan="3">New @Identifier[core:tradecrafts]{tradecraft} or tradecraft
         fluency </td></tr><tr><td>29 </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td
-        rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll 1d12]] (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll
-        1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]] (5 HP) / +[[/roll 1d12]] (7 MP)
-        </td></tr></tbody></table>
+        rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll 1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP)
+        </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) /
+        +[[/roll 1d12]]{1d12} (7 MP) </td></tr></tbody></table>
     type: rule
   - _id: temporaryHitPoin
     _key: "!journal.pages!core000000000000.temporaryHitPoin"
@@ -2446,6 +2650,9 @@ pages:
     sort: 53500
     system:
       img: systems/teriock/src/assets/thumbnails/core/temporary-hit-points.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Temporary Hit Points
       slug: temporary-hit-points
     text:
       content: >-
@@ -2466,6 +2673,9 @@ pages:
     sort: 75000
     system:
       img: systems/teriock/src/assets/thumbnails/core/sustained.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Sustained
       slug: sustained
     text:
       content: >-
@@ -2481,16 +2691,19 @@ pages:
     sort: 80500
     system:
       img: systems/teriock/src/assets/thumbnails/core/tradecrafts.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Tradecrafts
       slug: tradecrafts
     text:
       content: >-
         <p>Tradecrafts are used for <b>tradecraft checks</b>. These arise either when some rules text specifies (such as
         in @Identifier[ability:first-aid]{First Aid}), or when the @Identifier[core:game-master]{GM} tells you to
-        attempt one. When this happens, you roll [[/roll 1d20]] and, if proficient in the associated tradecraft, you add
-        your @Identifier[core:proficiency-bonus]{proficiency bonus} (P). You do <i>not</i> need to be proficient in a
-        tradecraft to attempt a tradecraft check.</p><aside class="notification info theme-dark"><p>Tradecrafts have no
-        levels associated with them. This differs from live action <a target="_blank" rel="nofollow noreferrer noopener"
-        class="external text" href="https://www.fanwar.com/">FanWar</a>. You either have a given tradecraft
+        attempt one. When this happens, you roll [[/roll 1d20]]{1d20} and, if proficient in the associated tradecraft,
+        you add your @Identifier[core:proficiency-bonus]{proficiency bonus} (P). You do <i>not</i> need to be proficient
+        in a tradecraft to attempt a tradecraft check.</p><aside class="notification info theme-dark"><p>Tradecrafts
+        have no levels associated with them. This differs from live action <a target="_blank" rel="nofollow noreferrer
+        noopener" class="external text" href="https://www.fanwar.com/">FanWar</a>. You either have a given tradecraft
         @Identifier[core:proficiency-bonus]{proficiency} or you don't.</p></aside><h2>Tradecraft Fluencies</h2><p>As you
         rank up, you get the option to take additional tradecrafts, or gain a <b>fluency</b> in a tradecraft you already
         have. A tradecraft fluency is a more tailored form of the tradecraft it corresponds to. For instance, you could
@@ -2512,60 +2725,60 @@ pages:
         transparent)">3 </td><td style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)"
         colspan="3">New tradecraft or @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>4
         </td><td colspan="3">+1 @Identifier[core:presence]{presence tier} </td><td rowspan="5">2 </td></tr><tr><td>5
-        </td><td colspan="3">+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td></tr><tr><th rowspan="5">1 </th><td>6
-        </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
+        </td><td colspan="3">+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10} (6 MP) </td></tr><tr><th rowspan="5">1
+        </th><td>6 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>7 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+1 </td><td rowspan="5">+2 </td></tr><tr><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)">8 </td><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)" colspan="3">New tradecraft or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>9 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">2 </th><td>11 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">3 </td></tr><tr><td>10 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">2
+        </th><td>11 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>12 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+3 </td></tr><tr><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">13 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">New tradecraft or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>14 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">3 </th><td>16 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">4 </td></tr><tr><td>15 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">3
+        </th><td>16 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>17 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+2 </td><td rowspan="5">+4 </td></tr><tr><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)">18 </td><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)" colspan="3">New tradecraft or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>19 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">4 </th><td>21 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">5 </td></tr><tr><td>20 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">4
+        </th><td>21 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>22 </td><td colspan="3">+1
         @Identifier[core:fluency-bonus]{fluency bonus} </td><td rowspan="5">+5 </td></tr><tr><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)">23 </td><td
         style="background-color:color-mix(in srgb, var(--color-warning) 10%, transparent)" colspan="3">New tradecraft or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>24 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr><tr><th rowspan="5">5 </th><td>26 </td><td
-        colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities} and
-        @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">6 </td></tr><tr><td>25 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr><tr><th rowspan="5">5
+        </th><td>26 </td><td colspan="3">@UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{Class abilities}
+        and @Identifier[core:proficiency-bonus]{proficiency} in them </td></tr><tr><td>27 </td><td colspan="3">+1
         @Identifier[core:proficiency-bonus]{proficiency bonus} / +1 @Identifier[core:fluency-bonus]{fluency bonus}
         </td><td rowspan="10">+3 </td><td rowspan="5">+6 </td></tr><tr><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)">28 </td><td style="background-color:color-mix(in srgb,
         var(--color-warning) 10%, transparent)" colspan="3">New tradecraft or
         @Identifier[core:tradecraft-fluencies]{tradecraft fluency} </td></tr><tr><td>29 </td><td colspan="3">+1
-        @Identifier[core:presence]{presence tier} </td><td rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll 1d12]]
-        (7 HP) / +[[/roll 1d8]] (5 MP) </td><td>+[[/roll 1d10]] (6 HP) / +[[/roll 1d10]] (6 MP) </td><td>+[[/roll 1d8]]
-        (5 HP) / +[[/roll 1d12]] (7 MP) </td></tr></tbody></table><h2>List of Tradecrafts</h2><p>What follows are the
-        main tradecrafts that are available in <a target="_blank" rel="nofollow noreferrer noopener" class="external
-        text" href="https://www.teriock.com/">Teriock Tabletop</a>. The @Identifier[core:game-master]{GM} will typically
-        pick checks that correspond to one of these.</p><h3>Artisan Tradecrafts</h3><table><tbody><tr><th>Tradecraft
-        </th><th>Description </th></tr><tr><td>@Identifier[tradecraft:artist]{Artist}
-        </td><td><p>@Embed[tradecraft:artist description
+        @Identifier[core:presence]{presence tier} </td><td rowspan="5">7 </td></tr><tr><td>30 </td><td>+[[/roll
+        1d12]]{1d12} (7 HP) / +[[/roll 1d8]]{1d8} (5 MP) </td><td>+[[/roll 1d10]]{1d10} (6 HP) / +[[/roll 1d10]]{1d10}
+        (6 MP) </td><td>+[[/roll 1d8]]{1d8} (5 HP) / +[[/roll 1d12]]{1d12} (7 MP) </td></tr></tbody></table><h2>List of
+        Tradecrafts</h2><p>What follows are the main tradecrafts that are available in <a target="_blank" rel="nofollow
+        noreferrer noopener" class="external text" href="https://www.teriock.com/">Teriock Tabletop</a>. The
+        @Identifier[core:game-master]{GM} will typically pick checks that correspond to one of these.</p><h3>Artisan
+        Tradecrafts</h3><table><tbody><tr><th>Tradecraft </th><th>Description
+        </th></tr><tr><td>@Identifier[tradecraft:artist]{Artist} </td><td><p>@Embed[tradecraft:artist description
         inline]</p></td></tr><tr><td>@Identifier[tradecraft:blacksmith]{Blacksmith}
         </td><td><p>@Embed[tradecraft:blacksmith description
         inline]</p></td></tr><tr><td>@Identifier[tradecraft:builder]{Builder} </td><td><p>@Embed[tradecraft:builder
@@ -2628,6 +2841,9 @@ pages:
     sort: 79000
     system:
       img: systems/teriock/src/assets/thumbnails/core/verbal-components.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Verbal Components
       slug: verbal-components
     text:
       content: >-
@@ -2641,6 +2857,9 @@ pages:
     sort: 78000
     system:
       img: systems/teriock/src/assets/thumbnails/core/turns.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Turns
       slug: turns
     text:
       content: >-
@@ -2659,6 +2878,9 @@ pages:
     sort: 95500
     system:
       img: systems/teriock/src/assets/thumbnails/core/weight.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Weight
       slug: weight
     text:
       content: >-
@@ -2701,19 +2923,22 @@ pages:
     sort: 37000
     system:
       img: systems/teriock/src/assets/thumbnails/core/falling.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Falling
       slug: falling
     text:
       content: >-
         <p>If a creature @Identifier[core:weight]{weighing} at least 0.1 lb falls a distance of 10 or more feet, they
-        take [[/damage 1d6]] @Identifier[core:damage]{damage} for every 10 feet that they fall up to a maximum of
-        [[/damage 20d6]] and are rendered @Identifier[condition:prone]{prone}. This @Identifier[core:damage]{damage} is
-        typically @Identifier[damage:mundane]{mundane}, but may have other
+        take [[/damage 1d6]]{1d6} @Identifier[core:damage]{damage} for every 10 feet that they fall up to a maximum of
+        [[/damage 20d6]]{20d6} and are rendered @Identifier[condition:prone]{prone}. This
+        @Identifier[core:damage]{damage} is typically @Identifier[damage:mundane]{mundane}, but may have other
         @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types} as specified by the
         @Identifier[core:game-master]{GM} depending on what the creature hits when they land.</p><p>If the fall was into
         water rather than on land, the falling creature instead takes no @Identifier[core:damage]{damage} for the first
-        20 feet of their fall. The next 20 feet deal [[/damage 1d4]] per 10 foot increment. Afterwards, the damage
-        returns to [[/damage 1d6]] per additional 10 feet up to a maximum of [[/damage 2d4 + 18d6]]. A creature that
-        ends their fall underwater is not rendered @Identifier[condition:prone]{prone} but instead begins
+        20 feet of their fall. The next 20 feet deal [[/damage 1d4]]{1d4} per 10 foot increment. Afterwards, the damage
+        returns to [[/damage 1d6]]{1d6} per additional 10 feet up to a maximum of [[/damage 2d4 + 18d6]]{2d4 + 18d6}. A
+        creature that ends their fall underwater is not rendered @Identifier[condition:prone]{prone} but instead begins
         @Identifier[condition:suffocating]{suffocating}.</p>
     type: rule
   - _id: hold000000000000
@@ -2723,6 +2948,9 @@ pages:
     sort: 44000
     system:
       img: icons/commodities/tech/clock-stopwatch-brass.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Hold
       slug: hold
     text:
       content: >-
@@ -2739,6 +2967,9 @@ pages:
     sort: 35000
     system:
       img: systems/teriock/src/assets/thumbnails/core/executor.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Executor
       slug: executor
     text:
       content: <p>The <b>executor</b> (or user) of an @Pack[teriock.abilities]{ability} is the creature that executes it.</p>
@@ -2750,6 +2981,9 @@ pages:
     sort: 24000
     system:
       img: systems/teriock/src/assets/thumbnails/core/deliveries.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Deliveries
       slug: deliveries
     text:
       content: >-
@@ -2779,10 +3013,13 @@ pages:
     sort: 27000
     system:
       img: systems/teriock/src/assets/thumbnails/core/difficulty-class.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Difficulty Class
       slug: difficulty-class
     text:
       content: >-
-        <p>A <b>difficulty class</b> (or <b>DC</b>) is a numerical threshold that a [[/roll d20]] roll such as a
+        <p>A <b>difficulty class</b> (or <b>DC</b>) is a numerical threshold that a [[/roll d20]]{1d20} roll such as a
         @Identifier[interaction:feat]{feat save}, @Identifier[core:tradecrafts]{tradecraft check}, or
         @Identifier[keyword:resistance]{resistance save} is made against. If the value of the roll is greater than or
         equal to its DC, then the roll succeeds. If it is less than the DC, it fails. In some cases, there may be
@@ -2800,6 +3037,9 @@ pages:
     sort: 57000
     system:
       img: systems/teriock/src/assets/thumbnails/core/passive-attributes.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Passive Attributes
       slug: passive-attributes
     text:
       content: >-
@@ -2820,6 +3060,9 @@ pages:
     sort: 60000
     system:
       img: systems/teriock/src/assets/thumbnails/core/price.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Price
       slug: price
     text:
       content: >-
@@ -2886,6 +3129,9 @@ pages:
     sort: 34000
     system:
       img: systems/teriock/src/assets/thumbnails/core/elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Elder Sorcery Words
       slug: elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words inline search]</p>
@@ -2897,6 +3143,9 @@ pages:
     sort: 41500
     system:
       img: systems/teriock/src/assets/thumbnails/core/celestial-elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Celestial Elder Sorcery Words
       slug: celestial-elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words elements=celestial inline search]</p>
@@ -2910,6 +3159,9 @@ pages:
     sort: 42000
     system:
       img: systems/teriock/src/assets/thumbnails/core/flame-elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Flame Elder Sorcery Words
       slug: flame-elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words elements=flame inline search]</p>
@@ -2923,6 +3175,9 @@ pages:
     sort: 65000
     system:
       img: systems/teriock/src/assets/thumbnails/core/nature-elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Nature Elder Sorcery Words
       slug: nature-elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words elements=nature inline search]</p>
@@ -2936,6 +3191,9 @@ pages:
     sort: 66000
     system:
       img: systems/teriock/src/assets/thumbnails/core/necromancy-elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Necromancy Elder Sorcery Words
       slug: necromancy-elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words elements=necromancy inline search]</p>
@@ -2949,6 +3207,9 @@ pages:
     sort: 55000
     system:
       img: systems/teriock/src/assets/thumbnails/core/life-elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Life Elder Sorcery Words
       slug: life-elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words elements=life inline search]</p>
@@ -2962,6 +3223,9 @@ pages:
     sort: 88000
     system:
       img: systems/teriock/src/assets/thumbnails/core/storm-elder-sorcery-words.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Chart:Storm Elder Sorcery Words
       slug: storm-elder-sorcery-words
     text:
       content: <p>@Embed[table:common-elder-sorcery-words elements=storm inline search]</p>
@@ -2977,6 +3241,9 @@ pages:
     sort: 55000
     system:
       img: systems/teriock/src/assets/thumbnails/power/learned-elder-sorceries.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:MP Costs
       slug: mp-costs
     text:
       content: >-
@@ -2993,6 +3260,9 @@ pages:
     sort: 45000
     system:
       img: systems/teriock/src/assets/thumbnails/power/learned-elder-sorceries.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:HP Costs
       slug: hp-costs
     text:
       content: >-
@@ -3009,6 +3279,9 @@ pages:
     sort: 70000
     system:
       img: systems/teriock/src/assets/thumbnails/core/sounds.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Sounds
       slug: sounds
     text:
       content: >-
@@ -3027,6 +3300,9 @@ pages:
     sort: 10000
     system:
       img: icons/magic/light/orb-hands-humanoid-yellow.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Backstories
       slug: backstories
     text:
       content: >-
@@ -3047,6 +3323,9 @@ pages:
     sort: 29000
     system:
       img: systems/teriock/src/assets/thumbnails/core/drain.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Drain
       slug: drain
     text:
       content: >-
@@ -3063,6 +3342,9 @@ pages:
     sort: 3000
     system:
       img: systems/teriock/src/assets/thumbnails/core/agency-sparks.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Agency Sparks
       slug: agency-sparks
     text:
       content: >-
@@ -3093,6 +3375,9 @@ pages:
     sort: 54500
     system:
       img: systems/teriock/src/assets/thumbnails/core/classes.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Classes
       slug: classes
     text:
       content: >-
@@ -3171,6 +3456,9 @@ pages:
     sort: 4000
     system:
       img: systems/teriock/src/assets/thumbnails/core/aging.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Aging
       slug: aging
     text:
       content: >-
@@ -3211,6 +3499,9 @@ pages:
     sort: 53000
     system:
       img: systems/teriock/src/assets/thumbnails/core/mobs.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Mobs
       slug: mobs
     text:
       content: >-
@@ -3267,6 +3558,9 @@ pages:
     sort: 26000
     system:
       img: icons/environment/wilderness/terrain-rocky-ground.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Difficult Terrain
       slug: difficult-terrain
     text:
       content: >-
@@ -3282,6 +3576,9 @@ pages:
     sort: 18000
     system:
       img: systems/teriock/src/assets/thumbnails/core/consumables.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Consumables
       slug: consumables
     text:
       content: >-
@@ -3298,6 +3595,9 @@ pages:
     sort: 2000
     system:
       img: icons/skills/ranged/projectile-spiral-gray.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Ability Range
       slug: ability-range
     text:
       content: >-
@@ -3319,6 +3619,9 @@ pages:
     sort: 6000
     system:
       img: systems/teriock/src/assets/thumbnails/core/armament-range.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Armament Range
       slug: armament-range
     text:
       content: >-
@@ -3348,6 +3651,9 @@ pages:
     sort: 7000
     system:
       img: systems/teriock/src/assets/thumbnails/core/armament-reach.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Armament Reach
       slug: armament-reach
     text:
       content: >-
@@ -3365,6 +3671,9 @@ pages:
     sort: 14000
     system:
       img: systems/teriock/src/assets/thumbnails/core/boons-and-banes.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Boons and Banes
       slug: boons-and-banes
     text:
       content: >-
@@ -3387,14 +3696,17 @@ pages:
     sort: 39000
     system:
       img: icons/sundries/gaming/gaming-set-dice.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Flow Rolls
       slug: flow-rolls
     text:
       content: >-
         <p>A <b>flow roll</b> is a roll the @Identifier[core:game-master]{GM} does to determine the general trajectory
         of events. Flow rolls have no @Identifier[core:difficulty-class]{DC} and are not directly made by players, but
         they still often happen to decide how the world reacts to characters' actions. To make a flow roll, the
-        @Identifier[core:game-master]{GM} decides on two extremes and rolls [[/roll 1d100]]. There is not always a
-        "positive" and "negative" outcome. Rather, the extremes may be abstract cases like "safe" vs "dangerous" or
+        @Identifier[core:game-master]{GM} decides on two extremes and rolls [[/roll 1d100]]{1d100}. There is not always
+        a "positive" and "negative" outcome. Rather, the extremes may be abstract cases like "safe" vs "dangerous" or
         "chaotic" vs "controlled". If the two sides of the flow roll spectrum are "A" and "B" then a typical flow roll
         table looks like the following.</p><p>@Embed[Compendium.teriock.tables.RollTable.1NsLpp43TZFAQ0Hz caption=false
         rollable]</p><p>The steps that outcomes are broken into are always the ones outlined above. But, the meaning of
@@ -3423,6 +3735,9 @@ pages:
     sort: 12000
     system:
       img: systems/teriock/src/assets/thumbnails/core/basic-abilities.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Basic Abilities
       slug: basic-abilities
     text:
       content: >-
@@ -3440,6 +3755,9 @@ pages:
     sort: 9625
     system:
       img: systems/teriock/src/assets/thumbnails/core/special-movements.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Special Movements
       slug: special-movements
     text:
       content: >-

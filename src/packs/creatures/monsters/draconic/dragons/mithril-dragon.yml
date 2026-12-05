@@ -445,8 +445,8 @@ items:
             unit: minute
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            2d10[magic]]] @Identifier[core:damage]{damage}. Additionally, the @Identifier[core:range]{range} of this
-            increases by 5 feet.</p>
+            2d10[magic]]]{2d10 magic} @Identifier[core:damage]{damage}. Additionally, the @Identifier[core:range]{range}
+            of this increases by 5 feet.</p>
           interaction: feat
           kind: special
           powerSources:
@@ -816,7 +816,7 @@ items:
             - loud
           endCondition: >-
             <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]. If either of these dice roll a 4, this effect ends.</p>
+            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
@@ -914,7 +914,7 @@ items:
             - loud
           endCondition: >-
             <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]. If either of these dice roll a 4, this effect ends.</p>
+            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
@@ -2198,10 +2198,14 @@ items:
           interaction: manifest
           overview:
             base: >-
-              <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]
+              <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
               @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p>
-            fluent: <p>Instead gain [[/roll 1d6 + (@f)d6]] @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-            proficient: <p>Instead gain [[/roll 1d6 + (@p)d6]] @Identifier[core:temporary-hit-points]{temporary HP}.</p>
+            fluent: >-
+              <p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6} @Identifier[core:temporary-hit-points]{temporary
+              HP}.</p>
+            proficient: >-
+              <p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6} @Identifier[core:temporary-hit-points]{temporary
+              HP}.</p>
           powerSources:
             - martial
           range:
@@ -2485,14 +2489,14 @@ items:
             base: >-
               <p>You may spend a @Identifier[core:short-rest]{short rest} building defensive fortifications around the
               area you are resting in. The area must not be greater than 30 feet wide in any direction. You and your
-              allies that are in this are when @Identifier[core:combat]{combat} begins gain [[/gainTempHp 1d10]]
+              allies that are in this are when @Identifier[core:combat]{combat} begins gain [[/gainTempHp 1d10]]{1d10}
               @Identifier[core:temporary-hit-points]{temporary HP} for the duration of that
               @Identifier[core:combat]{combat}. This area counts as having been "fortified".</p>
             fluent: >-
-              <p>You and your allies instead gain [[/gainTempHp 1d10 + (@f)d10]]
+              <p>You and your allies instead gain [[/gainTempHp 1d10 + (@f)d10]]{1d10 + Fd10}
               @Identifier[core:temporary-hit-points]{temporary HP}.</p>
             proficient: >-
-              <p>You and your allies instead gain [[/gainTempHp 1d10 + (@p)d10]]
+              <p>You and your allies instead gain [[/gainTempHp 1d10 + (@p)d10]]{1d10 + Pd10}
               @Identifier[core:temporary-hit-points]{temporary HP}.</p>
           powerSources:
             - martial
@@ -2542,8 +2546,8 @@ items:
           effectTypes:
             - movement
           endCondition: >-
-            <p>At the start of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]. If either of these
-            dice roll a 4, this effect ends.</p>
+            <p>At the start of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of
+            these dice roll a 4, this effect ends.</p>
           executionTime:
             base: r1
           expirations:
@@ -2986,12 +2990,12 @@ items:
           overview:
             base: >-
               <p>When you use @Identifier[ability:brace]{Brace}, you gain
-              @Identifier[core:temporary-hit-points]{temporary HP} in multiples of [[/roll 1d10]] instead of [[/roll
-              1d6]]. All the same rules regarding the @Identifier[core:temporary-hit-points]{temporary HP} from
-              @Identifier[ability:brace]{Brace} still apply. In addition, using @Identifier[ability:brace]{Brace} causes
-              you to @Identifier[keyword:deboosted]{deboost} all @Identifier[core:damage]{damage} you take as long as
-              you remain stationary.</p><aside class="notification info theme-dark"><p>Any extra damage dice rolled due
-              to a @Identifier[keyword:boosted]{boost} or critical hit are added before the
+              @Identifier[core:temporary-hit-points]{temporary HP} in multiples of [[/roll 1d10]]{1d10} instead of
+              [[/roll 1d6]]{1d6}. All the same rules regarding the @Identifier[core:temporary-hit-points]{temporary HP}
+              from @Identifier[ability:brace]{Brace} still apply. In addition, using @Identifier[ability:brace]{Brace}
+              causes you to @Identifier[keyword:deboosted]{deboost} all @Identifier[core:damage]{damage} you take as
+              long as you remain stationary.</p><aside class="notification info theme-dark"><p>Any extra damage dice
+              rolled due to a @Identifier[keyword:boosted]{boost} or critical hit are added before the
               @Identifier[keyword:deboosted]{deboost} from [[lookup name]] takes them away.</p></aside>
           powerSources:
             - martial
