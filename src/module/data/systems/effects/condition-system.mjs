@@ -87,8 +87,8 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
   getEmbedContextMenuEntries(_doc) {
     return /** @type {ContextMenuEntry[]} */ ([{
       group: "usage",
-      icon: makeIcon(this.useIcon, "contextMenu"),
-      label: this.useText,
+      icon: makeIcon(this.executionIcon, "contextMenu"),
+      label: this.executionLabel,
       onClick: this.use.bind(this),
       visible: this.parent.isOwner,
     }]);

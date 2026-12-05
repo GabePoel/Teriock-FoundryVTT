@@ -1,7 +1,7 @@
 import { Panel } from "../_module.mjs";
 import { DocumentSelector } from "../../../applications/dialogs/_module.mjs";
 import { dotJoin, makeIcon, mergeMetadata, mixClasses, objectMap, toId } from "../../../utils/_module.mjs";
-import { EmbeddableDataMixin, PanelDataMixin, UsableDataMixin } from "../../mixins/_module.mjs";
+import { EmbeddableDataMixin, ExecutableDataMixin, PanelDataMixin } from "../../mixins/_module.mjs";
 import { BasePseudoDocument } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -11,10 +11,10 @@ const { fields } = foundry.data;
  * @todo Rename to `TrackedCondition`.
  * @mixes PanelData
  * @mixes EmbeddableData
- * @mixes UsableData
+ * @mixes ExecutableData
  */
 export default class VirtualCondition
-  extends mixClasses(BasePseudoDocument, PanelDataMixin, EmbeddableDataMixin, UsableDataMixin)
+  extends mixClasses(BasePseudoDocument, PanelDataMixin, EmbeddableDataMixin, ExecutableDataMixin)
 {
   static #ALLOWED_STATUSES;
 
@@ -98,9 +98,10 @@ export default class VirtualCondition
   /** @inheritDoc */
   get embedParts() {
     return {
-      action: this.statusEffect ? "useDoc" : undefined,
+      action: this.statusEffect ? "executeDoc" : undefined,
       color: this.color,
       draggable: false,
+      executable: Boolean(this.statusEffect),
       icons: this._embedIcons,
       identifier: this.identifier,
       img: this.img,
@@ -108,7 +109,6 @@ export default class VirtualCondition
       subtitle: _loc("TYPES.ActiveEffect.condition"),
       text: dotJoin(Array.from(this.sourceNames)),
       title: this.name,
-      usable: Boolean(this.statusEffect),
       uuid: this.uuid,
     };
   }
@@ -166,9 +166,9 @@ export default class VirtualCondition
   }
 
   /** @inheritDoc */
-  async _use(data = {}, options = {}) {
+  async _execute(data = {}, options = {}) {
     if (!this.statusEffect) { return; }
-    return super._use(data, Object.assign(options, { source: this.statusEffect }));
+    return super._execute(data, Object.assign(options, { source: this.statusEffect }));
   }
 
   /**

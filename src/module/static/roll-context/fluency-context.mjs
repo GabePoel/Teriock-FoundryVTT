@@ -1,8 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import usableContext from "./usable-context.mjs";
+import executableContext from "./executable-context.mjs";
 
 const fluencyContext = {
-  ...usableContext,
+  ...executableContext,
   revealed: "TERIOCK.SYSTEMS.Revealable.FIELDS.revealed.label",
   "type.fluency": "TYPES.ActiveEffect.fluency",
 };

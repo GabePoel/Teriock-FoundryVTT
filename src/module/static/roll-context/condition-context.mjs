@@ -1,8 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import usableContext from "./usable-context.mjs";
+import executableContext from "./executable-context.mjs";
 
 const conditionContext = {
-  ...usableContext,
+  ...executableContext,
   morph: "TERIOCK.SCHEMA.Morph.enabled.label",
   "morph.primary": "TERIOCK.ROLL_CONTEXT.Morph.primary",
   "type.condition": "TYPES.ActiveEffect.condition",

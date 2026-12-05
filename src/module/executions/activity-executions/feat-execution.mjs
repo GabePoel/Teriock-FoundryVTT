@@ -47,7 +47,7 @@ export default class FeatExecution extends mixClasses(BaseExecution, ThresholdEx
 
   /** @inheritDoc */
   get name() {
-    return this.source.useText;
+    return this.source.executionLabel;
   }
 
   /** @inheritDoc */

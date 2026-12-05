@@ -18,6 +18,7 @@ declare global {
       action?: string;
       color?: Color;
       draggable?: boolean;
+      executable?: boolean;
       hidden?: boolean;
       icons?: Teriock.Embeds.EmbedIcon[];
       id?: ID<TeriockActiveEffect | TeriockActor | TeriockItem>;
@@ -37,7 +38,6 @@ declare global {
       title: string;
       tooltip?: string;
       tooltipUuid?: UUID<TeriockDocument>;
-      usable?: boolean;
       uuid?: string | UUID<TeriockActiveEffect | TeriockActor | TeriockItem>;
     };
 

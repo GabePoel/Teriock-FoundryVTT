@@ -10,7 +10,7 @@ import { TradecraftExecutionMixin } from "../mixins/_module.mjs";
 export default class TradecraftCheckExecution extends mixClasses(BaseExecution, TradecraftExecutionMixin) {
   /** @inheritDoc */
   get name() {
-    return this.source.useText;
+    return this.source.executionLabel;
   }
 
   /** @inheritDoc */

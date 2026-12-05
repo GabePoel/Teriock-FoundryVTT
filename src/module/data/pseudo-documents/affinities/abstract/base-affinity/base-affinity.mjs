@@ -1,7 +1,7 @@
 import { dotJoin, makeIcon, mergeMetadata, mixClasses, toCamelCase } from "../../../../../utils/_module.mjs";
 import { SlugField } from "../../../../fields/_module.mjs";
 import { categorySuggestions } from "../../../../fields/tools/suggestions.mjs";
-import { EmbeddableDataMixin, PanelDataMixin, UsableDataMixin } from "../../../../mixins/_module.mjs";
+import { EmbeddableDataMixin, ExecutableDataMixin, PanelDataMixin } from "../../../../mixins/_module.mjs";
 import { MechanicPseudoDocument } from "../../../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -15,12 +15,12 @@ const { fields } = foundry.data;
  * @extends {MechanicPseudoDocument}
  * @mixes PanelData
  * @mixes EmbeddableData
- * @mixes UsableData
+ * @mixes ExecutableData
  * @property {BaseEffectSystem} parent
  * @property {TeriockActiveEffect} document
  */
 export default class BaseAffinity
-  extends mixClasses(MechanicPseudoDocument, PanelDataMixin, EmbeddableDataMixin, UsableDataMixin)
+  extends mixClasses(MechanicPseudoDocument, PanelDataMixin, EmbeddableDataMixin, ExecutableDataMixin)
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITIES.Base"];
@@ -128,9 +128,10 @@ export default class BaseAffinity
   /** @inheritDoc */
   get embedParts() {
     return {
-      action: "useDoc",
+      action: "executeDoc",
       color: this.color,
       draggable: false,
+      executable: true,
       icons: this._embedIcons,
       identifier: this.identifier,
       img: this.img,
@@ -138,7 +139,6 @@ export default class BaseAffinity
       subtitle: dotJoin([this.typeLabel, this.categoryLabel]),
       text: this.sourceName,
       title: this.name,
-      usable: true,
       uuid: this.uuid,
     };
   }
@@ -212,18 +212,18 @@ export default class BaseAffinity
   }
 
   /** @inheritDoc */
+  async _execute(data = {}, options = {}) {
+    options.competence = this.getCompetence();
+    options.source = this;
+    return super._execute(data, options);
+  }
+
+  /** @inheritDoc */
   _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
     if (path === "slug") { inputConfig.suggestions = this._suggestions; }
     if (path === "img") { inputConfig.placeholder = this._defaultImg; }
     if (path === "name") { inputConfig.placeholder = this._defaultName; }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);
-  }
-
-  /** @inheritDoc */
-  async _use(data = {}, options = {}) {
-    options.competence = this.getCompetence();
-    options.source = this;
-    return super._use(data, options);
   }
 
   /** @inheritDoc */

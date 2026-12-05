@@ -15,6 +15,11 @@ export default class AttributeModifierModel extends BaseModifierModel {
   }
 
   /** @inheritDoc */
+  get executionLabel() {
+    return _loc("TERIOCK.ROLLS.Feat.name", { value: this.name });
+  }
+
+  /** @inheritDoc */
   get name() {
     return TERIOCK.CONFIG.attribute[this.key].label;
   }
@@ -33,17 +38,12 @@ export default class AttributeModifierModel extends BaseModifierModel {
   }
 
   /** @inheritDoc */
-  get useText() {
-    return _loc("TERIOCK.ROLLS.Feat.name", { value: this.name });
+  async execute(options = {}) {
+    await super.execute(Object.assign(options, { source: this }));
   }
 
   /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), { passive: this.passive });
-  }
-
-  /** @inheritDoc */
-  async use(options = {}) {
-    await super.use(Object.assign(options, { source: this }));
   }
 }

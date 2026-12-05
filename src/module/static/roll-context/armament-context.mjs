@@ -1,10 +1,10 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import consumableContext from "./consumable-context.mjs";
-import usableContext from "./usable-context.mjs";
+import executableContext from "./executable-context.mjs";
 
 const armamentContext = {
   ...consumableContext,
-  ...usableContext,
+  ...executableContext,
   armament: "TYPES.Item.armament",
   "type.body": "TYPES.Item.body",
   "type.equipment": "TYPES.Item.equipment",

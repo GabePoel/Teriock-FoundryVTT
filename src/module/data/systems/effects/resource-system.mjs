@@ -19,7 +19,7 @@ export default class ResourceSystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.resource,
     initialConsumable: true,
     kinds: _replace(TERIOCK.CONFIG.effect.kind),
-    tags: { usable: true },
+    tags: { executable: true },
     type: "resource",
   });
 

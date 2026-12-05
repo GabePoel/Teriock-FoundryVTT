@@ -1,9 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import stattedContext from "./statted-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const mountContext = {
-  ...usableContext,
+  ...executableContext,
   "type.mount": "TYPES.Item.mount",
 
   attuned: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned",

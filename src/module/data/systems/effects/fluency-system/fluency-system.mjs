@@ -37,7 +37,7 @@ export default class FluencySystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.fluency,
     importable: true,
     initialCompetence: 2,
-    tags: { usable: true },
+    tags: { executable: true },
     type: "fluency",
   });
 

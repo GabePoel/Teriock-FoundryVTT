@@ -1,9 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const propertyContext = {
-  ...usableContext,
+  ...executableContext,
   "type.property": "TYPES.ActiveEffect.property",
 
   "dmg.extra": "TERIOCK.ROLL_CONTEXT.Property.extraDamage",

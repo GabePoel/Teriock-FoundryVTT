@@ -20,7 +20,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.attunement,
     initialKind: "other",
     kinds: _replace(TERIOCK.CONFIG.attunement.kind),
-    tags: { usable: true },
+    tags: { executable: true },
     type: "attunement",
   });
 

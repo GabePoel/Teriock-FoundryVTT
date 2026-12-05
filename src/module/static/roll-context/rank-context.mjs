@@ -1,9 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import stattedContext from "./statted-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const rankContext = {
-  ...usableContext,
+  ...executableContext,
   "type.rank": "TYPES.Item.rank",
 
   "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",

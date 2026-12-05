@@ -60,7 +60,7 @@ export default function ChildDocumentMixin(Base) {
 
     /** @inheritDoc */
     async use(options = {}) {
-      await this.system.use(options);
+      await this.system.execute(options);
     }
   }
 

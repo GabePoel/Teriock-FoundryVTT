@@ -281,6 +281,11 @@ export default function ArmamentSystemMixin(Base) {
       return Object.assign(parts, { text: dotJoin([this.damageTag, ...this._defenseBar.wrappers, parts.text]) });
     }
 
+    /** @inheritDoc */
+    get executionIcon() {
+      return this.hasAttack ? TERIOCK.DISPLAY.icons.manifest.ui.damage : super.executionIcon;
+    }
+
     /**
      * Whether this has an attack.
      * @returns {boolean}
@@ -392,22 +397,17 @@ export default function ArmamentSystemMixin(Base) {
       return _loc("TERIOCK.SYSTEMS.Armament.PANELS.bv", { value: this.bv.value });
     }
 
-    /** @inheritDoc */
-    get useIcon() {
-      return this.hasAttack ? TERIOCK.DISPLAY.icons.manifest.ui.damage : super.useIcon;
-    }
-
     /**
      * @inheritDoc
      * @param {object} [data]
      * @param {Teriock.Execution.ArmamentExecutionOptions} [options]
      */
-    async _use(data = {}, options = {}) {
+    async _execute(data = {}, options = {}) {
       if (this.settings.getSetting("rollAttackOnUse")) {
         await this.actor?.useDocument("ability:basic-attack");
       }
       data.commands ??= this.commands;
-      await super._use(data, options);
+      await super._execute(data, options);
     }
 
     /** @inheritDoc */

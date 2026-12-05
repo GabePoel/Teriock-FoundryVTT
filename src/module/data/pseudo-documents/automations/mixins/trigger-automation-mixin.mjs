@@ -26,7 +26,7 @@ export default function TriggerAutomationMixin(Base) {
       const paths = super._triggerPaths;
       if (
         this.makesChatData && this.metadata.tags.interactInExecution
-        && this.getNearestDocument()?.metadata?.tags?.usable
+        && this.getNearestDocument()?.metadata?.tags?.executable
       ) {
         paths.push("interactInExecution");
       }

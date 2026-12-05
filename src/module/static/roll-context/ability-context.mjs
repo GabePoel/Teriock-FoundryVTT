@@ -1,9 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const abilityContext = {
-  ...usableContext,
+  ...executableContext,
   basic: "TERIOCK.SYSTEMS.Ability.FIELDS.basic.label",
   conjured: "TERIOCK.COMMON.Conjured",
   es: "TERIOCK.SYSTEMS.Ability.FIELDS.elderSorcery.label",

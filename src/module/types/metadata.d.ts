@@ -57,6 +57,7 @@ declare global {
       attunable: boolean;
       blocks: boolean;
       consumable: boolean;
+      executable: boolean;
       granted: boolean;
       hierarchy: boolean;
       morph: boolean;
@@ -65,7 +66,6 @@ declare global {
       statted: boolean;
       triggerable: boolean;
       untrackable: boolean;
-      usable: boolean;
       wiki: boolean;
     };
 

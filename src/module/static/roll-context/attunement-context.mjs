@@ -1,8 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import usableContext from "./usable-context.mjs";
+import executableContext from "./executable-context.mjs";
 
 const attunementContext = {
-  ...usableContext,
+  ...executableContext,
   "type.attunement": "TYPES.ActiveEffect.attunement",
 
   target: "TERIOCK.SYSTEMS.Attunement.FIELDS.target.label",

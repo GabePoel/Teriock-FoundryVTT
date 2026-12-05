@@ -12,6 +12,11 @@ export default class TradecraftModifierModel extends BaseModifierModel {
   }
 
   /** @inheritDoc */
+  get executionLabel() {
+    return _loc("TERIOCK.ROLLS.Tradecraft.name", { value: this.name });
+  }
+
+  /** @inheritDoc */
   get name() {
     return getName(`tradecraft:${this.key}`);
   }
@@ -22,12 +27,7 @@ export default class TradecraftModifierModel extends BaseModifierModel {
   }
 
   /** @inheritDoc */
-  get useText() {
-    return _loc("TERIOCK.ROLLS.Tradecraft.name", { value: this.name });
-  }
-
-  /** @inheritDoc */
-  async use(options = {}) {
-    await super.use(Object.assign(options, { source: this }));
+  async execute(options = {}) {
+    await super.execute(Object.assign(options, { source: this }));
   }
 }

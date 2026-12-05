@@ -47,7 +47,7 @@ export default class PropertySystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.property,
     importable: true,
     sortPaths: ["system.kindIndex", "name", "_stats.createdTime"],
-    tags: { usable: true },
+    tags: { executable: true },
     type: "property",
   });
 

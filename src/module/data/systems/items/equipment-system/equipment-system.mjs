@@ -68,7 +68,7 @@ export default class EquipmentSystem
     initialKind: "mundane",
     kinds: _replace(TERIOCK.CONFIG.equipment.kind),
     preserveOnRefresh: ["system.identification", ...super.metadata.preserveOnRefresh],
-    tags: { usable: true },
+    tags: { executable: true },
     type: "equipment",
   });
 

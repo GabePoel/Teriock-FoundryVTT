@@ -24,7 +24,7 @@ export default class BodySystem
     importable: true,
     initialKind: "intrinsic",
     kinds: _replace({ intrinsic: TERIOCK.CONFIG.effect.kind.intrinsic, ...TERIOCK.CONFIG.equipment.kind }),
-    tags: { usable: true },
+    tags: { executable: true },
     type: "body",
   });
 

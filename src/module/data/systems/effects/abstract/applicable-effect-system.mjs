@@ -30,7 +30,7 @@ export default class ApplicableEffectSystem
   static metadata = mergeMetadata(super.metadata, {
     automationTags: { passive: true, triggered: true },
     childTypes: ["ability", "fluency", "property", "resource"],
-    tags: { applicable: true, usable: true },
+    tags: { applicable: true, executable: true },
   });
 
   /** @inheritDoc */
@@ -78,6 +78,11 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
+  get executionLabel() {
+    return _loc("TERIOCK.SYSTEMS.Condition.USAGE.use", { value: this.parent.name });
+  }
+
+  /** @inheritDoc */
   get isPassive() {
     return true;
   }
@@ -88,8 +93,15 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
-  get useText() {
-    return _loc("TERIOCK.SYSTEMS.Condition.USAGE.use", { value: this.parent.name });
+  async _execute(data = {}, options = {}) {
+    return super._execute(
+      data,
+      Object.assign(options, {
+        actor: this.actor,
+        expiration: this.expirations.active.find((e) => e.method === "roll"),
+        source: this.parent,
+      }),
+    );
   }
 
   /** @inheritDoc */
@@ -119,18 +131,6 @@ export default class ApplicableEffectSystem
     if (
       CONFIG.ActiveEffect.expiryAction === "update" && foundry.utils.getProperty(changes, "duration.expired") === true
     ) { await this.parent.fireTrigger("expireEffect"); }
-  }
-
-  /** @inheritDoc */
-  async _use(data = {}, options = {}) {
-    return super._use(
-      data,
-      Object.assign(options, {
-        actor: this.actor,
-        expiration: this.expirations.active.find((e) => e.method === "roll"),
-        source: this.parent,
-      }),
-    );
   }
 
   /**

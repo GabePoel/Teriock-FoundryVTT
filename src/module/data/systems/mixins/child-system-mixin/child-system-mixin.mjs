@@ -2,7 +2,7 @@ import { AutomatableSystemMixin, CommonSystemMixin, HierarchySystemMixin } from 
 import { TeriockChatMessage } from "../../../../documents/_module.mjs";
 import { makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { FormulaField, MultiChangeField } from "../../../fields/_module.mjs";
-import { UsableDataMixin } from "../../../mixins/_module.mjs";
+import { ExecutableDataMixin } from "../../../mixins/_module.mjs";
 import { CommonDocumentSettingsModel } from "../../../models/settings-models/_module.mjs";
 
 const { fields } = foundry.data;
@@ -20,7 +20,7 @@ export default function ChildSystemMixin(Base) {
   /**
    * @mixes CommonSystem
    * @mixes AutomatableSystem
-   * @mixes UsableData
+   * @mixes ExecutableData
    * @mixes HierarchySystem
    * @mixin
    * @implements {Teriock.Models.ChildSystemData}
@@ -29,7 +29,7 @@ export default function ChildSystemMixin(Base) {
     extends mixClasses(
       /** @type {InitializedDataModel<T, Teriock.Models.ChildSystemData>} */ (Base),
       CommonSystemMixin,
-      UsableDataMixin,
+      ExecutableDataMixin,
       AutomatableSystemMixin,
       HierarchySystemMixin,
     )
@@ -188,11 +188,21 @@ export default function ChildSystemMixin(Base) {
     /** @inheritDoc */
     get embedParts() {
       return Object.assign(super.embedParts, {
-        action: "useDoc",
+        action: "executeDoc",
+        executable: true,
         makeTooltip: true,
         struck: this.parent.disabled,
-        usable: true,
       });
+    }
+
+    /** @inheritDoc */
+    get executionLabel() {
+      return _loc("TERIOCK.SYSTEMS.Child.USAGE.use", { value: this.parent.name });
+    }
+
+    /** @returns {boolean} */
+    get isExecutable() {
+      return this.constructor.metadata.tags.executable;
     }
 
     /**
@@ -201,11 +211,6 @@ export default function ChildSystemMixin(Base) {
      */
     get isSuppressed() {
       return Object.entries(this._getTipSuppressions()).some(([k, s]) => !this.ignoredSuppressions.has(k) && s());
-    }
-
-    /** @returns {boolean} */
-    get isUsable() {
-      return this.constructor.metadata.tags.usable;
     }
 
     /**
@@ -217,8 +222,10 @@ export default function ChildSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get useText() {
-      return _loc("TERIOCK.SYSTEMS.Child.USAGE.use", { value: this.parent.name });
+    async _execute(data = {}, options = {}) {
+      options.actor ??= this.actor;
+      options.source = this.parent;
+      await this.constructor.executionClass.create(data, options);
     }
 
     /**
@@ -267,13 +274,6 @@ export default function ChildSystemMixin(Base) {
       return this.forceSuppressed;
     }
 
-    /** @inheritDoc */
-    async _use(data = {}, options = {}) {
-      options.actor ??= this.actor;
-      options.source = this.parent;
-      await this.constructor.executionClass.create(data, options);
-    }
-
     /**
      * Ensure {@link ChildSystem._kindBar} is the first panel bar.
      * @param {Teriock.Panels.PanelBar[]} [bars]
@@ -290,10 +290,10 @@ export default function ChildSystemMixin(Base) {
       entries.push(...[
         {
           group: "usage",
-          icon: makeIcon(this.useIcon, "contextMenu"),
-          label: this.useText,
-          visible: this.isUsable,
-          onClick: async () => await this.use(),
+          icon: makeIcon(this.executionIcon, "contextMenu"),
+          label: this.executionLabel,
+          visible: this.isExecutable,
+          onClick: async () => await this.execute(),
         },
         {
           group: "control",

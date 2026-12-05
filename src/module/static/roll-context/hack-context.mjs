@@ -1,8 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
-import usableContext from "./usable-context.mjs";
 
-const hackContext = { ...usableContext, "type.hack": "TYPES.ActiveEffect.hack" };
+const hackContext = { ...executableContext, "type.hack": "TYPES.ActiveEffect.hack" };
 
 export default hackContext;
 

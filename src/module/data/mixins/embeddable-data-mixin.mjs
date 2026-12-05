@@ -62,7 +62,7 @@ export default function EmbeddableDataMixin(Base) {
      * @returns {Promise<HTMLElement|HTMLCollection|null>}
      */
     async _embedBlock(config, options = {}) {
-      const embedContext = foundry.utils.mergeObject(this.embedParts, { ...config, usable: false });
+      const embedContext = foundry.utils.mergeObject(this.embedParts, { ...config, executable: false });
       if (options.relativeTo) { embedContext.relative = options.relativeTo.uuid; }
       const html = await TeriockTextEditor.renderTemplate("teriock/ui/block", embedContext);
       return foundry.utils.parseHTML(html);
@@ -81,7 +81,7 @@ export default function EmbeddableDataMixin(Base) {
             if (!fn) { return; }
             ev.stopImmediatePropagation();
             ev.preventDefault();
-            if (["chatDoc", "openDoc", "useDoc"].includes(action) || checkEditable(relative)) {
+            if (["chatDoc", "executeDoc", "openDoc"].includes(action) || checkEditable(relative)) {
               await fn(ev, relative);
             }
           });

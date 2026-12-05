@@ -4,7 +4,7 @@ import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { BaseDataModel } from "../../../abstract/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../fields/tools/builders.mjs";
-import { ThresholdDataMixin, UsableDataMixin } from "../../../mixins/_module.mjs";
+import { ExecutableDataMixin, ThresholdDataMixin } from "../../../mixins/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -15,10 +15,10 @@ const { fields } = foundry.data;
 /**
  * A data model for some rollable modifier that has a score associated with it.
  * @extends {BaseDataModel}
- * @mixes UsableData
+ * @mixes ExecutableData
  * @mixes ThresholdData
  */
-export default class BaseModifierModel extends mixClasses(BaseDataModel, UsableDataMixin, ThresholdDataMixin) {
+export default class BaseModifierModel extends mixClasses(BaseDataModel, ExecutableDataMixin, ThresholdDataMixin) {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODELS.BaseModifier"];
 

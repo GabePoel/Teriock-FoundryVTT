@@ -1,7 +1,7 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import usableContext from "./usable-context.mjs";
+import executableContext from "./executable-context.mjs";
 
-const coverContext = { ...usableContext, "type.cover": "TYPES.ActiveEffect.cover" };
+const coverContext = { ...executableContext, "type.cover": "TYPES.ActiveEffect.cover" };
 
 export default coverContext;
 

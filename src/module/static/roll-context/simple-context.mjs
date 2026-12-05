@@ -1,9 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
 import stattedContext from "./statted-context.mjs";
-import usableContext from "./usable-context.mjs";
 
-const simpleContext = { ...usableContext, ...stattedContext };
+const simpleContext = { ...executableContext, ...stattedContext };
 
 export default simpleContext;
 

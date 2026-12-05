@@ -1,11 +1,11 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import consumableContext from "./consumable-context.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const resourceContext = {
   ...consumableContext,
-  ...usableContext,
+  ...executableContext,
   "type.resource": "TYPES.ActiveEffect.resource",
 
   revealed: "TERIOCK.SYSTEMS.Revealable.FIELDS.revealed.label",

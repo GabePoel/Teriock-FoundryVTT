@@ -22,14 +22,14 @@ export default class InitiativeModifierModel extends BaseModifierModel {
   }
 
   /** @inheritDoc */
-  getLocalRollData() {
-    return omit(super.getLocalRollData(), ["score"]);
+  async execute(options = {}) {
+    const roller = this.actor.defaultCombatant;
+    if (!roller) { return; }
+    await super.execute(Object.assign(options, { roller, source: roller.group ?? roller }));
   }
 
   /** @inheritDoc */
-  async use(options = {}) {
-    const roller = this.actor.defaultCombatant;
-    if (!roller) { return; }
-    await super.use(Object.assign(options, { roller, source: roller.group ?? roller }));
+  getLocalRollData() {
+    return omit(super.getLocalRollData(), ["score"]);
   }
 }

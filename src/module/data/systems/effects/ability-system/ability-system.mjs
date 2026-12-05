@@ -74,9 +74,14 @@ export default class AbilitySystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.ability,
     importable: true,
     sortPaths: ["system.kindIndex", "name", "_stats.createdTime"],
-    tags: { usable: true },
+    tags: { executable: true },
     type: "ability",
   });
+
+  /** @inheritDoc */
+  static get executionClass() {
+    return AbilityExecution;
+  }
 
   /** @inheritDoc */
   static defineSchema() {
@@ -250,13 +255,24 @@ export default class AbilitySystem
   }
 
   /** @inheritDoc */
-  get isPassive() {
-    return this.maneuver === "passive";
+  get executionIcon() {
+    return TERIOCK.DISPLAY.icons.manifest.interaction[this.interaction];
   }
 
   /** @inheritDoc */
-  get isUsable() {
-    return super.isUsable && !this.isVirtual;
+  get executionLabel() {
+    if (this.spell) { return _loc("TERIOCK.SYSTEMS.Ability.USAGE.cast", { value: this.parent.name }); }
+    return super.executionLabel;
+  }
+
+  /** @inheritDoc */
+  get isExecutable() {
+    return super.isExecutable && !this.isVirtual;
+  }
+
+  /** @inheritDoc */
+  get isPassive() {
+    return this.maneuver === "passive";
   }
 
   /**
@@ -317,26 +333,14 @@ export default class AbilitySystem
     }, ...super.mechanicToggles];
   }
 
-  /** @inheritDoc */
-  get useIcon() {
-    return TERIOCK.DISPLAY.icons.manifest.interaction[this.interaction];
-  }
-
-  /** @inheritDoc */
-  get useText() {
-    if (this.spell) { return _loc("TERIOCK.SYSTEMS.Ability.USAGE.cast", { value: this.parent.name }); }
-    return super.useText;
-  }
-
   /**
    * @inheritDoc
    * @param {object} [data]
    * @param {Teriock.Execution.AbilityExecutionOptions} [options]
    */
-  async _use(data = {}, options = {}) {
-    options.source = this.parent;
+  async _execute(data = {}, options = {}) {
     if (this.grantOnly && this.parent.parent?.metadata?.tags?.armament) { options.armament = this.parent.parent; }
-    await AbilityExecution.create(data, options);
+    await super._execute(data, options);
   }
 
   /** @inheritDoc */

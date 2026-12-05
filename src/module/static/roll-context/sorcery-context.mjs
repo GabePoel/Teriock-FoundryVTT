@@ -1,9 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const sorceryContext = {
-  ...usableContext,
+  ...executableContext,
   "type.sorcery": "TYPES.Item.sorcery",
 
   "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",

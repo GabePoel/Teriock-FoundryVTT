@@ -1,10 +1,10 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
 import stattedContext from "./statted-context.mjs";
-import usableContext from "./usable-context.mjs";
 
 const speciesContext = {
-  ...usableContext,
+  ...executableContext,
   "type.species": "TYPES.Item.species",
 
   br: "TERIOCK.SYSTEMS.Species.FIELDS.br.label",

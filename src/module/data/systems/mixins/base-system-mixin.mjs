@@ -37,6 +37,7 @@ export default function BaseSystemMixin(Base) {
         attunable: false,
         blocks: false,
         consumable: false,
+        executable: false,
         granted: false,
         hierarchy: false,
         morph: false,
@@ -45,7 +46,6 @@ export default function BaseSystemMixin(Base) {
         statted: false,
         triggerable: false,
         untrackable: false,
-        usable: false,
         wiki: false,
       },
       type: "",
@@ -287,7 +287,7 @@ export default function BaseSystemMixin(Base) {
      * @returns {boolean}
      */
     get makesChatData() {
-      return this.metadata.tags.usable;
+      return this.metadata.tags.executable;
     }
 
     /**

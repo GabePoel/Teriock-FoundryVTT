@@ -1,8 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
-import usableContext from "./usable-context.mjs";
 
-const imbuementContext = { ...usableContext, "type.imbuement": "TYPES.ActiveEffect.imbuement" };
+const imbuementContext = { ...executableContext, "type.imbuement": "TYPES.ActiveEffect.imbuement" };
 
 export default imbuementContext;
 

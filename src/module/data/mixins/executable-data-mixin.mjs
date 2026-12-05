@@ -4,16 +4,16 @@ import { CompetenceModel } from "../models/_module.mjs";
 const { fields } = foundry.data;
 
 /**
- * Mixin for data models that can be used. This typically involves running an execution.
+ * Mixin for data models that run an execution.
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function UsableDataMixin(Base) {
+export default function ExecutableDataMixin(Base) {
   /** @mixin */
-  class UsableData extends Base {
+  class ExecutableData extends Base {
     /**
-     * The type of execution this uses.
-     * @returns {typeof DocumentExecution}
+     * The type of execution this runs.
+     * @returns {typeof BaseExecution}
      */
     static get executionClass() {
       return teriock.executions.abstract.BaseExecution;
@@ -41,39 +41,55 @@ export default function UsableDataMixin(Base) {
     /** @inheritDoc */
     get _embedActions() {
       return Object.assign(super._embedActions ?? {}, {
-        useDoc: {
-          primary: async (event, relative) => await this.use({ actor: relative?.actor, event }),
-          secondary: async (event, relative) => await this.use({ actor: relative?.actor, event }),
+        executeDoc: {
+          primary: async (event, relative) => await this.execute({ actor: relative?.actor, event }),
+          secondary: async (event, relative) => await this.execute({ actor: relative?.actor, event }),
         },
       });
     }
 
     /**
-     * An icon that represents using this.
+     * An icon that represents executing this.
      * @returns {string}
      */
-    get useIcon() {
+    get executionIcon() {
       return TERIOCK.DISPLAY.icons.manifest.ui.dice;
     }
 
     /**
-     * A string that represents using this.
+     * A label that represents executing this.
      * @returns {string}
      */
-    get useText() {
-      return _loc("TERIOCK.MODELS.Usable.USAGE.use");
+    get executionLabel() {
+      return _loc("TERIOCK.MODELS.Executable.USAGE.use");
     }
 
     /**
-     * Use this without any hook or trigger calls.
+     * Execute this without any hook or trigger calls.
      * @param {object} [data] - Execution schema data.
      * @param {object} [options] - Execution construction context.
      * @returns {Promise<void>}
      */
-    async _use(data = {}, options = {}) {
+    async _execute(data = {}, options = {}) {
       options.actor ??= this.actor;
       options.source ??= this;
       await this.constructor.executionClass.create(data, options);
+    }
+
+    /**
+     * Execute this.
+     * @param {Teriock.Command.UseOptions} options
+     * @returns {Promise<void>}
+     */
+    async execute(options = {}) {
+      options.source ??= this.parent;
+      const data = { ...options };
+      if (options.event) {
+        const parsed = this.constructor.parseEvent(options.event, options.source);
+        Object.assign(data, parsed.data);
+        Object.assign(options, parsed.options);
+      }
+      await this._execute(data, options);
     }
 
     /** @inheritDoc */
@@ -84,23 +100,7 @@ export default function UsableDataMixin(Base) {
         proficient: Number(this.competence?.proficient),
       });
     }
-
-    /**
-     * Use this.
-     * @param {Teriock.Command.UseOptions} options
-     * @returns {Promise<void>}
-     */
-    async use(options = {}) {
-      options.source ??= this.parent;
-      const data = { ...options };
-      if (options.event) {
-        const parsed = this.constructor.parseEvent(options.event, options.source);
-        Object.assign(data, parsed.data);
-        Object.assign(options, parsed.options);
-      }
-      await this._use(data, options);
-    }
   }
 
-  return UsableData;
+  return ExecutableData;
 }

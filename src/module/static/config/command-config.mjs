@@ -555,7 +555,7 @@ const commandConfig = {
   feat: {
     args: ["attribute"],
     execute: each(async (a, o) => {
-      await a.system.attributes[o.attribute ?? "mov"].use({ ...o });
+      await a.system.attributes[o.attribute ?? "mov"].execute({ ...o });
     }),
     playable: true,
     reverse: "feat",
@@ -847,7 +847,7 @@ const commandConfig = {
     aliases: ["tc"],
     args: ["tradecraft"],
     execute: each(async (a, o) => {
-      await a.system.tradecrafts[o.tradecraft ?? "artist"].use({ ...o });
+      await a.system.tradecrafts[o.tradecraft ?? "artist"].execute({ ...o });
     }),
     playable: true,
     reverse: "tradecraft",

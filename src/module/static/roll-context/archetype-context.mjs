@@ -1,8 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import usableContext from "./usable-context.mjs";
+import executableContext from "./executable-context.mjs";
 
 const archetypeContext = {
-  ...usableContext,
+  ...executableContext,
   "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",
   "type.archetype": "TYPES.Item.archetype",
 };
