@@ -15,27 +15,17 @@ const { fields } = foundry.data;
 export function speciesMorphFields() {
   return {
     img: new fields.FilePathField({
-      blank: true,
       categories: ["IMAGE"],
       hint: "TERIOCK.SCHEMA.Morph.img.hint",
-      initial: null,
       label: "TERIOCK.SCHEMA.Morph.img.label",
-      nullable: true,
       placeholder: _loc("COMMON.None"),
-      required: false,
-      trim: true,
     }),
     ring: new TernaryField({ hint: "TERIOCK.SCHEMA.Morph.ring.hint", label: "TERIOCK.SCHEMA.Morph.ring.label" }),
     ringImg: new fields.FilePathField({
-      blank: true,
       categories: ["IMAGE"],
       hint: "TERIOCK.SCHEMA.Morph.ringImg.hint",
-      initial: null,
       label: "TERIOCK.SCHEMA.Morph.ringImg.label",
-      nullable: true,
       placeholder: _loc("COMMON.None"),
-      required: false,
-      trim: true,
     }),
   };
 }

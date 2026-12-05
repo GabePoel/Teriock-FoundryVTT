@@ -226,7 +226,7 @@ export default {
   hack: {
     arm: "ms-back-hand",
     body: "ms-pulmonology",
-    ear: "ms-hearing",
+    ear: "ms-hearing-aid",
     eye: "ms-visibility",
     leg: "ms-barefoot",
     mouth: "ms-lips",
