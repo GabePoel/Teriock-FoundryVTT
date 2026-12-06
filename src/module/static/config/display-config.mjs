@@ -8,6 +8,7 @@ export default {
     costs: "TERIOCK.COMMON.Costs",
     combat: "TERIOCK.COMMON.Combat",
     metaphysics: "TERIOCK.COMMON.Metaphysics",
+    taxonomy: "TERIOCK.COMMON.Taxonomy",
     attributes: "TERIOCK.COMMON.Attributes",
     morph: "TERIOCK.COMMON.Morph",
   },

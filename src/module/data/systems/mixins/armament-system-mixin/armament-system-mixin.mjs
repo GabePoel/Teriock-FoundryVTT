@@ -2,7 +2,7 @@ import { AttackSystemMixin, MetaphysicsSystemMixin } from "../_module.mjs";
 import { listFormat, secondaryFormat } from "../../../../helpers/localization.mjs";
 import { dotJoin, getName, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
-import { rollableFormulaField, slugSetField } from "../../../fields/tools/builders.mjs";
+import { rollableFormulaField, suggestionSlugSetField } from "../../../fields/tools/builders.mjs";
 import {
   ArmamentRangeUnitModel,
   ArmamentReachUnitModel,
@@ -50,7 +50,7 @@ export default function ArmamentSystemMixin(Base) {
       return Object.assign(super.defineSchema(), {
         av: new fields.EmbeddedDataField(DefenseModel),
         bv: new fields.EmbeddedDataField(DefenseModel),
-        classifications: slugSetField(TERIOCK.CONFIG.equipment.classifications),
+        classifications: suggestionSlugSetField(TERIOCK.CONFIG.equipment.classifications),
         commands: new fields.SetField(
           new fields.StringField({
             choices: objectMap(TERIOCK.CONFIG.command, i => i.numeric?.take, {
@@ -153,8 +153,8 @@ export default function ArmamentSystemMixin(Base) {
     get _classificationTags() {
       return Array.from(this.classifications).map(t => {
         return {
-          label: TERIOCK.CONFIG.equipment.classifications[t]?.label,
-          tooltip: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
+          label: TERIOCK.CONFIG.equipment.classifications[t]?.label ?? t,
+          tooltip: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
         };
       });
     }
@@ -225,7 +225,7 @@ export default function ArmamentSystemMixin(Base) {
 
     /** @inheritDoc */
     get _displayInputs() {
-      return [...super._displayInputs, ...this._displayInputsArmament];
+      return ["system.classifications", ...super._displayInputs, ...this._displayInputsArmament];
     }
 
     /**

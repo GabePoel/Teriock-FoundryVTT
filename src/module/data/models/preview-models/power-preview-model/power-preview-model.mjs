@@ -1,4 +1,4 @@
-import { nullStringField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
 /**
@@ -9,7 +9,7 @@ export default class PowerPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      kind: nullStringField({ choices: TERIOCK.CONFIG.kind.default, label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
+      kind: choiceSetField(TERIOCK.CONFIG.kind.default, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
     });
   }
 

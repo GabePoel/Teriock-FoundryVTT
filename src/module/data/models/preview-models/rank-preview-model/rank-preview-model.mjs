@@ -1,5 +1,5 @@
 import { pathSorterFactory } from "../../../../utils/_module.mjs";
-import { archetypeField, classField, nullStringField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField, classesField } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
 /**
@@ -33,9 +33,11 @@ export default class RankPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      archetype: archetypeField({ initial: null, nullable: true }),
-      class: classField({ initial: null, nullable: true }),
-      kind: nullStringField({ choices: TERIOCK.CONFIG.class.kind, label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
+      archetype: choiceSetField(TERIOCK.CONFIG.class.archetypes, {
+        label: "TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label",
+      }),
+      class: classesField({ label: "TERIOCK.SYSTEMS.Rank.FIELDS.class.label" }),
+      kind: choiceSetField(TERIOCK.CONFIG.class.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
     });
   }
 
@@ -56,7 +58,7 @@ export default class RankPreviewModel extends BasePreviewModel {
       let matches;
       if (document?.type === "archetype") {
         matches = this._checkValueFilter(f.archetype, document?.system?.slug)
-          && (!f.class || document.system.classSlugs?.has(f.class));
+          && (!f.class.size || !f.class.isDisjointFrom(document.system.classSlugs));
       } else {
         matches = this._checkValueFilter(f.archetype, system?.archetype)
           && this._checkValueFilter(f.class, system?.class);

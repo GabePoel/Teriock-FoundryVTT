@@ -1,4 +1,4 @@
-import { levelField, slugSetField } from "../../../fields/tools/builders.mjs";
+import { levelField, metaphysicsSchema } from "../../../fields/tools/builders.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 /**
@@ -18,12 +18,9 @@ export default function MetaphysicsSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        domains: slugSetField(TERIOCK.CONFIG.metaphysics.domains),
-        effectTypes: slugSetField(TERIOCK.CONFIG.metaphysics.effectTypes),
-        elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements),
+        ...metaphysicsSchema(),
         illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
         insanityLevel: levelField(TERIOCK.CONFIG.metaphysics.insanityLevels),
-        powerSources: slugSetField(TERIOCK.CONFIG.metaphysics.powerSources),
         transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
       });
     }
@@ -95,13 +92,13 @@ export default function MetaphysicsSystemMixin(Base) {
       return [
         ...Array.from(this.powerSources).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.powerSources[t]?.label,
+            label: TERIOCK.CONFIG.metaphysics.powerSources[t]?.label ?? t,
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",
           };
         }),
         ...Array.from(this.domains).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.domains[t]?.label,
+            label: TERIOCK.CONFIG.metaphysics.domains[t]?.label ?? t,
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
           };
         }),
@@ -113,7 +110,7 @@ export default function MetaphysicsSystemMixin(Base) {
         }),
         ...Array.from(this.effectTypes.difference(this.powerSources)).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label,
+            label: TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label ?? t,
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
           };
         }),

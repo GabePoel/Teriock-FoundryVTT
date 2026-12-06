@@ -1,4 +1,5 @@
-import { levelField, slugSetField } from "../../../fields/tools/builders.mjs";
+import { levelField, taxonomySchema } from "../../../fields/tools/builders.mjs";
+import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 /**
  * Data mixin to support taxonomy tags.
@@ -17,8 +18,7 @@ export default function TaxonomySystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        families: slugSetField(TERIOCK.CONFIG.species.families),
-        traits: slugSetField(TERIOCK.CONFIG.species.traits),
+        ...taxonomySchema(),
         undeadLevel: levelField(TERIOCK.CONFIG.species.undeadLevels),
       });
     }
@@ -27,15 +27,27 @@ export default function TaxonomySystemMixin(Base) {
     get _displayInputs() {
       return [
         ...super._displayInputs,
-        "system.traits",
-        ...(this.traits.has("undead") ? ["system.undeadLevel"] : []),
-        "system.families",
+        ...["system.traits", ...(this.traits.has("undead") ? ["system.undeadLevel"] : []), "system.families"].map(
+          path => ({ group: "taxonomy", path })
+        ),
       ];
     }
 
     /** @inheritDoc */
     get _displayTags() {
       return [...super._displayTags, ...this._taxonomyTags];
+    }
+
+    /**
+     * Taxonomy panel bar.
+     * @returns {Teriock.Panels.PanelBar}
+     */
+    get _taxonomyBar() {
+      return {
+        icon: TERIOCK.DISPLAY.icons.manifest.species.traits,
+        label: _loc("TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label"),
+        wrappers: Panel.simplifyTags(this._taxonomyTags),
+      };
     }
 
     /**
@@ -48,7 +60,7 @@ export default function TaxonomySystemMixin(Base) {
         ...Array.from(
           traits,
           t => ({
-            label: TERIOCK.CONFIG.species.traits[t]?.label,
+            label: TERIOCK.CONFIG.species.traits[t]?.label ?? t,
             tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label",
           }),
         ),
@@ -61,7 +73,7 @@ export default function TaxonomySystemMixin(Base) {
         ...Array.from(
           families,
           f => ({
-            label: TERIOCK.CONFIG.species.families[f]?.label,
+            label: TERIOCK.CONFIG.species.families[f]?.label ?? f,
             tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
           }),
         ),

@@ -1,7 +1,7 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ElderSorceryWordsField, ExtendedSetField, FormulaField, IdentifierField } from "../../../fields/_module.mjs";
-import { slugSetField } from "../../../fields/tools/builders.mjs";
+import { choiceSlugSetField } from "../../../fields/tools/builders.mjs";
 import ElderSorceryWordsModel from "../../../models/elder-sorcery-words-model/elder-sorcery-words-model.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
 import { SelectionAutomationMixin } from "../mixins/_module.mjs";
@@ -24,7 +24,7 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements, {
+      elements: choiceSlugSetField(TERIOCK.CONFIG.metaphysics.elements, {
         initial: Object.keys(TERIOCK.CONFIG.metaphysics.elements),
         inputType: "checkboxes",
       }),
@@ -32,7 +32,7 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
       globalUuids: new fields.SetField(new fields.DocumentUUIDField({ type: "JournalEntryPage" })),
       maxOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
       minOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
-      parts: slugSetField(TERIOCK.CONFIG.elderSorcery.partsOfSpeech, {
+      parts: choiceSlugSetField(TERIOCK.CONFIG.elderSorcery.partsOfSpeech, {
         columns: 4,
         initial: Object.keys(TERIOCK.CONFIG.elderSorcery.partsOfSpeech),
         inputType: "checkboxes",

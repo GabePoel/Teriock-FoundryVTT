@@ -253,18 +253,14 @@ export default class BasePreviewModel extends BaseDataModel {
 
   /**
    * Check a value filter.
-   * @param {string|number|null} filter
+   * @param {Set<string|number>} filter
    * @param {*} value
    * @returns {boolean}
    */
   _checkValueFilter(filter, value) {
-    if (filter === null || filter === "") { return true; }
-    if (Array.isArray(value)) {
-      return value.includes(filter);
-    } else if (foundry.utils.getType(value) === "Set") {
-      return value.has(filter);
-    }
-    return value === filter;
+    if (!filter?.size) { return true; }
+    if (value instanceof Set || Array.isArray(value)) { return filter.isSubsetOf(new Set(value)); }
+    return filter.has(value);
   }
 
   /** @inheritDoc */

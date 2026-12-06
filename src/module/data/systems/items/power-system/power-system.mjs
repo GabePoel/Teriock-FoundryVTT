@@ -16,7 +16,6 @@ export default class PowerSystem extends mixClasses(SimpleItemSystem, ArmorSuppr
     icon: TERIOCK.DISPLAY.icons.manifest.document.power,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.power,
     initialCompetence: 1,
-    initialKind: "other",
     type: "power",
   });
 

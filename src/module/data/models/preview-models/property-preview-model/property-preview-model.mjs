@@ -1,5 +1,5 @@
 import { TernaryField } from "../../../fields/_module.mjs";
-import { nullStringField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField } from "../../../fields/tools/builders.mjs";
 import MetaphysicsPreviewModel from "../metaphysics-preview-model/metaphysics-preview-model.mjs";
 
 /**
@@ -11,8 +11,7 @@ export default class PropertyPreviewModel extends MetaphysicsPreviewModel {
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
       consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),
-      ignoredSuppression: nullStringField({
-        choices: TERIOCK.CONFIG.tip.suppression,
+      ignoredSuppressions: choiceSetField(TERIOCK.CONFIG.tip.suppression, {
         label: "TERIOCK.SYSTEMS.Child.FIELDS.ignoredSuppressions.label",
       }),
     });
@@ -20,7 +19,7 @@ export default class PropertyPreviewModel extends MetaphysicsPreviewModel {
 
   /** @inheritDoc */
   get _formPathsSelect() {
-    return [...super._formPathsSelect, "filters.ignoredSuppression"];
+    return [...super._formPathsSelect, "filters.ignoredSuppressions"];
   }
 
   /** @inheritDoc */
@@ -38,7 +37,7 @@ export default class PropertyPreviewModel extends MetaphysicsPreviewModel {
     for (const document of super.filterDocuments(documents)) {
       const s = document?.system;
       if (
-        this._checkValueFilter(f.ignoredSuppression, s?.ignoredSuppressions)
+        this._checkValueFilter(f.ignoredSuppressions, s?.ignoredSuppressions)
         && this._checkTernaryFilter(f.consumable, s?.consumption?.enabled)
       ) { yield document; }
     }

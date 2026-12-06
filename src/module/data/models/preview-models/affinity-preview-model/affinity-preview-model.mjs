@@ -1,6 +1,6 @@
 import { pathSorterFactory } from "../../../../utils/_module.mjs";
 import { TernaryField } from "../../../fields/_module.mjs";
-import { nullStringField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
 /**
@@ -26,13 +26,11 @@ export default class AffinityPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return {
-      category: nullStringField({
-        choices: TERIOCK.CONFIG.category,
+      category: choiceSetField(TERIOCK.CONFIG.category, {
         label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.category.label",
       }),
       protection: new TernaryField({ label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.protection.label" }),
-      type: nullStringField({
-        choices: TERIOCK.CONFIG.affinity.types,
+      type: choiceSetField(TERIOCK.CONFIG.affinity.types, {
         label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.type.label",
       }),
       weakness: new TernaryField({ label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.weakness.label" }),

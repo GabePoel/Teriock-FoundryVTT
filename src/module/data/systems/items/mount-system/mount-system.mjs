@@ -3,8 +3,10 @@ import { mountTypeField } from "../../../fields/tools/builders.mjs";
 import {
   AppearanceSystemMixin,
   AttunableSystemMixin,
+  MetaphysicsSystemMixin,
   PriceSystemMixin,
   StattedSystemMixin,
+  TaxonomySystemMixin,
 } from "../../mixins/_module.mjs";
 import { BaseItemSystem } from "../abstract/_module.mjs";
 
@@ -15,11 +17,21 @@ const { fields } = foundry.data;
  * @extends {BaseItemSystem}
  * @mixes AppearanceSystem
  * @mixes AttunableSystem
+ * @mixes MetaphysicsSystem
  * @mixes PriceSystem
  * @mixes StattedSystem
+ * @mixes TaxonomySystem
  */
 export default class MountSystem
-  extends mixClasses(BaseItemSystem, AppearanceSystemMixin, AttunableSystemMixin, PriceSystemMixin, StattedSystemMixin)
+  extends mixClasses(
+    BaseItemSystem,
+    AppearanceSystemMixin,
+    AttunableSystemMixin,
+    MetaphysicsSystemMixin,
+    PriceSystemMixin,
+    StattedSystemMixin,
+    TaxonomySystemMixin,
+  )
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Mount"];
@@ -63,11 +75,16 @@ export default class MountSystem
 
   /** @inheritDoc */
   get _panelBars() {
-    return [this._statBar, {
-      icon: TERIOCK.DISPLAY.icons.manifest.armament.load,
-      label: _loc("TERIOCK.SYSTEMS.Mount.PANELS.load"),
-      wrappers: [...this._attunableWrappers, ...this._priceWrappers, getName(`mount:${this.mountType}`)],
-    }];
+    return [
+      this._statBar,
+      {
+        icon: TERIOCK.DISPLAY.icons.manifest.armament.load,
+        label: _loc("TERIOCK.SYSTEMS.Mount.PANELS.load"),
+        wrappers: [...this._attunableWrappers, ...this._priceWrappers, getName(`mount:${this.mountType}`)],
+      },
+      this._taxonomyBar,
+      this._metaphysicsBar,
+    ];
   }
 
   /** @inheritDoc */

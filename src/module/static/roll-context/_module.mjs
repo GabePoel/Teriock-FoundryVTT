@@ -34,4 +34,5 @@ export { default as simple } from "./simple-context.mjs";
 export { default as sorcery } from "./sorcery-context.mjs";
 export { default as species } from "./species-context.mjs";
 export { default as statted } from "./statted-context.mjs";
+export { default as taxonomy } from "./taxonomy-context.mjs";
 export { default as trigger } from "./trigger-context.mjs";

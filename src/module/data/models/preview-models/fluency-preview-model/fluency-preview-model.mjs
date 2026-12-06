@@ -1,4 +1,4 @@
-import { fieldField, tradecraftField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField, tradecraftsField } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
 /**
@@ -9,8 +9,8 @@ export default class FluencyPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      field: fieldField({ initial: null, nullable: true }),
-      tradecraft: tradecraftField({ initial: null, nullable: true }),
+      field: choiceSetField(TERIOCK.CONFIG.tradecraft.fields, { label: "TERIOCK.COMMON.Field" }),
+      tradecraft: tradecraftsField({ label: "TERIOCK.COMMON.Tradecraft" }),
     });
   }
 

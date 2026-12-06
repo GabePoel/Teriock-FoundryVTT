@@ -118,9 +118,12 @@ export default function AbstractDataMixin(Base) {
           fields.StringField._prepareChoiceConfig(config);
           textContent = getChoiceLabel(config, config.value);
           fetched = true;
-        } else if (!fetched && ["Array", "Set"].includes(foundry.utils.getType(value)) && field?.element?.choices) {
+        } else if (
+          !fetched && ["Array", "Set"].includes(foundry.utils.getType(value))
+          && (field?.element?.choices ?? field?.element?.suggestions)
+        ) {
           // Handling for multi-value fields like `SetField` and `ArrayField` as long as their element is single-valued
-          const config = { choices: field.element.choices, value };
+          const config = { choices: field.element.choices ?? field.element.suggestions, value };
           fields.StringField._prepareChoiceConfig(config);
           const values = config.value.map((v) => getChoiceLabel(config, v));
           textContent = listFormat(values, { sort, type });

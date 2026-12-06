@@ -20,7 +20,7 @@ const categoryConfig = {
       exec ? `or(@ranks.class.${slug}, @${exec}rank.class.${slug})` : `@rank.class.${slug}`,
   },
   classification: {
-    label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
+    label: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
     suggestions: "CONFIG.equipment.classifications",
     qualifierBuilder: (slug, exec = "exec.") =>
       `or(@${exec}classification.${slug}, @armament.classification.${slug}, @ammunition.classification.${slug})`,

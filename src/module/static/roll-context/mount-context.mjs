@@ -1,6 +1,8 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
+import metaphysicsContext from "./metaphysics-context.mjs";
 import stattedContext from "./statted-context.mjs";
+import taxonomyContext from "./taxonomy-context.mjs";
 
 const mountContext = {
   ...executableContext,
@@ -17,6 +19,12 @@ const mountContext = {
 export default mountContext;
 
 preLocalizeObject("ROLL_CONTEXT.mount");
+Hooks.once("teriock.metaphysicsContextInit", () => {
+  Object.assign(mountContext, metaphysicsContext);
+});
+Hooks.once("teriock.taxonomyContextInit", () => {
+  Object.assign(mountContext, taxonomyContext);
+});
 
 Hooks.once("teriock.identifiersInit", () => {
   game.teriock.identifiers.mountTypes.entries().filter(([, e]) => e.name).forEach(([k, e]) => {

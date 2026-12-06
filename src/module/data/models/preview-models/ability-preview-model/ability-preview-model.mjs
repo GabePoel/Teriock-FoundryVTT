@@ -1,6 +1,6 @@
 import { objectMap } from "../../../../utils/_module.mjs";
 import { FormulaField, TernaryField } from "../../../fields/_module.mjs";
-import { nullStringField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField } from "../../../fields/tools/builders.mjs";
 import MetaphysicsPreviewModel from "../metaphysics-preview-model/metaphysics-preview-model.mjs";
 
 const { fields } = foundry.data;
@@ -22,22 +22,18 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
         tweaks: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.tweaks, (c) =>
           new TernaryField({ label: c.label }))),
       }),
-      delivery: nullStringField({
-        choices: TERIOCK.CONFIG.ability.delivery,
+      delivery: choiceSetField(TERIOCK.CONFIG.ability.delivery, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.delivery.label",
       }),
-      expansion: nullStringField({
-        choices: TERIOCK.CONFIG.ability.expansion,
+      expansion: choiceSetField(TERIOCK.CONFIG.ability.expansion, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label",
       }),
       heightened: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.heightened.label" }),
-      interaction: nullStringField({
-        choices: TERIOCK.CONFIG.ability.interaction,
+      interaction: choiceSetField(TERIOCK.CONFIG.ability.interaction, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.interaction.label",
       }),
       invoked: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.invoked.label" }),
-      maneuver: nullStringField({
-        choices: TERIOCK.CONFIG.ability.maneuver,
+      maneuver: choiceSetField(TERIOCK.CONFIG.ability.maneuver, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.maneuver.label",
       }),
       ritual: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.ritual.label" }),
@@ -46,8 +42,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
       spell: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.spell.label" }),
       standard: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.standard.label" }),
       sustained: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.sustained.label" }),
-      target: nullStringField({
-        choices: TERIOCK.CONFIG.ability.targets,
+      targets: choiceSetField(TERIOCK.CONFIG.ability.targets, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.targets.label",
       }),
     });
@@ -84,7 +79,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
       "filters.maneuver",
       "filters.delivery",
       "filters.expansion",
-      "filters.target",
+      "filters.targets",
     ];
   }
 
@@ -138,7 +133,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
         && this._checkValueFilter(this.filters.expansion, document.system.expansion.type)
         && this._checkValueFilter(this.filters.interaction, document.system.interaction)
         && this._checkValueFilter(this.filters.maneuver, document.system.maneuver)
-        && this._checkValueFilter(this.filters.target, document.system.targets)
+        && this._checkValueFilter(this.filters.targets, document.system.targets)
         && this.#checkCostFilters(document)
       ) {
         yield document;

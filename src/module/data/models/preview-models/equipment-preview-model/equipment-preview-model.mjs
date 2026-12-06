@@ -1,6 +1,6 @@
 import { pathSorterFactory } from "../../../../utils/_module.mjs";
 import { TernaryField } from "../../../fields/_module.mjs";
-import { nullStringField } from "../../../fields/tools/builders.mjs";
+import { choiceSetField, suggestionSlugSetField } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
 /**
@@ -37,36 +37,20 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
       attuned: new TernaryField({ label: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned" }),
-      classifications: nullStringField({
-        choices: TERIOCK.CONFIG.equipment.classifications,
-        label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
+      classifications: suggestionSlugSetField(TERIOCK.CONFIG.equipment.classifications, {
+        label: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
       }),
       consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),
       equipped: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipped.label" }),
       identified: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label" }),
-      kind: nullStringField({
-        choices: TERIOCK.CONFIG.equipment.kind,
-        label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label",
-      }),
-      properties: nullStringField({
+      kind: choiceSetField(TERIOCK.CONFIG.equipment.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
+      properties: choiceSetField(() => game.teriock.identifiers.getNames("property", { permission: "LIMITED" }), {
         label: "TERIOCK.PACKS.properties",
-        choices: () => game.teriock.identifiers.getNames("property", { permission: "LIMITED" }),
       }),
-      style: nullStringField({
+      style: choiceSetField(() => game.teriock.identifiers.getNames("style", { permission: "LIMITED" }), {
         label: "TERIOCK.SYSTEMS.Armament.FIELDS.style.label",
-        choices: () => game.teriock.identifiers.getNames("style", { permission: "LIMITED" }),
       }),
     });
-  }
-
-  /**
-   * Whether some equipment has a property that matches some key.
-   * @param {TeriockItem<"equipment">} equipment
-   * @param {string} propertyKey
-   * @returns {boolean}
-   */
-  #hasProperty(equipment, propertyKey) {
-    return equipment.previewed.identifiers.has(`property:${propertyKey}`);
   }
 
   /** @inheritDoc */
@@ -101,14 +85,14 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
     for (const document of super.filterDocuments(documents)) {
       const system = document.system;
       if (
-        (!f.properties || this.#hasProperty(document, f.properties))
+        f.properties.values().every(p => document.previewed.identifiers.has(`property:${p}`))
         && this._checkTernaryFilter(f.equipped, system?.equipped)
         && this._checkTernaryFilter(f.attuned, system?.isAttuned)
         && this._checkTernaryFilter(f.identified, system?.identification?.identified)
         && this._checkTernaryFilter(f.consumable, system?.consumption?.enabled)
-        && (!f.kind || system?.kind === f.kind)
-        && (!f.classifications || (system?.classifications || new Set()).has(f.classifications))
-        && (!f.style || system?.style === f.style)
+        && this._checkValueFilter(f.kind, system?.kind)
+        && this._checkValueFilter(f.classifications, system?.classifications)
+        && this._checkValueFilter(f.style, system?.style)
       ) { yield document; }
     }
   }

@@ -423,7 +423,7 @@ export function tradecraftField(options = {}) {
  * @returns {SetField}
  */
 export function tradecraftsField(options = {}) {
-  return new SetField(new StringField({ choices: getTradecraftChoices }), options);
+  return choiceSetField(getTradecraftChoices, options);
 }
 
 /**
@@ -437,7 +437,7 @@ export function tradecraftsField(options = {}) {
  * @category Terrain
  */
 export function terrainsField(options = {}) {
-  return slugSetField(TERIOCK.CONFIG.terrain.terrains, {
+  return suggestionSlugSetField(TERIOCK.CONFIG.terrain.terrains, {
     hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
     label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
     ...options,
@@ -468,8 +468,56 @@ export function terrainSchema() {
  * @param {ArrayFieldOptions & Teriock.Fields._ExtendedSetFieldOptions} [options]
  * @returns {ExtendedSetField}
  */
-export function slugSetField(table, options = {}) {
+export function choiceSlugSetField(table, options = {}) {
   return new ExtendedSetField(new SlugField({ choices: table, validateChoices: false }), options);
+}
+
+/**
+ * Field for selecting multiple choices.
+ * @param {StringFieldOptions["choices"]} choices
+ * @param {ArrayFieldOptions} [options]
+ * @returns {SetField}
+ */
+export function choiceSetField(choices, options = {}) {
+  return new SetField(new StringField({ choices }), options);
+}
+
+/**
+ * Field for selecting identifiers from a config table that also accepts custom ones.
+ * @param {Record<Slug, { label: string }>} table
+ * @param {ArrayFieldOptions & Teriock.Fields._ExtendedSetFieldOptions} [options]
+ * @returns {ExtendedSetField}
+ */
+export function suggestionSlugSetField(table, options = {}) {
+  return new ExtendedSetField(new SlugField({ suggestions: table }), options);
+}
+
+/**
+ * Schema fields for metaphysics tags.
+ * @returns {Record<"domains" | "effectTypes" | "elements" | "powerSources", ExtendedSetField>}
+ */
+export function metaphysicsSchema() {
+  const { domains, effectTypes, elements, powerSources } = TERIOCK.CONFIG.metaphysics;
+  const label = key => _sloc(`TERIOCK.SYSTEMS.Metaphysics.FIELDS.${key}.label`);
+  return {
+    domains: suggestionSlugSetField(domains, { label: label("domains") }),
+    effectTypes: suggestionSlugSetField(effectTypes, { label: label("effectTypes") }),
+    elements: choiceSlugSetField(elements, { label: label("elements") }),
+    powerSources: suggestionSlugSetField(powerSources, { label: label("powerSources") }),
+  };
+}
+
+/**
+ * Schema fields for taxonomy tags.
+ * @returns {Record<"families" | "traits", ExtendedSetField>}
+ */
+export function taxonomySchema() {
+  const { families, traits } = TERIOCK.CONFIG.species;
+  const label = key => _sloc(`TERIOCK.SYSTEMS.Taxonomy.FIELDS.${key}.label`);
+  return {
+    families: suggestionSlugSetField(families, { label: label("families") }),
+    traits: suggestionSlugSetField(traits, { label: label("traits") }),
+  };
 }
 
 /**
@@ -504,6 +552,15 @@ export function classField(options = {}) {
     validateChoices: false,
     ...options,
   });
+}
+
+/**
+ * Field for selecting multiple classes.
+ * @param {ArrayFieldOptions} [options]
+ * @returns {SetField}
+ */
+export function classesField(options = {}) {
+  return choiceSetField(getClassChoices, options);
 }
 
 /**

@@ -98,11 +98,6 @@ export default class EquipmentSystem
   }
 
   /** @inheritDoc */
-  get _displayInputs() {
-    return ["system.classifications", ...super._displayInputs];
-  }
-
-  /** @inheritDoc */
   get _displayTags() {
     return [...super._displayTags, ...this._identificationTags, ...this._attunableTags];
   }

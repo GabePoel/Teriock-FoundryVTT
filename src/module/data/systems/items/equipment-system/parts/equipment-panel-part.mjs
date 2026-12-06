@@ -33,7 +33,7 @@ export default function EquipmentPanelPart(Base) {
         this._defenseBar,
         {
           icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
-          label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label"),
+          label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label"),
           wrappers: [...Panel.simplifyTags(this._classificationTags)],
         },
         this._metaphysicsBar,

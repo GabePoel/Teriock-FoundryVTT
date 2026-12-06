@@ -2,7 +2,7 @@ import { BaseRoll } from "../../../dice/rolls/_module.mjs";
 import { objectMap } from "../../../utils/_module.mjs";
 import { BaseDataModel } from "../../abstract/_module.mjs";
 import { ExtendedSetField, IdentifierField } from "../../fields/_module.mjs";
-import { qualifierField, slugSetField } from "../../fields/tools/builders.mjs";
+import { metaphysicsSchema, qualifierField, taxonomySchema } from "../../fields/tools/builders.mjs";
 
 const { fields } = foundry.data;
 
@@ -18,17 +18,13 @@ export default class SuppressionModel extends BaseDataModel {
     const { attunement, class: rank, effect, equipment, kind } = TERIOCK.CONFIG;
     const kinds = { ...kind.default, ...effect.kind, ...rank.kind, ...equipment.kind, ...attunement.kind };
     return {
-      domains: slugSetField(TERIOCK.CONFIG.metaphysics.domains),
-      effectTypes: slugSetField(TERIOCK.CONFIG.metaphysics.effectTypes),
-      elements: slugSetField(TERIOCK.CONFIG.metaphysics.elements),
-      families: slugSetField(TERIOCK.CONFIG.species.families),
+      ...metaphysicsSchema(),
+      ...taxonomySchema(),
       identifiers: new ExtendedSetField(new IdentifierField()),
       kinds: new fields.SetField(
         new fields.StringField({ choices: objectMap(kinds, k => k.label, { localize: true }) }),
       ),
-      powerSources: slugSetField(TERIOCK.CONFIG.metaphysics.powerSources),
       qualifier: qualifierField(),
-      traits: slugSetField(TERIOCK.CONFIG.species.traits),
       undeadLevels: new fields.SetField(
         new fields.NumberField({ choices: TERIOCK.CONFIG.species.undeadLevels, integer: true }),
       ),

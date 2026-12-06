@@ -1,4 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import taxonomyContext from "./taxonomy-context.mjs";
 
 const actorContext = {
   br: "TERIOCK.SYSTEMS.BaseActor.FIELDS.scaling.br.label",
@@ -39,7 +40,6 @@ const actorContext = {
   size: "TERIOCK.SHEETS.Actor.Details.size.label",
   "size.reach": "TERIOCK.ROLL_CONTEXT.Actor.reach",
   speed: "TERIOCK.SYSTEMS.BaseActor.FIELDS.speed.label",
-  undead: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.undeadLevel.label",
   weight: "TERIOCK.SYSTEMS.BaseActor.FIELDS.weight.label",
 
   carry: "TERIOCK.ROLL_CONTEXT.Actor.carried",
@@ -87,6 +87,10 @@ const actorContext = {
 export default actorContext;
 
 preLocalizeObject("ROLL_CONTEXT.actor");
+
+Hooks.once("teriock.taxonomyContextInit", () => {
+  Object.assign(actorContext, taxonomyContext);
+});
 
 Hooks.once("teriock.identifiersInit", () => {
   Object.keys(CONFIG.Actor.dataModels).forEach((k) => {
@@ -145,12 +149,6 @@ Hooks.once("teriock.identifiersInit", () => {
   });
   Object.entries(game.teriock.identifiers.getNames("species", { permission: "LIMITED" })).forEach(([k, name]) => {
     Object.assign(actorContext, { [`species.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.species", { name }) });
-  });
-  Object.entries(TERIOCK.CONFIG.species.families).forEach(([k, v]) => {
-    Object.assign(actorContext, { [`family.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.family", { name: v.label }) });
-  });
-  Object.entries(TERIOCK.CONFIG.species.traits).forEach(([k, v]) => {
-    Object.assign(actorContext, { [`trait.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.trait", { name: v.label }) });
   });
   Object.entries(TERIOCK.CONFIG.actor.senses).forEach(([k, v]) => {
     Object.assign(actorContext, { [`sense.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.sense", { name: v.label }) });

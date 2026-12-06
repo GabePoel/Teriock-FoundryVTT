@@ -36,7 +36,7 @@ export default class BodySystem extends mixClasses(BaseItemSystem, AppearanceSys
       ...(await super.getPanelParts()),
       bars: this._withKindBar([this._attackBar, this._defenseBar, {
         icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
-        label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label"),
+        label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label"),
         wrappers: [
           this.range.description,
           ...Panel.simplifyTags(this._classificationTags),
