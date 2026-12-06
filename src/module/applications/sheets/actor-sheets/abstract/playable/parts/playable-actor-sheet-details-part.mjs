@@ -21,7 +21,9 @@ export default function PlayableActorSheetDetailsPart(Base) {
     static async #onSetMovementAction(_event, target) {
       if (!checkEditable(this)) { return; }
       const tokens = this.document.token ? [this.document.token] : this.document.getActiveTokens(true, true);
-      const updates = tokens.map(t => ({ _id: t.id, movementAction: target.dataset.movementAction }));
+      const action = target.dataset.movementAction;
+      const movementAction = tokens[0]?._source.movementAction === action ? null : action;
+      const updates = tokens.map(t => ({ _id: t.id, movementAction }));
       await tokens[0]?.parent.updateEmbeddedDocuments("Token", updates);
     }
 
@@ -57,16 +59,20 @@ export default function PlayableActorSheetDetailsPart(Base) {
           : _loc("TERIOCK.MODELS.BaseUnit.FORMAT", { number: this.document.system._source.movementSpeed, unit }),
       };
       const activeSpeedAdjustments = this.document.system.activeSpeedAdjustments;
-      const hasToken = Boolean(this.document.defaultToken);
+      const token = this.document.defaultToken?.document;
+      const hasToken = Boolean(token);
+      const inferredAction = hasToken && !token._source.movementAction ? token.movementAction : null;
       context.speedAdjustments = Object.fromEntries(
         Object.entries(TERIOCK.CONFIG.actor.movement).map(([k, v]) => {
+          const inferred = v.movementAction === inferredAction;
           return [k, {
             active: hasToken && activeSpeedAdjustments.has(k),
             canSet: hasToken && Boolean(v.movementAction),
             icon: v.icon,
+            inferred,
             label: v.label,
             movementAction: v.movementAction,
-            tooltip: _loc("TERIOCK.SHEETS.Actor.Details.movementSpeed.tooltip", {
+            tooltip: _loc(`TERIOCK.SHEETS.Actor.Details.movementSpeed.${inferred ? "tooltipInferred" : "tooltip"}`, {
               name: _loc(CONFIG.Token.movement.actions[v.movementAction]?.label ?? "COMMON.No"),
             }),
           }];

@@ -187,6 +187,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     this.actor?.system.checkSurroundings?.();
+    this.actor?.render(false, { parts: ["details"] });
   }
 
   /**
@@ -195,7 +196,10 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
    */
   _onDelete(options, userId) {
     super._onDelete(options, userId);
-    if (this.actorLink) { this.actor?.system.checkSurroundings?.(); }
+    if (this.actorLink) {
+      this.actor?.system.checkSurroundings?.();
+      this.actor?.render(false, { parts: ["details"] });
+    }
   }
 
   /**
