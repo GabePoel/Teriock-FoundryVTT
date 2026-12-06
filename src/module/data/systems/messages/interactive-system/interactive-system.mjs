@@ -137,7 +137,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
   }
 
   /**
-   * Check which of an actor's affinities match this chat message. 
+   * Check which of an actor's affinities match this chat message.
    * @param {TeriockActor} actor
    * @returns {Promise<void>}
    */

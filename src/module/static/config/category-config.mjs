@@ -10,7 +10,8 @@ const categoryConfig = {
   body: {
     label: "TYPES.Item.body",
     suggestions: "registry",
-    qualifierBuilder: slug => `or(@exec.identifier.body.${slug}, @armament.identifier.body.${slug}, @ammunition.identifier.body.${slug})`,
+    qualifierBuilder: slug =>
+      `or(@exec.identifier.body.${slug}, @armament.identifier.body.${slug}, @ammunition.identifier.body.${slug})`,
   },
   class: {
     label: "TYPES.JournalEntryPage.class",
@@ -20,7 +21,8 @@ const categoryConfig = {
   classification: {
     label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
     suggestions: "CONFIG.equipment.classifications",
-    qualifierBuilder: slug => `or(@exec.classification.${slug}, @armament.classification.${slug}, @ammunition.classification.${slug})`,
+    qualifierBuilder: slug =>
+      `or(@exec.classification.${slug}, @armament.classification.${slug}, @ammunition.classification.${slug})`,
   },
   condition: {
     label: "TYPES.ActiveEffect.condition",
@@ -37,11 +39,7 @@ const categoryConfig = {
     suggestions: "CONFIG.metaphysics.domains",
     qualifierBuilder: slug => `@exec.domain.${slug}`,
   },
-  drain: {
-    label: "TYPES.JournalEntryPage.drain",
-    suggestions: "registry",
-    qualifierBuilder: slug => `@drain.${slug}`,
-  },
+  drain: { label: "TYPES.JournalEntryPage.drain", suggestions: "registry", qualifierBuilder: slug => `@drain.${slug}` },
   effect: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
     suggestions: "CONFIG.metaphysics.effectTypes",
@@ -55,7 +53,8 @@ const categoryConfig = {
   equipment: {
     label: "TYPES.Item.equipment",
     suggestions: "registry",
-    qualifierBuilder: slug => `or(@exec.identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
+    qualifierBuilder: slug =>
+      `or(@exec.identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
   },
   family: {
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
@@ -75,7 +74,8 @@ const categoryConfig = {
   property: {
     label: "TYPES.ActiveEffect.property",
     suggestions: "registry",
-    qualifierBuilder: slug => `or(@exec.identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
+    qualifierBuilder: slug =>
+      `or(@exec.identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
   },
   source: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",

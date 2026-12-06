@@ -117,6 +117,7 @@ effects:
           activeQualifier: not(@condition.dead)
           category: other
           name: Conjured Missile Spells
+          qualifier: and(@ability.conjured, @ability.delivery.missile, @ability.spell)
           type: resistance
       competence:
         raw: 1
@@ -157,7 +158,9 @@ effects:
       affinities:
         - _id: xAwRqwHAvNRxhW5d
           activeQualifier: not(@condition.down)
-          category: property
+          category: other
+          name: Missile Armament Attacks
+          qualifier: and(@ability.interaction.attack, @armament.range.ranged)
           slug: ranged
           type: resistance
       competence:

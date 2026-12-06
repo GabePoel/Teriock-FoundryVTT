@@ -244,7 +244,10 @@ export default class BaseAffinity
     if (path === "slug") { inputConfig.suggestions = this._suggestions; }
     if (path === "img") { inputConfig.placeholder = this._defaultImg; }
     if (path === "name") { inputConfig.placeholder = this._defaultName; }
-    if (path === "qualifier") { Object.assign(inputConfig, { context: "message", placeholder: this._defaultQualifier }); }
+    if (path === "qualifier") { Object.assign(inputConfig, {
+        context: "message",
+        placeholder: this._defaultQualifier,
+      }); }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);
   }
 

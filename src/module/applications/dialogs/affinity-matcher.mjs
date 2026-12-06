@@ -35,9 +35,8 @@ export default class AffinityMatcher extends mixClasses(DocumentDialog, PreviewS
   static async #previewGroupAffinity() {
     const rollData = await this.options.message.system.rebuildExecutionRollData();
     const groups = AFFINITY_GROUPS.map(group => ({
-      docs: group.types.flatMap(t =>
-        this.document.system.affinities.getTypeSync(t, { active: true, isPassive: true })
-      ).filter(a => a.matches(rollData)),
+      docs: group.types.flatMap(t => this.document.system.affinities.getTypeSync(t, { active: true, isPassive: true }))
+        .filter(a => a.matches(rollData)),
       empty: _loc(group.label).toLocaleLowerCase(game.i18n.lang),
       optional: true,
     }));
@@ -59,7 +58,11 @@ export default class AffinityMatcher extends mixClasses(DocumentDialog, PreviewS
 
   /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
   static PARTS = {
-    affinities: { scrollable: [""], template: "teriock/dialogs/affinity-matcher", teriock: { previews: ["affinities"] } },
+    affinities: {
+      scrollable: [""],
+      template: "teriock/dialogs/affinity-matcher",
+      teriock: { previews: ["affinities"] },
+    },
     footer: { template: "templates/generic/form-footer.hbs" },
   };
 
@@ -87,12 +90,14 @@ export default class AffinityMatcher extends mixClasses(DocumentDialog, PreviewS
 
   /** @inheritDoc */
   async _prepareContext(options = {}) {
-    return Object.assign(await super._prepareContext(options, {
-      buttons: [{
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.done),
-        label: "TERIOCK.COMMON.Done",
-        type: "submit",
-      }]
-    }))
+    return Object.assign(
+      await super._prepareContext(options, {
+        buttons: [{
+          icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.done),
+          label: "TERIOCK.COMMON.Done",
+          type: "submit",
+        }],
+      }),
+    );
   }
 }

@@ -227,11 +227,17 @@ effects:
           category: other
           img: icons/creatures/abilities/stinger-spine-horn-blood.webp
           name: Non-Axe Damage
+          qualifier: >-
+            and(or(@exec.dmg, @exec.effect.damaging), not(or(@armament.classification.axes, @exec.classification.axes,
+            @ammunition.classification.axes)))
           type: takeDeboost
         - _id: lNHIswqvJ4oaM5UK
           category: other
           img: systems/teriock/src/assets/thumbnails/drain/mana.webp
           name: Non-Axe Mana Drain
+          qualifier: >-
+            and(@drain.memory, not(or(@armament.classification.axes, @exec.classification.axes,
+            @ammunition.classification.axes)))
           type: takeDeboost
       competence:
         raw: 1
