@@ -123,6 +123,7 @@ export default {
     group: "ms-group",
     holiday: "ms-celebration",
     imbuement: "ms-graph-3",
+    insanity: "ms-neurology",
     inventory: "ms-luggage",
     keyword: "ms-format-quote",
     macro: "ms-code",

@@ -8,5 +8,6 @@ export { default as FluencySystem } from "./fluency-system/fluency-system.mjs";
 export { default as HackSystem } from "./hack-system/hack-system.mjs";
 export { default as HolidaySystem } from "./holiday-system.mjs";
 export { default as ImbuementSystem } from "./imbuement-system.mjs";
+export { default as InsanitySystem } from "./insanity-system.mjs";
 export { default as PropertySystem } from "./property-system/property-system.mjs";
 export { default as ResourceSystem } from "./resource-system.mjs";

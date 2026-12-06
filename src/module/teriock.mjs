@@ -304,7 +304,7 @@ foundry.helpers.Hooks.once("init", function() {
 
   // Active Effect
   rs(d.TeriockActiveEffect, se.AbilitySheet, "Ability", { types: ["ability"] });
-  rs(d.TeriockActiveEffect, se.ApplicableEffectSheet, "ApplicableEffect", { types: ["imbuement"] });
+  rs(d.TeriockActiveEffect, se.ApplicableEffectSheet, "ApplicableEffect", { types: ["imbuement", "insanity"] });
   rs(d.TeriockActiveEffect, se.AttunementSheet, "Attunement", { types: ["attunement"] });
   rs(d.TeriockActiveEffect, se.ConditionSheet, "Condition", { types: ["condition"] });
   rs(d.TeriockActiveEffect, se.DependeeSheet, "Dependee", { types: ["consequence", "holiday"] });
@@ -444,6 +444,7 @@ Hooks.once("teriock.identifiersInit", () => {
     ...rc.hack,
     ...rc.holiday,
     ...rc.imbuement,
+    ...rc.insanity,
     ...rc.property,
     ...rc.resource,
   };

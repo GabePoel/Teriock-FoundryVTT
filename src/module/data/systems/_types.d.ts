@@ -18,6 +18,7 @@ import {
   HackSystem,
   HolidaySystem,
   ImbuementSystem,
+  InsanitySystem,
   PropertySystem,
   ResourceSystem,
 } from "./effects/_module.mjs";
@@ -53,6 +54,7 @@ declare global {
     hack: HackSystem;
     holiday: HolidaySystem;
     imbuement: ImbuementSystem;
+    insanity: InsanitySystem;
     property: PropertySystem;
     resource: ResourceSystem;
   }

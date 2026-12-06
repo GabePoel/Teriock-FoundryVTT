@@ -47,6 +47,10 @@ export default function PlayableActorSheetEffectsPart(Base) {
         empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.holiday.plural").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
+        docs: this.document.previewed.getTypeSync("insanity"),
+        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.insanity.plural").toLocaleLowerCase(game.i18n.lang),
+        optional: true,
+      }, {
         docs: this.document.previewed.getTypeSync("attunement"),
         empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.attunement.plural").toLocaleLowerCase(game.i18n.lang),
         optional: !this.document.metadata.childTypes.includes("attunement"),
@@ -77,10 +81,10 @@ export default function PlayableActorSheetEffectsPart(Base) {
     static PREVIEWS = {
       ...super.PREVIEWS,
       effects: {
-        addButton: { type: "consequence", types: ["consequence", "holiday", "attunement"] },
+        addButton: { type: "consequence", types: ["consequence", "holiday", "insanity", "attunement"] },
         data: { display: { gapless: true, size: "small" } },
         groups: this.#previewGroupConsequence,
-        types: ["attunement", "condition", "consequence", "cover", "hack", "holiday"],
+        types: ["attunement", "condition", "consequence", "cover", "hack", "holiday", "insanity"],
       },
     };
 

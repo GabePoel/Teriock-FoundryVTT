@@ -29,11 +29,13 @@ const config = {
     familiar: { initial: true, label: "TYPES.Item.familiar", path: "system.disabled" },
     fluency: { initial: true, label: "TYPES.ActiveEffect.fluency", path: "system.disabled" },
     holiday: { initial: false, label: "TYPES.ActiveEffect.holiday", path: "disabled" },
+    insanity: { initial: false, label: "TYPES.ActiveEffect.insanity", path: "disabled" },
     mount: { initial: false, label: "TYPES.Item.mount", path: "system.disabled" },
     pact: { initial: true, label: "TYPES.Item.pact", path: "system.disabled" },
     rank: { initial: true, label: "TYPES.Item.rank", path: "system.disabled" },
     resource: { initial: false, label: "TYPES.ActiveEffect.resource", path: "system.disabled" },
     scar: { initial: false, label: "TYPES.Item.scar", path: "system.disabled" },
+    sorcery: { initial: true, label: "TYPES.Item.sorcery", path: "system.disabled" },
     species: { initial: true, label: "TYPES.Item.species", path: "system.disabled" },
   },
 };

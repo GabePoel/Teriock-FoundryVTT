@@ -97,6 +97,7 @@ export default class BaseActorSystem
       "fluency",
       "hack",
       "holiday",
+      "insanity",
       "mount",
       "pact",
       "power",

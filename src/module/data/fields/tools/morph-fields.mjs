@@ -72,7 +72,7 @@ export function automationMorphFields() {
       initial: () => Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.stat[k].morphReset.initial),
     }),
     suppress: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.suppress }), {
-      columns: 4,
+      columns: 3,
       hint: "TERIOCK.SCHEMA.Morph.suppress.hint",
       inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.suppress.label",
