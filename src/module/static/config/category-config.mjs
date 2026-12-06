@@ -5,24 +5,25 @@ const categoryConfig = {
   ability: {
     label: "TYPES.ActiveEffect.ability",
     suggestions: "registry",
-    qualifierBuilder: slug => `@exec.identifier.ability.${slug}`,
+    qualifierBuilder: (slug, exec = "exec.") => `@${exec}identifier.ability.${slug}`,
   },
   body: {
     label: "TYPES.Item.body",
     suggestions: "registry",
-    qualifierBuilder: slug =>
-      `or(@exec.identifier.body.${slug}, @armament.identifier.body.${slug}, @ammunition.identifier.body.${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") =>
+      `or(@${exec}identifier.body.${slug}, @armament.identifier.body.${slug}, @ammunition.identifier.body.${slug})`,
   },
   class: {
     label: "TYPES.JournalEntryPage.class",
     suggestions: "registry",
-    qualifierBuilder: slug => `or(@ranks.class.${slug}, @exec.rank.class.${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") =>
+      exec ? `or(@ranks.class.${slug}, @${exec}rank.class.${slug})` : `@rank.class.${slug}`,
   },
   classification: {
     label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
     suggestions: "CONFIG.equipment.classifications",
-    qualifierBuilder: slug =>
-      `or(@exec.classification.${slug}, @armament.classification.${slug}, @ammunition.classification.${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") =>
+      `or(@${exec}classification.${slug}, @armament.classification.${slug}, @ammunition.classification.${slug})`,
   },
   condition: {
     label: "TYPES.ActiveEffect.condition",
@@ -37,24 +38,24 @@ const categoryConfig = {
   domain: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
     suggestions: "CONFIG.metaphysics.domains",
-    qualifierBuilder: slug => `@exec.domain.${slug}`,
+    qualifierBuilder: (slug, exec = "exec.") => `@${exec}domain.${slug}`,
   },
   drain: { label: "TYPES.JournalEntryPage.drain", suggestions: "registry", qualifierBuilder: slug => `@drain.${slug}` },
   effect: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
     suggestions: "CONFIG.metaphysics.effectTypes",
-    qualifierBuilder: slug => `@exec.effect.${slug}`,
+    qualifierBuilder: (slug, exec = "exec.") => `@${exec}effect.${slug}`,
   },
   element: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.elements.label",
     suggestions: "CONFIG.metaphysics.elements",
-    qualifierBuilder: slug => `@exec.element.${slug}`,
+    qualifierBuilder: (slug, exec = "exec.") => `@${exec}element.${slug}`,
   },
   equipment: {
     label: "TYPES.Item.equipment",
     suggestions: "registry",
-    qualifierBuilder: slug =>
-      `or(@exec.identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") =>
+      `or(@${exec}identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
   },
   family: {
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
@@ -64,23 +65,23 @@ const categoryConfig = {
   illusion: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.illusionLevel.label",
     suggestions: "CONFIG.metaphysics.illusionLevels",
-    qualifierBuilder: slug => `eq(@exec.illusion, ${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") => `eq(@${exec}illusion, ${slug})`,
   },
   insanity: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.insanityLevel.label",
     suggestions: "CONFIG.metaphysics.insanityLevels",
-    qualifierBuilder: slug => `eq(@exec.insanity, ${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") => `eq(@${exec}insanity, ${slug})`,
   },
   property: {
     label: "TYPES.ActiveEffect.property",
     suggestions: "registry",
-    qualifierBuilder: slug =>
-      `or(@exec.identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") =>
+      `or(@${exec}identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
   },
   source: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",
     suggestions: "CONFIG.metaphysics.powerSources",
-    qualifierBuilder: slug => `@exec.source.${slug}`,
+    qualifierBuilder: (slug, exec = "exec.") => `@${exec}source.${slug}`,
   },
   species: {
     imgCategory: "creature",
@@ -91,12 +92,13 @@ const categoryConfig = {
   style: {
     label: "TYPES.JournalEntryPage.style",
     suggestions: "registry",
-    qualifierBuilder: slug => `or(@exec.style.${slug}, @armament.style.${slug}, @ammunition.style.${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") =>
+      `or(@${exec}style.${slug}, @armament.style.${slug}, @ammunition.style.${slug})`,
   },
   tradecraft: {
     label: "TERIOCK.SHEETS.Actor.TABS.tradecrafts",
     suggestions: "registry",
-    qualifierBuilder: slug => `@exec.tradecraft.${slug}`,
+    qualifierBuilder: (slug, exec = "exec.") => `@${exec}tradecraft.${slug}`,
   },
   trait: {
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label",
@@ -106,7 +108,7 @@ const categoryConfig = {
   transformation: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.transformationLevel.label",
     suggestions: "CONFIG.metaphysics.transformationLevels",
-    qualifierBuilder: slug => `eq(@exec.transformation, ${slug})`,
+    qualifierBuilder: (slug, exec = "exec.") => `eq(@${exec}transformation, ${slug})`,
   },
   undead: {
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.undeadLevel.label",

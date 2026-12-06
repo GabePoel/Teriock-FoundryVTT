@@ -10,7 +10,7 @@ declare module "./interactive-system.mjs" {
     origin: UUID<TeriockDocument> | null;
     panels: PseudoCollection<Panel>;
     restrictVisibility: boolean;
-    rollData: Record<string, any>;
+    rollData: object;
     tags: string[];
   }
 }

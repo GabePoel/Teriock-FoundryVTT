@@ -2,7 +2,7 @@ import { ActiveEffectChangeTypeConfig } from "@client/config.mjs";
 import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
 import { DataField } from "@common/data/fields.mjs";
 
-import changeConfig from "../static/config/change-config.mjs";
+import changeConfig, { typeGroups } from "../static/config/change-config.mjs";
 import tipConfig from "../static/config/tip-config.mjs";
 
 declare global {
@@ -12,7 +12,7 @@ declare global {
     export type ErrorMessageKey = keyof typeof tipConfig.error;
 
     export type ChangeTypeEntry = ActiveEffectChangeTypeConfig & {
-      group: keyof typeof changeConfig.typeGroups;
+      group: keyof typeof typeGroups;
       value?: () => DataField;
     };
 
@@ -45,7 +45,7 @@ declare global {
       imgCategory?: string;
       label: string;
       suggestions: string | "none" | "registry";
-      qualifierBuilder?: (slug: Slug) => string;
+      qualifierBuilder?: (slug: Slug, exec?: string) => string;
     };
 
     export type CurrencyEntry = {

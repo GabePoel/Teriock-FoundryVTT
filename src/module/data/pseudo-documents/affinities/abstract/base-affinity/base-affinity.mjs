@@ -88,8 +88,8 @@ export default class BaseAffinity
    * @returns {Teriock.System.FormulaString}
    */
   get _defaultQualifier() {
-    if (!this.slug || this.internal) { return ""; }
-    return this._categoryConfig?.qualifierBuilder?.(this.slug) ?? "";
+    if (!this.slug) { return ""; }
+    return this._categoryConfig?.qualifierBuilder?.(this.slug, this.children ? "" : "exec.") ?? "";
   }
 
   /** @inheritDoc */
@@ -101,9 +101,8 @@ export default class BaseAffinity
 
   /** @inheritDoc */
   get _formPaths() {
-    const paths = this.category === "other" ? ["category", "name", "img"] : ["category", "slug", "name", "img"];
-    if (!this.internal) { paths.push("qualifier"); }
-    return paths;
+    if (this.category === "other") { return ["category", "name", "img", "qualifier"]; }
+    return ["category", "slug", "name", "img", "qualifier"];
   }
 
   /**
@@ -128,6 +127,32 @@ export default class BaseAffinity
    */
   get categoryLabel() {
     return _loc(this._categoryConfig?.label ?? "");
+  }
+
+  /**
+   * Changes this applies to children.
+   * @returns {Teriock.Changes.ChildChangeData[]}
+   */
+  get childChanges() {
+    const key = this._typeConfig.childChange;
+    if (!key || !this.qualifier) { return []; }
+    return [{
+      key,
+      phase: TERIOCK.CONFIG.change.defaultPhase,
+      priority: ActiveEffect.CHANGE_TYPES.add.defaultPriority,
+      qualifier: this.qualifier,
+      target: "ability",
+      type: "add",
+      value: this.amount ?? 1,
+    }];
+  }
+
+  /**
+   * If this applies to the actor's children instead of matching chat messages.
+   * @returns {boolean}
+   */
+  get children() {
+    return Boolean(this._typeConfig.children);
   }
 
   /**
@@ -162,14 +187,6 @@ export default class BaseAffinity
    */
   get identifier() {
     return this._typeConfig.identifier;
-  }
-
-  /**
-   * If this is only used internally and never matches chat messages.
-   * @returns {boolean}
-   */
-  get internal() {
-    return Boolean(this._typeConfig.internal);
   }
 
   /**
@@ -244,10 +261,9 @@ export default class BaseAffinity
     if (path === "slug") { inputConfig.suggestions = this._suggestions; }
     if (path === "img") { inputConfig.placeholder = this._defaultImg; }
     if (path === "name") { inputConfig.placeholder = this._defaultName; }
-    if (path === "qualifier") { Object.assign(inputConfig, {
-        context: "message",
-        placeholder: this._defaultQualifier,
-      }); }
+    if (path === "qualifier") {
+      Object.assign(inputConfig, { context: this.children ? "child" : "message", placeholder: this._defaultQualifier });
+    }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);
   }
 
@@ -284,7 +300,7 @@ export default class BaseAffinity
    * @returns {boolean}
    */
   matches(rollData) {
-    return !this.internal && BaseRoll.qualify(this.qualifier, rollData);
+    return !this.children && BaseRoll.qualify(this.qualifier, rollData);
   }
 
   /** @inheritDoc */
@@ -298,5 +314,14 @@ export default class BaseAffinity
     };
     if (game.teriock.identifiers.initialized) { prepareDefaults(); }
     else { game.teriock.identifiers.initializing.then(prepareDefaults); }
+  }
+
+  /**
+   * Whether this suppresses a child document.
+   * @param {TeriockActiveEffect|TeriockItem} child
+   * @returns {boolean}
+   */
+  suppresses(child) {
+    return !this.isOwnDocument(child) && BaseRoll.qualify(this.qualifier, () => child.system.getLocalRollData());
   }
 }

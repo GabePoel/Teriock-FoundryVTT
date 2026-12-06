@@ -36,12 +36,13 @@ export default function ActorAutomationPart(Base) {
     }
 
     /**
-     * Force children of this actor to be suppressed by suppress automations and behaviors.
+     * Force children of this actor to be suppressed by suppress automations, behaviors, and incapabilities.
      */
     #applySuppressions() {
       const suppressions = [
         ...this.automations.getTypeSync("suppress", { active: true, isPassive: true }).map(a => a.suppression),
         ...Array.from(this.parent._cache.suppressBehaviors ?? [], b => b.system.suppression),
+        ...this.affinities.getTypeSync("incapability", { active: true, isPassive: true }),
       ];
       if (!suppressions.length) { return; }
       for (const c of this.parent.modifiable?.contents ?? []) {
@@ -50,8 +51,8 @@ export default function ActorAutomationPart(Base) {
     }
 
     /**
-     * Apply competence automations, suppress automations, and suppress behaviors to embedded children during document
-     * preparation.
+     * Apply competence automations, suppress automations, suppress behaviors, and incapabilities to embedded children
+     * during document preparation.
      */
     prepareChildAutomations() {
       this.#applySuppressions();

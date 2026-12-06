@@ -198,7 +198,7 @@ const render = (context) => {
 };
 
 // no sort
-const typeGroups = {
+export const typeGroups = {
   arithmetic: "TERIOCK.CHANGES.TypeGroup.arithmetic",
   replacement: "TERIOCK.CHANGES.TypeGroup.replacement",
   formula: "TERIOCK.CHANGES.TypeGroup.formula",

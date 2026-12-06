@@ -5,7 +5,6 @@ import {
   ChatMessages,
   CompendiumCollection,
   Folders,
-  Items,
   Journal,
   Macros,
   RollTables,
