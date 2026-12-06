@@ -15,19 +15,21 @@ export default class SuppressionModel extends BaseDataModel {
 
   /** @inheritDoc */
   static defineSchema() {
-    const { attunement, class: rank, effect, equipment, kind } = TERIOCK.CONFIG;
+    const { attunement, class: rank, effect, equipment, kind, metaphysics, species } = TERIOCK.CONFIG;
     const kinds = { ...kind.default, ...effect.kind, ...rank.kind, ...equipment.kind, ...attunement.kind };
+    const levelsField = levels => new fields.SetField(new fields.NumberField({ choices: levels, integer: true }));
     return {
       ...metaphysicsSchema(),
       ...taxonomySchema(),
       identifiers: new ExtendedSetField(new IdentifierField()),
+      illusionLevels: levelsField(metaphysics.illusionLevels),
+      insanityLevels: levelsField(metaphysics.insanityLevels),
       kinds: new fields.SetField(
         new fields.StringField({ choices: objectMap(kinds, k => k.label, { localize: true }) }),
       ),
       qualifier: qualifierField(),
-      undeadLevels: new fields.SetField(
-        new fields.NumberField({ choices: TERIOCK.CONFIG.species.undeadLevels, integer: true }),
-      ),
+      transformationLevels: levelsField(metaphysics.transformationLevels),
+      undeadLevels: levelsField(species.undeadLevels),
     };
   }
 
@@ -39,6 +41,9 @@ export default class SuppressionModel extends BaseDataModel {
       "domains",
       "elements",
       "effectTypes",
+      "illusionLevels",
+      "insanityLevels",
+      "transformationLevels",
       "traits",
       "families",
       "undeadLevels",
@@ -59,7 +64,9 @@ export default class SuppressionModel extends BaseDataModel {
         system[k] instanceof Set && !this[k].isDisjointFrom(system[k])
       )
       || this.kinds.has(system.kind)
-      || this.undeadLevels.has(system.undeadLevel)
+      || ["illusionLevel", "insanityLevel", "transformationLevel", "undeadLevel"].some(k =>
+        this[`${k}s`].has(system[k])
+      )
       || BaseRoll.qualify(this.qualifier, () => system.getLocalRollData());
   }
 }
