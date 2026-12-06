@@ -41,6 +41,11 @@ export default class ArmamentExecution extends mixClasses(DocumentExecution, Com
   }
 
   /** @inheritDoc */
+  get chatData() {
+    return foundry.utils.mergeObject(super.chatData, { system: { armament: this.source.uuid } });
+  }
+
+  /** @inheritDoc */
   get executionNames() {
     return [...super.executionNames, "Armament"];
   }

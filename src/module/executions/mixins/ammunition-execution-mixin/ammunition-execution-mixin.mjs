@@ -58,6 +58,12 @@ export default function AmmunitionExecutionMixin(Base) {
       return Boolean(this._ammunitionArmament?.system.ammunition?.enabled);
     }
 
+    /** @inheritDoc */
+    get chatData() {
+      const ammunition = this._usesAmmunition ? this.ammunition?.uuid : null;
+      return foundry.utils.mergeObject(super.chatData, { system: { ammunition: ammunition ?? null } });
+    }
+
     /**
      * @inheritDoc
      * @returns {Promise<false|void>}

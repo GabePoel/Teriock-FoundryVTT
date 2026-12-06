@@ -2,31 +2,117 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 
 /** @enum {Teriock.Config.CategoryEntry} */
 const categoryConfig = {
-  ability: { label: "TYPES.ActiveEffect.ability", suggestions: "registry" },
-  body: { label: "TYPES.Item.body", suggestions: "registry" },
-  class: { label: "TYPES.JournalEntryPage.class", suggestions: "registry" },
+  ability: {
+    label: "TYPES.ActiveEffect.ability",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@exec.identifier.ability.${slug}`,
+  },
+  body: {
+    label: "TYPES.Item.body",
+    suggestions: "registry",
+    qualifierBuilder: slug => `or(@exec.identifier.body.${slug}, @armament.identifier.body.${slug}, @ammunition.identifier.body.${slug})`,
+  },
+  class: {
+    label: "TYPES.JournalEntryPage.class",
+    suggestions: "registry",
+    qualifierBuilder: slug => `or(@ranks.class.${slug}, @exec.rank.class.${slug})`,
+  },
   classification: {
     label: "TERIOCK.SYSTEMS.Equipment.FIELDS.classifications.label",
     suggestions: "CONFIG.equipment.classifications",
+    qualifierBuilder: slug => `or(@exec.classification.${slug}, @armament.classification.${slug}, @ammunition.classification.${slug})`,
   },
-  condition: { label: "TYPES.ActiveEffect.condition", suggestions: "registry" },
-  damage: { label: "TYPES.JournalEntryPage.damage", suggestions: "registry" },
-  domain: { label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label", suggestions: "CONFIG.metaphysics.domains" },
-  drain: { label: "TYPES.JournalEntryPage.drain", suggestions: "registry" },
+  condition: {
+    label: "TYPES.ActiveEffect.condition",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@apply.condition.${slug}`,
+  },
+  damage: {
+    label: "TYPES.JournalEntryPage.damage",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@damage.${slug}`,
+  },
+  domain: {
+    label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
+    suggestions: "CONFIG.metaphysics.domains",
+    qualifierBuilder: slug => `@exec.domain.${slug}`,
+  },
+  drain: {
+    label: "TYPES.JournalEntryPage.drain",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@drain.${slug}`,
+  },
   effect: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
     suggestions: "CONFIG.metaphysics.effectTypes",
+    qualifierBuilder: slug => `@exec.effect.${slug}`,
   },
-  element: { label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.elements.label", suggestions: "CONFIG.metaphysics.elements" },
-  equipment: { label: "TYPES.Item.equipment", suggestions: "registry" },
-  property: { label: "TYPES.ActiveEffect.property", suggestions: "registry" },
+  element: {
+    label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.elements.label",
+    suggestions: "CONFIG.metaphysics.elements",
+    qualifierBuilder: slug => `@exec.element.${slug}`,
+  },
+  equipment: {
+    label: "TYPES.Item.equipment",
+    suggestions: "registry",
+    qualifierBuilder: slug => `or(@exec.identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
+  },
+  family: {
+    label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
+    suggestions: "CONFIG.species.families",
+    qualifierBuilder: slug => `@family.${slug}`,
+  },
+  illusion: {
+    label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.illusionLevel.label",
+    suggestions: "CONFIG.metaphysics.illusionLevels",
+    qualifierBuilder: slug => `eq(@exec.illusion, ${slug})`,
+  },
+  insanity: {
+    label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.insanityLevel.label",
+    suggestions: "CONFIG.metaphysics.insanityLevels",
+    qualifierBuilder: slug => `eq(@exec.insanity, ${slug})`,
+  },
+  property: {
+    label: "TYPES.ActiveEffect.property",
+    suggestions: "registry",
+    qualifierBuilder: slug => `or(@exec.identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
+  },
   source: {
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",
     suggestions: "CONFIG.metaphysics.powerSources",
+    qualifierBuilder: slug => `@exec.source.${slug}`,
   },
-  species: { imgCategory: "creature", label: "TYPES.Item.species", suggestions: "registry" },
-  style: { label: "TYPES.JournalEntryPage.style", suggestions: "registry" },
-  tradecraft: { label: "TERIOCK.SHEETS.Actor.TABS.tradecrafts", suggestions: "registry" },
+  species: {
+    imgCategory: "creature",
+    label: "TYPES.Item.species",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@species.${slug}`,
+  },
+  style: {
+    label: "TYPES.JournalEntryPage.style",
+    suggestions: "registry",
+    qualifierBuilder: slug => `or(@exec.style.${slug}, @armament.style.${slug}, @ammunition.style.${slug})`,
+  },
+  tradecraft: {
+    label: "TERIOCK.SHEETS.Actor.TABS.tradecrafts",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@exec.tradecraft.${slug}`,
+  },
+  trait: {
+    label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label",
+    suggestions: "CONFIG.species.traits",
+    qualifierBuilder: slug => `@trait.${slug}`,
+  },
+  transformation: {
+    label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.transformationLevel.label",
+    suggestions: "CONFIG.metaphysics.transformationLevels",
+    qualifierBuilder: slug => `eq(@exec.transformation, ${slug})`,
+  },
+  undead: {
+    label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.undeadLevel.label",
+    suggestions: "CONFIG.species.undeadLevels",
+    qualifierBuilder: slug => `eq(@undead, ${slug})`,
+  },
 
   other: { format: "none", label: "TERIOCK.COMMON.Other", suggestions: "none" },
 };

@@ -13,6 +13,6 @@ export function categorySuggestions(category) {
   const path = TERIOCK.CONFIG.category[category]?.suggestions;
   if (!path || path === "none") { return {}; }
   if (path === "registry") { return game.teriock.identifiers.getNames(category, { permission: "LIMITED" }); }
-  CONFIG_SUGGESTIONS[path] ??= objectMap(foundry.utils.getProperty(TERIOCK, path) || {}, e => e.label);
+  CONFIG_SUGGESTIONS[path] ??= objectMap(foundry.utils.getProperty(TERIOCK, path) || {}, e => e.label ?? e);
   return CONFIG_SUGGESTIONS[path];
 }

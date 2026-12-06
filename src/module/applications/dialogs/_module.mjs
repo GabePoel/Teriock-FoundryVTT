@@ -1,3 +1,4 @@
+export { default as AffinityMatcher } from "./affinity-matcher.mjs";
 export { default as ChoiceSelector } from "./choice-selector.mjs";
 export { default as CostPayer } from "./cost-payer.mjs";
 export { default as DocumentSelector } from "./document-selector.mjs";

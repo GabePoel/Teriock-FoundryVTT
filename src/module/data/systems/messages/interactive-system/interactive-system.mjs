@@ -1,4 +1,6 @@
-import { mergeMetadata } from "../../../../utils/_module.mjs";
+import { AffinityMatcher } from "../../../../applications/dialogs/_module.mjs";
+import { HarmRoll } from "../../../../dice/rolls/_module.mjs";
+import { checkActors, mergeMetadata, prefixObject, toSlug } from "../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../fields/_module.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { BaseActivation } from "../../../pseudo-documents/activations/abstract/_module.mjs";
@@ -27,10 +29,13 @@ export default class InteractiveSystem extends BaseMessageSystem {
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       activations: new PseudoCollectionField(BaseActivation),
+      ammunition: new fields.DocumentUUIDField({ type: "Item" }),
+      armament: new fields.DocumentUUIDField({ type: "Item" }),
       img: new fields.FilePathField({ categories: ["IMAGE"] }),
       origin: new fields.DocumentUUIDField(),
       panels: new PseudoCollectionField(Panel),
       restrictVisibility: new fields.BooleanField({ initial: true }),
+      rollData: new fields.ObjectField(),
       tags: new fields.ArrayField(new fields.StringField()),
     });
   }
@@ -64,6 +69,14 @@ export default class InteractiveSystem extends BaseMessageSystem {
    */
   get showActivations() {
     return this.activations.some(a => a?.visible) && this.parent.isContentVisible;
+  }
+
+  /**
+   * Show the check affinities button.
+   * @returns {boolean}
+   */
+  get showAffinities() {
+    return this.parent.isContentVisible;
   }
 
   /**
@@ -117,8 +130,68 @@ export default class InteractiveSystem extends BaseMessageSystem {
       hideContent: !this.parent.isContentVisible && !this.parent.rolls.length,
       panels: await this.#preparePanelContext(),
       showActivations: this.showActivations,
+      showAffinities: this.showAffinities,
       showPanels: this.showPanels,
       showTags: this.showTags,
     });
+  }
+
+  /**
+   * Check which of an actor's affinities match this chat message. 
+   * @param {TeriockActor} actor
+   * @returns {Promise<void>}
+   */
+  /**
+   * Open a dialog listing an actor's affinities that match this message.
+   * @param {TeriockActor} [actor]
+   * @returns {Promise<void>}
+   */
+  async checkAffinities(actor) {
+    actor ??= game.actors.default;
+    if (!checkActors(actor)) { return; }
+    const rollData = await this.rebuildExecutionRollData();
+    if (!actor.system.affinities.active.some(a => a.isPassive && a.matches(rollData))) {
+      ui.notifications.info("TERIOCK.MESSAGE.Affinities.none", { format: { name: actor.name }, localize: true });
+      return;
+    }
+    await AffinityMatcher.create({ document: actor, message: this.parent });
+  }
+
+  /**
+   * Rebuild the roll data from the execution that created this.
+   * @returns {Promise<object>}
+   */
+  async rebuildExecutionRollData() {
+    // Roll data for actor
+    const rollData = this.parent.speakerActor?.getRollData() ?? {};
+    // Roll data for origin document
+    const origin = await fromUuid(this.origin);
+    if (origin && origin.documentName !== "JournalEntryPage") {
+      const originData = origin.system.getLocalRollData();
+      Object.assign(rollData, prefixObject(originData, "exec"));
+      if (origin.type === "ability") { Object.assign(rollData, prefixObject(originData, "ability")); }
+    }
+    // Roll data for ammunition
+    const ammunition = await fromUuid(this.ammunition);
+    if (ammunition) { Object.assign(rollData, prefixObject(ammunition.system.getLocalRollData(), "ammunition")); }
+    // Roll data for armament
+    const armament = await fromUuid(this.armament);
+    if (armament) { Object.assign(rollData, prefixObject(armament.system.getLocalRollData(), "armament")); }
+    // Roll data for execution
+    Object.assign(rollData, foundry.utils.flattenObject(this.rollData));
+    // Roll data for applied statuses
+    for (const activation of this.activations.filter(a => a?.type === "apply" && a.options.status)) {
+      const status = activation.options.status;
+      const [type, slug] = status.includes(":") ? status.split(":") : ["condition", toSlug(status)];
+      rollData[`apply.${type}.${slug}`] = 1;
+    }
+    // Roll data for damage and drain types
+    for (const roll of this.parent.rolls.filter(r => r instanceof HarmRoll)) {
+      const commands = roll.commands.filter(c => ["damage", "drain"].includes(c));
+      for (const command of commands) {
+        for (const type of roll.harmIdentifiers.filter(Boolean)) { rollData[`${command}.${type}`] = 1; }
+      }
+    }
+    return rollData;
   }
 }

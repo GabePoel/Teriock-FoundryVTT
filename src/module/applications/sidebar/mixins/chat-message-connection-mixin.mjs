@@ -45,6 +45,17 @@ export default function ChatMessageConnectionMixin(Base) {
     }
 
     /**
+     * Open the affinities of the user's actor that match a message.
+     * @this {ChatMessageConnection}
+     * @param {PointerEvent} _event
+     * @param {HTMLElement} target
+     */
+    static async #checkAffinities(_event, target) {
+      const message = game.messages.get(target.closest("[data-message-id]")?.dataset.messageId);
+      await message?.system.checkAffinities?.();
+    }
+
+    /**
      * Open a roll target's actor sheet.
      * @this {ChatMessageConnection}
      * @param {MouseEvent} _event
@@ -76,6 +87,7 @@ export default function ChatMessageConnectionMixin(Base) {
     static DEFAULT_OPTIONS = {
       actions: {
         activateActivation: { buttons: [0, 2], handler: this.#activateActivation, suppressContextMenu: true },
+        checkAffinities: this.#checkAffinities,
         selectTarget: { buttons: [0, 2], handler: this.#selectTarget, suppressContextMenu: false },
       },
       doubles: { openTarget: this.#openTargetSheet },

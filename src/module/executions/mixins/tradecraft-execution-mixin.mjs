@@ -74,6 +74,11 @@ export default function TradecraftExecutionMixin(Base) {
         this._messageMode = options.messageMode ?? "blind";
       }
     }
+
+    /** @inheritDoc */
+    getLocalRollData() {
+      return Object.assign(super.getLocalRollData(), { [`exec.tradecraft.${this.tradecraft}`]: 1 });
+    }
   }
 
   return TradecraftExecution;

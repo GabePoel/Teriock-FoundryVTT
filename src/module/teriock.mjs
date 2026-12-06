@@ -491,6 +491,8 @@ Hooks.once("teriock.identifiersInit", () => {
   );
   // Widget formulas may also run from a fired trigger
   Object.assign(rc.trigger, rc.document);
+  // Message qualifiers see the execution that created the message
+  Object.assign(rc.message, rc.execution);
 });
 
 // Final Steps

@@ -118,6 +118,11 @@ export default class InitiativeExecution extends mixClasses(DocumentExecution, T
   }
 
   /** @inheritDoc */
+  getLocalRollData() {
+    return {};
+  }
+
+  /** @inheritDoc */
   getRollData() {
     return this.roller?.actor?.getRollData?.() ?? {};
   }

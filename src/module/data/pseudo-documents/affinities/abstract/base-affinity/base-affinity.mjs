@@ -1,5 +1,7 @@
+import { BaseRoll } from "../../../../../dice/rolls/_module.mjs";
 import { dotJoin, makeIcon, mergeMetadata, mixClasses, toCamelCase } from "../../../../../utils/_module.mjs";
 import { SlugField } from "../../../../fields/_module.mjs";
+import { qualifierField } from "../../../../fields/tools/builders.mjs";
 import { categorySuggestions } from "../../../../fields/tools/suggestions.mjs";
 import { EmbeddableDataMixin, ExecutableDataMixin, PanelDataMixin } from "../../../../mixins/_module.mjs";
 import { WidgetPseudoDocument } from "../../../abstract/_module.mjs";
@@ -43,6 +45,7 @@ export default class BaseAffinity
       category: new fields.StringField({ choices: TERIOCK.CONFIG.category, initial: "ability", required: true }),
       img: new fields.FilePathField({ blank: true, categories: ["IMAGE"], initial: null, nullable: true }),
       name: new fields.StringField(),
+      qualifier: qualifierField(),
       slug: new SlugField({ blank: true, label: _loc("TERIOCK.COMMON.Slug") }),
     });
   }
@@ -80,6 +83,15 @@ export default class BaseAffinity
     return game.teriock.identifiers.getName(this.targetIdentifier) || this._suggestions[this.slug] || this.slug || "";
   }
 
+  /**
+   * The default qualifier when none is specified.
+   * @returns {Teriock.System.FormulaString}
+   */
+  get _defaultQualifier() {
+    if (!this.slug || this.internal) { return ""; }
+    return this._categoryConfig?.qualifierBuilder?.(this.slug) ?? "";
+  }
+
   /** @inheritDoc */
   get _embedIcons() {
     if (!this._typeConfig.competence) { return []; }
@@ -89,8 +101,9 @@ export default class BaseAffinity
 
   /** @inheritDoc */
   get _formPaths() {
-    if (this.category === "other") { return ["category", "name", "img"]; }
-    return ["category", "slug", "name", "img"];
+    const paths = this.category === "other" ? ["category", "name", "img"] : ["category", "slug", "name", "img"];
+    if (!this.internal) { paths.push("qualifier"); }
+    return paths;
   }
 
   /**
@@ -149,6 +162,14 @@ export default class BaseAffinity
    */
   get identifier() {
     return this._typeConfig.identifier;
+  }
+
+  /**
+   * If this is only used internally and never matches chat messages.
+   * @returns {boolean}
+   */
+  get internal() {
+    return Boolean(this._typeConfig.internal);
   }
 
   /**
@@ -223,6 +244,7 @@ export default class BaseAffinity
     if (path === "slug") { inputConfig.suggestions = this._suggestions; }
     if (path === "img") { inputConfig.placeholder = this._defaultImg; }
     if (path === "name") { inputConfig.placeholder = this._defaultName; }
+    if (path === "qualifier") { Object.assign(inputConfig, { context: "message", placeholder: this._defaultQualifier }); }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);
   }
 
@@ -253,9 +275,19 @@ export default class BaseAffinity
     });
   }
 
+  /**
+   * Whether this affinity matches a chat message's roll data.
+   * @param {object} rollData
+   * @returns {boolean}
+   */
+  matches(rollData) {
+    return !this.internal && BaseRoll.qualify(this.qualifier, rollData);
+  }
+
   /** @inheritDoc */
   prepareData() {
     super.prepareData();
+    this.qualifier ||= this._defaultQualifier;
     // Doing this before identifiers are initialized means name/img lookups can be broken.
     const prepareDefaults = () => {
       this.name ||= this._defaultName;

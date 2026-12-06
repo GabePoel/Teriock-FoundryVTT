@@ -21,6 +21,7 @@ export { default as hack } from "./hack-context.mjs";
 export { default as holiday } from "./holiday-context.mjs";
 export { default as imbuement } from "./imbuement-context.mjs";
 export { default as insanity } from "./insanity-context.mjs";
+export { default as message } from "./message-context.mjs";
 export { default as metaphysics } from "./metaphysics-context.mjs";
 export { default as mount } from "./mount-context.mjs";
 export { default as pact } from "./pact-context.mjs";

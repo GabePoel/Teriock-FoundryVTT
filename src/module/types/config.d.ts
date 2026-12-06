@@ -45,6 +45,7 @@ declare global {
       imgCategory?: string;
       label: string;
       suggestions: string | "none" | "registry";
+      qualifierBuilder?: (slug: Slug) => string;
     };
 
     export type CurrencyEntry = {

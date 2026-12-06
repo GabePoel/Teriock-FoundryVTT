@@ -265,8 +265,8 @@ export default function ThresholdExecutionMixin(Base) {
     }
 
     /** @inheritDoc */
-    getRollData() {
-      return Object.assign(super.getRollData(), { m: this.participants });
+    getLocalRollData() {
+      return Object.assign(super.getLocalRollData(), { m: this.participants });
     }
   }
 

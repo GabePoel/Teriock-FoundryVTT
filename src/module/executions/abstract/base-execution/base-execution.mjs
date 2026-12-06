@@ -186,6 +186,7 @@ export default class BaseExecution extends BaseDataModel {
         activations: this.activations,
         origin: this.journalEntryPage?.uuid,
         panels: this.panels.filter(Boolean).map(p => new teriock.data.pseudoDocuments.Panel(p)),
+        rollData: this.getLocalRollData(),
         tags: this.tags,
       },
       type: "interactive",
@@ -659,14 +660,23 @@ export default class BaseExecution extends BaseDataModel {
   }
 
   /**
+   * Roll data that only exists on this execution. This is saved on its chat message.
+   * @returns {object}
+   */
+  getLocalRollData() {
+    return Object.assign({ a: this.harmAmount, c: this.competence.value }, prefixObject(this.choices, "choice"));
+  }
+
+  /**
    * Roll data used by this execution.
    * @returns {object}
    */
   getRollData() {
-    return Object.assign(this.actor?.getRollData() || {}, foundry.utils.deepClone(this._rollData), {
-      a: this.harmAmount,
-      c: this.competence.value,
-    }, prefixObject(this.choices, "choice"));
+    return Object.assign(
+      this.actor?.getRollData() || {},
+      foundry.utils.deepClone(this._rollData),
+      this.getLocalRollData(),
+    );
   }
 
   /**

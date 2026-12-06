@@ -104,6 +104,11 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
         if (!doc) { return false; }
         return game.user.isGM || game.settings.get("teriock", "openChatDocuments") || doc.isViewer;
       },
+    }, {
+      icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity, "contextMenu"),
+      label: "TERIOCK.MESSAGE.Affinities.check",
+      onClick: async (_ev, li) => await game.messages.get(li.dataset.messageId)?.system.checkAffinities(),
+      visible: li => Boolean(game.messages.get(li.dataset.messageId)?.system.showAffinities),
     }];
   }
 

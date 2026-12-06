@@ -155,6 +155,11 @@ export default function AttackExecutionMixin(Base) {
     }
 
     /** @inheritDoc */
+    get chatData() {
+      return foundry.utils.mergeObject(super.chatData, { system: { armament: this.armament?.uuid ?? null } });
+    }
+
+    /** @inheritDoc */
     get defaultFormula() {
       if (!this.isAttack) { return super.defaultFormula; }
       return FormulaField.sum(super.defaultFormula, "@ap", this.piercing.av0 ? "@av0" : "", this.sb ? "@sb" : "");
@@ -398,18 +403,22 @@ export default function AttackExecutionMixin(Base) {
     }
 
     /** @inheritDoc */
+    getLocalRollData() {
+      return Object.assign(super.getLocalRollData(), {
+        ap: this.existingAttackPenalty,
+        av0: Number(this.piercing.av0) * 2,
+        hit: this.armament?.system.hitBonus ?? 0,
+        sb: this.sb ? this.actor?.system.scaling.p ?? 0 : 0,
+        ub: Number(this.piercing.ub),
+        warded: Number(this.warded),
+      });
+    }
+
+    /** @inheritDoc */
     getRollData() {
       return Object.assign(
         super.getRollData(),
         prefixObject(this.armament?.system.getLocalRollData() ?? {}, "armament"),
-        {
-          ap: this.existingAttackPenalty,
-          av0: Number(this.piercing.av0) * 2,
-          hit: this.armament?.system.hitBonus ?? 0,
-          sb: this.sb ? this.actor?.system.scaling.p ?? 0 : 0,
-          ub: Number(this.piercing.ub),
-          warded: Number(this.warded),
-        },
       );
     }
 

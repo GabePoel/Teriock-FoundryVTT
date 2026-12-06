@@ -4,10 +4,13 @@ import { PseudoCollection } from "../../../pseudo-documents/collections/_module.
 declare module "./interactive-system.mjs" {
   export default interface InteractiveSystem {
     activations: PseudoCollection<Activation>;
+    ammunition: UUID<TeriockItem<"equipment">> | null;
+    armament: UUID<TeriockItem<"body" | "equipment">> | null;
     img: string;
     origin: UUID<TeriockDocument> | null;
     panels: PseudoCollection<Panel>;
     restrictVisibility: boolean;
+    rollData: Record<string, any>;
     tags: string[];
   }
 }
