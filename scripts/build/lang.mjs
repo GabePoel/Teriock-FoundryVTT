@@ -50,8 +50,7 @@ import { toCamelCase } from "../../src/module/utils/string.mjs";
 import { sortObject } from "../script-utils.mjs";
 
 /**
- * Recursively merge any number objects. This is simpler than Foundry's `mergeObject` and does not support arrays. It
- * should be used only for merging JSON language files.
+ * Recursively merge any number of localization objects.
  * @param {object} target
  * @param {...object} sources
  * @returns {object}
