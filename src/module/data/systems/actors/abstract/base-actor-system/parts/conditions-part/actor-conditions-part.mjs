@@ -73,6 +73,7 @@ export default function ActorConditionsPart(Base) {
     _addVirtualCondition(status, source) {
       VirtualCondition.addVirtualCondition(this.parent, status, source);
       this.parent.statuses.add(status);
+      this._addVirtualConditions(TERIOCK.STATUSES.conditions[status]?.statuses ?? [], source);
     }
 
     /**

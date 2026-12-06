@@ -64,12 +64,10 @@ export default function ActorStatsPart(Base) {
           statuses,
           `TERIOCK.SYSTEMS.BaseActor.VIRTUAL_EFFECTS.${reason}${w.stat.capitalize()}`,
         );
-      for (const w of wounds.filter(w => w.dead && autoDead)) { add(w, ["dead", "down"], "negativeHalfMax"); }
-      for (const w of wounds.filter(w => w.crit && autoCrit)) {
-        add(w, ["critically-wounded", "down"], "criticallyNegative");
-      }
+      for (const w of wounds.filter(w => w.dead && autoDead)) { add(w, ["dead"], "negativeHalfMax"); }
+      for (const w of wounds.filter(w => w.crit && autoCrit)) { add(w, ["critically-wounded"], "criticallyNegative"); }
       for (const w of wounds.filter(w => w.uncn && autoUncn)) {
-        add(w, ["unconscious", "down"], w.value === 0 ? "zero" : "negative");
+        add(w, ["unconscious"], w.value === 0 ? "zero" : "negative");
       }
 
       if (this.parent.statuses.has("dead")) {

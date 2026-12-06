@@ -9,6 +9,8 @@ const terrainConfig = {
     override: { label: "EFFECT.CHANGES.TYPES.override" },
     subtract: { label: "EFFECT.CHANGES.TYPES.subtract" },
   },
+  /** @type {Record<Slug, string>} */
+  movementActions: { aquatic: "swim", sky: "fly" },
   terrains: wikiIndexToConfig("terrain", "TERIOCK.TERMS.Terrains"),
 };
 

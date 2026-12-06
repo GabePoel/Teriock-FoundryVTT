@@ -170,6 +170,16 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
     return terrains;
   }
 
+  /** @inheritDoc */
+  _inferMovementAction() {
+    const terrains = this.terrains;
+    for (const [terrain, action] of Object.entries(TERIOCK.CONFIG.terrain.movementActions)) {
+      if (terrains.has(terrain)) { return action; }
+    }
+    if (this.actor?.statuses.has("prone")) { return "crawl"; }
+    return super._inferMovementAction();
+  }
+
   /**
    * @inheritDoc
    * @category Terrain
@@ -201,6 +211,12 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
   async _onOverrideSize(changes) {
     if (!this.id || this.actor?.defaultUser !== game.user) { return; }
     await this.resize(changes, { animation: { duration: 500 }, pan: false });
+  }
+
+  /** @inheritDoc */
+  _onRelatedUpdate(update, operation) {
+    if (!this._source.movementAction) { this.movementAction = this._inferMovementAction(); }
+    super._onRelatedUpdate(update, operation);
   }
 
   /** @inheritDoc */

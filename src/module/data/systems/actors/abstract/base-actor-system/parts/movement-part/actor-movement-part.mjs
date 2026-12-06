@@ -108,6 +108,7 @@ export default function ActorMovementPart(Base) {
       } finally {
         cache.checkingSurroundings = false;
       }
+      for (const token of this.#getTokens()) { token._onRelatedUpdate(); }
       this.parent.render();
     }
 
