@@ -7,6 +7,8 @@ import { objectMap } from "./object.mjs";
  * @import { DataField } from "@client/data/fields.mjs";
  * @import { DataModel } from "@client/abstract/data.mjs";
  * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
+ * @import { CalendarData } from "@client/data/_module.mjs";
+ * @import { TimeComponents } from "@client/data/_types.mjs";
  */
 
 /**
@@ -98,6 +100,22 @@ export function formatGp(amount) {
   const value = String(amount);
   const sign = value.startsWith("-") ? "-" : "";
   return sign + _loc("TERIOCK.SYSTEMS.Equipment.PANELS.price", { value: value.slice(sign.length) });
+}
+
+/**
+ * Format a time like `22:59, 17th of Fifthmoon, Year 100`.
+ * @param {CalendarData} calendar
+ * @param {TimeComponents} components
+ * @returns {string}
+ */
+export function formatDate(calendar, components) {
+  return _loc("TERIOCK.FORMAT.date", {
+    day: (components.dayOfMonth + 1).ordinalString(),
+    hour: components.hour.paddedString(2),
+    minute: components.minute.paddedString(2),
+    month: _loc(calendar.months.values[components.month].name),
+    year: components.year,
+  });
 }
 
 /**

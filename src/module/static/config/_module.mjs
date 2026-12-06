@@ -3,6 +3,7 @@ import actorConfig from "./actor-config.mjs";
 import affinityConfig from "./affinity-config.mjs";
 import attributeConfig from "./attribute-config.mjs";
 import attunementConfig from "./attunement-config.mjs";
+import calendarConfig from "./calendar-config.mjs";
 import categoryConfig from "./category-config.mjs";
 import changeConfig from "./change-config.mjs";
 import classConfig from "./class-config.mjs";
@@ -41,6 +42,7 @@ const config = {
   affinity: affinityConfig,
   attribute: attributeConfig,
   attunement: attunementConfig,
+  calendar: calendarConfig,
   category: categoryConfig,
   change: changeConfig,
   class: classConfig,

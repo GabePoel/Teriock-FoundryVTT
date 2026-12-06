@@ -96,6 +96,7 @@ const triggerConfig = {
       sessionStart: "TERIOCK.TRIGGERS.Time.choices.sessionStart",
       shortRest: "TERIOCK.TRIGGERS.Time.choices.shortRest",
     },
+    dayFractions: { dawn: 0.25, dusk: 0.75 },
     label: "TERIOCK.TRIGGERS.Time.label",
   },
 };

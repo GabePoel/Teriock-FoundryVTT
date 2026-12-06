@@ -1,4 +1,15 @@
 <div class="world-settings">
+  {{#unless disabled}}
+    <section class="standard-form">
+      <h4 class="divider">{{localize settings.relevantActors.label}}</h4>
+      {{formInput
+        settings.relevantActors.field
+        input=settings.relevantActors.input
+        name="relevantActors"
+        value=settings.relevantActors.value
+      }}
+    </section>
+  {{/unless}}
   <section class="standard-form">
     <h4 class="divider">{{localize settings.terrains.label}}</h4>
     {{formInput
@@ -31,15 +42,4 @@
       {{/each}}
     </div>
   </section>
-  {{#unless disabled}}
-    <section class="standard-form">
-      <h4 class="divider">{{localize settings.relevantActors.label}}</h4>
-      {{formInput
-        settings.relevantActors.field
-        input=settings.relevantActors.input
-        name="relevantActors"
-        value=settings.relevantActors.value
-      }}
-    </section>
-  {{/unless}}
 </div>

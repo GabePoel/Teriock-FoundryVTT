@@ -41,7 +41,9 @@ foundry.helpers.Hooks.once("init", function() {
   // Configure Time Constants
   // ========================
 
+  CONFIG.time.formatters.date = utils.formatDate;
   CONFIG.time.roundTime = 5;
+  CONFIG.time.worldCalendarConfig = TERIOCK.CONFIG.calendar;
 
   // Configure Status Effects
   // ========================

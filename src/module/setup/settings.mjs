@@ -300,6 +300,17 @@ function getMenuSettings() {
         general: {
           icon: TERIOCK.DISPLAY.icons.manifest.ui.settings,
           settings: {
+            dawnDuskTriggers: {
+              // no sort
+              choices: {
+                automatic: "TERIOCK.SETTINGS.dawnDuskTriggers.choices.automatic",
+                optional: "TERIOCK.SETTINGS.dawnDuskTriggers.choices.optional",
+                disabled: "TERIOCK.SETTINGS.dawnDuskTriggers.choices.disabled",
+              },
+              default: "optional",
+              scope: "world",
+              type: String,
+            },
             playerMacrosFolderName: { default: "Player Macros", scope: "world", type: String },
             preserveTargetRegions: { default: true, scope: "world", type: Boolean },
             sortNewPlayerMacros: { default: true, scope: "world", type: Boolean },

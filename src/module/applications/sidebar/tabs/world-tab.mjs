@@ -37,88 +37,14 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
    * @param {HTMLElement} target
    */
   static async #onFire(_event, target) {
-    const { group, trigger } = target.dataset;
-    const { actors, checked, optionalTriggers = [], passesTime } = this.constructor.GROUPS[group].find(e =>
-      e.trigger === trigger
-    );
-    const triggerLabel = TERIOCK.CONFIG.trigger.time.choices[trigger];
-    const prefix = "TERIOCK.TRIGGERS.SIDEBAR.FIELDS";
-    const rootId = foundry.utils.randomID();
-    const container = document.createElement("div");
-    container.className = "teriock-form-container";
-    if (optionalTriggers.length) {
-      const choices = Object.fromEntries(optionalTriggers.map(t => [t, TERIOCK.CONFIG.trigger.time.choices[t]]));
-      container.append(
-        new fields.SetField(new fields.StringField({ choices })).toFormGroup({
-          hint: _loc(`${prefix}.triggers.hint`, { trigger: triggerLabel }),
-          label: `${prefix}.triggers.label`,
-          localize: true,
-          rootId,
-        }, { columns: 2, name: "triggers", type: "checkboxes", value: [] }),
-      );
-    }
-    if (passesTime) {
-      const key = `${trigger}Time`;
-      container.append(
-        new fields.BooleanField().toFormGroup({
-          hint: `${prefix}.passTime.hint`,
-          label: `${prefix}.passTime.label`,
-          localize: true,
-          rootId,
-        }, { name: "passTime", value: true }),
-        game.settings.settings.get(`teriock.${key}`).type.toFormGroup({
-          hint: `${prefix}.time.hint`,
-          label: `${prefix}.time.label`,
-          localize: true,
-          rootId,
-        }, { name: "time", value: game.settings.get("teriock", key) }),
-      );
-    }
-    const content = document.createElement("div");
-    if (container.childElementCount) { content.append(container); }
-    let data = {};
-    const selected = await DocumentSelector.selectMulti(game.actors[actors], {
-      checked: game.actors[checked].map(a => a.uuid),
-      content,
-      icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "title"),
-      title: triggerLabel,
-      onConfirm: (_event, button) => {
-        data = foundry.utils.expandObject(new FormDataExtended(button.form).object);
-      },
-      render: (_event, dialog) => {
-        const passTime = dialog.form.elements.namedItem("passTime");
-        if (!passTime) { return; }
-        const timeGroup = dialog.form.elements.namedItem("time").closest(".form-group");
-        const toggle = () => {
-          timeGroup.hidden = !passTime.checked;
-        };
-        passTime.addEventListener("change", toggle);
-        toggle();
-      },
-    });
-    if (!selected) { return; }
-    if (data.passTime) {
-      const time = new TimeUnitModel(data.time);
-      if (time.value > 0) {
-        await game.time.advance(time.value);
-        ui.notifications.info("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.forwards", {
-          format: { time: time.label.toLocaleLowerCase() },
-          localize: true,
-        });
-      }
-    }
-    const keys = [...optionalTriggers.filter(t => data.triggers?.includes(t)), trigger];
-    for (const [user, userActors] of Map.groupBy(selected, a => a.triggerUser)) {
-      user.query("teriock.runCommand", { keys, uuids: userActors.map(a => a.uuid) }).catch(err =>
-        console.error(`Failed to run ${keys.join(", ")} for ${user.name}.`, err)
-      );
-    }
+    await this.constructor.fire(target.dataset.group, target.dataset.trigger);
   }
 
   /**
    * Advance world time forwards or backwards.
    * @param {PointerEvent} _event
    * @param {HTMLElement} target
+   * @this {TeriockWorldTab}
    */
   static async #onPassTime(_event, target) {
     const { direction } = target.dataset;
@@ -129,7 +55,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
         label: "TERIOCK.TRIGGERS.SIDEBAR.FIELDS.time.label",
         localize: true,
         rootId: foundry.utils.randomID(),
-      }, { name: "time", value: { raw: 10, unit: "minute" } }),
+      }, { name: "time", value: this.#passTime }),
     );
     const content = document.createElement("div");
     content.append(container);
@@ -142,6 +68,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       },
     });
     if (!time) { return; }
+    this.#passTime = time;
     const model = new TimeUnitModel(time);
     if (model.value <= 0) { return; }
     await game.time.advance(direction === "backwards" ? -model.value : model.value);
@@ -230,10 +157,10 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
 
   /** @type {Record<string, SidebarTriggerEntry[]>} */
   static GROUPS = {
-    session: [{ actors: "characters", checked: "characters", trigger: "sessionStart" }, {
-      actors: "characters",
-      checked: "characters",
-      trigger: "sessionEnd",
+    time: [{ actors: "relevant", checked: "relevant", trigger: "dawn" }, {
+      actors: "relevant",
+      checked: "relevant",
+      trigger: "dusk",
     }],
 
     resting: [{ actors: "relevant", checked: "characters", passesTime: true, trigger: "shortRest" }, {
@@ -244,25 +171,117 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       trigger: "longRest",
     }],
 
-    time: [{ actors: "relevant", checked: "relevant", trigger: "dawn" }, {
-      actors: "relevant",
-      checked: "relevant",
-      trigger: "dusk",
+    session: [{ actors: "characters", checked: "characters", trigger: "sessionStart" }, {
+      actors: "characters",
+      checked: "characters",
+      trigger: "sessionEnd",
     }],
   };
 
   /** @inheritDoc */
   static PARTS = {
     header: { template: "teriock/sidebar/world/header" },
-    settings: { template: "teriock/sidebar/world/settings" },
     ...Object.fromEntries(
       Object.keys(this.GROUPS).map(group => [group, { template: "teriock/sidebar/world/buttons" }]),
     ),
+    settings: { template: "teriock/sidebar/world/settings" },
     description: { template: "teriock/sidebar/world/description" },
   };
 
   /** @inheritDoc */
   static tabName = "world";
+
+  /**
+   * Fire a trigger for actors on their user's clients.
+   * @param {string} group - The {@link TeriockWorldTab.GROUPS} key.
+   * @param {Teriock.System.TimeTrigger} trigger
+   * @param {object} [options]
+   * @param {boolean} [options.prompt=true] - Select actors with a dialog instead of using the default ones.
+   */
+  static async fire(group, trigger, { prompt = true } = {}) {
+    const { actors, checked, optionalTriggers = [], passesTime } = this.GROUPS[group].find(e => e.trigger === trigger);
+    let data = {};
+    let selected = game.actors[checked];
+    if (prompt) {
+      const triggerLabel = TERIOCK.CONFIG.trigger.time.choices[trigger];
+      const prefix = "TERIOCK.TRIGGERS.SIDEBAR.FIELDS";
+      const rootId = foundry.utils.randomID();
+      const container = document.createElement("div");
+      container.className = "teriock-form-container";
+      if (optionalTriggers.length) {
+        const choices = Object.fromEntries(optionalTriggers.map(t => [t, TERIOCK.CONFIG.trigger.time.choices[t]]));
+        container.append(
+          new fields.SetField(new fields.StringField({ choices })).toFormGroup({
+            hint: _loc(`${prefix}.triggers.hint`, { trigger: triggerLabel }),
+            label: `${prefix}.triggers.label`,
+            localize: true,
+            rootId,
+          }, { columns: 2, name: "triggers", type: "checkboxes", value: [] }),
+        );
+      }
+      if (passesTime) {
+        const key = `${trigger}Time`;
+        container.append(
+          new fields.BooleanField().toFormGroup({
+            hint: `${prefix}.passTime.hint`,
+            label: `${prefix}.passTime.label`,
+            localize: true,
+            rootId,
+          }, { name: "passTime", value: true }),
+          game.settings.settings.get(`teriock.${key}`).type.toFormGroup({
+            hint: `${prefix}.time.hint`,
+            label: `${prefix}.time.label`,
+            localize: true,
+            rootId,
+          }, { name: "time", value: game.settings.get("teriock", key) }),
+        );
+      }
+      const content = document.createElement("div");
+      if (container.childElementCount) { content.append(container); }
+      selected = await DocumentSelector.selectMulti(game.actors[actors], {
+        checked: game.actors[checked].map(a => a.uuid),
+        content,
+        icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "title"),
+        noDocumentsMessage: _loc("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.noActors", {
+          trigger: triggerLabel.toLocaleLowerCase(),
+        }),
+        title: triggerLabel,
+        onConfirm: (_event, button) => {
+          data = foundry.utils.expandObject(new FormDataExtended(button.form).object);
+        },
+        render: (_event, dialog) => {
+          const passTime = dialog.form.elements.namedItem("passTime");
+          if (!passTime) { return; }
+          const timeGroup = dialog.form.elements.namedItem("time").closest(".form-group");
+          const toggle = () => {
+            timeGroup.hidden = !passTime.checked;
+          };
+          passTime.addEventListener("change", toggle);
+          toggle();
+        },
+      });
+      if (!selected) { return; }
+      if (data.passTime) {
+        const time = new TimeUnitModel(data.time);
+        if (time.value > 0) {
+          await game.time.advance(time.value, { teriock: { dawnDusk: false } });
+          ui.notifications.info("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.forwards", {
+            format: { time: time.label.toLocaleLowerCase() },
+            localize: true,
+          });
+        }
+      }
+    }
+    const keys = [...optionalTriggers.filter(t => data.triggers?.includes(t)), trigger];
+    for (const [user, userActors] of Map.groupBy(selected, a => a.triggerUser)) {
+      user.query("teriock.runCommand", { keys, uuids: userActors.map(a => a.uuid) }).catch(err =>
+        console.error(`Failed to run ${keys.join(", ")} for ${user.name}.`, err)
+      );
+    }
+  }
+
+  /** @type {{ raw: number, unit: string }} */
+  #passTime = { raw: 10, unit: "minute" };
 
   /** @inheritDoc */
   _configureRenderParts(options) {
@@ -282,10 +301,20 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     }));
     const uuids = game.actors.map(a => a.uuid);
     settings.relevantActors.input = (_field, config) => HTMLDocumentIdElement.create({ ...config, uuids });
+    const [next] = nextDawnDusk(game.time.worldTime);
+    const minute = TERIOCK.CONFIG.time.minute.convert();
+    const remaining = Math.ceil((next.time - game.time.worldTime) / minute) * minute;
     return Object.assign(await super._prepareContext(options), {
       disabled: !game.user.isGM,
+      nextDawnDusk: {
+        icon: makeIconClass(TERIOCK.CONFIG.command[next.trigger].icon, "button"),
+        label: _loc("TERIOCK.TRIGGERS.SIDEBAR.untilTrigger", {
+          time: game.time.calendar.format(remaining, "duration", { maxTerms: 2 }),
+          trigger: TERIOCK.CONFIG.trigger.time.choices[next.trigger],
+        }),
+      },
       settings,
-      worldTime: game.time.calendar.format(),
+      worldTime: game.time.calendar.format(undefined, "date"),
       worldTitle: game.world.title,
     });
   }
@@ -319,7 +348,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       }));
     }
     if (partId === "time") {
-      context.buttons.push(
+      context.buttons.unshift(
         ...["backwards", "forwards"].map(direction => ({
           action: "passTime",
           data: { direction },
@@ -366,3 +395,33 @@ function renderWorldTime() {
 Hooks.on("updateWorldTime", renderWorldTime);
 
 Hooks.once("teriock.identifiersInit", () => ui.world?.render({ parts: ["settings"] }));
+
+/**
+ * The next dawn and dusk after a time, soonest first.
+ * @param {number} time
+ * @returns {{ time: number, trigger: Teriock.System.TimeTrigger }[]}
+ */
+function nextDawnDusk(time) {
+  const day = TERIOCK.CONFIG.time.day.convert();
+  return Object.entries(TERIOCK.CONFIG.trigger.time.dayFractions).map(([trigger, fraction]) => {
+    const offset = fraction * day;
+    return { time: (Math.floor((time - offset) / day) + 1) * day + offset, trigger };
+  }).sort((a, b) => a.time - b.time);
+}
+
+/**
+ * Fire dawn and dusk triggers when world time passes them.
+ * @param {number} worldTime
+ * @param {number} deltaTime
+ * @param {object} options
+ * @see {@link hookEvents.updateWorldTime}
+ */
+async function fireDawnDuskTriggers(worldTime, deltaTime, options) {
+  const mode = game.settings.get("teriock", "dawnDuskTriggers");
+  if (mode === "disabled" || !game.user.isActiveGM || deltaTime <= 0 || options.teriock?.dawnDusk === false) {
+    return;
+  }
+  const passed = nextDawnDusk(worldTime - deltaTime).filter(p => p.time <= worldTime);
+  for (const { trigger } of passed) { await TeriockWorldTab.fire("time", trigger, { prompt: mode === "optional" }); }
+}
+Hooks.on("updateWorldTime", fireDawnDuskTriggers);

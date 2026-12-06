@@ -4,7 +4,6 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
  * @import { CalendarData } from "@client/data/_module.mjs";
  */
 
-// TODO: Custom calendar data
 // TODO: Rename units to match Foundry's active effect duration units
 
 /** Used before {@link game.time} exists. */
