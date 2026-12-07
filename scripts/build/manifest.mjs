@@ -13,6 +13,7 @@ const DST = "system.json";
  */
 const PACK_ICONS = {
   abilities: icons.manifest.document.ability,
+  backstories: icons.manifest.document.backstory,
   bodyParts: icons.manifest.document.body,
   classes: icons.manifest.document.rank,
   creatures: icons.manifest.document.creature,

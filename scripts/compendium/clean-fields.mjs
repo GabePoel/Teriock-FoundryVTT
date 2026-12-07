@@ -24,7 +24,7 @@ export async function loadDefaults() {
 }
 
 /** Top-level keys to not delete during cleaning. */
-const PROTECTED = new Set(["_id", "_key", "_stats", "name", "type"]);
+const PROTECTED = new Set(["_id", "_key", "_stats", "img", "name", "type"]);
 
 /**
  * Clean a Document.
