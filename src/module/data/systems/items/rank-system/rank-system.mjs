@@ -2,6 +2,7 @@ import { DocumentSelector, selectDocument } from "../../../../applications/dialo
 import { getName, mergeMetadata, mixClasses, resolveDocuments } from "../../../../utils/_module.mjs";
 import { archetypeField, classField } from "../../../fields/tools/builders.mjs";
 import {
+  AffiliationSystemMixin,
   ArmorSuppressionSystemMixin,
   CompetenceDisplaySystemMixin,
   StattedSystemMixin,
@@ -18,11 +19,18 @@ const { fields } = foundry.data;
  *
  * @extends {BaseItemSystem}
  * @mixes ArmorSuppressionSystem
+ * @mixes AffiliationSystem
  * @mixes CompetenceDisplaySystem
  * @mixes StattedSystem
  */
 export default class RankSystem
-  extends mixClasses(BaseItemSystem, ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin, StattedSystemMixin)
+  extends mixClasses(
+    BaseItemSystem,
+    ArmorSuppressionSystemMixin,
+    AffiliationSystemMixin,
+    CompetenceDisplaySystemMixin,
+    StattedSystemMixin,
+  )
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Rank"];
@@ -159,6 +167,11 @@ export default class RankSystem
   }
 
   /** @inheritDoc */
+  get _maxAvBar() {
+    return { ...super._maxAvBar, label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.details") };
+  }
+
+  /** @inheritDoc */
   get _panelBars() {
     return [
       {
@@ -171,7 +184,7 @@ export default class RankSystem
         ],
       },
       this._statBar,
-      { ...this._maxAvBar, label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.details") },
+      ...super._panelBars,
     ];
   }
 

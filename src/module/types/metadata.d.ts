@@ -52,6 +52,7 @@ declare global {
     };
 
     type SystemMetadataTags = {
+      affiliation: boolean;
       applicable: boolean;
       armament: boolean;
       attunable: boolean;

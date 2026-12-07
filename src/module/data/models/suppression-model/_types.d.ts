@@ -6,6 +6,8 @@ declare module "./suppression-model.mjs" {
     effectTypes: Set<Teriock.Keys.Effect>;
     /** <schema> Elements to suppress */
     elements: Set<Teriock.Keys.Element>;
+    /** <schema> Factions to suppress */
+    factions: Set<Slug>;
     /** <schema> Species families to suppress */
     families: Set<Teriock.Keys.Family>;
     /** <schema> Identifiers of children to suppress */
@@ -20,6 +22,8 @@ declare module "./suppression-model.mjs" {
     powerSources: Set<Teriock.Keys.Source>;
     /** <schema> Qualifier formula for other children to suppress */
     qualifier: Teriock.System.FormulaString;
+    /** <schema> Fighting styles to suppress */
+    styles: Set<Teriock.Keys.Style>;
     /** <schema> Transformation levels to suppress */
     transformationLevels: Set<Teriock.Keys.TransformationLevel>;
     /** <schema> Species traits to suppress */

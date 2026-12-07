@@ -508,6 +508,18 @@ export function metaphysicsSchema() {
 }
 
 /**
+ * Field for selecting factions.
+ * @param {ArrayFieldOptions} [options]
+ * @returns {ExtendedSetField}
+ */
+export function factionsField(options = {}) {
+  return new ExtendedSetField(new SlugField({ types: ["faction"] }), {
+    label: "TERIOCK.DOCUMENTS.JournalEntryPage.faction.plural",
+    ...options,
+  });
+}
+
+/**
  * Schema fields for taxonomy tags.
  * @returns {Record<"families" | "traits", ExtendedSetField>}
  */

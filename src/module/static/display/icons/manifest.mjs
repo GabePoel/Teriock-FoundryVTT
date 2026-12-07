@@ -118,6 +118,7 @@ export default {
     element: "ms-triangle-circle",
     environment: "ms-thunderstorm",
     equipment: "ms-package-2",
+    faction: "ms-tour",
     familiar: "ms-pest-control-rodent",
     fluency: "mdi-ruler-square-compass",
     group: "ms-group",

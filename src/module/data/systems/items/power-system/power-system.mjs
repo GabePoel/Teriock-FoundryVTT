@@ -1,13 +1,16 @@
 import { dotJoin, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { ArmorSuppressionSystemMixin } from "../../mixins/_module.mjs";
+import { AffiliationSystemMixin, ArmorSuppressionSystemMixin } from "../../mixins/_module.mjs";
 import { SimpleItemSystem } from "../abstract/_module.mjs";
 
 /**
  * Power-specific item data model.
  * @extends {SimpleItemSystem}
  * @mixes ArmorSuppressionSystem
+ * @mixes AffiliationSystem
  */
-export default class PowerSystem extends mixClasses(SimpleItemSystem, ArmorSuppressionSystemMixin) {
+export default class PowerSystem
+  extends mixClasses(SimpleItemSystem, ArmorSuppressionSystemMixin, AffiliationSystemMixin)
+{
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Power"];
 

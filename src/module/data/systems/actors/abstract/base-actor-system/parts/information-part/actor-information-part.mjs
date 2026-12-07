@@ -22,6 +22,17 @@ export default function ActorInformationPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), { notes: new fields.HTMLField() });
     }
+
+    /**
+     * Includes the factions of active affiliated children.
+     * @inheritDoc
+     */
+    get affiliations() {
+      return this.parent.previewedTags.affiliation.filter(d => d.active).reduce(
+        (set, d) => set.union(d.system.factions),
+        super.affiliations,
+      );
+    }
   }
 
   return ActorInformationPart;

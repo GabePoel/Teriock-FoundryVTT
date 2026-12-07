@@ -1,4 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import affiliationContext from "./affiliation-context.mjs";
 import taxonomyContext from "./taxonomy-context.mjs";
 
 const actorContext = {
@@ -88,6 +89,9 @@ export default actorContext;
 
 preLocalizeObject("ROLL_CONTEXT.actor");
 
+Hooks.once("teriock.affiliationContextInit", () => {
+  Object.assign(actorContext, affiliationContext);
+});
 Hooks.once("teriock.taxonomyContextInit", () => {
   Object.assign(actorContext, taxonomyContext);
 });

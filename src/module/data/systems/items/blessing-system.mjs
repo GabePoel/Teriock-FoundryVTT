@@ -1,11 +1,13 @@
-import { mergeMetadata } from "../../../utils/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
+import { AffiliationSystemMixin } from "../mixins/_module.mjs";
 import { ContractItemSystem } from "./abstract/_module.mjs";
 
 /**
  * Blessing-specific item data model.
  * @extends {ContractItemSystem}
+ * @mixes AffiliationSystem
  */
-export default class BlessingSystem extends ContractItemSystem {
+export default class BlessingSystem extends mixClasses(ContractItemSystem, AffiliationSystemMixin) {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.blessing,

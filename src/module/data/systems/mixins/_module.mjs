@@ -1,4 +1,5 @@
 export { default as AdjustableSystemMixin } from "./adjustable-system-mixin/adjustable-system-mixin.mjs";
+export { default as AffiliationSystemMixin } from "./affiliation-system-mixin/affiliation-system-mixin.mjs";
 export { default as AffinableSystemMixin } from "./affinable-system-mixin/affinable-system-mixin.mjs";
 export { default as AppearanceSystemMixin } from "./appearance-system-mixin/appearance-system-mixin.mjs";
 export { default as ArmamentSystemMixin } from "./armament-system-mixin/armament-system-mixin.mjs";

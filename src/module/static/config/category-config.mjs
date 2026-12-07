@@ -57,6 +57,11 @@ const categoryConfig = {
     qualifierBuilder: (slug, exec = "exec.") =>
       `or(@${exec}identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
   },
+  faction: {
+    label: "TYPES.JournalEntryPage.faction",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@faction.${slug}`,
+  },
   family: {
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
     suggestions: "CONFIG.species.families",

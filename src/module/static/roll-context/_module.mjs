@@ -1,5 +1,6 @@
 export { default as ability } from "./ability-context.mjs";
 export { default as actor } from "./actor-context.mjs";
+export { default as affiliation } from "./affiliation-context.mjs";
 export { default as archetype } from "./archetype-context.mjs";
 export { default as armament } from "./armament-context.mjs";
 export { default as attunement } from "./attunement-context.mjs";

@@ -300,6 +300,31 @@
               {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.edit "button"}}
             </button>
           </div>
+          <div class="teriock-block-display-divider"></div>
+          <div class="details-taxonomy">
+            {{#each factions as |tag|}}
+              <span class="details-tag thelp" data-tooltip="{{ tag.tooltip }}">
+                {{ tag.label }}
+              </span>
+            {{else}}
+              <span class="tsubtle">
+                {{localize "TERIOCK.SHEETS.Actor.Details.factions.empty"}}
+              </span>
+            {{/each}}
+            {{!-- prettier-ignore --}}
+            <button
+              id="{{ appId }}-factions"
+              class="details-taxonomy-edit"
+              type="button"
+              data-action="updatePaths"
+              data-icon="{{ TERIOCK.DISPLAY.icons.manifest.document.faction }}"
+              data-paths="system.factions"
+              data-tooltip="TERIOCK.SHEETS.Actor.Details.factions.edit"
+              {{disabled (not editable)}}
+            >
+              {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.edit "button"}}
+            </button>
+          </div>
         {{/unless}}
       </div>
     </div>
