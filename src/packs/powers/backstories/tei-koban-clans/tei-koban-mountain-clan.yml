@@ -1,8 +1,8 @@
-_id: ca8f56b359af60db
-_key: "!items!ca8f56b359af60db"
+_id: 1fd458d03e168a82
+_key: "!items!1fd458d03e168a82"
 effects:
   - _id: 2H75N4zuZ4n1quED
-    _key: "!items.effects!ca8f56b359af60db.2H75N4zuZ4n1quED"
+    _key: "!items.effects!1fd458d03e168a82.2H75N4zuZ4n1quED"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1968a54017984712
     img: systems/teriock/src/assets/thumbnails/ability/cannot-swim.webp
@@ -52,51 +52,78 @@ effects:
       targets:
         - self
     type: ability
-  - _id: ejcum5I8FTIrn8iI
-    _key: "!items.effects!ca8f56b359af60db.ejcum5I8FTIrn8iI"
+  - _id: RCdcPbQoM4u0xUN7
+    _key: "!items.effects!1fd458d03e168a82.RCdcPbQoM4u0xUN7"
     _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.1c495caf2efacbdf
-    img: systems/teriock/src/assets/thumbnails/ability/fire-damage-resistance.webp
-    name: Fire Damage Resistance
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
+    name: Climbing
     system:
-      affinities:
-        - _id: 85axEUv9eOjmohWB
-          category: damage
-          slug: fire
-          type: resistance
+      automations:
+        - _id: AXwLjBzDx4XcVcAJ
+          movementAction: climb
+          type: changeMovement
+        - _id: e789ed5e109ebd1a
+          changes:
+            - applyIfSuppressed: false
+              key: system.speedAdjustments.climb
+              phase: main
+              priority: 10
+              target: Actor
+              type: upgrade
+              value: "2"
+          type: changes
+        - _id: f025905e157ac261
+          changes:
+            - applyIfSuppressed: false
+              key: system.speedAdjustments.climb
+              phase: main
+              priority: 10
+              target: Actor
+              type: upgrade
+              value: "3"
+          disabledToggles:
+            - competenceNone
+            - resultsAlt
+            - resultsAltCrit
+          type: changes
       competence:
         raw: 1
       delivery: self
       duration:
         unit: passive
       effectTypes:
-        - resistance
+        - movement
       executionTime:
         base: passive
       interaction: manifest
       maneuver: passive
       overview:
-        base: <p>You @Identifier[keyword:resistance]{resist} @Identifier[damage:fire]{fire damage}.</p>
+        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
+        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
-        - magical
+        - martial
       range:
         unit: self
       reference:
         license: teriock-tabletop
-        wiki: Ability:Fire Damage Resistance
-      slug: fire-damage-resistance
+        wiki: Ability:Climbing
+      slug: climbing
       targets:
         - self
     type: ability
 folder: 111191792288f1c7
-img: icons/magic/fire/flame-burning-yellow-orange.webp
-name: Fire Clan
+img: icons/magic/earth/barrier-stone-explosion-debris.webp
+name: Tei Koban Mountain Clan
 system:
-  description: <p>@Embed[lore:tei-koban-clans inline description]</p>
+  description: <p>@Embed[faction:tei-koban-mountain-clan inline description]</p>
+  factions:
+    - tei-koban
+    - tei-koban-mountain-clan
   powerSources:
     - spiritual
   reference:
     license: teriock-content-tony
-    wiki: Lore:Saurage Clans
-  slug: fire-clan
+    wiki: Faction:Tei Koban Mountain Clan
+  slug: tei-koban-mountain-clan
 type: backstory

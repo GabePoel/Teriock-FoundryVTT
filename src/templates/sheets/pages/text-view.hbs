@@ -1,6 +1,7 @@
 <div>
   {{#if title.show}}
-    <header class="teriock-page-header journal-page-header">
+    <header class="{{#if system.showImg}}teriock-page-header{{/if}} journal-page-header">
+      {{#if system.showImg}}
       <div
         class="teriock-page-img"
         data-src="{{ img }}"
@@ -19,6 +20,7 @@
           title="{{ name }}"
         />
       </div>
+      {{/if}}
       {{{concat "<h" title.level ">" name "</h" title.level ">"}}}
     </header>
     {{#if (exists displayTags)}}

@@ -30,6 +30,9 @@ export default class BasePageSystem
   )
 {
   /** @inheritDoc */
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BasePage"];
+
+  /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     descriptionPath: "text.content",
     documentName: "JournalEntryPage",
@@ -38,7 +41,10 @@ export default class BasePageSystem
 
   /** @inheritDoc */
   static defineSchema() {
-    return Object.assign(super.defineSchema(), { img: new fields.FilePathField({ categories: ["IMAGE"] }) });
+    return Object.assign(super.defineSchema(), {
+      img: new fields.FilePathField({ categories: ["IMAGE"] }),
+      showImg: new fields.BooleanField({ initial: true }),
+    });
   }
 
   /** @inheritDoc */
@@ -66,7 +72,7 @@ export default class BasePageSystem
 
   /** @inheritDoc */
   get _displayToggles() {
-    return [...super._displayToggles, "title.show"];
+    return [...super._displayToggles, "title.show", "system.showImg"];
   }
 
   /** @inheritDoc */

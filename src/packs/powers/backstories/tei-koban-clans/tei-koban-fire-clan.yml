@@ -1,27 +1,27 @@
-_id: 099a9cd7de8c9d6d
-_key: "!items!099a9cd7de8c9d6d"
+_id: ca8f56b359af60db
+_key: "!items!ca8f56b359af60db"
 effects:
-  - _id: E0KYNyNESAsugboD
-    _key: "!items.effects!099a9cd7de8c9d6d.E0KYNyNESAsugboD"
+  - _id: 2H75N4zuZ4n1quED
+    _key: "!items.effects!ca8f56b359af60db.2H75N4zuZ4n1quED"
     _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.e81c966a2a197d78
-    img: systems/teriock/src/assets/thumbnails/ability/cannot-leap.webp
-    name: Cannot Leap
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.1968a54017984712
+    img: systems/teriock/src/assets/thumbnails/ability/cannot-swim.webp
+    name: Cannot Swim
     system:
       automations:
         - _id: e789ed5e109ebd1a
           changes:
             - applyIfSuppressed: false
-              key: system.speedAdjustments.leapVertical
+              key: system.speedAdjustments.swim
               phase: main
               priority: 20
               target: Actor
               type: override
               value: "0"
             - applyIfSuppressed: false
-              key: system.speedAdjustments.leapHorizontal
+              key: system.speedAdjustments.dive
               phase: main
-              priority: 20
+              priority: 0
               target: Actor
               type: override
               value: "0"
@@ -38,21 +38,22 @@ effects:
       maneuver: passive
       overview:
         base: >-
-          <p>You have no horizontal nor vertical @Identifier[core:movement-speed]{leap speed}. This overrides abilities
-          such as @Identifier[ability:leaping]{Leaping}.</p>
+          <p>You have no @Identifier[core:movement-speed]{swim speed} nor @Identifier[core:movement-speed]{dive speed}.
+          This overrides abilities such as @Identifier[ability:swimming]{Swimming} and
+          @Identifier[ability:diving]{Diving}.</p>
       powerSources:
         - martial
       range:
         unit: self
       reference:
         license: teriock-tabletop
-        wiki: Ability:Cannot Leap
-      slug: cannot-leap
+        wiki: Ability:Cannot Swim
+      slug: cannot-swim
       targets:
         - self
     type: ability
-  - _id: VcokuyklCSwturoB
-    _key: "!items.effects!099a9cd7de8c9d6d.VcokuyklCSwturoB"
+  - _id: ejcum5I8FTIrn8iI
+    _key: "!items.effects!ca8f56b359af60db.ejcum5I8FTIrn8iI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1c495caf2efacbdf
     img: systems/teriock/src/assets/thumbnails/ability/fire-damage-resistance.webp
@@ -88,14 +89,17 @@ effects:
         - self
     type: ability
 folder: 111191792288f1c7
-img: icons/magic/earth/projectile-stone-landslide.webp
-name: Earth Clan
+img: icons/magic/fire/flame-burning-tree-log.webp
+name: Tei Koban Fire Clan
 system:
-  description: <p>@Embed[lore:tei-koban-clans inline description]</p>
+  description: <p>@Embed[faction:tei-koban-fire-clan inline description]</p>
+  factions:
+    - tei-koban
+    - tei-koban-fire-clan
   powerSources:
     - spiritual
   reference:
     license: teriock-content-tony
-    wiki: Lore:Saurage Clans
-  slug: earth-clan
+    wiki: Faction:Tei Koban Fire Clan
+  slug: tei-koban-fire-clan
 type: backstory
