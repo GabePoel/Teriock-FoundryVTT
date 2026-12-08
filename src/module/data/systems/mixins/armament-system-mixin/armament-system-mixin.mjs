@@ -248,9 +248,11 @@ export default function ArmamentSystemMixin(Base) {
     get _propertyTags() {
       const tags = [];
       if (this.spellTurning) {
-        tags.push({ label: "TERIOCK.TERMS.Properties.spellTurning", tooltip: "TERIOCK.PACKS.properties" });
+        tags.push({ label: "TERIOCK.TERMS.Properties.spellTurning", tooltip: "TERIOCK.DOCUMENTS.property.plural" });
       }
-      if (this.warded) { tags.push({ label: "TERIOCK.TERMS.Properties.warded", tooltip: "TERIOCK.PACKS.properties" }); }
+      if (this.warded) {
+        tags.push({ label: "TERIOCK.TERMS.Properties.warded", tooltip: "TERIOCK.DOCUMENTS.property.plural" });
+      }
       return tags;
     }
 

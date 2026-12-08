@@ -45,7 +45,7 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
       identified: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label" }),
       kind: choiceSetField(TERIOCK.CONFIG.equipment.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
       properties: choiceSetField(() => game.teriock.identifiers.getNames("property", { permission: "LIMITED" }), {
-        label: "TERIOCK.PACKS.properties",
+        label: "TERIOCK.PACKS.properties.label",
       }),
       style: choiceSetField(() => game.teriock.identifiers.getNames("style", { permission: "LIMITED" }), {
         label: "TERIOCK.SYSTEMS.Armament.FIELDS.style.label",

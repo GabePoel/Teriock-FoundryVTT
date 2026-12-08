@@ -29,14 +29,11 @@
         },
         "htmlFields": [
           "automations.*.description",
-          "consumeSourceText",
           "costs.components.*.description",
           "costs.primary.*.description",
           "elderSorceryIncant",
           "endCondition",
           "gmNotes",
-          "grantOnlyText",
-          "grantUseText",
           "heightened",
           "improvement",
           "instructions",
@@ -44,8 +41,7 @@
           "overview.*",
           "requirements",
           "results.*",
-          "trigger",
-          "upgrades.*.text"
+          "trigger"
         ]
       },
       "attunement": {
@@ -56,10 +52,13 @@
       },
       "condition": {
         "filePathFields": {
-          "transformation.img": [
+          "affinities.*.img": [
             "IMAGE"
           ],
-          "transformation.ringImg": [
+          "morph.img": [
+            "IMAGE"
+          ],
+          "morph.ringImg": [
             "IMAGE"
           ]
         }
@@ -72,10 +71,10 @@
           "associations.*.cards.*.img": [
             "IMAGE"
           ],
-          "transformation.img": [
+          "morph.img": [
             "IMAGE"
           ],
-          "transformation.ringImg": [
+          "morph.ringImg": [
             "IMAGE"
           ]
         },
@@ -87,20 +86,25 @@
       "fluency": {
         "htmlFields": [
           "gmNotes",
-          "instructions",
-          "tradecraftDescription"
+          "instructions"
         ]
       },
-      "hack": {},
+      "hack": {
+        "filePathFields": {
+          "affinities.*.img": [
+            "IMAGE"
+          ]
+        }
+      },
       "holiday": {
         "filePathFields": {
           "affinities.*.img": [
             "IMAGE"
           ],
-          "transformation.img": [
+          "morph.img": [
             "IMAGE"
           ],
-          "transformation.ringImg": [
+          "morph.ringImg": [
             "IMAGE"
           ]
         }
@@ -108,9 +112,6 @@
       "imbuement": {
         "filePathFields": {
           "affinities.*.img": [
-            "IMAGE"
-          ],
-          "associations.*.cards.*.img": [
             "IMAGE"
           ]
         },
@@ -178,6 +179,9 @@
           ],
           "panels.*.associations.*.cards.*.img": [
             "IMAGE"
+          ],
+          "panels.*.img": [
+            "IMAGE"
           ]
         },
         "htmlFields": [
@@ -191,6 +195,9 @@
           ],
           "panels.*.associations.*.cards.*.img": [
             "IMAGE"
+          ],
+          "panels.*.img": [
+            "IMAGE"
           ]
         },
         "htmlFields": [
@@ -203,6 +210,9 @@
             "IMAGE"
           ],
           "panels.*.associations.*.cards.*.img": [
+            "IMAGE"
+          ],
+          "panels.*.img": [
             "IMAGE"
           ]
         },
@@ -246,8 +256,7 @@
           "description",
           "flaws",
           "gmNotes",
-          "instructions",
-          "styleDescription"
+          "instructions"
         ]
       },
       "curse": {
@@ -264,8 +273,7 @@
           "description",
           "flaws",
           "gmNotes",
-          "instructions",
-          "styleDescription"
+          "instructions"
         ]
       },
       "familiar": {
@@ -327,10 +335,10 @@
       },
       "species": {
         "filePathFields": {
-          "transformation.img": [
+          "morph.img": [
             "IMAGE"
           ],
-          "transformation.ringImg": [
+          "morph.ringImg": [
             "IMAGE"
           ]
         },
@@ -361,22 +369,30 @@
       },
       "damage": {
         "filePathFields": {
+          "affinities.*.img": [
+            "IMAGE"
+          ],
           "img": [
             "IMAGE"
           ]
         },
         "htmlFields": [
+          "automations.*.description",
           "gmNotes",
           "instructions"
         ]
       },
       "drain": {
         "filePathFields": {
+          "affinities.*.img": [
+            "IMAGE"
+          ],
           "img": [
             "IMAGE"
           ]
         },
         "htmlFields": [
+          "automations.*.description",
           "gmNotes",
           "instructions"
         ]
@@ -457,7 +473,7 @@
     }
   ],
   "license": "LICENSE.txt",
-  "manifest": "https://github.com/GabePoel/Teriock-FoundryVTT/releases/latest/download/manifest.json",
+  "manifest": "https://github.com/gabepoel/Teriock-FoundryVTT/releases/latest/download/manifest.json",
   "media": [
     {
       "thumbnail": "systems/teriock/src/assets/splash.webp",
@@ -467,35 +483,64 @@
   ],
   "packFolders": [
     {
-      "color": "#33D17A",
+      "color": "#1A5FB4",
+      "name": "Teriock Character Creation",
+      "packs": [
+        "backstories",
+        "powers"
+      ],
+      "sorting": "a"
+    },
+    {
+      "color": "#26A269",
       "name": "Teriock Core Content",
       "packs": [
         "abilities",
-        "backstories",
         "bodyParts",
         "classes",
-        "creatures",
         "equipment",
-        "magicItems",
-        "maps",
-        "powers",
         "properties",
         "species"
-      ]
+      ],
+      "sorting": "a"
     },
     {
-      "color": "#3584E4",
-      "name": "Teriock Core System",
+      "color": "#C64600",
+      "name": "Teriock Core Utilities",
       "packs": [
-        "essentials",
-        "execution",
         "maintenance",
         "player",
-        "rules",
         "stacks",
-        "tables",
+        "tables"
+      ],
+      "sorting": "a"
+    },
+    {
+      "color": "#9141AC",
+      "name": "Teriock Premade Content",
+      "packs": [
+        "creatures",
+        "magicItems",
+        "maps"
+      ],
+      "sorting": "a"
+    },
+    {
+      "color": "#986A44",
+      "name": "Teriock Reference Material",
+      "packs": [
+        "rules"
+      ],
+      "sorting": "a"
+    },
+    {
+      "color": "#77767B",
+      "name": "Teriock System Content",
+      "packs": [
+        "essentials",
         "templateEffects"
-      ]
+      ],
+      "sorting": "a"
     }
   ],
   "packs": [
@@ -503,10 +548,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/ability/illusive-casting.webp",
       "flags": {
         "teriock": {
-          "icon": "mdi-creation"
+          "icon": "mdi-creation",
+          "tooltip": "TERIOCK.PACKS.abilities.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.abilities",
+      "label": "TERIOCK.PACKS.abilities.label",
       "name": "abilities",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -519,10 +565,11 @@
       "banner": "icons/environment/settlement/watchtower-city.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-cottage"
+          "icon": "ms-cottage",
+          "tooltip": "TERIOCK.PACKS.backstories.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.backstories",
+      "label": "TERIOCK.PACKS.backstories.label",
       "name": "backstories",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -535,10 +582,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/body/tentacle.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-rib-cage"
+          "icon": "ms-rib-cage",
+          "tooltip": "TERIOCK.PACKS.bodyParts.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.bodyParts",
+      "label": "TERIOCK.PACKS.bodyParts.label",
       "name": "bodyParts",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -551,10 +599,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/class/thief.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-military-tech"
+          "icon": "ms-military-tech",
+          "tooltip": "TERIOCK.PACKS.classes.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.classes",
+      "label": "TERIOCK.PACKS.classes.label",
       "name": "classes",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -567,10 +616,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/creature/small-air-elemental.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-owl"
+          "icon": "ms-owl",
+          "tooltip": "TERIOCK.PACKS.creatures.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.creatures",
+      "label": "TERIOCK.PACKS.creatures.label",
       "name": "creatures",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -583,10 +633,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/equipment/net.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-package-2"
+          "icon": "ms-package-2",
+          "tooltip": "TERIOCK.PACKS.equipment.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.equipment",
+      "label": "TERIOCK.PACKS.equipment.label",
       "name": "equipment",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -599,10 +650,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/equipment/wheel.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-category"
+          "icon": "ms-category",
+          "tooltip": "TERIOCK.PACKS.essentials.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.essentials",
+      "label": "TERIOCK.PACKS.essentials.label",
       "name": "essentials",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -612,29 +664,14 @@
       "type": "Item"
     },
     {
-      "banner": "systems/teriock/src/assets/thumbnails/ability/territorial-casting.webp",
-      "flags": {
-        "teriock": {
-          "icon": "ms-code"
-        }
-      },
-      "label": "TERIOCK.PACKS.execution",
-      "name": "execution",
-      "ownership": {
-        "ASSISTANT": "OWNER",
-        "PLAYER": "OBSERVER",
-        "TRUSTED": "OBSERVER"
-      },
-      "type": "Macro"
-    },
-    {
       "banner": "systems/teriock/src/assets/thumbnails/consumable/illusion-vial.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-experiment"
+          "icon": "ms-experiment",
+          "tooltip": "TERIOCK.PACKS.magicItems.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.magicItems",
+      "label": "TERIOCK.PACKS.magicItems.label",
       "name": "magicItems",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -647,10 +684,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/property/involved.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-construction"
+          "icon": "ms-construction",
+          "tooltip": "TERIOCK.PACKS.maintenance.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.maintenance",
+      "label": "TERIOCK.PACKS.maintenance.label",
       "name": "maintenance",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -663,10 +701,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/equipment/map.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-map"
+          "icon": "ms-map",
+          "tooltip": "TERIOCK.PACKS.maps.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.maps",
+      "label": "TERIOCK.PACKS.maps.label",
       "name": "maps",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -679,10 +718,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/ability/distortion-field.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-service-toolbox"
+          "icon": "ms-service-toolbox",
+          "tooltip": "TERIOCK.PACKS.player.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.player",
+      "label": "TERIOCK.PACKS.player.label",
       "name": "player",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -695,10 +735,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/ability/cure-illness.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-person-celebrate"
+          "icon": "ms-person-celebrate",
+          "tooltip": "TERIOCK.PACKS.powers.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.powers",
+      "label": "TERIOCK.PACKS.powers.label",
       "name": "powers",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -711,10 +752,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/property/legendary.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-orbit"
+          "icon": "ms-orbit",
+          "tooltip": "TERIOCK.PACKS.properties.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.properties",
+      "label": "TERIOCK.PACKS.properties.label",
       "name": "properties",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -727,10 +769,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/power/learned-elder-sorceries.webp",
       "flags": {
         "teriock": {
-          "icon": "mdi-script"
+          "icon": "mdi-script",
+          "tooltip": "TERIOCK.PACKS.rules.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.rules",
+      "label": "TERIOCK.PACKS.rules.label",
       "name": "rules",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -743,10 +786,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/power/species.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-genetics"
+          "icon": "ms-genetics",
+          "tooltip": "TERIOCK.PACKS.species.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.species",
+      "label": "TERIOCK.PACKS.species.label",
       "name": "species",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -756,13 +800,14 @@
       "type": "Item"
     },
     {
-      "banner": "systems/teriock/src/assets/thumbnails/equipment/deck-of-cards.webp",
+      "banner": "icons/containers/bags/sack-twisted-skull-purple.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-playing-cards"
+          "icon": "ms-money-bag",
+          "tooltip": "TERIOCK.PACKS.stacks.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.stacks",
+      "label": "TERIOCK.PACKS.stacks.label",
       "name": "stacks",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -775,10 +820,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/ability/compulsive-gambler.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-table"
+          "icon": "ms-table",
+          "tooltip": "TERIOCK.PACKS.tables.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.tables",
+      "label": "TERIOCK.PACKS.tables.label",
       "name": "tables",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -791,10 +837,11 @@
       "banner": "systems/teriock/src/assets/thumbnails/ability/necromancy-magic-lore.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-circles-ext"
+          "icon": "ms-circles-ext",
+          "tooltip": "TERIOCK.PACKS.templateEffects.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.templateEffects",
+      "label": "TERIOCK.PACKS.templateEffects.label",
       "name": "templateEffects",
       "ownership": {
         "ASSISTANT": "OWNER",
@@ -815,5 +862,5 @@
   ],
   "title": "Teriock",
   "url": "https://github.com/gabepoel/Teriock-FoundryVTT",
-  "version": "0.15.171"
+  "version": "0.15.172"
 }

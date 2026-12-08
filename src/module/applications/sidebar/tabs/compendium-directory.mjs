@@ -1,4 +1,4 @@
-import { makeIconClass } from "../../../utils/_module.mjs";
+import { createElement, makeIconClass } from "../../../utils/_module.mjs";
 import { TeriockDragDrop } from "../../ux/_module.mjs";
 import { TeriockCompendium } from "../apps/_module.mjs";
 
@@ -63,6 +63,24 @@ export default class TeriockCompendiumDirectory extends CompendiumDirectory {
     // Allow use of custom compendium icons
     return Object.assign(super._preparePackContext(pack), {
       icon: makeIconClass(TeriockCompendiumDirectory.getPackIcon(pack), "solid"),
+    });
+  }
+
+  /** @inheritDoc */
+  _replaceHTML(result, content, options) {
+    super._replaceHTML(result, content, options);
+    // Insert tooltip info icon to show what's in each compendium pack
+    result.directory.querySelectorAll("li[data-pack]").forEach(li => {
+      const pack = game.packs.get(li.dataset.pack);
+      const tooltip = foundry.utils.getProperty(pack, "metadata.flags.teriock.tooltip");
+      if (tooltip) {
+        li.querySelector(".status-icons")?.append(
+          createElement("i", {
+            className: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.infoFoundry, "solid"),
+            dataset: { tooltip },
+          }),
+        );
+      }
     });
   }
 }

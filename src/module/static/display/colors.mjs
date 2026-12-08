@@ -7,7 +7,7 @@ export default {
     brown: "#986A44",
     green: "#26A269",
     grey: "#77767B",
-    orange: "#E66100",
+    orange: "#C64600",
     purple: "#9141AC",
     red: "#C01C28",
     yellow: "#E5A50A",

@@ -422,6 +422,7 @@ export default {
     import: "ms-download",
     infinity: "fa-infinity",
     info: "ms-info",
+    infoFoundry: "fa-info-circle",
     interest: "ms-percent",
     layout: "ms-view-list",
     level: "ms-stairs",

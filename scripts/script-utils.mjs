@@ -22,3 +22,26 @@ export function sortObject(obj) {
     return acc;
   }, {});
 }
+
+/**
+ * Recursively merge any number of simple objects.
+ * @param {object} target
+ * @param {...object} sources
+ * @returns {object}
+ */
+export function mergeObjects(target, ...sources) {
+  for (const source of sources) {
+    if (!source) { continue; }
+    for (const key in source) {
+      if (Object.prototype.hasOwnProperty.call(source, key)) {
+        if (source[key] !== null && typeof source[key] === "object") {
+          if (!target[key]) { target[key] = {}; }
+          mergeObjects(target[key], source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+    }
+  }
+  return target;
+}

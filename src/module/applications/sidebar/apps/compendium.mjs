@@ -1,4 +1,4 @@
-import { makeIconClass, mixClasses } from "../../../utils/_module.mjs";
+import { createElement, makeIconClass, mixClasses } from "../../../utils/_module.mjs";
 import { DocumentDirectoryMixin } from "../mixins/_module.mjs";
 import { TeriockCompendiumDirectory } from "../tabs/_module.mjs";
 
@@ -68,6 +68,23 @@ export default class TeriockCompendium extends mixClasses(Compendium, DocumentDi
     // Allow use of custom compendium icons. This has the added quirk of changing the journal entry icons and not just
     // the header. But maybe that's not a bad thing?
     context.sidebarIcon = makeIconClass(TeriockCompendiumDirectory.getPackIcon(this.collection), "solid");
+  }
+
+  /** @inheritDoc */
+  async _renderFrame(options) {
+    const frame = await super._renderFrame(options);
+    // Insert tooltip info icon to what's in this compendium pack
+    const tooltip = foundry.utils.getProperty(this.collection, "metadata.flags.teriock.tooltip");
+    if (tooltip) {
+      this.window.icon.after(
+        createElement("i", {
+          className: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.infoFoundry, "title"),
+          dataset: { tooltip },
+          style: { cursor: "default", width: "1.5rem" },
+        }),
+      );
+    }
+    return frame;
   }
 
   /** @inheritDoc */

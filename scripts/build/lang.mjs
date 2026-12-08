@@ -3,30 +3,7 @@ import path from "path";
 
 import { default as index } from "../../src/json/wiki-index.json" with { type: "json" };
 import { toCamelCase } from "../../src/module/utils/string.mjs";
-import { sortObject } from "../script-utils.mjs";
-
-/**
- * Recursively merge any number of localization objects.
- * @param {object} target
- * @param {...object} sources
- * @returns {object}
- */
-function mergeObjects(target, ...sources) {
-  for (const source of sources) {
-    if (!source) { continue; }
-    for (const key in source) {
-      if (Object.prototype.hasOwnProperty.call(source, key)) {
-        if (source[key] !== null && typeof source[key] === "object") {
-          if (!target[key]) { target[key] = {}; }
-          mergeObjects(target[key], source[key]);
-        } else {
-          target[key] = source[key];
-        }
-      }
-    }
-  }
-  return target;
-}
+import { mergeObjects, sortObject } from "../script-utils.mjs";
 
 const SRC = path.join(".", "src", "en");
 const DIR = path.join(".", "lang");
