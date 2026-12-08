@@ -6,6 +6,7 @@ export default class CoverSystem extends BaseEffectSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.cover.full,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.cover,
+    tags: { developer: true },
     type: "cover",
   });
 }

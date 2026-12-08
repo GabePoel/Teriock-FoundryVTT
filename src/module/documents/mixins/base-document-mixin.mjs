@@ -112,8 +112,12 @@ export default function BaseDocumentMixin(Base) {
      * @inheritDoc
      * @param {object} [data]
      * @param {DatabaseCreateOperation} [createOptions]
-     * @param {object} [options]
-     * @param {object} [options.nameContext] - Additional context for the default name
+     * @param {object} [options={}]
+     * @param {{id: string; name: string}[]} [options.folders]
+     * @param {string[]} [options.types]
+     * @param {string} [options.template]
+     * @param {object} [options.context]
+     * @param {object} [options.nameContext={}] - Additional context for the default name.
      * @param {DialogV2RenderCallback} [options.render]
      * @param {ApplicationRenderOptions} [renderOptions]
      * @returns {Promise<Document|null>}
@@ -122,15 +126,19 @@ export default function BaseDocumentMixin(Base) {
     static async createDialog(
       data = {},
       createOptions = {},
-      { nameContext = {}, render, ...options } = {},
+      { nameContext = {}, render, types, ...options } = {},
       renderOptions = {},
     ) {
       const { pack, parent } = createOptions;
+      if (!game.settings.get("teriock", "developerMode")) {
+        types ??= this.TYPES;
+        types = types?.filter(t => !CONFIG[this.documentName]?.dataModels?.[t]?.metadata?.tags?.developer);
+      }
       const typeConfig = type => CONFIG[(type ? this.getTypeClass(type) : this).documentName];
       const defaultName = type => this.getTypeClass(type).defaultName({ ...nameContext, pack, parent, type });
       const typeIcon = type => typeConfig(type).typeIcons?.[type] ?? typeConfig(type).sidebarIcon;
       return super.createDialog(data, createOptions, {
-        // Replace the default change type listener so that we can have custom default names and icons and have the
+        // Replace the default change type listener so that we can have custom default names and icons and also have the
         // selected type's system update the dialog.
         render: (event, dialog) => {
           render?.(event, dialog);
@@ -156,6 +164,7 @@ export default function BaseDocumentMixin(Base) {
           form.addEventListener("input", onChange);
         },
         ...options,
+        types,
         window: { icon: typeIcon(data.type || typeConfig().defaultType), ...options.window },
       }, renderOptions);
     }

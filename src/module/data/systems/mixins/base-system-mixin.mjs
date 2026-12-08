@@ -38,6 +38,7 @@ export default function BaseSystemMixin(Base) {
         attunable: false,
         blocks: false,
         consumable: false,
+        developer: false,
         executable: false,
         granted: false,
         hierarchy: false,

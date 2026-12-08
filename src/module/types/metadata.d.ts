@@ -51,22 +51,41 @@ declare global {
       tags: PseudoDocumentTags & AutomationTags;
     };
 
+    /** @todo Remove the tags that don't actually get used for anything anymore */
     type SystemMetadataTags = {
+      /** Supports factions and maybe someday other affiliations {@link AffiliationSystemMixin} */
       affiliation: boolean;
+      /** Primarily applied to actors {@link ApplicableEffectSystem} */
       applicable: boolean;
+      /** Is an armament {@link ArmamentSystemMixin} */
       armament: boolean;
+      /** Can be attuned {@link AttunableSystemMixin} */
       attunable: boolean;
+      /** Should be embedded in panel blocks instead of having text copied */
       blocks: boolean;
+      /** Is consumable {@link ConsumableSystemMixin} */
       consumable: boolean;
+      /** Only show in creation dialogs if developer mode is on */
+      developer: boolean;
+      /** Can be executed */
       executable: boolean;
+      /** Primarily goes on armaments {@link GrantedSystemMixin} */
       granted: boolean;
+      /** Supports sub-documents of the same type {@link HierarchySystemMixin} */
       hierarchy: boolean;
+      /** Can morph an actor's species {@link MorphSystemMixin} */
       morph: boolean;
+      /** Supports wiki pages, URLs, licensing, and other reference stuff like that {@link ReferenceSystemMixin} */
       reference: boolean;
+      /** Can be hidden on unidentified equipment {@link RevealableSystemMixin} */
       revealable: boolean;
+      /** Is a simple power-like item {@link SimpleItemSystem} */
       simple: boolean;
+      /** Supplies stat dice */
       statted: boolean;
+      /** Supports triggers on its widgets @todo Maybe remove this since harms can have triggers now? */
       triggerable: boolean;
+      /** Should not be tracked by active effects registry */
       untrackable: boolean;
     };
 

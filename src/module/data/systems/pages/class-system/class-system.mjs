@@ -14,6 +14,7 @@ export default class ClassSystem extends BasePageSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: RankSystem.metadata.icon,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.class,
+    tags: { developer: true },
     type: "class",
   });
 

@@ -22,6 +22,7 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
     icon: TERIOCK.DISPLAY.icons.manifest.document.condition,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.condition,
     initialKind: "flaw",
+    tags: { developer: true },
     type: "condition",
   });
 

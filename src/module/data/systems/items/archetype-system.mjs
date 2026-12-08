@@ -19,6 +19,7 @@ export default class ArchetypeSystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.archetype,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.archetype,
     initialCompetence: 1,
+    tags: { developer: true },
     type: "archetype",
   });
 

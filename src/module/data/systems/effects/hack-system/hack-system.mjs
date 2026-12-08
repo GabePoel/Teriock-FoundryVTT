@@ -12,6 +12,7 @@ export default class HackSystem extends ApplicableEffectSystem {
     icon: TERIOCK.DISPLAY.icons.manifest.ui.hack,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.hack,
     initialKind: "flaw",
+    tags: { developer: true },
     type: "hack",
   });
 

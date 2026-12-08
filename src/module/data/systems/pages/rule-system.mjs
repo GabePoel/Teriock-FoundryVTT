@@ -9,6 +9,7 @@ export default class RuleSystem extends BasePageSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.core,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.rule,
+    tags: { developer: true },
     type: "rule",
   });
 }
