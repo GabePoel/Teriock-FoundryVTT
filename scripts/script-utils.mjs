@@ -24,24 +24,38 @@ export function sortObject(obj) {
 }
 
 /**
- * Recursively merge any number of simple objects.
+ * Check if an object is just a regular old plain normal object.
+ * @param {object} value
+ * @returns
+ */
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+/**
+ * Recursively merge any number of plain objects.
  * @param {object} target
  * @param {...object} sources
  * @returns {object}
  */
 export function mergeObjects(target, ...sources) {
+  const result = isPlainObject(target) ? { ...target } : {};
   for (const source of sources) {
-    if (!source) { continue; }
-    for (const key in source) {
-      if (Object.prototype.hasOwnProperty.call(source, key)) {
-        if (source[key] !== null && typeof source[key] === "object") {
-          if (!target[key]) { target[key] = {}; }
-          mergeObjects(target[key], source[key]);
-        } else {
-          target[key] = source[key];
-        }
+    if (!isPlainObject(source)) { continue; }
+    for (const key of Object.keys(source)) {
+      const sourceVal = source[key];
+      const targetVal = result[key];
+
+      if (Array.isArray(sourceVal)) {
+        const baseArray = Array.isArray(targetVal) ? targetVal : [];
+        result[key] = Array.from(new Set([...baseArray, ...sourceVal]));
+      } else if (isPlainObject(sourceVal)) {
+        result[key] = mergeObjects(isPlainObject(targetVal) ? targetVal : {}, sourceVal);
+      } else {
+        result[key] = sourceVal;
       }
     }
   }
-  return target;
+
+  return result;
 }

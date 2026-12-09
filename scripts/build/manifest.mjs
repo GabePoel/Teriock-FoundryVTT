@@ -4,10 +4,8 @@ import * as display from "../../src/module/static/display/_module.mjs";
 import { default as manifest } from "../../system.json" with { type: "json" };
 import { mergeObjects, sortObject } from "../script-utils.mjs";
 
-const DST = "system.json";
-
-const OWNERSHIP_PUBLIC = { ASSISTANT: "OWNER", PLAYER: "OBSERVER", TRUSTED: "OBSERVER" };
-const OWNERSHIP_SECRET = { ASSISTANT: "OWNER", PLAYER: "NONE", TRUSTED: "NONE" };
+// Compendium Pack Folders
+// =======================
 
 const FOLDERS = {
   characterCreation: { color: display.colors.palette.blue, name: "Teriock Character Creation" },
@@ -18,98 +16,115 @@ const FOLDERS = {
   systemContent: { color: display.colors.palette.grey, name: "Teriock System Content" },
 };
 
-const IMAGE = ["IMAGE"];
-const AFFINITY_FILES = { "affinities.*.img": IMAGE };
-const ASSOCIATION_FILES = { "associations.*.cards.*.img": IMAGE };
-const MORPH_FILES = { "morph.img": IMAGE, "morph.ringImg": IMAGE };
-const NOTES_HTML = ["gmNotes", "instructions"];
-const ITEM_HTML = [...NOTES_HTML, "description", "flaws"];
-const ACTOR = { htmlFields: ["notes"] };
-const ITEM = { htmlFields: ITEM_HTML };
-const APPEARANCE_ITEM = { htmlFields: [...ITEM_HTML, "appearance"] };
-const MESSAGE = {
-  filePathFields: { img: IMAGE, "panels.*.associations.*.cards.*.img": IMAGE, "panels.*.img": IMAGE },
-  htmlFields: ["panels.*.blocks.*.text"],
-};
-const PAGE = { filePathFields: { img: IMAGE }, htmlFields: NOTES_HTML };
-const HARM_PAGE = {
-  filePathFields: { ...PAGE.filePathFields, ...AFFINITY_FILES },
-  htmlFields: [...NOTES_HTML, "automations.*.description"],
-};
+// Document Types
+// ==============
 
+const IMG = ["IMAGE"];
+
+
+// Mixin Pieces
+// ------------
+
+const ADJUSTABLE = { htmlFields: ["improvement", "limitation"] };
+const AFFINABLE = { filePathFields: { "affinities.*.img": IMG } };
+const APPEARANCE = { htmlFields: ["appearance"] };
+const ASSOCIATIONS = { filePathFields: { "associations.*.cards.*.img": IMG } };
+const BLOCKS = { htmlFields: ["blocks.*.text"] };
+const THUMBNAIL = { filePathFields: { img: IMG } };
+const INSTRUCTIONS = { htmlFields: ["gmNotes", "instructions"] };
+const MORPH = { filePathFields: { "morph.img": IMG, "morph.ringImg": IMG } };
+const NOTES = { htmlFields: ["notes"] };
+
+
+// Merged Pieces
+// -------------
+
+const BASE_ITEM = mergeObjects(INSTRUCTIONS, { htmlFields: ["description", "flaws"] });
+const BASE_MESSAGE = mergeObjects(THUMBNAIL, {
+  filePathFields: { "panels.*.associations.*.cards.*.img": IMG, "panels.*.img": IMG },
+  htmlFields: ["panels.*.blocks.*.text"],
+});
+const BASE_PAGE = mergeObjects(INSTRUCTIONS, THUMBNAIL);
+const MAKES_EFFECT = mergeObjects(AFFINABLE, {
+  filePathFields: { "automations.*.img": IMG, "automations.*.ringImg": IMG },
+  htmlFields: ["automations.*.description"],
+});
+
+
+// Define Document Types
+// ---------------------
+
+// TODO: At some point it might be good to change things so we don't have so many HTML fields. It's just so much.
 const DOCUMENT_TYPES = {
   ActiveEffect: {
-    ability: {
-      filePathFields: { ...AFFINITY_FILES, "automations.*.img": IMAGE, "automations.*.ringImg": IMAGE },
+    ability: mergeObjects(ADJUSTABLE, INSTRUCTIONS, MAKES_EFFECT, {
       htmlFields: [
-        ...NOTES_HTML,
         "automations.*.description",
         "costs.components.*.description",
         "costs.primary.*.description",
         "elderSorceryIncant",
         "endCondition",
         "heightened",
-        "improvement",
-        "limitation",
         "overview.*",
         "requirements",
         "results.*",
         "trigger",
       ],
-    },
-    attunement: { htmlFields: NOTES_HTML },
-    condition: { filePathFields: { ...AFFINITY_FILES, ...MORPH_FILES } },
-    consequence: {
-      filePathFields: { ...AFFINITY_FILES, ...ASSOCIATION_FILES, ...MORPH_FILES },
-      htmlFields: ["blocks.*.text"],
-    },
+    }),
+    attunement: INSTRUCTIONS,
+    condition: mergeObjects(AFFINABLE, MORPH),
+    consequence: mergeObjects(AFFINABLE, ASSOCIATIONS, BLOCKS, MORPH),
     cover: {},
-    fluency: { htmlFields: NOTES_HTML },
-    hack: { filePathFields: AFFINITY_FILES },
-    holiday: { filePathFields: { ...AFFINITY_FILES, ...MORPH_FILES } },
-    imbuement: { filePathFields: AFFINITY_FILES, htmlFields: ["blocks.*.text"] },
-    insanity: { filePathFields: AFFINITY_FILES },
-    property: { htmlFields: [...NOTES_HTML, "improvement", "limitation"] },
-    resource: { htmlFields: NOTES_HTML },
+    fluency: INSTRUCTIONS,
+    hack: AFFINABLE,
+    holiday: mergeObjects(AFFINABLE, MORPH),
+    imbuement: mergeObjects(AFFINABLE, BLOCKS),
+    insanity: AFFINABLE,
+    property: mergeObjects(ADJUSTABLE, INSTRUCTIONS),
+    resource: INSTRUCTIONS,
   },
-  Actor: { creature: ACTOR, environment: ACTOR, inventory: ACTOR, npc: ACTOR, pc: ACTOR },
+  Actor: { creature: NOTES, environment: NOTES, inventory: NOTES, npc: NOTES, pc: NOTES },
   Card: { stone: {} },
-  ChatMessage: { interactive: MESSAGE, shared: MESSAGE, triggered: MESSAGE },
+  ChatMessage: { interactive: BASE_MESSAGE, shared: BASE_MESSAGE, triggered: BASE_MESSAGE },
   CombatantGroup: { commanded: {}, mob: {} },
   Item: {
-    archetype: ITEM,
-    backstory: ITEM,
-    blessing: ITEM,
-    body: APPEARANCE_ITEM,
-    curse: ITEM,
-    equipment: APPEARANCE_ITEM,
-    familiar: ITEM,
-    mount: APPEARANCE_ITEM,
-    pact: ITEM,
-    power: ITEM,
-    rank: ITEM,
-    scar: ITEM,
-    sorcery: ITEM,
-    species: {
-      filePathFields: MORPH_FILES,
-      htmlFields: [...ITEM_HTML, "appearance", "attributeIncrease", "hpIncrease", "innateRanks", "mpIncrease"],
-    },
+    archetype: BASE_ITEM,
+    backstory: BASE_ITEM,
+    blessing: BASE_ITEM,
+    body: mergeObjects(APPEARANCE, BASE_ITEM),
+    curse: BASE_ITEM,
+    equipment: mergeObjects(APPEARANCE, BASE_ITEM),
+    familiar: BASE_ITEM,
+    mount: mergeObjects(APPEARANCE, BASE_ITEM),
+    pact: BASE_ITEM,
+    power: BASE_ITEM,
+    rank: BASE_ITEM,
+    scar: BASE_ITEM,
+    sorcery: BASE_ITEM,
+    species: mergeObjects(APPEARANCE, BASE_ITEM, MORPH, {
+      htmlFields: ["attributeIncrease", "hpIncrease", "innateRanks", "mpIncrease"],
+    }),
   },
   JournalEntryPage: {
-    class: PAGE,
-    damage: HARM_PAGE,
-    drain: HARM_PAGE,
-    faction: PAGE,
-    rule: PAGE,
-    style: PAGE,
+    class: BASE_PAGE,
+    damage: mergeObjects(BASE_PAGE, MAKES_EFFECT),
+    drain: mergeObjects(BASE_PAGE, MAKES_EFFECT),
+    faction: BASE_PAGE,
+    rule: BASE_PAGE,
+    style: BASE_PAGE,
     table: {},
   },
   RegionBehavior: { difficultTerrain: {}, setTerrain: {}, suppress: {} },
 };
 
-/**
- * Assign pack data that needs to be synchronized here, grouped by document type.
- */
+
+// Compendium Packs
+// ================
+
+const PUBLIC = { ASSISTANT: "OWNER", PLAYER: "OBSERVER", TRUSTED: "OBSERVER" };
+const SECRET = { ASSISTANT: "OWNER", PLAYER: "NONE", TRUSTED: "NONE" };
+
+/** These are grouped by document because I find it convenient. */
 const PACKS = {
   ActiveEffect: {
     abilities: {
@@ -196,7 +211,7 @@ const PACKS = {
       banner: display.thumbnails.manifest.property.involved,
       flags: { teriock: { icon: display.icons.manifest.packs.maintenance } },
       folder: FOLDERS.coreUtilities,
-      ownership: OWNERSHIP_SECRET,
+      ownership: SECRET,
     },
     player: {
       banner: display.thumbnails.manifest.ability.distortionField,
@@ -216,10 +231,14 @@ const PACKS = {
       banner: display.thumbnails.manifest.equipment.map,
       flags: { teriock: { icon: display.icons.manifest.tradecraft.cartographer } },
       folder: FOLDERS.premadeContent,
-      ownership: OWNERSHIP_SECRET,
+      ownership: SECRET,
     },
   },
 };
+
+
+// Build Manifest
+// ==============
 
 Object.assign(manifest, {
   bugs: `${manifest.url}/issues`,
@@ -236,9 +255,9 @@ Object.assign(manifest, {
       if (!folder) { throw new Error(`Pack "${name}" has no folder.`); }
       const flags = { teriock: { tooltip: `TERIOCK.PACKS.${name}.tooltip` } };
       const label = `TERIOCK.PACKS.${name}.label`;
-      return mergeObjects({ flags, label, name, type }, { ownership: OWNERSHIP_PUBLIC, ...data });
+      return mergeObjects({ flags, label, name, type }, { ownership: PUBLIC, ...data });
     })
   ).sort((a, b) => a.name.localeCompare(b.name)),
 });
 
-await fs.promises.writeFile(DST, JSON.stringify(sortObject(manifest), null, 2));
+await fs.promises.writeFile("system.json", JSON.stringify(sortObject(manifest), null, 2));

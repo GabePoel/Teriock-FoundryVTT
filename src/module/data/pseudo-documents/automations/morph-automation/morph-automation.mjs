@@ -14,7 +14,7 @@ export default class MorphAutomation
   extends mixClasses(BaseAutomation, SelectionPseudoDocumentMixin, OverrideCompetencePseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { tags: { ability: true }, type: "morph" });
+  static metadata = mergeMetadata(super.metadata, { tags: { ability: true, harm: true }, type: "morph" });
 
   /** @inheritDoc */
   static defineSchema() {
