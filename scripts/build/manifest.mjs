@@ -4,6 +4,7 @@ import * as display from "../../src/module/static/display/_module.mjs";
 import { default as manifest } from "../../system.json" with { type: "json" };
 import { mergeObjects, sortObject } from "../script-utils.mjs";
 
+
 // Compendium Pack Folders
 // =======================
 
@@ -15,6 +16,7 @@ const FOLDERS = {
   referenceMaterial: { color: display.colors.palette.brown, name: "Teriock Reference Material" },
   systemContent: { color: display.colors.palette.grey, name: "Teriock System Content" },
 };
+
 
 // Document Types
 // ==============
