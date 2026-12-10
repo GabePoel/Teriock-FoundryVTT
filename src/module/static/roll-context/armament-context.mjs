@@ -25,6 +25,7 @@ const armamentContext = {
   attuned: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned",
   dampened: "TERIOCK.SYSTEMS.Equipment.FIELDS.dampened.label",
   destroyed: "TERIOCK.SYSTEMS.Equipment.FIELDS.destroyed.label",
+  "equipment.type": "TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentType.label",
   equipped: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipped.label",
   glued: "TERIOCK.SYSTEMS.Equipment.FIELDS.glued.label",
   identified: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label",

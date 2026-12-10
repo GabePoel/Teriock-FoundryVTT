@@ -142,7 +142,11 @@ export default class MountSystem
 
   /** @inheritDoc */
   getLocalRollData() {
-    return Object.assign(super.getLocalRollData(), { [`mount.${this.mountType}`]: 1, mounted: Number(this.mounted) });
+    return Object.assign(super.getLocalRollData(), {
+      [`mount.${this.mountType}`]: 1,
+      "mount.type": getName(`mount:${this.mountType}`),
+      mounted: Number(this.mounted),
+    });
   }
 
   /**
