@@ -437,6 +437,7 @@ Hooks.once("i18nInit", () => {
 Hooks.once("teriock.identifiersInit", () => {
   const rc = TERIOCK.ROLL_CONTEXT;
   const effectLabels = {
+    ...rc.common,
     ...rc.ability,
     ...rc.attunement,
     ...rc.condition,
@@ -451,6 +452,7 @@ Hooks.once("teriock.identifiersInit", () => {
     ...rc.resource,
   };
   const itemLabels = {
+    ...rc.common,
     ...rc.archetype,
     ...rc.armament,
     ...rc.backstory,
@@ -478,9 +480,9 @@ Hooks.once("teriock.identifiersInit", () => {
     rc.execution,
     rc.actor,
     namespaced({ ...effectLabels, ...itemLabels }, "exec"),
-    namespaced(rc.ability, "ability"),
-    namespaced(rc.armament, "armament"),
-    namespaced(rc.armament, "ammunition"),
+    namespaced({ ...rc.common, ...rc.ability }, "ability"),
+    namespaced({ ...rc.common, ...rc.armament }, "armament"),
+    namespaced({ ...rc.common, ...rc.armament }, "ammunition"),
   );
   // Document formulas may run in an execution or against the document's own nearest effect and item
   Object.assign(

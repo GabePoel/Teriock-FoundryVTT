@@ -45,11 +45,7 @@ export default class SuggestionField extends StringField {
     if (!choices) {
       choices = {};
       for (const type of types) {
-        for (
-          const [identifier, name] of Object.entries(game.teriock.identifiers.getNames(type, { permission: "LIMITED" }))
-        ) {
-          choices[typed ? `${type}:${identifier}` : identifier] = name;
-        }
+        Object.assign(choices, game.teriock.identifiers.getNames(type, { permission: "LIMITED", typed }));
       }
     } else if (Array.isArray(choices) && !config.valueAttr) { choices = Object.fromEntries(choices.map(c => [c, c])); }
     config.choices = choices;

@@ -218,7 +218,12 @@ export default function CommonSystemMixin(Base) {
     /** @inheritDoc */
     getLocalRollData() {
       const [type, slug] = this.parent.identifier.split(":");
-      const rollData = { [`identifier.${type}.${slug}`]: 1, [`slug.${slug}`]: 1, [`type.${type}`]: 1 };
+      const rollData = {
+        [`identifier.${type}.${slug}`]: 1,
+        [`slug.${slug}`]: 1,
+        [`type.${type}`]: 1,
+        name: this.parent.name,
+      };
       if (this.metadata.tags.armament) { rollData.armament = 1; }
       if (!foundry.utils.isEmpty(this.parent.flags.rollData)) {
         Object.assign(rollData, foundry.utils.flattenObject({ flags: this.parent.flags.rollData }));
@@ -229,6 +234,7 @@ export default function CommonSystemMixin(Base) {
           [`parent.identifier.${parentType}.${parentSlug}`]: 1,
           [`parent.slug.${parentSlug}`]: 1,
           [`parent.type.${parentType}`]: 1,
+          ["parent.name"]: this.parent.parent.name,
         });
       }
       return Object.assign(super.getLocalRollData(), rollData);

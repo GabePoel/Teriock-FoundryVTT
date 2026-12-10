@@ -3,6 +3,8 @@ import affiliationContext from "./affiliation-context.mjs";
 import taxonomyContext from "./taxonomy-context.mjs";
 
 const actorContext = {
+  name: "TERIOCK.ROLL_CONTEXT.Common.name",
+
   br: "TERIOCK.SYSTEMS.BaseActor.FIELDS.scaling.br.label",
   c: "TERIOCK.SYSTEMS.BaseActor.FIELDS.scaling.c.label",
   f: "TERIOCK.SYSTEMS.BaseActor.FIELDS.scaling.f.label",

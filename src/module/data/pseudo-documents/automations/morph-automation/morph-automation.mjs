@@ -21,7 +21,10 @@ export default class MorphAutomation
     return Object.assign(super.defineSchema(), {
       ...automationMorphFields(),
       globalIdentifiers: new ExtendedSetField(
-        new IdentifierField({ types: [...Actor.implementation.TYPES.filter(t => t !== "base"), "species"] }),
+        new IdentifierField({
+          types: [...Actor.implementation.TYPES.filter(t => t !== "base"), "species"],
+          suggestions: () => game.teriock.identifiers.getNames("species", { permission: "LIMITED", typed: true }),
+        }),
       ),
     });
   }

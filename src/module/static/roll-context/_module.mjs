@@ -7,6 +7,7 @@ export { default as attunement } from "./attunement-context.mjs";
 export { default as backstory } from "./backstory-context.mjs";
 export { default as blessing } from "./blessing-context.mjs";
 export { default as child } from "./child-context.mjs";
+export { default as common } from "./common-context.mjs";
 export { default as condition } from "./condition-context.mjs";
 export { default as consequence } from "./consequence-context.mjs";
 export { default as consumable } from "./consumable-context.mjs";

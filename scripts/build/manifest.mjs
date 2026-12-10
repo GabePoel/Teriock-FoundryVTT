@@ -4,7 +4,6 @@ import * as display from "../../src/module/static/display/_module.mjs";
 import { default as manifest } from "../../system.json" with { type: "json" };
 import { mergeObjects, sortObject } from "../script-utils.mjs";
 
-
 // Compendium Pack Folders
 // =======================
 
@@ -17,12 +16,10 @@ const FOLDERS = {
   systemContent: { color: display.colors.palette.grey, name: "Teriock System Content" },
 };
 
-
 // Document Types
 // ==============
 
 const IMG = ["IMAGE"];
-
 
 // Mixin Pieces
 // ------------
@@ -37,7 +34,6 @@ const INSTRUCTIONS = { htmlFields: ["gmNotes", "instructions"] };
 const MORPH = { filePathFields: { "morph.img": IMG, "morph.ringImg": IMG } };
 const NOTES = { htmlFields: ["notes"] };
 
-
 // Merged Pieces
 // -------------
 
@@ -51,7 +47,6 @@ const MAKES_EFFECT = mergeObjects(AFFINABLE, {
   filePathFields: { "automations.*.img": IMG, "automations.*.ringImg": IMG },
   htmlFields: ["automations.*.description"],
 });
-
 
 // Define Document Types
 // ---------------------
@@ -118,7 +113,6 @@ const DOCUMENT_TYPES = {
   },
   RegionBehavior: { difficultTerrain: {}, setTerrain: {}, suppress: {} },
 };
-
 
 // Compendium Packs
 // ================
@@ -237,7 +231,6 @@ const PACKS = {
     },
   },
 };
-
 
 // Build Manifest
 // ==============

@@ -1,4 +1,4 @@
-import { parseIdentifier } from "../utils/_module.mjs";
+import { objectMap, parseIdentifier } from "../utils/_module.mjs";
 
 /**
  * @import { CompendiumCollection } from "@client/documents/collections/_module.mjs";
@@ -30,6 +30,11 @@ const TYPE_FIELDS = { equipment: "equipmentType", mount: "mountType" };
 /**
  * @typedef CanonicalLookupOptions
  * @property {number | keyof typeof DOCUMENT_OWNERSHIP_LEVELS} [permission] - Minimum required ownership level.
+ */
+
+/**
+ * Results are keyed by identifier instead of slug if `typed` is true.
+ * @typedef {CanonicalLookupOptions & { typed?: boolean }} CanonicalListOptions
  */
 
 /**
@@ -269,8 +274,8 @@ export default class IdentifiersRegistry {
   /**
    * Get the entries of all identifiers of a given type. This is useful for displaying options in menus.
    * @param {string} type
-   * @param {CanonicalLookupOptions} [options]
-   * @returns {Record<Slug, IdentifierEntry>}
+   * @param {CanonicalListOptions} [options]
+   * @returns {Record<Slug|Identifier, IdentifierEntry>}
    */
   getEntries(type, options = {}) {
     if (!this.initialized) { return {}; }
@@ -278,10 +283,10 @@ export default class IdentifiersRegistry {
     if (!typeMap) { return {}; }
     const canonicalOptions = this.#resolveLookupOptions(options);
     const entries = {};
-    for (const [identifier, group] of typeMap.entries()) {
+    for (const [id, group] of typeMap.entries()) {
       const canonical = this.#getCanonical(group, canonicalOptions);
       if (!canonical?.entry.name) { continue; }
-      entries[identifier] = {
+      entries[options.typed ? `${type}:${id}` : id] = {
         img: canonical.entry.img,
         isType: canonical.entry.isType,
         name: canonical.entry.name,
@@ -326,20 +331,12 @@ export default class IdentifiersRegistry {
   /**
    * Get the names of all identifiers of a given type. This is useful for displaying options in menus.
    * @param {string} type
-   * @param {CanonicalLookupOptions} [options]
-   * @returns {Record<Slug, string>}
+   * @param {CanonicalListOptions} [options]
+   * @returns {Record<Slug|Identifier, string>}
    */
   getNames(type, options = {}) {
-    if (!this.initialized) { return {}; }
-    const typeMap = this.#identifiers.get(type);
-    if (!typeMap) { return {}; }
-    const canonicalOptions = this.#resolveLookupOptions(options);
-    const names = {};
-    for (const [id, group] of typeMap.entries()) {
-      const name = this.#getCanonical(group, canonicalOptions)?.entry.name;
-      if (name) { names[id] = name; }
-    }
-    return names;
+    // TODO: Consider maybe doing a more performant implementation?
+    return objectMap(this.getEntries(type, options), e => e.name);
   }
 
   /**
