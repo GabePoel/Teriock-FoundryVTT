@@ -14,7 +14,10 @@ export default class MorphAutomation
   extends mixClasses(BaseAutomation, SelectionPseudoDocumentMixin, OverrideCompetencePseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { tags: { ability: true, harm: true }, type: "morph" });
+  static metadata = mergeMetadata(super.metadata, {
+    tags: { ability: true, harm: true, interactInExecution: true },
+    type: "morph",
+  });
 
   /** @inheritDoc */
   static defineSchema() {
@@ -30,15 +33,16 @@ export default class MorphAutomation
   }
 
   /**
-   * Documents selected while generating effect data.
+   * Documents resolved while generating effect data.
    * @type {UUID<TeriockItem>[]}
    */
-  #selectedUuids = [];
+  #speciesUuids = [];
 
   /** @inheritDoc */
   get _formPaths() {
     const paths = [
       ...this._selectionPaths,
+      "interactInExecution",
       "hr",
       ...this._competencePaths,
       "hr",
@@ -70,9 +74,12 @@ export default class MorphAutomation
 
   /** @inheritDoc */
   async interactOnExecutionEffectData(execution) {
-    const documents = await this.selectDocuments({ relativeTo: execution.actor });
+    const overrides = { relativeTo: execution.actor };
+    const documents = this.interactInExecution
+      ? await this.selectDocuments(overrides)
+      : await this.getSelectableDocuments(overrides);
     if (documents === false) { return false; }
-    this.#selectedUuids = (documents || []).map(d => d.uuid);
+    this.#speciesUuids = (documents || []).map(d => d.uuid);
   }
 
   /** @inheritDoc */
@@ -93,14 +100,26 @@ export default class MorphAutomation
       });
     }
     foundry.utils.setProperty(data, "system.morph", morph);
-    if (!this.#selectedUuids.length) { return; }
+    if (!this.#speciesUuids.length) { return; }
     const automations = foundry.utils.getProperty(data, "system.automations") ?? {};
     const [automationId, nodeId] = [foundry.utils.randomID(), foundry.utils.randomID()];
+    const { all, auto, multi, random } = this.interactInExecution
+      ? { all: true, auto: true, multi: true, random: false }
+      : this;
     automations[automationId] = {
       _id: automationId,
       all: true,
       constructionNodes: {
-        [nodeId]: { _id: nodeId, all: true, globalUuids: this.#selectedUuids, parentId: null, type: "base" },
+        [nodeId]: {
+          _id: nodeId,
+          all,
+          auto,
+          globalUuids: this.#speciesUuids,
+          multi,
+          parentId: null,
+          random,
+          type: "base",
+        },
       },
       type: "addDocuments",
     };

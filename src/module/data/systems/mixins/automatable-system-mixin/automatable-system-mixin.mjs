@@ -49,6 +49,7 @@ export default function AutomatableSystemMixin(Base) {
           source.transformationLevel ||= ["minor", "full", "greater"].indexOf(a.level) + 1;
           delete a.level;
         }
+        if (a?.type === "morph" && !options?.partial) { a.interactInExecution ??= true; }
         // TODO: Remove this when rules changes are fully committed
         if (a?.type === "changes" && Array.isArray(a.changes)) {
           a.changes = a.changes.filter(c => c?.key !== "system.range.ranged");
