@@ -155,7 +155,7 @@ const PACKS = {
   },
   Item: {
     backstories: {
-      banner: display.thumbnails.manifest.terrain.urban,
+      banner: display.thumbnails.manifest.misc.backstories,
       flags: { teriock: { icon: display.icons.manifest.document.backstory } },
       folder: FOLDERS.characterCreation,
     },
