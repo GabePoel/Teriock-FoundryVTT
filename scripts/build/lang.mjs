@@ -8,7 +8,6 @@ import { mergeObjects, sortObject } from "../script-utils.mjs";
 const SRC = path.join(".", "src", "en");
 const DIR = path.join(".", "lang");
 const DST = path.join(DIR, "en.json");
-const LANG = {};
 
 if (!fs.existsSync(DIR)) { fs.mkdirSync(DIR); }
 
@@ -46,9 +45,11 @@ function wikiKeys(obj, titleCase = false) {
   return Object.fromEntries(Object.entries(obj).map(([k, v]) => [toCamelCase(k), cleanWikiPage(v, titleCase)]));
 }
 
-for (const file of fs.readdirSync(SRC).filter(f => f.endsWith(".json")).sort()) {
-  mergeObjects(LANG, JSON.parse(fs.readFileSync(path.join(SRC, file), "utf-8")));
-}
+const LANG = mergeObjects(
+  ...fs.readdirSync(SRC).filter(f => f.endsWith(".json")).sort().map(f =>
+    JSON.parse(fs.readFileSync(path.join(SRC, f), "utf-8"))
+  ),
+);
 
 LANG.TERIOCK.STATUSES.Conditions = wikiKeys(index.condition);
 

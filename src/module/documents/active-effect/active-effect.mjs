@@ -298,6 +298,12 @@ export default class TeriockActiveEffect
   }
 
   /** @inheritDoc */
+  isExpiryEvent(event, context) {
+    if (this.system.expirations?.active.some(e => e.afterDuration)) { return false; }
+    return super.isExpiryEvent(event, context);
+  }
+
+  /** @inheritDoc */
   prepareDerivedData() {
     super.prepareDerivedData();
     if (this.isTop) { this.prepareSpecialData(); }

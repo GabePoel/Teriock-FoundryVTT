@@ -27,6 +27,7 @@ export default class BaseExpiration extends WidgetPseudoDocument {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
+      afterDuration: new fields.BooleanField(),
       method: new fields.StringField({
         blank: false,
         choices: {
@@ -79,7 +80,7 @@ export default class BaseExpiration extends WidgetPseudoDocument {
 
   /** @inheritDoc */
   get _formPaths() {
-    return ["method", ...this._formPathsRoll, "hr"];
+    return ["afterDuration", "method", ...this._formPathsRoll, "hr"];
   }
 
   /**
@@ -98,7 +99,8 @@ export default class BaseExpiration extends WidgetPseudoDocument {
    * @returns {boolean}
    */
   _validateExpirationAttempt(type, _context) {
-    return type === this.type;
+    return type === this.type
+      && (!this.afterDuration || this.getNearestDocument("ActiveEffect")?.duration.remaining <= 0);
   }
 
   /**
