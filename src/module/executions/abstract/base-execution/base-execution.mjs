@@ -81,6 +81,12 @@ export default class BaseExecution extends BaseDataModel {
   tags = [];
 
   /**
+   * Targeted tokens and the IDs of corresponding rolls.
+   * @type {Map<TeriockToken, Set<ID<BaseRoll>>>}
+   */
+  targets = new Map();
+
+  /**
    * Buttons displayed in this execution's input dialog.
    * @returns {Teriock.Execution.ExecutionDialogButtonEntry[]}
    */
@@ -147,14 +153,6 @@ export default class BaseExecution extends BaseDataModel {
     return this.automations.active.sort((a, b) => a._executionPriority - b._executionPriority);
   }
 
-  /**
-   * A class to use for roll construction.
-   * @returns {typeof BaseRoll}
-   */
-  get _RollClass() {
-    return BaseRoll;
-  }
-
   /** @returns {TeriockActor} */
   get actor() {
     if (this._actor) { return this._actor; }
@@ -188,6 +186,16 @@ export default class BaseExecution extends BaseDataModel {
         panels: this.panels.filter(Boolean).map(p => new teriock.data.pseudoDocuments.Panel(p)),
         rollData: this.getLocalRollData(),
         tags: this.tags,
+        targets: Array.from(
+          this.targets,
+          ([{ actor, document }, rollIds]) => ({
+            actorUuid: actor?.uuid,
+            img: document.img || TERIOCK.DISPLAY.thumbnails.manifest.document.pc,
+            name: document.name,
+            rollIds: Array.from(rollIds),
+            tokenUuid: document.uuid,
+          }),
+        ),
       },
       type: "interactive",
     };
@@ -260,6 +268,14 @@ export default class BaseExecution extends BaseDataModel {
    */
   get name() {
     return "";
+  }
+
+  /**
+   * A class to use for roll construction.
+   * @returns {typeof BaseRoll}
+   */
+  get rollClass() {
+    return BaseRoll;
   }
 
   /**
@@ -390,7 +406,9 @@ export default class BaseExecution extends BaseDataModel {
    */
   async _buildRolls() {
     if (FormulaField.exists(this.formula)) {
-      this.rolls.push(new this._RollClass(this.formula, this.getRollData(), this.rollOptions));
+      const roll = new this.rollClass(this.formula, this.getRollData(), this.rollOptions);
+      for (const rollIds of this.targets.values()) { rollIds.add(roll.id); }
+      this.rolls.push(roll);
     }
   }
 
@@ -514,6 +532,12 @@ export default class BaseExecution extends BaseDataModel {
   }
 
   /**
+   * Determine targets.
+   * @returns {Promise<void>}
+   */
+  async _getTargets() {}
+
+  /**
    * Whether this has boosts for a given command.
    * @param {Teriock.Keys.Command} command
    * @returns {boolean}
@@ -560,6 +584,7 @@ export default class BaseExecution extends BaseDataModel {
   async _postInput() {
     if (await this._callAutomations(a => a.interactOnExecutionInput(this)) === false) { return false; }
     await this._callAutomations(a => a.modifyExecution(this));
+    await this._getTargets();
   }
 
   /**

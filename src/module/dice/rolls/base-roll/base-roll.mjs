@@ -1,5 +1,5 @@
 import { TeriockChatMessage } from "../../../documents/_module.mjs";
-import { makeIcon } from "../../../utils/_module.mjs";
+import { makeIcon, omit } from "../../../utils/_module.mjs";
 import Booster from "../../booster.mjs";
 
 const { Roll } = foundry.dice;
@@ -11,49 +11,6 @@ const { Roll } = foundry.dice;
 
 /** @inheritDoc */
 export default class BaseRoll extends Roll {
-  /**
-   * Normalize a target into a plain, JSON serializable object. Already parsed targets pass through unchanged.
-   * @param {Teriock.Dice.RawDieTarget} target
-   * @returns {Teriock.Dice.DieTarget}
-   * @todo Targeting probably shouldn't belong to rolls and instead should have something less janky in chat messages.
-   */
-  static #parseTarget(target) {
-    let img = "";
-    let name = "";
-    /** @type {TeriockActor} */
-    let actor;
-    /** @type {TeriockTokenDocument} */
-    let token;
-    // Handling for token placeables
-    if (target.document) {
-      token = target.document;
-      actor = target.actor;
-    }
-    // Handling for documents
-    if (target.documentName === "TokenDocument") {
-      token = target;
-      actor ||= token.actor;
-    } else if (target.documentName === "Actor") {
-      token = target.token;
-      actor ||= target;
-    }
-    // Prioritize name and image from the token over the actor
-    if (actor) {
-      img = actor.img;
-      name = actor.name;
-    }
-    if (token) {
-      img = token.img;
-      name = token.name;
-    }
-    return {
-      actorUuid: actor?.uuid || target.actorUuid,
-      img: img || target?.img || TERIOCK.DISPLAY.thumbnails.manifest.document.pc,
-      name: name || target?.name,
-      tokenUuid: token?.uuid || target.tokenUuid,
-    };
-  }
-
   /** @inheritDoc */
   static CHAT_TEMPLATE = "teriock/ui/roll";
 
@@ -62,11 +19,14 @@ export default class BaseRoll extends Roll {
    * @returns {Teriock.Dice.BaseRollOptions}
    */
   static get defaultOptions() {
-    return {
-      hideRoll: false,
-      styles: { dice: { classes: [], icon: "", tooltip: "" }, total: { classes: [], icon: "", tooltip: "" } },
-      targets: [],
-    };
+    return { styles: { dice: { classes: [], icon: "", tooltip: "" }, total: { classes: [], icon: "", tooltip: "" } } };
+  }
+
+  /** @inheritDoc */
+  static fromData(data) {
+    const roll = super.fromData(data);
+    if (data._id) { roll._id = data._id; }
+    return roll;
   }
 
   /**
@@ -170,10 +130,11 @@ export default class BaseRoll extends Roll {
   constructor(formula, data, options = {}) {
     formula ||= "0";
     options = foundry.utils.mergeObject(new.target.defaultOptions, options);
-    options.targets = options.targets.map(t => BaseRoll.#parseTarget(t));
     super(formula, data, options);
-    this.id = foundry.utils.randomID();
   }
+
+  /** @type {ID<BaseRoll>} */
+  _id = foundry.utils.randomID();
 
   /** `
    * All terms.
@@ -220,6 +181,14 @@ export default class BaseRoll extends Roll {
    */
   get canBoost() {
     return this.boostableDice.length > 0 || game.settings.get("teriock", "numericalBoostsAndDeboosts");
+  }
+
+  /**
+   * The ID of this roll.
+   * @returns {ID<BaseRoll>}
+   */
+  get id() {
+    return this._id;
   }
 
   /**
@@ -273,10 +242,9 @@ export default class BaseRoll extends Roll {
   async _prepareChatRenderContext(options = {}) {
     const context = await super._prepareChatRenderContext(options);
     Object.assign(context, {
-      hideRoll: this.options.hideRoll,
       id: this.id,
       styles: options.isPrivate ? {} : foundry.utils.deepClone(this.options.styles),
-      targets: options.isPrivate ? [] : this.options.targets,
+      targets: options.isPrivate ? [] : options.message?.system.targets?.filter(t => t.rollIds.has(this.id)),
     });
     return context;
   }
@@ -314,7 +282,7 @@ export default class BaseRoll extends Roll {
    */
   clone(options = {}) {
     const { evaluated } = options;
-    if (evaluated) { return this.constructor.fromData(foundry.utils.deepClone(this.toJSON())); }
+    if (evaluated) { return this.constructor.fromData(foundry.utils.deepClone(omit(this.toJSON(), ["_id"]))); }
     return super.clone();
   }
 
@@ -410,6 +378,11 @@ export default class BaseRoll extends Roll {
   }
 
   /** @inheritDoc */
+  toJSON() {
+    return Object.assign(super.toJSON(), { _id: this._id });
+  }
+
+  /** @inheritDoc */
   async toMessage(messageData = {}, { create = true, messageMode } = {}) {
     const automations = await this.getAutomations();
     const activations = (await Promise.all(automations.map(a => a.getActivations()))).flat();
@@ -419,9 +392,11 @@ export default class BaseRoll extends Roll {
         activations,
         panels: panels.filter(Boolean).map(p => new teriock.data.pseudoDocuments.Panel(p)),
         tags: this.options?.tags,
+        targets: [],
       },
       type: "interactive",
     }, messageData);
+    messageData.system.targets = messageData.system.targets.map(t => ({ ...t, rollIds: [this.id] }));
     return super.toMessage(messageData, { create, messageMode });
   }
 }

@@ -74,6 +74,20 @@
   line-height: 20px;
 }
 
+.teriock-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  .dice-result > & {
+    margin-bottom: 5px;
+  }
+
+  .teriock-chat-message-content > &:not(:first-child) {
+    margin-top: 6px;
+  }
+}
+
 .teriock-target-container {
   @include mixins.centralize;
   align-items: center;
@@ -81,8 +95,10 @@
   flex-direction: row;
   height: 26px;
   justify-content: flex-start;
+  line-height: 24px;
   overflow: hidden;
   position: relative;
+  text-align: center;
   user-select: none;
   @include mixins.inverse-roll-style;
   &.selectable {
@@ -245,12 +261,6 @@
       line-height: 10px;
       margin-bottom: 1px;
     }
-  }
-}
-
-.dice-result :last-child {
-  &.teriock-target-container {
-    margin-bottom: 0;
   }
 }
 

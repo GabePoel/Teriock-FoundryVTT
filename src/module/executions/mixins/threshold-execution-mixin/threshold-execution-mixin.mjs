@@ -130,11 +130,6 @@ export default function ThresholdExecutionMixin(Base) {
       return [...paths, ...super._formPaths];
     }
 
-    /** @inheritDoc */
-    get _RollClass() {
-      return ThresholdRoll;
-    }
-
     /**
      * Whether a group can share this roll.
      * @returns {boolean}
@@ -193,6 +188,11 @@ export default function ThresholdExecutionMixin(Base) {
     }
 
     /** @inheritDoc */
+    get rollClass() {
+      return ThresholdRoll;
+    }
+
+    /** @inheritDoc */
     get rollOptions() {
       return {
         flavor: this.flavor,
@@ -230,18 +230,19 @@ export default function ThresholdExecutionMixin(Base) {
       if ((await super._evaluateRolls()) === false) { return false; }
       if (!this.isRoll || this.participants < 2) { return; }
       const { NumericTerm, OperatorTerm } = foundry.dice.terms;
-      this.rolls = this.rolls.flatMap(
-        roll => [
-          roll,
-          ...Array.fromRange(this.participants - 1, 1).map(i =>
-            roll.constructor.fromTerms([
-              ...roll.clone({ evaluated: true }).terms,
-              new OperatorTerm({ operator: "-" }),
-              NumericTerm.fromData({ class: "NumericTerm", evaluated: true, number: 2 * i }),
-            ], foundry.utils.deepClone(roll.options))
-          ),
-        ]
-      );
+      this.rolls = this.rolls.flatMap(roll => {
+        const mobRolls = Array.fromRange(this.participants - 1, 1).map(i =>
+          roll.constructor.fromTerms([
+            ...roll.clone({ evaluated: true }).terms,
+            new OperatorTerm({ operator: "-" }),
+            NumericTerm.fromData({ class: "NumericTerm", evaluated: true, number: 2 * i }),
+          ], foundry.utils.deepClone(roll.options))
+        );
+        for (const rollIds of this.targets.values()) {
+          if (rollIds.has(roll.id)) { mobRolls.forEach(r => rollIds.add(r.id)); }
+        }
+        return [roll, ...mobRolls];
+      });
     }
 
     /**

@@ -1,4 +1,4 @@
-import { createElement, makeIcon, makeIconClass, makeIconElement, toClass } from "../../utils/_module.mjs";
+import { createElement, makeIcon, makeIconClass, makeIconElement, makeMedia, toClass } from "../../utils/_module.mjs";
 
 /**
  * Render an info icon that shows a rules tooltip on hover.
@@ -37,4 +37,16 @@ function makeIconHelper(icon, ...styles) {
   return new Handlebars.SafeString(makeIcon(icon, ...styles));
 }
 
-export default { infoIcon, makeIcon: makeIconHelper, makeIconClass };
+/**
+ * Render an image or video element as HTML.
+ * @see {@link makeMedia}
+ * @param {string} src
+ * @param {object} options
+ * @param {{ alt?: string, cssClass?: string, dataset?: object, loading?: "eager"|"lazy" }} options.hash
+ * @returns {Handlebars.SafeString}
+ */
+function makeMediaHelper(src, options) {
+  return new Handlebars.SafeString(makeMedia(src, options.hash));
+}
+
+export default { infoIcon, makeIcon: makeIconHelper, makeIconClass, makeMedia: makeMediaHelper };

@@ -18,15 +18,11 @@
         style="outline-color:{{{ color.css }}}"
       {{/if}}
     >
-      <img
-        {{#if (exists documentUuid)}}
-          data-uuid="{{ documentUuid }}"
-        {{/if}}
-        src="{{{ img }}}"
-        alt="{{{ name }}}"
-        data-openable="true"
-        data-openable-document="true"
-      />
+      {{makeMedia
+        img
+        alt=name
+        dataset=(object openable=true openableDocument=true uuid=documentUuid)
+      }}
     </div>
     <div class="teriock-panel-header-name">{{{ name }}}</div>
     <div class="teriock-panel-header-icon">{{makeIcon icon "light"}}</div>
@@ -130,7 +126,7 @@
                             style="outline-color:{{{ color }}}"
                           {{/if}}
                         >
-                          <img src="{{{ img }}}" alt="" />
+                          {{makeMedia img}}
                         </div>
                         <div class="teriock-panel-association-card-name">{{{ name }}}</div>
                         {{#if (exists icon)}}

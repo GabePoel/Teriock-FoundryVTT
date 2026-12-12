@@ -1,4 +1,3 @@
-import { TeriockToken } from "../../../canvas/placeables/_module.mjs";
 import PiercingModel from "../../../data/models/piercing-model/piercing-model.mjs";
 
 declare global {
@@ -14,7 +13,6 @@ declare global {
 
       armament: TeriockItem<"body" | "equipment"> | null;
       limb: boolean;
-      targets: Set<TeriockToken>;
     }
   }
 }

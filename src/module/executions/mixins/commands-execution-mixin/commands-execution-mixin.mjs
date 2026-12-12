@@ -66,11 +66,6 @@ export default function CommandsExecutionMixin(Base) {
       return [...paths, ...super._formPaths];
     }
 
-    /** @inheritDoc */
-    get _RollClass() {
-      return HarmRoll;
-    }
-
     /**
      * Whether this has a formula to roll.
      * @returns {boolean}
@@ -85,6 +80,11 @@ export default function CommandsExecutionMixin(Base) {
     }
 
     /** @inheritDoc */
+    get rollClass() {
+      return HarmRoll;
+    }
+
+    /** @inheritDoc */
     get rollOptions() {
       return Object.assign(super.rollOptions, { commands: this.commands.toObject() });
     }
@@ -96,7 +96,7 @@ export default function CommandsExecutionMixin(Base) {
     _applyCommandModifiers() {
       if (!FormulaField.exists(this.formula)) { return; }
       if (this.crit) {
-        const roll = new this._RollClass(this.formula, this.getRollData());
+        const roll = new this.rollClass(this.formula, this.getRollData());
         roll.alter(2, 0, { multiplyNumeric: false });
         this.updateSource({ formula: roll.formula });
       }

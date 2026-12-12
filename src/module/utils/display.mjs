@@ -1,5 +1,6 @@
 import { _sloc } from "../helpers/localization.mjs";
 import { objectMap } from "./object.mjs";
+import { toSlug } from "./string.mjs";
 
 /**
  * @import { ApplicationRenderOptions } from "@client/applications/_types.mjs";
@@ -25,6 +26,26 @@ export function createElement(tagName, attributes = {}) {
     else { element[k] = v; }
   }
   return element;
+}
+
+/**
+ * Create an HTML image or video depending on the file extension of its source.
+ * @param {string} src
+ * @param {object} [options]
+ * @param {string} [options.alt]
+ * @param {string} [options.cssClass]
+ * @param {Record<string, string>} [options.dataset]
+ * @param {"eager"|"lazy"} [options.loading]
+ * @returns {string}
+ */
+export function makeMedia(src, { alt, cssClass, dataset = {}, loading } = {}) {
+  const isVideo = foundry.helpers.media.VideoHelper.hasVideoExtension(src);
+  const attributes = { class: cssClass, [isVideo ? "aria-label" : "alt"]: alt ?? "", loading, src };
+  for (const [k, v] of Object.entries(dataset)) { attributes[`data-${toSlug(k, { convertCamel: true })}`] = v; }
+  const html = Object.entries(attributes).filter(([_k, v]) => v !== null && v !== undefined).map(([k, v]) =>
+    `${k}="${foundry.utils.escapeHTML(String(v))}"`
+  ).join(" ");
+  return isVideo ? `<video ${html} autoplay loop muted playsinline></video>` : `<img ${html}>`;
 }
 
 /**

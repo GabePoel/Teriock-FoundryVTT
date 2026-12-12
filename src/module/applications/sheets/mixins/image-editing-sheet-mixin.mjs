@@ -28,7 +28,7 @@ export default function ImageEditingSheetMixin(Base) {
       event.stopPropagation();
       if (event.button === 2 || !this.isEditable) {
         const src = target.src || this.document?.img;
-        const title = target.title || target.alt || this.document.fullName || this.document.name;
+        const title = target.title || target.alt || target.ariaLabel || this.document.fullName || this.document.name;
         const uuid = this.document.uuid;
         await new ImagePopout({ src, uuid, window: { title } }).render({ force: true });
       } else {
@@ -45,7 +45,7 @@ export default function ImageEditingSheetMixin(Base) {
           left: this.position.left + 10,
           redirectToRoot: defaultImg ? [defaultImg] : [],
           top: this.position.top + 40,
-          type: "image",
+          type: doc.schema.getField(path)?.categories?.includes("VIDEO") ? "imagevideo" : "image",
           callback: async src => {
             await doc.update({ [path]: src });
             if (doc !== this.document) { await this.render(); }

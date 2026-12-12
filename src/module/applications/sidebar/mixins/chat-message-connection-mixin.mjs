@@ -98,13 +98,15 @@ export default function ChatMessageConnectionMixin(Base) {
      * @param {HTMLElement} root
      */
     #connectImageContextMenu(root) {
-      new TeriockContextMenu(root, "img", [{
+      new TeriockContextMenu(root, "img, video", [{
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.image, "contextMenu"),
         label: "TERIOCK.SYSTEMS.Child.MENU.openImage",
         onClick: async (_ev, target) => {
           await new ImagePopout({
             src: target.getAttribute("src"),
-            window: { title: target.getAttribute("alt") || "TERIOCK.SYSTEMS.Child.MENU.imagePreview" },
+            window: {
+              title: target.getAttribute("alt") || target.ariaLabel || "TERIOCK.SYSTEMS.Child.MENU.imagePreview",
+            },
           }).render(true);
         },
         visible: target => {
@@ -152,7 +154,9 @@ export default function ChatMessageConnectionMixin(Base) {
       const message = game.messages.get(target.closest("[data-message-id]")?.dataset.messageId);
       if (!message?.isContentVisible) { return null; }
       const roll = message.rolls.find(roll => roll.id === target.dataset.id);
-      return roll ? { config: { message, messageData: { type: message.type } }, roll } : null;
+      if (!roll) { return null; }
+      const targets = message.system.toObject().targets?.filter(t => t.rollIds.includes(roll.id)) ?? [];
+      return { config: { message, messageData: { system: { targets }, type: message.type } }, roll };
     }
   }
 

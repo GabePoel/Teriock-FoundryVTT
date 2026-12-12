@@ -27,7 +27,11 @@
       {{/if}}
     >
       <div class="message-avatar">
-        <img src="{{ speakerImg }}" alt="{{ alias }}" data-openable="true" />
+        {{makeMedia
+          speakerImg
+          alt=alias
+          dataset=(object openable=true)
+        }}
       </div>
       <div class="message-author" data-suppress-context-menu="true">
         <h4 class="message-sender">{{ alias }}</h4>
@@ -85,6 +89,7 @@
       {{#unless hideContent}}
         {{{ message.content }}}
       {{/unless}}
+      {{> "teriock/ui/targets"}}
     </div>
   </div>
   {{#if (or showTags showActivations)}}

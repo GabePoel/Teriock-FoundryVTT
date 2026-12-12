@@ -1,0 +1,23 @@
+{{#if (exists targets)}}
+  <div class="teriock-targets">
+    {{#each targets as |target|}}
+      <div
+        class="teriock-target-container selectable"
+        data-suppress-context-menu="true"
+        data-tooltip-direction="LEFT"
+        data-tooltip='{{localize "TERIOCK.MESSAGE.Roll.selectTarget"}}'
+        {{#if (exists target.actorUuid)}}
+          data-actor-uuid="{{ target.actorUuid }}"
+          data-double="openTarget"
+        {{/if}}
+        {{#if (exists target.tokenUuid)}}
+          data-uuid="{{ target.tokenUuid }}"
+          data-action="selectTarget"
+        {{/if}}
+      >
+        <div class="teriock-target-img">{{makeMedia target.img}}</div>
+        <h6 class="teriock-target-name">{{ target.name }}</h6>
+      </div>
+    {{/each}}
+  </div>
+{{/if}}

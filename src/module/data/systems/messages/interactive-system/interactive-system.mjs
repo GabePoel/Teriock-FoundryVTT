@@ -31,12 +31,21 @@ export default class InteractiveSystem extends BaseMessageSystem {
       activations: new PseudoCollectionField(BaseActivation),
       ammunition: new fields.DocumentUUIDField({ type: "Item" }),
       armament: new fields.DocumentUUIDField({ type: "Item" }),
-      img: new fields.FilePathField({ categories: ["IMAGE"] }),
+      img: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       origin: new fields.DocumentUUIDField(),
       panels: new PseudoCollectionField(Panel),
       restrictVisibility: new fields.BooleanField({ initial: true }),
       rollData: new fields.ObjectField(),
       tags: new fields.ArrayField(new fields.StringField()),
+      targets: new fields.ArrayField(
+        new fields.SchemaField({
+          actorUuid: new fields.DocumentUUIDField({ initial: null, nullable: true, type: "Actor" }),
+          img: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
+          name: new fields.StringField(),
+          rollIds: new fields.SetField(new fields.DocumentIdField()),
+          tokenUuid: new fields.DocumentUUIDField({ initial: null, nullable: true, type: "Token" }),
+        }),
+      ),
     });
   }
 
@@ -133,6 +142,9 @@ export default class InteractiveSystem extends BaseMessageSystem {
       showAffinities: this.showAffinities,
       showPanels: this.showPanels,
       showTags: this.showTags,
+      targets: this.parent.isContentVisible
+        ? this.targets.filter(t => !this.parent.rolls.some(r => t.rollIds.has(r.id)))
+        : [],
     });
   }
 

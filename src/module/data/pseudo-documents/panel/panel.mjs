@@ -78,7 +78,7 @@ export default class Panel extends BasePseudoDocument {
       color: new fields.ColorField({ blank: true, initial: null, nullable: true, required: false }),
       documentUuid: new fields.DocumentUUIDField({ blank: true, initial: null, nullable: true, required: false }),
       icon: nullStringField(),
-      img: new fields.FilePathField({ categories: ["IMAGE"] }),
+      img: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       name: nullStringField(),
       tips: new fields.ArrayField(
         new fields.SchemaField({

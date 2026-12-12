@@ -202,16 +202,15 @@ export default function AttackExecutionMixin(Base) {
     async _buildRolls() {
       if (!this.isAttack) { return super._buildRolls(); }
       const styles = { dice: { classes: ["attack"] }, total: { classes: ["attack"] } };
-      const generalRollOptions = Object.assign(this.rollOptions, { styles, targets: [] });
+      const generalRollOptions = Object.assign(this.rollOptions, { styles });
       generalRollOptions.thresholds.push(...ThresholdRoll.defaultOptions.thresholds);
       if (this.piercing.ub) {
         generalRollOptions.styles.dice.icon = TERIOCK.DISPLAY.icons.manifest.piercing.ub;
         generalRollOptions.styles.dice.classes.push("ub");
         generalRollOptions.styles.dice.tooltip = _loc("TERIOCK.TERMS.Properties.unblockable");
       }
-      for (const target of this.targets) {
+      for (const [target, rollIds] of this.targets) {
         const rollOptions = foundry.utils.deepClone(generalRollOptions);
-        rollOptions.targets = [target];
         if (target.actor) {
           let threshold = target.actor.system.defense.cc;
           let comparison = "gte";
@@ -229,7 +228,9 @@ export default function AttackExecutionMixin(Base) {
             type: "roll",
           }];
         }
-        this.rolls.push(new ThresholdRoll(this.formula, this.getRollData(), rollOptions));
+        const roll = new ThresholdRoll(this.formula, this.getRollData(), rollOptions);
+        rollIds.add(roll.id);
+        this.rolls.push(roll);
       }
       if (this.rolls.length === 0) {
         this.rolls.push(new ThresholdRoll(this.formula, this.getRollData(), generalRollOptions));
@@ -287,12 +288,9 @@ export default function AttackExecutionMixin(Base) {
       return updates;
     }
 
-    /**
-     * Determine targets.
-     * @returns {Promise<void>}
-     */
+    /** @inheritDoc */
     async _getTargets() {
-      for (const target of game.user.targets) { this.targets.add(target); }
+      for (const target of game.user.targets) { this.targets.set(target, new Set()); }
     }
 
     /**
@@ -309,17 +307,6 @@ export default function AttackExecutionMixin(Base) {
       let existingAttackPenalty = Number(this.combatant?.system.attackPenalty);
       if (Number.isNaN(existingAttackPenalty)) { existingAttackPenalty = 0; }
       this.updateSource({ existingAttackPenalty: Math.min(existingAttackPenalty, 0) });
-      this.targets = new Set();
-    }
-
-    /**
-     * @inheritDoc
-     * @returns {Promise<false|void>}
-     */
-    async _postInput() {
-      const out = await super._postInput();
-      await this._getTargets();
-      return out;
     }
 
     /**

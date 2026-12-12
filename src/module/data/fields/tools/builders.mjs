@@ -127,7 +127,10 @@ export function associationsField(options = {}) {
             nullable: true,
             required: false,
           }),
-          img: new FilePathField({ categories: ["IMAGE"], initial: TERIOCK.DISPLAY.thumbnails.common.unknown }),
+          img: new FilePathField({
+            categories: ["IMAGE", "VIDEO"],
+            initial: TERIOCK.DISPLAY.thumbnails.common.unknown,
+          }),
           name: new StringField(),
         }),
         { required: false, initial: () => [] },

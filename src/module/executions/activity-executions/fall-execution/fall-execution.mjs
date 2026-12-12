@@ -42,11 +42,6 @@ export default class FallExecution extends BaseExecution {
   }
 
   /** @inheritDoc */
-  get _RollClass() {
-    return HarmRoll;
-  }
-
-  /** @inheritDoc */
   get executionNames() {
     return [...super.executionNames, "Fall"];
   }
@@ -73,6 +68,11 @@ export default class FallExecution extends BaseExecution {
   /** @inheritDoc */
   get name() {
     return _loc("TERIOCK.DIALOGS.Fall.title");
+  }
+
+  /** @inheritDoc */
+  get rollClass() {
+    return HarmRoll;
   }
 
   /** @inheritDoc */

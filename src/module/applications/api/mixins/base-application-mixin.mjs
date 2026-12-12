@@ -305,7 +305,7 @@ export default function BaseApplicationMixin(Base) {
       await super._onRender(context, options);
       this.element.querySelectorAll("[data-disable]").forEach(el => {
         el.disabled = el.dataset.disable === "true";
-        if (el.tagName === "IMG") { el.classList.toggle("disabled", el.disabled); }
+        if (["IMG", "VIDEO"].includes(el.tagName)) { el.classList.toggle("disabled", el.disabled); }
       });
       this.#applyVerticalTabsDirection();
       this._syncSpinnerAnimations();

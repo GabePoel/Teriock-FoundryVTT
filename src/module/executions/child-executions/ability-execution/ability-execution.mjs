@@ -189,10 +189,9 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
 
   /** @inheritDoc */
   get flavor() {
-    if (this.isAttack) { return super.flavor; }
     if (this.isFeat) { return _loc("TERIOCK.SYSTEMS.Ability.EXECUTION.flavor.feat"); }
     if (this.isBlock) { return _loc("TERIOCK.SYSTEMS.Ability.EXECUTION.flavor.block"); }
-    return _loc("TERIOCK.SYSTEMS.Ability.EXECUTION.flavor.manifest");
+    return super.flavor;
   }
 
   /** @inheritDoc */
@@ -275,22 +274,16 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       if (this.preventAttack) { return; }
       return super._buildRolls();
     }
-    if ((this.isManifest && !this.targets.size) || (this.isFeat && this.preventThreshold)) { return; }
+    if (this.isManifest || (this.isFeat && this.preventThreshold)) { return; }
     const styles = {
       dice: { classes: [this.source.system.interaction] },
       total: { classes: [this.source.system.interaction] },
     };
     if (this.isFeat) { styles.total.icon = TERIOCK.DISPLAY.icons.manifest.interaction.feat; }
     if (this.isBlock) { styles.total.icon = TERIOCK.DISPLAY.icons.manifest.interaction.block; }
-    const formula = this.isManifest ? "0" : this.formula;
-    this.rolls.push(
-      new BaseRoll(formula, this.getRollData(), {
-        flavor: this.flavor,
-        hideRoll: this.isManifest,
-        styles,
-        targets: this.targets.toObject(),
-      }),
-    );
+    const roll = new BaseRoll(this.formula, this.getRollData(), { flavor: this.flavor, styles });
+    for (const rollIds of this.targets.values()) { rollIds.add(roll.id); }
+    this.rolls.push(roll);
   }
 
   /** @inheritDoc */
@@ -411,7 +404,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   /** @inheritDoc */
   async _getTargets() {
     if (this.source.system.targets.size === 1 && this.source.system.targets.has("self") && this.executor) {
-      this.targets.add(this.executor);
+      this.targets.set(this.executor, new Set());
     } else { await super._getTargets(); }
   }
 

@@ -20,6 +20,7 @@ const FOLDERS = {
 // ==============
 
 const IMG = ["IMAGE"];
+const MEDIA = ["IMAGE", "VIDEO"];
 
 // Mixin Pieces
 // ------------
@@ -27,24 +28,29 @@ const IMG = ["IMAGE"];
 const ADJUSTABLE = { htmlFields: ["improvement", "limitation"] };
 const AFFINABLE = { filePathFields: { "affinities.*.img": IMG } };
 const APPEARANCE = { htmlFields: ["appearance"] };
-const ASSOCIATIONS = { filePathFields: { "associations.*.cards.*.img": IMG } };
+const ASSOCIATIONS = { filePathFields: { "associations.*.cards.*.img": MEDIA } };
 const BLOCKS = { htmlFields: ["blocks.*.text"] };
 const THUMBNAIL = { filePathFields: { img: IMG } };
 const INSTRUCTIONS = { htmlFields: ["gmNotes", "instructions"] };
-const MORPH = { filePathFields: { "morph.img": IMG, "morph.ringImg": IMG } };
+const MORPH = { filePathFields: { "morph.img": MEDIA, "morph.ringImg": IMG } };
 const NOTES = { htmlFields: ["notes"] };
 
 // Merged Pieces
 // -------------
 
 const BASE_ITEM = mergeObjects(INSTRUCTIONS, { htmlFields: ["description", "flaws"] });
-const BASE_MESSAGE = mergeObjects(THUMBNAIL, {
-  filePathFields: { "panels.*.associations.*.cards.*.img": IMG, "panels.*.img": IMG },
+const BASE_MESSAGE = {
+  filePathFields: {
+    img: MEDIA,
+    "panels.*.associations.*.cards.*.img": MEDIA,
+    "panels.*.img": MEDIA,
+    "targets.*.img": MEDIA,
+  },
   htmlFields: ["panels.*.blocks.*.text"],
-});
+};
 const BASE_PAGE = mergeObjects(INSTRUCTIONS, THUMBNAIL);
 const MAKES_EFFECT = mergeObjects(AFFINABLE, {
-  filePathFields: { "automations.*.img": IMG, "automations.*.ringImg": IMG },
+  filePathFields: { "automations.*.img": MEDIA, "automations.*.ringImg": IMG },
   htmlFields: ["automations.*.description"],
 });
 

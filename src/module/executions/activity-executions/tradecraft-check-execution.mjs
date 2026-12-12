@@ -14,11 +14,6 @@ export default class TradecraftCheckExecution extends mixClasses(BaseExecution, 
   }
 
   /** @inheritDoc */
-  get rollOptions() {
-    return Object.assign(super.rollOptions, { targets: game.user.targets.toObject() });
-  }
-
-  /** @inheritDoc */
   get tradecraft() {
     return this.source.key;
   }
@@ -26,5 +21,10 @@ export default class TradecraftCheckExecution extends mixClasses(BaseExecution, 
   /** @inheritDoc */
   async _buildPanels() {
     this.panels.push(await this._buildJournalPanel());
+  }
+
+  /** @inheritDoc */
+  async _getTargets() {
+    for (const target of game.user.targets) { this.targets.set(target, new Set()); }
   }
 }

@@ -15,7 +15,7 @@ const { fields } = foundry.data;
 export function speciesMorphFields() {
   return {
     img: new fields.FilePathField({
-      categories: ["IMAGE"],
+      categories: ["IMAGE", "VIDEO"],
       hint: "TERIOCK.SCHEMA.Morph.img.hint",
       label: "TERIOCK.SCHEMA.Morph.img.label",
       placeholder: _loc("COMMON.None"),

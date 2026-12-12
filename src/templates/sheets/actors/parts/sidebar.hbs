@@ -32,14 +32,12 @@
               <button id="{{ @root/appId }}-avatar-switch" class="tbutton thover" type="button" data-disable="false" data-tooltip="{{ displayedImgTooltip }}" data-action="switchImage">{{makeIcon displayedImgIcon "light"}}</button>
             </div>
           </div>
-          <img
-            class="actor-avatar-img"
-            src="{{ displayedImg }}"
-            data-edit="{{ editableImgPath }}"
-            data-action="editImage"
-            data-disable="false"
-            alt="{{ name }}"
-          />
+          {{makeMedia
+            displayedImg
+            alt=name
+            cssClass="actor-avatar-img"
+            dataset=(object action="editImage" disable=false edit=editableImgPath)
+          }}
           <div class="actor-avatar-background">
             {{#if displayedImgRing}}
               <div class="actor-avatar-token-circle inner"></div>
