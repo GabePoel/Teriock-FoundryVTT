@@ -1,10 +1,11 @@
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata } from "../../../../utils/_module.mjs";
 import ChangeMovementAutomation from "../../automations/change-movement-automation/change-movement-automation.mjs";
 import { AutomationActivationFactory } from "../abstract/_module.mjs";
 
 export default class ChangeMovementActivation extends AutomationActivationFactory(ChangeMovementAutomation) {
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { icon: "ms-sprint" });
+  static metadata = mergeMetadata(super.metadata, { check: "tokens", icon: "ms-sprint" });
 
   /**
    * @param {string} movementAction
@@ -27,59 +28,55 @@ export default class ChangeMovementActivation extends AutomationActivationFactor
   }
 
   /** @inheritDoc */
-  async primaryAction() {
-    if (!this.checkTokens()) { return; }
-    for (const t of this.tokenDocuments) {
-      if (t.movementAction !== this.movementAction) {
-        const old = t.movementAction;
-        await t.update({
-          "flags.teriock.previousMovementAction": t.movementAction,
-          movementAction: this.movementAction,
-        });
-        ui.notifications.success("TERIOCK.COMMANDS.ChangeMovement.changed", {
-          format: {
-            new: ChangeMovementActivation.getLabel(this.movementAction),
-            old: ChangeMovementActivation.getLabel(old),
-            token: t.name,
-          },
-          localize: true,
-        });
-      } else {
-        ui.notifications.warn("TERIOCK.COMMANDS.ChangeMovement.already", {
-          format: { movement: ChangeMovementActivation.getLabel(this.movementAction), token: t.name },
-          localize: true,
-        });
-      }
+  _notify(action, result) {
+    const primary = action === "primary";
+    const movement = ChangeMovementActivation.getLabel(this.movementAction);
+    if (result.changed.length) {
+      const key = primary
+        ? "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.changed"
+        : "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.reverted";
+      ui.notifications.success(key, {
+        format: { movement, tokens: listFormat(result.changed.map(t => t.name)) },
+        localize: true,
+      });
+    }
+    if (result.unchanged.length) {
+      const key = primary
+        ? "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.already"
+        : "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.notReverted";
+      ui.notifications.warn(key, {
+        format: { movement, tokens: listFormat(result.unchanged.map(t => t.name)) },
+        localize: true,
+      });
     }
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
-    if (!this.checkTokens()) { return; }
+  async _primaryAction() {
+    const result = { changed: [], unchanged: [] };
     for (const t of this.tokenDocuments) {
-      if (
-        t.movementAction === this.movementAction
-        && t.getFlag("teriock", "previousMovementAction")
-        && t.movementAction !== t.getFlag("teriock", "previousMovementAction")
-      ) {
-        await t.update({
-          "flags.teriock.previousMovementAction": this.movementAction,
-          movementAction: t.getFlag("teriock", "previousMovementAction"),
-        });
-        ui.notifications.success("TERIOCK.COMMANDS.ChangeMovement.reverted", {
-          format: {
-            new: ChangeMovementActivation.getLabel(t.movementAction),
-            old: ChangeMovementActivation.getLabel(this.movementAction),
-            token: t.name,
-          },
-          localize: true,
-        });
-      } else {
-        ui.notifications.warn("TERIOCK.COMMANDS.ChangeMovement.notFount", {
-          format: { movement: ChangeMovementActivation.getLabel(this.movementAction), token: t.name },
-          localize: true,
-        });
+      if (t.movementAction === this.movementAction) {
+        result.unchanged.push(t);
+        continue;
       }
+      await t.update({ "flags.teriock.previousMovementAction": t.movementAction, movementAction: this.movementAction });
+      result.changed.push(t);
     }
+    return result;
+  }
+
+  /** @inheritDoc */
+  async _secondaryAction() {
+    const result = { changed: [], unchanged: [] };
+    for (const t of this.tokenDocuments) {
+      const previous = t.getFlag("teriock", "previousMovementAction");
+      if (t.movementAction !== this.movementAction || !previous || previous === this.movementAction) {
+        result.unchanged.push(t);
+        continue;
+      }
+      await t.update({ "flags.teriock.previousMovementAction": this.movementAction, movementAction: previous });
+      result.changed.push(t);
+    }
+    return result;
   }
 }

@@ -53,12 +53,12 @@ export default class RollActivation extends AutomationActivationFactory(RollAuto
   }
 
   /** @inheritDoc */
-  async primaryAction() {
+  async _primaryAction() {
     await this.#act("run");
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
+  async _secondaryAction() {
     await this.#act("reverse");
   }
 }

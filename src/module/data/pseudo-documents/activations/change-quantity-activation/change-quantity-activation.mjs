@@ -80,12 +80,12 @@ export default class ChangeQuantityActivation extends BaseActivation {
   }
 
   /** @inheritDoc */
-  async primaryAction() {
+  async _primaryAction() {
     return this.#changeQuantity(this.formula);
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
+  async _secondaryAction() {
     return this.#changeQuantity(FormulaField.multiply(this.formula, "-1"));
   }
 }

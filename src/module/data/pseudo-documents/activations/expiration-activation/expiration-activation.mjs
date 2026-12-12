@@ -10,6 +10,7 @@ export default class ExpirationActivation extends BaseActivation {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.expiration,
+    reversible: false,
     type: "expiration",
   });
 
@@ -46,7 +47,7 @@ export default class ExpirationActivation extends BaseActivation {
   }
 
   /** @inheritDoc */
-  async primaryAction() {
+  async _primaryAction() {
     await this.expirationDocument?.use();
   }
 }

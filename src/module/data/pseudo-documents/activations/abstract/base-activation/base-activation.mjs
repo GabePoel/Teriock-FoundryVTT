@@ -1,11 +1,19 @@
-import { checkActors, checkTokens, mergeMetadata, toClass } from "../../../../../utils/_module.mjs";
+import { checkActors, checkScene, checkTokens, mergeMetadata, toClass } from "../../../../../utils/_module.mjs";
 import { BasePseudoDocument } from "../../../abstract/_module.mjs";
 
 const { fields } = foundry.data;
 
 export default class BaseActivation extends BasePseudoDocument {
-  /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { documentName: "Activation", typed: true });
+  /**
+   * @inheritDoc
+   * @type {Teriock.Metadata.ActivationMetadata}
+   */
+  static metadata = mergeMetadata(super.metadata, {
+    check: null,
+    documentName: "Activation",
+    reversible: true,
+    typed: true,
+  });
 
   /** @inheritDoc */
   static defineSchema() {
@@ -27,6 +35,35 @@ export default class BaseActivation extends BasePseudoDocument {
 
   /** @type {TeriockActor[]} */
   #tokens;
+
+  /**
+   * Run one of this activation's actions and notify if it succeeds.
+   * @param {"primary"|"secondary"} action
+   * @returns {Promise<*>}
+   */
+  async #act(action) {
+    if (!this.#check()) { return; }
+    const result = await this[`_${action}Action`]();
+    if (result) { this._notify(action, result); }
+    return result;
+  }
+
+  /**
+   * Whether what this activation needs exists.
+   * @returns {boolean}
+   */
+  #check() {
+    switch (this.metadata.check) {
+      case "actors":
+        return this.checkActors();
+      case "scene":
+        return checkScene();
+      case "tokens":
+        return this.checkTokens();
+      default:
+        return true;
+    }
+  }
 
   /**
    * Whether an actor is valid.
@@ -115,6 +152,14 @@ export default class BaseActivation extends BasePseudoDocument {
    */
   get onlyPlayable() {
     return false;
+  }
+
+  /**
+   * Whether this activation's secondary action reverses its primary action.
+   * @returns {boolean}
+   */
+  get reversible() {
+    return this.metadata.reversible;
   }
 
   /**
@@ -211,6 +256,25 @@ export default class BaseActivation extends BasePseudoDocument {
   }
 
   /**
+   * Notify that an action succeeded.
+   * @param {"primary"|"secondary"} _action
+   * @param {*} _result
+   */
+  _notify(_action, _result) {}
+
+  /**
+   * Code that runs when this button is left-clicked. A falsy result means nothing happened.
+   * @returns {Promise<*>}
+   */
+  async _primaryAction() {}
+
+  /**
+   * Code that runs when this button is right-clicked. A falsy result means nothing happened.
+   * @returns {Promise<*>}
+   */
+  async _secondaryAction() {}
+
+  /**
    * Whether this activation has actors.
    * @returns {boolean}
    */
@@ -227,14 +291,25 @@ export default class BaseActivation extends BasePseudoDocument {
   }
 
   /**
-   * Code that runs when this button is left-clicked.
+   * Run this activation's primary action.
    * @returns {Promise<*>}
    */
-  async primaryAction() {}
+  async primaryAction() {
+    return this.#act("primary");
+  }
 
   /**
-   * Code that runs when this button is right-clicked.
+   * Run this activation's secondary action.
    * @returns {Promise<*>}
    */
-  async secondaryAction() {}
+  async secondaryAction() {
+    if (!this.reversible) {
+      ui.notifications.warn("TERIOCK.ACTIVATIONS.Base.NOTIFICATIONS.irreversible", {
+        format: { name: _loc(this.label) },
+        localize: true,
+      });
+      return;
+    }
+    return this.#act("secondary");
+  }
 }

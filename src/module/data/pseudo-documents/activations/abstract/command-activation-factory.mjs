@@ -21,20 +21,6 @@ export default function CommandActivationFactory(key) {
       return Object.assign(super.defineSchema(), { options: new fields.ObjectField() });
     }
 
-    /**
-     * Run or reverse this activation's command for all its actors.
-     * @param {"run"|"reverse"} action
-     * @returns {Promise<void>}
-     */
-    async #act(action) {
-      const result = await game.teriock.commands[action](key, this.actors, { event: this.event, ...this.options });
-      if (!result) { return; }
-      ui.notifications.success(
-        `TERIOCK.ACTIVATIONS.Command.NOTIFICATIONS.${action === "run" ? "executed" : "reversed"}`,
-        { format: { command: _loc(this.label) }, localize: true },
-      );
-    }
-
     /** @inheritDoc */
     get label() {
       return this.display.label || game.teriock.commands.getValue(key, "label", this.options);
@@ -51,6 +37,11 @@ export default function CommandActivationFactory(key) {
     }
 
     /** @inheritDoc */
+    get reversible() {
+      return Boolean(TERIOCK.CONFIG.command[key].reverse);
+    }
+
+    /** @inheritDoc */
     get selectedActors() {
       return TERIOCK.CONFIG.command[key].shared ? game.actors.rollers : super.selectedActors;
     }
@@ -61,13 +52,21 @@ export default function CommandActivationFactory(key) {
     }
 
     /** @inheritDoc */
-    async primaryAction() {
-      await this.#act("run");
+    _notify(action) {
+      const key = action === "primary"
+        ? "TERIOCK.ACTIVATIONS.Command.NOTIFICATIONS.executed"
+        : "TERIOCK.ACTIVATIONS.Command.NOTIFICATIONS.reversed";
+      ui.notifications.success(key, { format: { command: _loc(this.label) }, localize: true });
     }
 
     /** @inheritDoc */
-    async secondaryAction() {
-      if (TERIOCK.CONFIG.command[key].reverse) { await this.#act("reverse"); }
+    async _primaryAction() {
+      return game.teriock.commands.run(key, this.actors, { event: this.event, ...this.options });
+    }
+
+    /** @inheritDoc */
+    async _secondaryAction() {
+      return game.teriock.commands.reverse(key, this.actors, { event: this.event, ...this.options });
     }
   }
 

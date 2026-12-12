@@ -1,5 +1,5 @@
 import { TeriockActor, TeriockFolder, TeriockTokenDocument } from "../../../documents/_module.mjs";
-import { checkScene, mergeMetadata, mixClasses, toId } from "../../../utils/_module.mjs";
+import { mergeMetadata, mixClasses, toId } from "../../../utils/_module.mjs";
 import { SelectionPseudoDocumentMixin } from "../mixins/_module.mjs";
 import { BaseActivation } from "./abstract/_module.mjs";
 
@@ -22,6 +22,7 @@ const { fields } = foundry.data;
 export default class SummonActivation extends mixClasses(BaseActivation, SelectionPseudoDocumentMixin) {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
+    check: "scene",
     icon: TERIOCK.DISPLAY.icons.manifest.document.token,
     type: "summon",
   });
@@ -198,8 +199,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
    * @inheritDoc
    * @returns {Promise<TeriockTokenDocument[]>}
    */
-  async primaryAction() {
-    if (!checkScene()) { return []; }
+  async _primaryAction() {
     await game.teriock.minimizeStart();
     try {
       const tokens = await this.#placeTokens();
@@ -213,8 +213,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
-    if (!checkScene()) { return []; }
+  async _secondaryAction() {
     await canvas.scene.deleteEmbeddedDocuments(
       "Token",
       canvas.scene.tokens.filter(t =>

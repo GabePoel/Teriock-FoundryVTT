@@ -11,7 +11,11 @@ const { Ray } = foundry.canvas.geometry;
 
 export default class RepositionActivation extends BaseActivation {
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { icon: TERIOCK.DISPLAY.icons.manifest.ui.move, type: "move" });
+  static metadata = mergeMetadata(super.metadata, {
+    check: "tokens",
+    icon: TERIOCK.DISPLAY.icons.manifest.ui.move,
+    type: "move",
+  });
 
   /** @inheritDoc */
   static defineSchema() {
@@ -54,7 +58,6 @@ export default class RepositionActivation extends BaseActivation {
    * @returns {Promise<void>}
    */
   async #applyMovements(distance) {
-    if (!this.checkTokens()) { return; }
     const selected = this.originMode ? await this.constructor.selectOrigin(this.originMode, this.label) : null;
     if (this.originMode && !selected) { return; }
     const origin = selected ? { x: selected.x, y: selected.y } : this.origin;
@@ -120,6 +123,11 @@ export default class RepositionActivation extends BaseActivation {
     return fromUuidSync(this.originUuid);
   }
 
+  /** @inheritDoc */
+  get reversible() {
+    return !this.randomDirection;
+  }
+
   /**
    * The scene this operation happens in.
    * @returns {TeriockScene|null}
@@ -129,16 +137,12 @@ export default class RepositionActivation extends BaseActivation {
   }
 
   /** @inheritDoc */
-  async primaryAction() {
+  async _primaryAction() {
     await this.#applyMovements(this.distance);
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
-    if (this.randomDirection) {
-      ui.notifications.error("TERIOCK.ACTIVATIONS.Move.NOTIFICATIONS.cantReverseRandom", { localize: true });
-      return;
-    }
+  async _secondaryAction() {
     await this.#applyMovements(-this.distance);
   }
 }

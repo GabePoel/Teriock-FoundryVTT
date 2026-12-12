@@ -26,22 +26,6 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
     return this.event.ctrlKey ? !showDialog : showDialog;
   }
 
-  /**
-   * Notify that this was applied to or reversed for some actors.
-   * @param {{ actors: TeriockActor[], amount?: number|null, morganti?: boolean }|null} result
-   * @param {"applied"|"reversed"} key
-   */
-  #notify(result, key) {
-    if (!result) { return; }
-    const message = _loc(`TERIOCK.ACTIVATIONS.Take.NOTIFICATIONS.${key}`, {
-      actor: listFormat(result.actors.map(a => a.fullName)),
-      amount: result.amount,
-      command: this.label,
-    });
-    if (result.morganti) { ui.notifications.morganti(message); }
-    else { ui.notifications.success(message); }
-  }
-
   /** @inheritDoc */
   get cssClass() {
     return toClass([super.cssClass, `${TERIOCK.CONFIG.command[this.command]?.slug}-button`]);
@@ -75,26 +59,36 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
   }
 
   /** @inheritDoc */
-  async primaryAction() {
-    const result = await game.teriock.commands.run(this.command, this.actors, {
+  _notify(action, result) {
+    const key = action === "primary"
+      ? "TERIOCK.ACTIVATIONS.Take.NOTIFICATIONS.applied"
+      : "TERIOCK.ACTIVATIONS.Take.NOTIFICATIONS.reversed";
+    const message = _loc(key, {
+      actor: listFormat(result.actors.map(a => a.fullName)),
+      amount: result.amount,
+      command: this.label,
+    });
+    if (result.morganti) { ui.notifications.morganti(message); }
+    else { ui.notifications.success(message); }
+  }
+
+  /** @inheritDoc */
+  async _primaryAction() {
+    return game.teriock.commands.run(this.command, this.actors, {
       ...this.options,
       amount: this.#amount,
       morganti: this.morganti,
       showDialog: this.#showDialog,
       toDebt: this.toDebt,
     });
-    this.#notify(result, "applied");
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
-    this.#notify(
-      await game.teriock.commands.reverse(this.command, this.actors, {
-        ...this.options,
-        amount: this.#amount,
-        toDebt: this.toDebt,
-      }),
-      "reversed",
-    );
+  async _secondaryAction() {
+    return game.teriock.commands.reverse(this.command, this.actors, {
+      ...this.options,
+      amount: this.#amount,
+      toDebt: this.toDebt,
+    });
   }
 }

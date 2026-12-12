@@ -34,6 +34,11 @@ declare global {
 
     export type PseudoDocumentMetadata = TypeMetadata & { tags: PseudoDocumentTags, typed: boolean };
 
+    export type ActivationMetadata = PseudoDocumentMetadata & {
+      check: "actors" | "scene" | "tokens" | null;
+      reversible: boolean;
+    };
+
     type AutomationTags = {
       ability: boolean;
       changes: boolean;

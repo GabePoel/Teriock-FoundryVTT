@@ -12,7 +12,9 @@ const { fields } = foundry.data;
 export default class UseDocumentsActivation extends mixClasses(BaseActivation, SelectionPseudoDocumentMixin) {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
+    check: "actors",
     icon: TERIOCK.DISPLAY.icons.manifest.ui.document,
+    reversible: false,
     type: "useDocuments",
   });
 
@@ -39,12 +41,12 @@ export default class UseDocumentsActivation extends mixClasses(BaseActivation, S
   }
 
   /** @inheritDoc */
-  async primaryAction() {
-    if (!this.checkActors()) { return; }
+  async _primaryAction() {
     const documents = await this.selectDocuments();
     if (!documents) { return; }
     for (const actor of this.actors) {
       await Promise.all(documents.map(d => d.use({ ...this.options, actor, event: this.event })));
     }
+    return documents;
   }
 }

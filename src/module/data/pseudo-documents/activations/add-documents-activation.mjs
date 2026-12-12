@@ -9,7 +9,7 @@ export default class AddDocumentsActivation
   extends mixClasses(AutomationActivationFactory(AddDocumentsAutomation), ConstructNodesPseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { icon: TERIOCK.DISPLAY.icons.manifest.ui.apply });
+  static metadata = mergeMetadata(super.metadata, { check: "actors", icon: TERIOCK.DISPLAY.icons.manifest.ui.apply });
 
   /** @inheritDoc */
   get label() {
@@ -22,8 +22,15 @@ export default class AddDocumentsActivation
   }
 
   /** @inheritDoc */
-  async primaryAction() {
-    if (!this.checkActors()) { return; }
+  _notify(action) {
+    const key = action === "primary"
+      ? "TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.added"
+      : "TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.removed";
+    ui.notifications.success(key, { localize: true });
+  }
+
+  /** @inheritDoc */
+  async _primaryAction() {
     const nodes = await this.getNodes();
     if (!nodes?.length) { return; }
     const operations = [];
@@ -51,12 +58,11 @@ export default class AddDocumentsActivation
       ui.notifications.error("TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.notAdded", { localize: true });
       return;
     }
-    ui.notifications.success("TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.added", { localize: true });
+    return results;
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
-    if (!this.checkActors()) { return; }
+  async _secondaryAction() {
     const toDelete = [];
     for (const a of this.actors) {
       const children = await a.children.getContents();
@@ -82,11 +88,12 @@ export default class AddDocumentsActivation
     const operations = Array.from(batches.values()).map(({ documentName, ids, parent }) =>
       parent.getDeleteChildDocumentsOperation(documentName, Array.from(ids))
     ).filter(Boolean);
+    if (!operations.length) { return; }
     const results = await foundry.documents.modifyBatch(operations);
     if (!results.length || results.some(r => !r?.length)) {
       ui.notifications.error("TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.notRemoved", { localize: true });
       return;
     }
-    ui.notifications.success("TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.removed", { localize: true });
+    return results;
   }
 }

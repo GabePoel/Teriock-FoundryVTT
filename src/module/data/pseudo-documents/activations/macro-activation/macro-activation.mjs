@@ -50,12 +50,17 @@ export default class MacroActivation extends BaseActivation {
   }
 
   /** @inheritDoc */
-  async primaryAction() {
+  get reversible() {
+    return Boolean(this.secondaryMacro);
+  }
+
+  /** @inheritDoc */
+  async _primaryAction() {
     await this.#execute(this.primaryMacro);
   }
 
   /** @inheritDoc */
-  async secondaryAction() {
+  async _secondaryAction() {
     await this.#execute(this.secondaryMacro);
   }
 }
