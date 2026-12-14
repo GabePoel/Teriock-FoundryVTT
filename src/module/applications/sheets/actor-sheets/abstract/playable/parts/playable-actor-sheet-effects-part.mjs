@@ -93,8 +93,12 @@ export default function PlayableActorSheetEffectsPart(Base) {
       context = await super._preparePartContext(partId, context, options);
       if (partId !== "effects") { return context; }
       context.conditions = {};
-      for (const key of Object.keys(TERIOCK.STATUSES.conditions)) {
-        context.conditions[key] = Boolean(this.document.effects.get(toId(key))?.isStatus);
+      for (const [key, condition] of Object.entries(TERIOCK.STATUSES.conditions)) {
+        context.conditions[key] = {
+          active: Boolean(this.document.effects.get(toId(key))?.isStatus),
+          condition,
+          hidden: !context.previews.effects.matchesSearch(condition),
+        };
       }
       return context;
     }

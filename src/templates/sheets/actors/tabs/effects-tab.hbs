@@ -12,33 +12,38 @@
     </div>
     <div class="teriock-block-display">
       <div class="tgrid g4 condition-toggle-container">
-        {{#each TERIOCK.STATUSES.conditions as |condition key|}}
+        {{#each conditions as |toggle key|}}
           <button
             id="{{ @root/appId }}-condition-{{ key }}"
             class="
               tbutton
               condition-toggle
-              {{#unless (lookup ../conditions key)}}
+              {{#unless toggle.active}}
                 inactive
               {{/unless}}
+              {{#if toggle.hidden}}
+                hidden
+              {{/if}}
             "
             type="button"
             data-action="toggleCondition"
             data-condition="{{{ key }}}"
+            data-preview-search-for="effects"
+            data-search-name="{{ toggle.condition.name }}"
             data-tooltip='
-              {{localize "TERIOCK.SHEETS.Actor.Effects.toggle" name=condition.name state=(ifThen
-              (lookup ../conditions key)
+              {{localize "TERIOCK.SHEETS.Actor.Effects.toggle" name=toggle.condition.name state=(ifThen
+              toggle.active
               (localize "TERIOCK.SHEETS.Actor.Effects.off")
               (localize "TERIOCK.SHEETS.Actor.Effects.on"))}}
             '
           >
-            {{infoIcon (concat "condition:" condition.system.slug)}}
+            {{infoIcon (concat "condition:" toggle.condition.system.slug)}}
             <span class="condition-image-container">
               <span class="condition-image">
-                <img src="{{ condition.img }}" alt="{{ condition.name }}" loading="lazy" />
+                <img src="{{ toggle.condition.img }}" alt="{{ toggle.condition.name }}" loading="lazy" />
               </span>
             </span>
-            <span class="condition-label tsubtle">{{ condition.name }}</span>
+            <span class="condition-label tsubtle">{{ toggle.condition.name }}</span>
           </button>
         {{/each}}
       </div>

@@ -98,7 +98,7 @@ export default {
     },
     binding: {
       color: colors.palette.red,
-      identifier: "condition:bound",
+      identifier: "keyword:bound",
       img: thumbnails.manifest.condition.bound,
       label: "TERIOCK.TERMS.Affinities.binding.single",
       weakness: true,

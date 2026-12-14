@@ -12,7 +12,7 @@ const { fields } = foundry.data;
  * Actor data model that handles morph behavior.
  *
  * Relevant wiki pages:
- * - [Transformed](https://wiki.teriock.com/index.php/Condition:Transformed)
+ * - [Transformed](https://wiki.teriock.com/index.php/Keyword:Transformed)
  *
  * @template {MixinBase<typeof AbstractActorSystem>} T
  * @param {T} Base

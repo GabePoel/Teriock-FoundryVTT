@@ -33,7 +33,7 @@ function disabledStatDiceFlag(stat) {
  * Effect data model that handles morph behavior.
  *
  * Relevant wiki pages:
- * - [Transformed](https://wiki.teriock.com/index.php/Condition:Transformed)
+ * - [Transformed](https://wiki.teriock.com/index.php/Keyword:Transformed)
  *
  * @template {MixinBase} T
  * @param {T} Base

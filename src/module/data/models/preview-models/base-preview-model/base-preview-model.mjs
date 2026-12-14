@@ -145,16 +145,6 @@ export default class BasePreviewModel extends BaseDataModel {
   #rootId;
 
   /**
-   * Whether a document's name matches the current search query.
-   * @param {*} document
-   * @param {RegExp|null} [rgx]
-   * @returns {boolean}
-   */
-  #matchesSearch(document, rgx = this.#searchRegex()) {
-    return !rgx || rgx.test(document?.name ?? "");
-  }
-
-  /**
    * Prepare an array of documents for rendering.
    * @template T
    * @param {T[]} documents
@@ -165,7 +155,7 @@ export default class BasePreviewModel extends BaseDataModel {
     const rgx = this.#searchRegex();
     const ordered = this.sortDocuments(docs);
     const visible = new Set(this.filterDocuments(docs));
-    return ordered.map(doc => ({ doc, hidden: !visible.has(doc) || !this.#matchesSearch(doc, rgx) }));
+    return ordered.map(doc => ({ doc, hidden: !visible.has(doc) || !this.matchesSearch(doc, rgx) }));
   }
 
   /**
@@ -303,6 +293,10 @@ export default class BasePreviewModel extends BaseDataModel {
    * @param {HTMLElement} element
    */
   apply(element) {
+    const rgx = this.#searchRegex();
+    element?.querySelectorAll(`[data-preview-search-for="${this.id}"]`).forEach(el =>
+      el.classList.toggle("hidden", Boolean(rgx) && !rgx.test(el.dataset.searchName))
+    );
     const results = element?.querySelector(`.teriock-block-results[data-preview-search-key="${this.id}"]`);
     if (!results) { return; }
     const rendered = this.renderedGroups;
@@ -407,6 +401,16 @@ export default class BasePreviewModel extends BaseDataModel {
         yield document;
       }
     }
+  }
+
+  /**
+   * Whether a document's name matches the current search query.
+   * @param {*} document
+   * @param {RegExp|null} [rgx]
+   * @returns {boolean}
+   */
+  matchesSearch(document, rgx = this.#searchRegex()) {
+    return !rgx || rgx.test(document?.name ?? "");
   }
 
   /**
