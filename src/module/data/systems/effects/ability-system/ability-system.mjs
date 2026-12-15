@@ -194,6 +194,7 @@ export default class AbilitySystem
       ...[
         "system.basic",
         "system.guildmaster",
+        "system.heightenable",
         "system.invoked",
         "system.ritual",
         "system.rotator",
@@ -202,7 +203,7 @@ export default class AbilitySystem
         "system.standard",
         "system.sustained",
         "system.warded",
-      ].map(path => ({ group: "classification", path })),
+      ].map(path => ({ group: "provisions", path })),
       "system.consumeSource",
       "system.consumption.enabled",
       "system.elderSorcery",

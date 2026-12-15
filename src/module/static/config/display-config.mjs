@@ -4,7 +4,7 @@ export default {
   // no sort
   groups: {
     general: "TERIOCK.COMMON.General",
-    classification: "TERIOCK.COMMON.Classification",
+    provisions: "TERIOCK.COMMON.Provisions",
     costs: "TERIOCK.COMMON.Costs",
     combat: "TERIOCK.COMMON.Combat",
     metaphysics: "TERIOCK.COMMON.Metaphysics",

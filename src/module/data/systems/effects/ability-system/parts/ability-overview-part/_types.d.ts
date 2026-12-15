@@ -3,6 +3,8 @@ declare global {
     export interface AbilityOverviewPartData {
       /** <schema> Circumstances in which this ability's effect ends */
       endCondition: string;
+      /** <schema> If this ability can be heightened */
+      heightenable: boolean;
       /** <schema> Description of how this ability changes if heightened */
       heightened: string;
       /** <schema> Description of what this ability does */

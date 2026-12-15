@@ -289,7 +289,7 @@ export default function EquipmentIdentificationPart(Base) {
           action: "update",
           docData: {
             name: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Unidentify.name", {
-              type: getName(`equipment:${this.equipmentType}`),
+              type: this.equipmentType ? getName(`equipment:${this.equipmentType}`) : _loc("TYPES.Item.equipment"),
             }),
             "system.identification.identified": false,
             "system.identification.name": this.parent._source.name,

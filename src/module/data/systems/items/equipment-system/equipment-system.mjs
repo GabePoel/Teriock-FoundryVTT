@@ -125,7 +125,9 @@ export default class EquipmentSystem
   get embedParts() {
     const parts = super.embedParts;
     return Object.assign(parts, {
-      subtitle: !this.consumption.enabled ? getName(`equipment:${this.equipmentType}`) : parts.subtitle,
+      subtitle: this.consumption.enabled
+        ? parts.subtitle
+        : this.equipmentType && getName(`equipment:${this.equipmentType}`),
       text: dotJoin([
         ...this._attunableWrappers,
         ...this._priceWrappers,
@@ -146,8 +148,8 @@ export default class EquipmentSystem
   /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), {
-      [`equipment.${this.equipmentType}`]: 1,
-      "equipment.type": getName(`equipment:${this.equipmentType}`),
+      ...(this.equipmentType
+        && { [`equipment.${this.equipmentType}`]: 1, "equipment.type": getName(`equipment:${this.equipmentType}`) }),
     });
   }
 }

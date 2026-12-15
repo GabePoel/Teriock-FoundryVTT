@@ -57,7 +57,9 @@ export default class EquipmentExecution extends mixClasses(ArmamentExecution, Am
         icon: this.source.system.metadata.icon,
         img: game.teriock.identifiers.getImg(`equipment:${this.source.system.equipmentType}`)
           ?? TERIOCK.DISPLAY.thumbnails.manifest.document.equipment,
-        name: getName(`equipment:${this.source.system.equipmentType}`),
+        name: this.source.system.equipmentType
+          ? getName(`equipment:${this.source.system.equipmentType}`)
+          : _loc("TYPES.Item.equipment"),
       };
     }
     return super._buildSourcePanel();

@@ -23,6 +23,7 @@ export default function AbilityOverviewPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         endCondition: new fields.HTMLField(),
+        heightenable: new fields.BooleanField(),
         heightened: new fields.HTMLField(),
         overview: new fields.SchemaField({
           base: new fields.HTMLField(),
@@ -32,6 +33,12 @@ export default function AbilityOverviewPart(Base) {
         requirements: new fields.HTMLField(),
         trigger: new fields.HTMLField(),
       });
+    }
+
+    /** @inheritDoc */
+    prepareDerivedData() {
+      super.prepareDerivedData();
+      if (this.heightened) { this.heightenable = true; }
     }
   }
 

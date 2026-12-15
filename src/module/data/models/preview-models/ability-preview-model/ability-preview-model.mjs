@@ -28,7 +28,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
       expansion: choiceSetField(TERIOCK.CONFIG.ability.expansion, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label",
       }),
-      heightened: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.heightened.label" }),
+      heightenable: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.heightenable.label" }),
       interaction: choiceSetField(TERIOCK.CONFIG.ability.interaction, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.interaction.label",
       }),
@@ -95,7 +95,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
       "filters.rotator",
       "filters.sustained",
       "filters.invoked",
-      "filters.heightened",
+      "filters.heightenable",
       ...this._formPathsTernaryCosts,
     ];
   }
@@ -121,7 +121,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
     for (const document of super.filterDocuments(documents)) {
       if (
         this._checkTernaryFilter(this.filters.basic, document.system.basic)
-        && this._checkTernaryFilter(this.filters.heightened, document.system.heightened)
+        && this._checkTernaryFilter(this.filters.heightenable, document.system.heightenable)
         && this._checkTernaryFilter(this.filters.invoked, document.system.invoked)
         && this._checkTernaryFilter(this.filters.ritual, document.system.ritual)
         && this._checkTernaryFilter(this.filters.rotator, document.system.rotator)

@@ -119,6 +119,14 @@ export default function AttackExecutionMixin(Base) {
       return docs;
     }
 
+    /**
+     * Deterministic bonuses that don't stack.
+     * @returns {Teriock.System.FormulaString[]}
+     */
+    get _exclusiveBonuses() {
+      return this.isAttack && this.sb ? ["@sb"] : [];
+    }
+
     /** @inheritDoc */
     get _formPaths() {
       return [
@@ -161,8 +169,10 @@ export default function AttackExecutionMixin(Base) {
 
     /** @inheritDoc */
     get defaultFormula() {
-      if (!this.isAttack) { return super.defaultFormula; }
-      return FormulaField.sum(super.defaultFormula, "@ap", this.piercing.av0 ? "@av0" : "", this.sb ? "@sb" : "");
+      const bonuses = this._exclusiveBonuses;
+      const bonus = bonuses.length > 1 ? `max(${bonuses.join(", ")})` : (bonuses[0] ?? "");
+      if (!this.isAttack) { return FormulaField.add(super.defaultFormula, bonus); }
+      return FormulaField.sum(super.defaultFormula, "@ap", this.piercing.av0 ? "@av0" : "", bonus);
     }
 
     /** @inheritDoc */

@@ -144,6 +144,12 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   }
 
   /** @inheritDoc */
+  get _exclusiveBonuses() {
+    const bonuses = super._exclusiveBonuses;
+    return this.competenceImprovesFormula && this.canHeighten ? [...bonuses, "@h"] : bonuses;
+  }
+
+  /** @inheritDoc */
   get _postAttackFormPaths() {
     const paths = super._postAttackFormPaths;
     if (this.isContact && this.armament?.system.consumption?.enabled) { paths.push("consumeEquipment"); }
@@ -160,9 +166,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
 
   /** @returns {boolean} */
   get canHeighten() {
-    const override = this._orderedAutomations.findLast(a => typeof a.heightenable === "boolean");
-    const heightenable = override ? override.heightenable : Boolean(this.source.system.heightened);
-    return this.competence.proficient && heightenable && !this.noHeighten && ((this.actor?.system.scaling.p ?? 0) > 0);
+    return this.competence.proficient && this.source.system.heightenable && !this.noHeighten && ((this.actor?.system.scaling.p ?? 0) > 0);
   }
 
   /** @inheritDoc */
@@ -176,8 +180,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
     const override = automations.findLast(a => FormulaField.exists(a.rollFormula));
     if (override) { return override.rollFormula; }
     const bonuses = automations.map(a => a.rollBonus).filter(b => FormulaField.exists(b));
-    const heighten = this.competenceImprovesFormula && this.canHeighten ? "@h" : "";
-    return FormulaField.sum(super.defaultFormula, heighten, ...bonuses);
+    return FormulaField.sum(super.defaultFormula, ...bonuses);
   }
 
   /** @inheritDoc */

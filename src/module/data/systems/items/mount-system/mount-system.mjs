@@ -80,7 +80,11 @@ export default class MountSystem
       {
         icon: TERIOCK.DISPLAY.icons.manifest.armament.load,
         label: _loc("TERIOCK.SYSTEMS.Mount.PANELS.load"),
-        wrappers: [...this._attunableWrappers, ...this._priceWrappers, getName(`mount:${this.mountType}`)],
+        wrappers: [
+          ...this._attunableWrappers,
+          ...this._priceWrappers,
+          this.mountType && getName(`mount:${this.mountType}`),
+        ],
       },
       this._taxonomyBar,
       this._metaphysicsBar,
@@ -105,7 +109,7 @@ export default class MountSystem
   get embedParts() {
     const parts = super.embedParts;
     return Object.assign(parts, {
-      subtitle: getName(`mount:${this.mountType}`),
+      subtitle: this.mountType && getName(`mount:${this.mountType}`),
       text: dotJoin([...this._attunableWrappers, ...this._priceWrappers, parts.text]),
     });
   }
@@ -143,8 +147,7 @@ export default class MountSystem
   /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), {
-      [`mount.${this.mountType}`]: 1,
-      "mount.type": getName(`mount:${this.mountType}`),
+      ...(this.mountType && { [`mount.${this.mountType}`]: 1, "mount.type": getName(`mount:${this.mountType}`) }),
       mounted: Number(this.mounted),
     });
   }
