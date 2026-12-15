@@ -21,6 +21,16 @@ export default class TeriockCompendiumDirectory extends CompendiumDirectory {
   }
 
   /** @inheritDoc */
+  _matchSearchDocuments(query, documents) {
+    super._matchSearchDocuments(query, documents);
+    if (game.settings.get("teriock", "developerMode")) { return; }
+    // Developer packs shouldn't have results show up unless in developer mode.
+    for (const entry of documents) {
+      if (game.packs.get(entry.pack)?.metadata.flags?.teriock?.developer) { documents.delete(entry); }
+    }
+  }
+
+  /** @inheritDoc */
   async _onCreateEntry(event, target) {
     await super._onCreateEntry(event, target);
     // Force newly created compendiums to have the correct application class.
