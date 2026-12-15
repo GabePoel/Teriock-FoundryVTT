@@ -124,7 +124,8 @@ const DOCUMENT_TYPES = {
 // ================
 
 const PUBLIC = { ASSISTANT: "OWNER", PLAYER: "OBSERVER", TRUSTED: "OBSERVER" };
-const SECRET = { ASSISTANT: "OWNER", PLAYER: "NONE", TRUSTED: "NONE" };
+const LIMITED = { ASSISTANT: "OWNER", PLAYER: "LIMITED", TRUSTED: "OBSERVER" };
+const GM = { ASSISTANT: "OWNER", PLAYER: "NONE", TRUSTED: "NONE" };
 
 /** These are grouped by document because I find it convenient. */
 const PACKS = {
@@ -143,6 +144,7 @@ const PACKS = {
       banner: display.thumbnails.manifest.ability.necromancyMagicLore,
       flags: { teriock: { icon: display.icons.manifest.packs.templateEffects } },
       folder: FOLDERS.systemContent,
+      ownership: LIMITED,
     },
   },
   Actor: {
@@ -150,6 +152,7 @@ const PACKS = {
       banner: display.thumbnails.manifest.creature.smallAirElemental,
       flags: { teriock: { icon: display.icons.manifest.document.creature } },
       folder: FOLDERS.premadeContent,
+      ownership: LIMITED,
     },
   },
   Cards: {
@@ -157,6 +160,7 @@ const PACKS = {
       banner: display.thumbnails.manifest.core.deathBag,
       flags: { teriock: { icon: display.icons.manifest.execution.deathBag } },
       folder: FOLDERS.coreUtilities,
+      ownership: GM,
     },
   },
   Item: {
@@ -184,11 +188,13 @@ const PACKS = {
       banner: display.thumbnails.manifest.equipment.wheel,
       flags: { teriock: { icon: display.icons.manifest.packs.essentials } },
       folder: FOLDERS.systemContent,
+      ownership: LIMITED,
     },
     magicItems: {
       banner: display.thumbnails.manifest.consumable.illusionVial,
       flags: { teriock: { icon: display.icons.manifest.packs.magicItems } },
       folder: FOLDERS.premadeContent,
+      ownership: LIMITED,
     },
     powers: {
       banner: display.thumbnails.manifest.ability.cureIllness,
@@ -213,13 +219,13 @@ const PACKS = {
       banner: display.thumbnails.manifest.ability.constructMind,
       flags: { teriock: { developer: true, icon: display.icons.manifest.ui.developer } },
       folder: FOLDERS.coreUtilities,
-      ownership: SECRET,
+      ownership: GM,
     },
     maintenance: {
       banner: display.thumbnails.manifest.property.involved,
       flags: { teriock: { icon: display.icons.manifest.packs.maintenance } },
       folder: FOLDERS.coreUtilities,
-      ownership: SECRET,
+      ownership: GM,
     },
     player: {
       banner: display.thumbnails.manifest.ability.distortionField,
@@ -239,7 +245,7 @@ const PACKS = {
       banner: display.thumbnails.manifest.equipment.map,
       flags: { teriock: { icon: display.icons.manifest.tradecraft.cartographer } },
       folder: FOLDERS.premadeContent,
-      ownership: SECRET,
+      ownership: GM,
     },
   },
 };

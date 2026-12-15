@@ -10,6 +10,7 @@ export default class ScarSystem extends SimpleItemSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.scar,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.scar,
+    importable: true,
     initialKind: "flaw",
     type: "scar",
   });

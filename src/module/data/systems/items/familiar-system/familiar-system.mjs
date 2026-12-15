@@ -16,6 +16,7 @@ export default class FamiliarSystem extends ContractItemSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.familiar,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.familiar,
+    importable: true,
     type: "familiar",
   });
 

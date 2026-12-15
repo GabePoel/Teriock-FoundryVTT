@@ -21,6 +21,7 @@ export default class SorcerySystem
     childTypes: ["ability"],
     icon: TERIOCK.DISPLAY.icons.manifest.document.sorcery,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.sorcery,
+    importable: true,
     initialCompetence: 1,
     initialKind: "special",
     tags: { simple: true },
