@@ -147,16 +147,15 @@ pages:
         @Pack[teriock.abilities]{abilities} this is the "execution" time. This is always paired with the type of
         @Identifier[core:maneuvers]{maneuver} the @Pack[teriock.abilities]{ability} operates under.</p><p>Make sure to
         read the @Identifier[core:maneuvers]{maneuvers} page for complete
-        information.</p><h2>Duration</h2><p>@Embed[core:duration description inline]</p><h2>Power
-        Sources</h2><p>@Embed[core:power-sources description inline]</p><h2>Effect Types</h2><p>Some
-        @Pack[teriock.abilities]{abilities} are considered "effects" of various types. <b>@Wiki[Category:Effects]{Effect
-        types}</b> don't <i>generally</i> influence the way @Pack[teriock.abilities]{abilities} mechanically operate.
-        However, many @Pack[teriock.abilities]{abilities} interact with different @Wiki[Category:Effects]{effect types}
-        in various ways.</p><h2>Heightening</h2><p>@Embed[core:heightening description
+        information.</p><h2>Duration</h2><p>@Embed[core:duration description inline]</p><h2>Tags</h2><p>Like other
+        @Identifier[core:effects]{effects}, @Pack[teriock.abilities]{abilities} can have various
+        @Identifier[core:tags]{tags} that describe them. Tags do not typically have mechanical meaning of their own but
+        instead are used in considering interplay with other
+        @Identifier[core:effects]{effects}.</p><h2>Heightening</h2><p>@Embed[core:heightening description
         inline]</p><h2>Costs</h2><p>@Embed[core:costs description
         inline]</p><h3>Components</h3><p>@Embed[core:components description
-        inline]</p><h2>Expansions</h2><p>@Embed[core:expansions description inline]</p><h2>Standard
-        Abilities</h2><p>@Embed[core:standard-abilities description inline]</p>
+        inline]</p><h2>Expansions</h2><p>@Embed[core:expansions description
+        inline]</p><h2>Spells</h2><p>@Embed[keyword:spell description inline]</p>
     type: rule
   - _id: armorClass000000
     _key: "!journal.pages!core000000000000.armorClass000000"
@@ -414,11 +413,13 @@ pages:
         <b>round</b> of combat is considered to take 5 seconds.</p><h3>Initiative</h3><p>At the start of combat, every
         participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov.score + @p]]{1d20 + MOV + P}). This determines the
         combatants' turn order, with the higher rollers acting first. If another creature joins the combat partway
-        through, they roll initiative as well and can act at times in accordance with their roll.</p><h3>Surprise
-        Rounds</h3><p>Sometimes abilities or other circumstances will allow some combatants to get the upper hand on
-        their foes by surprising them at the start of combat. When this happens, everyone still rolls for initiative,
-        but the creatures that benefit from the <b>surprise round</b> are the only ones that get to act. Everyone else
-        has their turns skipped.</p><h2>Turns</h2><p>On a creature's <b>turn</b>, they may make up to
+        through, they roll initiative as well and can act at times in accordance with their roll.</p><p>In the event of
+        a ties, the creature with the highest @Identifier[core:movement]{MOV} goes first. If ties still remain, player
+        characters go first. The @Identifier[core:game-master]{GM} can decide further tie breakers as they
+        wish.</p><h3>Surprise Rounds</h3><p>Sometimes abilities or other circumstances will allow some combatants to get
+        the upper hand on their foes by surprising them at the start of combat. When this happens, everyone still rolls
+        for initiative, but the creatures that benefit from the <b>surprise round</b> are the only ones that get to act.
+        Everyone else has their turns skipped.</p><h2>Turns</h2><p>On a creature's <b>turn</b>, they may make up to
         <i>three</i><b>actions</b>. @Identifier[ability:move]{Moving}, @Identifier[interaction:attack]{attacking}, and
         so on typically use some number of these actions. Creatures also have one <b>reaction</b> that can, in
         principle, be use at any time within a round. They regain their reaction at the start of their turn. Creatures
@@ -566,11 +567,11 @@ pages:
       slug: death-bag
     text:
       content: >-
-        <p>You pull from the <b>death bag</b> whenever you are @Identifier[keyword:revive]{revived} from
+        <p>You pull from the <b>death bag</b> whenever you are @Identifier[effect:revival]{revived} from
         @Identifier[condition:dead]{death}. This is a bag that has 20 white stones, 10 red stones, and 3 black stones in
         it. How many stones you pull depends on how many times you've @Identifier[condition:dead]{died} since your last
         @Identifier[core:long-rest]{long rest}. The first time you @Identifier[condition:dead]{die} and are
-        @Identifier[keyword:revive]{revived}, you pull 10 stones. Each additional @Identifier[condition:dead]{death},
+        @Identifier[effect:revival]{revived}, you pull 10 stones. Each additional @Identifier[condition:dead]{death},
         you pull 1 additional stone up to a maximum of 30. You then experience consequences depending on the number of
         black stones you've pulled.</p><h2>Forgotten Death</h2><p>If you pull at least 1 black stone, you forget the
         immediate circumstances of your @Identifier[condition:dead]{death} and have a shaky recollection of the 24 hours
@@ -583,7 +584,7 @@ pages:
         If you have multiple deaths with at least 1 black stone pulled and overlapping forgotten time frames, you can
         still only attempt this once.</p><h2>Death Scars</h2><p>@Embed[core:death-scars description
         inline]</p><h2>Permanent Death</h2><p>@Embed[core:permanent-death description inline]</p><h2>When to
-        Pull</h2><p>You pull from the death bag immediately upon being @Identifier[keyword:revive]{revived}. However,
+        Pull</h2><p>You pull from the death bag immediately upon being @Identifier[effect:revival]{revived}. However,
         the full extent of what happens doesn't manifest right away. The consequences from pulling 1 stone applies
         immediately. But death scars, the effects of divine intervention, and permanent death often take a little time
         to appear. If the @Identifier[core:game-master]{GM} has aspects they know immediately, they might tell you
@@ -612,10 +613,11 @@ pages:
       content: >-
         <p>@Pack[teriock.abilities]{Abilities} may be listed as @Identifier[package:strike]{strikes},
         @Identifier[package:touch]{touches}, @Identifier[package:ball]{balls}, or @Identifier[package:ray]{rays}. These
-        represent certain common combinations of @Wiki[Category:Deliveries]{deliveries},
-        @Wiki[Category:Interactions]{interactions}, and other @Identifier[interaction:attack]{attack} modifications
-        primitives. What exactly these mean is listed in parentheses in the "delivery" section of relevant
-        @Pack[teriock.abilities]{abilities}.</p>
+        represent certain common combinations of
+        @UUID[Compendium.teriock.rules.JournalEntry.delivery00000000]{deliveries},
+        @UUID[Compendium.teriock.rules.JournalEntry.interaction00000]{interactions}, and other
+        @Identifier[interaction:attack]{attack} modifications primitives. What exactly these mean is listed in
+        parentheses in the "delivery" section of relevant @Pack[teriock.abilities]{abilities}.</p>
     type: rule
   - _id: deathScars000000
     _key: "!journal.pages!core000000000000.deathScars000000"
@@ -656,9 +658,13 @@ pages:
     text:
       content: >-
         <p>A creature can hold it's breath for 30 seconds plus a length of time determined by it's available
-        @Identifier[core:hit-points-and-mana-points]{hit dice}. For each [[/roll d10]]{d10}, they can hold their breath
-        for an additional 30 seconds. For each [[/roll d12]]{d12}, they can hold their breath for an additional 1
-        minute.</p>
+        @Identifier[core:hit-points-and-mana-points]{hit dice}. The amount of extra time they can hold their breath for
+        is equal to the maximum roll of that die times 2.5
+        seconds.</p><table><tbody><tr><th>@Identifier[core:hit-points-and-mana-points]{Hit Die}</th><th>Extra Time
+        </th></tr><tr><td>[[/roll 1d2]]{1d2}</td><td>5 Seconds </td></tr><tr><td>[[/roll 1d4]]{1d4}</td><td>10 Seconds
+        </td></tr><tr><td>[[/roll 1d6]]{1d6}</td><td>15 seconds </td></tr><tr><td>[[/roll 1d8]]{1d8}</td><td>20 Seconds
+        </td></tr><tr><td>[[/roll 1d10]]{1d10}</td><td>25 Seconds </td></tr><tr><td>[[/roll 1d12]]{1d12}</td><td>30
+        Seconds </td></tr><tr><td>[[/roll 1d20]]{1d20}</td><td>50 Seconds </td></tr></tbody></table>
     type: rule
   - _id: domains000000000
     _key: "!journal.pages!core000000000000.domains000000000"
@@ -674,7 +680,8 @@ pages:
     text:
       content: >-
         <p>Deities are categorized into different <b>domains</b> depending on their areas of influence, the powers they
-        grant to their followers, and what they represent.</p><h2>Domain Benefits</h2><p>Several
+        grant to their followers, and what they represent. Sometimes @Identifier[core:effects]{effects} may have domains
+        listed as @Identifier[core:tags]{tags}.</p><h2>Domain Benefits</h2><p>Several
         @Identifier[source:divine]{divinely powered abilities} such as @Identifier[ability:might-strike]{Might Strike},
         @Identifier[ability:righteous-aura]{Righteous Aura}, and @Identifier[ability:zone-of-divinity]{Zone of Divinity}
         have different effects depending on the domain of the deity that granted
@@ -689,7 +696,7 @@ pages:
     _key: "!journal.pages!core000000000000.effects000000000"
     category: 6jXziMgNy9vbnbml
     name: Effects
-    sort: 32000
+    sort: 33000
     system:
       img: icons/sundries/documents/document-official-capital.webp
       reference:
@@ -699,12 +706,13 @@ pages:
     text:
       content: >-
         <p>An <b>effect</b> is a catch-all term for "something that does something". There are various
-        @Wiki[Category:Effects]{types of effects} which should essentially be treated as "tags" attached to effects. The
-        @Wiki[Category:Effects]{effect types} are not governed by additional rules in-and-of themselves except that
-        there are many aspects of the game which interact with certain @Wiki[Category:Effects]{effect types}. However
-        some @Wiki[Category:Effects]{types of effects}, such as @Wiki[Category:Transformation effects]{transformation
-        effects} or @Wiki[Category:Resistance effects]{resistance effects}, typically share common
-        @UUID[Compendium.teriock.rules.JournalEntry.keyword000000000]{keywords} or other rules text.</p>
+        @Identifier[core:effects]{types of effects} which should essentially be treated as "tags" attached to effects.
+        The @Identifier[core:effects]{effect types} are not governed by additional rules in-and-of themselves except
+        that there are many aspects of the game which interact with certain @Identifier[core:effects]{effect types}.
+        However some @Identifier[core:effects]{types of effects}, such as
+        @Identifier[effect:transformation]{transformation effects} or @Identifier[effect:resistance]{resistance
+        effects}, typically share common @UUID[Compendium.teriock.rules.JournalEntry.keyword000000000]{keywords} or
+        other rules text.</p><h2>Tags</h2><p>@Embed[core:tags description inline]</p>
     type: rule
   - _id: duration00000000
     _key: "!journal.pages!core000000000000.duration00000000"
@@ -818,7 +826,7 @@ pages:
     _key: "!journal.pages!core000000000000.fizzles000000000"
     category: r4tTcH7lBCwTvDHQ
     name: Fizzles
-    sort: 38000
+    sort: 41000
     system:
       img: systems/teriock/src/assets/thumbnails/core/fizzles.webp
       reference:
@@ -832,7 +840,7 @@ pages:
     _key: "!journal.pages!core000000000000.expansions000000"
     category: r4tTcH7lBCwTvDHQ
     name: Expansions
-    sort: 36000
+    sort: 38000
     system:
       img: systems/teriock/src/assets/thumbnails/core/expansions.webp
       reference:
@@ -853,7 +861,7 @@ pages:
     _key: "!journal.pages!core000000000000.elderSorcery0000"
     category: fuPAeDUsrOJ6PNiD
     name: Elder Sorcery
-    sort: 33000
+    sort: 34000
     system:
       img: systems/teriock/src/assets/thumbnails/core/elder-sorcery.webp
       reference:
@@ -1058,7 +1066,7 @@ pages:
   - _id: gameMaster000000
     _key: "!journal.pages!core000000000000.gameMaster000000"
     name: Game Master
-    sort: 40000
+    sort: 43000
     system:
       img: systems/teriock/src/assets/thumbnails/core/game-master.webp
       reference:
@@ -1075,7 +1083,7 @@ pages:
     _key: "!journal.pages!core000000000000.healing000000000"
     category: 6jXziMgNy9vbnbml
     name: Healing
-    sort: 41000
+    sort: 44000
     system:
       img: systems/teriock/src/assets/thumbnails/core/healing.webp
       reference:
@@ -1100,7 +1108,7 @@ pages:
     _key: "!journal.pages!core000000000000.heightening00000"
     category: r4tTcH7lBCwTvDHQ
     name: Heightening
-    sort: 42000
+    sort: 45000
     system:
       img: systems/teriock/src/assets/thumbnails/core/heightening.webp
       reference:
@@ -1123,7 +1131,7 @@ pages:
     _key: "!journal.pages!core000000000000.initiative000000"
     category: 1dKVnGSJSxr3TFic
     name: Initiative
-    sort: 46000
+    sort: 49000
     system:
       img: systems/teriock/src/assets/thumbnails/core/initiative.webp
       reference:
@@ -1135,13 +1143,15 @@ pages:
         <p>At the start of combat, every participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov.score + @p]]{1d20
         + MOV + P}). This determines the combatants' turn order, with the higher rollers acting first. If another
         creature joins the combat partway through, they roll initiative as well and can act at times in accordance with
-        their roll.</p>
+        their roll.</p><p>In the event of a ties, the creature with the highest @Identifier[core:movement]{MOV} goes
+        first. If ties still remain, player characters go first. The @Identifier[core:game-master]{GM} can decide
+        further tie breakers as they wish.</p>
     type: rule
   - _id: hitPointsAndMana
     _key: "!journal.pages!core000000000000.hitPointsAndMana"
     category: 1Smzp041j8EyzgSp
     name: Hit Points and Mana Points
-    sort: 43000
+    sort: 46000
     system:
       img: systems/teriock/src/assets/thumbnails/core/hit-points-and-mana-points.webp
       reference:
@@ -1278,7 +1288,7 @@ pages:
     _key: "!journal.pages!core000000000000.interactions0000"
     category: r4tTcH7lBCwTvDHQ
     name: Interactions
-    sort: 47000
+    sort: 50000
     system:
       img: systems/teriock/src/assets/thumbnails/core/interactions.webp
       reference:
@@ -1313,7 +1323,7 @@ pages:
     _key: "!journal.pages!core000000000000.levelingUp000000"
     category: 1Smzp041j8EyzgSp
     name: Leveling Up
-    sort: 48000
+    sort: 51000
     system:
       img: systems/teriock/src/assets/thumbnails/core/leveling-up.webp
       reference:
@@ -1511,7 +1521,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Material Components
-    sort: 51000
+    sort: 54000
     system:
       img: systems/teriock/src/assets/thumbnails/core/material-components.webp
       reference:
@@ -1529,7 +1539,7 @@ pages:
     _key: "!journal.pages!core000000000000.maneuvers0000000"
     category: r4tTcH7lBCwTvDHQ
     name: Maneuvers
-    sort: 50000
+    sort: 53000
     system:
       img: systems/teriock/src/assets/thumbnails/core/maneuvers.webp
       reference:
@@ -1550,7 +1560,7 @@ pages:
     _key: "!journal.pages!core000000000000.minions000000000"
     category: 1dKVnGSJSxr3TFic
     name: Minions
-    sort: 52000
+    sort: 55000
     system:
       img: systems/teriock/src/assets/thumbnails/core/minions.webp
       reference:
@@ -1561,9 +1571,9 @@ pages:
       content: >-
         <p>A <b>minion</b> is a creature that act at the direction of some other one, which is referred to as its
         <b>commander</b>. This is purely a mechanical distinction and does not necessarily imply any sort of
-        "@Wiki[Category:Control effects]{control}". Minions share their turn with their commander and take no actions
-        unless directed to do so (such as with @Identifier[ability:basic-command]{Basic Command}). The start and end of
-        a minion's turn is considered to happen simultaneously with their commander's.</p>
+        "@Identifier[effect:control]{control}". Minions share their turn with their commander and take no actions unless
+        directed to do so (such as with @Identifier[ability:basic-command]{Basic Command}). The start and end of a
+        minion's turn is considered to happen simultaneously with their commander's.</p>
     type: rule
   - _id: longRest00000000
     _key: "!journal.pages!core000000000000.longRest00000000"
@@ -1571,7 +1581,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Long Rest
-    sort: 49000
+    sort: 52000
     system:
       img: systems/teriock/src/assets/thumbnails/core/long-rest.webp
       reference:
@@ -1596,7 +1606,7 @@ pages:
     _key: "!journal.pages!core000000000000.multipleAttacks0"
     category: 1dKVnGSJSxr3TFic
     name: Multiple Attacks
-    sort: 56000
+    sort: 59000
     system:
       img: systems/teriock/src/assets/thumbnails/core/multiple-attacks.webp
       reference:
@@ -1621,7 +1631,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Movement Speed
-    sort: 54000
+    sort: 57000
     system:
       img: systems/teriock/src/assets/thumbnails/core/movement-speed.webp
       reference:
@@ -1776,7 +1786,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Permanent Death
-    sort: 58000
+    sort: 61000
     system:
       img: systems/teriock/src/assets/thumbnails/core/permanent-death.webp
       reference:
@@ -1807,7 +1817,7 @@ pages:
     _key: "!journal.pages!core000000000000.powerSources0000"
     category: r4tTcH7lBCwTvDHQ
     name: Power Sources
-    sort: 59000
+    sort: 62000
     system:
       img: icons/sundries/documents/document-official-capital.webp
       reference:
@@ -1816,9 +1826,8 @@ pages:
       slug: power-sources
     text:
       content: >-
-        <p>All @Pack[teriock.abilities]{abilities} and many other @Wiki[Category:Effects]{effects} are
-        <b>@Wiki[Category:Effects by power source]{powered}</b> through
-        @UUID[Compendium.teriock.rules.JournalEntry.source0000000000]{some means}. For many
+        <p>All @Pack[teriock.abilities]{abilities} and many other @Identifier[core:effects]{effects} are
+        <b>@Identifier[core:power-sources]{powered}</b> through @Identifier[core:power-sources]{some means}. For many
         @Pack[teriock.abilities]{abilities}, the <b>power source</b> is simply "@Identifier[source:martial]{martial}",
         which means they stem from the physical capabilities of the user. Other abilities could be
         "@Identifier[source:magical]{magical}", "@Identifier[source:spiritual]{spiritual}", or powered through other
@@ -1847,10 +1856,11 @@ pages:
         their presence tier. Using something that requires presence takes @Identifier[ability:attune]{Attunement}.
         @Identifier[ability:deattune]{Deattunement} is required to free up presence for another purpose. Whenever
         <b>PRES</b> is written, it refers to a character's <i>total</i> presence tier. <b>UNP</b> is a character's
-        <i>unused</i> presence.</p><aside class="notification info theme-dark"><p>This is just a generalization of item
-        tiers from Roekron. Any item with an item tier (even one where the tier isn't listed) is one that requires
-        presence.</p></aside><p>When a creature @Identifier[condition:dead]{dies} and is
-        @Identifier[keyword:revive]{revived}, they release control over anything that is no longer on their person,
+        <i>unused</i> presence.</p><aside class="notification fanwar theme-dark"><p><b><a target="_blank" rel="nofollow
+        noreferrer noopener" class="external text" href="https://fanwar.com">FanWar</a> Connection:</b> This is just a
+        generalization of item tiers from Roekron. Any item with an item tier (even one where the tier isn't listed) is
+        one that requires presence.</p></aside><p>When a creature @Identifier[condition:dead]{dies} and is
+        @Identifier[effect:revival]{revived}, they release control over anything that is no longer on their person,
         freeing up the corresponding presence in the process. This includes @Pack[teriock.equipment]{equipment} that is
         no longer equipped, mounts that no longer with them, and so on.</p><p>The levels at which characters gain
         presence are shown highlighted in the table below.</p><table><caption>Bonuses By Level
@@ -2011,7 +2021,7 @@ pages:
     _key: "!journal.pages!core000000000000.resting000000000"
     category: 6jXziMgNy9vbnbml
     name: Resting
-    sort: 63000
+    sort: 67000
     system:
       img: systems/teriock/src/assets/thumbnails/core/resting.webp
       reference:
@@ -2045,7 +2055,7 @@ pages:
     _key: "!journal.pages!core000000000000.properties000000"
     category: 8s2pFnT8H0cMEP6P
     name: Properties
-    sort: 61000
+    sort: 64000
     system:
       img: systems/teriock/src/assets/thumbnails/core/properties.webp
       reference:
@@ -2054,8 +2064,8 @@ pages:
       slug: properties
     text:
       content: >-
-        <p>An @Pack[teriock.equipment]{armament's} <b>properties</b> define additional @Wiki[Category:Effects]{effects}
-        and rules that govern how it is used.</p>
+        <p>An @Pack[teriock.equipment]{armament's} <b>properties</b> define additional
+        @Identifier[core:effects]{effects} and rules that govern how it is used.</p>
     type: rule
   - _id: range00000000000
     _key: "!journal.pages!core000000000000.range00000000000"
@@ -2064,7 +2074,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Range
-    sort: 62000
+    sort: 65000
     system:
       img: icons/skills/ranged/arrow-flying-white-blue.webp
       reference:
@@ -2104,7 +2114,7 @@ pages:
     _key: "!journal.pages!core000000000000.rounds0000000000"
     category: 1dKVnGSJSxr3TFic
     name: Rounds
-    sort: 65000
+    sort: 69000
     system:
       img: systems/teriock/src/assets/thumbnails/core/rounds.webp
       reference:
@@ -2117,16 +2127,18 @@ pages:
         every participant rolls for <b>initiative</b> ([[/roll 1d20 + @mov.score + @p]]{1d20 + MOV + P}). This
         determines the combatants' turn order, with the higher rollers acting first. If another creature joins the
         combat partway through, they roll initiative as well and can act at times in accordance with their
-        roll.</p><h2>Surprise Rounds</h2><p>Sometimes abilities or other circumstances will allow some combatants to get
-        the upper hand on their foes by surprising them at the start of combat. When this happens, everyone still rolls
-        for initiative, but the creatures that benefit from the <b>surprise round</b> are the only ones that get to act.
-        Everyone else has their turns skipped.</p>
+        roll.</p><p>In the event of a ties, the creature with the highest @Identifier[core:movement]{MOV} goes first. If
+        ties still remain, player characters go first. The @Identifier[core:game-master]{GM} can decide further tie
+        breakers as they wish.</p><h2>Surprise Rounds</h2><p>Sometimes abilities or other circumstances will allow some
+        combatants to get the upper hand on their foes by surprising them at the start of combat. When this happens,
+        everyone still rolls for initiative, but the creatures that benefit from the <b>surprise round</b> are the only
+        ones that get to act. Everyone else has their turns skipped.</p>
     type: rule
   - _id: revitalizing0000
     _key: "!journal.pages!core000000000000.revitalizing0000"
     category: 6jXziMgNy9vbnbml
     name: Revitalizing
-    sort: 64000
+    sort: 68000
     system:
       img: systems/teriock/src/assets/thumbnails/core/revitalizing.webp
       reference:
@@ -2146,7 +2158,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Shatter Cost
-    sort: 66000
+    sort: 70000
     system:
       img: systems/teriock/src/assets/thumbnails/core/shatter-cost.webp
       reference:
@@ -2207,7 +2219,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Short Rest
-    sort: 67000
+    sort: 71000
     system:
       img: systems/teriock/src/assets/thumbnails/core/short-rest.webp
       reference:
@@ -2227,7 +2239,7 @@ pages:
     _key: "!journal.pages!core000000000000.size000000000000"
     category: 1Smzp041j8EyzgSp
     name: Size
-    sort: 68000
+    sort: 72000
     system:
       img: systems/teriock/src/assets/thumbnails/core/size.webp
       reference:
@@ -2278,7 +2290,7 @@ pages:
     _key: "!journal.pages!core000000000000.standardAbilitie"
     category: r4tTcH7lBCwTvDHQ
     name: Standard Abilities
-    sort: 71000
+    sort: 75000
     system:
       img: icons/sundries/documents/document-official-capital.webp
       reference:
@@ -2307,7 +2319,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Somatic Components
-    sort: 69000
+    sort: 73000
     system:
       img: systems/teriock/src/assets/thumbnails/core/somatic-components.webp
       reference:
@@ -2327,7 +2339,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Standard and Critical Damage
-    sort: 72000
+    sort: 76000
     system:
       img: systems/teriock/src/assets/thumbnails/core/standard-and-critical-damage.webp
       reference:
@@ -2348,7 +2360,7 @@ pages:
     _key: "!journal.pages!core000000000000.surpriseRounds00"
     category: 1dKVnGSJSxr3TFic
     name: Surprise Rounds
-    sort: 74000
+    sort: 78000
     system:
       img: systems/teriock/src/assets/thumbnails/core/surprise-rounds.webp
       reference:
@@ -2471,7 +2483,7 @@ pages:
     _key: "!journal.pages!core000000000000.styleBonus000000"
     category: 1dKVnGSJSxr3TFic
     name: Style Bonus
-    sort: 73000
+    sort: 77000
     system:
       img: systems/teriock/src/assets/thumbnails/core/style-bonus.webp
       reference:
@@ -2488,7 +2500,7 @@ pages:
         other bonuses, such as those granted by @Identifier[core:proficiency-bonus]{proficiency} or
         @Identifier[keyword:armor-voiding]{AV0}.</p><table><tbody><tr><th>Style </th><th>When it grants SB </th><th>What
         gets it </th></tr><tr><td>@Identifier[style:blunt-force]{Blunt Force}
-        </td><td><p>@Identifier[interaction:attack]{Attacking} with with a @Wiki[Category:Knockout effects]{knockout
+        </td><td><p>@Identifier[interaction:attack]{Attacking} with with a @Identifier[effect:knockout]{knockout
         effect}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:charging]{Charging}
         </td><td><p>@Identifier[interaction:attack]{Attacking} with a creature you moved at least 5 feet towards this
         @Identifier[core:turns]{turn}.</p></td><td><p><br></p></td></tr><tr><td>@Identifier[style:gladiator]{Gladiator}
@@ -2540,7 +2552,7 @@ pages:
     _key: "!journal.pages!core000000000000.targets000000000"
     category: r4tTcH7lBCwTvDHQ
     name: Targets
-    sort: 76000
+    sort: 81000
     system:
       img: systems/teriock/src/assets/thumbnails/core/targets.webp
       reference:
@@ -2563,7 +2575,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Tradecraft Fluencies
-    sort: 77000
+    sort: 83000
     system:
       img: systems/teriock/src/assets/thumbnails/core/tradecraft-fluencies.webp
       reference:
@@ -2670,7 +2682,7 @@ pages:
     _key: "!journal.pages!core000000000000.sustained0000000"
     category: r4tTcH7lBCwTvDHQ
     name: Sustained
-    sort: 75000
+    sort: 79000
     system:
       img: systems/teriock/src/assets/thumbnails/core/sustained.webp
       reference:
@@ -2838,7 +2850,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Verbal Components
-    sort: 79000
+    sort: 86000
     system:
       img: systems/teriock/src/assets/thumbnails/core/verbal-components.webp
       reference:
@@ -2854,7 +2866,7 @@ pages:
     _key: "!journal.pages!core000000000000.turns00000000000"
     category: 1dKVnGSJSxr3TFic
     name: Turns
-    sort: 78000
+    sort: 85000
     system:
       img: systems/teriock/src/assets/thumbnails/core/turns.webp
       reference:
@@ -2920,7 +2932,7 @@ pages:
     _key: "!journal.pages!core000000000000.falling000000000"
     category: 6jXziMgNy9vbnbml
     name: Falling
-    sort: 37000
+    sort: 39000
     system:
       img: systems/teriock/src/assets/thumbnails/core/falling.webp
       reference:
@@ -2945,7 +2957,7 @@ pages:
     _key: "!journal.pages!core000000000000.hold000000000000"
     category: 6jXziMgNy9vbnbml
     name: Hold
-    sort: 44000
+    sort: 47000
     system:
       img: icons/commodities/tech/clock-stopwatch-brass.webp
       reference:
@@ -2964,7 +2976,7 @@ pages:
     _key: "!journal.pages!core000000000000.executor00000000"
     category: r4tTcH7lBCwTvDHQ
     name: Executor
-    sort: 35000
+    sort: 37000
     system:
       img: systems/teriock/src/assets/thumbnails/core/executor.webp
       reference:
@@ -2999,7 +3011,8 @@ pages:
         description inline]</p><h4>Self</h4><p>@Embed[delivery:self description inline]</p><h3>Interaction</h3><p>In
         addition to a source, every @Pack[teriock.abilities]{ability} is mediated by one of four
         @Identifier[core:interactions]{interactions}. This determines what types of dice rolls, if any, need to be done
-        for an @Pack[teriock.abilities]{ability} to affect its @Identifier[core:targets]{target}. See the
+        for an @Pack[teriock.abilities]{ability} to affect its
+        @UUID[Compendium.teriock.rules.JournalEntry.target0000000000]{target}. See the
         @Identifier[core:interactions]{interactions} page for complete detail.</p><h3>Other Delivery
         Modifiers</h3><p>Some @Pack[teriock.abilities]{abilities} are <i>always</i>
         @Identifier[keyword:armor-voiding]{AV0} or @Identifier[keyword:unblockable]{UB}. When this is the case, it's
@@ -3034,7 +3047,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: Passive Attributes
-    sort: 57000
+    sort: 60000
     system:
       img: systems/teriock/src/assets/thumbnails/core/passive-attributes.webp
       reference:
@@ -3057,7 +3070,7 @@ pages:
     _key: "!journal.pages!core000000000000.price00000000000"
     category: 8s2pFnT8H0cMEP6P
     name: Price
-    sort: 60000
+    sort: 63000
     system:
       img: systems/teriock/src/assets/thumbnails/core/price.webp
       reference:
@@ -3101,7 +3114,7 @@ pages:
         all the multipliers together. But @Wiki[Category:Material power source properties]{material properties} are
         typically compatible and cannot be added to the same @Pack[teriock.equipment]{piece of
         equipment}.</p><table><tbody><tr><th>Property </th><th>Price Multiplier </th><th>Restrictions
-        </th></tr><tr><td>@Identifier[property:fragile]{Fragile} </td><td>×0.5 </td><td>Crafted
+        </th></tr><tr><td>@Identifier[property:poorly-crafted]{Poorly Crafted} </td><td>×0.5 </td><td>Crafted
         @Pack[teriock.equipment]{equipment} only. </td></tr><tr><td>@Identifier[property:magelore]{Magelore} </td><td>×2
         </td><td>Crafted @Pack[teriock.equipment]{equipment} only.
         </td></tr><tr><td>@Identifier[property:master-crafted]{Master Crafted} </td><td>×2 </td><td>Crafted
@@ -3126,7 +3139,7 @@ pages:
     _key: "!journal.pages!core000000000000.elderSorceryWord"
     category: fuPAeDUsrOJ6PNiD
     name: Elder Sorcery Words
-    sort: 34000
+    sort: 35000
     system:
       img: systems/teriock/src/assets/thumbnails/core/elder-sorcery-words.webp
       reference:
@@ -3238,7 +3251,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: MP Costs
-    sort: 55000
+    sort: 58000
     system:
       img: systems/teriock/src/assets/thumbnails/power/learned-elder-sorceries.webp
       reference:
@@ -3257,7 +3270,7 @@ pages:
       teriock:
         hiddenSubpage: true
     name: HP Costs
-    sort: 45000
+    sort: 48000
     system:
       img: systems/teriock/src/assets/thumbnails/power/learned-elder-sorceries.webp
       reference:
@@ -3276,7 +3289,7 @@ pages:
     _key: "!journal.pages!core000000000000.sounds0000000000"
     category: 6jXziMgNy9vbnbml
     name: Sounds
-    sort: 70000
+    sort: 74000
     system:
       img: systems/teriock/src/assets/thumbnails/core/sounds.webp
       reference:
@@ -3289,8 +3302,8 @@ pages:
         location that sound originates from to within an area of 5 feet. If they are within 40 feet then they know the
         general direction, but not precisely where the sound is from. A sound as quiet as a whisper has these ranges at
         5 feet and 10 feet. If it is as loud as a yell then the ranges are 50 feet and 100 feet. Most
-        @Wiki[Category:Loud effects]{loud effects} are at least as loud as a yell. The @Identifier[core:game-master]{GM}
-        may decide that these distance are different based on circumstance or if a creature uses
+        @Identifier[effect:loud]{loud effects} are at least as loud as a yell. The @Identifier[core:game-master]{GM} may
+        decide that these distance are different based on circumstance or if a creature uses
         @Identifier[ability:perceive]{Perceive}.</p>
     type: rule
   - _id: backstories00000
@@ -3329,7 +3342,7 @@ pages:
       slug: drain
     text:
       content: >-
-        <p>Some @Wiki[Category:Draining effects]{effects} deal <b>drain</b>. This is similar to
+        <p>Some @Identifier[effect:draining]{effects} deal <b>drain</b>. This is similar to
         @Identifier[core:damage]{damage} but typically reduces @Identifier[core:hit-points-and-mana-points]{MP} instead
         of @Identifier[core:hit-points-and-mana-points]{HP}. Likewise, drain can sometimes be modified through
         @Identifier[keyword:boosted]{boosting} or @Identifier[keyword:deboosted]{deboosting} and have different
@@ -3465,7 +3478,7 @@ pages:
         <p>While adventurers tend to stay fit well into their later years, everyone eventually does grow old. When a
         creature nears the end of the normal lifespan for their species they will have a harder time dealing with the
         rigors of a life spent traveling and fighting.</p><p>Once a creature has reached 80% of their species' lifespan,
-        age starts to factor their health and @Identifier[keyword:revive]{revival} chances. They gain a
+        age starts to factor their health and @Identifier[effect:revival]{revival} chances. They gain a
         @Identifier[ability:thin-soul]{Thin Soul}. At 90% of their lifespan, they gain a
         @Identifier[ability:frail-soul]{Frail Soul}. Once they reach their maximum lifespan, they automatically
         @Identifier[core:death-bag]{PD} the next time they @Identifier[condition:dead]{die}. Additionally, they
@@ -3496,7 +3509,7 @@ pages:
     _key: "!journal.pages!core000000000000.mobs000000000000"
     category: 1dKVnGSJSxr3TFic
     name: Mobs
-    sort: 53000
+    sort: 56000
     system:
       img: systems/teriock/src/assets/thumbnails/core/mobs.webp
       reference:
@@ -3693,7 +3706,7 @@ pages:
     _key: "!journal.pages!core000000000000.flowRolls0000000"
     category: 6jXziMgNy9vbnbml
     name: Flow Rolls
-    sort: 39000
+    sort: 42000
     system:
       img: icons/sundries/gaming/gaming-set-dice.webp
       reference:
@@ -3768,4 +3781,156 @@ pages:
         @Identifier[ability:flying]{hovering in the air} of your own volition.</td><td>5 feet </td></tr></tbody></table>
     title:
       level: 3
+    type: rule
+  - _id: effectTypes00000
+    _key: "!journal.pages!core000000000000.effectTypes00000"
+    flags:
+      teriock:
+        hiddenSubpage: true
+    name: Effect Types
+    sort: 32000
+    system:
+      img: systems/teriock/src/assets/thumbnails/core/effect-types.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Effect Types
+      slug: effect-types
+    text:
+      content: >-
+        <p>An @Identifier[core:effects]{effect's} <b>types</b> are simple tags that categorize it so it can be
+        interacted with by other @Identifier[core:effects]{effects}. These tend to be very high level categories that
+        @Identifier[core:effects]{effects} are sorted into.</p><h2>Effect Levels</h2><p>Some
+        @Identifier[core:effect-types]{types of effects} such as @Identifier[effect:insanity]{insanities},
+        @Identifier[effect:illusion]{illusions}, @Identifier[effect:transformation]{transformations}, or
+        @Identifier[effect:vision]{visions} have "@Wiki[Category:Effect levels]{levels}" or other @Wiki[Category:Effect
+        modifying keywords]{keywords} associated with them. These provide mechanical meaning that the effect type
+        @Identifier[core:tags]{tag} itself does not.</p>
+    type: rule
+  - _id: families00000000
+    _key: "!journal.pages!core000000000000.families00000000"
+    flags:
+      teriock:
+        hiddenSubpage: true
+    name: Families
+    sort: 40000
+    system:
+      img: systems/teriock/src/assets/thumbnails/core/families.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Families
+      slug: families
+    text:
+      content: >-
+        <p>The <b>families</b> a @Pack[teriock.creatures]{type of creature} belongs to are groups of closely related
+        @Pack[teriock.creatures]{creatures} that's more specific than those described by
+        @Identifier[core:traits]{traits}.</p>
+    type: rule
+  - _id: elements00000000
+    _key: "!journal.pages!core000000000000.elements00000000"
+    flags:
+      teriock:
+        hiddenSubpage: true
+    name: Elements
+    sort: 36000
+    system:
+      img: systems/teriock/src/assets/thumbnails/core/elements.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Elements
+      slug: elements
+    text:
+      content: >-
+        <p>An @Identifier[core:effects]{effect's} <b>elements</b> refer to which types of
+        @Identifier[source:magical]{magic} it is associated with. Just because an @Identifier[core:effects]{effect} has
+        one or more elements does not mean that it is @Identifier[effect:magical]{magical}.</p>
+    type: rule
+  - _id: regions000000000
+    _key: "!journal.pages!core000000000000.regions000000000"
+    flags:
+      teriock:
+        hiddenSubpage: true
+    name: Regions
+    sort: 66000
+    system:
+      img: icons/environment/wilderness/island.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Regions
+      slug: regions
+    text:
+      content: >-
+        <p>The <b>regions</b> listed for a @Pack[teriock.creatures]{type of creature} are those in which it is most
+        commonly found.</p>
+    type: rule
+  - _id: tags000000000000
+    _key: "!journal.pages!core000000000000.tags000000000000"
+    category: 6jXziMgNy9vbnbml
+    name: Tags
+    sort: 80000
+    system:
+      img: systems/teriock/src/assets/thumbnails/core/tags.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Tags
+      slug: tags
+    text:
+      content: >-
+        <p>Regardless of whether they're @Pack[teriock.abilities]{abilities}, @Pack[teriock.properties]{properties},
+        @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types},
+        @UUID[Compendium.teriock.rules.JournalEntry.drain00000000000]{drain types}, or something else, effects can have
+        <b>tags</b> of various types that describing them. These are essentially just labels that categorize effects and
+        typically have no inherent mechanical meaning in and of themselves. But that isn't to say that tags have no
+        meaning at all. Many effects describe certain interactions they have with other effects that have certain tags.
+        And these effects in turn have tags that could cause other interactions. The types of tags that effects may have
+        are as follows.</p><h2>Tag Inheritance</h2><p>Unless explicitly stated, an @Identifier[core:effects]{effect's}
+        tags are not automatically inherited by other @Identifier[core:effects]{effects} that first
+        @Identifier[core:effects]{effect} provides. This means, for instance, that an
+        @Identifier[effect:illusion]{illusion} can cause an @Identifier[core:effects]{effect} that is real.</p><aside
+        class="notification info theme-dark"><p>If an @Identifier[core:effects]{effect} is passively provided by another
+        @Identifier[core:effects]{effect} that in turn has some @Identifier[core:power-sources]{power source} which is
+        made unavailable, then both @Identifier[core:effects]{effects} turn off. This isn't because the child
+        @Identifier[core:effects]{effect} inherited the @Identifier[core:power-sources]{power source} from its parent
+        but rather that its parent no longer functions.</p></aside><h2>Universal Tags</h2><p>These are tags that could
+        appear on any @Identifier[core:effects]{effect}.</p><h3>Effect Types</h3><p>@Embed[core:effect-types description
+        inline]</p><h3>Elements</h3><p>@Embed[core:elements description inline]</p><h3>Power
+        Sources</h3><p>@Embed[core:power-sources description inline]</p><h3>Domains</h3><p>Some
+        @Identifier[core:effects]{effects} (particularly @Identifier[source:divine]{divine} ones) may also list certain
+        @Identifier[core:domains]{domains} they're associated with as tags.</p><h2>Creature Tags</h2><p>These tags
+        typically appear only on @Pack[teriock.creatures]{creatures}.</p><h3>Traits</h3><p>@Embed[core:traits
+        description inline]</p><h3>Families</h3><p>@Embed[core:families description
+        inline]</p><h3>Regions</h3><p>@Embed[core:regions description inline]</p><h2>Other Tags</h2><p>These are tags
+        which are not often added to @Identifier[core:effects]{effects} explicitly but that they may still interact
+        with.</p><h3>Terrains</h3><p>@Embed[core:terrains description inline]</p>
+    type: rule
+  - _id: terrains00000000
+    _key: "!journal.pages!core000000000000.terrains00000000"
+    flags:
+      teriock:
+        hiddenSubpage: true
+    name: Terrains
+    sort: 82000
+    system:
+      img: systems/teriock/src/assets/thumbnails/core/terrains.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Terrains
+      slug: terrains
+    text:
+      content: <p><b>Terrains</b> are different environments with distinct physical features.</p>
+    type: rule
+  - _id: traits0000000000
+    _key: "!journal.pages!core000000000000.traits0000000000"
+    flags:
+      teriock:
+        hiddenSubpage: true
+    name: Traits
+    sort: 84000
+    system:
+      img: systems/teriock/src/assets/thumbnails/core/traits.webp
+      reference:
+        license: teriock-tabletop
+        wiki: Core:Traits
+      slug: traits
+    text:
+      content: <p>A creature's <b>traits</b> are broad categories that that type of creature belong to.</p>
     type: rule

@@ -43,6 +43,15 @@ export default function AutomatableSystemMixin(Base) {
 
     /** @inheritDoc */
     static migrateData(source, options) {
+      // Bound and transformed have been moved from conditions to keywords.
+      // TODO: Remove this when condition => keyword changes are fully committed
+      const retired = a => a?.type === "status" && "status" in a && !(a.status in TERIOCK.STATUSES.conditions);
+      if (Array.isArray(source.automations)) { source.automations = source.automations.filter(a => !retired(a)); }
+      else {
+        for (const [id, a] of Object.entries(source.automations ?? {})) {
+          if (retired(a)) { delete source.automations[id]; }
+        }
+      }
       for (const a of Object.values(source.automations ?? {})) {
         if (a?.type === "transformation") { a.type = "morph"; }
         if (a?.type === "morph" && "level" in a) {

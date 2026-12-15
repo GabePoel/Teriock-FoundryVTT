@@ -4,14 +4,16 @@
  * @import * as hookEvents from "@client/hooks.mjs";
  */
 
+const title = (s) => s === "fanwar" ? "FanWar" : s.capitalize();
+
 /** @type {ProseMirrorInsert} */
 const noteInserts = {
   action: "teriock.notes",
-  children: ["alternate", "error", "info", "morganti", "success", "warning"].map(level => {
+  children: ["alternate", "error", "fanwar", "info", "morganti", "success", "warning"].map(level => {
     return {
       action: `teriock.note-${level}`,
       html: `<aside class="notification ${level} theme-dark"><selection>Add text here.</selection></aside>`,
-      title: `TERIOCK.COMMON.${level.capitalize()}`,
+      title: `TERIOCK.COMMON.${title(level)}`,
     };
   }),
   title: "TERIOCK.COMMON.Notes",

@@ -104,14 +104,6 @@ export default function ActorConditionsPart(Base) {
     }
 
     /** @inheritDoc */
-    prepareDerivedData() {
-      super.prepareDerivedData();
-      for (const uuid of this.conditionInformation.allured.trackers) {
-        this.conditionInformation.bound.trackers.add(uuid);
-      }
-    }
-
-    /** @inheritDoc */
     prepareVirtualEffects() {
       this.#addAppliedVirtualConditions();
       super.prepareVirtualEffects();
