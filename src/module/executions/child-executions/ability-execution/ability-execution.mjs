@@ -166,7 +166,8 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
 
   /** @returns {boolean} */
   get canHeighten() {
-    return this.competence.proficient && this.source.system.heightenable && !this.noHeighten && ((this.actor?.system.scaling.p ?? 0) > 0);
+    return this.competence.proficient && this.source.system.heightenable && !this.noHeighten
+      && ((this.actor?.system.scaling.p ?? 0) > 0);
   }
 
   /** @inheritDoc */
