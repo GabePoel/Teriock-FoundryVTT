@@ -1,7 +1,12 @@
 @use "../../mixins" as mixins;
 
+.teriock-block-display:has(> .condition-toggle-container):not(:has(.condition-toggle:not(.hidden))) {
+  display: none;
+}
+
 .condition-toggle-container {
   gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
 
 .condition-toggle {

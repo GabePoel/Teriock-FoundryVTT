@@ -9,4 +9,16 @@ CompendiumCollection.prototype.importAll = function(options = {}) {
   return importAll.call(this, { ...options, dropSubs: true });
 };
 
+/**
+ * Another cursed monkey patch to make sure that developer packs only get shown in developer mode.
+ */
+const visible = Object.getOwnPropertyDescriptor(CompendiumCollection.prototype, "visible").get;
+Object.defineProperty(CompendiumCollection.prototype, "visible", {
+  configurable: true,
+  get() {
+    if (this.metadata.flags?.teriock?.developer && !game.settings.get("teriock", "developerMode")) { return false; }
+    return visible.call(this);
+  },
+});
+
 export default CompendiumCollection;

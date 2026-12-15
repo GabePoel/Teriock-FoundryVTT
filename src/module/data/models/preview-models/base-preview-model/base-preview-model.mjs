@@ -295,7 +295,7 @@ export default class BasePreviewModel extends BaseDataModel {
   apply(element) {
     const rgx = this.#searchRegex();
     element?.querySelectorAll(`[data-preview-search-for="${this.id}"]`).forEach(el =>
-      el.classList.toggle("hidden", Boolean(rgx) && !rgx.test(el.dataset.searchName))
+      el.classList.toggle("hidden", Boolean(rgx) && !foundry.applications.ux.SearchFilter.testQuery(rgx, el.dataset.searchName ?? ""))
     );
     const results = element?.querySelector(`.teriock-block-results[data-preview-search-key="${this.id}"]`);
     if (!results) { return; }
@@ -410,7 +410,7 @@ export default class BasePreviewModel extends BaseDataModel {
    * @returns {boolean}
    */
   matchesSearch(document, rgx = this.#searchRegex()) {
-    return !rgx || rgx.test(document?.name ?? "");
+    return !rgx || foundry.applications.ux.SearchFilter.testQuery(rgx, document?.name ?? "");
   }
 
   /**

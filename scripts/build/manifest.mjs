@@ -209,6 +209,12 @@ const PACKS = {
     },
   },
   Macro: {
+    development: {
+      banner: display.thumbnails.manifest.ability.constructMind,
+      flags: { teriock: { developer: true, icon: display.icons.manifest.ui.developer } },
+      folder: FOLDERS.coreUtilities,
+      ownership: SECRET,
+    },
     maintenance: {
       banner: display.thumbnails.manifest.property.involved,
       flags: { teriock: { icon: display.icons.manifest.packs.maintenance } },

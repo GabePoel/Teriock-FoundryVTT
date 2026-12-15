@@ -58,6 +58,7 @@ export default function AbilityInfoPart(Base) {
       if (this.ritual) { tags.push(this.getStringForProperty("ritual")); }
       if (this.rotator) { tags.push(this.getStringForProperty("rotator")); }
       if (this.guildmaster) { tags.push(this.getStringForProperty("guildmaster")); }
+      if (this.heightenable) { tags.push(this.getStringForProperty("heightenable")); }
       // if (this.lore) tags.push("TERIOCK.SYSTEMS.Ability.FIELDS.lore.label");
       return tags;
     }

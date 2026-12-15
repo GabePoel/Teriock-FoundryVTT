@@ -365,7 +365,15 @@ function getMenuSettings() {
         developer: {
           icon: TERIOCK.DISPLAY.icons.manifest.ui.developer,
           settings: {
-            developerMode: { default: false, scope: "world", type: Boolean },
+            developerMode: {
+              default: false,
+              scope: "world",
+              type: Boolean,
+              onChange: () => {
+                game.packs.initializeTree();
+                ui.compendium.render();
+              },
+            },
             dontDropUuidsInTables: { default: false, scope: "world", type: Boolean },
             showHiddenSubpages: {
               default: false,
