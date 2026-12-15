@@ -35,6 +35,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -83,12 +84,15 @@ items:
           endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
           expirations:
             - _id: e69e6a8cea6409b3
+              afterDuration: false
               relation: executor
               type: combat
             - _id: 371677e21bfa861a
+              afterDuration: false
               triggers:
                 - damage
               type: trigger
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent,
             @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again.</p>
@@ -133,6 +137,7 @@ items:
             - regeneration
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -149,7 +154,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Healing Factor
-          requirements: <p>You are @Identifier[rule:alive]{alive}.</p>
+          requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
           slug: improved-healing-factor
           targets:
             - self
@@ -237,6 +242,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           limitation: <p>Nature only.</p>
@@ -302,6 +308,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -340,6 +347,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -370,6 +378,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -400,6 +409,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -430,6 +440,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -460,6 +471,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: flaw
           maneuver: passive
@@ -514,6 +526,7 @@ items:
             - revival
           elements:
             - life
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
             @Identifier[condition:dead]{dead} for an additional 10 minutes. If target is
@@ -552,7 +565,7 @@ items:
               @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do
               not change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can
               choose to have them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup
-              name]] does not count as a @Wiki[Category:Healing effects]{healing effect} unless you choose to
+              name]] does not count as a @Identifier[effect:healing]{healing effect} unless you choose to
               @Identifier[core:healing]{heal} with it.</p>
           rotator: true
           slug: rebirth
@@ -588,9 +601,11 @@ items:
           endCondition: <p>The break of dawn.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - dawn
               type: trigger
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition
             turn without the target being able to @Identifier[ability:self-revert]{Self Revert}.</p>
@@ -609,12 +624,12 @@ items:
               <p>If you want, the target must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to
               @Identifier[ability:self-revert]{Self Revert}.</p>
             hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:transformed]{minorly transformed} into a
-              @Identifier[creature:tree]{tree} or revert a @Identifier[condition:transformed]{minor transformation}. The
+              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{minorly transformed} into a
+              @Identifier[creature:tree]{tree} or revert a @Identifier[keyword:transformed]{minor transformation}. The
               @Identifier[core:size]{size} of the tree is equal to the @Identifier[core:targets]{target's}
-              @Identifier[core:size]{size} prior to being @Identifier[condition:transformed]{transformed}. If a
-              treeformed creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and
-              any remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
+              @Identifier[core:size]{size} prior to being @Identifier[keyword:transformed]{transformed}. If a treeformed
+              creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any
+              remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
           slug: treeform-ball
           spell: true
           standard: true
@@ -649,14 +664,16 @@ items:
           endCondition: <p>The break of dawn.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - dawn
               type: trigger
+          heightenable: false
           interaction: manifest
           overview:
             base: >-
-              <p>You are @Identifier[condition:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree}
-              or revert from being one. You may do this even if you are @Identifier[condition:transformed]{minorly
+              <p>You are @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree}
+              or revert from being one. You may do this even if you are @Identifier[keyword:transformed]{minorly
               transformed} into a @Identifier[creature:tree]{tree}.</p>
           powerSources:
             - magical
@@ -692,6 +709,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -776,10 +794,12 @@ items:
             @Identifier[keyword:warded]{warded} by [[lookup name]].</p>
           expirations:
             - _id: wlQFNbMQfPC7oxJ9
+              afterDuration: false
               triggerQualifier: and(@exec.interaction.attack, @this.armament)
               triggers:
                 - executeAbility
               type: trigger
+          heightenable: true
           invoked: true
           kind: special
           powerSources:
@@ -848,6 +868,7 @@ items:
             - storm
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -883,6 +904,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -981,6 +1003,7 @@ items:
             base: Long Rest
             slow:
               unit: longRest
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: slow
@@ -1034,6 +1057,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1073,6 +1097,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1107,6 +1132,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1145,6 +1171,7 @@ items:
             - damaging
           executionTime:
             base: r0
+          heightenable: false
           interaction: manifest
           maneuver: reactive
           overview:
@@ -1163,9 +1190,8 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
-            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
-            @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+            @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: 6hDGkxRY7N8simSN
         _key: "!actors.items.effects!a5e40f7db5850773.a5e40f7db5850773.6hDGkxRY7N8simSN"
@@ -1191,6 +1217,7 @@ items:
             - destruction
           executionTime:
             base: a2
+          heightenable: false
           interaction: manifest
           overview:
             base: <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p>
@@ -1219,6 +1246,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive

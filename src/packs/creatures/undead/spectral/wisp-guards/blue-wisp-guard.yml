@@ -86,20 +86,22 @@ items:
             - necromancy
           expirations:
             - _id: c32fbccf9d83e581
+              afterDuration: false
               triggers:
                 - shortRest
               type: trigger
+          heightenable: true
           invoked: true
           overview:
             base: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[rule:alive]{alive} (but still
+              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
               @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
               @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are
               both increased to 1 if they were less than that value. However, the target's maximum
               @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are
               both halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
               @Identifier[core:short-rest]{short rest}. This does not <i>count</i> as a
-              @Identifier[keyword:revive]{revival effect} although it acts as one.</p>
+              @Identifier[effect:revival]{revival effect} although it acts as one.</p>
             fluent: >-
               <p>Target's @Identifier[core:hit-points-and-mana-points]{HP} and
               @Identifier[core:hit-points-and-mana-points]{MP} are no longer halved.</p>
@@ -107,8 +109,8 @@ items:
               <p>@Identifier[core:targets]{Target} has all @Identifier[core:hit-points-and-mana-points]{HP} and
               @Identifier[core:hit-points-and-mana-points]{MP} restored, but its maximum
               @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are
-              still halved. This does not count as a @Wiki[Category:Healing effects]{healing effect} or a
-              @Identifier[keyword:revive]{revival effect}.</p>
+              still halved. This does not count as a @Identifier[effect:healing]{healing effect} or a
+              @Identifier[effect:revival]{revival effect}.</p>
           piercing:
             raw: 2
           powerSources:
@@ -144,6 +146,7 @@ items:
             - resistance
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -190,6 +193,7 @@ items:
             - necromancy
           executionTime:
             base: a3
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -240,6 +244,7 @@ items:
             - necromancy
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -248,7 +253,7 @@ items:
               <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
               @Pack[teriock.abilities]{abilities},
               @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage}, and other
-              @Wiki[Category:Effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal Senses},
+              @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal Senses},
               @Identifier[ability:healing-sensitivity]{Healing Sensitivity},
               @Identifier[ability:impure-durability]{Impure Durability}, @Identifier[ability:mana-drain-grasp]{Mana
               Drain Grasp}, @Identifier[ability:undead-mind]{Undead Mind}, and
@@ -278,6 +283,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -323,6 +329,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -356,6 +363,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -386,6 +394,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -416,6 +425,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -446,6 +456,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: flaw
           maneuver: passive
@@ -535,6 +546,7 @@ items:
             - reanimation
           elements:
             - necromancy
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
             @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
@@ -595,6 +607,7 @@ items:
             - necromancy
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -631,6 +644,7 @@ items:
             - necromancy
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: flaw
           maneuver: passive
@@ -675,6 +689,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -716,6 +731,7 @@ items:
             - revitalization
           executionTime:
             base: a2
+          heightenable: false
           kind: special
           powerSources:
             - magical
@@ -727,12 +743,12 @@ items:
               <p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If this
               @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
               @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is
-              the only part of this that is a @Wiki[Category:Revitalization effects]{revitalization effect}.</p>
+              the only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
             hit: >-
               <p>Deal [[/drain 1d8[mana]]]{1d8 mana} @Identifier[core:drain]{drain} to the target. If this
               @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
               @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the
-              only part of this that is a @Wiki[Category:Revitalization effects]{revitalization effect}.</p>
+              only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
           slug: mana-drain-grasp
         type: ability
       - _id: mpv1J722097Oy0kf
@@ -763,6 +779,7 @@ items:
             - necromancy
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -770,7 +787,7 @@ items:
             base: >-
               <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened}
               and @Identifier[condition:charmed]{charmed}. The effects of [[lookup name]] are maintained even if
-              @Identifier[condition:transformed]{transformed}.</p>
+              @Identifier[keyword:transformed]{transformed}.</p>
           powerSources:
             - magical
           range:
@@ -814,6 +831,7 @@ items:
             - necromancy
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -892,6 +910,7 @@ items:
             - damaging
           elements:
             - celestial
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
@@ -928,6 +947,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1008,6 +1028,7 @@ items:
             either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -1016,6 +1037,7 @@ items:
               method: roll
               type: combat
             - _id: 28294dbc80493c2c
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -1024,6 +1046,7 @@ items:
               method: roll
               skip: 1
               type: combat
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
@@ -1068,6 +1091,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
             @Identifier[core:targets]{target}.</p>
@@ -1111,6 +1135,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1150,6 +1175,7 @@ items:
             - lightning
           elements:
             - storm
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p>
@@ -1187,6 +1213,7 @@ items:
             - mental
           elements:
             - storm
+          heightenable: true
           overview:
             proficient: >-
               <p>You also know what <i>type</i> of @Identifier[keyword:illusionary]{illusion} it is (Minor, Full, or
@@ -1237,6 +1264,7 @@ items:
             - illusion
           elements:
             - storm
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
             @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>

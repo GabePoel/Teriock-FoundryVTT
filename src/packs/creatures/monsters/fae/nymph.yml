@@ -40,6 +40,7 @@ items:
             - resistance
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -84,6 +85,7 @@ items:
             - control
             - mental
           featSaveAttribute: unp
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the range of [[lookup name]]
             increases by 5 feet.</p>
@@ -128,6 +130,7 @@ items:
           effectTypes:
             - control
             - mental
+          heightenable: false
           piercing:
             raw: 2
           powerSources:
@@ -177,6 +180,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -218,6 +222,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -266,6 +271,7 @@ items:
             - revival
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -275,10 +281,10 @@ items:
               @Identifier[core:revitalizing]{revitalize} and regain that many
               @Identifier[core:hit-points-and-mana-points]{MP}. This does <i>not</i> consume your
               @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due
-              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[rule:alive]{back to
-              life}. You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP}
-              loss if you start your @Identifier[core:turns]{turn} without successfully regenerating
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back
+              to life}. You only @Identifier[condition:dead]{die} due to
+              @Identifier[core:hit-points-and-mana-points]{MP} loss if you start your @Identifier[core:turns]{turn}
+              without successfully regenerating @Identifier[core:hit-points-and-mana-points]{MP}.</p>
           powerSources:
             - primal
           range:
@@ -317,6 +323,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -348,6 +355,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -378,6 +386,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -408,6 +417,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -438,6 +448,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -468,6 +479,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -514,6 +526,7 @@ items:
             - revival
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -522,8 +535,8 @@ items:
               <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and
               regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
               @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due
-              to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[rule:alive]{back to
-              life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
+              to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back
+              to life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
               @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
               @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn}
               without successfully [[lookup name style=lc]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
@@ -563,6 +576,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: flaw
           maneuver: passive
@@ -608,9 +622,11 @@ items:
           endCondition: <p>The break of dawn.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - dawn
               type: trigger
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition
             turn without the target being able to @Identifier[ability:self-revert]{Self Revert}.</p>
@@ -629,12 +645,12 @@ items:
               <p>If you want, the target must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to
               @Identifier[ability:self-revert]{Self Revert}.</p>
             hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:transformed]{minorly transformed} into a
-              @Identifier[creature:tree]{tree} or revert a @Identifier[condition:transformed]{minor transformation}. The
+              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{minorly transformed} into a
+              @Identifier[creature:tree]{tree} or revert a @Identifier[keyword:transformed]{minor transformation}. The
               @Identifier[core:size]{size} of the tree is equal to the @Identifier[core:targets]{target's}
-              @Identifier[core:size]{size} prior to being @Identifier[condition:transformed]{transformed}. If a
-              treeformed creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and
-              any remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
+              @Identifier[core:size]{size} prior to being @Identifier[keyword:transformed]{transformed}. If a treeformed
+              creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any
+              remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
           slug: treeform-ball
           spell: true
           standard: true
@@ -687,6 +703,7 @@ items:
             - storm
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -780,6 +797,7 @@ items:
             base: Long Rest
             slow:
               unit: longRest
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: slow
@@ -896,6 +914,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive

@@ -27,6 +27,7 @@ items:
             - damaging
           elements:
             - celestial
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
@@ -63,6 +64,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -136,6 +138,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -172,6 +175,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -220,6 +224,7 @@ items:
             - revival
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           limitation: >-
@@ -232,10 +237,10 @@ items:
               @Identifier[core:revitalizing]{revitalize} and regain that many
               @Identifier[core:hit-points-and-mana-points]{MP}. This does <i>not</i> consume your
               @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due
-              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[rule:alive]{back to
-              life}. You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP}
-              loss if you start your @Identifier[core:turns]{turn} without successfully regenerating
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back
+              to life}. You only @Identifier[condition:dead]{die} due to
+              @Identifier[core:hit-points-and-mana-points]{MP} loss if you start your @Identifier[core:turns]{turn}
+              without successfully regenerating @Identifier[core:hit-points-and-mana-points]{MP}.</p>
           powerSources:
             - primal
           preservedPaths:
@@ -263,6 +268,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -293,6 +299,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -323,6 +330,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -353,6 +361,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -393,6 +402,7 @@ items:
             - hexseal
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -407,7 +417,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Magic Hexseal
-          requirements: <p>You are @Identifier[rule:up]{up}.</p>
+          requirements: <p>You are @Identifier[keyword:up]{up}.</p>
           slug: storm-magic-hexseal
           targets:
             - self
@@ -424,6 +434,7 @@ items:
           delivery: self
           effectTypes:
             - transformation
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -459,6 +470,7 @@ items:
           delivery: self
           effectTypes:
             - transformation
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -501,6 +513,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -594,6 +607,7 @@ items:
             either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -602,6 +616,7 @@ items:
               method: roll
               type: combat
             - _id: 28294dbc80493c2c
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -610,6 +625,7 @@ items:
               method: roll
               skip: 1
               type: combat
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
@@ -654,6 +670,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
             @Identifier[core:targets]{target}.</p>
@@ -697,6 +714,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -736,6 +754,7 @@ items:
             - lightning
           elements:
             - storm
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p>
@@ -773,6 +792,7 @@ items:
             - mental
           elements:
             - storm
+          heightenable: true
           overview:
             proficient: >-
               <p>You also know what <i>type</i> of @Identifier[keyword:illusionary]{illusion} it is (Minor, Full, or
@@ -823,6 +843,7 @@ items:
             - illusion
           elements:
             - storm
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
             @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
@@ -949,8 +970,6 @@ items:
         - tendrils
       damage:
         base: 1d6
-      elements:
-        - storm
       reference:
         license: teriock-tabletop
         wiki: Body:Water Tendril

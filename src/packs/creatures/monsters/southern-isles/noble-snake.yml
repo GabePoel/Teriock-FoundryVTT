@@ -30,6 +30,7 @@ items:
             - resistance
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -98,6 +99,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -136,6 +138,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: flaw
           maneuver: passive
@@ -174,6 +177,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -220,6 +224,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -262,6 +267,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -292,6 +298,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -322,6 +329,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -352,6 +360,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -384,6 +393,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -424,6 +434,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -458,6 +469,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -496,6 +508,7 @@ items:
             - damaging
           executionTime:
             base: r0
+          heightenable: false
           interaction: manifest
           maneuver: reactive
           overview:
@@ -514,9 +527,8 @@ items:
           slug: melee-damage-boost
           standard: true
           trigger: >-
-            <p>You have hit a creature with a @Wiki[Category:Damaging effects]{damaging}
-            @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
-            @Identifier[interaction:attack]{attack}.</p>
+            <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+            @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
     folder: dbf885a327caa735
     img: systems/teriock/src/assets/thumbnails/creature/noble-snake.webp
@@ -568,6 +580,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -641,6 +654,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           limitation: <p>While wearing @Wiki[Category:Armor]{armor} only.</p>
           maneuver: passive
@@ -866,6 +880,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -908,6 +923,7 @@ items:
               type: hacks
           competence:
             raw: 1
+          heightenable: false
           overview:
             base: >-
               <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
@@ -953,6 +969,7 @@ items:
             [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -960,6 +977,7 @@ items:
               method: roll
               type: combat
             - _id: 28294dbc80493c2c
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -967,6 +985,7 @@ items:
               method: roll
               skip: 1
               type: combat
+          heightenable: false
           powerSources:
             - martial
           reference:
@@ -1060,9 +1079,11 @@ items:
           endCondition: <p>You move or are moved.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - movement
               type: trigger
+          heightenable: false
           interaction: manifest
           overview:
             base: >-
@@ -1147,6 +1168,7 @@ items:
             base: Short Rest
             slow:
               unit: shortRest
+          heightenable: false
           interaction: manifest
           maneuver: slow
           overview:
@@ -1227,6 +1249,7 @@ items:
             raw: "1"
             unit: hour
           endCondition: <p>You use [[lookup name]] again.</p>
+          heightenable: false
           interaction: manifest
           overview:
             base: >-
@@ -1287,6 +1310,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1302,7 +1326,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Advanced Smell
-          requirements: <p>You are @Identifier[rule:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
+          requirements: <p>You are @Identifier[condition:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
           skill: true
           slug: advanced-smell
           standard: true
@@ -1348,13 +1372,14 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
             base: >-
               <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:tracker]{tracker}.
               Additionally, you @Identifier[keyword:resistance]{resist} being
-              @Identifier[core:surprise-rounds]{surprised} outside towns and other urban areas.</p>
+              @Identifier[core:surprise-rounds]{surprised} outside @Identifier[terrain:urban]{urban areas}.</p>
           powerSources:
             - martial
           range:
@@ -1362,7 +1387,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Berserker Tracking
-          requirements: <p>You are @Identifier[rule:up]{up}. You are outside towns and other urban areas.</p>
+          requirements: <p>You are @Identifier[keyword:up]{up}. You are outside towns and other urban areas.</p>
           skill: true
           slug: berserker-tracking
           standard: true
@@ -1396,6 +1421,7 @@ items:
             - resistance
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1409,7 +1435,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Missile Magic Resistance
-          requirements: <p>You are @Identifier[rule:alive]{alive}.</p>
+          requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
           skill: true
           slug: missile-magic-resistance
           standard: true
@@ -1440,6 +1466,7 @@ items:
             - resistance
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1453,7 +1480,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Missile Weapon Resistance
-          requirements: <p>You are @Identifier[rule:up]{up}.</p>
+          requirements: <p>You are @Identifier[keyword:up]{up}.</p>
           skill: true
           slug: missile-weapon-resistance
           standard: true
@@ -1489,6 +1516,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1503,7 +1531,7 @@ items:
             license: teriock-tabletop
             wiki: Ability:Scent Seeing
           requirements: >-
-            <p>You are @Identifier[rule:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
+            <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
             @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p>
           skill: true
           slug: scent-seeing
@@ -1549,6 +1577,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1615,6 +1644,7 @@ items:
             base: Short Rest
             slow:
               unit: shortRest
+          heightenable: false
           interaction: manifest
           maneuver: slow
           overview:
@@ -1684,9 +1714,11 @@ items:
             base: r1
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               method: roll
               relation: executor
               type: combat
+          heightenable: false
           interaction: manifest
           maneuver: reactive
           overview:
@@ -1733,6 +1765,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1767,9 +1800,11 @@ items:
             base: r0
           expirations:
             - _id: nXoJrvjwukoc6clz
+              afterDuration: false
               triggers:
                 - executeFeat
               type: trigger
+          heightenable: false
           interaction: manifest
           maneuver: reactive
           overview:
@@ -1813,8 +1848,10 @@ items:
             base: r0
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               relation: executor
               type: combat
+          heightenable: false
           interaction: manifest
           maneuver: reactive
           overview:

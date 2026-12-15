@@ -35,6 +35,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -64,6 +65,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -108,6 +110,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -156,6 +159,7 @@ items:
             - revival
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           limitation: >-
@@ -168,10 +172,10 @@ items:
               @Identifier[core:revitalizing]{revitalize} and regain that many
               @Identifier[core:hit-points-and-mana-points]{MP}. This does <i>not</i> consume your
               @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due
-              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[rule:alive]{back to
-              life}. You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP}
-              loss if you start your @Identifier[core:turns]{turn} without successfully regenerating
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back
+              to life}. You only @Identifier[condition:dead]{die} due to
+              @Identifier[core:hit-points-and-mana-points]{MP} loss if you start your @Identifier[core:turns]{turn}
+              without successfully regenerating @Identifier[core:hit-points-and-mana-points]{MP}.</p>
           powerSources:
             - primal
           preservedPaths:
@@ -209,6 +213,7 @@ items:
             - hexseal
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -223,7 +228,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Nature Magic Hexseal
-          requirements: <p>You are @Identifier[rule:up]{up}.</p>
+          requirements: <p>You are @Identifier[keyword:up]{up}.</p>
           slug: nature-magic-hexseal
           targets:
             - self
@@ -242,6 +247,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -272,6 +278,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -302,6 +309,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -330,6 +338,7 @@ items:
           delivery: self
           effectTypes:
             - transformation
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -365,6 +374,7 @@ items:
           delivery: self
           effectTypes:
             - transformation
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -407,6 +417,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -439,6 +450,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -479,6 +491,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -559,6 +572,7 @@ items:
             - damaging
           elements:
             - celestial
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
@@ -595,6 +609,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -720,8 +735,6 @@ items:
         - tendrils
       damage:
         base: 1d6
-      elements:
-        - nature
       reference:
         license: teriock-tabletop
         wiki: Body:Earth Tendril
@@ -760,6 +773,7 @@ items:
             - regeneration
           elements:
             - nature
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again
@@ -767,13 +781,13 @@ items:
           overview:
             base: >-
               <p>As you cast [[lookup name]], choose either "damage" or "healing". The effect varies depending on what
-              you choose. [[lookup name]] only counts as a @Wiki[Category:Damaging effects]{damaging effect} if you
-              choose "damage" and only as a @Wiki[Category:Healing effects]{healing effect} if you choose
-              "healing".</p><p>If you do not take any damage before the start of your next
-              @Identifier[core:turns]{turn}, you regain the @Identifier[core:hit-points-and-mana-points]{HP} you spent
-              on [[lookup name]]. This counts as a @Wiki[Category:Regeneration effects]{regeneration effect} and a
-              @Wiki[Category:Healing effects]{healing effect}. This is the only part of [[lookup name]] that counts as a
-              @Wiki[Category:Regeneration effects]{regeneration effect}.</p>
+              you choose. [[lookup name]] only counts as a @Identifier[effect:damaging]{damaging effect} if you choose
+              "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose "healing".</p><p>If you
+              do not take any damage before the start of your next @Identifier[core:turns]{turn}, you regain the
+              @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup name]]. This counts as a
+              @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing effect}.
+              This is the only part of [[lookup name]] that counts as a @Identifier[effect:regeneration]{regeneration
+              effect}.</p>
           piercing:
             raw: 1
           powerSources:
@@ -850,15 +864,16 @@ items:
             base: Short Rest
             slow:
               unit: shortRest
+          heightenable: false
           interaction: manifest
           maneuver: slow
           overview:
             base: >-
               <p>[[lookup name]] is a ritual that allows you to bond with an animal companion. As part of this ritual,
               you call an animal to you and it chooses whether or not to become your <b>familiar</b>. If it chooses to
-              be your familiar, you and it are @Wiki[Category:Spiritual effects]{spiritually} bonded. You can sense
-              feelings and emotions from your familiar and speak to other animals of the same species. Your familiar can
-              sense your feelings and emotions as well. You also gain an @Identifier[tradecraft:tamer]{animal tamer}
+              be your familiar, you and it are @Identifier[effect:spiritual]{spiritually} bonded. You can sense feelings
+              and emotions from your familiar and speak to other animals of the same species. Your familiar can sense
+              your feelings and emotions as well. You also gain an @Identifier[tradecraft:tamer]{animal tamer}
               @Identifier[core:fluency-bonus]{fluency} for your familiar's species. This does not grant you
               @Identifier[core:proficiency-bonus]{proficiency} with @Identifier[tradecraft:tamer]{animal tamer} in
               general. If your familiar is in combat with you, treat it as a @Identifier[core:minions]{minion} under
@@ -907,6 +922,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: false
           interaction: manifest
           maneuver: slow
           overview:
@@ -970,9 +986,11 @@ items:
           endCondition: <p>The break of dawn.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - dawn
               type: trigger
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition
             turn without the target being able to @Identifier[ability:self-revert]{Self Revert}.</p>
@@ -991,12 +1009,12 @@ items:
               <p>If you want, the target must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to
               @Identifier[ability:self-revert]{Self Revert}.</p>
             hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:transformed]{minorly transformed} into a
-              @Identifier[creature:tree]{tree} or revert a @Identifier[condition:transformed]{minor transformation}. The
+              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{minorly transformed} into a
+              @Identifier[creature:tree]{tree} or revert a @Identifier[keyword:transformed]{minor transformation}. The
               @Identifier[core:size]{size} of the tree is equal to the @Identifier[core:targets]{target's}
-              @Identifier[core:size]{size} prior to being @Identifier[condition:transformed]{transformed}. If a
-              treeformed creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and
-              any remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
+              @Identifier[core:size]{size} prior to being @Identifier[keyword:transformed]{transformed}. If a treeformed
+              creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any
+              remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
           slug: treeform-ball
           spell: true
           standard: true
@@ -1041,6 +1059,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1120,6 +1139,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1203,6 +1223,7 @@ items:
             - celestial
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -1292,6 +1313,7 @@ items:
             unit: hour
           elements:
             - nature
+          heightenable: false
           interaction: manifest
           invoked: true
           kind: special
@@ -1388,6 +1410,7 @@ items:
             base: Long Rest
             slow:
               unit: longRest
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: slow
@@ -1469,6 +1492,7 @@ items:
             - nature
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -1534,6 +1558,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the maximum
             @Identifier[core:battle-rating]{BR} available to you increases by 3.</p>
@@ -1543,7 +1568,7 @@ items:
           maneuver: slow
           overview:
             base: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:transformed]{fully transformed} into a
+              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{fully transformed} into a
               @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{common animal}. The maximum
               @Identifier[core:battle-rating]{BR} of
               @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{animals} you can choose is 3.</p>
@@ -1589,7 +1614,7 @@ items:
                     {"system":{"limitation":"<p>You must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} or
                     @Identifier[core:healing]{healing} in this way consumes a
                     @Identifier[core:hit-points-and-mana-points]{hit die} as normal (except that it can
-                    @Identifier[keyword:revive]{revive} you). This can only @Identifier[keyword:revive]{revive}
+                    @Identifier[effect:revival]{revive} you). This can only @Identifier[effect:revival]{revive}
                     creatures that have been @Identifier[condition:dead]{dead} for 1 minute or
                     less.</p>","preservedPaths":["system.limitation"]}}
                   globalIdentifiers:
@@ -1620,9 +1645,11 @@ items:
             these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               method: roll
               relation: executor
               type: combat
+          heightenable: true
           invoked: true
           kind: special
           piercing:
@@ -1639,7 +1666,7 @@ items:
               @Identifier[core:hit-points-and-mana-points]{MP} or @Identifier[core:healing]{healing} from
               @Identifier[ability:regenerating]{Regenerating} still requires a
               @Identifier[core:hit-points-and-mana-points]{hit die} (but it can still
-              @Identifier[keyword:revive]{revive} them).</p>
+              @Identifier[effect:revival]{revive} them).</p>
           rotator: true
           slug: regeneration-touch
           spell: true
@@ -1674,6 +1701,7 @@ items:
             - destruction
           elements:
             - nature
+          heightenable: true
           invoked: true
           kind: special
           piercing:
@@ -1735,6 +1763,7 @@ items:
             - transformation
           elements:
             - nature
+          heightenable: false
           interaction: manifest
           invoked: true
           kind: special
@@ -1801,6 +1830,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1891,6 +1921,7 @@ items:
           executionTime:
             base: passive
           featSaveAttribute: int
+          heightenable: false
           interaction: feat
           kind: special
           maneuver: passive
@@ -1962,6 +1993,7 @@ items:
             - regeneration
           elements:
             - nature
+          heightenable: false
           interaction: manifest
           invoked: true
           kind: special
@@ -2019,6 +2051,7 @@ items:
             - nature
           executionTime:
             base: r1
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: reactive

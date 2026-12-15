@@ -715,6 +715,7 @@ effects:
       effectTypes:
         - sensory
       featSaveAttribute: int
+      heightenable: true
       heightened: >-
         <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
         @Identifier[core:difficulty-class]{DC} of the [[lookup name]] decreases by 2.</p>
@@ -727,7 +728,7 @@ effects:
           @Identifier[interaction:feat]{feat save}, you do. The @Identifier[core:difficulty-class]{DC} of the [[lookup
           name]] is determined by the type of @Identifier[keyword:illusionary]{illusion} are you
           @Identifier[core:targets]{targeting}. If you @Identifier[keyword:resistance]{resist} or are
-          @Identifier[keyword:immunity]{immune} to @Wiki[Category:Mental effects]{mental effects}, then you are
+          @Identifier[keyword:immunity]{immune} to @Identifier[effect:mental]{mental effects}, then you are
           @Identifier[core:fluency-bonus]{fluent} in [[lookup name]].</p>
         fluent: <p>You are @Identifier[keyword:adept]{adept} at [[lookup name]].</p>
       powerSources:
@@ -884,7 +885,7 @@ effects:
         wiki: Ability:Force Revert
       results:
         hit: >-
-          <p>If the target was @Identifier[condition:transformed]{minorly transformed}, they revert to their original
+          <p>If the target was @Identifier[keyword:transformed]{minorly transformed}, they revert to their original
           form.</p>
       slug: force-revert
       targets:
@@ -965,6 +966,46 @@ effects:
         critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
         hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       slug: knockout-attack
+    type: ability
+  - _id: 6dqNppKnDRwO2C3W
+    _key: "!items.effects!fb31c853fddd91bb.6dqNppKnDRwO2C3W"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.6697b9b6136303bf
+    img: systems/teriock/src/assets/thumbnails/ability/melee-dodge.webp
+    name: Mêlée Dodge
+    showIcon: 0
+    system:
+      basic: true
+      competence:
+        raw: 1
+      delivery: self
+      duration:
+        raw: "10"
+        unit: second
+      effectTypes:
+        - movement
+      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
+      heightenable: false
+      interaction: manifest
+      kind: intrinsic
+      overview:
+        base: >-
+          <p>You are @Identifier[condition:melee-dodging]{mêlée dodging} until the start of your next
+          @Identifier[core:turns]{turn}.</p>
+      powerSources:
+        - martial
+      range:
+        unit: self
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Mêlée Dodge
+      requirements: >-
+        <p>You are not @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
+        @Identifier[condition:immobilized]{immobilized}.</p>
+      slug: melee-dodge
+      sustained: true
+      targets:
+        - self
     type: ability
   - _id: abmIBDAp1NZH9KOt
     _key: "!items.effects!fb31c853fddd91bb.abmIBDAp1NZH9KOt"
@@ -1549,6 +1590,7 @@ effects:
         raw: 1
       delivery: self
       featSaveAttribute: int
+      heightenable: true
       heightened: >-
         <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
         @Identifier[core:difficulty-class]{DC} of the [[lookup name]] decreases by 2.</p>
@@ -1558,7 +1600,7 @@ effects:
         base: >-
           <p>Instead of your normal @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}, the
           @Identifier[core:difficulty-class]{DC} of [[lookup name]] is determined by the type of
-          @Identifier[condition:transformed]{transformation}.</p>
+          @Identifier[keyword:transformed]{transformation}.</p>
         fluent: <p>You are @Identifier[keyword:adept]{adept} at [[lookup name]].</p>
       powerSources:
         - primal
@@ -1567,9 +1609,9 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Self Revert
-      requirements: <p>You are @Identifier[condition:transformed]{transformed}.</p>
+      requirements: <p>You are @Identifier[keyword:transformed]{transformed}.</p>
       results:
-        save: <p>You cease being @Identifier[condition:transformed]{transformed}.</p>
+        save: <p>You cease being @Identifier[keyword:transformed]{transformed}.</p>
       slug: self-revert
       targets:
         - self

@@ -83,16 +83,17 @@ effects:
           triggers:
             - shortRest
           type: trigger
+      heightenable: true
       invoked: true
       overview:
         base: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[rule:alive]{alive} (but still
+          <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
           increased to 1 if they were less than that value. However, the target's maximum
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
           halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
-          @Identifier[core:short-rest]{short rest}. This does not <i>count</i> as a @Identifier[keyword:revive]{revival
+          @Identifier[core:short-rest]{short rest}. This does not <i>count</i> as a @Identifier[effect:revival]{revival
           effect} although it acts as one.</p>
         fluent: >-
           <p>Target's @Identifier[core:hit-points-and-mana-points]{HP} and
@@ -101,8 +102,8 @@ effects:
           <p>@Identifier[core:targets]{Target} has all @Identifier[core:hit-points-and-mana-points]{HP} and
           @Identifier[core:hit-points-and-mana-points]{MP} restored, but its maximum
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are
-          still halved. This does not count as a @Wiki[Category:Healing effects]{healing effect} or a
-          @Identifier[keyword:revive]{revival effect}.</p>
+          still halved. This does not count as a @Identifier[effect:healing]{healing effect} or a
+          @Identifier[effect:revival]{revival effect}.</p>
       piercing:
         raw: 2
       powerSources:
@@ -289,7 +290,7 @@ effects:
         base: >-
           <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
           @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
-          and other @Wiki[Category:Effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal
+          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal
           Senses}, @Identifier[ability:healing-sensitivity]{Healing Sensitivity},
           @Identifier[ability:magical-durability]{Magical Durability}, @Identifier[ability:mana-drain-touch]{Mana Drain
           Touch}, @Identifier[ability:undead-mind]{Undead Mind}, and @Identifier[ability:undying-durability]{Undying
@@ -416,7 +417,7 @@ effects:
           <p>Your @Pack[teriock.bodyParts]{body parts} are @Identifier[property:morganti]{morganti}.</p><aside
           class="notification morganti theme-dark"><p>This does not make you @Identifier[keyword:immunity]{immune} to
           @Identifier[damage:morganti]{morganti damage}, @Identifier[drain:morganti]{morganti drain}, or other
-          @Wiki[Category:Morganti effects]{morganti effects}.</p></aside>
+          @Identifier[effect:morganti]{morganti effects}.</p></aside>
       powerSources:
         - material
         - unknown
@@ -509,12 +510,12 @@ effects:
           <p>Deal [[/drain 2d8[morganti morganti]]]{2d8 morganti morganti} @Identifier[core:drain]{drain} to the target.
           If this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
-          only part of this that is a @Wiki[Category:Revitalization effects]{revitalization effect}.</p>
+          only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
         hit: >-
           <p>Deal [[/drain 1d8[morganti mana]]]{1d8 mana morganti} @Identifier[core:drain]{drain} to the target. If this
           @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
-          part of this that is a @Wiki[Category:Revitalization effects]{revitalization effect}.</p>
+          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
       slug: morganti-mana-drain-touch
     type: ability
   - _id: lI3zhc6DOVnLe22A
@@ -850,12 +851,12 @@ effects:
           <p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If this
           @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
-          only part of this that is a @Wiki[Category:Revitalization effects]{revitalization effect}.</p>
+          only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
         hit: >-
           <p>Deal [[/drain 1d8[mana]]]{1d8 mana} @Identifier[core:drain]{drain} to the target. If this
           @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
-          part of this that is a @Wiki[Category:Revitalization effects]{revitalization effect}.</p>
+          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
       slug: mana-drain-touch
     type: ability
   - _id: 6UfQSLfp6zgGSW63
@@ -893,7 +894,7 @@ effects:
         base: >-
           <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
           @Identifier[condition:charmed]{charmed}. The effects of [[lookup name]] are maintained even if
-          @Identifier[condition:transformed]{transformed}.</p>
+          @Identifier[keyword:transformed]{transformed}.</p>
       powerSources:
         - magical
       range:

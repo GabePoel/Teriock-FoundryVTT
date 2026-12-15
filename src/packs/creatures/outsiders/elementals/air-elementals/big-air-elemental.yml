@@ -35,6 +35,7 @@ items:
             - sensory
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -64,6 +65,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -111,6 +113,7 @@ items:
             - hexseal
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -125,7 +128,7 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Life Magic Hexseal
-          requirements: <p>You are @Identifier[rule:up]{up}.</p>
+          requirements: <p>You are @Identifier[keyword:up]{up}.</p>
           slug: life-magic-hexseal
           targets:
             - self
@@ -151,6 +154,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -199,6 +203,7 @@ items:
             - revival
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           limitation: >-
@@ -211,10 +216,10 @@ items:
               @Identifier[core:revitalizing]{revitalize} and regain that many
               @Identifier[core:hit-points-and-mana-points]{MP}. This does <i>not</i> consume your
               @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due
-              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[rule:alive]{back to
-              life}. You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP}
-              loss if you start your @Identifier[core:turns]{turn} without successfully regenerating
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+              to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back
+              to life}. You only @Identifier[condition:dead]{die} due to
+              @Identifier[core:hit-points-and-mana-points]{MP} loss if you start your @Identifier[core:turns]{turn}
+              without successfully regenerating @Identifier[core:hit-points-and-mana-points]{MP}.</p>
           powerSources:
             - primal
           preservedPaths:
@@ -242,6 +247,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -272,6 +278,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -302,6 +309,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           powerSources:
@@ -330,6 +338,7 @@ items:
           delivery: self
           effectTypes:
             - transformation
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -365,6 +374,7 @@ items:
           delivery: self
           effectTypes:
             - transformation
+          heightenable: false
           interaction: manifest
           kind: special
           overview:
@@ -407,6 +417,7 @@ items:
             - immunity
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -439,6 +450,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -479,6 +491,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -559,6 +572,7 @@ items:
             - damaging
           elements:
             - celestial
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
@@ -595,6 +609,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -722,8 +737,6 @@ items:
         - tendrils
       damage:
         base: 1d6
-      elements:
-        - life
       reference:
         license: teriock-tabletop
         wiki: Body:Air Tendril
@@ -773,14 +786,17 @@ items:
             base: r1
           expirations:
             - _id: 05f6d4dd9db56877
+              afterDuration: false
               statuses:
                 absent:
                   - down
               type: status
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - dawn
               type: trigger
+          heightenable: false
           interaction: manifest
           maneuver: reactive
           overview:
@@ -833,6 +849,7 @@ items:
             - life
           expirations:
             - _id: 66672059c7a29a30
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -840,6 +857,7 @@ items:
               timing: end
               type: combat
             - _id: 28294dbc80493c2c
+              afterDuration: false
               disabledToggles:
                 - resultsAlt
                 - resultsAltCrit
@@ -847,6 +865,7 @@ items:
               relation: executor
               timing: end
               type: combat
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
             1d4[magic holy]]]{1d4 holy magic} @Identifier[core:damage]{damage} as well.</p>
@@ -899,6 +918,7 @@ items:
             - healing
           elements:
             - life
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent,
             @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again. This does not consume their
@@ -952,6 +972,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
             @Identifier[condition:dead]{dead} for an additional 24 hours. If @Identifier[core:targets]{target} is
@@ -965,8 +986,8 @@ items:
               life with 1 @Identifier[core:hit-points-and-mana-points]{HP}. If @Identifier[core:targets]{target} is
               @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
               @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup name]] does not count as
-              a @Wiki[Category:Healing effects]{healing effect} unless you choose to @Identifier[core:healing]{heal}
-              with it.</p>
+              a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with
+              it.</p>
             fluent: >-
               <p>If @Identifier[core:targets]{target} is
               @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
@@ -1032,6 +1053,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1111,6 +1133,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1217,6 +1240,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
             @Identifier[core:targets]{target} 1 additional creature.</p>
@@ -1304,6 +1328,7 @@ items:
             - celestial
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -1393,6 +1418,7 @@ items:
             unit: hour
           elements:
             - life
+          heightenable: false
           interaction: manifest
           invoked: true
           kind: special
@@ -1488,6 +1514,7 @@ items:
             base: Long Rest
             slow:
               unit: longRest
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: slow
@@ -1581,6 +1608,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: false
           interaction: manifest
           invoked: true
           kind: special
@@ -1651,6 +1679,7 @@ items:
             - life
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           kind: special
           maneuver: passive
@@ -1711,6 +1740,7 @@ items:
             - revival
           elements:
             - life
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
             @Identifier[condition:dead]{dead} for an additional 10 minutes. If target is
@@ -1745,7 +1775,7 @@ items:
               @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do
               not change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can
               choose to have them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup
-              name]] does not count as a @Wiki[Category:Healing effects]{healing effect} unless you choose to
+              name]] does not count as a @Identifier[effect:healing]{healing effect} unless you choose to
               @Identifier[core:healing]{heal} with it.</p>
           rotator: true
           slug: rebirth
@@ -1820,10 +1850,12 @@ items:
             @Identifier[keyword:warded]{warded} by [[lookup name]].</p>
           expirations:
             - _id: wlQFNbMQfPC7oxJ9
+              afterDuration: false
               triggerQualifier: and(@exec.interaction.attack, @this.armament)
               triggers:
                 - executeAbility
               type: trigger
+          heightenable: true
           invoked: true
           kind: special
           powerSources:
@@ -1888,6 +1920,7 @@ items:
             unit: passive
           executionTime:
             base: passive
+          heightenable: false
           interaction: manifest
           maneuver: passive
           overview:
@@ -1978,6 +2011,7 @@ items:
           executionTime:
             base: passive
           featSaveAttribute: int
+          heightenable: false
           interaction: feat
           kind: special
           maneuver: passive
@@ -2114,6 +2148,7 @@ items:
             slow:
               raw: "10"
               unit: minute
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
             @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
@@ -2221,10 +2256,12 @@ items:
             @Identifier[keyword:awaken]{awakened}.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
+              afterDuration: false
               triggers:
                 - dawn
               type: trigger
           featSaveAttribute: per
+          heightenable: true
           heightened: >-
             <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/sleep
             1d8]]{1d8}. @Identifier[core:targets]{Target} is also @Identifier[keyword:resistance]{resistant} to being
