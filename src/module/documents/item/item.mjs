@@ -90,23 +90,6 @@ export default class TeriockItem extends mixClasses(Item, BaseDocumentMixin, Com
   }
 
   /** @inheritDoc */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-    if (this.isTop) {
-      this.applyActiveEffects("setup");
-      this.applyActiveEffects("main");
-      this.prepareSpecialData();
-      this.applyActiveEffects("final");
-    }
-  }
-
-  /** @inheritDoc */
-  prepareEmbeddedDocuments() {
-    super.prepareEmbeddedDocuments();
-    this.applyActiveEffects("initial");
-  }
-
-  /** @inheritDoc */
   renderRelativeSheets() {
     super.renderRelativeSheets();
     if (this.dependee?.isViewer) { this.dependee.render(); }

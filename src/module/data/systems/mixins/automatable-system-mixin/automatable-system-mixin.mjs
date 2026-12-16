@@ -40,6 +40,25 @@ export default function AutomatableSystemMixin(Base) {
         automations: new PseudoCollectionField(BaseAutomation, { types: this.automationTypes }),
       });
     }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      for (const a of Object.values(source.automations ?? {})) {
+        if (a?.type !== "childChange") { continue; }
+        a.type = "changes";
+        a.changes ??= [{
+          key: a.key,
+          phase: a.phase,
+          priority: a.priority,
+          qualifier: a.qualifier,
+          target: a.target ?? "ability",
+          type: a.changeType,
+          value: a.value,
+        }];
+        for (const k of ["changeType", "key", "phase", "priority", "qualifier", "target", "value"]) { delete a[k]; }
+      }
+      return super.migrateData(source, options);
+    }
   }
 
   return AutomatableSystem;

@@ -50,7 +50,8 @@ export default class BaseEffectSystem
    * @returns {Teriock.Changes.ChildChangeData[]}
    */
   get childChanges() {
-    return this.automations.getTypeSync("childChange", { active: true, isPassive: true }).flatMap(a => a.getChanges());
+    return this.automations.getTypeSync("changes", { active: true, isPassive: true }).flatMap(a => a.getChanges())
+      .filter(c => TERIOCK.CONFIG.change.targets[c.target]?.child);
   }
 
   /** @inheritDoc */

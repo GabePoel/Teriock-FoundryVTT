@@ -1,5 +1,3 @@
-import { _sloc, localizeChoices } from "../helpers/localization.mjs";
-import { objectMap } from "./object.mjs";
 import { toSlug } from "./string.mjs";
 
 /**
@@ -94,21 +92,6 @@ export function formatDynamicSelectOptions(choices = {}, options = {}) {
 }
 
 /**
- * Grouped change type choices.
- * @param {Teriock.Changes.Type[]} [types] - Restricts the choices to this subset of change types.
- * @returns {Record<string, FormSelectOption>}
- */
-export function changeTypeChoices(types) {
-  const groups = objectMap(TERIOCK.CONFIG.change.typeGroups, label => ({ choices: {}, label: _sloc(label) }));
-  for (const [type, { label }] of Object.entries(ActiveEffect.CHANGE_TYPES)) {
-    if (type === "custom" || (types && !types.includes(type))) { continue; }
-    groups[TERIOCK.CONFIG.change.types[type]?.group ?? "other"].choices[type] = label;
-  }
-  for (const group of Object.values(groups)) { group.choices = localizeChoices(group.choices); }
-  return formatDynamicSelectOptions(groups);
-}
-
-/**
  * Format an amount of gold pieces like `₲10` or `-₲10`.
  * @param {number|string} amount
  * @returns {string}
@@ -120,7 +103,7 @@ export function formatGp(amount) {
 }
 
 /**
- * Format a time like `22:59, 17th of Fifthmoon, Year 100`.
+ * Format a time like `22:59, 17th of Fifthmoon, Year 16996`.
  * @param {CalendarData} calendar
  * @param {TimeComponents} components
  * @returns {string}

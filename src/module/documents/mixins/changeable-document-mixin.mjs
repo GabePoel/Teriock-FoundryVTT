@@ -45,21 +45,20 @@ export default function ChangeableDocumentMixin(Base) {
       this._completedActiveEffectPhases.add(phase);
       /** @type {ActiveEffectChangeData[]} */
       const changes = [];
+      let qualifierData;
+      const qualify = change =>
+        BaseRoll.qualify(change.qualifier ?? "1", () => (qualifierData ??= this.system.getLocalRollData()));
       for (const effect of this.allApplicableEffects()) {
         if (effect.disabled) { continue; }
         for (const change of this.getChangesFromEffect(effect)) {
           if (change.key === "" || change.phase !== phase || !(effect.active || change.applyIfSuppressed)) { continue; }
+          if (!qualify(change)) { continue; }
           const copy = foundry.utils.deepClone(change);
           copy.effect = effect;
           changes.push(copy);
         }
       }
-      let qualifierData;
-      for (const change of this.selectInheritedChanges(inherited)) {
-        if (BaseRoll.qualify(change.qualifier, () => (qualifierData ??= this.system.getLocalRollData()))) {
-          changes.push(change);
-        }
-      }
+      changes.push(...this.selectInheritedChanges(inherited).filter(qualify));
       if (!changes.length) { return; }
       changes.sort((a, b) => a.priority - b.priority);
       const overrides = {};
@@ -84,6 +83,22 @@ export default function ChangeableDocumentMixin(Base) {
     prepareBaseData() {
       this._clearData();
       super.prepareBaseData();
+    }
+
+    /** @inheritDoc */
+    prepareDerivedData() {
+      super.prepareDerivedData();
+      if (!this.isTop) { return; }
+      this.applyActiveEffects("setup");
+      this.applyActiveEffects("main");
+      this.prepareSpecialData();
+      this.applyActiveEffects("final");
+    }
+
+    /** @inheritDoc */
+    prepareEmbeddedDocuments() {
+      super.prepareEmbeddedDocuments();
+      this.applyActiveEffects("initial");
     }
 
     /**

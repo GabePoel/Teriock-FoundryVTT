@@ -6,7 +6,6 @@ export { default as ChangeCompetenceAutomation } from "./change-competence-autom
 export { default as ChangeMovementAutomation } from "./change-movement-automation/change-movement-automation.mjs";
 export { default as ChangeQuantityAutomation } from "./change-quantity-automation/change-quantity-automation.mjs";
 export { default as ChangesAutomation } from "./changes-automation/changes-automation.mjs";
-export { default as ChildChangeAutomation } from "./child-change-automation/child-change-automation.mjs";
 export { default as ChoicesAutomation } from "./choices-automation/choices-automation.mjs";
 export { default as CommonOutcomesAutomation } from "./common-outcomes-automation/common-outcomes-automation.mjs";
 export { default as ConsumptionAutomation } from "./consumption-automation/consumption-automation.mjs";

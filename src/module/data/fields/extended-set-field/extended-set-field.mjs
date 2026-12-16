@@ -12,6 +12,20 @@ export default class ExtendedSetField extends SetField {
   }
 
   /** @inheritDoc */
+  _applyChangeCustom(value, delta, model, change) {
+    switch (change.type) {
+      case "typeAdd":
+        return this._applyChangeAdd(value, delta, model, change);
+      case "typeRemove":
+        return this._applyChangeSubtract(value, delta, model, change);
+      case "typeSet":
+        return delta;
+      default:
+        return super._applyChangeCustom(value, delta, model, change);
+    }
+  }
+
+  /** @inheritDoc */
   _toInput(config) {
     const element = this.element;
     config.columns ??= this.columns;

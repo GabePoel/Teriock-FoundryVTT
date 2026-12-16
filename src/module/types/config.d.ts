@@ -16,14 +16,14 @@ declare global {
       value?: () => DataField;
     };
 
-    export type ChildChangeTargetEntry = { initial?: boolean, label: string };
+    export type ChangeTargetEntry = { child?: boolean, context: string, label: string, suppressible?: boolean };
 
     export type ChildChangePathEntry = {
       group: keyof typeof changeConfig.child.groups;
       initial?: boolean;
       label: string;
-      targets: (keyof typeof changeConfig.child.targets)[];
-      types?: string[];
+      targets: Teriock.Changes.ChildTarget[];
+      types: string[];
     };
 
     export type UnitEntry = {

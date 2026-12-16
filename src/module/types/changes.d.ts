@@ -16,14 +16,19 @@ declare global {
       | "upgrade"
       | keyof typeof changeConfig.types;
 
-    export type Target = "ability" | "actor" | "applied" | "armament" | "item" | "self" | "token";
+    export type Target = keyof typeof changeConfig.targets;
 
     export type ChildPath = keyof typeof changeConfig.child.paths;
 
-    export type ChildTarget = keyof typeof changeConfig.child.targets;
+    export type ChildTarget = "ability" | "armament";
 
-    export type ChangeData = EffectChangeData & { applyIfSuppressed?: boolean, phase: Phase, target: Target };
+    export type ChangeData = EffectChangeData & {
+      applyIfSuppressed?: boolean;
+      phase: Phase;
+      qualifier?: Teriock.System.FormulaString;
+      target: Target;
+    };
 
-    export type ChildChangeData = ChangeData & { qualifier: Teriock.System.FormulaString };
+    export type ChildChangeData = ChangeData & { qualifier: Teriock.System.FormulaString, target: ChildTarget };
   }
 }

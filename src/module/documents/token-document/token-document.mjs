@@ -292,7 +292,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
   prepareEmbeddedDocuments() {
     if (this.isLazyDelta) { return; }
     super.prepareEmbeddedDocuments();
-    // TODO: Should setup phase also be applied or just main?
+    this.applyActiveEffects("setup");
     this.applyActiveEffects(TERIOCK.CONFIG.change.defaultPhase);
   }
 }

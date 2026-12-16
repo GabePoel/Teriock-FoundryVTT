@@ -6,7 +6,6 @@ import {
   ChangeMovementAutomation,
   ChangeQuantityAutomation,
   ChangesAutomation,
-  ChildChangeAutomation,
   ChoicesAutomation,
   CommonOutcomesAutomation,
   ConsumptionAutomation,
@@ -47,7 +46,6 @@ declare global {
     changeMovement: ChangeMovementAutomation;
     changeQuantity: ChangeQuantityAutomation;
     changes: ChangesAutomation;
-    childChange: ChildChangeAutomation;
     choices: ChoicesAutomation;
     common: CommonOutcomesAutomation;
     consumption: ConsumptionAutomation;

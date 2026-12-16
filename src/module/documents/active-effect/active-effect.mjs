@@ -1,3 +1,4 @@
+import { BaseRoll } from "../../dice/rolls/_module.mjs";
 import { consolidateWriteOperations, mixClasses } from "../../utils/_module.mjs";
 import { TypeCollection } from "../collections/_module.mjs";
 import { BaseDocumentMixin, ChildDocumentMixin, CommonDocumentMixin } from "../mixins/_module.mjs";
@@ -308,12 +309,6 @@ export default class TeriockActiveEffect
   }
 
   /** @inheritDoc */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-    if (this.isTop) { this.prepareSpecialData(); }
-  }
-
-  /** @inheritDoc */
   resetChildMaps() {
     super.resetChildMaps();
     delete this._cache.isReference;
@@ -327,8 +322,13 @@ export default class TeriockActiveEffect
   /** @inheritDoc */
   shouldApplyChange(change, options) {
     if (!super.shouldApplyChange(change, options)) { return false; }
-    if (!change.automationId) { return true; }
-    return this.system.isPassive !== false && Boolean(this.system.automations.get(change.automationId)?.active);
+    if (
+      change.automationId
+      && (this.system.isPassive === false || !this.system.automations.get(change.automationId)?.active)
+    ) {
+      return false;
+    }
+    return BaseRoll.qualify(change.qualifier ?? "1", options?.replacementData);
   }
 
   /**
