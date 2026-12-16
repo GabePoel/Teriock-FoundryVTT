@@ -505,7 +505,7 @@ export function metaphysicsSchema() {
   return {
     domains: suggestionSlugSetField("domain", { label: label("domains") }),
     effectTypes: suggestionSlugSetField("effect", { label: label("effectTypes") }),
-    elements: choiceSlugSetField(TERIOCK.CONFIG.metaphysics.elements, { label: label("elements") }),
+    elements: suggestionSlugSetField("element", { label: label("elements") }),
     powerSources: suggestionSlugSetField("source", { label: label("powerSources") }),
   };
 }

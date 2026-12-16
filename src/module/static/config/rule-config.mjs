@@ -34,12 +34,7 @@ export default {
     },
     domain: { icon: icons.manifest.document.domain, img: img.domain, label: "TERIOCK.TERMS.RuleSubtypes.domain" },
     effect: { icon: icons.manifest.ability.effectType, img: img.effect, label: "TERIOCK.TERMS.RuleSubtypes.effect" },
-    element: {
-      developer: true,
-      icon: icons.manifest.document.element,
-      img: img.element,
-      label: "TERIOCK.TERMS.RuleSubtypes.element",
-    },
+    element: { icon: icons.manifest.document.element, img: img.element, label: "TERIOCK.TERMS.RuleSubtypes.element" },
     expansion: {
       developer: true,
       icon: icons.manifest.ability.expansion,

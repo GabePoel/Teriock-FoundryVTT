@@ -108,7 +108,7 @@ export default function MetaphysicsSystemMixin(Base) {
         }),
         ...Array.from(this.elements).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.elements[t]?.label,
+            label: TERIOCK.CONFIG.metaphysics.elements[t]?.label ?? getName(`element:${t}`),
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.elements.label",
           };
         }),

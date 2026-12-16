@@ -54,6 +54,7 @@ const categoryConfig = {
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}effect.${slug}`,
   },
   element: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.elements.label",
     suggestions: "CONFIG.metaphysics.elements",
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}element.${slug}`,

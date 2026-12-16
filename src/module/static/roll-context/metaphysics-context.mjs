@@ -3,8 +3,8 @@ const metaphysicsContext = {};
 export default metaphysicsContext;
 
 Hooks.once("teriock.identifiersInit", () => {
-  Object.entries(TERIOCK.CONFIG.metaphysics.elements).forEach(([k, v]) => {
-    metaphysicsContext[`element.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.element", { name: v.label });
+  Object.entries(categorySuggestions("element")).forEach(([k, name]) => {
+    metaphysicsContext[`element.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.element", { name });
   });
   Object.entries(categorySuggestions("domain")).forEach(([k, name]) => {
     metaphysicsContext[`domain.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.domain", { name });
