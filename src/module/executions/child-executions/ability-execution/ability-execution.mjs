@@ -517,8 +517,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), {
-      "angle.dragon": game.settings.get("teriock", "defaultDragonBreathAngle"),
-      "angle.normal": game.settings.get("teriock", "defaultConeAngle"),
       bv: this.bv ?? 0,
       h: this.heightened,
       ...prefixObject(this.costs, "spent"),
@@ -527,7 +525,10 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
 
   /** @inheritDoc */
   getRollData() {
-    return Object.assign(super.getRollData(), prefixObject(this._getSourceRollData(), "ability"));
+    return Object.assign(super.getRollData(), prefixObject(this._getSourceRollData(), "ability"), {
+      "angle.dragon": game.settings.get("teriock", "defaultDragonBreathAngle"),
+      "angle.normal": game.settings.get("teriock", "defaultConeAngle"),
+    });
   }
 
   /** @inheritDoc */

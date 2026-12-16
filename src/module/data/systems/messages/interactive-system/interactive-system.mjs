@@ -35,7 +35,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
       origin: new fields.DocumentUUIDField(),
       panels: new PseudoCollectionField(Panel),
       restrictVisibility: new fields.BooleanField({ initial: true }),
-      rollData: new fields.ObjectField(),
+      rollData: new fields.TypedObjectField(new fields.AnyField(), { expandKeys: false }),
       tags: new fields.ArrayField(new fields.StringField()),
       targets: new fields.ArrayField(
         new fields.SchemaField({
@@ -185,7 +185,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
     const armament = await fromUuid(this.armament);
     if (armament) { Object.assign(rollData, prefixObject(armament.system.getLocalRollData(), "armament")); }
     // Roll data for execution
-    Object.assign(rollData, foundry.utils.flattenObject(this.rollData));
+    Object.assign(rollData, this.rollData);
     // Roll data for applied statuses
     for (const activation of this.activations.filter(a => a?.type === "apply" && a.options.status)) {
       const status = activation.options.status;
