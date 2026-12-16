@@ -1,4 +1,4 @@
-import { _sloc } from "../helpers/localization.mjs";
+import { _sloc, localizeChoices } from "../helpers/localization.mjs";
 import { objectMap } from "./object.mjs";
 import { toSlug } from "./string.mjs";
 
@@ -99,17 +99,13 @@ export function formatDynamicSelectOptions(choices = {}, options = {}) {
  * @returns {Record<string, FormSelectOption>}
  */
 export function changeTypeChoices(types) {
-  const config = TERIOCK.CONFIG.change.types;
-  const allowed = types ? Object.fromEntries(types.map(t => [t, config[t]])) : config;
-  return formatDynamicSelectOptions(
-    objectMap(TERIOCK.CONFIG.change.typeGroups, (label, group) => ({
-      choices: objectMap(allowed, t => t.label, {
-        localize: true,
-        filter: t => t.group === group,
-      }),
-      label: _sloc(label),
-    })),
-  );
+  const groups = objectMap(TERIOCK.CONFIG.change.typeGroups, label => ({ choices: {}, label: _sloc(label) }));
+  for (const [type, { label }] of Object.entries(ActiveEffect.CHANGE_TYPES)) {
+    if (type === "custom" || (types && !types.includes(type))) { continue; }
+    groups[TERIOCK.CONFIG.change.types[type]?.group ?? "other"].choices[type] = label;
+  }
+  for (const group of Object.values(groups)) { group.choices = localizeChoices(group.choices); }
+  return formatDynamicSelectOptions(groups);
 }
 
 /**

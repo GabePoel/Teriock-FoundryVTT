@@ -1,24 +1,19 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import { changeTypeChoices } from "../../utils/_module.mjs";
 import commandConfig from "./command-config.mjs";
-
-/**
- * @import { ActiveEffectChangeRenderer } from "@client/documents/_types.mjs";
- */
 
 const booleanTypes = ["upgrade", "downgrade", "override"];
 const simpleTypes = ["add", "subtract", ...booleanTypes];
 const numericalTypes = [...simpleTypes, "multiply"];
 const formulaTypes = [...numericalTypes, "boost", "substitute"];
-const harmTypes = [...formulaTypes, "typeAdd", "typeRemove", "typeSet"];
+const slugTypes = [...formulaTypes, "typeAdd", "typeRemove", "typeSet"];
 
 /** @type {Record<string, string[]>} */
 const typeSubsets = {
   boolean: booleanTypes,
   formula: formulaTypes,
-  harm: harmTypes,
   numerical: numericalTypes,
   simple: simpleTypes,
+  slug: slugTypes,
 };
 
 /** @enum {Teriock.Config.ChildChangeTargetEntry} */
@@ -80,19 +75,19 @@ const paths = {
     group: "damage",
     label: "TERIOCK.SYSTEMS.Armament.FIELDS.damage.all",
     targets: ["armament"],
-    types: typeSubsets.harm,
+    types: typeSubsets.slug,
   },
   "system.damage.base": {
     group: "damage",
     label: "TERIOCK.SYSTEMS.Armament.FIELDS.damage.base.label",
     targets: ["armament"],
-    types: typeSubsets.harm,
+    types: typeSubsets.slug,
   },
   "system.damage.twoHanded": {
     group: "damage",
     label: "TERIOCK.SYSTEMS.Armament.FIELDS.damage.twoHanded.label",
     targets: ["armament"],
-    types: typeSubsets.harm,
+    types: typeSubsets.slug,
   },
   "system.hitBonus": {
     group: "offense",
@@ -181,32 +176,16 @@ const phase = {
   final: { appliedByActor: true, hint: "EFFECT.CHANGES.PHASES.final.hint", label: "EFFECT.CHANGES.PHASES.final.label" },
 };
 
-/**
- * Render an active effect change row with custom context. This is for Foundry's normal change configs and not our
- * custom ones that are part of automations.
- * @type {ActiveEffectChangeRenderer}
- */
-const render = (context) => {
-  const field = types[context.change.type].value();
-  if (field instanceof foundry.data.fields.SetField) {
-    const { value } = context.change;
-    context.change.value = [foundry.data.validators.isJSON(value) ? JSON.parse(value) : value].flat().filter(Boolean);
-  }
-  context.changeTypes = changeTypeChoices();
-  context.fields = { ...context.fields, value: field };
-  return foundry.applications.handlebars.renderTemplate("templates/sheets/active-effect/change.hbs", context);
-};
-
 // no sort
 export const typeGroups = {
   arithmetic: "TERIOCK.CHANGES.TypeGroup.arithmetic",
   replacement: "TERIOCK.CHANGES.TypeGroup.replacement",
   formula: "TERIOCK.CHANGES.TypeGroup.formula",
-  harm: "TERIOCK.CHANGES.TypeGroup.harm",
+  slugs: "TERIOCK.CHANGES.TypeGroup.slugs",
+  other: "TERIOCK.CHANGES.TypeGroup.other",
 };
 
-const harmTypesField = () =>
-  new teriock.data.fields.ExtendedSetField(new teriock.data.fields.SlugField({ types: ["damage", "drain"] }));
+const slugsField = () => new teriock.data.fields.ExtendedSetField(new teriock.data.fields.SlugField());
 
 /** @satisfies {Record<string, Teriock.Config.ChangeTypeEntry>} */
 const types = {
@@ -216,7 +195,6 @@ const types = {
         defaultPriority: CONST.ACTIVE_EFFECT_CHANGE_TYPES[type],
         group: booleanTypes.includes(type) ? "replacement" : "arithmetic",
         label: `EFFECT.CHANGES.TYPES.${type}`,
-        render,
         value: () => new teriock.data.fields.FormulaField(),
       }]
     ),
@@ -226,32 +204,23 @@ const types = {
     defaultPriority: 60,
     group: "formula",
     label: "TERIOCK.CHANGES.Type.boost",
-    render,
     value: () => new teriock.data.fields.FormulaField(),
   },
   multiply: {
     defaultPriority: CONST.ACTIVE_EFFECT_CHANGE_TYPES.multiply,
     group: "arithmetic",
     label: "EFFECT.CHANGES.TYPES.multiply",
-    render,
     value: () => new teriock.data.fields.FormulaField({ deterministic: true }),
   },
   substitute: {
     defaultPriority: 70,
     group: "formula",
     label: "TERIOCK.CHANGES.Type.substitute",
-    render,
     value: () => new teriock.data.fields.FormulaField({ placeholder: "@base" }),
   },
-  typeAdd: { defaultPriority: 15, group: "harm", label: "TERIOCK.CHANGES.Type.typeAdd", render, value: harmTypesField },
-  typeRemove: {
-    defaultPriority: 15,
-    group: "harm",
-    label: "TERIOCK.CHANGES.Type.typeRemove",
-    render,
-    value: harmTypesField,
-  },
-  typeSet: { defaultPriority: 45, group: "harm", label: "TERIOCK.CHANGES.Type.typeSet", render, value: harmTypesField },
+  typeAdd: { defaultPriority: 15, group: "slugs", label: "TERIOCK.CHANGES.Type.typeAdd", value: slugsField },
+  typeRemove: { defaultPriority: 15, group: "slugs", label: "TERIOCK.CHANGES.Type.typeRemove", value: slugsField },
+  typeSet: { defaultPriority: 45, group: "slugs", label: "TERIOCK.CHANGES.Type.typeSet", value: slugsField },
 };
 
 const parentTargets = {

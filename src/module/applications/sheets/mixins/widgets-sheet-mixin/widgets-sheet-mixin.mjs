@@ -240,7 +240,7 @@ export default function WidgetsSheetMixin(Base) {
           },
           visible: () => this.isEditable,
         }],
-        ".teriock-widget-header",
+        ".teriock-widget-header[data-uuid]",
         { eventName: "contextmenu", fixed: true, jQuery: false },
       );
     }

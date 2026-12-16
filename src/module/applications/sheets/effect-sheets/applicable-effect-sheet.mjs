@@ -54,7 +54,7 @@ export default class ApplicableEffectSheet
 
   /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
   static PARTS = {
-    ...omit(super.PARTS, ["footer"]),
+    ...omit(super.PARTS, ["changes", "footer"]),
     header: { template: "teriock/sheets/shared/top" },
     children: {
       scrollable: [""],
@@ -74,7 +74,7 @@ export default class ApplicableEffectSheet
     sheet: {
       initial: super.TABS.sheet.initial,
       labelPrefix: super.TABS.sheet.labelPrefix,
-      tabs: [...super.TABS.sheet.tabs, {
+      tabs: [...super.TABS.sheet.tabs.filter(t => t.id !== "changes"), {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.document, "solid"),
         id: "children",
       }, { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget, "solid"), id: "widgets" }],
@@ -131,10 +131,7 @@ export default class ApplicableEffectSheet
    * @returns {object[]}
    */
   getTips() {
-    const out = {
-      changes: [{ message: "TERIOCK.SHEETS.ApplicableEffect.TIPS.changes" }],
-      duration: [{ message: "TERIOCK.SHEETS.ApplicableEffect.TIPS.duration" }],
-    };
+    const out = { duration: [{ message: "TERIOCK.SHEETS.ApplicableEffect.TIPS.duration" }] };
     if (
       !this.document.actor
       && new Set(this.document.system.metadata.childTypes).intersection(new Set(Item.implementation.TYPES)).size

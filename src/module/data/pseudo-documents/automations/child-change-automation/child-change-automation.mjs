@@ -23,7 +23,7 @@ export default class ChildChangeAutomation extends BaseAutomation {
     const initialKey = Object.keys(paths).find(k => paths[k].initial);
     const initialChangeType = paths[initialKey].types?.[0] ?? "override";
     return Object.assign(super.defineSchema(), {
-      changeType: new fields.StringField({ choices: changeTypeChoices(), initial: initialChangeType, required: true }),
+      changeType: new fields.StringField({ blank: false, initial: initialChangeType, required: true }),
       key: new fields.StringField({ choices: TERIOCK.CONFIG.change.child.paths, initial: initialKey, required: true }),
       phase: new fields.StringField({ blank: false, initial: TERIOCK.CONFIG.change.defaultPhase, required: true }),
       priority: new fields.NumberField(),

@@ -1,4 +1,4 @@
-const { AnyField, StringField } = foundry.data.fields;
+const { AnyField, SetField, StringField } = foundry.data.fields;
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
@@ -24,6 +24,10 @@ export default class ChangeValueField extends AnyField {
    */
   _toInput(config) {
     const field = TERIOCK.CONFIG.change.types[config.changeType]?.value?.() ?? new StringField();
+    if (field instanceof SetField) {
+      const { value } = config;
+      config.value = [foundry.data.validators.isJSON(value) ? JSON.parse(value) : value].flat().filter(Boolean);
+    }
     return field.toInput(config);
   }
 }

@@ -1,6 +1,6 @@
-import { ChangeValueField, ExtendedSetField, FormulaField, IdentifierField, SlugField } from "../_module.mjs";
+import { ExtendedSetField, FormulaField, IdentifierField, SlugField } from "../_module.mjs";
 import { _sloc } from "../../../helpers/localization.mjs";
-import { changeTypeChoices, formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
+import { formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
 import { categorySuggestions } from "./suggestions.mjs";
 
 const {
@@ -59,55 +59,6 @@ function getClassChoices() {
     RAW_CLASS_CHOICES[archetypeKey].choices[k] = _sloc(v.label);
   }
   return formatDynamicSelectOptions(RAW_CLASS_CHOICES);
-}
-
-/**
- * A change type field.
- * @param {Teriock.Changes.Type[]} [types] - Restricts the choices to this subset of change types.
- * @returns {StringField}
- */
-function changeTypeField(types = null) {
-  return new StringField({
-    choices: changeTypeChoices(types),
-    initial: types && !types.includes("add") ? types[0] : "add",
-    label: "EFFECT.FIELDS.changes.element.type.label",
-    required: true,
-  });
-}
-
-/**
- * Field that represents a change.
- * @returns {SchemaField}
- * @todo Simplify this. It has a lot of leftover complexity from earlier versions still.
- */
-export function changeField() {
-  return new SchemaField({
-    applyIfSuppressed: new BooleanField({ label: "TERIOCK.SCHEMA.Change.applyIfSuppressed.label" }),
-    key: new StringField({ initial: "", label: "EFFECT.FIELDS.changes.element.key.label" }),
-    phase: new StringField({
-      blank: false,
-      hint: "EFFECT.FIELDS.changes.element.phase.hint",
-      initial: TERIOCK.CONFIG.change.defaultPhase,
-      label: "EFFECT.FIELDS.changes.element.phase.label",
-      required: true,
-    }),
-    priority: new NumberField({
-      blank: true,
-      initial: null,
-      label: "EFFECT.FIELDS.changes.element.priority.label",
-      nullable: true,
-      required: false,
-    }),
-    target: new StringField({
-      choices: objectMap(TERIOCK.CONFIG.change.parent.targets, (t) => t, { localize: true }),
-      initial: "actor",
-      label: "TERIOCK.SCHEMA.Change.target.label",
-      nullable: false,
-      required: true,
-    }),
-    type: changeTypeField(),
-    value: new ChangeValueField(),
-  });
 }
 
 /**

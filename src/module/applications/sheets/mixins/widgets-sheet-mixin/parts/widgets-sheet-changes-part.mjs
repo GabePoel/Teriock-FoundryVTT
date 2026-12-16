@@ -3,89 +3,42 @@
  */
 
 /**
- * Sheet part to support manipulating changes arrays in automations.
+ * Sheet part to support manipulating changes in changes automations.
  * @template {MixinBase} T
  * @param {T} Base
  */
 export default function WidgetsSheetChangesPart(Base) {
   /** @mixin */
   class WidgetsSheetChangesPart extends Base {
+    /**
+     * Add a blank change to a changes automation.
+     * @param {PointerEvent} _event
+     * @param {HTMLElement} target
+     * @returns {Promise<void>}
+     */
+    static async #onCreateChange(_event, target) {
+      const automation = await fromUuid(target.dataset.uuid);
+      if (!automation) { return; }
+      const changes = [...automation.toObject().changes, {}];
+      await automation.getNearestDocument().update({ [`${automation.localPath}.changes`]: changes });
+    }
+
+    /**
+     * Delete a change from a changes automation.
+     * @param {PointerEvent} _event
+     * @param {HTMLElement} target
+     * @returns {Promise<void>}
+     */
+    static async #onDeleteChange(_event, target) {
+      const automation = await fromUuid(target.dataset.uuid);
+      if (!automation) { return; }
+      const changes = automation.toObject().changes;
+      changes.splice(Number(target.dataset.index), 1);
+      await automation.getNearestDocument().update({ [`${automation.localPath}.changes`]: changes });
+    }
+
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
-    static DEFAULT_OPTIONS = {
-      actions: {
-        addParentChange: this._onAddChange,
-        deleteParentChange: this._onDeleteChange,
-        toggleParentChangeSuppress: this._onToggleChangeSuppress,
-      },
-    };
-
-    /**
-     * Adds a new change at any specified path.
-     * @param {PointerEvent} _event
-     * @param {HTMLElement} target
-     * @returns {Promise<void>}
-     */
-    static async _onAddChange(_event, target) {
-      const path = target.dataset.path;
-      let valuePath = target.dataset.valuePath;
-      if (!(typeof valuePath === "string")) { valuePath = path; }
-      if (!path) {
-        console.error(_loc("TERIOCK.CHANGES.Errors.noAddPath"));
-        return;
-      }
-      const changes = foundry.utils.deepClone(foundry.utils.getProperty(this.document, valuePath)) || [];
-      const newChange = {
-        key: "",
-        phase: TERIOCK.CONFIG.change.defaultPhase,
-        priority: null,
-        target: "actor",
-        type: "add",
-        value: "",
-      };
-      changes.push(newChange);
-      const updateData = { [path]: changes };
-      await this.document.update(updateData);
-    }
-
-    /**
-     * Deletes a change at any specified path.
-     * @param {PointerEvent} _event
-     * @param {HTMLElement} target
-     * @returns {Promise<void>}
-     */
-    static async _onDeleteChange(_event, target) {
-      const index = parseInt(target.dataset.index, 10);
-      const path = target.dataset.path;
-      let valuePath = target.dataset.valuePath;
-      if (!(typeof valuePath === "string")) { valuePath = path; }
-      if (!path) {
-        console.error(_loc("TERIOCK.CHANGES.Errors.noDeletePath"));
-        return;
-      }
-      const changes = foundry.utils.deepClone(foundry.utils.getProperty(this.document, valuePath));
-      if (!changes || !Array.isArray(changes)) {
-        console.error(_loc("TERIOCK.CHANGES.Errors.noDeleteArray", { path: valuePath }));
-        return;
-      }
-      if (index >= 0 && index < changes.length) {
-        changes.splice(index, 1);
-        await this.document.update({ [path]: changes });
-      }
-    }
-
-    /**
-     * Toggles whether a change at any specified path applies while its effect is suppressed.
-     * @param {PointerEvent} _event
-     * @param {HTMLElement} target
-     * @returns {Promise<void>}
-     */
-    static async _onToggleChangeSuppress(_event, target) {
-      const path = target.dataset.path;
-      const changes = foundry.utils.deepClone(foundry.utils.getProperty(this.document._source, path));
-      const change = changes[Number(target.dataset.index)];
-      change.applyIfSuppressed = !change.applyIfSuppressed;
-      await this.document.update({ [path]: changes });
-    }
+    static DEFAULT_OPTIONS = { actions: { createChange: this.#onCreateChange, deleteChange: this.#onDeleteChange } };
   }
 
   return WidgetsSheetChangesPart;
