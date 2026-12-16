@@ -34,7 +34,7 @@ export default class FormulaField extends StringField {
 
   /** @inheritDoc */
   static get _defaults() {
-    return Object.assign(super._defaults, { deterministic: false, required: false });
+    return Object.assign(super._defaults, { context: "actor", deterministic: false, required: false });
   }
 
   /**
@@ -323,7 +323,7 @@ export default class FormulaField extends StringField {
 
   /** @inheritDoc */
   _toInput(config) {
-    config.context ??= "actor";
+    config.context ??= this.context;
     const input = super._toInput(config);
     if (input.tagName !== "INPUT") { return input; }
     config.value ??= this.getInitialValue({}) ?? "";

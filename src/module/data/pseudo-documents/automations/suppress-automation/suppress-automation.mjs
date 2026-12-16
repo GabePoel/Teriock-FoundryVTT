@@ -23,7 +23,6 @@ export default class SuppressAutomation extends BaseAutomation {
     if (path === "suppression.identifiers") {
       inputConfig.suggestions = this.actor?.previewed.getNames({ filter: d => !d.system?.isBasic });
     }
-    if (path === "suppression.qualifier") { inputConfig.context = "child"; }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);
   }
 }

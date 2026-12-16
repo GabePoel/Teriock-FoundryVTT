@@ -11,6 +11,8 @@ declare global {
     };
 
     export type _FormulaFieldOptions = {
+      /** Default roll context for inputs */
+      context?: string;
       /** Is this formula deterministic? */
       deterministic?: boolean;
     };
