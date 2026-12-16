@@ -1,0 +1,111 @@
+@use "../mixins" as mixins;
+
+.notification-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+aside.notification,
+.notification-container > .notification {
+  --note-color: var(--color-level-info);
+  --note-glyph: "\f129";
+  --note-marker-size: 20px;
+  background: color-mix(in oklab, var(--note-color), transparent 80%);
+  border: 1px solid var(--note-color);
+  border-radius: 4px;
+  box-shadow: none;
+  color: inherit;
+  display: block;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  padding: 0.5em 0.75em 0.5em calc(var(--note-marker-size) + 16px);
+  position: relative;
+  text-align: start;
+  text-shadow: none;
+  @include mixins.strip-edge-margins;
+
+  &::before {
+    background: var(--note-color);
+    border-radius: 50%;
+    color: var(--color-light-1);
+    content: var(--note-glyph);
+    font-family: var(--font-awesome);
+    font-size: calc(var(--note-marker-size) * 0.55);
+    font-weight: 900;
+    height: var(--note-marker-size);
+    inset-block-start: calc(50% - var(--note-marker-size) / 2);
+    inset-inline-start: 7px;
+    line-height: var(--note-marker-size);
+    margin: 0;
+    position: absolute;
+    text-align: center;
+    text-shadow: none;
+    width: var(--note-marker-size);
+  }
+
+  &.warning {
+    --note-color: var(--color-level-warning);
+    --note-glyph: "\21";
+  }
+
+  &.error {
+    --note-color: var(--color-level-error);
+    --note-glyph: "\f00d";
+  }
+
+  &.success {
+    --note-color: var(--color-level-success);
+    --note-glyph: "\f00c";
+  }
+
+  &.alternate {
+    --note-color: #9a9996;
+    --note-glyph: "\f184";
+
+    &::before {
+      @include mixins.material-symbol;
+      font-size: calc(var(--note-marker-size) * 0.7);
+      line-height: var(--note-marker-size);
+    }
+  }
+
+  &.fanwar {
+    --note-color: #b5835a;
+    --note-glyph: "\f70c";
+  }
+
+  &.morganti {
+    --note-color: #5e5c64;
+    --note-glyph: "\f54c";
+  }
+}
+
+.teriock-panel-body {
+  aside.notification,
+  .notification-container > .notification {
+    --note-marker-size: 16px;
+    border-radius: 2px;
+    font-size: var(--font-size-14);
+    padding: 4px 6px 4px calc(var(--note-marker-size) + 12px);
+
+    &::before {
+      inset-inline-start: 5px;
+    }
+  }
+}
+
+aside.notification {
+  &:not(:last-child) {
+    margin-bottom: 0.5rem;
+  }
+
+  &:not(:first-child) {
+    margin-top: 0.5rem;
+  }
+}

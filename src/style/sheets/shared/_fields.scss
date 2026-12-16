@@ -35,9 +35,9 @@
   }
 }
 
-@mixin notification-display-field($icon, $backgroundColor, $borderColor) {
-  background: $backgroundColor;
-  border: 1px solid $borderColor;
+@mixin note-display-field($icon, $color) {
+  background: color-mix(in oklab, #{$color}, transparent 80%);
+  border: 1px solid $color;
   border-radius: 4px;
   padding: 6px;
   label, .teriock-panel-block-title {
@@ -45,54 +45,37 @@
       border-bottom: unset !important;
       content: $icon !important;
       font-family: var(--font-awesome);
+      font-size: 0.85em;
       font-weight: 900;
-      margin-right: 5px !important;
+      line-height: 1;
+      margin-right: 4px !important;
       width: 12px !important;
     }
     &::after {
       border-bottom: unset !important;
     }
-    color: var(--color-light-3) !important;
+    align-items: center;
+    color: var(--color-text-primary) !important;
     content: "" !important;
+    display: flex;
   }
   label {
     padding-left: 0.125em;
     padding-top: 0.125em;
   }
-  color: var(--color-light-3) !important;
-  text-shadow: 0 0 2px black !important;
-  button {
-    color: var(--color-light-3);
-    &:hover {
-      background: var(--color-cool-5-50);
-    }
-  }
-}
-
-.theme-light .instructions-display-field,
-.theme-light .gm-notes-display-field {
-  border-color: var(--color-cool-5-25);
 }
 
 .instructions-display-field, .theme-dark .instructions-display-field {
-  @include notification-display-field("\f05a", var(--color-level-info-bg), var(--color-level-info-border));
+  @include note-display-field("\f05a", var(--color-level-info-border));
 }
 
 .gm-notes-display-field, .theme-dark .gm-notes-display-field {
-  @include notification-display-field("\f521", rgba(111, 47, 132, 0.8), #a25cb9);
+  @include note-display-field("\f521", #a25cb9);
 }
 
 .teriock-panel .instructions-display-field,
 .teriock-panel .gm-notes-display-field {
   border-radius: 2px;
-  padding: 4px 4px 4px 6px;
-
-  .teriock-panel-block-title {
-    &::before {
-      font-size: small;
-      margin-right: 6px;
-    }
-  }
 }
 
 .icon-input {
