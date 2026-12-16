@@ -45,18 +45,25 @@ effects:
     system:
       automations:
         - _id: 0KocEo3PeZJ7lNkM
-          key: system.boosts.damage
-          qualifier: "@dmg"
-          target: armament
-          type: childChange
-          value: "1"
+          changes:
+            - applyIfSuppressed: false
+              key: system.boosts.damage
+              phase: main
+              qualifier: "@dmg"
+              target: armament
+              type: add
+              value: "1"
+          type: changes
         - _id: oW9DJP28vFdRwT2y
-          changeType: override
-          key: system.vitals
-          qualifier: "@dmg"
-          target: armament
-          type: childChange
-          value: "true"
+          changes:
+            - applyIfSuppressed: false
+              key: system.vitals
+              phase: main
+              qualifier: "@dmg"
+              target: armament
+              type: override
+              value: "true"
+          type: changes
       competence:
         raw: 1
       delivery: self
@@ -225,7 +232,8 @@ effects:
               key: system.equipmentChanges.upgrades.classes.bows.bv
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: add
               value: "2"
           type: changes

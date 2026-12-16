@@ -5,44 +5,53 @@ name: Hind Claws
 system:
   automations:
     - _id: i1MYiOQGUA5dwUTs
-      changeType: upgrade
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          priority: 10
+          qualifier: "@identifier.body.foot"
+          target: armament
+          type: upgrade
+          value: 1d4
       disabledToggles:
         - competenceFluent
         - competenceProficient
         - resultsAlt
         - resultsAltCrit
-      key: system.damage.*
-      priority: 10
-      qualifier: "@identifier.body.foot"
-      target: armament
-      type: childChange
-      value: 1d4
+      type: changes
     - _id: JFUdtPl1eo3fkz6W
-      changeType: upgrade
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          priority: 10
+          qualifier: "@identifier.body.foot"
+          target: armament
+          type: upgrade
+          value: 1d6
       disabledToggles:
         - competenceFluent
         - competenceNone
         - resultsAlt
         - resultsAltCrit
-      key: system.damage.*
-      priority: 10
-      qualifier: "@identifier.body.foot"
-      target: armament
-      type: childChange
-      value: 1d6
+      type: changes
     - _id: Yi27DdUAqOKLhJRa
-      changeType: upgrade
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          priority: 10
+          qualifier: "@identifier.body.foot"
+          target: armament
+          type: upgrade
+          value: 1d8
       disabledToggles:
         - competenceNone
         - competenceProficient
         - resultsAlt
         - resultsAltCrit
-      key: system.damage.*
-      priority: 10
-      qualifier: "@identifier.body.foot"
-      target: armament
-      type: childChange
-      value: 1d8
+      type: changes
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d4

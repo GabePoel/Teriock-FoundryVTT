@@ -162,18 +162,25 @@ effects:
     system:
       automations:
         - _id: nxCSs8LjE6TYU8mA
-          key: system.boosts.damage
-          qualifier: "@property.biting"
-          target: armament
-          type: childChange
-          value: "1"
+          changes:
+            - applyIfSuppressed: false
+              key: system.boosts.damage
+              phase: main
+              qualifier: "@property.biting"
+              target: armament
+              type: add
+              value: "1"
+          type: changes
         - _id: tkKe894SusvjiZn5
-          changeType: typeAdd
-          key: system.damage.*
-          qualifier: "@property.biting"
-          target: armament
-          type: childChange
-          value: lethal
+          changes:
+            - applyIfSuppressed: false
+              key: system.damage.*
+              phase: main
+              qualifier: "@property.biting"
+              target: armament
+              type: typeAdd
+              value: lethal
+          type: changes
       competence:
         raw: 1
       delivery: self
@@ -335,14 +342,16 @@ effects:
               key: system.speedAdjustments.swim
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "3"
             - applyIfSuppressed: false
               key: system.speedAdjustments.dive
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
           type: changes

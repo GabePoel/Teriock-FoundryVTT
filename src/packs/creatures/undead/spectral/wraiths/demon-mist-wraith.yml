@@ -22,14 +22,16 @@ items:
                   key: system.hp.max
                   phase: final
                   priority: 50
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: multiply
                   value: "0.5"
                 - applyIfSuppressed: false
                   key: system.mp.max
                   phase: final
                   priority: 50
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: multiply
                   value: "0.5"
               disabledToggles:
@@ -307,7 +309,8 @@ items:
                   key: system.defense.av.natural
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "4"
               type: changes
@@ -399,7 +402,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -409,7 +413,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -489,13 +494,15 @@ items:
                 - applyIfSuppressed: false
                   key: system.traits
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: undead
                 - applyIfSuppressed: false
                   key: system.undeadLevel
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "4"
               type: changes
@@ -587,7 +594,8 @@ items:
                   key: system.weight.self
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: override
                   value: "0"
               type: changes
@@ -877,7 +885,8 @@ items:
                   key: system.senses.ethereal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -1380,41 +1389,50 @@ items:
           _sup: 8e9roKoeCSmTjbbo
           automations:
             - _id: F9NLbFodo8GgQLdh
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "1"
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "1"
+              type: changes
             - _id: iijE8Q6bC3GKvrTX
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "2"
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "2"
+              type: changes
             - _id: pI8dAIbbmiCqE5n9
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "3"
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "3"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -1484,7 +1502,8 @@ items:
                   key: system.piercing.raw
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "1"
               type: changes
@@ -1743,14 +1762,16 @@ items:
                   key: system.speedAdjustments.swim
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.dive
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -1789,13 +1810,16 @@ items:
         system:
           automations:
             - _id: TmSIHG2yJMoWRmZG
-              changeType: upgrade
-              key: system.piercing.raw
-              priority: 10
-              qualifier: "@property.thrown"
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.piercing.raw
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.thrown"
+                  target: armament
+                  type: upgrade
+                  value: "1"
+              type: changes
             - _id: o1rWKhetIxMAFMHm
               data: |-
                 {
@@ -2238,7 +2262,8 @@ items:
                   key: system.senses.ethereal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -2917,7 +2942,8 @@ items:
                   key: system.tradecrafts.locksmith.score
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "1"
               type: changes
@@ -3019,7 +3045,8 @@ items:
                   key: system.tradecrafts.cartographer.score
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -3066,7 +3093,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -3076,7 +3104,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -3571,7 +3600,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "@ranks.archetype.mage - 1"
               disabledToggles:
@@ -3586,7 +3616,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1)
               disabledToggles:
@@ -3601,7 +3632,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1) + @p
               disabledToggles:
@@ -4234,7 +4266,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "@ranks.archetype.mage - 1"
               disabledToggles:
@@ -4249,7 +4282,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1)
               disabledToggles:
@@ -4264,7 +4298,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1) + @p
               disabledToggles:
@@ -4536,6 +4571,7 @@ items:
                   key: system.range.raw
                   phase: main
                   priority: 50
+                  qualifier: "1"
                   target: self
                   type: override
                   value: 10 * (1 + @p)
@@ -4549,6 +4585,7 @@ items:
                   key: system.range.raw
                   phase: main
                   priority: 50
+                  qualifier: "1"
                   target: self
                   type: override
                   value: 10 * (1 + @f)
@@ -4940,17 +4977,26 @@ items:
           automations:
             - _id: QL5Jv2BwFmqzum5O
               activeQualifier: "@condition.hidden"
-              key: system.boosts.damage
-              qualifier: "@interaction.attack"
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.boosts.damage
+                  phase: main
+                  qualifier: "@interaction.attack"
+                  target: ability
+                  type: add
+                  value: "1"
+              type: changes
             - _id: o8IjZIB7i2W94fEC
               activeQualifier: "@condition.hidden"
-              key: system.boosts.damage
-              qualifier: "@dmg"
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.boosts.damage
+                  phase: main
+                  qualifier: "@dmg"
+                  target: armament
+                  type: add
+                  value: "1"
+              type: changes
             - _id: 0PBfjtxk0OavXesO
               data: |-
                 {
@@ -5069,7 +5115,8 @@ items:
                   key: system.tradecrafts.locksmith.score
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -5114,14 +5161,16 @@ items:
                   key: system.tradecrafts.courtier.score
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
                 - applyIfSuppressed: false
                   key: system.tradecrafts.peacekeeper.score
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -5169,14 +5218,16 @@ items:
                   key: system.speedAdjustments.crawl
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.hidden
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes

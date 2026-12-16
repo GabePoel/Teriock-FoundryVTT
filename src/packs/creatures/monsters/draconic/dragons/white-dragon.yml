@@ -173,31 +173,36 @@ items:
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.penalties.metaphysics
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: "50"
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.ratings.incantation
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: "5"
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.ratings.intention
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.ratings.creationCost
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.ratings.castingCost
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: "3"
               type: changes
@@ -328,7 +333,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -338,7 +344,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -547,18 +554,25 @@ items:
         system:
           automations:
             - _id: dZdzGQfm90BHxkCn
-              key: system.boosts.damage
-              qualifier: and(@dmg, @range.melee)
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.boosts.damage
+                  phase: main
+                  qualifier: and(@dmg, @range.melee)
+                  target: armament
+                  type: add
+                  value: "1"
+              type: changes
             - _id: r4QAYN9B2RLw1glP
-              changeType: upgrade
-              key: system.piercing.raw
-              qualifier: "@range.melee"
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.piercing.raw
+                  phase: main
+                  qualifier: "@range.melee"
+                  target: armament
+                  type: upgrade
+                  value: "1"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -604,7 +618,8 @@ items:
                   key: system.senses.dark
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -1212,7 +1227,8 @@ items:
                   key: system.senses.ethereal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -1417,7 +1433,8 @@ items:
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.bonuses.experience
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: 10 * @p
               disabledToggles:
@@ -1431,7 +1448,8 @@ items:
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.bonuses.experience
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: 10 * @f
               disabledToggles:
@@ -1695,21 +1713,24 @@ items:
                   key: system.detection.illusionLevel
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.detection.transformationLevel
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.senses.truth
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -1829,7 +1850,8 @@ items:
                   key: system.piercing.raw
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "2"
               type: changes
@@ -2013,7 +2035,8 @@ items:
                   key: system.piercing.raw
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "2"
               type: changes
@@ -2400,7 +2423,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "@ranks.archetype.mage - 1"
               disabledToggles:
@@ -2415,7 +2439,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1)
               disabledToggles:
@@ -2430,7 +2455,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1) + @p
               disabledToggles:
@@ -3313,14 +3339,16 @@ items:
                   key: system.tier.raw
                   phase: initial
                   priority: 5
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: add
                   value: "1"
                 - applyIfSuppressed: false
                   key: system.kind
                   phase: main
                   priority: 5
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: override
                   value: enchanted
               type: changes
@@ -3994,7 +4022,8 @@ items:
                   key: system.av.bonus
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "2"
               type: changes

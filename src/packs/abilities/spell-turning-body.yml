@@ -5,12 +5,15 @@ name: Spell Turning Body
 system:
   automations:
     - _id: 2PLFKZTXkXgjYZ8A
-      changeType: upgrade
-      key: system.spellTurning
-      qualifier: "@type.body"
-      target: armament
-      type: childChange
-      value: "true"
+      changes:
+        - applyIfSuppressed: false
+          key: system.spellTurning
+          phase: main
+          qualifier: "@type.body"
+          target: armament
+          type: upgrade
+          value: "true"
+      type: changes
   delivery: self
   duration:
     unit: passive

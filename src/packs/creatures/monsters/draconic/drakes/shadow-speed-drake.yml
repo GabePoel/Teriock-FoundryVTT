@@ -148,7 +148,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -158,7 +159,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -207,7 +209,8 @@ items:
                   key: system.senses.dark
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -584,7 +587,8 @@ items:
                   key: system.piercing.raw
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "1"
               type: changes
@@ -897,7 +901,8 @@ items:
                   key: system.speedAdjustments.climb
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -907,7 +912,8 @@ items:
                   key: system.speedAdjustments.climb
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -950,41 +956,50 @@ items:
           _sup: thtFHPE7kvzyAdMF
           automations:
             - _id: F9NLbFodo8GgQLdh
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "1"
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "1"
+              type: changes
             - _id: iijE8Q6bC3GKvrTX
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "2"
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "2"
+              type: changes
             - _id: pI8dAIbbmiCqE5n9
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "3"
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "3"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -1034,14 +1049,16 @@ items:
                   key: system.speedAdjustments.leapVertical
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "1"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.leapHorizontal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -1051,14 +1068,16 @@ items:
                   key: system.speedAdjustments.leapVertical
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.leapHorizontal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -1107,44 +1126,53 @@ items:
           _sup: thtFHPE7kvzyAdMF
           automations:
             - _id: xX7Z0MBjQuUVHdLg
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: 1d4
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.damage.*
-              priority: 10
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: 1d4
+              type: changes
             - _id: IlASfQucE28oO7eo
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: 1d6
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              key: system.damage.*
-              priority: 10
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: 1d6
+              type: changes
             - _id: LNqxuNUNDqEtcbmb
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: 1d8
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.damage.*
-              priority: 10
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: 1d8
+              type: changes
             - _id: 29b275994cf9f5b1
               command: damage
               formula: 1d4

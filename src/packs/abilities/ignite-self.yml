@@ -5,11 +5,15 @@ name: Ignite Self
 system:
   automations:
     - _id: 3lQebubTXmBzorqW
-      key: system.damage.*
-      qualifier: "@dmg"
-      target: armament
-      type: childChange
-      value: 1d4[fire]
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          qualifier: "@dmg"
+          target: armament
+          type: add
+          value: 1d4[fire]
+      type: changes
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d4[fire]

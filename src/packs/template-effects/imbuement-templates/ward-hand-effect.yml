@@ -11,11 +11,15 @@ name: Ward Hand Effect
 system:
   automations:
     - _id: kFO9JycS17x7ZrNe
-      changeType: upgrade
-      key: system.warded
-      qualifier: and(@exec.spell, or(@exec.delivery.hand, @exec.delivery.missile))
-      type: childChange
-      value: "true"
+      changes:
+        - applyIfSuppressed: false
+          key: system.warded
+          phase: main
+          qualifier: and(@exec.spell, or(@exec.delivery.hand, @exec.delivery.missile))
+          target: ability
+          type: upgrade
+          value: "true"
+      type: changes
   elements:
     - life
   expirations:

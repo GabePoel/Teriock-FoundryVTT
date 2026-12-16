@@ -10,16 +10,21 @@ system:
           key: system.combat.offense.warded
           phase: main
           priority: 10
-          target: Actor
+          qualifier: "1"
+          target: actor
           type: upgrade
           value: "true"
       type: changes
     - _id: M1XduOc56PuyuQZn
-      changeType: override
-      key: system.warded
-      qualifier: "@interaction.attack"
-      type: childChange
-      value: "true"
+      changes:
+        - applyIfSuppressed: false
+          key: system.warded
+          phase: main
+          qualifier: "@interaction.attack"
+          target: ability
+          type: override
+          value: "true"
+      type: changes
   delivery: self
   duration:
     unit: passive

@@ -13,17 +13,26 @@ effects:
       automations:
         - _id: QL5Jv2BwFmqzum5O
           activeQualifier: "@condition.hidden"
-          key: system.boosts.damage
-          qualifier: "@interaction.attack"
-          type: childChange
-          value: "1"
+          changes:
+            - applyIfSuppressed: false
+              key: system.boosts.damage
+              phase: main
+              qualifier: "@interaction.attack"
+              target: ability
+              type: add
+              value: "1"
+          type: changes
         - _id: o8IjZIB7i2W94fEC
           activeQualifier: "@condition.hidden"
-          key: system.boosts.damage
-          qualifier: "@dmg"
-          target: armament
-          type: childChange
-          value: "1"
+          changes:
+            - applyIfSuppressed: false
+              key: system.boosts.damage
+              phase: main
+              qualifier: "@dmg"
+              target: armament
+              type: add
+              value: "1"
+          type: changes
         - _id: 0PBfjtxk0OavXesO
           data: |-
             {
@@ -142,7 +151,8 @@ effects:
               key: system.tradecrafts.locksmith.score
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
           type: changes
@@ -187,14 +197,16 @@ effects:
               key: system.tradecrafts.courtier.score
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
             - applyIfSuppressed: false
               key: system.tradecrafts.peacekeeper.score
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
           type: changes
@@ -242,14 +254,16 @@ effects:
               key: system.speedAdjustments.crawl
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
             - applyIfSuppressed: false
               key: system.speedAdjustments.hidden
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
           type: changes

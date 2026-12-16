@@ -188,12 +188,15 @@ effects:
     system:
       automations:
         - _id: BQohDqBprjA3UVR3
-          changeType: upgrade
-          key: system.spellTurning
-          qualifier: "@property.weapon"
-          target: armament
-          type: childChange
-          value: "true"
+          changes:
+            - applyIfSuppressed: false
+              key: system.spellTurning
+              phase: main
+              qualifier: "@property.weapon"
+              target: armament
+              type: upgrade
+              value: "true"
+          type: changes
       competence:
         raw: 1
       delivery: self

@@ -5,12 +5,15 @@ name: Silver Being
 system:
   automations:
     - _id: nrgR5jjTBxRzPswX
-      changeType: typeAdd
-      key: system.damage.*
-      qualifier: and(@type.body, @dmg)
-      target: armament
-      type: childChange
-      value: silver
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          qualifier: and(@type.body, @dmg)
+          target: armament
+          type: typeAdd
+          value: silver
+      type: changes
   delivery: self
   duration:
     unit: passive

@@ -5,11 +5,15 @@ name: Reach
 system:
   automations:
     - _id: WFCcbxLlaCCP16sZ
-      key: system.range.reach.raw
-      qualifier: and(@property.weapon, @range.melee)
-      target: armament
-      type: childChange
-      value: "5"
+      changes:
+        - applyIfSuppressed: false
+          key: system.range.reach.raw
+          phase: main
+          qualifier: and(@property.weapon, @range.melee)
+          target: armament
+          type: add
+          value: "5"
+      type: changes
   delivery: self
   duration:
     unit: passive

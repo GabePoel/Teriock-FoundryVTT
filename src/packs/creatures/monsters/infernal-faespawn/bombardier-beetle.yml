@@ -103,7 +103,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -113,7 +114,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -157,12 +159,15 @@ items:
         system:
           automations:
             - _id: sgVY1ePMa9tYFypk
-              changeType: upgrade
-              key: system.av.bonus
-              qualifier: and(@type.body, @av)
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.av.bonus
+                  phase: main
+                  qualifier: and(@type.body, @av)
+                  target: armament
+                  type: upgrade
+                  value: "1"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -319,12 +324,15 @@ items:
         system:
           automations:
             - _id: 2PLFKZTXkXgjYZ8A
-              changeType: upgrade
-              key: system.spellTurning
-              qualifier: "@type.body"
-              target: armament
-              type: childChange
-              value: "true"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.spellTurning
+                  phase: main
+                  qualifier: "@type.body"
+                  target: armament
+                  type: upgrade
+                  value: "true"
+              type: changes
           competence:
             raw: 1
           delivery: self

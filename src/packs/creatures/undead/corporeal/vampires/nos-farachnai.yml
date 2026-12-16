@@ -101,14 +101,16 @@ items:
                   key: system.hp.max
                   phase: final
                   priority: 50
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: multiply
                   value: "0.5"
                 - applyIfSuppressed: false
                   key: system.mp.max
                   phase: final
                   priority: 50
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: multiply
                   value: "0.5"
               disabledToggles:
@@ -260,7 +262,8 @@ items:
                   key: system.senses.dark
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "60"
               type: changes
@@ -492,13 +495,15 @@ items:
                 - applyIfSuppressed: false
                   key: system.traits
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: undead
                 - applyIfSuppressed: false
                   key: system.undeadLevel
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "4"
               type: changes
@@ -696,12 +701,15 @@ items:
         system:
           automations:
             - _id: sgVY1ePMa9tYFypk
-              changeType: upgrade
-              key: system.av.bonus
-              qualifier: and(@type.body, @av)
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.av.bonus
+                  phase: main
+                  qualifier: and(@type.body, @av)
+                  target: armament
+                  type: upgrade
+                  value: "1"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -1255,7 +1263,8 @@ items:
                   key: system.speedAdjustments.climb
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -1265,7 +1274,8 @@ items:
                   key: system.speedAdjustments.climb
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -1465,7 +1475,8 @@ items:
                   key: system.senses.ethereal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -1934,7 +1945,8 @@ items:
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.bonuses.experience
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: 10 * @p
               disabledToggles:
@@ -1948,7 +1960,8 @@ items:
                 - applyIfSuppressed: false
                   key: system.elderSorceryCreation.bonuses.experience
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: 10 * @f
               disabledToggles:
@@ -2065,14 +2078,16 @@ items:
                   key: system.speedAdjustments.leapVertical
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "1"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.leapHorizontal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -2082,14 +2097,16 @@ items:
                   key: system.speedAdjustments.leapVertical
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.leapHorizontal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -2354,7 +2371,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "@ranks.archetype.mage - 1"
               disabledToggles:
@@ -2369,7 +2387,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1)
               disabledToggles:
@@ -2384,7 +2403,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1) + @p
               disabledToggles:

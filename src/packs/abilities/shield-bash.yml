@@ -5,29 +5,38 @@ name: Shield Bash
 system:
   automations:
     - _id: KLFS9n0nmwkr8dxh
-      changeType: upgrade
-      key: system.damage.*
-      priority: 10
-      qualifier: "@equipment.large-shield"
-      target: armament
-      type: childChange
-      value: 1d6
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          priority: 10
+          qualifier: "@equipment.large-shield"
+          target: armament
+          type: upgrade
+          value: 1d6
+      type: changes
     - _id: SrLQvWp9MDaaS8L9
-      changeType: upgrade
-      key: system.damage.*
-      priority: 10
-      qualifier: "@equipment.buckler-shield"
-      target: armament
-      type: childChange
-      value: 1d4
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          priority: 10
+          qualifier: "@equipment.buckler-shield"
+          target: armament
+          type: upgrade
+          value: 1d4
+      type: changes
     - _id: uemwZlcDAp2afjxE
-      changeType: upgrade
-      key: system.damage.*
-      priority: 10
-      qualifier: "@equipment.tower-shield"
-      target: armament
-      type: childChange
-      value: 1d8
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          priority: 10
+          qualifier: "@equipment.tower-shield"
+          target: armament
+          type: upgrade
+          value: 1d8
+      type: changes
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d8

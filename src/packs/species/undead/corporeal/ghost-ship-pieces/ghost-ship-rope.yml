@@ -166,7 +166,8 @@ effects:
               key: system.tradecrafts.mariner.score
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
           type: changes
@@ -209,7 +210,8 @@ effects:
               key: system.speedAdjustments.fly
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "1"
           type: changes
@@ -287,7 +289,8 @@ effects:
               key: system.defense.av.natural
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "1"
           type: changes
@@ -418,13 +421,15 @@ effects:
             - applyIfSuppressed: false
               key: system.traits
               phase: main
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: add
               value: undead
             - applyIfSuppressed: false
               key: system.undeadLevel
               phase: main
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "1"
           type: changes
@@ -498,11 +503,15 @@ effects:
     system:
       automations:
         - _id: WFCcbxLlaCCP16sZ
-          key: system.range.reach.raw
-          qualifier: and(@property.weapon, @range.melee)
-          target: armament
-          type: childChange
-          value: "5"
+          changes:
+            - applyIfSuppressed: false
+              key: system.range.reach.raw
+              phase: main
+              qualifier: and(@property.weapon, @range.melee)
+              target: armament
+              type: add
+              value: "5"
+          type: changes
       competence:
         raw: 1
       delivery: self

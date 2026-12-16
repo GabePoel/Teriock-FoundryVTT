@@ -89,7 +89,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -99,7 +100,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -185,7 +187,8 @@ items:
                   key: system.senses.dark
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -568,7 +571,8 @@ items:
                   key: system.speedAdjustments.dive
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               type: changes
@@ -655,14 +659,16 @@ items:
                   key: system.speedAdjustments.swim
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.dive
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -799,7 +805,8 @@ items:
                   key: system.piercing.raw
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "1"
               type: changes
@@ -1097,14 +1104,16 @@ items:
                   key: system.speedAdjustments.swim
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
                 - applyIfSuppressed: false
                   key: system.speedAdjustments.dive
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -1143,13 +1152,16 @@ items:
         system:
           automations:
             - _id: TmSIHG2yJMoWRmZG
-              changeType: upgrade
-              key: system.piercing.raw
-              priority: 10
-              qualifier: "@property.thrown"
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.piercing.raw
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.thrown"
+                  target: armament
+                  type: upgrade
+                  value: "1"
+              type: changes
             - _id: o1rWKhetIxMAFMHm
               data: |-
                 {

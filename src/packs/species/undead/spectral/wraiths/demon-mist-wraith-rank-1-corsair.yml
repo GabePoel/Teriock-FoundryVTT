@@ -156,14 +156,16 @@ effects:
               key: system.speedAdjustments.swim
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "3"
             - applyIfSuppressed: false
               key: system.speedAdjustments.dive
               phase: main
               priority: 10
-              target: Actor
+              qualifier: "1"
+              target: actor
               type: upgrade
               value: "2"
           type: changes
@@ -202,13 +204,16 @@ effects:
     system:
       automations:
         - _id: TmSIHG2yJMoWRmZG
-          changeType: upgrade
-          key: system.piercing.raw
-          priority: 10
-          qualifier: "@property.thrown"
-          target: armament
-          type: childChange
-          value: "1"
+          changes:
+            - applyIfSuppressed: false
+              key: system.piercing.raw
+              phase: main
+              priority: 10
+              qualifier: "@property.thrown"
+              target: armament
+              type: upgrade
+              value: "1"
+          type: changes
         - _id: o1rWKhetIxMAFMHm
           data: |-
             {

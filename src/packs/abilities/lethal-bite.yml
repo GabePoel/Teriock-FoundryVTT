@@ -5,18 +5,25 @@ name: Lethal Bite
 system:
   automations:
     - _id: nxCSs8LjE6TYU8mA
-      key: system.boosts.damage
-      qualifier: "@property.biting"
-      target: armament
-      type: childChange
-      value: "1"
+      changes:
+        - applyIfSuppressed: false
+          key: system.boosts.damage
+          phase: main
+          qualifier: "@property.biting"
+          target: armament
+          type: add
+          value: "1"
+      type: changes
     - _id: tkKe894SusvjiZn5
-      changeType: typeAdd
-      key: system.damage.*
-      qualifier: "@property.biting"
-      target: armament
-      type: childChange
-      value: lethal
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          qualifier: "@property.biting"
+          target: armament
+          type: typeAdd
+          value: lethal
+      type: changes
   delivery: self
   duration:
     unit: passive

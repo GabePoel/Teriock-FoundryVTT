@@ -281,11 +281,15 @@ items:
         system:
           automations:
             - _id: WFCcbxLlaCCP16sZ
-              key: system.range.reach.raw
-              qualifier: and(@property.weapon, @range.melee)
-              target: armament
-              type: childChange
-              value: "5"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.range.reach.raw
+                  phase: main
+                  qualifier: and(@property.weapon, @range.melee)
+                  target: armament
+                  type: add
+                  value: "5"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -659,7 +663,6 @@ prototypeToken:
     src: systems/teriock/src/assets/thumbnails/creature/giraffe.webp
   width: 2
 system:
-  _src: Compendium.teriock.species.Item.6747e8a2824ecf4f
   hp:
     value: 12
   mp:

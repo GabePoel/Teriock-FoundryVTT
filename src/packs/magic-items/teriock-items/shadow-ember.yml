@@ -235,12 +235,15 @@ effects:
     system:
       automations:
         - _id: mpiq8HL9P5y0qme5
-          changeType: upgrade
-          key: system.piercing.raw
-          qualifier: "@classification.@choice.ec"
-          target: armament
-          type: childChange
-          value: "1"
+          changes:
+            - applyIfSuppressed: false
+              key: system.piercing.raw
+              phase: main
+              qualifier: "@classification.@choice.ec"
+              target: armament
+              type: upgrade
+              value: "1"
+          type: changes
         - _id: 9M3wsMS5DfR7Ryc9
           name: Select Equipment Class
           namespace: ec

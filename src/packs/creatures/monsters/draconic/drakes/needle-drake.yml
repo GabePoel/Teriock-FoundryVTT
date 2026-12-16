@@ -89,7 +89,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "2"
               type: changes
@@ -99,7 +100,8 @@ items:
                   key: system.speedAdjustments.fly
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               disabledToggles:
@@ -231,7 +233,8 @@ items:
                   key: system.senses.dark
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -660,7 +663,8 @@ items:
                   key: system.piercing.raw
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "1"
               type: changes
@@ -846,18 +850,25 @@ items:
         system:
           automations:
             - _id: 0KocEo3PeZJ7lNkM
-              key: system.boosts.damage
-              qualifier: "@dmg"
-              target: armament
-              type: childChange
-              value: "1"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.boosts.damage
+                  phase: main
+                  qualifier: "@dmg"
+                  target: armament
+                  type: add
+                  value: "1"
+              type: changes
             - _id: oW9DJP28vFdRwT2y
-              changeType: override
-              key: system.vitals
-              qualifier: "@dmg"
-              target: armament
-              type: childChange
-              value: "true"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.vitals
+                  phase: main
+                  qualifier: "@dmg"
+                  target: armament
+                  type: override
+                  value: "true"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -1027,7 +1038,8 @@ items:
                   key: system.equipmentChanges.upgrades.classes.bows.bv
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: "2"
               type: changes

@@ -214,12 +214,15 @@ effects:
     system:
       automations:
         - _id: rQSMybAzb9Aw6w5O
-          changeType: upgrade
-          key: system.spellTurning
-          qualifier: "@classification.shields"
-          target: armament
-          type: childChange
-          value: "true"
+          changes:
+            - applyIfSuppressed: false
+              key: system.spellTurning
+              phase: main
+              qualifier: "@classification.shields"
+              target: armament
+              type: upgrade
+              value: "true"
+          type: changes
       competence:
         raw: 1
       delivery: self

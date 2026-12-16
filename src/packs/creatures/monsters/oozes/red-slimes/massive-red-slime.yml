@@ -200,7 +200,8 @@ items:
                   key: system.senses.blind
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "60"
               type: changes
@@ -283,7 +284,8 @@ items:
                   key: system.senses.dark
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "60"
               type: changes
@@ -757,7 +759,8 @@ items:
                   key: system.senses.smell
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "10"
               type: changes
@@ -1294,7 +1297,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "@ranks.archetype.mage - 1"
               disabledToggles:
@@ -1309,7 +1313,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1)
               disabledToggles:
@@ -1324,7 +1329,8 @@ items:
                   key: system.rotators.max
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: 2 * (@ranks.archetype.mage - 1) + @p
               disabledToggles:
@@ -1384,10 +1390,15 @@ items:
           _sup: cirogt3aILQXokIv
           automations:
             - _id: Y4tkQwce00WMBG20
-              key: system.boosts.damage
-              qualifier: "@spell"
-              type: childChange
-              value: 1 + @h
+              changes:
+                - applyIfSuppressed: false
+                  key: system.boosts.damage
+                  phase: main
+                  qualifier: "@spell"
+                  target: ability
+                  type: add
+                  value: 1 + @h
+              type: changes
           competence:
             raw: 1
           costs:
@@ -1526,11 +1537,15 @@ items:
               type: resistance
           automations:
             - _id: xcIT6RMeLEKOON09
-              key: system.damage.*
-              qualifier: "@dmg"
-              target: armament
-              type: childChange
-              value: 1d4[fire magic]
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  qualifier: "@dmg"
+                  target: armament
+                  type: add
+                  value: 1d4[fire magic]
+              type: changes
             - _id: dYuGyhEwQceIhEHF
               command: damage
               formula: 1d4[fire magic]
@@ -2162,14 +2177,16 @@ items:
                   key: system.tier.raw
                   phase: initial
                   priority: 5
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: add
                   value: "1"
                 - applyIfSuppressed: false
                   key: system.kind
                   phase: main
                   priority: 5
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: override
                   value: enchanted
               type: changes

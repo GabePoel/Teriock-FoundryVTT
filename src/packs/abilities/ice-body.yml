@@ -5,11 +5,15 @@ name: Ice Body
 system:
   automations:
     - _id: 2R9Zplz0CxamsLpa
-      key: system.damage.*
-      qualifier: and(@type.body, @dmg)
-      target: armament
-      type: childChange
-      value: 1d4[ice magic]
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          qualifier: and(@type.body, @dmg)
+          target: armament
+          type: add
+          value: 1d4[ice magic]
+      type: changes
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d4[ice magic]

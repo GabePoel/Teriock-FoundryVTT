@@ -282,7 +282,8 @@ items:
                   key: system.weight.self
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: multiply
                   value: "0.5"
               type: changes
@@ -535,16 +536,21 @@ items:
                   key: system.combat.offense.warded
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "true"
               type: changes
             - _id: M1XduOc56PuyuQZn
-              changeType: override
-              key: system.warded
-              qualifier: "@interaction.attack"
-              type: childChange
-              value: "true"
+              changes:
+                - applyIfSuppressed: false
+                  key: system.warded
+                  phase: main
+                  qualifier: "@interaction.attack"
+                  target: ability
+                  type: override
+                  value: "true"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -854,21 +860,24 @@ items:
                   key: system.av.bonus
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "1"
                 - applyIfSuppressed: true
                   key: system.weight
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: multiply
                   value: "0.5"
                 - applyIfSuppressed: false
                   key: system.minStr
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: subtract
                   value: "1"
               type: changes
@@ -878,7 +887,8 @@ items:
                   key: system.price
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: multiply
                   value: "40000"
               type: changes
@@ -937,7 +947,8 @@ items:
                   key: system.av.bonus
                   phase: main
                   priority: 10
-                  target: Item
+                  qualifier: "1"
+                  target: item
                   type: upgrade
                   value: "1"
               type: changes

@@ -8,10 +8,15 @@ system:
   _sup: d0b84764493398aa
   automations:
     - _id: Y4tkQwce00WMBG20
-      key: system.boosts.damage
-      qualifier: "@spell"
-      type: childChange
-      value: 1 + @h
+      changes:
+        - applyIfSuppressed: false
+          key: system.boosts.damage
+          phase: main
+          qualifier: "@spell"
+          target: ability
+          type: add
+          value: 1 + @h
+      type: changes
   costs:
     components:
       somatic:

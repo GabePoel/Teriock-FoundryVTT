@@ -130,13 +130,15 @@ items:
                 - applyIfSuppressed: false
                   key: system.traits
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: add
                   value: undead
                 - applyIfSuppressed: false
                   key: system.undeadLevel
                   phase: main
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "3"
               type: changes
@@ -213,11 +215,15 @@ items:
         system:
           automations:
             - _id: 3lQebubTXmBzorqW
-              key: system.damage.*
-              qualifier: "@dmg"
-              target: armament
-              type: childChange
-              value: 1d4[fire]
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  qualifier: "@dmg"
+                  target: armament
+                  type: add
+                  value: 1d4[fire]
+              type: changes
             - _id: 29b275994cf9f5b1
               command: damage
               formula: 1d4[fire]
@@ -569,41 +575,50 @@ items:
           _sup: 4fqjNQuAYkC0KVyJ
           automations:
             - _id: F9NLbFodo8GgQLdh
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "1"
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "1"
+              type: changes
             - _id: iijE8Q6bC3GKvrTX
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "2"
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "2"
+              type: changes
             - _id: pI8dAIbbmiCqE5n9
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.bv.bonus
+                  phase: main
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: "3"
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.bv.bonus
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: "3"
+              type: changes
           competence:
             raw: 1
           delivery: self
@@ -650,7 +665,8 @@ items:
                   key: system.senses.ethereal
                   phase: main
                   priority: 10
-                  target: Actor
+                  qualifier: "1"
+                  target: actor
                   type: upgrade
                   value: "120"
               type: changes
@@ -815,44 +831,53 @@ items:
           _sup: 4fqjNQuAYkC0KVyJ
           automations:
             - _id: xX7Z0MBjQuUVHdLg
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: 1d4
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.damage.*
-              priority: 10
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: 1d4
+              type: changes
             - _id: IlASfQucE28oO7eo
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: 1d6
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              key: system.damage.*
-              priority: 10
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: 1d6
+              type: changes
             - _id: LNqxuNUNDqEtcbmb
-              changeType: upgrade
+              changes:
+                - applyIfSuppressed: false
+                  key: system.damage.*
+                  phase: main
+                  priority: 10
+                  qualifier: "@property.handy"
+                  target: armament
+                  type: upgrade
+                  value: 1d8
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              key: system.damage.*
-              priority: 10
-              qualifier: "@property.handy"
-              target: armament
-              type: childChange
-              value: 1d8
+              type: changes
             - _id: 29b275994cf9f5b1
               command: damage
               formula: 1d4
@@ -1581,6 +1606,7 @@ items:
                   key: system.visionLevel
                   phase: main
                   priority: 50
+                  qualifier: "1"
                   target: self
                   type: upgrade
                   value: "2"

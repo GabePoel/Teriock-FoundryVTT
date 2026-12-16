@@ -5,11 +5,15 @@ name: Terror Body
 system:
   automations:
     - _id: MQO7ucQhPf3YzJ2w
-      key: system.damage.*
-      qualifier: and(@type.body, @dmg)
-      target: armament
-      type: childChange
-      value: 1d4[terror magic]
+      changes:
+        - applyIfSuppressed: false
+          key: system.damage.*
+          phase: main
+          qualifier: and(@type.body, @dmg)
+          target: armament
+          type: add
+          value: 1d4[terror magic]
+      type: changes
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d4[terror magic]
