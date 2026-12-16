@@ -193,16 +193,7 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
   static async deleteDocuments(ids = [], operation = {}) {
     const resolved = await this._resolveParent(operation);
     const out = ids.map(id => resolved.parent.getEmbeddedDocument(this.documentName, id));
-    // Workaround for issue where _del isn't deleting Pseudo-Documents embedded within Pseudo-Documents.
-    if (resolved.parent instanceof BasePseudoDocument) {
-      const parentData = resolved.parent.toObject();
-      const collection = foundry.utils.getProperty(parentData, resolved.collectionKey) ?? {};
-      for (const id of ids) { delete collection[id]; }
-      await resolved.document.update({ [resolved.parent.localPath]: _replace(parentData) });
-    } else {
-      const updateData = Object.fromEntries(ids.map(id => [`${resolved.fieldPath}.${id}`, _del]));
-      await resolved.document.update(updateData);
-    }
+    await resolved.document.update(Object.fromEntries(ids.map(id => [`${resolved.fieldPath}.${id}`, _del])));
     return out;
   }
 
