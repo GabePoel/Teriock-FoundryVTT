@@ -5,8 +5,6 @@ import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
 import { CompetenceDisplaySystemMixin, RevealableSystemMixin } from "../../mixins/_module.mjs";
 import { CleanedEffectSystem } from "../abstract/_module.mjs";
 
-const { fields } = foundry.data;
-
 /**
  * Fluency-specific effect data model.
  *
@@ -53,7 +51,6 @@ export default class FluencySystem
     return Object.assign(super.defineSchema(), {
       field: fieldField({ required: true }),
       tradecraft: tradecraftField({ required: true }),
-      tradecraftDescription: new fields.HTMLField({ label: "TERIOCK.COMMON.Tradecraft", persisted: false }),
     });
   }
 
@@ -82,12 +79,10 @@ export default class FluencySystem
   }
 
   /** @inheritDoc */
-  get _displayFieldsContent() {
-    return [...super._displayFieldsContent, {
-      classes: [TERIOCK.DISPLAY.panels.styles.derived],
-      editable: false,
-      label: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label,
-      path: "system.tradecraftDescription",
+  get _derivedBlocks() {
+    return [...super._derivedBlocks, {
+      text: `<p>@Embed[tradecraft:${this.tradecraft} description inline]</p>`,
+      title: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label,
     }];
   }
 
@@ -161,11 +156,5 @@ export default class FluencySystem
     super.prepareBaseData();
     // Enforce matching tradecraft/field
     this.field = TERIOCK.CONFIG.tradecraft.tradecrafts[this._source.tradecraft]?.field ?? this._source.field;
-  }
-
-  /** @inheritDoc */
-  prepareDerivedData() {
-    super.prepareDerivedData();
-    this.tradecraftDescription = `<p>@Embed[tradecraft:${this.tradecraft} description inline]</p>`;
   }
 }

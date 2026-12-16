@@ -24,12 +24,29 @@ export default function AbilityEquipmentPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         consumeSource: new fields.BooleanField(),
-        consumeSourceText: new fields.HTMLField({ persisted: false }),
         grantOnly: new fields.BooleanField(),
-        grantOnlyText: new fields.HTMLField({ persisted: false }),
         grantUse: new fields.BooleanField(),
-        grantUseText: new fields.HTMLField({ persisted: false }),
       });
+    }
+
+    /** @inheritDoc */
+    get _derivedBlocks() {
+      const blocks = super._derivedBlocks;
+      const uuid = this.parent.parent?.uuid;
+      for (
+        const [key, active] of Object.entries({
+          consumeSource: this.consumeSource,
+          grantOnly: this.isArmamentChild && this.grantOnly,
+          grantUse: this.isArmamentChild && this.grantUse,
+        })
+      ) {
+        if (!active) { continue; }
+        blocks.push({
+          text: _loc(`TERIOCK.SYSTEMS.Ability.PANELS.${key}.${uuid ? "text" : "noParent"}`, { uuid }),
+          title: _loc(`TERIOCK.SYSTEMS.Ability.PANELS.${key}.label`),
+        });
+      }
+      return blocks;
     }
 
     /**
@@ -105,22 +122,6 @@ export default function AbilityEquipmentPart(Base) {
         "grant.only": Number(this.grantOnly),
         "grant.use": Number(this.grantUse),
       });
-    }
-
-    /** @inheritDoc */
-    prepareDerivedData() {
-      super.prepareDerivedData();
-      this.consumeSourceText = this.consumeSource
-        ? _loc(`TERIOCK.SYSTEMS.Ability.FIELDS.consumeSourceText.${this.parent.parent ? "derived" : "noParent"}`, {
-          uuid: this.parent.parent?.uuid,
-        })
-        : "";
-      this.grantOnlyText = this.isArmamentChild && this.grantOnly
-        ? _loc("TERIOCK.SYSTEMS.Ability.FIELDS.grantOnlyText.derived", { uuid: this.parent.parent?.uuid })
-        : "";
-      this.grantUseText = this.isArmamentChild && this.grantUse
-        ? _loc("TERIOCK.SYSTEMS.Ability.FIELDS.grantUseText.derived", { uuid: this.parent.parent?.uuid })
-        : "";
     }
 
     /**

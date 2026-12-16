@@ -84,7 +84,6 @@ export default function ArmamentSystemMixin(Base) {
               game.teriock.identifiers.getNames("style", { permission: "LIMITED" }),
             ),
         }),
-        styleDescription: new fields.HTMLField({ persisted: false }),
         vitals: new fields.BooleanField(),
       });
     }
@@ -158,6 +157,18 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /** @inheritDoc */
+    get _derivedBlocks() {
+      const blocks = super._derivedBlocks;
+      if (this.style) {
+        blocks.push({
+          text: `<p>@Embed[style:${this.style} description inline]</p>`,
+          title: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.style.named", { name: getName(`style:${this.style}`) }),
+        });
+      }
+      return blocks;
+    }
+
+    /** @inheritDoc */
     get _displayAddOptions() {
       const options = super._displayAddOptions;
       if (!this.damage.base) {
@@ -197,16 +208,6 @@ export default function ArmamentSystemMixin(Base) {
         });
       }
       return options;
-    }
-
-    /** @inheritDoc */
-    get _displayFieldsContent() {
-      return [...super._displayFieldsContent, {
-        classes: [TERIOCK.DISPLAY.panels.styles.derived],
-        editable: false,
-        label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.style.named", { name: getName(`style:${this.style}`) }),
-        path: "system.styleDescription",
-      }];
     }
 
     /** @inheritDoc */
@@ -467,9 +468,6 @@ export default function ArmamentSystemMixin(Base) {
 
       // Range
       this.range.short.unit = this.range.long.unit;
-
-      // Fighting Style
-      if (this.style) { this.styleDescription = `<p>@Embed[style:${this.style} description inline]</p>`; }
     }
   }
 

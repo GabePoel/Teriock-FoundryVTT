@@ -27,16 +27,58 @@ export default function AbilityUpgradesPart(Base) {
         upgrades: new fields.SchemaField({
           competence: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: true }),
-            text: new fields.HTMLField({ persisted: false }),
             value: competenceField({ initial: 1 }),
           }),
           score: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: false }),
-            text: new fields.HTMLField({ persisted: false }),
             value: new fields.NumberField({ initial: 0, max: 5, min: -3, nullable: false }),
           }),
         }),
       });
+    }
+
+    /** @inheritDoc */
+    get _derivedBlocks() {
+      const blocks = super._derivedBlocks;
+      const { competence, score } = this.upgrades;
+      if (score.attribute) {
+        const attribute = attributeLink(score.attribute);
+        blocks.push({
+          classes: [TERIOCK.DISPLAY.panels.styles.editable],
+          dataset: {
+            action: "updatePaths",
+            icon: TERIOCK.DISPLAY.icons.manifest.ui.numerical,
+            paths: "system.upgrades.score.attribute system.upgrades.score.value",
+            title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.update"),
+          },
+          text: `<p>${
+            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.description", { attribute, value: score.value })
+          }</p>`,
+          title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.label"),
+        });
+      }
+      if (competence.attribute && competence.value) {
+        const attribute = attributeLink(competence.attribute);
+        const { identifier, label } = TERIOCK.CONFIG.competence.levels[competence.value];
+        const upgrade = `@Identifier[${identifier}]{${label.toLocaleLowerCase(game.i18n.lang)}}`;
+        const saves = `@Identifier[interaction:feat]{${
+          _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.saves")
+        }}`;
+        blocks.push({
+          classes: [TERIOCK.DISPLAY.panels.styles.editable],
+          dataset: {
+            action: "updatePaths",
+            icon: TERIOCK.DISPLAY.icons.manifest.competence.fluent,
+            paths: "system.upgrades.competence.attribute system.upgrades.competence.value",
+            title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.update"),
+          },
+          text: `<p>${
+            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })
+          }</p>`,
+          title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.label"),
+        });
+      }
+      return blocks;
     }
 
     /** @inheritDoc */
@@ -78,29 +120,6 @@ export default function AbilityUpgradesPart(Base) {
           type: "upgrade",
           value: this.upgrades.competence.value.toString(),
         });
-      }
-      if (this.upgrades.score.attribute) {
-        const attribute = attributeLink(this.upgrades.score.attribute);
-        const value = this.upgrades.score.value;
-        this.upgrades.score.text = `<p>${
-          _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.description", { attribute, value })
-        }</p>`;
-      } else {
-        this.upgrades.score.text = "";
-      }
-      if (this.upgrades.competence.attribute && this.upgrades.competence.value) {
-        const attribute = attributeLink(this.upgrades.competence.attribute);
-        const amount = this.upgrades.competence.value;
-        const identifier = TERIOCK.CONFIG.competence.levels[amount].identifier;
-        const level = TERIOCK.CONFIG.competence.levels[amount].label;
-        const upgrade = `@Identifier[${identifier}]{${level.toLocaleLowerCase(game.i18n.lang)}}`;
-        const savesLabel = _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.saves");
-        const saves = `@Identifier[interaction:feat]{${savesLabel}}`;
-        this.upgrades.competence.text = `<p>${
-          _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })
-        }</p>`;
-      } else {
-        this.upgrades.competence.text = "";
       }
     }
   }

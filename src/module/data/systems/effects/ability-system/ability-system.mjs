@@ -153,33 +153,7 @@ export default class AbilitySystem
       classes: this.competence.fluent ? [] : [TERIOCK.DISPLAY.panels.styles.faded],
       path: "system.overview.fluent",
     }]);
-    fields.push(...[
-      "system.heightened",
-      { path: "system.endCondition", subgroup: "activation" },
-      { classes: [TERIOCK.DISPLAY.panels.styles.derived], editable: false, path: "system.grantOnlyText" },
-      { classes: [TERIOCK.DISPLAY.panels.styles.derived], editable: false, path: "system.grantUseText" },
-      { classes: [TERIOCK.DISPLAY.panels.styles.derived], editable: false, path: "system.consumeSourceText" },
-      {
-        classes: [TERIOCK.DISPLAY.panels.styles.derived, TERIOCK.DISPLAY.panels.styles.editable],
-        dataset: {
-          icon: TERIOCK.DISPLAY.icons.manifest.ui.numerical,
-          paths: "system.upgrades.score.attribute system.upgrades.score.value",
-          title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.update"),
-        },
-        editable: false,
-        path: "system.upgrades.score.text",
-      },
-      {
-        classes: [TERIOCK.DISPLAY.panels.styles.derived, TERIOCK.DISPLAY.panels.styles.editable],
-        dataset: {
-          icon: TERIOCK.DISPLAY.icons.manifest.competence.fluent,
-          paths: "system.upgrades.competence.attribute system.upgrades.competence.value",
-          title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.update"),
-        },
-        editable: false,
-        path: "system.upgrades.competence.text",
-      },
-    ]);
+    fields.push("system.heightened", { path: "system.endCondition", subgroup: "activation" });
     return fields;
   }
 

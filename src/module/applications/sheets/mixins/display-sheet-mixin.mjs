@@ -199,6 +199,16 @@ export default function DisplaySheetMixin(Base) {
           };
         }),
       );
+      context.derivedBlocks = await Promise.all(
+        this.document.system._derivedBlocks.map(async b => ({
+          ...b,
+          classes: [TERIOCK.DISPLAY.panels.styles.derived, ...(b.classes ?? [])],
+          text: await TeriockTextEditor.enrichHTML(b.text, {
+            relativeTo: this.document,
+            secrets: this.document.isOwner,
+          }),
+        })),
+      );
       context.displayTips = this.document.system.getVisibleTips("sheets");
       context.bars = this._tab === "overview" ? this.constructor.BARS : [];
     }

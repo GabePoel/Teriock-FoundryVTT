@@ -107,6 +107,14 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
+     * Derived text blocks to show after a document's description.
+     * @returns {(Teriock.Panels.PanelBlock & { dataset?: Record<string, string> })[]}
+     */
+    get _derivedBlocks() {
+      return [];
+    }
+
+    /**
      * Options to add values from the sheet menu that aren't HTML fields from {@link _displayFields}.
      * @returns {Teriock.Display.DisplayAddOption[]}
      */
@@ -201,7 +209,7 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.Panels.PanelBlock[]}
      */
     get _panelBlocks() {
-      return fancifyFields(this._displayFields ?? []).map(f => {
+      const blocks = fancifyFields(this._displayFields ?? []).map(f => {
         const schema = this.parent.getFieldForProperty(f.path);
         const value = foundry.utils.getProperty(this.parent._source, f.path)
           || foundry.utils.getProperty(this.parent, f.path);
@@ -210,6 +218,10 @@ export default function BaseSystemMixin(Base) {
         const gm = Boolean(schema?.options.gm || (schema?.options.secret && this.hasSecrets));
         return { classes: f.classes, gm, text, title: f.label || schema?.label };
       }).filter(Boolean);
+      for (const { classes = [], text, title } of this._derivedBlocks) {
+        blocks.push({ classes: [TERIOCK.DISPLAY.panels.styles.derived, ...classes], text, title });
+      }
+      return blocks;
     }
 
     /**

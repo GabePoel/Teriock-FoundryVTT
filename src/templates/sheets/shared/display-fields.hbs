@@ -1,4 +1,4 @@
-{{#if (exists displayFields)}}
+{{#if (or (exists displayFields) (exists derivedBlocks))}}
   <div class="teriock-text-fields">
     {{#each displayFields}}
       <div class="teriock-sheet-section-container">
@@ -13,6 +13,14 @@
           rootId=@root/appId
           toggled=true
         }}
+      </div>
+    {{/each}}
+    {{#each derivedBlocks}}
+      <div class="teriock-sheet-section-container">
+        <div class="form-group stacked {{toClass classes}}">
+          <label {{#each dataset as |value key|}}data-{{ key }}="{{ value }}"{{/each}}>{{ title }}</label>
+          <div class="form-fields">{{{ text }}}</div>
+        </div>
       </div>
     {{/each}}
   </div>

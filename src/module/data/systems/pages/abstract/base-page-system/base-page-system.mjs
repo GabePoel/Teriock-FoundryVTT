@@ -139,7 +139,7 @@ export default class BasePageSystem
     const yes = await super._preUpdate(changes, options, user);
     if (yes === false) { return false; }
 
-    delete changes.system?.subtype;
+    if (changes.system && this.schema.has("subtype")) { changes.system.subtype = this._source.subtype; }
   }
 
   /** @inheritDoc */

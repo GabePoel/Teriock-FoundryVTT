@@ -37,8 +37,6 @@ declare global {
       spellTurning: boolean;
       /** <schema> Fighting style */
       style: Teriock.Keys.Style;
-      /** <derived> Special Rules (Weapon Fighting Style) */
-      styleDescription: string;
       /** <schema> Vitals */
       vitals: boolean;
     }

@@ -252,6 +252,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
     async _preparePartContext(partId, context, options) {
       context = await super._preparePartContext(partId, context, options);
       if (partId !== "sidebar") { return context; }
+      const style = this.document.system.wielding.attacker?.system?.style;
       Object.assign(context, {
         displayedImg: foundry.utils.getProperty(this.document, this.editableImgPath)
           || foundry.utils.getProperty(this.document, `${this.tokenPrefix}.texture.src`),
@@ -262,7 +263,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
         displayedImgRing: this.#imageToDisplay === "token" && this.imgToken.ring.enabled,
         displayedImgTooltip: this.displayedImgTooltip,
         editableImgPath: this.editableImgPath,
-        enrichedStyleDescription: await this._enrich(this.document.system.wielding.attacker?.system?.styleDescription),
+        enrichedStyleDescription: style ? await this._enrich(`<p>@Embed[style:${style} description inline]</p>`) : "",
         takeStatButtons: true,
       });
       const combatant = this.document.defaultCombatant;
