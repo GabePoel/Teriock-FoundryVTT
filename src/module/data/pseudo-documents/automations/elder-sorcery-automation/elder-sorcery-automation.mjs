@@ -33,7 +33,7 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
       maxOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
       minOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
       parts: choiceSlugSetField(TERIOCK.CONFIG.elderSorcery.partsOfSpeech, {
-        columns: 4,
+        columns: 2,
         initial: Object.keys(TERIOCK.CONFIG.elderSorcery.partsOfSpeech),
         inputType: "checkboxes",
       }),
