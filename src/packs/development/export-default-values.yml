@@ -10,7 +10,9 @@ command: >-
         defaults.pseudos[name] ??= {};
         for (const [type, sub] of Object.entries(types)) {
           console.log(type, sub)
-          defaults.pseudos[name][type] ??= sub?.getInitialValue?.({});
+          if (defaults.pseudos[name][type]) continue;
+          defaults.pseudos[name][type] = sub?.getInitialValue?.({});
+          traverseSchema(sub);
         }
       } else if (field?.fields) {
         traverseSchema(field);

@@ -61,7 +61,7 @@ export function cleanDocument(doc) {
     if (doc.type === "ability") { cleanAbility(doc); }
     if (["body", "equipment"].includes(doc.type)) { cleanArmament(doc); }
     if (["character", "creature"].includes(doc.type)) { cleanActor(doc); }
-    stripPseudoDefaults(doc);
+    stripPseudoDefaults(doc.system);
   }
   if (doc.text?.content && doc.type === "class") { doc.text.content = doc.text.content.replaceAll("\n", ""); }
   stripDefaults(doc, documentDefaults(doc));
@@ -101,13 +101,17 @@ function documentDefaults(doc) {
 
 /**
  * Strip default data from PseudoDocuments.
- * @param {AnyCommonDocument} doc
+ * @param {object} data
  */
-function stripPseudoDefaults(doc) {
+function stripPseudoDefaults(data) {
   for (const [collection, types] of Object.entries(DEFAULTS.pseudos)) {
-    const stored = doc.system[collection];
+    const stored = data[collection];
     if (!stored || typeof stored !== "object") { continue; }
-    for (const widget of Object.values(stored)) { stripDefaults(widget, types[widget?.type]); }
+    for (const pseudo of Object.values(stored)) {
+      if (!pseudo || typeof pseudo !== "object") { continue; }
+      stripPseudoDefaults(pseudo);
+      stripDefaults(pseudo, types[pseudo.type]);
+    }
   }
 }
 
