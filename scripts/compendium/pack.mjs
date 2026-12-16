@@ -24,9 +24,13 @@ for (const pack of packs) {
 function transformEntry(doc) {
   doc._stats = Object.assign(doc._stats ?? {}, BASIC_STATS);
   if (doc.system) {
+    const toRecord = (arr) => Object.fromEntries(arr.map((m) => [m._id, m]));
     for (const key of PSEUDO_COLLECTION_KEYS) {
       if (Array.isArray(doc.system[key])) {
-        doc.system[key] = Object.fromEntries(doc.system[key].map((m) => [m._id, m]));
+        for (const m of doc.system[key]) {
+          if (Array.isArray(m.constructionNodes)) { m.constructionNodes = toRecord(m.constructionNodes); }
+        }
+        doc.system[key] = toRecord(doc.system[key]);
       }
     }
   }

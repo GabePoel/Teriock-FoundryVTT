@@ -172,7 +172,10 @@ function cleanEntry(doc) {
       if (doc.system[key]) {
         for (const m of Object.values(doc.system[key])) {
           delete m.sort;
-          for (const n of Object.values(m.constructionNodes ?? {})) { delete n.sort; }
+          if (m.constructionNodes) {
+            m.constructionNodes = Object.values(m.constructionNodes).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+            for (const n of m.constructionNodes) { delete n.sort; }
+          }
           for (const b of m.behaviors ?? []) { delete b._stats; }
         }
         const sorted = sortWidgets(doc.system[key]);
