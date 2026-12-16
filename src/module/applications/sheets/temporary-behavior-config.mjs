@@ -14,7 +14,7 @@ export default class TemporaryBehaviorConfig extends TeriockRegionBehaviorConfig
 
   /**
    * @inheritDoc
-   * @version 370
+   * @version 371
    */
   async _processSubmitData(_event, _form, submitData, _options) {
     this.document.updateSource(submitData);

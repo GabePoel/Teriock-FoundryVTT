@@ -66,7 +66,7 @@ export default class RuleSheet
 
   /**
    * @inheritDoc
-   * @version 370
+   * @version 371
    */
   get title() {
     return `${this.document.typeLabel}: ${this.document.name || this.document.id}`;

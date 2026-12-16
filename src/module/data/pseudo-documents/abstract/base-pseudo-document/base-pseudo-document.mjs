@@ -97,7 +97,7 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
    * @param {string} [options.template] - A template to use for the dialog contents instead of the default.
    * @param {object} [options.context] - Additional render context to provide to the template.
    * @returns {Promise<BasePseudoDocument|null>}
-   * @version 369
+   * @version 371
    */
   static async createDialog(data = {}, createOptions = {}, { context, template, types, ...dialogOptions } = {}) {
     // Identify allowed types

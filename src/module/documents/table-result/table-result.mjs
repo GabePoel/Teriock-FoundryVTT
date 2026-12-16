@@ -106,7 +106,7 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
 
   /**
    * @inheritDoc
-   * @version 370
+   * @version 371
    */
   prepareBaseData() {
     this.prepareIdentifiersData();

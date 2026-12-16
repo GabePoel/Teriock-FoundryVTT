@@ -377,7 +377,7 @@ export default class TeriockCombatTracker
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   _onUpdateInitiative(event) {
     const combat = this.viewed;
@@ -409,7 +409,7 @@ export default class TeriockCombatTracker
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   async _prepareTrackerContext(context, _options) {
     const combat = this.viewed;

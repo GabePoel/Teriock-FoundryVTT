@@ -17,7 +17,7 @@ const { TokenDocument } = foundry.documents;
 export default class TeriockTokenDocument extends mixClasses(TokenDocument, BaseDocumentMixin) {
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   static async createCombatants(tokens, { combat } = {}) {
     combat ??= game.combats.viewed;
@@ -53,7 +53,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   static async deleteCombatants(tokens, { combat } = {}) {
     combat ??= game.combats.viewed;
@@ -63,7 +63,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
 
   /**
    * The color that represents this token's disposition.
-   * @version 369
+   * @version 371
    * @returns {Color}
    */
   get color() {

@@ -115,7 +115,7 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    * @category Groups
    */
   _refreshTurnMarker() {

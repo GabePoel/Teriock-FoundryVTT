@@ -123,7 +123,7 @@ export default function BaseDocumentMixin(Base) {
      * @param {DialogV2RenderCallback} [options.render]
      * @param {ApplicationRenderOptions} [renderOptions]
      * @returns {Promise<Document|null>}
-     * @version 369
+     * @version 371
      */
     static async createDialog(
       data = {},

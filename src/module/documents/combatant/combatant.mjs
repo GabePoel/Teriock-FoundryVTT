@@ -84,7 +84,7 @@ export default class TeriockCombatant
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   _getInitiativeFormula() {
     return this.initiativeModel.rollable;
@@ -104,7 +104,7 @@ export default class TeriockCombatant
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   getInitiativeRoll(formula) {
     formula ||= this._getInitiativeFormula();

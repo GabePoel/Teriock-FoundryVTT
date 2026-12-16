@@ -217,7 +217,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
    * @param {CombatTurnEventContext} context
    * @param {TeriockCombatant} combatant
    * @returns {Promise<void>}
-   * @version 369
+   * @version 371
    * @category Groups
    */
   async #triggerMemberRegionEvents(eventName, context, combatant) {
@@ -348,7 +348,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   _sortCombatants(a, b) {
     const ia = Number.isNumeric(a.initiative) ? a.initiative : -Infinity;
@@ -483,7 +483,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    */
   async resetAll({ updateTurn = true } = {}) {
     const currentId = this.combatant?.id;
@@ -558,7 +558,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
 
   /**
    * @inheritDoc
-   * @version 369
+   * @version 371
    * @category Groups
    */
   setupTurns() {
