@@ -15,11 +15,12 @@ const categoryConfig = {
   },
   class: {
     label: "TYPES.JournalEntryPage.class",
-    suggestions: "registry",
+    suggestions: "CONFIG.class.classes",
     qualifierBuilder: (slug, exec = "exec.") =>
       exec ? `or(@ranks.class.${slug}, @${exec}rank.class.${slug})` : `@rank.class.${slug}`,
   },
   classification: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
     suggestions: "CONFIG.equipment.classifications",
     qualifierBuilder: (slug, exec = "exec.") =>
@@ -31,17 +32,23 @@ const categoryConfig = {
     qualifierBuilder: slug => `@apply.condition.${slug}`,
   },
   damage: {
-    label: "TYPES.JournalEntryPage.damage",
+    label: "TERIOCK.TERMS.HarmSubtypes.damage",
     suggestions: "registry",
     qualifierBuilder: slug => `@damage.${slug}`,
   },
   domain: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
     suggestions: "CONFIG.metaphysics.domains",
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}domain.${slug}`,
   },
-  drain: { label: "TYPES.JournalEntryPage.drain", suggestions: "registry", qualifierBuilder: slug => `@drain.${slug}` },
+  drain: {
+    label: "TERIOCK.TERMS.HarmSubtypes.drain",
+    suggestions: "registry",
+    qualifierBuilder: slug => `@drain.${slug}`,
+  },
   effect: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
     suggestions: "CONFIG.metaphysics.effectTypes",
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}effect.${slug}`,
@@ -58,11 +65,12 @@ const categoryConfig = {
       `or(@${exec}identifier.equipment.${slug}, @armament.identifier.equipment.${slug}, @ammunition.identifier.equipment.${slug})`,
   },
   faction: {
-    label: "TYPES.JournalEntryPage.faction",
+    label: "TERIOCK.TERMS.RuleSubtypes.faction",
     suggestions: "registry",
     qualifierBuilder: slug => `@faction.${slug}`,
   },
   family: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
     suggestions: "CONFIG.species.families",
     qualifierBuilder: slug => `@family.${slug}`,
@@ -84,6 +92,7 @@ const categoryConfig = {
       `or(@${exec}identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
   },
   source: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",
     suggestions: "CONFIG.metaphysics.powerSources",
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}source.${slug}`,
@@ -95,17 +104,24 @@ const categoryConfig = {
     qualifierBuilder: slug => `@species.${slug}`,
   },
   style: {
-    label: "TYPES.JournalEntryPage.style",
+    label: "TERIOCK.TERMS.RuleSubtypes.style",
     suggestions: "registry",
     qualifierBuilder: (slug, exec = "exec.") =>
       `or(@${exec}style.${slug}, @armament.style.${slug}, @ammunition.style.${slug})`,
   },
+  terrain: {
+    homebrew: true,
+    label: "TERIOCK.SCHEMA.Terrains.label",
+    suggestions: "CONFIG.terrain.terrains",
+    qualifierBuilder: slug => `@terrain.${slug}`,
+  },
   tradecraft: {
     label: "TERIOCK.SHEETS.Actor.TABS.tradecrafts",
-    suggestions: "registry",
+    suggestions: "CONFIG.tradecraft.tradecrafts",
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}tradecraft.${slug}`,
   },
   trait: {
+    homebrew: true,
     label: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label",
     suggestions: "CONFIG.species.traits",
     qualifierBuilder: slug => `@trait.${slug}`,

@@ -1,14 +1,15 @@
-import { BaseRoll } from "../../../../../dice/rolls/_module.mjs";
-import { mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
-import { UnitField } from "../../../../fields/_module.mjs";
-import { ExecutedDurationUnitModel } from "../../../../models/unit-models/_module.mjs";
+import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { UnitField } from "../../../fields/_module.mjs";
+import { ExecutedDurationUnitModel } from "../../../models/unit-models/_module.mjs";
 import {
   AffinableSystemMixin,
   AutomatableSystemMixin,
   ExpirableSystemMixin,
+  InstructionsSystemMixin,
   MetaphysicsSystemMixin,
-} from "../../../mixins/_module.mjs";
-import BasePageSystem from "../base-page-system/base-page-system.mjs";
+} from "../../mixins/_module.mjs";
+import { BasePageSystem } from "../abstract/_module.mjs";
 
 /**
  * @extends {BasePageSystem}
@@ -16,14 +17,16 @@ import BasePageSystem from "../base-page-system/base-page-system.mjs";
  * @mixes MetaphysicsSystem
  * @mixes AffinableSystem
  * @mixes ExpirableSystem
+ * @mixes InstructionsSystem
  */
-export default class HarmPageSystem
+export default class HarmSystem
   extends mixClasses(
     BasePageSystem,
     AutomatableSystemMixin,
     MetaphysicsSystemMixin,
     AffinableSystemMixin,
     ExpirableSystemMixin,
+    InstructionsSystemMixin,
   )
 {
   /** @inheritDoc */
@@ -32,8 +35,21 @@ export default class HarmPageSystem
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     automationTags: { harm: true, passive: true, triggered: true },
+    icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
+    img: TERIOCK.DISPLAY.thumbnails.manifest.document.damage,
     tags: { triggerable: true },
+    type: "harm",
   });
+
+  /** @inheritDoc */
+  static get defaultSubtype() {
+    return "damage";
+  }
+
+  /** @inheritDoc */
+  static get subtypes() {
+    return TERIOCK.CONFIG.harm.subtypes;
+  }
 
   /** @inheritDoc */
   static defineSchema() {
@@ -69,6 +85,15 @@ export default class HarmPageSystem
   }
 
   /** @inheritDoc */
+  async _preCreate(data, options, user) {
+    const yes = await super._preCreate(data, options, user);
+    if (yes === false) { return false; }
+
+    const effectType = this.constructor.subtypes[this.subtype]?.effectType;
+    this.parent.updateSource(foundry.utils.mergeObject({ system: { effectTypes: [effectType] } }, data));
+  }
+
+  /** @inheritDoc */
   async getEffectData(execution, toggle) {
     const seconds = await BaseRoll.getValue(this.duration.formula, execution.getRollData());
     return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
@@ -76,7 +101,7 @@ export default class HarmPageSystem
       duration: { expiry: null, seconds: seconds >= TERIOCK.CONST.INF / 10 ? undefined : seconds },
       name: _loc("TERIOCK.SYSTEMS.Harm.EMBED.effectName", {
         name: this.parent.name,
-        type: _loc(TERIOCK.CONFIG.command[this.parent.type].label),
+        type: _loc(TERIOCK.CONFIG.command[this.subtype].label),
       }),
       system: { kind: "flaw" },
     });

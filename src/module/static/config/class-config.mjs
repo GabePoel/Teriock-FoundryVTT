@@ -145,8 +145,11 @@ export default {
     },
     ...kindConfig.child,
   },
+  /** @enum {Teriock.Config.PageSubtypeEntry} */
+  subtypes: { spec: { label: "TERIOCK.TERMS.ClassSubtypes.spec" } },
 };
 
 preLocalizeObject("CONFIG.class.archetypes", { keys: ["label"], sort: true });
 preLocalizeObject("CONFIG.class.classes", { keys: ["label"] });
 preLocalizeObject("CONFIG.class.kind", { keys: ["label"] });
+preLocalizeObject("CONFIG.class.subtypes", { keys: ["label"], sort: true });

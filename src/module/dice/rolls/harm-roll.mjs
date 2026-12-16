@@ -5,7 +5,7 @@ import CommandsRoll from "./commands-roll/commands-roll.mjs";
 export default class HarmRoll extends CommandsRoll {
   /**
    * Cached array of harms to reduce async calls.
-   * @type {TeriockJournalEntryPage<"damage" | "drain">[]}
+   * @type {TeriockJournalEntryPage<"harm">[]}
    */
   _harms;
 
@@ -50,7 +50,7 @@ export default class HarmRoll extends CommandsRoll {
 
   /**
    * The harms that are invoked by this roll.
-   * @returns {Promise<TeriockJournalEntryPage<"damage" | "drain">[]>}
+   * @returns {Promise<TeriockJournalEntryPage<"harm">[]>}
    */
   async getHarmArray() {
     if (this._harms) { return this._harms; }

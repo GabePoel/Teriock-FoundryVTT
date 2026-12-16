@@ -1,3 +1,5 @@
+@use "../mixins" as mixins;
+
 @mixin content-link-mixin() {
   background: none;
   border: none;
@@ -8,6 +10,7 @@
   word-break: break-all;
 
   i {
+    @include mixins.inline-icon-sizing;
     color: var(--content-link-icon-color);
     font-size: 0.8em;
     margin-right: 0.15em;

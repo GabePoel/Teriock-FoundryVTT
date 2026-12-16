@@ -1,6 +1,7 @@
 import { ChangeValueField, ExtendedSetField, FormulaField, IdentifierField, SlugField } from "../_module.mjs";
 import { _sloc } from "../../../helpers/localization.mjs";
 import { changeTypeChoices, formatDynamicSelectOptions, objectMap } from "../../../utils/_module.mjs";
+import { categorySuggestions } from "./suggestions.mjs";
 
 const {
   ArrayField,
@@ -440,7 +441,7 @@ export function tradecraftsField(options = {}) {
  * @category Terrain
  */
 export function terrainsField(options = {}) {
-  return suggestionSlugSetField(TERIOCK.CONFIG.terrain.terrains, {
+  return suggestionSlugSetField("terrain", {
     hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
     label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
     ...options,
@@ -486,13 +487,13 @@ export function choiceSetField(choices, options = {}) {
 }
 
 /**
- * Field for selecting identifiers from a config table that also accepts custom ones.
- * @param {Record<Slug, { label: string }>} table
+ * Field for selecting identifiers from a category's suggestions that also accepts custom ones.
+ * @param {string} category
  * @param {ArrayFieldOptions & Teriock.Fields._ExtendedSetFieldOptions} [options]
  * @returns {ExtendedSetField}
  */
-export function suggestionSlugSetField(table, options = {}) {
-  return new ExtendedSetField(new SlugField({ suggestions: table }), options);
+export function suggestionSlugSetField(category, options = {}) {
+  return new ExtendedSetField(new SlugField({ suggestions: () => categorySuggestions(category) }), options);
 }
 
 /**
@@ -500,13 +501,12 @@ export function suggestionSlugSetField(table, options = {}) {
  * @returns {Record<"domains" | "effectTypes" | "elements" | "powerSources", ExtendedSetField>}
  */
 export function metaphysicsSchema() {
-  const { domains, effectTypes, elements, powerSources } = TERIOCK.CONFIG.metaphysics;
   const label = key => _sloc(`TERIOCK.SYSTEMS.Metaphysics.FIELDS.${key}.label`);
   return {
-    domains: suggestionSlugSetField(domains, { label: label("domains") }),
-    effectTypes: suggestionSlugSetField(effectTypes, { label: label("effectTypes") }),
-    elements: choiceSlugSetField(elements, { label: label("elements") }),
-    powerSources: suggestionSlugSetField(powerSources, { label: label("powerSources") }),
+    domains: suggestionSlugSetField("domain", { label: label("domains") }),
+    effectTypes: suggestionSlugSetField("effect", { label: label("effectTypes") }),
+    elements: choiceSlugSetField(TERIOCK.CONFIG.metaphysics.elements, { label: label("elements") }),
+    powerSources: suggestionSlugSetField("source", { label: label("powerSources") }),
   };
 }
 
@@ -517,7 +517,7 @@ export function metaphysicsSchema() {
  */
 export function factionsField(options = {}) {
   return new ExtendedSetField(new SlugField({ types: ["faction"] }), {
-    label: "TERIOCK.DOCUMENTS.JournalEntryPage.faction.plural",
+    label: "TERIOCK.SCHEMA.Factions.label",
     ...options,
   });
 }
@@ -527,11 +527,10 @@ export function factionsField(options = {}) {
  * @returns {Record<"families" | "traits", ExtendedSetField>}
  */
 export function taxonomySchema() {
-  const { families, traits } = TERIOCK.CONFIG.species;
   const label = key => _sloc(`TERIOCK.SYSTEMS.Taxonomy.FIELDS.${key}.label`);
   return {
-    families: suggestionSlugSetField(families, { label: label("families") }),
-    traits: suggestionSlugSetField(traits, { label: label("traits") }),
+    families: suggestionSlugSetField("family", { label: label("families") }),
+    traits: suggestionSlugSetField("trait", { label: label("traits") }),
   };
 }
 

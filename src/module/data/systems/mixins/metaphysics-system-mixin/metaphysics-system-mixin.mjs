@@ -1,3 +1,4 @@
+import { getName } from "../../../../utils/_module.mjs";
 import { levelField, metaphysicsSchema } from "../../../fields/tools/builders.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 
@@ -92,13 +93,13 @@ export default function MetaphysicsSystemMixin(Base) {
       return [
         ...Array.from(this.powerSources).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.powerSources[t]?.label ?? t,
+            label: TERIOCK.CONFIG.metaphysics.powerSources[t]?.label ?? getName(`source:${t}`),
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.powerSources.label",
           };
         }),
         ...Array.from(this.domains).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.domains[t]?.label ?? t,
+            label: TERIOCK.CONFIG.metaphysics.domains[t]?.label ?? getName(`domain:${t}`),
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.domains.label",
           };
         }),
@@ -110,7 +111,7 @@ export default function MetaphysicsSystemMixin(Base) {
         }),
         ...Array.from(this.effectTypes.difference(this.powerSources)).map(t => {
           return {
-            label: TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label ?? t,
+            label: TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label ?? getName(`effect:${t}`),
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
           };
         }),

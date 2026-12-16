@@ -1,3 +1,4 @@
+import { categorySuggestions } from "../../data/fields/tools/suggestions.mjs";
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import consumableContext from "./consumable-context.mjs";
 import executableContext from "./executable-context.mjs";
@@ -63,8 +64,8 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.values(TERIOCK.CONFIG.command).filter(v => v.numeric).forEach(v => {
     armamentContext[`command.${v.slug}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.command", { name: v.label });
   });
-  Object.entries(TERIOCK.CONFIG.equipment.classifications).forEach(([k, v]) => {
-    armamentContext[`classification.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.classification", { name: v.label });
+  Object.entries(categorySuggestions("classification")).forEach(([k, name]) => {
+    armamentContext[`classification.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.classification", { name });
   });
   game.teriock.identifiers.equipmentTypes.entries().filter(([, e]) => e.name).forEach(([k, e]) => {
     armamentContext[`equipment.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.equipment", { name: e.name });

@@ -7,9 +7,13 @@ import { BasePageSystem } from "./abstract/_module.mjs";
 export default class RuleSystem extends BasePageSystem {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
-    icon: TERIOCK.DISPLAY.icons.manifest.document.core,
+    icon: TERIOCK.DISPLAY.icons.manifest.document.rule,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.rule,
-    tags: { developer: true },
     type: "rule",
   });
+
+  /** @inheritDoc */
+  static get subtypes() {
+    return TERIOCK.CONFIG.rule.subtypes;
+  }
 }

@@ -108,15 +108,7 @@ const DOCUMENT_TYPES = {
       htmlFields: ["attributeIncrease", "hpIncrease", "innateRanks", "mpIncrease"],
     }),
   },
-  JournalEntryPage: {
-    class: BASE_PAGE,
-    damage: mergeObjects(BASE_PAGE, MAKES_EFFECT),
-    drain: mergeObjects(BASE_PAGE, MAKES_EFFECT),
-    faction: BASE_PAGE,
-    rule: BASE_PAGE,
-    style: BASE_PAGE,
-    table: {},
-  },
+  JournalEntryPage: { class: BASE_PAGE, harm: mergeObjects(BASE_PAGE, MAKES_EFFECT), rule: THUMBNAIL, table: {} },
   RegionBehavior: { difficultTerrain: {}, setTerrain: {}, suppress: {} },
 };
 

@@ -62,7 +62,7 @@ export default class BaseExecution extends BaseDataModel {
   /** @type {Record<string, string>} */
   choices = {};
 
-  /** @type {TeriockJournalEntryPage<"damage"|"drain">[]} */
+  /** @type {TeriockJournalEntryPage<"harm">[]} */
   harms = [];
 
   /** @type {TeriockChatMessage|undefined} */

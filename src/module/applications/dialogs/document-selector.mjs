@@ -1,4 +1,10 @@
-import { fromIdentifierLocal, fromQualifier, makeIconClass, resolveDocuments } from "../../utils/_module.mjs";
+import {
+  fromIdentifierLocal,
+  fromQualifier,
+  getTypeImg,
+  makeIconClass,
+  resolveDocuments,
+} from "../../utils/_module.mjs";
 import ResolvableDialog from "../api/resolvable-dialog.mjs";
 
 const { SearchFilter } = foundry.applications.ux;
@@ -225,7 +231,7 @@ export default class DocumentSelector extends ResolvableDialog {
       documents.push(
         ...Object.values(game.teriock.identifiers.getEntries(type, { permission: "LIMITED" })).filter(v =>
           !knownUuids.has(v?.uuid)
-        ),
+        ).map(v => ({ ...v, img: v.img ?? getTypeImg(type) })),
       );
     }
     for (const packId of globalPacks) {

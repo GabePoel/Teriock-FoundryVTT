@@ -1,3 +1,4 @@
+import { getName } from "../../../../utils/_module.mjs";
 import { levelField, taxonomySchema } from "../../../fields/tools/builders.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 
@@ -60,7 +61,7 @@ export default function TaxonomySystemMixin(Base) {
         ...Array.from(
           traits,
           t => ({
-            label: TERIOCK.CONFIG.species.traits[t]?.label ?? t,
+            label: TERIOCK.CONFIG.species.traits[t]?.label ?? getName(`trait:${t}`),
             tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label",
           }),
         ),
@@ -73,7 +74,7 @@ export default function TaxonomySystemMixin(Base) {
         ...Array.from(
           families,
           f => ({
-            label: TERIOCK.CONFIG.species.families[f]?.label ?? f,
+            label: TERIOCK.CONFIG.species.families[f]?.label ?? getName(`family:${f}`),
             tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
           }),
         ),

@@ -37,7 +37,7 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
       attuned: new TernaryField({ label: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned" }),
-      classifications: suggestionSlugSetField(TERIOCK.CONFIG.equipment.classifications, {
+      classifications: suggestionSlugSetField("classification", {
         label: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
       }),
       consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),

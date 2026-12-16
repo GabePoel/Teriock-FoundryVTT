@@ -40,15 +40,7 @@ import {
   SpeciesSystem,
 } from "./items/_module.mjs";
 import { BaseMessageSystem, InteractiveSystem, SharedSystem, TriggeredSystem } from "./messages/_module.mjs";
-import {
-  ClassSystem,
-  DamageSystem,
-  DrainSystem,
-  FactionSystem,
-  RuleSystem,
-  StyleSystem,
-  TableSystem,
-} from "./pages/_module.mjs";
+import { ClassSystem, HarmSystem, RuleSystem, TableSystem } from "./pages/_module.mjs";
 
 declare global {
   export interface ActiveEffectSystemMap {
@@ -116,11 +108,8 @@ declare global {
 
   export interface JournalEntryPageSystemMap {
     class: ClassSystem;
-    damage: DamageSystem;
-    drain: DrainSystem;
-    faction: FactionSystem;
+    harm: HarmSystem;
     rule: RuleSystem;
-    style: StyleSystem;
     table: TableSystem;
   }
 

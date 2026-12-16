@@ -1,3 +1,4 @@
+import { categorySuggestions } from "../../data/fields/tools/suggestions.mjs";
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import affiliationContext from "./affiliation-context.mjs";
 import taxonomyContext from "./taxonomy-context.mjs";
@@ -159,8 +160,8 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.actor.senses).forEach(([k, v]) => {
     Object.assign(actorContext, { [`sense.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.sense", { name: v.label }) });
   });
-  Object.entries(TERIOCK.CONFIG.terrain.terrains).forEach(([k, v]) => {
-    Object.assign(actorContext, { [`terrain.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.terrain", { name: v.label }) });
+  Object.entries(categorySuggestions("terrain")).forEach(([k, name]) => {
+    Object.assign(actorContext, { [`terrain.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.Actor.terrain", { name }) });
   });
   Object.entries(TERIOCK.STATUSES.conditions).forEach(([k, v]) => {
     Object.assign(actorContext, { [`condition.${k}`]: v.name });

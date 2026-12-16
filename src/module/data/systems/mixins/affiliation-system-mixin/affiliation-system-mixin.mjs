@@ -28,7 +28,7 @@ export default function AffiliationSystemMixin(Base) {
     get _affiliationBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.document.faction,
-        label: _loc("TERIOCK.DOCUMENTS.JournalEntryPage.faction.plural"),
+        label: _loc("TERIOCK.SCHEMA.Factions.label"),
         wrappers: Panel.simplifyTags(this._affiliationTags),
       };
     }
@@ -40,7 +40,7 @@ export default function AffiliationSystemMixin(Base) {
     get _affiliationTags() {
       return Array.from(
         this.affiliations,
-        f => ({ label: getName(`faction:${f}`), tooltip: "TERIOCK.DOCUMENTS.JournalEntryPage.faction.plural" }),
+        f => ({ label: getName(`faction:${f}`), tooltip: "TERIOCK.SCHEMA.Factions.label" }),
       );
     }
 

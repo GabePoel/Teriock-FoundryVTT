@@ -28,7 +28,8 @@ export default class TeriockJournalEntryPage
    * @returns {{system: {img: string|undefined}}}
    */
   static getDefaultArtwork(data) {
-    return { system: { img: CONFIG.JournalEntryPage.dataModels[data?.type]?.metadata?.img } };
+    const model = CONFIG.JournalEntryPage.dataModels[data?.type];
+    return { system: { img: model?.subtypes?.[data?.system?.subtype]?.img ?? model?.metadata?.img } };
   }
 
   /**
@@ -36,18 +37,29 @@ export default class TeriockJournalEntryPage
    * @category Identifiers
    */
   static getIdentifierType(doc) {
-    if (doc.type === "rule") {
-      const ruleType = doc.getFlag("teriock", "ruleType") ?? doc.parent?.getFlag("teriock", "ruleType");
-      if (typeof ruleType === "string") { return teriock.utils.toSlug(ruleType); }
-    }
+    const subtype = foundry.utils.getProperty(doc, "system.subtype");
+    if (subtype) { return teriock.utils.toSlug(subtype); }
     return super.getIdentifierType(doc);
   }
 
   /** @inheritDoc */
   static migrateData(source, options) {
-    if (source.type === "tradecraft") {
-      source.type = "rule";
-      foundry.utils.setProperty(source, "flags.teriock.ruleType", "tradecraft");
+    const retype = { damage: "harm", drain: "harm", faction: "rule", style: "rule", tradecraft: "rule" }[source.type];
+    if (retype) {
+      foundry.utils.setProperty(source, "system.subtype", source.type);
+      source.type = retype;
+    }
+    const ruleType = source.flags?.teriock?.ruleType;
+    if (ruleType !== undefined) {
+      if (source.type === "rule" && !source.system?.subtype) {
+        foundry.utils.setProperty(source, "system.subtype", ruleType);
+      }
+      delete source.flags.teriock.ruleType;
+    }
+    const model = CONFIG.JournalEntryPage.dataModels[source.type];
+    const img = source.system?.img;
+    if (img && [model?.metadata.img, ...Object.values(model?.subtypes ?? {}).map(s => s.img)].includes(img)) {
+      source.system.img = null;
     }
     return super.migrateData(source, options);
   }
@@ -79,10 +91,8 @@ export default class TeriockJournalEntryPage
 
   /** @inheritDoc */
   get typeIcon() {
-    if (this.type === "rule") {
-      return this.getFlag("teriock", "ruleIcon") ?? this.parent?.getFlag("teriock", "ruleIcon") ?? super.typeIcon;
-    }
-    return super.typeIcon;
+    return this.getFlag("teriock", "ruleIcon") ?? this.system?.constructor.subtypes?.[this.system.subtype]?.icon
+      ?? super.typeIcon;
   }
 
   /** @inheritDoc */

@@ -37,8 +37,8 @@ export default function BaseDocumentSheetMixin(Base) {
     }
 
     /** @inheritDoc */
-    async _onFirstRender(context, options) {
-      await super._onFirstRender(context, options);
+    async _onRender(context, options) {
+      await super._onRender(context, options);
       if (!this.options.teriock?.autoIcon || !this.window.header) { return; }
       const icon = this.document.typeIcon;
       if (icon) { this.window.icon.className = makeIconClass(icon, "title"); }

@@ -42,6 +42,7 @@ declare global {
 
     export type CategoryEntry = {
       format?: string;
+      homebrew?: boolean;
       imgCategory?: string;
       label: string;
       suggestions: string | "none" | "registry";
@@ -218,6 +219,10 @@ declare global {
     export type ExpansionEntry = DeliveryEntry & { needsSaveAttribute?: boolean };
 
     export type KindEntry = { color: string, icon: string, label: string };
+
+    export type HarmSubtypeEntry = PageSubtypeEntry & { effectType: string };
+
+    export type PageSubtypeEntry = { developer?: boolean, icon?: string, img?: string, label: string };
 
     export type PseudoDocumentEntry<TPseudo> = {
       dataModels: Record<string, TPseudo>;

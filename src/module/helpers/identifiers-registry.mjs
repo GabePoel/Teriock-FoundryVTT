@@ -205,7 +205,7 @@ export default class IdentifiersRegistry {
     const group = typeMap.get(id);
     const existing = group.get(uuid);
     group.set(uuid, {
-      img: data.img ?? existing?.img,
+      img: "img" in data ? data.img : existing?.img,
       isType: data.isType ?? existing?.isType ?? false,
       name: data.name ?? existing?.name,
       // World UUIDs parse to a collection so the prefix is what distinguishes a pack
@@ -397,7 +397,8 @@ export default class IdentifiersRegistry {
     if (!uuid || !identifier || document.sup || !document.trackable) { return; }
     const field = TYPE_FIELDS[document.type];
     const isType = Boolean(field) && document.system?.[field] === document.system?.slug;
-    this.track(identifier, uuid, { img: document.img, isType, name: document.name });
+    const img = (document._source.img ?? document._source.system?.img) || undefined;
+    this.track(identifier, uuid, { img, isType, name: document.name });
   }
 
   /**

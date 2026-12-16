@@ -19,6 +19,7 @@ import effectConfig from "./effect-config.mjs";
 import elderSorceryConfig from "./elder-sorcery-config.mjs";
 import equipmentConfig from "./equipment-config.mjs";
 import hackConfig from "./hack-config.mjs";
+import harmConfig from "./harm-config.mjs";
 import kindConfig from "./kind-config.mjs";
 import lengthConfig from "./length-config.mjs";
 import mathConfig from "./math-config.mjs";
@@ -27,6 +28,7 @@ import morphConfig from "./morph-config.mjs";
 import pathConfig from "./path-config.mjs";
 import piercingConfig from "./piercing-config.mjs";
 import referenceConfig from "./reference-config.mjs";
+import ruleConfig from "./rule-config.mjs";
 import speciesConfig from "./species-config.mjs";
 import statConfig from "./stat-config.mjs";
 import terrainConfig from "./terrain-config.mjs";
@@ -58,6 +60,7 @@ const config = {
   elderSorcery: elderSorceryConfig,
   equipment: equipmentConfig,
   hack: hackConfig,
+  harm: harmConfig,
   kind: kindConfig,
   length: lengthConfig,
   math: mathConfig,
@@ -66,6 +69,7 @@ const config = {
   path: pathConfig,
   piercing: piercingConfig,
   reference: referenceConfig,
+  rule: ruleConfig,
   species: speciesConfig,
   stat: statConfig,
   terrain: terrainConfig,

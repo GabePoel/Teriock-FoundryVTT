@@ -10,9 +10,10 @@ const CONFIG_SUGGESTIONS = {};
  * @category Identifiers
  */
 export function categorySuggestions(category) {
-  const path = TERIOCK.CONFIG.category[category]?.suggestions;
+  const { homebrew, suggestions: path } = TERIOCK.CONFIG.category[category] ?? {};
   if (!path || path === "none") { return {}; }
   if (path === "registry") { return game.teriock.identifiers.getNames(category, { permission: "LIMITED" }); }
   CONFIG_SUGGESTIONS[path] ??= objectMap(foundry.utils.getProperty(TERIOCK, path) || {}, e => e.label ?? e);
-  return CONFIG_SUGGESTIONS[path];
+  if (!homebrew) { return CONFIG_SUGGESTIONS[path]; }
+  return { ...game.teriock.identifiers.getNames(category, { permission: "LIMITED" }), ...CONFIG_SUGGESTIONS[path] };
 }

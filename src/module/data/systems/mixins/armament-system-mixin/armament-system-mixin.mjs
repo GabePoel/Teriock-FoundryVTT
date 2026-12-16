@@ -50,7 +50,7 @@ export default function ArmamentSystemMixin(Base) {
       return Object.assign(super.defineSchema(), {
         av: new fields.EmbeddedDataField(DefenseModel),
         bv: new fields.EmbeddedDataField(DefenseModel),
-        classifications: suggestionSlugSetField(TERIOCK.CONFIG.equipment.classifications),
+        classifications: suggestionSlugSetField("classification"),
         commands: new fields.SetField(
           new fields.StringField({
             choices: objectMap(TERIOCK.CONFIG.command, i => i.numeric?.take, {
@@ -153,7 +153,7 @@ export default function ArmamentSystemMixin(Base) {
     get _classificationTags() {
       return Array.from(this.classifications).map(t => {
         return {
-          label: TERIOCK.CONFIG.equipment.classifications[t]?.label ?? t,
+          label: TERIOCK.CONFIG.equipment.classifications[t]?.label ?? getName(`classification:${t}`),
           tooltip: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
         };
       });

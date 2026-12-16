@@ -60,8 +60,18 @@ export function getName(identifier) {
  * @category Identifiers
  */
 export function getIcon(identifier) {
-  const parsed = parseIdentifier(identifier);
-  return getSystemClass(parsed?.type)?.metadata.icon ?? TERIOCK.DISPLAY.icons.manifest.ui.document;
+  const { type } = parseIdentifier(identifier);
+  return getSystemClass(type)?.metadata.icon ?? getPageSubtype(type)?.icon
+    ?? TERIOCK.DISPLAY.icons.manifest.ui.document;
+}
+
+/**
+ * Get the page subtype entry for an identifier type.
+ * @param {string} type
+ * @returns {Teriock.Config.PageSubtypeEntry|undefined}
+ */
+function getPageSubtype(type) {
+  return Object.values(CONFIG.JournalEntryPage.dataModels).map(m => m.subtypes?.[type]).find(Boolean);
 }
 
 /**
@@ -84,7 +94,16 @@ export function getSystemClass(type) {
  */
 export function getTypeLabel(type) {
   const documentName = getSystemClass(type)?.metadata.documentName;
-  return documentName ? _loc(CONFIG[documentName].typeLabels[type]) : undefined;
+  return documentName ? _loc(CONFIG[documentName].typeLabels[type]) : getPageSubtype(type)?.label;
+}
+
+/**
+ * Get the default image for a system subtype or page subtype.
+ * @param {string} type
+ * @returns {string|undefined}
+ */
+export function getTypeImg(type) {
+  return getSystemClass(type)?.metadata.img ?? getPageSubtype(type)?.img;
 }
 
 /**

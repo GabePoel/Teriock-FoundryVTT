@@ -34,7 +34,7 @@ export function cleanDocument(doc) {
   delete doc.author;
   delete doc.ownership;
   if (doc.type && !doc._key.startsWith("!journal.pages!")) { delete doc.sort; }
-  if (["damage", "drain", "tradecraft"].includes(doc.type)) { delete doc.flags; }
+  if (doc.type === "harm") { delete doc.flags; }
   if (doc._stats) {
     delete doc._stats.createdTime;
     delete doc._stats.duplicateSource;

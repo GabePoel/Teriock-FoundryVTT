@@ -2,6 +2,8 @@ import { TeriockTextEditor } from "../../applications/ux/_module.mjs";
 import { AbstractDataMixin, PseudoControllerDataMixin } from "../../data/mixins/_module.mjs";
 import { checkFieldVisibility, createElement, makeIconClass, mixClasses } from "../../utils/_module.mjs";
 
+const { FormDataExtended } = foundry.applications.ux;
+
 /**
  * @import { ApplicationRenderOptions } from "@client/applications/_types.mjs";
  * @import { DialogV2RenderCallback } from "@client/applications/api/dialog.mjs";
@@ -135,7 +137,8 @@ export default function BaseDocumentMixin(Base) {
         types = types?.filter(t => !CONFIG[this.documentName]?.dataModels?.[t]?.metadata?.tags?.developer);
       }
       const typeConfig = type => CONFIG[(type ? this.getTypeClass(type) : this).documentName];
-      const defaultName = type => this.getTypeClass(type).defaultName({ ...nameContext, pack, parent, type });
+      const defaultName = (type, system) =>
+        this.getTypeClass(type).defaultName({ ...system, ...nameContext, pack, parent, type });
       const typeIcon = type => typeConfig(type).typeIcons?.[type] ?? typeConfig(type).sidebarIcon;
       return super.createDialog(data, createOptions, {
         // Replace the default change type listener so that we can have custom default names and icons and also have the
@@ -143,25 +146,33 @@ export default function BaseDocumentMixin(Base) {
         render: (event, dialog) => {
           render?.(event, dialog);
           const form = dialog.element.querySelector("form");
+          const typeGroup = form.elements.type?.closest(".form-group");
+          const typeHint = typeGroup?.querySelector(".hint") ?? createElement("p", { className: "hint" });
+          typeGroup?.after(typeHint);
           let previousType;
           const onChange = () => {
             const type = form.elements.type?.value || data.type || typeConfig().defaultType;
             if (type !== previousType) {
               previousType = type;
               for (const element of form.querySelectorAll("[data-system-field]")) { element.remove(); }
-              if (form.elements.name) { form.elements.name.placeholder = defaultName(type); }
-              const typeGroup = form.elements.type?.closest(".form-group");
-              if (typeGroup) {
-                const hintElement = typeGroup.querySelector(".hint")
-                  ?? typeGroup.appendChild(createElement("p", { className: "hint" }));
-                hintElement.textContent = _loc(typeConfig(type).typeHints?.[type]);
-              }
+              typeHint.textContent = _loc(typeConfig(type).typeHints?.[type]);
               dialog.window.icon.className = `window-icon ${typeIcon(type)}`;
+            }
+            if (form.elements.name) {
+              const { system } = foundry.utils.expandObject(new FormDataExtended(form).object);
+              form.elements.name.placeholder = defaultName(type, system);
             }
             typeConfig(type).dataModels?.[type]?._onChangeCreateDialog?.(dialog);
           };
           onChange();
           form.addEventListener("input", onChange);
+          const { ok } = dialog.options.buttons;
+          const { callback } = ok;
+          ok.callback = (event, button, d) => {
+            const { name } = form.elements;
+            if (name && !name.value.trim()) { name.value = name.placeholder; }
+            return callback(event, button, d);
+          };
         },
         ...options,
         types,
