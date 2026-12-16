@@ -1,5 +1,5 @@
 import { IdentifierField } from "../../data/fields/_module.mjs";
-import { getName, getTypeImg, parseIdentifier } from "../../utils/_module.mjs";
+import { getName } from "../../utils/_module.mjs";
 
 const { TableResultConfig } = foundry.applications.sheets;
 
@@ -14,7 +14,7 @@ export default class TeriockTableResultConfig extends TableResultConfig {
     const identifier = foundry.utils.getProperty(data, "flags.teriock.documentIdentifier");
     if (identifier && !data.documentUuid) {
       data.name = getName(identifier);
-      data.img = game.teriock.identifiers.getImg(identifier) ?? getTypeImg(parseIdentifier(identifier).type) ?? null;
+      data.img = game.teriock.identifiers.getImg(identifier) ?? null;
     }
   }
 

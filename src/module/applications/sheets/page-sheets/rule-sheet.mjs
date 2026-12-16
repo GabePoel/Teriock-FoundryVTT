@@ -64,14 +64,16 @@ export default class RuleSheet
   /** @type {Record<string, HandlebarsTemplatePart>} */
   static VIEW_PARTS = { content: { root: true, template: "teriock/sheets/pages/text-view" } };
 
-  /** @inheritDoc */
-  async _prepareContext(options) {
-    return Object.assign(await super._prepareContext(options), { imgPath: "system.img" });
+  /**
+   * @inheritDoc
+   * @version 370
+   */
+  get title() {
+    return `${this.document.typeLabel}: ${this.document.name || this.document.id}`;
   }
 
   /** @inheritDoc */
-  async _prepareHeaderContext(context, options) {
-    await super._prepareHeaderContext(context, options);
-    context.subtypes = this.document.system.constructor.subtypeChoices(this.document._source.system.subtype);
+  async _prepareContext(options) {
+    return Object.assign(await super._prepareContext(options), { imgPath: "system.img" });
   }
 }

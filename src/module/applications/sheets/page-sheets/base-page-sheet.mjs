@@ -58,6 +58,14 @@ export default class BasePageSheet
   /** @type {Record<string, HandlebarsTemplatePart>} */
   static VIEW_PARTS = { content: { template: "teriock/sheets/pages/text-view" } };
 
+  /**
+   * @inheritDoc
+   * @version 371
+   */
+  get title() {
+    return `${this.document.typeLabel}: ${this.document.name || this.document.id}`;
+  }
+
   /** @inheritDoc */
   _canRender(_options) {
     return true;

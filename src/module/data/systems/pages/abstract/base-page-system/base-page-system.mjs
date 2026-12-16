@@ -90,14 +90,11 @@ export default class BasePageSystem
 
   /**
    * Subtype choices to offer, leaving out developer subtypes unless in developer mode.
-   * @param {string} [current] - A subtype to offer regardless.
    * @returns {Record<string, { label: string }>}
    */
-  static subtypeChoices(current) {
+  static subtypeChoices() {
     const developer = game.settings.get("teriock", "developerMode");
-    const choices = Object.fromEntries(
-      Object.entries(this.subtypes).filter(([k, s]) => developer || !s.developer || k === current),
-    );
+    const choices = Object.fromEntries(Object.entries(this.subtypes).filter(([, s]) => developer || !s.developer));
     return this.defaultSubtype ? choices : choicesWithNone(choices);
   }
 
@@ -108,27 +105,20 @@ export default class BasePageSystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    return [
-      ...super._displayInputs,
-      {
-        choices: {
-          "": _loc("JOURNAL.Uncategorized"),
-          ...Object.fromEntries(
-            this.parent.parent?.categories.contents.sort((a, b) => a.sort - b.sort).map(c => [c.id, c.name]) ?? [],
-          ),
-        },
-        path: "category",
-      },
-      ...(this.schema.fields.subtype
-        ? [{ choices: this.constructor.subtypeChoices(this.subtype), path: "system.subtype" }]
-        : []),
-      {
-        choices: Object.fromEntries(
-          Array.fromRange(3, 1).map(level => [level, _loc("JOURNALENTRYPAGE.Level", { level })]),
+    return [...super._displayInputs, {
+      choices: {
+        "": _loc("JOURNAL.Uncategorized"),
+        ...Object.fromEntries(
+          this.parent.parent?.categories.contents.sort((a, b) => a.sort - b.sort).map(c => [c.id, c.name]) ?? [],
         ),
-        path: "title.level",
       },
-    ];
+      path: "category",
+    }, {
+      choices: Object.fromEntries(
+        Array.fromRange(3, 1).map(level => [level, _loc("JOURNALENTRYPAGE.Level", { level })]),
+      ),
+      path: "title.level",
+    }];
   }
 
   /** @inheritDoc */
@@ -142,13 +132,15 @@ export default class BasePageSystem
   }
 
   /** @inheritDoc */
-  getRollData() {
-    return {};
+  async _preUpdate(changes, options, user) {
+    const yes = await super._preUpdate(changes, options, user);
+    if (yes === false) { return false; }
+
+    delete changes.system?.subtype;
   }
 
   /** @inheritDoc */
-  prepareBaseData() {
-    super.prepareBaseData();
-    this.img ||= this.constructor.subtypes[this.subtype]?.img ?? this.metadata.img;
+  getRollData() {
+    return {};
   }
 }

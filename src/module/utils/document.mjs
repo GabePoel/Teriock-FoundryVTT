@@ -98,15 +98,6 @@ export function getTypeLabel(type) {
 }
 
 /**
- * Get the default image for a system subtype or page subtype.
- * @param {string} type
- * @returns {string|undefined}
- */
-export function getTypeImg(type) {
-  return getSystemClass(type)?.metadata.img ?? getPageSubtype(type)?.img;
-}
-
-/**
  * Find the best document from a string that describes it. The preference goes identifiers then names.
  * @param {Identifier|Slug|string} lookup
  * @param {TeriockActiveEffect|TeriockActor|TeriockItem} [relativeTo]

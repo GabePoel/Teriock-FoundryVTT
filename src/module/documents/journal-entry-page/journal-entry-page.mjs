@@ -29,7 +29,8 @@ export default class TeriockJournalEntryPage
    */
   static getDefaultArtwork(data) {
     const model = CONFIG.JournalEntryPage.dataModels[data?.type];
-    return { system: { img: model?.subtypes?.[data?.system?.subtype]?.img ?? model?.metadata?.img } };
+    const subtype = data?.system?.subtype || model?.defaultSubtype;
+    return { system: { img: model?.subtypes?.[subtype]?.img ?? model?.metadata?.img } };
   }
 
   /**
@@ -56,10 +57,8 @@ export default class TeriockJournalEntryPage
       }
       delete source.flags.teriock.ruleType;
     }
-    const model = CONFIG.JournalEntryPage.dataModels[source.type];
-    const img = source.system?.img;
-    if (img && [model?.metadata.img, ...Object.values(model?.subtypes ?? {}).map(s => s.img)].includes(img)) {
-      source.system.img = null;
+    if (CONFIG.JournalEntryPage.dataModels[source.type]?.schema.fields.img && !source.system?.img) {
+      foundry.utils.setProperty(source, "system.img", this.getDefaultArtwork(source).system.img);
     }
     return super.migrateData(source, options);
   }
@@ -93,6 +92,11 @@ export default class TeriockJournalEntryPage
   get typeIcon() {
     return this.getFlag("teriock", "ruleIcon") ?? this.system?.constructor.subtypes?.[this.system.subtype]?.icon
       ?? super.typeIcon;
+  }
+
+  /** @inheritDoc */
+  get typeLabel() {
+    return this.system?.constructor.subtypes?.[this.system.subtype]?.label ?? super.typeLabel;
   }
 
   /** @inheritDoc */
