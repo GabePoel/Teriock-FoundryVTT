@@ -14,17 +14,6 @@ export default class SuppressAutomation extends BaseAutomation {
   }
 
   /** @inheritDoc */
-  static migrateData(source, options) {
-    foundry.abstract.Document._addDataFieldMigration(
-      source,
-      "identifier",
-      "suppression.identifiers",
-      d => (d.identifier ? [d.identifier] : []),
-    );
-    return super.migrateData(source, options);
-  }
-
-  /** @inheritDoc */
   get _formPaths() {
     return this.suppression._formPaths.map(p => `suppression.${p}`);
   }

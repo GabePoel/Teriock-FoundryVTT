@@ -117,12 +117,6 @@ export default class TeriockActiveEffect
   }
 
   /** @inheritDoc */
-  static migrateData(source, options) {
-    this._addDataFieldMigration(source, "flags.teriock.preTransform", "flags.teriock.preMorph");
-    return super.migrateData(source, options);
-  }
-
-  /** @inheritDoc */
   get _childrenSource() {
     return [...super._childrenSource, ...this.dependents.contents];
   }

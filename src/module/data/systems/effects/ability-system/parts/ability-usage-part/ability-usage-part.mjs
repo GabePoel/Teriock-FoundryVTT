@@ -76,13 +76,6 @@ export default function AbilityUsagePart(Base) {
       });
     }
 
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      if (source.delivery === "item") { source.delivery = "armament"; }
-      if (Array.isArray(source.targets)) { source.targets = source.targets.map(t => (t === "item" ? "armament" : t)); }
-      return super.migrateData(source, options);
-    }
-
     /**
      * Execution wrappers.
      * @returns {string[]}

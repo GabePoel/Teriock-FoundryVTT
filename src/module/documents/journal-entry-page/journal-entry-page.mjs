@@ -28,9 +28,8 @@ export default class TeriockJournalEntryPage
    * @returns {{system: {img: string|undefined}}}
    */
   static getDefaultArtwork(data) {
-    const model = CONFIG.JournalEntryPage.dataModels[data?.type];
-    const subtype = data?.system?.subtype || model?.defaultSubtype;
-    return { system: { img: model?.subtypes?.[subtype]?.img ?? model?.metadata?.img } };
+    const field = CONFIG.JournalEntryPage.dataModels[data?.type]?.schema.fields.img;
+    return { system: { img: field?.getInitialValue(data) } };
   }
 
   /**
@@ -41,26 +40,6 @@ export default class TeriockJournalEntryPage
     const subtype = foundry.utils.getProperty(doc, "system.subtype");
     if (subtype) { return teriock.utils.toSlug(subtype); }
     return super.getIdentifierType(doc);
-  }
-
-  /** @inheritDoc */
-  static migrateData(source, options) {
-    const retype = { damage: "harm", drain: "harm", faction: "rule", style: "rule", tradecraft: "rule" }[source.type];
-    if (retype) {
-      foundry.utils.setProperty(source, "system.subtype", source.type);
-      source.type = retype;
-    }
-    const ruleType = source.flags?.teriock?.ruleType;
-    if (ruleType !== undefined) {
-      if (source.type === "rule" && !source.system?.subtype) {
-        foundry.utils.setProperty(source, "system.subtype", ruleType);
-      }
-      delete source.flags.teriock.ruleType;
-    }
-    if (CONFIG.JournalEntryPage.dataModels[source.type]?.schema.fields.img && !source.system?.img) {
-      foundry.utils.setProperty(source, "system.img", this.getDefaultArtwork(source).system.img);
-    }
-    return super.migrateData(source, options);
   }
 
   /**

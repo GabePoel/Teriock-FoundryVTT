@@ -12,10 +12,4 @@ export default class ArmamentRangeUnitModel extends LengthUnitModel {
   static get zeroChoiceEntries() {
     return [{ id: "none", label: "COMMON.None" }];
   }
-
-  /** @inheritDoc */
-  static migrateData(source, options) {
-    if (["contact", "melee", "self"].includes(source.unit)) { source.unit = "none"; }
-    return super.migrateData(source, options);
-  }
 }

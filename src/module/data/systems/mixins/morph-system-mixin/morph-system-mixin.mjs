@@ -58,18 +58,6 @@ export default function MorphSystemMixin(Base) {
       return Object.assign(super.defineSchema(), { morph: new fields.SchemaField(effectMorphFields()) });
     }
 
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      foundry.abstract.Document._addDataFieldMigration(source, "transformation", "morph");
-      foundry.abstract.Document._addDataFieldMigration(
-        source,
-        "morph.level",
-        "transformationLevel",
-        d => ["minor", "full", "greater"].indexOf(d.morph.level) + 1,
-      );
-      return super.migrateData(source, options);
-    }
-
     /**
      * Whether this needs to inherit an image.
      * @returns {boolean}

@@ -40,41 +40,6 @@ export default function AutomatableSystemMixin(Base) {
         automations: new PseudoCollectionField(BaseAutomation, { types: this.automationTypes }),
       });
     }
-
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      // Bound and transformed have been moved from conditions to keywords.
-      // TODO: Remove this when condition => keyword changes are fully committed
-      const retired = a => a?.type === "status" && "status" in a && !(a.status in TERIOCK.STATUSES.conditions);
-      if (Array.isArray(source.automations)) { source.automations = source.automations.filter(a => !retired(a)); }
-      else {
-        for (const [id, a] of Object.entries(source.automations ?? {})) {
-          if (retired(a)) { delete source.automations[id]; }
-        }
-      }
-      for (const a of Object.values(source.automations ?? {})) {
-        if (a?.type === "transformation") { a.type = "morph"; }
-        if (a?.type === "morph" && "level" in a) {
-          source.transformationLevel ||= ["minor", "full", "greater"].indexOf(a.level) + 1;
-          delete a.level;
-        }
-        if (a?.type === "morph" && !options?.partial) { a.interactInExecution ??= true; }
-        // TODO: Remove this when rules changes are fully committed
-        if (a?.type === "changes" && Array.isArray(a.changes)) {
-          a.changes = a.changes.filter(c => c?.key !== "system.range.ranged");
-          for (const c of a.changes) {
-            if (c.phase === "derived") { c.phase = "main"; }
-            else if (c.phase === "special") { c.phase = "final"; }
-            if (c.key === "system.range.melee") {
-              Object.assign(c, { key: "system.range.reach.unit", type: "override", value: "none" });
-            } else if (c.key === "system.range.long.raw" && c.type === "upgrade") {
-              Object.assign(c, { key: "system.range.reach.raw", value: "5" });
-            }
-          }
-        }
-      }
-      return super.migrateData(source, options);
-    }
   }
 
   return AutomatableSystem;

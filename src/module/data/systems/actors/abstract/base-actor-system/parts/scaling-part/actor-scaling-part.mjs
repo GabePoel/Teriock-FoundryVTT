@@ -47,17 +47,6 @@ export default function ActorScalingPart(Base) {
       });
     }
 
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      foundry.abstract.Document._addDataFieldMigration(
-        source,
-        "scaling.brScale",
-        "scaling.basis",
-        d => (foundry.utils.getProperty(d, "scaling.brScale") ? "br" : "lvl"),
-      );
-      return super.migrateData(source, options);
-    }
-
     /**
      * Get rank roll data.
      * @returns {object}

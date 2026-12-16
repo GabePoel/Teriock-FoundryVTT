@@ -90,20 +90,6 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    static migrateData(source, options) {
-      foundry.abstract.Document._addDataFieldMigration(source, "equipmentClasses", "classifications");
-      const range = source.range;
-      if (range && !("reach" in range) && (range.melee === false || range.long?.unit === "self")) {
-        range.reach = { unit: "none" };
-      }
-      if (range) {
-        delete range.melee;
-        delete range.ranged;
-      }
-      return super.migrateData(source, options);
-    }
-
-    /** @inheritDoc */
     static parseEvent(event, source) {
       const parsed = super.parseEvent(event, source);
       const settings = source?.system?.settings;

@@ -74,7 +74,10 @@ export default class BasePageSystem
   /** @inheritDoc */
   static defineSchema() {
     const schema = Object.assign(super.defineSchema(), {
-      img: new fields.FilePathField({ categories: ["IMAGE"] }),
+      img: new fields.FilePathField({
+        categories: ["IMAGE"],
+        initial: data => this.subtypes[data?.system?.subtype || this.defaultSubtype]?.img ?? this.metadata.img,
+      }),
       showImg: new fields.BooleanField({ initial: true }),
     });
     if (!foundry.utils.isEmpty(this.subtypes)) {

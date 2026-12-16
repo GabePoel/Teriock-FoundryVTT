@@ -53,17 +53,6 @@ export default function AbilityCostsPart(Base) {
       });
     }
 
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      for (const cost of Object.values(source.costs?.primary ?? {})) {
-        if (!cost || !("type" in cost)) { continue; }
-        if (cost.type !== "formula") { cost.formula = ""; }
-        if (cost.type !== "description") { cost.description = ""; }
-        delete cost.type;
-      }
-      return super.migrateData(source, options);
-    }
-
     /**
      * Cost tags.
      * @returns {Teriock.Display.DisplayTag[]}

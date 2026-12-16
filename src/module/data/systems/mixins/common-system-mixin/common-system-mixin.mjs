@@ -8,7 +8,6 @@ import {
   pathSorterFactory,
   prefixObject,
 } from "../../../../utils/_module.mjs";
-import { UnitField } from "../../../fields/_module.mjs";
 import { PropagationDataMixin } from "../../../mixins/_module.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 
@@ -75,21 +74,6 @@ export default function CommonSystemMixin(Base) {
       if (!selected) { return null; }
       return game.collections.get(selected.documentName)?.fromCompendium(selected)
         ?? foundry.utils.mergeObject(selected.toObject(), { _stats: { compendiumSource: selected.uuid } });
-    }
-
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      foundry.abstract.Document._addDataFieldMigration(source, "lockedPaths", "fixedPaths");
-      if (Array.isArray(source.fixedPaths)) {
-        source.fixedPaths = [
-          ...new Set(source.fixedPaths.map(p => {
-            const fieldPath = p.replace(/\.(raw|unit)$/, "");
-            const isUnit = this.schema.getField(fieldPath.replace(/^system\./, "")) instanceof UnitField;
-            return fieldPath.startsWith("system.") && isUnit ? fieldPath : p;
-          })),
-        ];
-      }
-      return super.migrateData(source, options);
     }
 
     /**

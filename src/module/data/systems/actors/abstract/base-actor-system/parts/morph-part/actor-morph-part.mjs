@@ -31,12 +31,6 @@ export default function ActorMorphPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), { morph: new fields.SchemaField(actorMorphFields()) });
     }
-
-    /** @inheritDoc */
-    static migrateData(source, options) {
-      foundry.abstract.Document._addDataFieldMigration(source, "transformation", "morph");
-      return super.migrateData(source, options);
-    }
   }
 
   return ActorMorphPart;

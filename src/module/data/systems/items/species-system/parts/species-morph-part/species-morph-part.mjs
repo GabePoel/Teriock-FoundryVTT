@@ -34,12 +34,6 @@ export default function SpeciesMorphPart(Base) {
     }
 
     /** @inheritDoc */
-    static migrateData(source, options) {
-      foundry.abstract.Document._addDataFieldMigration(source, "transformation", "morph");
-      return super.migrateData(source, options);
-    }
-
-    /** @inheritDoc */
     get _displayInputs() {
       return [
         ...super._displayInputs,

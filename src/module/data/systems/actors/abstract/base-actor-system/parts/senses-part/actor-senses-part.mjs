@@ -60,14 +60,6 @@ export default function ActorSensesPart(Base) {
     }
 
     /** @inheritDoc */
-    static migrateData(source, options) {
-      for (const [k, v] of Object.entries(source.senses ?? {})) {
-        if (v === null) { source.senses[k] = { unit: "unlimited" }; }
-      }
-      return super.migrateData(source, options);
-    }
-
-    /** @inheritDoc */
     getRollData() {
       const rollData = super.getRollData();
       Object.assign(rollData, {
