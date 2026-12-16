@@ -136,6 +136,11 @@ const categoryConfig = {
     suggestions: "CONFIG.species.undeadLevels",
     qualifierBuilder: slug => `eq(@undead, ${slug})`,
   },
+  vision: {
+    label: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.visionLevel.label",
+    suggestions: "CONFIG.metaphysics.visionLevels",
+    qualifierBuilder: (slug, exec = "exec.") => `eq(@${exec}vision, ${slug})`,
+  },
 
   other: { format: "none", label: "TERIOCK.COMMON.Other", suggestions: "none" },
 };

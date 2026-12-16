@@ -32,6 +32,7 @@ export default class SuppressionModel extends BaseDataModel {
       styles: new ExtendedSetField(new SlugField({ types: ["style"] })),
       transformationLevels: levelsField(metaphysics.transformationLevels),
       undeadLevels: levelsField(species.undeadLevels),
+      visionLevels: levelsField(metaphysics.visionLevels),
     };
   }
 
@@ -46,6 +47,7 @@ export default class SuppressionModel extends BaseDataModel {
       "illusionLevels",
       "insanityLevels",
       "transformationLevels",
+      "visionLevels",
       "traits",
       "families",
       "undeadLevels",
@@ -69,7 +71,7 @@ export default class SuppressionModel extends BaseDataModel {
       )
       || this.kinds.has(system.kind)
       || this.styles.has(system.style)
-      || ["illusionLevel", "insanityLevel", "transformationLevel", "undeadLevel"].some(k =>
+      || ["illusionLevel", "insanityLevel", "transformationLevel", "undeadLevel", "visionLevel"].some(k =>
         this[`${k}s`].has(system[k])
       )
       || BaseRoll.qualify(this.qualifier, () => system.getLocalRollData());

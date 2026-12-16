@@ -30,6 +30,8 @@ declare module "./suppression-model.mjs" {
     traits: Set<Teriock.Keys.Trait>;
     /** <schema> Undead levels to suppress */
     undeadLevels: Set<Teriock.Keys.UndeadLevel>;
+    /** <schema> Vision levels to suppress */
+    visionLevels: Set<Teriock.Keys.VisionLevel>;
   }
 }
 

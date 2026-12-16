@@ -32,6 +32,12 @@ export default {
     2: { label: "TERIOCK.EFFECTS.TransformationLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.TransformationLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
+  visionLevels: {
+    0: { label: "COMMON.None", short: "COMMON.None" },
+    1: { label: "TERIOCK.EFFECTS.VisionLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
+    2: { label: "TERIOCK.EFFECTS.VisionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
+    3: { label: "TERIOCK.EFFECTS.VisionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
+  },
 };
 
 preLocalizeObject("CONFIG.metaphysics.domains", { key: "label" });
@@ -41,3 +47,4 @@ preLocalizeObject("CONFIG.metaphysics.illusionLevels", { keys: ["label", "short"
 preLocalizeObject("CONFIG.metaphysics.insanityLevels", { keys: ["label", "short"] });
 preLocalizeObject("CONFIG.metaphysics.powerSources", { key: "label" });
 preLocalizeObject("CONFIG.metaphysics.transformationLevels", { keys: ["label", "short"] });
+preLocalizeObject("CONFIG.metaphysics.visionLevels", { keys: ["label", "short"] });

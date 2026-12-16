@@ -35,6 +35,7 @@ declare global {
     export type IllusionLevel = keyof typeof CONFIG.metaphysics.illusionLevels;
     export type InsanityLevel = keyof typeof CONFIG.metaphysics.insanityLevels;
     export type TransformationLevel = keyof typeof CONFIG.metaphysics.transformationLevels;
+    export type VisionLevel = keyof typeof CONFIG.metaphysics.visionLevels;
 
     // Attribute Keys
     export type Attribute = keyof typeof CONFIG.attribute;

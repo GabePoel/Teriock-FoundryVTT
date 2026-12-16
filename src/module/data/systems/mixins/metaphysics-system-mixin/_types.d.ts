@@ -18,6 +18,8 @@ declare global {
       powerSources: Set<Teriock.Keys.Source>;
       /** <schema> Level of transformation this causes */
       transformationLevel: Teriock.Keys.TransformationLevel;
+      /** <schema> Level of vision this causes */
+      visionLevel: Teriock.Keys.VisionLevel;
     }
   }
 }

@@ -18,5 +18,6 @@ Hooks.once("teriock.identifiersInit", () => {
   metaphysicsContext.illusion = _loc("TERIOCK.SYSTEMS.Metaphysics.FIELDS.illusionLevel.label");
   metaphysicsContext.insanity = _loc("TERIOCK.SYSTEMS.Metaphysics.FIELDS.insanityLevel.label");
   metaphysicsContext.transformation = _loc("TERIOCK.SYSTEMS.Metaphysics.FIELDS.transformationLevel.label");
+  metaphysicsContext.vision = _loc("TERIOCK.SYSTEMS.Metaphysics.FIELDS.visionLevel.label");
   Hooks.call("teriock.metaphysicsContextInit");
 });

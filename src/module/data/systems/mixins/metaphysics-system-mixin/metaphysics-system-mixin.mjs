@@ -23,6 +23,7 @@ export default function MetaphysicsSystemMixin(Base) {
         illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
         insanityLevel: levelField(TERIOCK.CONFIG.metaphysics.insanityLevels),
         transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
+        visionLevel: levelField(TERIOCK.CONFIG.metaphysics.visionLevels),
       });
     }
 
@@ -44,6 +45,7 @@ export default function MetaphysicsSystemMixin(Base) {
         "system.illusionLevel",
         "system.insanityLevel",
         "system.transformationLevel",
+        "system.visionLevel",
       ].map(path => ({ group: "metaphysics", path }));
     }
 
@@ -70,6 +72,7 @@ export default function MetaphysicsSystemMixin(Base) {
         "illusionLevel",
         "insanityLevel",
         "transformationLevel",
+        "visionLevel",
       ];
     }
 
@@ -133,6 +136,12 @@ export default function MetaphysicsSystemMixin(Base) {
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.transformationLevel.label",
           }]
           : []),
+        ...(this.visionLevel
+          ? [{
+            label: TERIOCK.CONFIG.metaphysics.visionLevels[this.visionLevel].label,
+            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.visionLevel.label",
+          }]
+          : []),
       ];
     }
 
@@ -147,6 +156,7 @@ export default function MetaphysicsSystemMixin(Base) {
           insanityLevel: this.insanityLevel,
           powerSources: this.powerSources.toObject(),
           transformationLevel: this.transformationLevel,
+          visionLevel: this.visionLevel,
         },
       });
     }
@@ -164,6 +174,7 @@ export default function MetaphysicsSystemMixin(Base) {
       data.illusion = this.illusionLevel;
       data.insanity = this.insanityLevel;
       data.transformation = this.transformationLevel;
+      data.vision = this.visionLevel;
       return data;
     }
 
