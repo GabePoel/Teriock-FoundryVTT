@@ -88,7 +88,7 @@ export default function PlayableActorSheetTradecraftsPart(Base) {
       delete p2.tradecrafts.metaphysicist;
       context.prestigeFields = { p1, p2 };
 
-      const index = game.packs.get("teriock.player").index;
+      const index = game.packs.get("teriock.playerMacros").index;
       context.tradecraftMacros = Object.fromEntries(
         Object.keys(TERIOCK.CONFIG.tradecraft.tradecrafts).map(
           tc => [tc, index.getName(`Make ${tc.capitalize()} Check`)?.uuid]

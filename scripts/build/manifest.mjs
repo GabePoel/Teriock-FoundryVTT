@@ -148,7 +148,7 @@ const PACKS = {
     },
   },
   Cards: {
-    stacks: {
+    deathBags: {
       banner: display.thumbnails.manifest.core.deathBag,
       flags: { teriock: { icon: display.icons.manifest.execution.deathBag } },
       folder: FOLDERS.coreUtilities,
@@ -176,12 +176,6 @@ const PACKS = {
       flags: { teriock: { icon: display.icons.manifest.document.equipment } },
       folder: FOLDERS.coreContent,
     },
-    essentials: {
-      banner: display.thumbnails.manifest.equipment.wheel,
-      flags: { teriock: { icon: display.icons.manifest.packs.essentials } },
-      folder: FOLDERS.systemContent,
-      ownership: LIMITED,
-    },
     magicItems: {
       banner: display.thumbnails.manifest.consumable.illusionVial,
       flags: { teriock: { icon: display.icons.manifest.packs.magicItems } },
@@ -198,6 +192,12 @@ const PACKS = {
       flags: { teriock: { icon: display.icons.manifest.document.species } },
       folder: FOLDERS.coreContent,
     },
+    templateItems: {
+      banner: display.thumbnails.manifest.equipment.wheel,
+      flags: { teriock: { icon: display.icons.manifest.packs.templateItems } },
+      folder: FOLDERS.systemContent,
+      ownership: LIMITED,
+    },
   },
   JournalEntry: {
     rules: {
@@ -207,21 +207,21 @@ const PACKS = {
     },
   },
   Macro: {
-    development: {
+    developmentMacros: {
       banner: display.thumbnails.manifest.ability.constructMind,
       flags: { teriock: { developer: true, icon: display.icons.manifest.ui.developer } },
       folder: FOLDERS.coreUtilities,
       ownership: GM,
     },
-    maintenance: {
+    gameMasterMacros: {
       banner: display.thumbnails.manifest.property.involved,
-      flags: { teriock: { icon: display.icons.manifest.packs.maintenance } },
+      flags: { teriock: { icon: display.icons.manifest.packs.gameMasterMacros } },
       folder: FOLDERS.coreUtilities,
       ownership: GM,
     },
-    player: {
+    playerMacros: {
       banner: display.thumbnails.manifest.ability.distortionField,
-      flags: { teriock: { icon: display.icons.manifest.packs.playerUtilities } },
+      flags: { teriock: { icon: display.icons.manifest.packs.playerMacros } },
       folder: FOLDERS.coreUtilities,
     },
   },

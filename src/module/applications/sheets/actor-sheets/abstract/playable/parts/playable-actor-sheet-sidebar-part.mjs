@@ -275,7 +275,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
           reactions: combatant.system.reactions,
         });
       }
-      const index = game.packs.get("teriock.player").index;
+      const index = game.packs.get("teriock.playerMacros").index;
       context.attributeMacros = Object.fromEntries(
         Object.keys(TERIOCK.CONFIG.attribute).map(
           att => [att, index.getName(`Make ${att.toUpperCase()} Feat Save`)?.uuid]

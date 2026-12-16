@@ -261,11 +261,11 @@ export default {
     walk: "ms-directions-walk",
   },
   packs: {
-    essentials: "ms-category",
+    gameMasterMacros: "ms-construction",
     magicItems: "ms-experiment",
-    maintenance: "ms-construction",
-    playerUtilities: "ms-service-toolbox",
+    playerMacros: "ms-service-toolbox",
     templateEffects: "ms-circles-ext",
+    templateItems: "ms-category",
   },
   path: {
     fixed: "ms-conversion-path-off",

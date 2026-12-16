@@ -501,10 +501,10 @@
       "color": "#C64600",
       "name": "Teriock Core Utilities",
       "packs": [
-        "development",
-        "maintenance",
-        "player",
-        "stacks",
+        "deathBags",
+        "developmentMacros",
+        "gameMasterMacros",
+        "playerMacros",
         "tables"
       ],
       "sorting": "a"
@@ -531,8 +531,8 @@
       "color": "#77767B",
       "name": "Teriock System Content",
       "packs": [
-        "essentials",
-        "templateEffects"
+        "templateEffects",
+        "templateItems"
       ],
       "sorting": "a"
     }
@@ -624,16 +624,33 @@
       "type": "Actor"
     },
     {
+      "banner": "icons/containers/bags/sack-twisted-skull-purple.webp",
+      "flags": {
+        "teriock": {
+          "icon": "ms-money-bag",
+          "tooltip": "TERIOCK.PACKS.deathBags.tooltip"
+        }
+      },
+      "label": "TERIOCK.PACKS.deathBags.label",
+      "name": "deathBags",
+      "ownership": {
+        "ASSISTANT": "OWNER",
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE"
+      },
+      "type": "Cards"
+    },
+    {
       "banner": "systems/teriock/src/assets/thumbnails/ability/construct-mind.webp",
       "flags": {
         "teriock": {
           "developer": true,
           "icon": "ms-code",
-          "tooltip": "TERIOCK.PACKS.development.tooltip"
+          "tooltip": "TERIOCK.PACKS.developmentMacros.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.development.label",
-      "name": "development",
+      "label": "TERIOCK.PACKS.developmentMacros.label",
+      "name": "developmentMacros",
       "ownership": {
         "ASSISTANT": "OWNER",
         "PLAYER": "NONE",
@@ -659,21 +676,21 @@
       "type": "Item"
     },
     {
-      "banner": "systems/teriock/src/assets/thumbnails/equipment/wheel.webp",
+      "banner": "systems/teriock/src/assets/thumbnails/property/involved.webp",
       "flags": {
         "teriock": {
-          "icon": "ms-category",
-          "tooltip": "TERIOCK.PACKS.essentials.tooltip"
+          "icon": "ms-construction",
+          "tooltip": "TERIOCK.PACKS.gameMasterMacros.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.essentials.label",
-      "name": "essentials",
+      "label": "TERIOCK.PACKS.gameMasterMacros.label",
+      "name": "gameMasterMacros",
       "ownership": {
         "ASSISTANT": "OWNER",
-        "PLAYER": "LIMITED",
-        "TRUSTED": "OBSERVER"
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE"
       },
-      "type": "Item"
+      "type": "Macro"
     },
     {
       "banner": "systems/teriock/src/assets/thumbnails/consumable/illusion-vial.webp",
@@ -691,23 +708,6 @@
         "TRUSTED": "OBSERVER"
       },
       "type": "Item"
-    },
-    {
-      "banner": "systems/teriock/src/assets/thumbnails/property/involved.webp",
-      "flags": {
-        "teriock": {
-          "icon": "ms-construction",
-          "tooltip": "TERIOCK.PACKS.maintenance.tooltip"
-        }
-      },
-      "label": "TERIOCK.PACKS.maintenance.label",
-      "name": "maintenance",
-      "ownership": {
-        "ASSISTANT": "OWNER",
-        "PLAYER": "NONE",
-        "TRUSTED": "NONE"
-      },
-      "type": "Macro"
     },
     {
       "banner": "systems/teriock/src/assets/thumbnails/equipment/map.webp",
@@ -731,11 +731,11 @@
       "flags": {
         "teriock": {
           "icon": "ms-service-toolbox",
-          "tooltip": "TERIOCK.PACKS.player.tooltip"
+          "tooltip": "TERIOCK.PACKS.playerMacros.tooltip"
         }
       },
-      "label": "TERIOCK.PACKS.player.label",
-      "name": "player",
+      "label": "TERIOCK.PACKS.playerMacros.label",
+      "name": "playerMacros",
       "ownership": {
         "ASSISTANT": "OWNER",
         "PLAYER": "OBSERVER",
@@ -812,23 +812,6 @@
       "type": "Item"
     },
     {
-      "banner": "icons/containers/bags/sack-twisted-skull-purple.webp",
-      "flags": {
-        "teriock": {
-          "icon": "ms-money-bag",
-          "tooltip": "TERIOCK.PACKS.stacks.tooltip"
-        }
-      },
-      "label": "TERIOCK.PACKS.stacks.label",
-      "name": "stacks",
-      "ownership": {
-        "ASSISTANT": "OWNER",
-        "PLAYER": "NONE",
-        "TRUSTED": "NONE"
-      },
-      "type": "Cards"
-    },
-    {
       "banner": "systems/teriock/src/assets/thumbnails/ability/compulsive-gambler.webp",
       "flags": {
         "teriock": {
@@ -861,6 +844,23 @@
         "TRUSTED": "OBSERVER"
       },
       "type": "ActiveEffect"
+    },
+    {
+      "banner": "systems/teriock/src/assets/thumbnails/equipment/wheel.webp",
+      "flags": {
+        "teriock": {
+          "icon": "ms-category",
+          "tooltip": "TERIOCK.PACKS.templateItems.tooltip"
+        }
+      },
+      "label": "TERIOCK.PACKS.templateItems.label",
+      "name": "templateItems",
+      "ownership": {
+        "ASSISTANT": "OWNER",
+        "PLAYER": "LIMITED",
+        "TRUSTED": "OBSERVER"
+      },
+      "type": "Item"
     }
   ],
   "primaryTokenAttribute": "hp",
