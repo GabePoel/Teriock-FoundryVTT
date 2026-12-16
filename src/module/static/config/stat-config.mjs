@@ -16,7 +16,7 @@ export default {
     identifier: "core:hit-points-and-mana-points",
     label: "TERIOCK.COSTS.Primary.hp",
     morganti: true,
-    morphReset: { initial: true, update: { "system.hp.value": INF } },
+    morphReset: { "system.hp.value": INF },
     multiplier: -1,
     pool: {
       enabled: true,
@@ -38,7 +38,7 @@ export default {
     identifier: "core:hit-points-and-mana-points",
     label: "TERIOCK.COSTS.Primary.mp",
     morganti: true,
-    morphReset: { initial: false, update: { "system.mp.value": INF } },
+    morphReset: { "system.mp.value": INF },
     multiplier: -1,
     pool: {
       enabled: true,
@@ -58,7 +58,7 @@ export default {
     icon: icons.manifest.stat.lp,
     identifier: "core:aging",
     label: "TERIOCK.COSTS.Primary.lp",
-    morphReset: { initial: false, update: { "system.lp.value": 20 } },
+    morphReset: { "system.lp.value": 20 },
     multiplier: +1,
   },
 
@@ -68,10 +68,7 @@ export default {
     costIdentifier: "core:costs",
     icon: icons.manifest.stat.gp,
     label: "TERIOCK.COSTS.Primary.gp",
-    morphReset: {
-      initial: true,
-      update: Object.fromEntries(Object.keys(currencyConfig).map(k => [`system.money.${k}`, 0])),
-    },
+    morphReset: Object.fromEntries(Object.keys(currencyConfig).map(k => [`system.money.${k}`, 0])),
     multiplier: -1,
   },
 };

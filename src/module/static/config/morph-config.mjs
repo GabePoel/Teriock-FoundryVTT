@@ -1,5 +1,12 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 
+const TRANSFORMATION_PRESETS = {
+  attributes: ["mov", "per", "snk", "str", "unp"],
+  override: ["art", "size"],
+  resets: ["gp", "hp"],
+  suppress: ["backstory", "blessing", "body", "equipment", "familiar", "fluency", "pact", "rank", "sorcery", "species"],
+};
+
 /** @category Morph */
 const config = {
   changes: {
@@ -15,32 +22,69 @@ const config = {
     token: { phase: "initial", priority: 5 },
   },
   override: {
-    art: { initial: true, label: "TERIOCK.SCHEMA.Morph.override.choices.art" },
-    size: { initial: true, label: "TERIOCK.SCHEMA.Morph.override.choices.size" },
+    art: { label: "TERIOCK.SCHEMA.Morph.override.choices.art" },
+    size: { label: "TERIOCK.SCHEMA.Morph.override.choices.size" },
+  },
+  // no sort
+  presets: {
+    none: {
+      attributes: [],
+      label: "TERIOCK.COMMON.None",
+      override: [],
+      resets: [],
+      suppress: [],
+      transformationLevel: 0,
+    },
+    minor: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.EFFECTS.Level.minor", transformationLevel: 1 },
+    full: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.EFFECTS.Level.full", transformationLevel: 2 },
+    greater: {
+      ...TRANSFORMATION_PRESETS,
+      attributes: ["int", ...TRANSFORMATION_PRESETS.attributes],
+      label: "TERIOCK.EFFECTS.Level.greater",
+      resets: ["mp", ...TRANSFORMATION_PRESETS.resets],
+      transformationLevel: 3,
+    },
+    all: {
+      label: "TERIOCK.COMMON.All",
+      transformationLevel: 0,
+      get attributes() {
+        return Object.keys(TERIOCK.CONFIG.attribute);
+      },
+      get override() {
+        return Object.keys(config.override);
+      },
+      get resets() {
+        return Object.keys(TERIOCK.CONFIG.stat);
+      },
+      get suppress() {
+        return Object.keys(config.suppress);
+      },
+    },
   },
   suppress: {
-    attunement: { initial: false, label: "TYPES.ActiveEffect.attunement", path: "disabled" },
-    backstory: { initial: true, label: "TYPES.Item.backstory", path: "system.disabled" },
-    blessing: { initial: true, label: "TYPES.Item.blessing", path: "system.disabled" },
-    body: { initial: true, label: "TYPES.Item.body", path: "system.disabled" },
-    consequence: { initial: false, label: "TYPES.ActiveEffect.consequence", path: "disabled" },
-    curse: { initial: false, label: "TYPES.Item.curse", path: "system.disabled" },
-    equipment: { initial: true, label: "TYPES.Item.equipment", path: "system.stashed" },
-    familiar: { initial: true, label: "TYPES.Item.familiar", path: "system.disabled" },
-    fluency: { initial: true, label: "TYPES.ActiveEffect.fluency", path: "system.disabled" },
-    holiday: { initial: false, label: "TYPES.ActiveEffect.holiday", path: "disabled" },
-    insanity: { initial: false, label: "TYPES.ActiveEffect.insanity", path: "disabled" },
-    mount: { initial: false, label: "TYPES.Item.mount", path: "system.disabled" },
-    pact: { initial: true, label: "TYPES.Item.pact", path: "system.disabled" },
-    rank: { initial: true, label: "TYPES.Item.rank", path: "system.disabled" },
-    resource: { initial: false, label: "TYPES.ActiveEffect.resource", path: "system.disabled" },
-    scar: { initial: false, label: "TYPES.Item.scar", path: "system.disabled" },
-    sorcery: { initial: true, label: "TYPES.Item.sorcery", path: "system.disabled" },
-    species: { initial: true, label: "TYPES.Item.species", path: "system.disabled" },
+    attunement: { label: "TYPES.ActiveEffect.attunement" },
+    backstory: { label: "TYPES.Item.backstory" },
+    blessing: { label: "TYPES.Item.blessing" },
+    body: { label: "TYPES.Item.body" },
+    consequence: { label: "TYPES.ActiveEffect.consequence" },
+    curse: { label: "TYPES.Item.curse" },
+    equipment: { label: "TYPES.Item.equipment", path: "system.stashed" },
+    familiar: { label: "TYPES.Item.familiar" },
+    fluency: { label: "TYPES.ActiveEffect.fluency" },
+    holiday: { label: "TYPES.ActiveEffect.holiday" },
+    insanity: { label: "TYPES.ActiveEffect.insanity" },
+    mount: { label: "TYPES.Item.mount", path: "system.disabled" },
+    pact: { label: "TYPES.Item.pact" },
+    rank: { label: "TYPES.Item.rank" },
+    resource: { label: "TYPES.ActiveEffect.resource" },
+    scar: { label: "TYPES.Item.scar" },
+    sorcery: { label: "TYPES.Item.sorcery" },
+    species: { label: "TYPES.Item.species" },
   },
 };
 
 export default config;
 
 preLocalizeObject("CONFIG.morph.override", { key: "label" });
+preLocalizeObject("CONFIG.morph.presets", { key: "label" });
 preLocalizeObject("CONFIG.morph.suppress", { key: "label" });

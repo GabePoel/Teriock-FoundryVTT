@@ -91,7 +91,7 @@ declare global {
       identifier?: Identifier;
       label: string;
       morganti?: boolean;
-      morphReset?: { initial: boolean, update: Record<string, unknown> };
+      morphReset?: Record<string, unknown>;
       multiplier: number;
       /** Stat pool configuration */
       pool?: {

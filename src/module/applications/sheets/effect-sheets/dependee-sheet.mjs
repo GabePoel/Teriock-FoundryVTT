@@ -39,22 +39,26 @@ export default class DependeeSheet extends ApplicableEffectSheet {
    * @category Morph
    */
   async _prepareContext(options = {}) {
+    const { enabled } = this.document.system.morph;
     const morphPaths = ["enabled"];
-    if (this.document.system.morph.enabled) {
+    if (enabled) {
       morphPaths.push(...["attributes", "override"]);
       if (this.document.system.morph.override.has("art")) {
         morphPaths.push(...["ring", "img", "ringImg"]);
       }
       if (this.document.actor) { morphPaths.push("primary"); }
     }
+    const [morphEnabled, ...morph] = morphPaths.map(p => ({
+      field: this.document.system.schema.getField(`morph.${p}`),
+      localize: true,
+      model: this.document.system,
+      placeholder: p === "primary" ? undefined : this.document.system.morph[p],
+      value: this.document.system._source.morph[p],
+    }));
     return Object.assign(await super._prepareContext(options), {
-      morph: morphPaths.map(p => ({
-        field: this.document.system.schema.getField(`morph.${p}`),
-        localize: true,
-        model: this.document.system,
-        placeholder: p === "primary" ? undefined : this.document.system.morph[p],
-        value: this.document.system._source.morph[p],
-      })),
+      morph,
+      morphEnabled: [morphEnabled],
+      morphPresets: enabled && this.isEditable ? TERIOCK.CONFIG.morph.presets : null,
     });
   }
 }

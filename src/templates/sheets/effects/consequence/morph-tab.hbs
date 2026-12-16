@@ -13,6 +13,27 @@
 >
   <div class="teriock-form-container">
     {{> "teriock/shared/field-list"
+      @root/morphEnabled
+    }}
+    {{#if morphPresets}}
+      <div class="form-group">
+        <label>{{localize "TERIOCK.SCHEMA.Morph.presets.label"}}</label>
+        <div class="form-fields teriock-button-row">
+          {{#each morphPresets as |preset id|}}
+            <button
+              type="button"
+              data-action="applyMorphPreset"
+              data-preset="{{ id }}"
+              data-uuid="{{ @root.document.uuid }}"
+            >
+              {{ preset.label }}
+            </button>
+          {{/each}}
+        </div>
+        <p class="hint">{{localize "TERIOCK.SCHEMA.Morph.presets.hint"}}</p>
+      </div>
+    {{/if}}
+    {{> "teriock/shared/field-list"
       @root/morph
     }}
   </div>

@@ -55,28 +55,24 @@ export function automationMorphFields() {
       hint: "TERIOCK.SCHEMA.Morph.attributes.hint",
       inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.attributes.label",
-      initial: () => Object.keys(TERIOCK.CONFIG.attribute).filter(k => TERIOCK.CONFIG.attribute[k].morphReset.initial),
     }),
     override: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.override }), {
       columns: 2,
       hint: "TERIOCK.SCHEMA.Morph.override.hint",
       inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.override.label",
-      initial: () => Object.keys(TERIOCK.CONFIG.morph.override).filter(k => TERIOCK.CONFIG.morph.override[k].initial),
     }),
     resets: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.stat }), {
       columns: 4,
       hint: "TERIOCK.SCHEMA.Morph.resets.hint",
       inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.resets.label",
-      initial: () => Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.stat[k].morphReset.initial),
     }),
     suppress: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.suppress }), {
       columns: 3,
       hint: "TERIOCK.SCHEMA.Morph.suppress.hint",
       inputType: "checkboxes",
       label: "TERIOCK.SCHEMA.Morph.suppress.label",
-      initial: () => Object.keys(TERIOCK.CONFIG.morph.suppress).filter(k => TERIOCK.CONFIG.morph.suppress[k].initial),
     }),
   });
 }

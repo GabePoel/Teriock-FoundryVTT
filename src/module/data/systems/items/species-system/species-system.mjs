@@ -92,10 +92,10 @@ export default class SpeciesSystem
   }
 
   /**
-   * Abilities made non-proficient by a minor transformation during data preparation.
+   * Abilities made non-proficient by a minor or full transformation during data preparation.
    * @type {TeriockActiveEffect<"ability">[]}
    */
-  #minorAbilities = [];
+  #unproficientAbilities = [];
 
   /**
    * Offer to resize the actor to match the size this species specifies.
@@ -200,13 +200,13 @@ export default class SpeciesSystem
   prepareBaseData() {
     if (this.size.enabled && !this.size.value) { this.size.value = TERIOCK.CONFIG.actor.defaults.size; }
     super.prepareBaseData();
-    // Abilities from minor transformations are not proficient.
-    this.#minorAbilities = [];
-    if (this.transformationLevel === 1) {
+    // Abilities from minor and full transformations are not proficient.
+    this.#unproficientAbilities = [];
+    if ([1, 2].includes(this.transformationLevel)) {
       for (const a of this.parent.previewed.getTypeSync("ability")) {
         if (a.system.fixedPaths.has("system.competence.raw")) { continue; }
         a.system.competence.raw = 0;
-        this.#minorAbilities.push(a);
+        this.#unproficientAbilities.push(a);
       }
     }
   }
@@ -214,7 +214,7 @@ export default class SpeciesSystem
   /** @inheritDoc */
   prepareDerivedData() {
     super.prepareDerivedData();
-    for (const a of this.#minorAbilities) {
+    for (const a of this.#unproficientAbilities) {
       foundry.utils.setProperty(a.overrides, "system.competence.raw", 0);
     }
   }

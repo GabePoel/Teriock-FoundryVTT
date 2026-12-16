@@ -1,5 +1,6 @@
-import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { createElement, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, IdentifierField } from "../../../fields/_module.mjs";
+import { levelField } from "../../../fields/tools/builders.mjs";
 import { automationMorphFields } from "../../../fields/tools/morph-fields.mjs";
 import { OverrideCompetencePseudoDocumentMixin, SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -29,6 +30,10 @@ export default class MorphAutomation
           suggestions: () => game.teriock.identifiers.getNames("species", { permission: "LIMITED", typed: true }),
         }),
       ),
+      transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels, {
+        hint: "TERIOCK.SCHEMA.Morph.transformationLevel.hint",
+        label: "TERIOCK.SCHEMA.Morph.transformationLevel.label",
+      }),
     });
   }
 
@@ -46,6 +51,7 @@ export default class MorphAutomation
       "hr",
       ...this._competencePaths,
       "hr",
+      "transformationLevel",
       "attributes",
       "resets",
       "suppress",
@@ -60,6 +66,30 @@ export default class MorphAutomation
   /** @inheritDoc */
   get makesEffectData() {
     return true;
+  }
+
+  /** @inheritDoc */
+  async getEditor(config = {}) {
+    const editor = await super.getEditor(config);
+    if (!this.getNearestDocument()?.sheet?.isEditable) { return editor; }
+    const buttons = createElement("div", { className: "form-fields teriock-button-row" });
+    buttons.append(
+      ...Object.entries(TERIOCK.CONFIG.morph.presets).map(([preset, { label }]) =>
+        createElement("button", {
+          dataset: { action: "applyMorphPreset", preset, uuid: this.uuid },
+          textContent: label,
+          type: "button",
+        })
+      ),
+    );
+    const group = createElement("div", { className: "form-group" });
+    group.append(
+      createElement("label", { textContent: _loc("TERIOCK.SCHEMA.Morph.presets.label") }),
+      buttons,
+      createElement("p", { className: "hint", textContent: _loc("TERIOCK.SCHEMA.Morph.presets.hint") }),
+    );
+    editor.querySelector(`[name="${this.localPath}.transformationLevel"]`)?.closest(".form-group")?.before(group);
+    return editor;
   }
 
   /** @inheritDoc */
@@ -100,6 +130,9 @@ export default class MorphAutomation
       });
     }
     foundry.utils.setProperty(data, "system.morph", morph);
+    if (this.transformationLevel) {
+      foundry.utils.setProperty(data, "system.transformationLevel", this.transformationLevel);
+    }
     if (!this.#speciesUuids.length) { return; }
     const automations = foundry.utils.getProperty(data, "system.automations") ?? {};
     const [automationId, nodeId] = [foundry.utils.randomID(), foundry.utils.randomID()];

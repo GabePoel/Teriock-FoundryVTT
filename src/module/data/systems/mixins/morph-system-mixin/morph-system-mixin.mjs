@@ -85,7 +85,7 @@ export default function MorphSystemMixin(Base) {
     get #resetUpdateData() {
       const updateData = {};
       for (const r of this.morph.resets) {
-        Object.assign(updateData, TERIOCK.CONFIG.stat[r].morphReset.update);
+        Object.assign(updateData, TERIOCK.CONFIG.stat[r].morphReset);
       }
       return updateData;
     }
@@ -114,7 +114,8 @@ export default function MorphSystemMixin(Base) {
      * @param {boolean} value
      */
     #addBatchToggle(operations, collection, id, value) {
-      const toggle = TERIOCK.CONFIG.morph.suppress[collection.get(id)?.type]?.path;
+      const doc = collection.get(id);
+      const toggle = TERIOCK.CONFIG.morph.suppress[doc?.type]?.path ?? doc?.metadata.disabledPath;
       if (!toggle) { return; }
       this.#addBatchUpdateDocument(operations, collection, id, { [toggle]: value });
     }
@@ -165,7 +166,8 @@ export default function MorphSystemMixin(Base) {
      */
     #enabledFilter(docs) {
       return docs.filter(d =>
-        !foundry.utils.getProperty(d, TERIOCK.CONFIG.morph.suppress[d.type]?.path) && d.dependee !== this.parent
+        !foundry.utils.getProperty(d, TERIOCK.CONFIG.morph.suppress[d.type]?.path ?? d.metadata.disabledPath)
+        && d.dependee !== this.parent
       );
     }
 
@@ -249,7 +251,7 @@ export default function MorphSystemMixin(Base) {
       }
       const preMorph = { attributes: this.actor.system.toObject(false).attributes };
       for (const r of this.morph.resets) {
-        const update = TERIOCK.CONFIG.stat[r].morphReset.update;
+        const update = TERIOCK.CONFIG.stat[r].morphReset;
         for (const k of Object.keys(update)) { preMorph[k] = foundry.utils.getProperty(this.actor, k); }
       }
       return {

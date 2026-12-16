@@ -6,7 +6,7 @@
       data-edit="{{ imgPath }}"
       alt=""
       {{#if editable}}
-      data-action="editImage"
+        data-action="editImage"
       {{/if}}
       title="{{ name }}"
     />
@@ -23,9 +23,9 @@
       <div class="page-category flexrow">
         <label
           class="flex0 fa-solid fa-layer-group"
-          for="{{rootId}}-category"
+          for="{{ rootId }}-category"
           data-tooltip
-          aria-label="{{localize "DOCUMENT.JournalEntryCategory"}}"
+          aria-label='{{localize "DOCUMENT.JournalEntryCategory"}}'
         ></label>
         {{formInput
           fields.category
@@ -38,9 +38,9 @@
     <div class="heading-level flexrow">
       <label
         class="flex0 fa-solid fa-list-tree"
-        for="{{rootId}}-title.level"
+        for="{{ rootId }}-title.level"
         data-tooltip
-        aria-label="{{localize "JOURNALENTRYPAGE.FIELDS.title.level.label"}}"
+        aria-label='{{localize "JOURNALENTRYPAGE.FIELDS.title.level.label"}}'
       ></label>
       {{formInput
         fields.title.fields.level
@@ -52,13 +52,19 @@
     <div class="show-img noflex">
       <label class="checkbox">
         {{ systemFields.showImg.label }}
-        {{formInput systemFields.showImg value=source.system.showImg}}
+        {{formInput
+          systemFields.showImg
+          value=source.system.showImg
+        }}
       </label>
     </div>
     <div class="show-title noflex">
       <label class="checkbox">
         {{localize "JOURNALENTRYPAGE.FIELDS.title.show.label"}}
-        {{formInput fields.title.fields.show value=title.show}}
+        {{formInput
+          fields.title.fields.show
+          value=title.show
+        }}
       </label>
     </div>
   </div>

@@ -17,6 +17,7 @@ export default function WidgetsSheetMixin(Base) {
    * @mixes WidgetsSheetChangesPart
    * @mixes WidgetsSheetChoicesPart
    * @mixes WidgetsSheetConstructionNodesPart
+   * @mixes WidgetsSheetMorphPart
    * @mixes WidgetsSheetRegionBehaviorsPart
    * @mixin
    * @property {TeriockActiveEffect|TeriockActor|TeriockItem} document
@@ -27,6 +28,7 @@ export default function WidgetsSheetMixin(Base) {
       parts.WidgetsSheetChangesPart,
       parts.WidgetsSheetChoicesPart,
       parts.WidgetsSheetConstructionNodesPart,
+      parts.WidgetsSheetMorphPart,
       parts.WidgetsSheetRegionBehaviorsPart,
     )
   {
