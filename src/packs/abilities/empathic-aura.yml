@@ -4,11 +4,31 @@ img: systems/teriock/src/assets/thumbnails/ability/empathic-aura.webp
 name: Empathic Aura
 system:
   automations:
-    - _id: 7G7B61KmX055plbU
+    - _id: eyM1EGCmx95BDywR
+      allowNone: false
+      choices:
+        YqvqLVMn8eACx7Rf:
+          label: Healing
+          value: "0"
+        xtmHeIZwlA570Nqy:
+          label: Damage
+          value: "1"
+      name: Choose Damage or Healing
+      namespace: damage
+      type: choices
+    - _id: YvHWkUBY79sutgKQ
+      activeQualifier: not(@choice.damage)
       type: heal
-    - _id: 29b275994cf9f5b1
+    - _id: 2EfHx7nAybACnvOe
+      activeQualifier: "@choice.damage"
       command: damage
-      formula: 1d6[magic]
+      formula: (1 + @h)d6[magic]
+      type: roll
+    - _id: Tn4h2LE5HWzIALV4
+      command: healing
+      display:
+        label: Regain Spent HP
+      formula: "@spent.hp"
       type: roll
     - _id: 7400b41f20d9f100
       regionType: emanation
@@ -27,6 +47,11 @@ system:
   elements:
     - nature
   featSaveAttribute: unp
+  heightenable: true
+  heightened: >-
+    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
+    1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again (depending on
+    what you chose).</p>
   interaction: feat
   overview:
     base: >-

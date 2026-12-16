@@ -16,6 +16,15 @@ export default class ChangesAutomation extends BaseAutomation {
   }
 
   /** @inheritDoc */
+  _getEffectAutomationData(execution) {
+    const data = super._getEffectAutomationData(execution);
+    data.changes = data.changes.filter(c => c.target !== "self").map(c =>
+      c.target === "applied" ? { ...c, target: "self" } : c
+    );
+    return data;
+  }
+
+  /** @inheritDoc */
   getChanges() {
     return this.changes.map(c => ({
       ...c,

@@ -3160,6 +3160,32 @@ items:
         name: Undead Hunter
         system:
           automations:
+            - _id: Sj3xfs2urPD6lzvr
+              changes:
+                - applyIfSuppressed: false
+                  key: system.range.raw
+                  phase: main
+                  priority: 50
+                  target: self
+                  type: override
+                  value: 10 * @p
+              disabledToggles:
+                - competenceFluent
+                - competenceNone
+              type: changes
+            - _id: dKxMbNX9oPYuvrTv
+              changes:
+                - applyIfSuppressed: false
+                  key: system.range.raw
+                  phase: main
+                  priority: 50
+                  target: self
+                  type: override
+                  value: 10 * @f
+              disabledToggles:
+                - competenceNone
+                - competenceProficient
+              type: changes
             - _id: uAb1xIYOIhf13RGz
               multi: true
               status: dueling
@@ -3203,22 +3229,23 @@ items:
               discretion. If the target is aware that you are hunting them, they make their roll with a
               @Identifier[core:boons-and-banes]{boon}.</p>
             fluent: >-
-              <p>The range of this ritual becomes 10 × @Identifier[core:fluency-bonus]{F} miles and the number of
+              <p>The range of this ritual becomes 10 × (1 + @Identifier[core:fluency-bonus]{F}) miles and the number of
               additional creatures you can bring increases to @Identifier[core:fluency-bonus]{F}.</p>
             proficient: >-
-              <p>The range of this ritual becomes 10 × @Identifier[core:proficiency-bonus]{P} miles. You may also have
-              up to @Identifier[core:proficiency-bonus]{P} additional creatures be within the ritual space as you use
-              [[lookup name]]. They will be part of the @Identifier[condition:dueling]{duel}. However, the target may
-              choose to bring a number of creatures with them equal to the number that you have joining you. The target
-              must select from creatures they have @Identifier[effect:control]{control} over and can only be creatures
-              within their proximity at the moment [[lookup name]] is executed. The @Identifier[core:battle-rating]{BR}
-              and @Identifier[core:leveling-up]{LVL} of each creature the target brings cannot exceed their own. The
-              @Identifier[condition:dueling]{duel} still ends when either you or the target
-              @Identifier[condition:dead]{dies}.</p>
+              <p>The range of this ritual becomes 10 × (1 + @Identifier[core:proficiency-bonus]{P}) miles. You may also
+              have up to @Identifier[core:proficiency-bonus]{P} additional creatures be within the ritual space as you
+              use [[lookup name]]. They will be part of the @Identifier[condition:dueling]{duel}. However, the target
+              may choose to bring a number of creatures with them equal to the number that you have joining you. The
+              target must select from creatures they have @Identifier[effect:control]{control} over and can only be
+              creatures within their proximity at the moment [[lookup name]] is executed. The
+              @Identifier[core:battle-rating]{BR} and @Identifier[core:leveling-up]{LVL} of each creature the target
+              brings cannot exceed their own. The @Identifier[condition:dueling]{duel} still ends when either you or the
+              target @Identifier[condition:dead]{dies}.</p>
           powerSources:
             - divine
           range:
-            unit: self
+            raw: "10"
+            unit: mile
           reference:
             license: teriock-tabletop
             wiki: Ability:Undead Hunter

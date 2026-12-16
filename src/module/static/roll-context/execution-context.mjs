@@ -13,3 +13,8 @@ const executionContext = {
 export default executionContext;
 
 preLocalizeObject("ROLL_CONTEXT.execution");
+Hooks.once("teriock.identifiersInit", () => {
+  Object.entries(TERIOCK.CONFIG.stat).forEach(([k, v]) => {
+    executionContext[`spent.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Execution.spent", { name: v.abbreviation });
+  });
+});

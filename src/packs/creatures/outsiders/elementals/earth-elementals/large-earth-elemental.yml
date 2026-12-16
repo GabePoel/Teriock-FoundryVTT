@@ -821,11 +821,31 @@ items:
         name: Empathic Ray
         system:
           automations:
+            - _id: ZeqO3ogMSF1EezBd
+              allowNone: false
+              choices:
+                YqvqLVMn8eACx7Rf:
+                  label: Healing
+                  value: "0"
+                xtmHeIZwlA570Nqy:
+                  label: Damage
+                  value: "1"
+              name: Choose Damage or Healing
+              namespace: damage
+              type: choices
             - _id: XKPVFe82k4n1L8AI
+              activeQualifier: not(@choice.damage)
               type: heal
             - _id: 800c70e6560525a8
+              activeQualifier: "@choice.damage"
               command: damage
               formula: (1 + @h)d6[magic]
+              type: roll
+            - _id: wGtn1Ivjd20fvOWt
+              command: healing
+              display:
+                label: Regain Spent HP
+              formula: "@spent.hp"
               type: roll
           competence:
             raw: 1
@@ -964,6 +984,29 @@ items:
         img: systems/teriock/src/assets/thumbnails/ability/oracle.webp
         name: Oracle
         system:
+          automations:
+            - _id: aHZEmOkCos8wyCwF
+              changes:
+                - applyIfSuppressed: false
+                  key: system.visionLevel
+                  phase: main
+                  priority: 50
+                  target: self
+                  type: upgrade
+                  value: "2"
+              disabledToggles:
+                - competenceNone
+              type: changes
+            - _id: lds7GngDLZOOtwDS
+              activeQualifier: "1"
+              disabledToggles:
+                - competenceNone
+              illusionLevel: 0
+              insanityLevel: 0
+              mode: add
+              transformationLevel: 0
+              type: metaphysics
+              visionLevel: 2
           competence:
             raw: 1
           costs:

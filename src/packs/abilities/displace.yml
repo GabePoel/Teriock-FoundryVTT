@@ -7,6 +7,32 @@ system:
     - _id: 0J3hhorbG6wtm6pD
       movementAction: blink
       type: changeMovement
+    - _id: uURRIFd3a1PAqlEG
+      changes:
+        - applyIfSuppressed: false
+          key: system.range.raw
+          phase: main
+          priority: 50
+          target: self
+          type: override
+          value: 10 * (1 + @p)
+      disabledToggles:
+        - competenceFluent
+        - competenceNone
+      type: changes
+    - _id: LPe0t1Aeaq9SNPmJ
+      changes:
+        - applyIfSuppressed: false
+          key: system.range.raw
+          phase: main
+          priority: 50
+          target: self
+          type: override
+          value: 10 * (1 + @f)
+      disabledToggles:
+        - competenceNone
+        - competenceProficient
+      type: changes
   delivery: sight
   effectTypes:
     - displacement
@@ -23,8 +49,8 @@ system:
   maneuver: reactive
   overview:
     base: <p>You are instantly transported to a location you can see within @Identifier[core:range]{range}.</p>
-    fluent: <p>The @Identifier[core:range]{range} becomes 10 × @Identifier[core:fluency-bonus]{F} feet.</p>
-    proficient: <p>The @Identifier[core:range]{range} becomes 10 × @Identifier[core:proficiency-bonus]{P} feet.</p>
+    fluent: <p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:fluency-bonus]{F}) feet.</p>
+    proficient: <p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:proficiency-bonus]{P}) feet.</p>
   powerSources:
     - magical
   range:

@@ -88,6 +88,16 @@ export default class BaseEffectSystem
       && Boolean(this.parent.parent?.system.needsAttunement));
   }
 
+  /**
+   * Changes to apply to this effect.
+   * @returns {Teriock.Changes.ChangeData[]}
+   */
+  get selfChanges() {
+    return this.automations.active.filter(a => a.metadata.tags.changes).flatMap(a => a.getChanges()).filter(c =>
+      c.target === "self"
+    );
+  }
+
   /** @inheritDoc */
   _getTipSuppressions() {
     return Object.assign(super._getTipSuppressions(), {

@@ -358,32 +358,37 @@ items:
         name: Storm Element Shaping
         system:
           automations:
+            - _id: y2iEriVGIpZI8umG
+              changes:
+                - applyIfSuppressed: false
+                  key: system.range.raw
+                  phase: main
+                  priority: 50
+                  target: self
+                  type: upgrade
+                  value: 10 * (1 + @p)
+              disabledToggles:
+                - competenceFluent
+                - competenceNone
+              type: changes
+            - _id: EYjmrQkP06Jz61R8
+              changes:
+                - applyIfSuppressed: false
+                  key: system.range.raw
+                  phase: main
+                  priority: 50
+                  target: self
+                  type: upgrade
+                  value: 10 * (1 + @f)
+              disabledToggles:
+                - competenceNone
+                - competenceProficient
+              type: changes
             - _id: xpRtW0ave3RqhYfM
               deleteOnTurnChange: false
               disabledToggles:
-                - competenceFluent
-                - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              radius: "10"
-              type: region
-            - _id: xdIVlKOBHUKY9Grf
-              deleteOnTurnChange: false
-              disabledToggles:
-                - competenceFluent
-                - competenceNone
-                - resultsAlt
-                - resultsAltCrit
-              radius: 10 + (10 * @p)
-              type: region
-            - _id: dfYr9MKVBbpQfJsS
-              deleteOnTurnChange: false
-              disabledToggles:
-                - competenceNone
-                - competenceProficient
-                - resultsAlt
-                - resultsAltCrit
-              radius: 10 + (10 * @f)
               type: region
           competence:
             raw: 1
@@ -415,19 +420,20 @@ items:
               needing to make any @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat save}. You also
               gain @Identifier[keyword:limited]{Limited} @Identifier[ability:command-elite]{Command Elite}.</p>
             fluent: >-
-              <p>The range of this ability increases by 10 × @Identifier[core:fluency-bonus]{F} feet and you may add
-              @Identifier[core:fluency-bonus]{F} to the @Identifier[core:presence]{UNP}
+              <p>The range of this ability increases to 10 × (1 + @Identifier[core:fluency-bonus]{F}) feet and you may
+              instead add @Identifier[core:fluency-bonus]{F} to the @Identifier[core:presence]{UNP}
               @Identifier[interaction:feat]{feat saves} you make to take take control of
               @Identifier[element:storm]{storm element abilities} if you wouldn't otherwise.</p>
             proficient: >-
-              <p>The range of this ability increases by 10 × @Identifier[core:proficiency-bonus]{P} feet and you may add
-              @Identifier[core:proficiency-bonus]{P} to the @Identifier[core:presence]{UNP}
+              <p>The range of this ability increases to 10 × (1 + @Identifier[core:proficiency-bonus]{P}) feet and you
+              may add @Identifier[core:proficiency-bonus]{P} to the @Identifier[core:presence]{UNP}
               @Identifier[interaction:feat]{feat saves} you make to take take control of
               @Identifier[element:storm]{storm element abilities} if you wouldn't otherwise.</p>
           powerSources:
             - magical
           range:
-            unit: self
+            raw: "10"
+            unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Element Shaping

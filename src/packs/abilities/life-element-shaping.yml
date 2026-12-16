@@ -4,32 +4,37 @@ img: systems/teriock/src/assets/thumbnails/ability/life-element-shaping.webp
 name: Life Element Shaping
 system:
   automations:
+    - _id: jSdz0kUlwCE4AwSh
+      changes:
+        - applyIfSuppressed: false
+          key: system.range.raw
+          phase: main
+          priority: 50
+          target: self
+          type: upgrade
+          value: 10 * (1 + @p)
+      disabledToggles:
+        - competenceFluent
+        - competenceNone
+      type: changes
+    - _id: 4sQOpGahvQsG78fr
+      changes:
+        - applyIfSuppressed: false
+          key: system.range.raw
+          phase: main
+          priority: 50
+          target: self
+          type: upgrade
+          value: 10 * (1 + @f)
+      disabledToggles:
+        - competenceNone
+        - competenceProficient
+      type: changes
     - _id: D0bJqfM2ZUSRkn28
       deleteOnTurnChange: false
       disabledToggles:
-        - competenceFluent
-        - competenceProficient
         - resultsAlt
         - resultsAltCrit
-      radius: "10"
-      type: region
-    - _id: Opdx9rKi2ZbLXovy
-      deleteOnTurnChange: false
-      disabledToggles:
-        - competenceFluent
-        - competenceNone
-        - resultsAlt
-        - resultsAltCrit
-      radius: 10 + (10 * @p)
-      type: region
-    - _id: lKSYYOW0s7ovpeQE
-      deleteOnTurnChange: false
-      disabledToggles:
-        - competenceNone
-        - competenceProficient
-        - resultsAlt
-        - resultsAltCrit
-      radius: 10 + (10 * @f)
       type: region
   delivery: self
   duration:
@@ -58,19 +63,20 @@ system:
       make any @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat save}. You also gain
       @Identifier[keyword:limited]{Limited} @Identifier[ability:command-elite]{Command Elite}.</p>
     fluent: >-
-      <p>The range of this ability increases by 10 × @Identifier[core:fluency-bonus]{F} feet and you may add
-      @Identifier[core:fluency-bonus]{F} to the @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat
+      <p>The range of this ability increases to 10 × (1 + @Identifier[core:fluency-bonus]{F}) feet and you may instead
+      add @Identifier[core:fluency-bonus]{F} to the @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat
       saves} you make to take take control of @Identifier[element:life]{life element abilities} if you wouldn't
       otherwise.</p>
     proficient: >-
-      <p>The range of this ability increases by 10 × @Identifier[core:proficiency-bonus]{P} feet and you may add
+      <p>The range of this ability increases to 10 × (1 + @Identifier[core:proficiency-bonus]{P}) feet and you may add
       @Identifier[core:proficiency-bonus]{P} to the @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat
       saves} you make to take take control of @Identifier[element:life]{life element abilities} if you wouldn't
       otherwise.</p>
   powerSources:
     - magical
   range:
-    unit: self
+    raw: "10"
+    unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Life Element Shaping

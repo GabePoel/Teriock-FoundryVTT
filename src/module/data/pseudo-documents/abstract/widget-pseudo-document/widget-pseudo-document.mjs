@@ -53,7 +53,9 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
    * @returns {boolean}
    */
   get active() {
-    return this.competent && this.checkIfQualified();
+    const heightened = this.getNearestDocument()?.system?.heightened;
+    const toggle = typeof heightened === "number" && heightened ? "heightened" : "unheightened";
+    return this.competent && !this.disabledToggles.has(toggle) && this.checkIfQualified();
   }
 
   /**

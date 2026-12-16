@@ -254,7 +254,12 @@ const types = {
   typeSet: { defaultPriority: 45, group: "harm", label: "TERIOCK.CHANGES.Type.typeSet", render, value: harmTypesField },
 };
 
-const parentTargets = { Actor: "DOCUMENT.Actor", Item: "DOCUMENT.Item" };
+const parentTargets = {
+  Actor: "DOCUMENT.Actor",
+  applied: "TERIOCK.CHANGES.Target.applied",
+  Item: "DOCUMENT.Item",
+  self: "TERIOCK.CHANGES.Target.self",
+};
 
 const parent = { targets: parentTargets };
 

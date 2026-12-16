@@ -501,11 +501,11 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   }
 
   /**
-   * Also replaces `@h` with the heightened amount.
+   * Also replaces `@h` and `@spent.*` with the heightened amount and spent costs.
    * @inheritDoc
    */
   _resolveString(formula) {
-    return BaseRoll.replaceFormulaData(super._resolveString(formula), { h: this.heightened });
+    return BaseRoll.replaceFormulaData(super._resolveString(formula), { h: this.heightened, spent: this.costs });
   }
 
   /** @inheritDoc */
@@ -521,6 +521,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       "angle.normal": game.settings.get("teriock", "defaultConeAngle"),
       bv: this.bv ?? 0,
       h: this.heightened,
+      ...prefixObject(this.costs, "spent"),
     });
   }
 

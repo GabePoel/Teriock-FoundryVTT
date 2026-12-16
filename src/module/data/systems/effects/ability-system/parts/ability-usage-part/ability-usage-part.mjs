@@ -119,7 +119,7 @@ export default function AbilityUsagePart(Base) {
      */
     get _targetingWrappers() {
       return [
-        this.isRanged ? this.range.tag : "",
+        this.isRanged || this.range.unitType !== "zero" ? this.range.tag : "",
         ...Array.from(this.targets, target => TERIOCK.CONFIG.ability.targets[target]?.label),
         this.duration.tag || "",
       ];

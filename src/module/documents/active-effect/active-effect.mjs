@@ -192,6 +192,11 @@ export default class TeriockActiveEffect
     options.dependents[this._id] = foundry.utils.getProperty(this, "flags._teriock.dependents") ?? [];
   }
 
+  /** @inheritDoc */
+  *allApplicableEffects() {
+    yield this;
+  }
+
   /**
    * Create multiple dependent Document instances in this document's actor using provided input data. All
    * created documents will be dependent on this one. The operation fails silently if this does not have an actor.
@@ -205,6 +210,11 @@ export default class TeriockActiveEffect
     if (!op) { return []; }
     const out = await foundry.documents.modifyBatch([op]);
     return out[0];
+  }
+
+  /** @inheritDoc */
+  getChangesFromEffect(effect) {
+    return effect.system.selfChanges;
   }
 
   /**
