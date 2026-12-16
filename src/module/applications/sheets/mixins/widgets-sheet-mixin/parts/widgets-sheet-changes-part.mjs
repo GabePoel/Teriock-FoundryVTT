@@ -38,7 +38,7 @@ export default function WidgetsSheetChangesPart(Base) {
         key: "",
         phase: TERIOCK.CONFIG.change.defaultPhase,
         priority: null,
-        target: "Actor",
+        target: "actor",
         type: "add",
         value: "",
       };

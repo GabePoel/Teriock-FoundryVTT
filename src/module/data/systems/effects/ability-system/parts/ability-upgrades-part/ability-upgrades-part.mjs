@@ -64,7 +64,7 @@ export default function AbilityUpgradesPart(Base) {
           key: `system.attributes.${this.upgrades.score.attribute}.score`,
           phase: TERIOCK.CONFIG.ability.attributeChange.phase,
           priority: TERIOCK.CONFIG.ability.attributeChange.priority,
-          target: "Actor",
+          target: "actor",
           type: "upgrade",
           value: this.upgrades.score.value.toString(),
         });
@@ -74,7 +74,7 @@ export default function AbilityUpgradesPart(Base) {
           key: `system.attributes.${this.upgrades.competence.attribute}.competence.raw`,
           phase: TERIOCK.CONFIG.ability.attributeChange.phase,
           priority: TERIOCK.CONFIG.ability.attributeChange.priority,
-          target: "Actor",
+          target: "actor",
           type: "upgrade",
           value: this.upgrades.competence.value.toString(),
         });

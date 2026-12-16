@@ -16,7 +16,7 @@ declare global {
       | "upgrade"
       | keyof typeof changeConfig.types;
 
-    export type Target = "ability" | "Actor" | "applied" | "armament" | "Item" | "self";
+    export type Target = "ability" | "actor" | "applied" | "armament" | "item" | "self" | "token";
 
     export type ChildPath = keyof typeof changeConfig.child.paths;
 

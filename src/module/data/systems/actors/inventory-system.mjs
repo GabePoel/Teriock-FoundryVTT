@@ -37,7 +37,7 @@ export default class InventorySystem extends BaseActorSystem {
     const LIGHT_CHANGE = {
       phase: TERIOCK.CONFIG.change.defaultPhase,
       priority: 150,
-      target: "Actor",
+      target: "token",
       type: "override",
       value: "0",
     };
@@ -51,7 +51,7 @@ export default class InventorySystem extends BaseActorSystem {
             automations: {
               invChanges000001: {
                 _id: "invChanges000001",
-                changes: [{ key: "token.light.dim", ...LIGHT_CHANGE }, { key: "token.light.bright", ...LIGHT_CHANGE }],
+                changes: [{ key: "light.dim", ...LIGHT_CHANGE }, { key: "light.bright", ...LIGHT_CHANGE }],
                 type: "changes",
               },
             },

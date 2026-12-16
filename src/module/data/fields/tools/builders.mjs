@@ -100,7 +100,7 @@ export function changeField() {
     }),
     target: new StringField({
       choices: objectMap(TERIOCK.CONFIG.change.parent.targets, (t) => t, { localize: true }),
-      initial: "Actor",
+      initial: "actor",
       label: "TERIOCK.SCHEMA.Change.target.label",
       nullable: false,
       required: true,

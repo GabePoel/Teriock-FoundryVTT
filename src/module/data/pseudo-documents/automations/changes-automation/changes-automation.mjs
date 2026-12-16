@@ -16,6 +16,18 @@ export default class ChangesAutomation extends BaseAutomation {
   }
 
   /** @inheritDoc */
+  static migrateData(source, options) {
+    for (const c of source.changes ?? []) {
+      if (["Actor", "Item"].includes(c.target)) { c.target = c.target.toLowerCase(); }
+      if (c.target === "actor" && c.key?.startsWith("token.")) {
+        c.target = "token";
+        c.key = c.key.slice(6);
+      }
+    }
+    return super.migrateData(source, options);
+  }
+
+  /** @inheritDoc */
   _getEffectAutomationData(execution) {
     const data = super._getEffectAutomationData(execution);
     data.changes = data.changes.filter(c => c.target !== "self").map(c =>

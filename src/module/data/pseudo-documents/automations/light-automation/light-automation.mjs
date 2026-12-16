@@ -54,10 +54,10 @@ export default class LightAutomation extends BaseAutomation {
   getChanges() {
     return this.actor?.system.settings.getSetting("autoLighting")
       ? [{
-        key: "token.light",
+        key: "light",
         phase: TERIOCK.CONFIG.change.defaultPhase,
         priority: Math.max(this.light.dim ?? 0, this.light.bright ?? 0),
-        target: "Actor",
+        target: "token",
         type: "override",
         value: this.light,
       }]

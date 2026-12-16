@@ -255,10 +255,11 @@ const types = {
 };
 
 const parentTargets = {
-  Actor: "DOCUMENT.Actor",
+  actor: "DOCUMENT.Actor",
   applied: "TERIOCK.CHANGES.Target.applied",
-  Item: "DOCUMENT.Item",
+  item: "DOCUMENT.Item",
   self: "TERIOCK.CHANGES.Target.self",
+  token: "DOCUMENT.Token",
 };
 
 const parent = { targets: parentTargets };
@@ -271,7 +272,7 @@ export default { child, defaultPhase, parent, phase, tokenPhase, typeGroups, typ
 
 preLocalizeObject("CONFIG.change.child.groups");
 preLocalizeObject("CONFIG.change.child.paths", { key: "label", sort: true });
-preLocalizeObject("CONFIG.change.parent.target");
+preLocalizeObject("CONFIG.change.parent.targets");
 preLocalizeObject("CONFIG.change.phase", { keys: ["hint", "label"] });
 preLocalizeObject("CONFIG.change.typeGroups");
 preLocalizeObject("CONFIG.change.types", { keys: ["label"] });

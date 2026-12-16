@@ -74,7 +74,7 @@ export default class BaseEffectSystem
   get itemChanges() {
     if (this.isPassive === false) { return []; }
     return this.automations.active.filter(a => a.metadata.tags.changes).flatMap(a => a.getChanges()).filter(c =>
-      c.target === "Item"
+      c.target === "item"
     );
   }
 
@@ -222,7 +222,13 @@ export default class BaseEffectSystem
   prepareDerivedData() {
     super.prepareDerivedData();
     for (const a of this.automations.filter(a => a.metadata.tags.changes)) {
-      this.changes.push(...a.getChanges().filter(c => c.target === "Actor").map(c => ({ ...c, automationId: a.id })));
+      this.changes.push(
+        ...a.getChanges().filter(c => ["actor", "token"].includes(c.target)).map(c => ({
+          ...c,
+          automationId: a.id,
+          key: c.target === "token" ? `token.${c.key}` : c.key,
+        })),
+      );
     }
   }
 }
