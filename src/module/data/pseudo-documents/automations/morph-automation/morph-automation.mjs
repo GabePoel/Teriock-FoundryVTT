@@ -132,6 +132,7 @@ export default class MorphAutomation
     foundry.utils.setProperty(data, "system.morph", morph);
     if (this.transformationLevel) {
       foundry.utils.setProperty(data, "system.transformationLevel", this.transformationLevel);
+      data.system.effectTypes = Array.from(new Set(data.system.effectTypes).add("transformation"));
     }
     if (!this.#speciesUuids.length) { return; }
     const automations = foundry.utils.getProperty(data, "system.automations") ?? {};

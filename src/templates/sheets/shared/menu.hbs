@@ -32,10 +32,10 @@
             </div>
           </div>
         {{/if}}
-        {{#if (exists inputs)}}
+        {{#each inputs}}
           <div class="teriock-sheet-menu-bar">
             <div class="ttable teriock-sheet-select-grid">
-              {{#each inputs}}
+              {{#each this}}
                 <div class="tgrid-item {{formClasses @root/document path=path}}">
                   <div class="teriock-sheet-multi-select-label standard-form">
                     <label class="tsubtle" for="{{ @root/appId }}-{{ path }}">{{localize schema.label}}</label>
@@ -54,7 +54,7 @@
               {{/each}}
             </div>
           </div>
-        {{/if}}
+        {{/each}}
         {{#if (exists adds)}}
           <div class="teriock-sheet-menu-bar">
             <div class="teriock-sheet-multi-select-label standard-form">

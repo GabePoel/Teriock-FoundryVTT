@@ -125,7 +125,10 @@ export default function DisplaySheetMixin(Base) {
       ];
       const fields = [
         ...this.#expandFields(this.document.system._displayToggles).map(f => ({ ...f, kind: "toggles" })),
-        ...this.#expandFields(this.document.system._displayInputs).map(f => ({ ...f, kind: "inputs" })),
+        ...this.#expandFields(this.document.system._displayInputs).map(f => ({
+          ...f,
+          kind: f.schema instanceof foundry.data.fields.SetField ? "sets" : "inputs",
+        })),
         ...this.#addOptions.map(o => ({ ...o, kind: "adds" })),
       ];
       const order = Object.keys(groups);
@@ -133,12 +136,12 @@ export default function DisplaySheetMixin(Base) {
         order.indexOf(a) - order.indexOf(b)
       ).map(([id, group]) => {
         group.sort((a, b) => (a.label ?? "").localeCompare(b.label ?? "", game.i18n.lang));
-        const { adds = [], inputs, toggles } = Object.groupBy(group, f => f.kind);
+        const { adds = [], inputs, sets, toggles } = Object.groupBy(group, f => f.kind);
         return {
           adds: adds.map(({ id, label, subgroup }) => ({ group: subgroups[subgroup ?? "overview"], label, value: id })),
           group: "menu",
           id,
-          inputs,
+          inputs: [sets, inputs].filter(Boolean),
           label: groups[id],
           toggles,
         };

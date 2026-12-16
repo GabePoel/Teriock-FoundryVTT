@@ -22,11 +22,10 @@ export default function WidgetsSheetMorphPart(Base) {
       if (!doc || !preset) { return; }
       const { attributes, override, resets, suppress, transformationLevel } = preset;
       const morph = { attributes, override, resets, suppress };
-      await doc.update(
-        doc instanceof foundry.abstract.Document
-          ? { system: { morph, transformationLevel } }
-          : { ...morph, transformationLevel },
-      );
+      if (!(doc instanceof foundry.abstract.Document)) { return doc.update({ ...morph, transformationLevel }); }
+      const effectTypes = new Set(doc.system._source.effectTypes);
+      if (transformationLevel) { effectTypes.add("transformation"); }
+      await doc.update({ system: { effectTypes: Array.from(effectTypes), morph, transformationLevel } });
     }
 
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */

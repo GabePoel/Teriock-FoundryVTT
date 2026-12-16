@@ -25,6 +25,7 @@ export default {
     2: { label: "TERIOCK.EFFECTS.InsanityLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.InsanityLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
+  levelEffectTypes: ["illusion", "insanity", "transformation", "vision"],
   powerSources: wikiIndexToConfig("source", "TERIOCK.TERMS.PowerSources"),
   transformationLevels: {
     0: { label: "COMMON.None", short: "COMMON.None" },

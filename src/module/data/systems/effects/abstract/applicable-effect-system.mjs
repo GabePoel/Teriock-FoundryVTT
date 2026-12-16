@@ -150,8 +150,12 @@ export default class ApplicableEffectSystem
       }
     }
     for (const s of children.Item.filter(d => d.type === "species")) {
-      s.system.illusionLevel = this.illusionLevel || s.system.illusionLevel;
-      s.system.transformationLevel = this.transformationLevel || s.system.transformationLevel;
+      const effectTypes = new Set(s.system.effectTypes);
+      for (const t of ["illusion", "transformation"]) {
+        s.system[`${t}Level`] = this[`${t}Level`] || s.system[`${t}Level`];
+        if (s.system[`${t}Level`]) { effectTypes.add(t); }
+      }
+      s.system.effectTypes = Array.from(effectTypes);
     }
     return children;
   }

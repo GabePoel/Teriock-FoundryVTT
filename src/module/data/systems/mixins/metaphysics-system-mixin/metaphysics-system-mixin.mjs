@@ -37,16 +37,7 @@ export default function MetaphysicsSystemMixin(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsMetaphysics() {
-      return [
-        "system.powerSources",
-        "system.domains",
-        "system.elements",
-        "system.effectTypes",
-        "system.illusionLevel",
-        "system.insanityLevel",
-        "system.transformationLevel",
-        "system.visionLevel",
-      ].map(path => ({ group: "metaphysics", path }));
+      return this._formPathsMetaphysics.map(p => ({ group: "metaphysics", path: `system.${p}` }));
     }
 
     /** @inheritDoc */
@@ -69,10 +60,7 @@ export default function MetaphysicsSystemMixin(Base) {
         "domains",
         "elements",
         "effectTypes",
-        "illusionLevel",
-        "insanityLevel",
-        "transformationLevel",
-        "visionLevel",
+        ...TERIOCK.CONFIG.metaphysics.levelEffectTypes.filter(t => this.effectTypes.has(t)).map(t => `${t}Level`),
       ];
     }
 
@@ -176,6 +164,14 @@ export default function MetaphysicsSystemMixin(Base) {
       data.transformation = this.transformationLevel;
       data.vision = this.visionLevel;
       return data;
+    }
+
+    /** @inheritDoc */
+    prepareCleanupData() {
+      for (const t of TERIOCK.CONFIG.metaphysics.levelEffectTypes) {
+        if (!this.effectTypes.has(t)) { this[`${t}Level`] = 0; }
+      }
+      super.prepareCleanupData();
     }
 
     /** @inheritDoc */
