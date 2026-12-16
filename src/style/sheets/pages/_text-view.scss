@@ -28,15 +28,21 @@
 }
 
 .teriock-rule-header {
+  --font-h1: "Modesto Condensed", serif;
   align-items: center;
+  column-gap: 1rem;
 
   .teriock-page-img {
-    @include mixins.simple-two-layer-image(48px, 6px, 0.5, 5px);
-    margin-left: 6px;
+    @include mixins.simple-two-layer-image(64px, 12px, 0.5, 5px);
   }
 
   .title {
     flex: 1 1 0;
+    height: initial;
+    line-height: var(--input-height);
+    @include mixins.title-text-styling;
+    @include mixins.title-text-spacing(calc(64px + 1rem));
+    @include mixins.sheet-entry-hover;
   }
 
   .page-metadata {
