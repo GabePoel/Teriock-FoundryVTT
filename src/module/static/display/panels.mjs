@@ -15,14 +15,7 @@ export default {
       name: "???",
     },
   },
-  styles: {
-    derived: "italic-display-field",
-    editable: "editable-display-field",
-    elderSorcery: "elder-sorcery-display-field",
-    faded: "faded-display-field",
-    gmNotes: "gm-notes-display-field",
-    instructions: "instructions-display-field",
-  },
+  styles: { derived: "italic-display-field" },
 };
 
 preLocalizeObject("DISPLAY.panels.common", { keys: ["name"] });

@@ -3,20 +3,14 @@ import { HTMLField } from "@common/data/fields.mjs";
 declare global {
   namespace Teriock.Display {
     export type FancyDisplayField = {
-      addLabel?: string;
       choices?: Record<string, string>;
-      classes: string[];
-      dataset: Record<string, string>;
-      editable: boolean;
+      dataset?: Record<string, string>;
       group?: string;
-      label: string;
+      label?: string;
       path: string;
-      subgroup?: string;
-      value: never;
-      visible: boolean;
     };
 
-    export type DisplayField = string | Partial<FancyDisplayField>;
+    export type DisplayField = string | FancyDisplayField;
 
     export type DisplayAddOption = {
       group?: string;
@@ -30,14 +24,7 @@ declare global {
 
     export type DisplayTag = string | Partial<FancyDisplayTag>;
 
-    export type EnrichedDisplayField = {
-      classes: string[];
-      editable: boolean;
-      enriched: string;
-      label: string;
-      schema: HTMLField;
-      value: string;
-    };
+    export type EnrichedDisplayField = { enriched: string, label: string, schema: HTMLField, value: string };
   }
 }
 

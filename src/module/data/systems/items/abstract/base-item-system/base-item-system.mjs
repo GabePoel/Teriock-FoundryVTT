@@ -1,9 +1,10 @@
+import { TeriockTextEditor } from "../../../../../applications/ux/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { nullIdField } from "../../../../fields/tools/builders.mjs";
 import {
   BaseSystemMixin,
   ChildSystemMixin,
-  InstructionsSystemMixin,
+  GmNotesSystemMixin,
   ReferenceSystemMixin,
 } from "../../../mixins/_module.mjs";
 
@@ -13,12 +14,12 @@ const { TypeDataModel } = foundry.abstract;
 /**
  * Base item data model.
  * @extends {TypeDataModel}
- * @mixes InstructionsSystem
+ * @mixes GmNotesSystem
  * @mixes ChildSystem
  * @mixes ReferenceSystem
  */
 export default class BaseItemSystem
-  extends mixClasses(TypeDataModel, BaseSystemMixin, ChildSystemMixin, InstructionsSystemMixin, ReferenceSystemMixin)
+  extends mixClasses(TypeDataModel, BaseSystemMixin, ChildSystemMixin, GmNotesSystemMixin, ReferenceSystemMixin)
 {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BaseItem"];
@@ -38,14 +39,26 @@ export default class BaseItemSystem
       _dep: nullIdField(),
       description: new fields.HTMLField({ secret: true, textSearch: true }),
       disabled: new fields.BooleanField(),
-      flaws: new fields.HTMLField({ secret: true, textSearch: true }),
       rotators: new fields.BooleanField({ initial: true }),
     });
   }
 
   /** @inheritDoc */
-  get _displayFieldsContent() {
-    return [...super._displayFieldsContent, "system.flaws"];
+  static migrateData(source, options) {
+    const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { types }]) =>
+      types[this.metadata.type] ?? types.Item
+    );
+    if (!options?.partial && sections.some(([, { path }]) => path && path.slice(7) in source)) {
+      const body = source.description ?? "";
+      source.description = sections.reduce((description, [key, { path }]) => {
+        const field = path.slice(7);
+        const text = source[field];
+        delete source[field];
+        if (!text || body.includes(`data-section="${key}"`)) { return description; }
+        return TeriockTextEditor.addSection(description, key, text);
+      }, body);
+    }
+    return super.migrateData(source, options);
   }
 
   /** @inheritDoc */

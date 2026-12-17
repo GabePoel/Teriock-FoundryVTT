@@ -251,6 +251,20 @@ export default function BaseDocumentMixin(Base) {
       return this;
     }
 
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      const path = CONFIG[this.documentName]?.dataModels?.[source.type]?.metadata?.descriptionPath;
+      if (path && typeof source.system?.instructions === "string" && !options?.partial) {
+        const description = foundry.utils.getProperty(source, path) ?? "";
+        if (source.system.instructions && !description.includes("notification instructions")) {
+          const note = `<aside class="notification instructions">${source.system.instructions}</aside>`;
+          foundry.utils.setProperty(source, path, note + description);
+        }
+        delete source.system.instructions;
+      }
+      return super.migrateData(source, options);
+    }
+
     /**
      * @param {object[]} updates
      * @param {Partial<Omit<DatabaseUpdateOperation, "updates"> & Teriock.System._Operation>} operation
@@ -425,7 +439,7 @@ export default function BaseDocumentMixin(Base) {
      * @returns {Promise<HTMLElement|HTMLCollection|null>}
      */
     async _embedDescription(config, options = {}) {
-      return this._embedPath({ ...config, path: this.system?.metadata?.descriptionPath }, options);
+      return this._embedPath({ ...config, path: this.system?._displayFieldDescription?.path }, options);
     }
 
     /**
@@ -439,8 +453,23 @@ export default function BaseDocumentMixin(Base) {
       const field = this.getFieldForProperty(config.path);
       if (!(field instanceof foundry.data.fields.HTMLField)) { return null; }
       if (!checkFieldVisibility(field, this)) { return new foundry.applications.elements.HTMLDocumentEmbedElement(); }
-      const raw = foundry.utils.getProperty(this, config.path);
+      let raw = foundry.utils.getProperty(this, config.path);
       if (typeof raw !== "string") { return null; }
+      if (config.type === "description") {
+        const html = document.createElement("div");
+        html.innerHTML = raw;
+        const notes = Array.from(html.querySelectorAll(":scope > aside.notification"));
+        const sections = Array.from(html.querySelectorAll(":scope > section[data-section]"));
+        if (typeof config.note === "string") {
+          html.innerHTML = notes.find(n => n.classList.contains(config.note))?.innerHTML ?? "";
+        } else if (typeof config.section === "string" && config.section !== "description") {
+          html.innerHTML = sections.find(s => s.dataset.section === config.section)?.innerHTML ?? "";
+        } else {
+          notes.filter(n => n.classList.contains("instructions")).forEach(n => n.remove());
+          if (config.section === "description") { sections.forEach(s => s.remove()); }
+        }
+        raw = html.innerHTML;
+      }
       options = { ...options, relativeTo: this };
       const {
         documents = options.documents,
@@ -549,6 +578,7 @@ export default function BaseDocumentMixin(Base) {
       config.type ??=
         TERIOCK.CONST.EMBED_TYPES.find(t =>
           config.values.includes(t) || (t === "path" && typeof config.path === "string")
+          || (t === "description" && (typeof config.section === "string" || typeof config.note === "string"))
         ) ?? this._defaultEmbedType;
       const embed = await super.toEmbed(config, options);
       if (embed && config.tables === false) {

@@ -20,7 +20,16 @@ export default function ActorInformationPart(Base) {
   {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), { notes: new fields.HTMLField() });
+      return Object.assign(super.defineSchema(), { description: new fields.HTMLField() });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      if (typeof source.notes === "string") {
+        source.description ||= source.notes;
+        delete source.notes;
+      }
+      return super.migrateData(source, options);
     }
 
     /**

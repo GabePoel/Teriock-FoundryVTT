@@ -1,3 +1,4 @@
+import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { AbilityExecution } from "../../../../executions/child-executions/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
@@ -33,7 +34,6 @@ const { fields } = foundry.data;
  * @mixes AbilityOverviewPart
  * @mixes AbilityPanelPart
  * @mixes AbilityRankPart
- * @mixes AbilityResultsPart
  * @mixes AbilityElderSorceryPart
  */
 export default class AbilitySystem
@@ -57,7 +57,6 @@ export default class AbilitySystem
     parts.AbilityOverviewPart,
     parts.AbilityPanelPart,
     parts.AbilityRankPart,
-    parts.AbilityResultsPart,
     parts.AbilityElderSorceryPart,
   )
 {
@@ -107,54 +106,6 @@ export default class AbilitySystem
       });
     }
     return options;
-  }
-
-  /** @inheritDoc */
-  get _displayFieldsContent() {
-    const fields = [
-      {
-        addLabel: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.elderSorceryIncant.button"),
-        classes: [TERIOCK.DISPLAY.panels.styles.elderSorcery],
-        label: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.elderSorceryIncant.elements", {
-          elements: this.getStringForProperty("elements"),
-        }),
-        path: "system.elderSorceryIncant",
-        visible: this.elderSorcery,
-      },
-      ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) => {
-        return {
-          addLabel: _loc("TERIOCK.COSTS.Long.description", { key: v.label }),
-          group: "costs",
-          path: `system.costs.primary.${k}.description`,
-          subgroup: "descriptions",
-        };
-      }),
-      ...Object.keys(TERIOCK.CONFIG.cost.components.keys).map(k => {
-        return {
-          group: "costs",
-          path: `system.costs.components.${k}.description`,
-          subgroup: "descriptions",
-          visible: this.costs.components[k].type === "description",
-        };
-      }),
-      { path: "system.trigger", subgroup: "activation" },
-      { path: "system.requirements", subgroup: "activation" },
-      ...this.constructor._adjustableTextFields.map(path => ({ path, subgroup: "adjustments" })),
-      "system.overview.base",
-    ];
-    let results = ["save", "fail"];
-    if (this.interaction === "attack") { results = ["hit", "critHit", "miss", "critMiss"]; }
-    else if (this.interaction === "feat") { results = ["fail", "critFail", "save", "critSave"]; }
-    fields.push(...results.map(k => ({ path: `system.results.${k}`, subgroup: "results" })));
-    fields.push(...[{
-      classes: this.competence.proficient ? [] : [TERIOCK.DISPLAY.panels.styles.faded],
-      path: "system.overview.proficient",
-    }, {
-      classes: this.competence.fluent ? [] : [TERIOCK.DISPLAY.panels.styles.faded],
-      path: "system.overview.fluent",
-    }]);
-    fields.push("system.heightened", { path: "system.endCondition", subgroup: "activation" });
-    return fields;
   }
 
   /** @inheritDoc */
@@ -267,7 +218,7 @@ export default class AbilitySystem
    */
   get widgetToggles() {
     const keys = TERIOCK.CONFIG.ability.interaction[this.interaction].results;
-    const hasAlt = Boolean(this.results[keys.alt]);
+    const hasAlt = this.hasSection(keys.alt);
     /**
      * @param {"alt"|"altCrit"|"base"|"baseCrit"} slot
      * @param {string} key
@@ -284,10 +235,10 @@ export default class AbilitySystem
       visible: pseudo => pseudo.modifiesEffectData,
     });
     const resultToggles = [
-      this.results[keys.baseCrit] && resultToggle("baseCrit", keys.baseCrit),
+      this.hasSection(keys.baseCrit) && resultToggle("baseCrit", keys.baseCrit),
       resultToggle("base", hasAlt ? keys.base : "base"),
       hasAlt && resultToggle("alt", keys.alt),
-      this.results[keys.altCrit] && resultToggle("altCrit", keys.altCrit),
+      this.hasSection(keys.altCrit) && resultToggle("altCrit", keys.altCrit),
     ].filter(Boolean);
     return [...resultToggles, {
       group: "heightening",
@@ -318,15 +269,25 @@ export default class AbilitySystem
 
   /** @inheritDoc */
   async getEffectData(execution, toggle) {
+    const sections = this.sections;
+    const omitted = {
+      fluent: !execution.competence.fluent,
+      heightened: !execution.heightened,
+      proficient: !execution.competence.proficient,
+    };
+    let description = TeriockTextEditor.cleanSections(this.parent._source.description);
+    for (const key of Object.keys(TERIOCK.CONFIG.section)) {
+      if (omitted[key] || !sections.includes(key)) { description = TeriockTextEditor.removeSection(description, key); }
+    }
+    for (const key of ["improvement", "limitation"]) {
+      if (this[key]) { description = TeriockTextEditor.addSection(description, key, this[key]); }
+    }
+    description = TeriockTextEditor.cleanSections(description);
     return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
       children: this.parent.subs.map(s => s.toObject()),
+      description,
       name: _loc(toggle.name, { name: this.parent.name }),
-      system: {
-        blocks: (await this.getPanelParts()).blocks,
-        heightened: execution.heightened,
-        ignoredSuppressions: ["deattuned"],
-        sustained: this.sustained,
-      },
+      system: { heightened: execution.heightened, ignoredSuppressions: ["deattuned"], sustained: this.sustained },
     });
   }
 

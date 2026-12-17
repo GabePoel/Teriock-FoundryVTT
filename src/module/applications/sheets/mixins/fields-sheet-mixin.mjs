@@ -1,9 +1,11 @@
-import { checkEditable, makeIconClass } from "../../../utils/_module.mjs";
+import { checkEditable, checkFieldVisibility, makeIconClass } from "../../../utils/_module.mjs";
 import * as updaters from "../../dialogs/updaters/_module.mjs";
+import { TeriockTextEditor } from "../../ux/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
  * @import { DocumentSheetV2 } from "@client/applications/api/_module.mjs";
+ * @import { DataSchema } from "@common/abstract/_types.mjs";
  */
 
 /**
@@ -16,6 +18,15 @@ export default function FieldsSheetMixin(Base) {
    * @property {TeriockActiveEffect|TeriockActor|TeriockItem} document
    */
   class FieldsSheet extends Base {
+    /**
+     * Open a text field's editor.
+     * @param {PointerEvent} _event
+     * @param {HTMLElement} target
+     */
+    static #onEditField(_event, target) {
+      target.closest(":has(prose-mirror)").querySelector("prose-mirror").open = true;
+    }
+
     /**
      * Open an updater for a single field.
      * @param {PointerEvent} _event
@@ -64,11 +75,53 @@ export default function FieldsSheetMixin(Base) {
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
     static DEFAULT_OPTIONS = {
       actions: {
+        editField: this.#onEditField,
         openFieldUpdater: { buttons: [2], handler: this.#onOpenFieldUpdater },
         openUpdater: this.#onOpenUpdater,
         updatePaths: this.#onUpdatePaths,
       },
     };
+
+    /**
+     * Expand display fields into their schema and value.
+     * @param {Teriock.Display.DisplayField[]} fields
+     * @returns {(Teriock.Display.FancyDisplayField & { schema: DataSchema; value: any })[]}
+     */
+    _expandFields(fields) {
+      return fields.map(field => {
+        const f = typeof field === "string" ? { path: field } : field;
+        const schema = this.document?.getFieldForProperty(f.path);
+        return {
+          ...f,
+          choices: f.choices || schema?.choices,
+          dataset: { action: "openFieldUpdater", ...f.dataset },
+          label: f.label || _loc(schema?.label),
+          model: this.document.system,
+          schema,
+          value: foundry.utils.getProperty(this.document._source, f.path)
+            ?? foundry.utils.getProperty(this.document, f.path),
+        };
+      }).filter(f => checkFieldVisibility(f.schema, this.document));
+    }
+
+    /**
+     * Prepare the document's text fields for display.
+     * @returns {Promise<Teriock.Display.EnrichedDisplayField[]>}
+     */
+    async _prepareTextFields() {
+      const fields = this._expandFields(this.document.system._displayFields).filter(f =>
+        this.isEditable || f.value || foundry.utils.getProperty(this.document, f.path)
+      );
+      return Promise.all(
+        fields.map(async f => ({
+          ...f,
+          enriched: await TeriockTextEditor.enrichHTML(foundry.utils.getProperty(this.document, f.path) || f.value, {
+            relativeTo: this.document,
+            secrets: this.document.isOwner,
+          }),
+        })),
+      );
+    }
   }
 
   return FieldsSheet;

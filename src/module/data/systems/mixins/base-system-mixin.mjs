@@ -1,4 +1,5 @@
-import { fancifyFields, makeIconClass, mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
+import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
+import { makeIconClass, mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
 import { AbstractDataMixin, AccessDataMixin } from "../../mixins/_module.mjs";
 
 /**
@@ -107,14 +108,6 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Derived text blocks to show after a document's description.
-     * @returns {(Teriock.Panels.PanelBlock & { dataset?: Record<string, string> })[]}
-     */
-    get _derivedBlocks() {
-      return [];
-    }
-
-    /**
      * Options to add values from the sheet menu that aren't HTML fields from {@link _displayFields}.
      * @returns {Teriock.Display.DisplayAddOption[]}
      */
@@ -124,7 +117,7 @@ export default function BaseSystemMixin(Base) {
 
     /**
      * The canonical description field.
-     * @returns {Teriock.Display.DisplayField}
+     * @returns {Teriock.Display.FancyDisplayField}
      */
     get _displayFieldDescription() {
       return { label: _loc("TERIOCK.SYSTEMS.Child.FIELDS.description.label"), path: this.metadata.descriptionPath };
@@ -132,26 +125,10 @@ export default function BaseSystemMixin(Base) {
 
     /**
      * HTML fields to display on sheets and in panels.
-     * @returns {Teriock.Display.DisplayField[]}
+     * @returns {Teriock.Display.FancyDisplayField[]}
      */
     get _displayFields() {
-      return [...this._displayFieldsImportant, ...this._displayFieldsContent];
-    }
-
-    /**
-     * HTML content fields to display on sheets and in panels.
-     * @returns {Teriock.Display.DisplayField[]}
-     */
-    get _displayFieldsContent() {
       return this.metadata.descriptionPath ? [this._displayFieldDescription] : [];
-    }
-
-    /**
-     * Important HTML fields to display on sheets and in panels.
-     * @returns {Teriock.Display.DisplayField[]}
-     */
-    get _displayFieldsImportant() {
-      return [];
     }
 
     /**
@@ -209,19 +186,15 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.Panels.PanelBlock[]}
      */
     get _panelBlocks() {
-      const blocks = fancifyFields(this._displayFields ?? []).map(f => {
+      return this._displayFields.map(f => {
         const schema = this.parent.getFieldForProperty(f.path);
-        const value = foundry.utils.getProperty(this.parent._source, f.path)
-          || foundry.utils.getProperty(this.parent, f.path);
+        const value = foundry.utils.getProperty(this.parent, f.path)
+          || foundry.utils.getProperty(this.parent._source, f.path);
         if (!value) { return; }
         const text = this.metadata.tags.blocks ? `@Embed[${this.parent.uuid} path=${f.path} inline]` : value;
         const gm = Boolean(schema?.options.gm || (schema?.options.secret && this.hasSecrets));
-        return { classes: f.classes, gm, text, title: f.label || schema?.label };
+        return { gm, text, title: f.label || schema?.label };
       }).filter(Boolean);
-      for (const { classes = [], text, title } of this._derivedBlocks) {
-        blocks.push({ classes: [TERIOCK.DISPLAY.panels.styles.derived, ...classes], text, title });
-      }
-      return blocks;
     }
 
     /**
@@ -321,11 +294,35 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
+     * Description sections this document can hold.
+     * @returns {string[]}
+     */
+    get sections() {
+      const { documentName, type } = this.metadata;
+      return Object.entries(TERIOCK.CONFIG.section).filter(([, { types }]) => {
+        const allowed = types[type] ?? types[documentName];
+        return typeof allowed === "function" ? allowed(this) : allowed;
+      }).map(([key]) => key);
+    }
+
+    /**
      * The toggles that will be displayed on widget pseudo-documents.
      * @returns {Teriock.Widgets.WidgetToggleEntry[]}
      */
     get widgetToggles() {
       return [];
+    }
+
+    /**
+     * Append a derived section to the prepared description.
+     * @param {string} key
+     * @param {string} text
+     * @param {string} [title] - Heading to use in place of the section's configured label.
+     */
+    appendToDescription(key, text, title) {
+      const path = this.metadata.descriptionPath;
+      const description = foundry.utils.getProperty(this.parent, path);
+      foundry.utils.setProperty(this.parent, path, TeriockTextEditor.addSection(description, key, text, title));
     }
 
     /**
@@ -358,6 +355,23 @@ export default function BaseSystemMixin(Base) {
     getVisibleTips(category) {
       const settings = TERIOCK.CONFIG.tip.settings[category];
       return this.displayTips.filter(tip => !settings[tip.level] || game.settings.get("teriock", settings[tip.level]));
+    }
+
+    /**
+     * Whether the stored description has a section.
+     * @param {string} key
+     * @returns {boolean}
+     */
+    hasSection(key) {
+      const description = foundry.utils.getProperty(this.parent._source, this.metadata.descriptionPath);
+      return Boolean(description?.includes(`data-section="${key}"`));
+    }
+
+    /** @inheritDoc */
+    prepareBaseData() {
+      super.prepareBaseData();
+      const path = this.metadata.descriptionPath;
+      if (path) { foundry.utils.setProperty(this.parent, path, foundry.utils.getProperty(this.parent._source, path)); }
     }
   }
 

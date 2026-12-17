@@ -1,7 +1,6 @@
 import { dotJoin, fromIdentifier, getName, makeIcon, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { mountTypeField } from "../../../fields/tools/builders.mjs";
 import {
-  AppearanceSystemMixin,
   AttunableSystemMixin,
   MetaphysicsSystemMixin,
   PriceSystemMixin,
@@ -15,7 +14,6 @@ const { fields } = foundry.data;
 /**
  * Mount-specific item data model.
  * @extends {BaseItemSystem}
- * @mixes AppearanceSystem
  * @mixes AttunableSystem
  * @mixes MetaphysicsSystem
  * @mixes PriceSystem
@@ -25,7 +23,6 @@ const { fields } = foundry.data;
 export default class MountSystem
   extends mixClasses(
     BaseItemSystem,
-    AppearanceSystemMixin,
     AttunableSystemMixin,
     MetaphysicsSystemMixin,
     PriceSystemMixin,

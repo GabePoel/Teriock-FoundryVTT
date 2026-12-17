@@ -30,54 +30,6 @@ export default function AbilityEquipmentPart(Base) {
     }
 
     /** @inheritDoc */
-    get _derivedBlocks() {
-      const blocks = super._derivedBlocks;
-      const uuid = this.parent.parent?.uuid;
-      for (
-        const [key, active] of Object.entries({
-          consumeSource: this.consumeSource,
-          grantOnly: this.isArmamentChild && this.grantOnly,
-          grantUse: this.isArmamentChild && this.grantUse,
-        })
-      ) {
-        if (!active) { continue; }
-        blocks.push({
-          text: _loc(`TERIOCK.SYSTEMS.Ability.PANELS.${key}.${uuid ? "text" : "noParent"}`, { uuid }),
-          title: _loc(`TERIOCK.SYSTEMS.Ability.PANELS.${key}.label`),
-        });
-      }
-      return blocks;
-    }
-
-    /**
-     * On use icon (when ability is granted by equipment and can be toggled to activate only on use).
-     * @returns {Teriock.Embeds.EmbedIcon}
-     */
-    get grantUseIcon() {
-      return {
-        action: "toggleGrantUseDoc",
-        icon: this.grantUse
-          ? TERIOCK.DISPLAY.icons.manifest.ability.onUse
-          : TERIOCK.DISPLAY.icons.manifest.ability.notOnUse,
-        tooltip: this.grantUse
-          ? _loc("TERIOCK.SYSTEMS.Ability.USAGE.onlyOnUse")
-          : _loc("TERIOCK.SYSTEMS.Ability.USAGE.alwaysActive"),
-        visible: this.parent.isEditable && this.isArmamentChild,
-        onClick: async (_ev, doc) => {
-          if (doc === this.parent.parent) { await this.parent.update({ "system.grantUse": !this._source.grantUse }); }
-        },
-      };
-    }
-
-    /**
-     * Whether this is on an armament.
-     * @returns {boolean}
-     */
-    get isArmamentChild() {
-      return Boolean(this.parent.parent?.metadata.tags.armament);
-    }
-
-    /** @inheritDoc */
     get isReference() {
       return this.grantUse || super.isReference;
     }
@@ -122,6 +74,26 @@ export default function AbilityEquipmentPart(Base) {
         "grant.only": Number(this.grantOnly),
         "grant.use": Number(this.grantUse),
       });
+    }
+
+    /** @inheritDoc */
+    prepareDescriptionData() {
+      super.prepareDescriptionData();
+      const uuid = this.parent.parent?.uuid;
+      for (
+        const [key, active] of Object.entries({
+          consumeSource: this.consumeSource,
+          grantOnly: this.isArmamentChild && this.grantOnly,
+          grantUse: this.isArmamentChild && this.grantUse,
+        })
+      ) {
+        if (active) {
+          this.appendToDescription(
+            key,
+            _loc(`TERIOCK.SYSTEMS.Ability.PANELS.${key}.${uuid ? "text" : "noParent"}`, { uuid }),
+          );
+        }
+      }
     }
 
     /**

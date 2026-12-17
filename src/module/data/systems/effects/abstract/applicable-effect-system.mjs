@@ -1,8 +1,13 @@
 import { TeriockActiveEffect } from "../../../../documents/_module.mjs";
-import { dedent, mergeMetadata, mixClasses, toClass } from "../../../../utils/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
 import { StatusAutomation } from "../../../pseudo-documents/automations/_module.mjs";
-import { AffinableSystemMixin, ExpirableSystemMixin, MetaphysicsSystemMixin } from "../../mixins/_module.mjs";
+import {
+  AffinableSystemMixin,
+  ExpirableSystemMixin,
+  GmNotesSystemMixin,
+  MetaphysicsSystemMixin,
+} from "../../mixins/_module.mjs";
 import BaseEffectSystem from "./base-effect-system/base-effect-system.mjs";
 
 /**
@@ -10,6 +15,7 @@ import BaseEffectSystem from "./base-effect-system/base-effect-system.mjs";
  * @extends {BaseEffectSystem}
  * @mixes AffinableSystem
  * @mixes ExpirableSystem
+ * @mixes GmNotesSystem
  * @mixes MetaphysicsSystem
  * @mixes ThresholdData
  * @see {AbilityDurationUnitModel}
@@ -19,6 +25,7 @@ export default class ApplicableEffectSystem
     BaseEffectSystem,
     AffinableSystemMixin,
     ExpirableSystemMixin,
+    GmNotesSystemMixin,
     MetaphysicsSystemMixin,
     ThresholdDataMixin,
   )
@@ -193,24 +200,6 @@ export default class ApplicableEffectSystem
     // We can't override the `isTemporary` getter since that messes with Foundry's ActiveEffectRegistry.
     if (this.parent._source.showIcon === CONST.ACTIVE_EFFECT_SHOW_ICON.CONDITIONAL && this.expirations.size) {
       this.parent.showIcon = CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS;
-    }
-    // Having a description that matches the structure of our panels helps these get along better with modules.
-    const blocks = this._panelBlocks;
-    if (this.parent._source.description || !blocks?.length) { return; }
-    const blocksHTML = blocks.reduce((acc, block) => {
-      if (!block.text) { return acc; }
-      const safeTitle = foundry.utils.escapeHTML(block.title || "");
-      return `${acc}
-      <div class="${toClass(["teriock-panel-block", ...(block.classes ?? [])])}">
-        <div class="teriock-panel-block-title">${safeTitle}</div>
-        <div class="teriock-panel-block-text">${block.text}</div>
-      </div>`;
-    }, "");
-    if (blocksHTML) {
-      this.parent.description = dedent(`
-      <div class="teriock-panel teriock-panel-no-background teriock-description-panel">
-        <div class="teriock-panel-body">${blocksHTML}</div>
-      </div>`).trim();
     }
   }
 }

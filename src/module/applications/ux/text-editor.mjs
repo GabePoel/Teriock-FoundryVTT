@@ -40,12 +40,122 @@ export default class TeriockTextEditor extends TextEditor {
     return config;
   }
 
+  /**
+   * Append a section to some HTML.
+   * @param {string} html
+   * @param {string} key
+   * @param {string} text
+   * @param {string} [title] - Heading to use in place of the section's configured label.
+   * @returns {string}
+   */
+  static addSection(html, key, text, title) {
+    const titleAttr = title ? ` data-title="${foundry.utils.escapeHTML(title)}"` : "";
+    return `${html ?? ""}<section class="teriock-section" data-section="${key}"${titleAttr}>${text}</section>`;
+  }
+
+  /**
+   * Clean the sections in some HTML.
+   * @param {string} html
+   * @returns {string}
+   */
+  static cleanSections(html) {
+    const div = document.createElement("div");
+    div.innerHTML = html ?? "";
+    // Remove empty paragraphs.
+    for (const p of div.querySelectorAll("p")) {
+      if (!p.children.length && !p.textContent.trim()) { p.remove(); }
+    }
+    const merged = {};
+    // Bring all sections to the top.
+    for (const section of div.querySelectorAll("section[data-section]")) {
+      const key = section.dataset.section;
+      // Merge sections.
+      if (merged[key]) { merged[key].append(...section.childNodes); }
+      else {
+        merged[key] = section;
+        div.append(section);
+      }
+    }
+    // Remove empty sections.
+    div.querySelectorAll("section[data-section]:empty").forEach(s => s.remove());
+    // Sort the sections consistently.
+    const order = Object.keys(TERIOCK.CONFIG.section);
+    const rank = node => {
+      const key = node.dataset?.section;
+      if (!key) { return -1; }
+      return order.includes(key) ? order.indexOf(key) : order.length;
+    };
+    const nodes = Array.from(div.childNodes).filter(n => n.nodeType !== Node.TEXT_NODE || n.textContent.trim());
+    div.replaceChildren(...nodes.sort((a, b) => rank(a) - rank(b)));
+    return div.innerHTML;
+  }
+
   /** @inheritDoc */
   static createAnchor({ attrs = {}, classes = [], dataset = {}, icon, name } = {}) {
     if (dataset.uuid && !dataset.hash && game.settings.get("teriock", "contentLinkTooltips")) {
       dataset.tooltipUuid = dataset.uuid;
     }
     return super.createAnchor({ attrs, classes, dataset, icon, name });
+  }
+
+  /** @inheritDoc */
+  static async enrichHTML(content, options = {}) {
+    if (content?.includes("data-section")) {
+      const html = document.createElement("div");
+      html.innerHTML = content;
+      // Add localized titles to the sections.
+      for (const section of html.querySelectorAll("section[data-section]:not(:has(> .teriock-section-title))")) {
+        const key = section.dataset.section;
+        if (!(key in TERIOCK.CONFIG.section)) { continue; }
+        const title = document.createElement("div");
+        title.className = "teriock-section-title";
+        title.textContent = section.dataset.title || TERIOCK.CONFIG.section[key].label;
+        section.prepend(title);
+      }
+      content = html.innerHTML;
+    }
+    return super.enrichHTML(content, options);
+  }
+
+  /**
+   * Get the contents of a section from some HTML.
+   * @param {string} html
+   * @param {string} key
+   * @returns {string}
+   */
+  static getSection(html, key) {
+    if (!html?.includes(`data-section="${key}"`)) { return ""; }
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    return div.querySelector(`:scope > section[data-section="${key}"]`)?.innerHTML ?? "";
+  }
+
+  /**
+   * Remove a note from some HTML.
+   * @param {string} html
+   * @param {string} type
+   * @returns {string}
+   */
+  static removeNote(html, type) {
+    if (!html?.includes("notification")) { return html; }
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    div.querySelectorAll(`:scope > aside.notification.${type}`).forEach(n => n.remove());
+    return div.innerHTML;
+  }
+
+  /**
+   * Remove a section from some HTML.
+   * @param {string} html
+   * @param {string} key
+   * @returns {string}
+   */
+  static removeSection(html, key) {
+    if (!html?.includes(`data-section="${key}"`)) { return html; }
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    div.querySelectorAll(`:scope > section[data-section="${key}"]`).forEach(s => s.remove());
+    return div.innerHTML;
   }
 
   /**

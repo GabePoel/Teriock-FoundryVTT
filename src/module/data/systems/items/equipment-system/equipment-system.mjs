@@ -2,7 +2,6 @@ import { dotJoin, fromIdentifier, getName, mergeMetadata, mixClasses } from "../
 import { equipmentTypeField } from "../../../fields/tools/builders.mjs";
 import { documentSettingsModels } from "../../../models/_module.mjs";
 import {
-  AppearanceSystemMixin,
   ArmamentSystemMixin,
   AttunableSystemMixin,
   ConsumableSystemMixin,
@@ -26,7 +25,6 @@ const { fields } = foundry.data;
  * - [Equipment](https://wiki.teriock.com/index.php/Category:Equipment)
  *
  * @extends {BaseItemSystem}
- * @mixes AppearanceSystem
  * @mixes ArmamentSystem
  * @mixes AttunableSystem
  * @mixes ConsumableSystem
@@ -40,7 +38,6 @@ const { fields } = foundry.data;
 export default class EquipmentSystem
   extends mixClasses(
     BaseItemSystem,
-    AppearanceSystemMixin,
     ArmamentSystemMixin,
     AttunableSystemMixin,
     ConsumableSystemMixin,

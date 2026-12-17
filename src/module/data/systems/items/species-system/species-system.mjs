@@ -5,7 +5,6 @@ import { dotJoin, makeIconClass, mergeMetadata, mixClasses, safeInf } from "../.
 import { validateNonZero } from "../../../fields/tools/validators.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 import {
-  AppearanceSystemMixin,
   CompetenceDisplaySystemMixin,
   MetaphysicsSystemMixin,
   StattedSystemMixin,
@@ -29,7 +28,6 @@ const POOL_STATS = Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.s
  * - [Creatures](https://wiki.teriock.com/index.php/Category:Creatures)
  *
  * @extends {BaseItemSystem}
- * @mixes AppearanceSystem
  * @mixes CompetenceDisplaySystem
  * @mixes MetaphysicsSystem
  * @mixes TaxonomySystem
@@ -40,7 +38,6 @@ const POOL_STATS = Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.s
 export default class SpeciesSystem
   extends mixClasses(
     BaseItemSystem,
-    AppearanceSystemMixin,
     CompetenceDisplaySystemMixin,
     MetaphysicsSystemMixin,
     TaxonomySystemMixin,
@@ -66,15 +63,12 @@ export default class SpeciesSystem
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      attributeIncrease: new fields.HTMLField(),
       br: new fields.NumberField({ initial: 1 }),
-      innateRanks: new fields.HTMLField(),
       lifespan: new fields.SchemaField({
         adulthood: new fields.NumberField({ initial: 0, min: 0, placeholder: _loc("COMMON.None") }),
         enabled: new fields.BooleanField({ initial: false }),
         max: new fields.ExtendedNumberField({ min: 0, required: true }),
       }),
-      ...Object.fromEntries(POOL_STATS.map(k => [`${k}Increase`, new fields.HTMLField()])),
       size: new fields.SchemaField({
         enabled: new fields.BooleanField({ initial: true }),
         max: new fields.NumberField({ placeholder: _loc("COMMON.None") }),
@@ -127,16 +121,6 @@ export default class SpeciesSystem
   get _color() {
     const color = { 1: "blue", 2: "green", 3: "purple" }[this.transformationLevel];
     return color ? TERIOCK.DISPLAY.colors.palette[color] : super._color;
-  }
-
-  /** @inheritDoc */
-  get _displayFieldsContent() {
-    return [
-      ...[...POOL_STATS.map(k => `system.${k}Increase`), "system.attributeIncrease", "system.innateRanks"].map(
-        path => ({ path, subgroup: "upgrades" })
-      ),
-      ...super._displayFieldsContent,
-    ];
   }
 
   /** @inheritDoc */

@@ -56,6 +56,7 @@ export default class ApplicableEffectSheet
   static PARTS = {
     ...omit(super.PARTS, ["changes", "footer"]),
     header: { template: "teriock/sheets/shared/top" },
+    description: { scrollable: [""], template: "teriock/sheets/effects/consequence/description-tab" },
     children: {
       scrollable: [""],
       template: "teriock/sheets/effects/consequence/children-tab",
@@ -74,10 +75,18 @@ export default class ApplicableEffectSheet
     sheet: {
       initial: super.TABS.sheet.initial,
       labelPrefix: super.TABS.sheet.labelPrefix,
-      tabs: [...super.TABS.sheet.tabs.filter(t => t.id !== "changes"), {
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.document, "solid"),
-        id: "children",
-      }, { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget, "solid"), id: "widgets" }],
+      tabs: [
+        ...super.TABS.sheet.tabs.filter(t => t.id !== "changes").flatMap(t =>
+          t.id === "details"
+            ? [{ ...t, icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.details, "solid") }, {
+              icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.description, "solid"),
+              id: "description",
+            }]
+            : [t]
+        ),
+        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.document, "solid"), id: "children" },
+        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget, "solid"), id: "widgets" },
+      ],
     },
   };
 
@@ -107,8 +116,16 @@ export default class ApplicableEffectSheet
   }
 
   /** @inheritDoc */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    if (partId === "description") { context.displayFields = await this._prepareTextFields(); }
+    return context;
+  }
+
+  /** @inheritDoc */
   _replaceHTML(result, content, options) {
     if (this.#editorForms) { result.details?.append(this.#editorForms); }
+    result.details?.querySelector("[name='description']")?.closest(".form-group")?.remove();
     if (!Object.values(CONFIG.Item.dataModels).some(m => m.metadata.childTypes.includes(this.document.type))) {
       result.details?.querySelector("[name='transfer']")?.closest(".form-group")?.remove();
     }

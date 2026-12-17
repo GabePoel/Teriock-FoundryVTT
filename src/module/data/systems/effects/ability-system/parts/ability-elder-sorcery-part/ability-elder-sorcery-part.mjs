@@ -20,10 +20,7 @@ export default function AbilityElderSorceryPart(Base) {
   {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), {
-        elderSorcery: new fields.BooleanField(),
-        elderSorceryIncant: new fields.HTMLField(),
-      });
+      return Object.assign(super.defineSchema(), { elderSorcery: new fields.BooleanField() });
     }
 
     /** @inheritDoc */

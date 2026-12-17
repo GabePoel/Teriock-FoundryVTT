@@ -389,6 +389,7 @@ export default {
     custom: "ms-dashboard-customize",
     damage: "ms-gavel",
     delete: "ms-delete",
+    description: "fa-book",
     details: "ms-format-list-bulleted",
     developer: "ms-code",
     dice: "mdi-dice-multiple",

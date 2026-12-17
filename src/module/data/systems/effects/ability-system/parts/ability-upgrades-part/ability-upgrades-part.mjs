@@ -38,50 +38,6 @@ export default function AbilityUpgradesPart(Base) {
     }
 
     /** @inheritDoc */
-    get _derivedBlocks() {
-      const blocks = super._derivedBlocks;
-      const { competence, score } = this.upgrades;
-      if (score.attribute) {
-        const attribute = attributeLink(score.attribute);
-        blocks.push({
-          classes: [TERIOCK.DISPLAY.panels.styles.editable],
-          dataset: {
-            action: "updatePaths",
-            icon: TERIOCK.DISPLAY.icons.manifest.ui.numerical,
-            paths: "system.upgrades.score.attribute system.upgrades.score.value",
-            title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.update"),
-          },
-          text: `<p>${
-            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.description", { attribute, value: score.value })
-          }</p>`,
-          title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.label"),
-        });
-      }
-      if (competence.attribute && competence.value) {
-        const attribute = attributeLink(competence.attribute);
-        const { identifier, label } = TERIOCK.CONFIG.competence.levels[competence.value];
-        const upgrade = `@Identifier[${identifier}]{${label.toLocaleLowerCase(game.i18n.lang)}}`;
-        const saves = `@Identifier[interaction:feat]{${
-          _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.saves")
-        }}`;
-        blocks.push({
-          classes: [TERIOCK.DISPLAY.panels.styles.editable],
-          dataset: {
-            action: "updatePaths",
-            icon: TERIOCK.DISPLAY.icons.manifest.competence.fluent,
-            paths: "system.upgrades.competence.attribute system.upgrades.competence.value",
-            title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.update"),
-          },
-          text: `<p>${
-            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })
-          }</p>`,
-          title: _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.label"),
-        });
-      }
-      return blocks;
-    }
-
-    /** @inheritDoc */
     get _displayInputs() {
       return [...super._displayInputs, ...this._displayInputsUpgrades];
     }
@@ -120,6 +76,35 @@ export default function AbilityUpgradesPart(Base) {
           type: "upgrade",
           value: this.upgrades.competence.value.toString(),
         });
+      }
+    }
+
+    /** @inheritDoc */
+    prepareDescriptionData() {
+      super.prepareDescriptionData();
+      const { competence, score } = this.upgrades;
+      if (score.attribute) {
+        const attribute = attributeLink(score.attribute);
+        this.appendToDescription(
+          "scoreUpgrade",
+          `<p>${
+            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.description", { attribute, value: score.value })
+          }</p>`,
+        );
+      }
+      if (competence.attribute && competence.value) {
+        const attribute = attributeLink(competence.attribute);
+        const { identifier, label } = TERIOCK.CONFIG.competence.levels[competence.value];
+        const upgrade = `@Identifier[${identifier}]{${label.toLocaleLowerCase(game.i18n.lang)}}`;
+        const saves = `@Identifier[interaction:feat]{${
+          _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.saves")
+        }}`;
+        this.appendToDescription(
+          "competenceUpgrade",
+          `<p>${
+            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })
+          }</p>`,
+        );
       }
     }
   }

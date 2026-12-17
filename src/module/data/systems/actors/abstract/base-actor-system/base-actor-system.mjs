@@ -1,6 +1,6 @@
 import { dotJoin, mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { documentSettingsModels } from "../../../../models/settings-models/_module.mjs";
-import { AffiliationSystemMixin, TaxonomySystemMixin } from "../../../mixins/_module.mjs";
+import { AffiliationSystemMixin, GmNotesSystemMixin, TaxonomySystemMixin } from "../../../mixins/_module.mjs";
 import AbstractActorSystem from "./abstract-actor-system.mjs";
 import * as parts from "./parts/_module.mjs";
 
@@ -14,6 +14,7 @@ const { fields } = foundry.data;
  * @extends {AbstractActorSystem}
  * @implements {Teriock.Models.BaseActorSystemData}
  * @mixes AffiliationSystem
+ * @mixes GmNotesSystem
  * @mixes TaxonomySystem
  * @mixes ActorAffinitiesPart
  * @mixes ActorAttributesPart
@@ -40,6 +41,7 @@ export default class BaseActorSystem
   extends mixClasses(
     AbstractActorSystem,
     AffiliationSystemMixin,
+    GmNotesSystemMixin,
     TaxonomySystemMixin,
     parts.ActorStatsPart,
     parts.ActorConditionsPart,
@@ -109,6 +111,7 @@ export default class BaseActorSystem
       "sorcery",
       "species",
     ],
+    descriptionPath: "system.description",
     documentName: "Actor",
     playable: true,
   });
@@ -171,7 +174,6 @@ export default class BaseActorSystem
         label: _loc("TERIOCK.COMMON.Attributes"),
         wrappers: this._attributeTags,
       }, this._affiliationBar].filter(bar => bar.wrappers.length),
-      blocks: [{ text: this.notes, title: _loc("TERIOCK.SYSTEMS.BaseActor.PANELS.notes") }],
     });
   }
 

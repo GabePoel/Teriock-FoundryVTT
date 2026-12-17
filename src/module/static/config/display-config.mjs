@@ -21,16 +21,11 @@ export default {
   },
   subgroups: {
     activation: "TERIOCK.COMMON.Activation",
-    adjustments: "TERIOCK.COMMON.Adjustments",
     defense: "TERIOCK.COMMON.Defense",
-    descriptions: "TERIOCK.COMMON.Descriptions",
     formulas: "TERIOCK.COMMON.Formulas",
-    notes: "TERIOCK.COMMON.Notes",
     offense: "TERIOCK.COMMON.Offense",
     overview: "TERIOCK.COMMON.Overview",
-    results: "TERIOCK.COMMON.Results",
     tweaks: "TERIOCK.COMMON.Tweaks",
-    upgrades: "TERIOCK.COMMON.Upgrades",
   },
 };
 

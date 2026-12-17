@@ -84,6 +84,7 @@ export default class BasePageSheet
   async _prepareContext(options) {
     const context = Object.assign(await super._prepareContext(options), { imgPath: "system.img" });
     if (this.isView) {
+      context.displayFields = context.displayFields.filter(f => f.value);
       // If we don't do this then the description looks weird next to normal text pages.
       const description = context.displayFields.find(f => f.path === this.document.system.metadata.descriptionPath);
       if (description) { description.label = ""; }

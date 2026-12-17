@@ -57,22 +57,6 @@ export function toClass(classes) {
 }
 
 /**
- * Make fields fancy.
- * @param {Teriock.Display.DisplayField[]} displayFields
- * @returns {Teriock.Display.FancyDisplayField[]}
- */
-export function fancifyFields(displayFields) {
-  return displayFields.map(f => ({
-    classes: [],
-    dataset: {},
-    editable: true,
-    label: "",
-    visible: true,
-    ...(typeof f === "string" ? { path: f } : f),
-  })).filter(f => f.visible);
-}
-
-/**
  * Pre-process grouped choices into something that {@link SelectInputConfig} can read.
  * @param {Teriock.Fields.DynamicChoices} choices
  * @param {object} [options]

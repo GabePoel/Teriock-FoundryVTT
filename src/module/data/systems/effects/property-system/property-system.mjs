@@ -57,14 +57,6 @@ export default class PropertySystem
   }
 
   /** @inheritDoc */
-  get _displayFieldsContent() {
-    return [
-      ...super._displayFieldsContent,
-      ...this.constructor._adjustableTextFields.map(path => ({ path, subgroup: "adjustments" })),
-    ];
-  }
-
-  /** @inheritDoc */
   get _displayToggles() {
     return ["system.consumption.enabled", ...super._displayToggles];
   }

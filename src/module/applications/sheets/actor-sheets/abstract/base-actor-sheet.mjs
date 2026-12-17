@@ -42,8 +42,7 @@ export default class BaseActorSheet
   /** @inheritDoc */
   async _prepareContext(options = {}) {
     return Object.assign(await super._prepareContext(options), {
-      enrichedNotes: await this._enrich(this.document.system.notes)
-        ?? `<p>${_loc("TERIOCK.SHEETS.Actor.Details.notes.placeholder")}</p>`,
+      displayFields: await this._prepareTextFields(),
       tabHeaders: foundry.utils.getProperty(this, "options.teriock.tabHeaders"),
     });
   }

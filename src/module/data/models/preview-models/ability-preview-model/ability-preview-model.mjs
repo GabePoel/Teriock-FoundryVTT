@@ -58,7 +58,8 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
     const filters = this.filters.costs;
     for (const key of Object.keys(filters.primary)) {
       const cost = costs?.primary?.[key];
-      if (!this._checkTernaryFilter(filters.primary[key], FormulaField.exists(cost?.formula) || cost?.description)) {
+      const exists = FormulaField.exists(cost?.formula) || document.system.hasSection(`cost${key.capitalize()}`);
+      if (!this._checkTernaryFilter(filters.primary[key], exists)) {
         return false;
       }
     }

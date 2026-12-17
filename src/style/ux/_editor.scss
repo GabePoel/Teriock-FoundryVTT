@@ -1,95 +1,32 @@
 @use "../mixins" as mixins;
 
-.actor-window,
-.teriock-sheet-section-container {
-  ul, ol {
+prose-mirror {
+  min-height: unset;
+
+  .editor-container {
     margin: 0;
+    position: unset;
   }
 
-  .editor {
-    overflow: visible;
+  .editor-content {
     overflow-x: auto;
-
-    .editor-content {
-      p {
-        margin-inline: 0.375em;
-      }
-    }
+    padding: 0;
+    position: unset;
+    @include mixins.strip-edge-margins;
   }
 
-  .prosemirror,
-  .prose-mirror {
-    gap: 0;
-  }
-
-  .prosemirror {
+  button.toggle {
+    font-size: xx-small;
+    height: unset;
     min-height: unset;
-    width: 100%;
-
-    .editor-content {
-      display: block;
-      padding: 1px;
-
-      document-embed {
-        &:first-child {
-          figure {
-            margin-top: 0;
-          }
-        }
-
-        &:last-child {
-          figure {
-            margin-bottom: 0;
-          }
-        }
-      }
-    }
-
-    &.inactive .editor-content {
-      position: static;
-    }
+    min-width: unset;
+    padding: 0.5em;
+    width: unset;
   }
+}
 
-  .prosemirror,
-  prose-mirror {
-    button.toggle {
-      font-size: xx-small;
-      height: unset;
-      min-height: unset;
-      min-width: unset;
-      padding: 0.5em;
-      width: unset;
-    }
-  }
-
-  .teriock-sheet-section-container {
-    &:not(:hover) {
-      .prosemirror,
-      prose-mirror {
-        button.toggle {
-          display: none;
-        }
-      }
-    }
-  }
-
-  .actor-notes-content {
-    .prosemirror,
-    prose-mirror {
-      button.toggle {
-        font-size: medium;
-        height: var(--input-height);
-        padding: 0.5em;
-        right: 0;
-        top: 0;
-        width: var(--input-height);
-      }
-    }
-
-    .editor {
-      min-height: 2.3em;
-    }
-  }
+.actor-description {
+  align-items: stretch;
 }
 
 .teriock.sheet.journal-entry-page.unpadded .editor.prosemirror {
@@ -104,40 +41,155 @@ img.interaction-routine {
 .teriock-text-fields {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
 
-  .form-group {
-    gap: 0;
+  &:first-child > .teriock-text-field:first-child {
+    border-top: none;
+    margin-top: -0.5em;
+  }
 
-    label {
-      @include mixins.text-subtle;
-      align-items: center;
-      display: flex;
-      font-weight: normal;
-      line-height: 1rem;
-      text-align: left;
-      width: 100%;
+  .prosemirror button.toggle:enabled {
+    display: none;
+  }
+}
 
-      &::before,
-      &::after {
-        border-bottom: 1px solid var(--color-text-subtle);
-        content: "";
-      }
+.teriock-text-field {
+  border-top: 1px dashed var(--color-field-divider);
 
-      &::before {
-        margin-right: 0.5em;
-        width: 16px;
-      }
+  &:first-child {
+    margin-top: -0.25em;
+  }
 
-      &::after {
-        flex: 1;
-        margin-left: 0.5em;
-      }
+  &:last-child {
+    margin-bottom: -0.5em;
+  }
 
-      &:empty {
+  &.collapsed,
+  &.empty {
+    .teriock-text-field-body {
+      @include mixins.collapsible-closed;
+    }
+
+    .teriock-text-field-expander {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &.empty .teriock-text-field-header {
+    color: var(--color-text-subtle);
+  }
+
+  &:has(prose-mirror.active) .teriock-text-field-body {
+    @include mixins.collapsible-open;
+  }
+
+  &:only-child:not(.empty) {
+    .teriock-text-field-label {
+      visibility: hidden;
+    }
+
+    &:not(:has(.teriock-text-field-edit)) {
+      .teriock-text-field-header {
         display: none;
       }
+
+      .teriock-text-field-body {
+        @include mixins.collapsible-open;
+      }
+
+      .teriock-text-field-content prose-mirror {
+        border-top: none;
+      }
     }
+  }
+}
+
+.teriock-text-field-header {
+  align-items: center;
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  margin-block: 0.5em;
+  padding: 0.125em 0.25rem;
+  position: relative;
+
+  &:hover {
+    background-color: var(--color-panel-header-hover);
+  }
+
+  &:active {
+    background-color: var(--color-panel-header-active);
+  }
+
+  &:has(.teriock-text-field-edit:hover) {
+    background-color: unset;
+  }
+
+  &:hover .teriock-text-field-edit:not(:hover)::before {
+    border-left-color: var(--color-panel-edge);
+  }
+}
+
+.teriock-text-field-icon {
+  @include mixins.centralize;
+  font-size: var(--font-size-12);
+}
+
+.teriock-text-field-expander {
+  @include mixins.centralize;
+  aspect-ratio: 1;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-12);
+  inset-block: 0.125rem;
+  left: 0.125rem;
+  position: absolute;
+  transition: transform 250ms;
+}
+
+.teriock-text-field-edit {
+  aspect-ratio: 1;
+  border: none;
+  font-size: var(--font-size-12);
+  height: auto;
+  inset-block: 0.125rem;
+  min-height: unset;
+  padding: 0;
+  position: absolute;
+  right: 0.125rem;
+  width: auto;
+
+  &::before {
+    border-left: 1px solid transparent;
+    content: "";
+    inset-block: 0;
+    left: -0.25rem;
+    position: absolute;
+  }
+
+  &:not(:hover) {
+    background: none;
+    color: var(--color-text-subtle);
+  }
+}
+
+.teriock-text-field-label {
+  font-size: var(--font-size-14);
+  user-select: none;
+}
+
+.teriock-text-field-body {
+  @include mixins.collapsible;
+  @include mixins.collapsible-open;
+}
+
+.teriock-text-field-content {
+  @include mixins.collapsible-content;
+
+  prose-mirror {
+    border-top: 1px dotted var(--color-section-divider);
+    padding-block: 0.5em;
   }
 }
 
@@ -154,4 +206,37 @@ dl:not(:last-child) {
 
 dl:not(:first-child) {
   margin-top: 0.5em;
+}
+
+section[data-section] {
+  border-top: 1px dotted var(--color-section-divider);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .teriock-section-title,
+  .ProseMirror &::before {
+    @include mixins.text-subtle;
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    user-select: none;
+  }
+
+  .ProseMirror &::before {
+    content: attr(data-label);
+  }
+
+  & & {
+    border-left: 2px solid var(--color-level-error);
+    padding-left: 0.5em;
+  }
+
+  &[data-section="elderSorcery"] > :not(.teriock-section-title) {
+    font-family: "Quintessential", serif;
+  }
 }

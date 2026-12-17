@@ -30,7 +30,7 @@ export default class InventorySheet extends BaseActorSheet {
   static PARTS = {
     header: { template: "teriock/sheets/shared/header" },
     inventory: { template: "teriock/sheets/actors/parts/inventory", teriock: { previews: ["inventory"] } },
-    notes: { template: "teriock/sheets/actors/parts/notes" },
+    description: { template: "teriock/sheets/actors/parts/description" },
   };
 
   /** @type {Record<string, Teriock.Previews.PreviewConfig>} */

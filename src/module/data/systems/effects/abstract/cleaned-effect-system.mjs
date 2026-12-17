@@ -1,14 +1,14 @@
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { InstructionsSystemMixin } from "../../mixins/_module.mjs";
+import { GmNotesSystemMixin } from "../../mixins/_module.mjs";
 import BaseEffectSystem from "./base-effect-system/base-effect-system.mjs";
 
 /**
  * A class that enforces data cleaning for the various active effect types that have more custom behavior than
  * effects in Foundry normally do.
  * @extends {BaseEffectSystem}
- * @mixes InstructionsSystem
+ * @mixes GmNotesSystem
  */
-export default class CleanedEffectSystem extends mixClasses(BaseEffectSystem, InstructionsSystemMixin) {
+export default class CleanedEffectSystem extends mixClasses(BaseEffectSystem, GmNotesSystemMixin) {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { untrackable: true } });
 

@@ -22,13 +22,6 @@ export default function AdjustableSystemMixin(Base) {
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { kinds: _replace(TERIOCK.CONFIG.effect.kind) });
 
-    /**
-     * @returns {string[]}
-     */
-    static get _adjustableTextFields() {
-      return ["system.improvement", "system.limitation"];
-    }
-
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
@@ -49,6 +42,11 @@ export default function AdjustableSystemMixin(Base) {
         });
       }
       return options;
+    }
+
+    /** @inheritDoc */
+    get _displayFields() {
+      return [...super._displayFields, { path: "system.improvement" }, { path: "system.limitation" }];
     }
 
     /** @inheritDoc */

@@ -79,14 +79,6 @@ export default class FluencySystem
   }
 
   /** @inheritDoc */
-  get _derivedBlocks() {
-    return [...super._derivedBlocks, {
-      text: `<p>@Embed[tradecraft:${this.tradecraft} description inline]</p>`,
-      title: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label,
-    }];
-  }
-
-  /** @inheritDoc */
   get embedParts() {
     const parts = super.embedParts;
     parts.subtitle = TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label;
@@ -156,5 +148,15 @@ export default class FluencySystem
     super.prepareBaseData();
     // Enforce matching tradecraft/field
     this.field = TERIOCK.CONFIG.tradecraft.tradecrafts[this._source.tradecraft]?.field ?? this._source.field;
+  }
+
+  /** @inheritDoc */
+  prepareDescriptionData() {
+    super.prepareDescriptionData();
+    this.appendToDescription(
+      "tradecraft",
+      `<p>@Embed[tradecraft:${this.tradecraft} description inline]</p>`,
+      TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label,
+    );
   }
 }

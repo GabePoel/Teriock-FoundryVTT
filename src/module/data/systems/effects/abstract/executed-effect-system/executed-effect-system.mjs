@@ -1,4 +1,3 @@
-import { builders } from "../../../../fields/tools/_module.mjs";
 import ApplicableEffectSystem from "../applicable-effect-system.mjs";
 
 const { fields } = foundry.data;
@@ -14,7 +13,6 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      blocks: builders.blocksField(),
       critical: new fields.BooleanField(),
       executor: new fields.DocumentUUIDField({ nullable: true, type: "Actor" }),
       heightened: new fields.NumberField(),
@@ -39,12 +37,6 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
     const tags = super._nameTags;
     if (this.critical) { tags.unshift(_loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical")); }
     return tags;
-  }
-
-  /** @inheritDoc */
-  get _panelBlocks() {
-    if (this.parent._source.description) { return super._panelBlocks; }
-    return this.blocks;
   }
 
   /** @inheritDoc */

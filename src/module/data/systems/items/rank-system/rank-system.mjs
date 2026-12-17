@@ -1,4 +1,5 @@
 import { DocumentSelector, selectDocument } from "../../../../applications/dialogs/_module.mjs";
+import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { getName, mergeMetadata, mixClasses, resolveDocuments } from "../../../../utils/_module.mjs";
 import { archetypeField, classField } from "../../../fields/tools/builders.mjs";
 import {
@@ -127,6 +128,7 @@ export default class RankSystem
       }
     }
     if (toDelete.length) {
+      const description = TeriockTextEditor.removeNote(this._source.description, "instructions");
       await foundry.documents.modifyBatch([{
         action: "delete",
         documentName: "ActiveEffect",
@@ -138,7 +140,7 @@ export default class RankSystem
         documentName: "Item",
         pack: this.parent.pack,
         parent: this.parent.parent,
-        updates: [{ _id: this.parent.id, system: { instructions: "" } }],
+        updates: [{ _id: this.parent.id, system: { description } }],
       }]);
     }
   }

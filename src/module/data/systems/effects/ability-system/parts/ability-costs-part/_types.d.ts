@@ -2,9 +2,9 @@ import type costConfig from "../../../../../../static/config/cost-config.mjs";
 
 declare global {
   namespace Teriock.Models {
-    export type CostComponentValue = { description: string, type: keyof typeof costConfig.components.types | null };
+    export type CostComponentValue = { type: keyof typeof costConfig.components.types | null };
 
-    export type CostPrimaryValue = { description: string, formula: Teriock.System.FormulaString };
+    export type CostPrimaryValue = { formula: Teriock.System.FormulaString };
 
     export interface AbilityCostsPartData {
       costs: {

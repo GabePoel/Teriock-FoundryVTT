@@ -6,7 +6,7 @@ import {
   AffinableSystemMixin,
   AutomatableSystemMixin,
   ExpirableSystemMixin,
-  InstructionsSystemMixin,
+  GmNotesSystemMixin,
   MetaphysicsSystemMixin,
 } from "../../mixins/_module.mjs";
 import { BasePageSystem } from "../abstract/_module.mjs";
@@ -17,7 +17,7 @@ import { BasePageSystem } from "../abstract/_module.mjs";
  * @mixes MetaphysicsSystem
  * @mixes AffinableSystem
  * @mixes ExpirableSystem
- * @mixes InstructionsSystem
+ * @mixes GmNotesSystem
  */
 export default class HarmSystem
   extends mixClasses(
@@ -26,7 +26,7 @@ export default class HarmSystem
     MetaphysicsSystemMixin,
     AffinableSystemMixin,
     ExpirableSystemMixin,
-    InstructionsSystemMixin,
+    GmNotesSystemMixin,
   )
 {
   /** @inheritDoc */

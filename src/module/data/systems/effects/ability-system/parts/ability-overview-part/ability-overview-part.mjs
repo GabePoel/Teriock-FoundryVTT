@@ -21,24 +21,13 @@ export default function AbilityOverviewPart(Base) {
   {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), {
-        endCondition: new fields.HTMLField(),
-        heightenable: new fields.BooleanField(),
-        heightened: new fields.HTMLField(),
-        overview: new fields.SchemaField({
-          base: new fields.HTMLField(),
-          fluent: new fields.HTMLField(),
-          proficient: new fields.HTMLField(),
-        }),
-        requirements: new fields.HTMLField(),
-        trigger: new fields.HTMLField(),
-      });
+      return Object.assign(super.defineSchema(), { heightenable: new fields.BooleanField() });
     }
 
     /** @inheritDoc */
     prepareDerivedData() {
       super.prepareDerivedData();
-      if (this.heightened) { this.heightenable = true; }
+      if (this.hasSection("heightened")) { this.heightenable = true; }
     }
   }
 

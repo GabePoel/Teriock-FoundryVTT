@@ -1,13 +1,9 @@
-import { checkFieldVisibility, fancifyFields } from "../../../utils/_module.mjs";
-import { TeriockTextEditor } from "../../ux/_module.mjs";
-
 const { ImagePopout } = foundry.applications.apps;
 
 /**
  * @import { ApplicationConfiguration, ApplicationRenderOptions } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
  * @import { BaseSheet } from "@client/applications/sheets/_module.mjs";
- * @import { DataSchema } from "@common/abstract/_types.mjs";
  */
 
 /**
@@ -72,27 +68,6 @@ export default function DisplaySheetMixin(Base) {
     #addOptions = [];
 
     /**
-     * Expand fancy display fields into their schema and value.
-     * @param {Teriock.Display.DisplayField[]} fields
-     * @returns {(Teriock.Display.FancyDisplayField & { schema: DataSchema; value: any })[]}
-     */
-    #expandFields(fields) {
-      return fancifyFields(fields).map(f => {
-        const schema = this.document?.getFieldForProperty(f.path);
-        return {
-          ...f,
-          choices: f.choices || schema?.choices,
-          dataset: { action: "openFieldUpdater", ...f.dataset },
-          label: f.label || _loc(schema?.label),
-          model: this.document.system,
-          schema,
-          value: foundry.utils.getProperty(this.document._source, f.path)
-            ?? foundry.utils.getProperty(this.document, f.path),
-        };
-      }).filter(f => checkFieldVisibility(f.schema, this.document));
-    }
-
-    /**
      * Prepare display tags.
      * @param {Teriock.Display.DisplayTag[]} tags
      * @returns {Teriock.Display.FancyDisplayTag[]}
@@ -108,24 +83,14 @@ export default function DisplaySheetMixin(Base) {
 
     /**
      * Prepare menu toggles, inputs, add options, etc.
-     * @param {Teriock.Display.FancyDisplayField[]} emptyFields - Display fields that can be added.
      * @returns {object[]}
      */
-    #prepareMenuSections(emptyFields) {
+    #prepareMenuSections() {
       const { groups, subgroups } = TERIOCK.CONFIG.display;
-      this.#addOptions = [
-        ...emptyFields.filter(f => f.editable).map(f => ({
-          group: f.group,
-          id: f.path,
-          label: f.addLabel || f.label,
-          subgroup: f.subgroup,
-          update: { [f.path]: `<p>${_loc("TERIOCK.SHEETS.Child.DEFAULTS.populateField")}</p>` },
-        })),
-        ...this.document.system._displayAddOptions.map(o => ({ ...o, label: _loc(o.label) })),
-      ];
+      this.#addOptions = this.document.system._displayAddOptions.map(o => ({ ...o, label: _loc(o.label) }));
       const fields = [
-        ...this.#expandFields(this.document.system._displayToggles).map(f => ({ ...f, kind: "toggles" })),
-        ...this.#expandFields(this.document.system._displayInputs).map(f => ({
+        ...this._expandFields(this.document.system._displayToggles).map(f => ({ ...f, kind: "toggles" })),
+        ...this._expandFields(this.document.system._displayInputs).map(f => ({
           ...f,
           kind: f.schema instanceof foundry.data.fields.SetField ? "sets" : "inputs",
         })),
@@ -185,30 +150,8 @@ export default function DisplaySheetMixin(Base) {
      * @returns {Promise<void>}
      */
     async _prepareDisplayFields(context) {
-      const expandedDisplayFields = this.#expandFields(this.document.system._displayFields);
-      const [emptyFields, valueFields] = expandedDisplayFields.partition(f => Boolean(f.value));
-      context.menuSections = this.#prepareMenuSections(emptyFields);
-      context.displayFields = /** @type {Teriock.Display.EnrichedDisplayField[]} */ await Promise.all(
-        valueFields.map(async f => {
-          return {
-            ...f,
-            enriched: await TeriockTextEditor.enrichHTML(f.value, {
-              relativeTo: this.document,
-              secrets: this.document.isOwner,
-            }),
-          };
-        }),
-      );
-      context.derivedBlocks = await Promise.all(
-        this.document.system._derivedBlocks.map(async b => ({
-          ...b,
-          classes: [TERIOCK.DISPLAY.panels.styles.derived, ...(b.classes ?? [])],
-          text: await TeriockTextEditor.enrichHTML(b.text, {
-            relativeTo: this.document,
-            secrets: this.document.isOwner,
-          }),
-        })),
-      );
+      context.menuSections = this.#prepareMenuSections();
+      context.displayFields = await this._prepareTextFields();
       context.displayTips = this.document.system.getVisibleTips("sheets");
       context.bars = this._tab === "overview" ? this.constructor.BARS : [];
     }

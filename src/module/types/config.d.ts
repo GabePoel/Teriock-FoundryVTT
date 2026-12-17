@@ -2,6 +2,7 @@ import { ActiveEffectChangeTypeConfig } from "@client/config.mjs";
 import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
 import { DataField } from "@common/data/fields.mjs";
 
+import AbilitySystem from "../data/systems/effects/ability-system/ability-system.mjs";
 import changeConfig, { typeGroups } from "../static/config/change-config.mjs";
 import tipConfig from "../static/config/tip-config.mjs";
 
@@ -223,6 +224,15 @@ declare global {
     export type HarmSubtypeEntry = PageSubtypeEntry & { effectType: string };
 
     export type PageSubtypeEntry = { developer?: boolean, icon?: string, img?: string, label: string };
+
+    export type SectionEntry = {
+      derived?: boolean;
+      group?: string;
+      label: string;
+      labelData?: Record<string, string>;
+      path?: string;
+      types: Record<string, ((system: AbilitySystem) => boolean) | boolean>;
+    };
 
     export type PseudoDocumentEntry<TPseudo> = {
       dataModels: Record<string, TPseudo>;

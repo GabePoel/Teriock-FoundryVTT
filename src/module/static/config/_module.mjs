@@ -29,6 +29,7 @@ import pathConfig from "./path-config.mjs";
 import piercingConfig from "./piercing-config.mjs";
 import referenceConfig from "./reference-config.mjs";
 import ruleConfig from "./rule-config.mjs";
+import sectionConfig from "./section-config.mjs";
 import speciesConfig from "./species-config.mjs";
 import statConfig from "./stat-config.mjs";
 import terrainConfig from "./terrain-config.mjs";
@@ -70,6 +71,7 @@ const config = {
   piercing: piercingConfig,
   reference: referenceConfig,
   rule: ruleConfig,
+  section: sectionConfig,
   species: speciesConfig,
   stat: statConfig,
   terrain: terrainConfig,

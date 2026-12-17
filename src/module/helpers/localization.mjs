@@ -153,7 +153,12 @@ function localizeObject(obj, { keys } = {}) {
     for (const key of keys) {
       const value = foundry.utils.getProperty(v, key);
       if (typeof value !== "string") { continue; }
-      foundry.utils.setProperty(v, key, _loc(value));
+      const data = foundry.utils.getProperty(v, `${key}Data`);
+      foundry.utils.setProperty(
+        v,
+        key,
+        _loc(value, data && Object.fromEntries(Object.entries(data).map(([dk, dv]) => [dk, _loc(dv)]))),
+      );
     }
   }
 }

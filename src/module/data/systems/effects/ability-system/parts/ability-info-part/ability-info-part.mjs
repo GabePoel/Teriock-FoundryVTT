@@ -103,7 +103,7 @@ export default function AbilityInfoPart(Base) {
 
     /** @inheritDoc */
     prepareBaseData() {
-      if ((this.spell || (this.elderSorcery && this.elderSorceryIncant)) && !this.elements.size) {
+      if ((this.spell || (this.elderSorcery && this.hasSection("elderSorcery"))) && !this.elements.size) {
         this.elements.add("celestial");
       }
       super.prepareBaseData();

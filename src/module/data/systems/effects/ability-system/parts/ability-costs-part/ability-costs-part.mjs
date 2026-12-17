@@ -28,7 +28,6 @@ export default function AbilityCostsPart(Base) {
           components: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.components.keys, v => {
             const label = _loc("TERIOCK.COSTS.Long.component", { key: _loc(v) });
             return new fields.SchemaField({
-              description: new fields.HTMLField({ label }),
               type: new fields.StringField({
                 blank: true,
                 choices: localizeChoices(TERIOCK.CONFIG.cost.components.types, { none: true }),
@@ -40,10 +39,7 @@ export default function AbilityCostsPart(Base) {
           })),
           primary: new fields.SchemaField(objectMap(TERIOCK.CONFIG.stat, v => {
             const label = _loc("TERIOCK.COSTS.Long.primary", { key: _loc(v.label) });
-            return new fields.SchemaField({
-              description: new fields.HTMLField({ label }),
-              formula: rollableFormulaField({ label }),
-            }, { label });
+            return new fields.SchemaField({ formula: rollableFormulaField({ label }) }, { label });
           })),
           tweaks: new fields.SchemaField(
             objectMap(TERIOCK.CONFIG.cost.tweaks, v =>
@@ -84,7 +80,7 @@ export default function AbilityCostsPart(Base) {
               cost: v.abbreviation,
               value: this.costs.primary[k].formula,
             })
-            : this.costs.primary[k].description
+            : this.hasSection(`cost${k.capitalize()}`)
             ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.variable", { cost: v.abbreviation })
             : ""
         ).filter(Boolean).map(w => ({ label: w, tooltip: _loc("TERIOCK.COMMON.Costs") })),
@@ -145,7 +141,10 @@ export default function AbilityCostsPart(Base) {
         ...Object.fromEntries(
           Object.entries(this.costs.primary).map((
             [k, v],
-          ) => [`cost.${k}`, FormulaField.exists(v.formula) ? v.formula : v.description ? 1 : 0]),
+          ) => [
+            `cost.${k}`,
+            FormulaField.exists(v.formula) ? v.formula : Number(this.hasSection(`cost${k.capitalize()}`)),
+          ]),
         ),
       });
     }

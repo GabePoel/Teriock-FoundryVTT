@@ -1,3 +1,4 @@
+import { TeriockTextEditor } from "../../applications/ux/_module.mjs";
 import { BaseRoll } from "../../dice/rolls/_module.mjs";
 import { consolidateWriteOperations, mixClasses } from "../../utils/_module.mjs";
 import { TypeCollection } from "../collections/_module.mjs";
@@ -115,6 +116,28 @@ export default class TeriockActiveEffect
     const changed = super.applyChange(targetDoc, change, options);
     if (changed[change.key] === undefined) { delete changed[change.key]; }
     return changed;
+  }
+
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.type === "ability" && source.system && !options?.partial) {
+      const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { types }]) => "ability" in types);
+      const texts = Object.fromEntries(
+        sections.map(([key, { path }]) => [key, foundry.utils.getProperty(source, path)]),
+      );
+      const base = source.system.overview?.base;
+      if (base !== undefined || Object.values(texts).some(t => t !== undefined)) {
+        const body = source.description || base || "";
+        source.description = sections.reduce((description, [key]) => {
+          if (!texts[key] || body.includes(`data-section="${key}"`)) { return description; }
+          return TeriockTextEditor.addSection(description, key, texts[key]);
+        }, body);
+        for (const [, { path }] of sections) { foundry.utils.deleteProperty(source, path); }
+        delete source.system.overview;
+        delete source.system.results;
+      }
+    }
+    return super.migrateData(source, options);
   }
 
   /** @inheritDoc */

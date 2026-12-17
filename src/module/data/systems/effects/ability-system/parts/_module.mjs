@@ -6,6 +6,5 @@ export { default as AbilityInfoPart } from "./ability-info-part/ability-info-par
 export { default as AbilityOverviewPart } from "./ability-overview-part/ability-overview-part.mjs";
 export { default as AbilityPanelPart } from "./ability-panel-part.mjs";
 export { default as AbilityRankPart } from "./ability-rank-part.mjs";
-export { default as AbilityResultsPart } from "./ability-results-part/ability-results-part.mjs";
 export { default as AbilityUpgradesPart } from "./ability-upgrades-part/ability-upgrades-part.mjs";
 export { default as AbilityUsagePart } from "./ability-usage-part/ability-usage-part.mjs";

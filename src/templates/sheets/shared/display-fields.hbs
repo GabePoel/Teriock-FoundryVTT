@@ -1,25 +1,48 @@
-{{#if (or (exists displayFields) (exists derivedBlocks))}}
+{{#if (exists displayFields)}}
   <div class="teriock-text-fields">
     {{#each displayFields}}
-      <div class="teriock-sheet-section-container">
-        {{formGroup
-          schema
-          classes=(toClass classes)
-          dataset=dataset
-          disabled=(not (and @root/editable editable))
-          enriched=enriched
-          label=label
-          value=value
-          rootId=@root/appId
-          toggled=true
-        }}
-      </div>
-    {{/each}}
-    {{#each derivedBlocks}}
-      <div class="teriock-sheet-section-container">
-        <div class="form-group stacked {{toClass classes}}">
-          <label {{#each dataset as |value key|}}data-{{ key }}="{{ value }}"{{/each}}>{{ title }}</label>
-          <div class="form-fields">{{{ text }}}</div>
+      <div
+        class="
+          teriock-text-field
+          collapsible
+          {{#unless enriched}}
+            empty
+          {{/unless}}
+        "
+        data-collapsible-id="{{concat 'field-' path}}"
+      >
+        {{#if (not enriched)}}
+          <header class="teriock-text-field-header" data-action="editField">
+            <span class="teriock-text-field-icon">
+              {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.add "solid"}}
+            </span>
+            <span class="teriock-text-field-label">{{label}}</span>
+          </header>
+        {{else}}
+          <header class="teriock-text-field-header" data-action="toggleCollapse">
+            <span class="teriock-text-field-expander">
+              {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.menuOpen "solid"}}
+            </span>
+            <span class="teriock-text-field-label">{{label}}</span>
+            {{#if @root/editable}}
+              {{!-- prettier-ignore --}}
+              <button class="teriock-text-field-edit" data-action="editField" data-tooltip="CONTROLS.CommonEdit" type="button">
+                {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.edit "solid"}}
+              </button>
+            {{/if}}
+          </header>
+        {{/if}}
+        <div class="teriock-text-field-body">
+          <div class="teriock-text-field-content">
+            {{formInput
+              schema
+              dataset=dataset
+              disabled=(not @root/editable)
+              enriched=enriched
+              value=value
+              toggled=true
+            }}
+          </div>
         </div>
       </div>
     {{/each}}

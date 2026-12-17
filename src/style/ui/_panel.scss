@@ -262,10 +262,17 @@
     --teriock-block-outer-border-radius: 3px;
     --teriock-block-border-radius: 2px;
 
+    &:not(.teriock-panel-block ~ *, :has(~ .teriock-panel-block)) .teriock-panel-block-title {
+      display: none;
+    }
+
     .teriock-panel-block-title {
-      @include mixins.text-subtle;
-      margin-bottom: 0.25rem;
-      text-align: left;
+      border-bottom: 1px dotted var(--color-section-divider);
+      color: var(--color-text-secondary);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+      padding-bottom: 0.5rem;
+      text-align: center;
       user-select: none;
     }
 

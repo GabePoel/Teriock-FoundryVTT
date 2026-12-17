@@ -1,7 +1,7 @@
 import { BaseDataModel } from "../../data/abstract/_module.mjs";
 import { FormulaField } from "../../data/fields/_module.mjs";
 import { BaseRoll } from "../../dice/rolls/_module.mjs";
-import { makeIconClass } from "../../utils/_module.mjs";
+import { makeIconClass, objectMap } from "../../utils/_module.mjs";
 import { ResolvableDialog } from "../api/_module.mjs";
 import { TeriockTextEditor } from "../ux/_module.mjs";
 
@@ -100,8 +100,8 @@ export default class CostPayer extends ResolvableDialog {
     Object.assign(this.state.costOptions.tweaks, this.#ability.system.costs.tweaks);
     this.state.sources = {};
     this.#costs = new Set(
-      Object.entries(this.#ability.system.costs.primary).filter(([_k, v]) =>
-        FormulaField.exists(v.formula) || v.description
+      Object.entries(this.#ability.system.costs.primary).filter(([k, v]) =>
+        FormulaField.exists(v.formula) || this.#ability.system.hasSection(`cost${k.capitalize()}`)
       ).map(([k, _v]) => k),
     );
     if (this.#execution.canHeighten) { this.#costs.add("mp"); }
@@ -170,16 +170,11 @@ export default class CostPayer extends ResolvableDialog {
   async #prepareHints() {
     if (this.#hintsPrepared) { return; }
     this.#hintsPrepared = true;
-    for (const k of Object.keys(TERIOCK.CONFIG.stat)) {
-      const description = this.#ability.system.costs.primary[k].description;
-      if (description) {
-        this.#hints[k] = await TeriockTextEditor.enrichHTML(description, { relativeTo: this.#ability });
-      }
-    }
-    if (this.#ability.system.heightened) {
-      this.#hints.heightened = await TeriockTextEditor.enrichHTML(this.#ability.system.heightened, {
-        relativeTo: this.#ability,
-      });
+    const description = this.#ability._source.description;
+    const keys = { heightened: "heightened", ...objectMap(TERIOCK.CONFIG.stat, (_v, k) => `cost${k.capitalize()}`) };
+    for (const [k, section] of Object.entries(keys)) {
+      const text = TeriockTextEditor.getSection(description, section);
+      if (text) { this.#hints[k] = await TeriockTextEditor.enrichHTML(text, { relativeTo: this.#ability }); }
     }
   }
 
@@ -190,7 +185,8 @@ export default class CostPayer extends ResolvableDialog {
   #requiresInteraction() {
     if (this.#execution.canHeighten) { return true; }
     return Object.entries(this.#ability.system.costs.primary).some(([k, v]) =>
-      v.description && !FormulaField.exists(v.formula) && !this.#execution.options[`no${k.capitalize()}`]
+      this.#ability.system.hasSection(`cost${k.capitalize()}`) && !FormulaField.exists(v.formula)
+      && !this.#execution.options[`no${k.capitalize()}`]
     );
   }
 

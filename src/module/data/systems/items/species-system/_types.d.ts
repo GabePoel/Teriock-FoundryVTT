@@ -1,13 +1,7 @@
 declare module "./species-system.mjs" {
-  export default interface SpeciesSystem
-    extends Teriock.Models.SpeciesStatIncreaseFields, Teriock.Models.SpeciesMorphPartData
-  {
-    /** <schema> Attribute increase */
-    attributeIncrease: string;
+  export default interface SpeciesSystem extends Teriock.Models.SpeciesMorphPartData {
     /** <schema> Battle rating */
     br: number;
-    /** <schema> Innate ranks */
-    innateRanks: string;
     /** <schema> Lifespan constraints */
     lifespan: {
       /** <schema> Age of maturity */
@@ -22,12 +16,6 @@ declare module "./species-system.mjs" {
       /** <schema> Enabled */
       enabled: boolean;
     };
-  }
-}
-
-declare global {
-  namespace Teriock.Models {
-    export type SpeciesStatIncreaseFields = { [K in Teriock.Keys.DieStat as `${K}Increase`]: string; };
   }
 }
 

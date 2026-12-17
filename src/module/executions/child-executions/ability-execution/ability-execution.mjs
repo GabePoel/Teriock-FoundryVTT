@@ -291,24 +291,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   }
 
   /** @inheritDoc */
-  async _buildSourcePanel() {
-    const panel = await super._buildSourcePanel();
-    if (!panel) { return panel; }
-    const panelBlockStates = {
-      "TERIOCK.SYSTEMS.Ability.FIELDS.heightened.label": this.heightened,
-      "TERIOCK.SYSTEMS.Ability.FIELDS.overview.fluent.label": this.competence.fluent,
-      "TERIOCK.SYSTEMS.Ability.FIELDS.overview.proficient.label": this.competence.proficient,
-    };
-    for (const [labelKey, active] of Object.entries(panelBlockStates)) {
-      const panelBlock = panel.blocks.find(b => b.title === _loc(labelKey));
-      if (!panelBlock) { continue; }
-      if (active) { delete panelBlock.classes; }
-      else { panelBlock.classes = [TERIOCK.DISPLAY.panels.styles.faded]; }
-    }
-    return panel;
-  }
-
-  /** @inheritDoc */
   async _buildTags() {
     if (await super._buildTags() === false) { return false; }
 

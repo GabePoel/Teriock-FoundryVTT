@@ -157,18 +157,6 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get _derivedBlocks() {
-      const blocks = super._derivedBlocks;
-      if (this.style) {
-        blocks.push({
-          text: `<p>@Embed[style:${this.style} description inline]</p>`,
-          title: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.style.named", { name: getName(`style:${this.style}`) }),
-        });
-      }
-      return blocks;
-    }
-
-    /** @inheritDoc */
     get _displayAddOptions() {
       const options = super._displayAddOptions;
       if (!this.damage.base) {
@@ -468,6 +456,18 @@ export default function ArmamentSystemMixin(Base) {
 
       // Range
       this.range.short.unit = this.range.long.unit;
+    }
+
+    /** @inheritDoc */
+    prepareDescriptionData() {
+      super.prepareDescriptionData();
+      if (this.style) {
+        this.appendToDescription(
+          "style",
+          `<p>@Embed[style:${this.style} description inline]</p>`,
+          _loc("TERIOCK.SYSTEMS.Armament.FIELDS.style.named", { name: getName(`style:${this.style}`) }),
+        );
+      }
     }
   }
 

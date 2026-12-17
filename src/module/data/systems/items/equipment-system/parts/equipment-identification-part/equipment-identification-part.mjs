@@ -35,11 +35,25 @@ export default function EquipmentIdentificationPart(Base) {
       return {
         ...super.defineSchema(),
         identification: new fields.SchemaField({
+          description: new fields.HTMLField(),
           identified: new fields.BooleanField({ initial: true }),
           name: new fields.StringField({ gm: true }),
           read: new fields.BooleanField({ initial: true }),
         }),
       };
+    }
+
+    /** @inheritDoc */
+    get _displayFieldDescription() {
+      const field = super._displayFieldDescription;
+      return this.parent.isSecret ? { ...field, path: "system.identification.description" } : field;
+    }
+
+    /** @inheritDoc */
+    get _displayFields() {
+      const fields = super._displayFields;
+      if (game.user.isGM) { fields.push({ path: "system.identification.description" }); }
+      return fields;
     }
 
     /** @inheritDoc */
