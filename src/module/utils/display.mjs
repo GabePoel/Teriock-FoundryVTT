@@ -114,6 +114,7 @@ export function formatDate(calendar, components) {
 export async function progressBar(arr, message, callback, options = {}) {
   const { batch = 1, style = "info" } = options;
   const count = arr.length;
+  if (!count) { return; }
   const progress = ui.notifications[style](message, { pct: 0, progress: true });
   for (let i = 0; i < count; i += batch) {
     const chunk = arr.slice(i, i + batch);
