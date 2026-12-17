@@ -1,0 +1,162 @@
+import { preLocalizeObject } from "../../helpers/localization.mjs";
+import costConfig from "./cost-config.mjs";
+import statConfig from "./stat-config.mjs";
+
+const executed = { consequence: true, imbuement: true };
+
+/**
+ * Ability results shown for each interaction.
+ * @param {Teriock.Keys.Interaction} interaction
+ * @returns {string[]}
+ */
+function interactionResults(interaction) {
+  return { attack: ["hit", "critHit", "miss", "critMiss"], feat: ["fail", "critFail", "save", "critSave"] }[interaction]
+    ?? ["fail", "save"];
+}
+
+/**
+ * A result section.
+ * @param {string} key
+ * @returns {Teriock.Config.SectionEntry}
+ */
+function resultSection(key) {
+  return {
+    group: "results",
+    label: `TERIOCK.SECTIONS.${key}`,
+    path: `system.results.${key}`,
+    types: { ability: s => interactionResults(s.interaction).includes(key), ...executed },
+  };
+}
+
+/**
+ * Sections of a description. They display after the loose description text, in this order.
+ * @type {Record<string, Teriock.Config.SectionEntry>}
+ */
+// no sort
+const sectionConfig = {
+  elderSorcery: {
+    group: "general",
+    label: "TERIOCK.SECTIONS.elderSorcery",
+    path: "system.elderSorceryIncant",
+    types: { ability: s => s.elderSorcery, ...executed },
+  },
+  ...Object.fromEntries(
+    Object.entries(statConfig).map((
+      [k, v],
+    ) => [`cost${k.capitalize()}`, {
+      group: "costs",
+      label: "TERIOCK.COSTS.Long.primary",
+      labelData: { key: v.label },
+      path: `system.costs.primary.${k}.description`,
+      types: { ability: true, ...executed },
+    }]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(costConfig.components.keys).map((
+      [k, v],
+    ) => [`component${k.capitalize()}`, {
+      group: "components",
+      label: "TERIOCK.COSTS.Long.component",
+      labelData: { key: v },
+      path: `system.costs.components.${k}.description`,
+      types: { ability: s => s.costs.components[k].type === "description", ...executed },
+    }]),
+  ),
+  trigger: {
+    group: "execution",
+    label: "TERIOCK.SECTIONS.trigger",
+    path: "system.trigger",
+    types: { ability: true, ...executed },
+  },
+  requirements: {
+    group: "execution",
+    label: "TERIOCK.SECTIONS.requirements",
+    path: "system.requirements",
+    types: { ability: true, ...executed },
+  },
+  improvement: {
+    group: "adjustments",
+    label: "TERIOCK.SECTIONS.improvement",
+    path: "system.improvement",
+    types: { ...executed },
+  },
+  limitation: {
+    group: "adjustments",
+    label: "TERIOCK.SECTIONS.limitation",
+    path: "system.limitation",
+    types: { ...executed },
+  },
+  ...Object.fromEntries(
+    Object.entries(statConfig).filter(([, v]) => v.pool?.enabled).map((
+      [k, v],
+    ) => [`${k}Increase`, {
+      group: "scaling",
+      label: "TERIOCK.SECTIONS.poolIncrease",
+      labelData: { key: v.label },
+      path: `system.${k}Increase`,
+      types: { species: true },
+    }]),
+  ),
+  attributeIncrease: {
+    group: "scaling",
+    label: "TERIOCK.SECTIONS.attributeIncrease",
+    path: "system.attributeIncrease",
+    types: { species: true },
+  },
+  innateRanks: {
+    group: "general",
+    label: "TERIOCK.SECTIONS.innateRanks",
+    path: "system.innateRanks",
+    types: { species: true },
+  },
+  appearance: {
+    group: "general",
+    label: "TERIOCK.SECTIONS.appearance",
+    path: "system.appearance",
+    types: { body: true, equipment: true, mount: true, species: true },
+  },
+  hit: resultSection("hit"),
+  critHit: resultSection("critHit"),
+  miss: resultSection("miss"),
+  critMiss: resultSection("critMiss"),
+  fail: resultSection("fail"),
+  critFail: resultSection("critFail"),
+  save: resultSection("save"),
+  critSave: resultSection("critSave"),
+  proficient: {
+    group: "competence",
+    label: "TERIOCK.SECTIONS.proficient",
+    path: "system.overview.proficient",
+    types: { ability: true, ...executed },
+  },
+  fluent: {
+    group: "competence",
+    label: "TERIOCK.SECTIONS.fluent",
+    path: "system.overview.fluent",
+    types: { ability: true, ...executed },
+  },
+  heightened: {
+    group: "execution",
+    label: "TERIOCK.SECTIONS.heightened",
+    path: "system.heightened",
+    types: { ability: true, ...executed },
+  },
+  endCondition: {
+    group: "execution",
+    label: "TERIOCK.SECTIONS.endCondition",
+    path: "system.endCondition",
+    types: { ability: true, ...executed },
+  },
+  flaws: { group: "general", label: "TERIOCK.SECTIONS.flaws", path: "system.flaws", types: { Item: true } },
+  consumeSource: { derived: true, label: "TERIOCK.SYSTEMS.Ability.PANELS.consumeSource.label", types: {} },
+  grantOnly: { derived: true, label: "TERIOCK.SYSTEMS.Ability.PANELS.grantOnly.label", types: {} },
+  grantUse: { derived: true, label: "TERIOCK.SYSTEMS.Ability.PANELS.grantUse.label", types: {} },
+  scoreUpgrade: { derived: true, label: "TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.label", types: {} },
+  competenceUpgrade: { derived: true, label: "TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.label", types: {} },
+  style: { derived: true, label: "TERIOCK.SYSTEMS.Armament.FIELDS.style.label", types: {} },
+  tradecraft: { derived: true, label: "TERIOCK.SYSTEMS.Fluency.FIELDS.tradecraft.label", types: {} },
+};
+
+export default sectionConfig;
+
+preLocalizeObject("CONFIG.section", { key: "label" });
