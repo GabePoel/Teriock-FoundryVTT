@@ -33,6 +33,7 @@ export default function BaseSystemMixin(Base) {
       preserveOnRefresh: [],
       sortPaths: ["name", "_stats.createdTime"],
       tags: {
+        affiliation: false,
         applicable: false,
         armament: false,
         attunable: false,

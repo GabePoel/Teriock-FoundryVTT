@@ -57,6 +57,8 @@ declare global {
     };
 
     type SystemMetadataTags = {
+      /** Supports factions and maybe someday other affiliations {@link AffiliationSystemMixin} */
+      affiliation: boolean;
       /** Primarily applied to actors {@link ApplicableEffectSystem} */
       applicable: boolean;
       /** Is an armament {@link ArmamentSystemMixin} */
