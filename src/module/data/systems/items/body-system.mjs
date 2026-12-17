@@ -37,6 +37,16 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
   }
 
   /** @inheritDoc */
+  async _preCreate(data, options, user) {
+    const yes = await super._preCreate(data, options, user);
+    if (yes === false) { return false; }
+
+    this.parent.updateSource(
+      foundry.utils.mergeObject({ system: { classifications: ["body-parts"], powerSources: ["martial"] } }, data),
+    );
+  }
+
+  /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), { attuned: Number(this.isAttuned) });
   }
@@ -53,12 +63,5 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
         ...this._metaphysicsChips,
       ]),
     };
-  }
-
-  /** @inheritDoc */
-  prepareSpecialData() {
-    this.classifications.add("body-parts");
-    if (this.av.value) { this.classifications.add("armor"); }
-    super.prepareSpecialData();
   }
 }

@@ -119,7 +119,7 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /**
-     * Equipment classes tags.
+     * Classification tags.
      * @returns {Teriock.Display.DisplayTag[]}
      */
     get _classificationTags() {

@@ -16,7 +16,7 @@ declare global {
         /** <base> Additional damage types that will be added to damage this deals */
         types: Set<Slug>;
       };
-      /** <schema> Equipment Classes */
+      /** <schema> Classifications */
       classifications: Set<Teriock.Keys.Classification>;
       /** <schema> Flaws */
       flaws: string;

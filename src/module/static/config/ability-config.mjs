@@ -90,7 +90,6 @@ export default {
   deliveryPackage: {
     ball: "TERIOCK.TERMS.DeliveryPackage.ball",
     ray: "TERIOCK.TERMS.DeliveryPackage.ray",
-    ritual: "TERIOCK.TERMS.DeliveryPackage.ritual",
     strike: "TERIOCK.TERMS.DeliveryPackage.strike",
     touch: "TERIOCK.TERMS.DeliveryPackage.touch",
   },

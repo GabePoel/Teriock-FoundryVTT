@@ -468,7 +468,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   }
 
   /**
-   * Find the armament that matches a certain equipment class.
+   * Find the armament that matches a certain classification.
    * @param {TeriockItem<"body"|"equipment">|null} armament
    * @param {Teriock.Keys.Delivery} delivery
    * @param {Teriock.Keys.Classification} classification
