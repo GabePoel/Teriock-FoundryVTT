@@ -168,6 +168,12 @@ table {
   position: relative;
 }
 
+.teriock-text-field-label > .teriock-info-icon {
+  inset: 50% auto auto 100%;
+  margin-left: 0.25em;
+  transform: translateY(-50%);
+}
+
 .standard-form fieldset:disabled .form-group:hover {
   > label {
     color: var(--color-form-label);
@@ -178,13 +184,15 @@ table {
   }
 }
 
-.form-group > label > .teriock-info-icon,
-.teriock-text-field-header > .teriock-info-icon {
+.form-group > label:has(> .teriock-info-icon) {
   align-items: center;
-  display: inline-flex;
+  display: flex;
+}
+
+.form-group > label > .teriock-info-icon {
+  line-height: 1;
   margin-left: 0.25em;
   position: static;
-  vertical-align: middle;
 }
 
 .tsubtle:has(> .teriock-info-icon),
