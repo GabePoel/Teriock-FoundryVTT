@@ -6,8 +6,6 @@ declare global {
     export type PanelBar = {
       /** Name of FontAwesome icon to display in the message bar. */
       icon: string;
-      /** Identifier of a rules document to show as an info tooltip. */
-      info?: string;
       /** The label of the message bar. */
       label: string;
       /** Strings to wrap within the message bar. */
