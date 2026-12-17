@@ -248,7 +248,7 @@ $input-elements: list.join((slug-input, suggestion-input, url-input), $tag-eleme
   overflow: hidden;
 }
 
-@mixin gapped($gap: 16px, $divider-color: var(--color-panel-divider), $divider-width: 1px) {
+@mixin gapped($gap: 16px) {
   display: flex;
   flex-direction: column;
   gap: $gap;
@@ -257,7 +257,7 @@ $input-elements: list.join((slug-input, suggestion-input, url-input), $tag-eleme
     position: relative;
 
     & + *::before {
-      border-top: $divider-width var(--panel-divider-style) $divider-color;
+      border-top: var(--panel-divider);
       content: "";
       left: 0;
       position: absolute;
@@ -443,7 +443,7 @@ $input-elements: list.join((slug-input, suggestion-input, url-input), $tag-eleme
 
   &::after {
     background: transparent;
-    border-top: 1px var(--panel-divider-style) var(--color-panel-divider);
+    border-top: var(--panel-divider);
     content: "";
     height: 0;
     left: $padding;

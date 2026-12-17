@@ -13,10 +13,11 @@
 aside.notification,
 .notification-container > .notification {
   --note-color: var(--color-level-info);
+  --note-color-muted: oklch(from var(--note-color) l calc(c * 0.7) h);
   --note-glyph: "\f129";
   --note-marker-size: 20px;
-  background: color-mix(in oklab, var(--note-color), transparent 80%);
-  border: 1px solid var(--note-color);
+  background: color-mix(in oklab, var(--note-color-muted), transparent 80%);
+  border: 1px solid var(--note-color-muted);
   border-radius: 4px;
   box-shadow: none;
   color: inherit;
@@ -31,7 +32,7 @@ aside.notification,
   @include mixins.strip-edge-margins;
 
   &::before {
-    background: var(--note-color);
+    background: var(--note-color-muted);
     border-radius: 50%;
     color: var(--color-light-1);
     content: var(--note-glyph);

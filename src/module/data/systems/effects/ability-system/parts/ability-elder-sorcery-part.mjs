@@ -17,7 +17,6 @@ export default function AbilityElderSorceryPart(Base) {
     get _metaphysicsTags() {
       const tags = super._metaphysicsTags;
       if (this.warded) { tags.push("TERIOCK.SYSTEMS.Attack.FIELDS.warded.label"); }
-      if (this.provisions.has("elderSorcery")) { tags.push(TERIOCK.CONFIG.ability.provisions.elderSorcery); }
       return tags;
     }
 

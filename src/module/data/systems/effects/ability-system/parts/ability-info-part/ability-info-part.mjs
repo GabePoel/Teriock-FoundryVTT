@@ -55,15 +55,13 @@ export default function AbilityInfoPart(Base) {
      */
     get _provisionBars() {
       const p = this.provisions;
-      const labels = {
-        ...TERIOCK.CONFIG.ability.provisions,
-        conjured: "TERIOCK.COMMON.Conjured",
-      };
+      const labels = { ...TERIOCK.CONFIG.ability.provisions, conjured: "TERIOCK.COMMON.Conjured" };
       // no sort
       const shown = {
         basic: p.has("basic"),
         sustained: p.has("sustained"),
         conjured: this.conjured,
+        elderSorcery: p.has("elderSorcery"),
         spell: p.has("spell"),
         invoked: p.has("invoked"),
         ritual: p.has("ritual"),

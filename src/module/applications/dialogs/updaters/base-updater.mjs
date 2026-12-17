@@ -160,9 +160,12 @@ export default class BaseUpdater extends DocumentDialog {
    */
   _prepareFieldContext(path) {
     const field = this.document.getFieldForProperty(path);
+    let info;
+    for (let f = field; f && !info; f = f.parent) { info = f.options?.info; }
     const fieldContext = {
       choices: this._getChoicesForPath(path),
       context: this.document.system?._inputContextKey ?? "actor",
+      ...(info && { dataset: { info } }),
       field,
       localize: true,
       name: path,

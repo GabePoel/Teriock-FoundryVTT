@@ -196,6 +196,7 @@ export default {
     a1: "ms-timer-1",
     a2: "ms-timer-2",
     a3: "ms-timer-3",
+    custom: "ms-schedule",
     r0: "ms-exposure-zero",
     r1: "ms-timer-1",
   },
@@ -270,6 +271,7 @@ export default {
   provision: {
     basic: "ms-foundation",
     conjured: "ms-wand-shine",
+    elderSorcery: "mdi-pentagram",
     guildmaster: "ms-crown",
     heightenable: "ms-stat-3",
     invoked: "ms-record-voice-over",
