@@ -174,6 +174,16 @@ export default function WidgetsSheetMixin(Base) {
     }
 
     /** @inheritDoc */
+    _getDropRejections(options) {
+      const { documentName, type } = options.document;
+      return Object.assign(super._getDropRejections(options), {
+        widget: () =>
+          Object.hasOwn(this.document.pseudoCollections, documentName)
+          && !Object.hasOwn(this._widgetCollectionFor(documentName)?.types ?? {}, type),
+      });
+    }
+
+    /** @inheritDoc */
     _getTabsConfig(group) {
       const config = super._getTabsConfig(group);
       if (group !== "widgets" || !config) { return config; }
@@ -277,28 +287,6 @@ export default function WidgetsSheetMixin(Base) {
       return Promise.all(collection.map(async widget => {
         return { formEditor: (await widget.getEditor(config)).outerHTML, tips: widget.formTips, widget };
       }));
-    }
-
-    /** @inheritDoc */
-    _validateDropDocument(options) {
-      if (!super._validateDropDocument(options)) { return false; }
-      if (Object.hasOwn(this.document.pseudoCollections, options.document.documentName)) {
-        return this._validateDropWidget(options);
-      }
-      return true;
-    }
-
-    /**
-     * Validates dropping a widget.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropWidget({ document, notify }) {
-      const config = this._widgetCollectionFor(document.documentName);
-      if (!config || !Object.hasOwn(config.types, document.type)) {
-        return this._rejectDrop(notify, "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropWidget");
-      }
-      return true;
     }
 
     /**

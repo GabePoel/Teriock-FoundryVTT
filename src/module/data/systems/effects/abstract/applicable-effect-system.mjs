@@ -148,16 +148,6 @@ export default class ApplicableEffectSystem
     }
   }
 
-  /** @inheritDoc */
-  async _preUpdate(changes, options, user) {
-    const yes = await super._preUpdate(changes, options, user);
-    if (yes === false) { return false; }
-
-    if (
-      CONFIG.ActiveEffect.expiryAction === "update" && foundry.utils.getProperty(changes, "duration.expired") === true
-    ) { await this.parent.fireTrigger("expireEffect"); }
-  }
-
   /**
    * Data for the children this gets when added to an actor for the first time.
    * @returns {Promise<{ ActiveEffect: object[], Item: object[] }>}

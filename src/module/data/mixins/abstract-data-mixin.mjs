@@ -122,16 +122,8 @@ export default function AbstractDataMixin(Base) {
           const identifiers = field.types.map(t => `${t}:${value}`);
           value = identifiers.find(i => game.teriock.identifiers.getName(i)) ?? identifiers[0];
         }
-        try {
-          if (validateIdentifier(value, { strict: true })) { textContent = getName(value); }
-          else {
-            const doc = fromKeySync(value);
-            if (doc) { value = doc; }
-          }
-        } catch {
-          // Don't do anything if fetching the document failed.
-          // TODO: Handle this process better.
-        }
+        if (validateIdentifier(value, { strict: true })) { textContent = getName(value); }
+        else { value = fromKeySync(value, { strict: false }) ?? value; }
       }
       if (!fetched && !textContent && typeof value === "object") {
         if (value?.name) { textContent = value.name; }

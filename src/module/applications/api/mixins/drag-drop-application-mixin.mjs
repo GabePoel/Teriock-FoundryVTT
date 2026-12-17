@@ -169,6 +169,15 @@ export default function DragDropApplicationMixin(Base) {
     }
 
     /**
+     * Ordered checks for whether a drop is rejected. Their messages are in the tip config.
+     * @param {Teriock.Application.DropValidationOptions} _options
+     * @returns {Record<string, () => boolean|Record<string, string>>}
+     */
+    _getDropRejections(_options) {
+      return {};
+    }
+
+    /**
      * Handles cleanup after a drag that started from this application ends.
      * @param {DragEvent} _event
      * @returns {Promise<void>}
@@ -350,10 +359,9 @@ export default function DragDropApplicationMixin(Base) {
     /**
      * Explains why a drag that was released over this application couldn't be dropped.
      * @param {DragEvent} _event
-     * @returns {boolean} Whether the drag didn't start from this application.
      */
     _onDropRejected(_event) {
-      return DragDrop.implementation.dragStartApplication !== this;
+      if (DragDrop.implementation.dragStartApplication !== this) { this._validateDrop(); }
     }
 
     /** @inheritDoc */
@@ -368,6 +376,14 @@ export default function DragDropApplicationMixin(Base) {
      * @returns {Promise<void>}
      */
     async _onSortDrop(_sortSource) {}
+
+    /**
+     * The effect a drop of the currently dragged document would use.
+     * @returns {Teriock.Application.DropEffect}
+     */
+    _payloadDropEffect() {
+      return "copy";
+    }
 
     /**
      * Reveal the tab a dragged document would be dropped into.
@@ -390,6 +406,27 @@ export default function DragDropApplicationMixin(Base) {
       if (this.element?.querySelector(`.tabs [data-group="${group}"][data-tab="${tab}"]`)) {
         this.changeTab(tab, group);
       } else { this.tabGroups[group] = tab; }
+    }
+
+    /**
+     * Validates a drop.
+     * @param {Teriock.Application.DropValidationOptions} [options]
+     * @returns {boolean}
+     */
+    _validateDrop(options = {}) {
+      const document = options.document ?? DragDrop.implementation.payload?.document;
+      if (!document) { return false; }
+      const { dropEffect = this._payloadDropEffect(), notify = true } = options;
+      for (const [key, check] of Object.entries(this._getDropRejections({ document, dropEffect, notify }))) {
+        const rejection = check();
+        if (!rejection) { continue; }
+        const message = TERIOCK.CONFIG.tip.drop[key]?.message;
+        if (notify && message) {
+          ui.notifications.error(message, { format: rejection === true ? undefined : rejection, localize: true });
+        }
+        return false;
+      }
+      return true;
     }
 
     /** @inheritDoc */

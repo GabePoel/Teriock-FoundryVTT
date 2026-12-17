@@ -200,18 +200,15 @@ export default class TrackedCondition
 
   /** @inheritDoc */
   async getPanelParts() {
-    // TODO: Add named sources to the associations list?
     const effect = await this.getCondition();
     const trackers = await this.getTrackers();
+    const sources = Panel.toAssociation(
+      Array.from(this.#sourceDocuments),
+      "TERIOCK.SHEETS.DocumentSettings.TABS.sources",
+    );
+    sources.cards.push(...Array.from(this.#sourceNames, name => ({ img: this.img, name: _loc(name) })));
     return Object.assign(await effect?.getPanelParts?.() ?? {}, {
-      associations: [
-        Panel.toAssociation(
-          Array.from(this.#sourceDocuments),
-          _loc("TERIOCK.SHEETS.DocumentSettings.TABS.sources"),
-          TERIOCK.DISPLAY.icons.manifest.ui.document,
-        ),
-        Panel.toAssociation(trackers, undefined, TERIOCK.DISPLAY.icons.manifest.ability.target),
-      ],
+      associations: [sources, Panel.toAssociation(trackers, undefined, TERIOCK.DISPLAY.icons.manifest.ability.target)],
       color: this.color,
       icon: teriock.data.systems.effects.ConditionSystem.metadata.icon,
       img: this.img,

@@ -82,17 +82,19 @@
                         class="
                           teriock-panel-association-row
                           teriock-panel-association-card
-                          {{#if (or draggable @root/user.isGM)}}
+                          {{#if (and documentUuid (or draggable @root/user.isGM))}}
                             draggable
                           {{/if}}
                         "
-                        data-uuid="{{{ documentUuid }}}"
+                        {{#if documentUuid}}
+                          data-uuid="{{{ documentUuid }}}"
+                        {{/if}}
                         data-id="{{{ id }}}"
                         data-type="{{{ type }}}"
                         data-pack="{{{ pack }}}"
                         data-link
                         data-tooltip-direction="LEFT"
-                        {{#if (or draggable @root/user.isGM)}}
+                        {{#if (and documentUuid (or draggable @root/user.isGM))}}
                           data-action="openDocument"
                         {{/if}}
                         {{#if makeTooltip}}

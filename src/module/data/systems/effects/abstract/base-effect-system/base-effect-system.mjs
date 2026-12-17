@@ -187,12 +187,8 @@ export default class BaseEffectSystem
    */
   async expire(options = {}) {
     let expired = true;
-    if (CONFIG.ActiveEffect.expiryAction === "delete") {
-      if (options?.dialog) { expired = Boolean(await this.parent.deleteDialog()); }
-      else { await this.parent.delete(); }
-    } else if (CONFIG.ActiveEffect.expiryAction === "update") { await this.parent.update({
-        "duration.expired": true,
-      }); }
+    if (options?.dialog) { expired = Boolean(await this.parent.deleteDialog()); }
+    else { await this.parent.delete(); }
     if (expired && !this.parent.trackable) {
       ui.notifications.success("TERIOCK.OPERATIONS.expiredUntracked", {
         format: { name: this.parent.name },

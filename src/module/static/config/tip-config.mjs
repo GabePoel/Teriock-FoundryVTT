@@ -94,12 +94,21 @@ const error = {
   },
 };
 
+const drop = {
+  cyclic: { message: "TERIOCK.OPERATIONS.cyclic" },
+  documentName: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropDocumentName" },
+  move: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropMove" },
+  notEditable: { message: "TERIOCK.DIALOGS.Common.ERRORS.notEditable" },
+  viewer: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropViewer" },
+  widget: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropWidget" },
+};
+
 const settings = {
   sheets: { error: "showErrorTipsOnSheets", warning: "showSuppressionTipsOnSheets" },
   tooltips: { error: "showErrorTipsOnTooltips", warning: "showSuppressionTipsOnTooltips" },
 };
 
-export default { error, settings, suppression };
+export default { drop, error, settings, suppression };
 
 preLocalizeObject("CONFIG.tip.suppression", { keys: ["label", "message"], sort: true });
 preLocalizeObject("CONFIG.tip.error", { keys: ["label", "message"], sort: true });

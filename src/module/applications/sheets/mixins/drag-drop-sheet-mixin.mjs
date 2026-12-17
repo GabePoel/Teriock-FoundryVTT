@@ -98,6 +98,32 @@ export default function DragDropSheetMixin(Base) {
     }
 
     /** @inheritDoc */
+    _getDropRejections({ document, dropEffect, notify }) {
+      const { child } = this.options.teriock.dragDrop.dropBehavior;
+      // no sort
+      const rejections = {
+        ...super._getDropRejections({ document, dropEffect, notify }),
+        notEditable: () => !this.isEditable,
+        documentName: () => !this._droppableDocumentNames.includes(document.documentName),
+      };
+      if (!CHILD_DOCUMENT_TYPES.includes(document.documentName)) { return rejections; }
+      // no sort
+      const childRejections = {
+        self: () => document === this.document,
+        childType: () =>
+          child
+          && !this.document?.constructor?.validateChildType?.(this.document, document, { notifyOnFailure: notify }),
+        viewer: () => !document.isViewer,
+        move: () => dropEffect === "move" && !document.isOwner,
+        cyclic: () =>
+          this.#isSubMove(document, dropEffect) && document.constructor.checkIfCyclic(this.document, document)
+          && { sub: document.name, sup: this.document.name },
+        existing: () => document.parent === this.document && !this.#isSubMove(document, dropEffect),
+      };
+      return { ...rejections, ...childRejections };
+    }
+
+    /** @inheritDoc */
     _onDragStart(event) {
       if (event.dataTransfer.effectAllowed === "uninitialized") { event.dataTransfer.effectAllowed = "copyMove"; }
       super._onDragStart(event);
@@ -157,12 +183,6 @@ export default function DragDropSheetMixin(Base) {
     }
 
     /** @inheritDoc */
-    _onDropRejected(event) {
-      if (!super._onDropRejected(event)) { return; }
-      this._validateDrop();
-    }
-
-    /** @inheritDoc */
     async _onSortDrop({ element, parent: origin }) {
       const container = element.parentElement;
       const elements = Array.from(container.children).filter(el => el.dataset.uuid);
@@ -188,129 +208,6 @@ export default function DragDropSheetMixin(Base) {
         const updates = group.map(s => ({ _id: s.target.id, ...s.update, ...(s.target === source ? moved : {}) }));
         await cls.updateDocuments(updates, { pack, parent });
       }
-    }
-
-    /**
-     * The effect a drop of the currently dragged document would use.
-     * @returns {Teriock.Application.DropEffect}
-     */
-    _payloadDropEffect() {
-      return "copy";
-    }
-
-    /**
-     * Rejects a drop.
-     * @param {boolean} notify
-     * @param {string} key
-     * @param {Record<string, string>} [format]
-     * @returns {boolean}
-     */
-    _rejectDrop(notify, key, format) {
-      if (notify) { ui.notifications.error(key, { format, localize: true }); }
-      return false;
-    }
-
-    /**
-     * Validates a drop.
-     * @param {Teriock.Application.DropValidationOptions} [options]
-     * @returns {boolean}
-     * @todo Make this into a config object like suppression/error tips to simplify calls.
-     * @todo Move to {@link DragDropApplicationMixin}.
-     */
-    _validateDrop(options = {}) {
-      options.document ??= TeriockDragDrop.payload?.document;
-      options.dropEffect ??= this._payloadDropEffect();
-      options.notify ??= true;
-      if (!options.document) { return false; }
-      if (!this._validateDropEditable(options)) { return false; }
-      return this._validateDropDocument(options);
-    }
-
-    /**
-     * Validates dropping a child document.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropChild(options) {
-      const { document, dropEffect } = options;
-      if (document === this.document) { return false; }
-      if (!this._validateDropChildType(options)) { return false; }
-      if (!this._validateDropChildViewer(options)) { return false; }
-      if (!this._validateDropChildMove(options)) { return false; }
-      if (!this._validateDropChildCyclic(options)) { return false; }
-      if (document.parent === this.document) { return this.#isSubMove(document, dropEffect); }
-      return true;
-    }
-
-    /**
-     * Validates that a sub move doesn't make a document its own sup.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     * @category Hierarchy
-     */
-    _validateDropChildCyclic({ document, dropEffect, notify }) {
-      return !this.#isSubMove(document, dropEffect) || !document.constructor.checkIfCyclic(this.document, document)
-        || this._rejectDrop(notify, "TERIOCK.OPERATIONS.cyclic", { sub: document.name, sup: this.document.name });
-    }
-
-    /**
-     * Validates that a moved child document can be deleted from its source.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropChildMove({ document, dropEffect, notify }) {
-      return dropEffect !== "move" || document.isOwner
-        || this._rejectDrop(notify, "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropMove");
-    }
-
-    /**
-     * Validates that a child document's type is allowed.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropChildType({ document, notify }) {
-      return this.options.teriock.dragDrop.dropBehavior.child
-        ? this.document?.constructor?.validateChildType?.(this.document, document, { notifyOnFailure: notify })
-        : true;
-    }
-
-    /**
-     * Validates that a child document can be viewed.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropChildViewer({ document, notify }) {
-      return document.isViewer || this._rejectDrop(notify, "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropViewer");
-    }
-
-    /**
-     * Validates a dropped Document or PseudoDocument.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropDocument(options) {
-      if (!this._validateDropDocumentName(options)) { return false; }
-      if (CHILD_DOCUMENT_TYPES.includes(options.document.documentName)) { return this._validateDropChild(options); }
-      return true;
-    }
-
-    /**
-     * Validates a dropped document's `documentName`.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropDocumentName({ document, notify }) {
-      return this._droppableDocumentNames.includes(document.documentName)
-        || this._rejectDrop(notify, "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropDocumentName");
-    }
-
-    /**
-     * Validates that this sheet can be edited.
-     * @param {Teriock.Application.DropValidationOptions} options
-     * @returns {boolean}
-     */
-    _validateDropEditable({ notify }) {
-      return this.isEditable || this._rejectDrop(notify, "TERIOCK.DIALOGS.Common.ERRORS.notEditable");
     }
   }
 

@@ -184,7 +184,7 @@ export async function fromKey(uuidOrIdentifier, options = {}) {
 /**
  * Synchronously get a document from some key that specifies it. This could be either an identifier or a UUID.
  * @param {Identifier|UUID} uuidOrIdentifier
- * @param {Teriock.System.FetchOptions} options
+ * @param {Teriock.System.SyncFetchOptions} [options]
  * @returns {TeriockDocument|null}
  * @category Identifiers
  */
