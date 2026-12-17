@@ -75,12 +75,28 @@ img.interaction-routine {
     }
   }
 
-  &.empty .teriock-text-field-header {
-    color: var(--color-text-subtle);
+  &.empty:not(:has(prose-mirror.active)) {
+    .teriock-text-field-header {
+      color: var(--color-text-subtle);
+    }
+
+    .teriock-text-field-expander {
+      display: none;
+    }
   }
 
-  &:has(prose-mirror.active) .teriock-text-field-body {
-    @include mixins.collapsible-open;
+  &:has(prose-mirror.active) {
+    .teriock-text-field-body {
+      @include mixins.collapsible-open;
+    }
+
+    .teriock-text-field-expander {
+      transform: none;
+    }
+
+    .teriock-text-field-icon {
+      display: none;
+    }
   }
 
   &:only-child:not(.empty) {
@@ -129,21 +145,13 @@ img.interaction-routine {
     background-color: unset;
   }
 
-  > .teriock-info-icon {
-    position: static;
-  }
-
   &:hover .teriock-text-field-edit:not(:hover)::before {
     border-left-color: var(--color-panel-edge);
   }
 }
 
+.teriock-text-field-expander,
 .teriock-text-field-icon {
-  @include mixins.centralize;
-  font-size: var(--font-size-12);
-}
-
-.teriock-text-field-expander {
   @include mixins.centralize;
   aspect-ratio: 1;
   color: var(--color-text-subtle);
@@ -151,6 +159,9 @@ img.interaction-routine {
   inset-block: 0.125rem;
   left: 0.125rem;
   position: absolute;
+}
+
+.teriock-text-field-expander {
   transition: transform 250ms;
 }
 
