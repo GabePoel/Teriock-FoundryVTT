@@ -33,11 +33,7 @@
     <div class="teriock-panel-spacer">
       <div class="teriock-panel-body">
         {{> "teriock/ui/panel-chips"}}
-        {{#unless message}}
-          {{> "teriock/ui/tips"
-            tips=tips
-          }}
-        {{/unless}}
+        {{> "teriock/ui/tips"}}
         {{#each blocks}}
           {{#if (exists text)}}
             <div
@@ -58,9 +54,6 @@
                 class="
                   teriock-panel-association
                   collapsible
-                  {{#if message}}
-                    collapsed
-                  {{/if}}
                 "
                 data-collapsible-id='{{concat "panel-" ../_id "-association-" (toSlug title)}}'
               >

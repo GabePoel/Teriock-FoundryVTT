@@ -89,11 +89,7 @@ export default class Panel extends BasePseudoDocument {
       img: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       name: nullStringField(),
       tips: new fields.ArrayField(
-        new fields.SchemaField({
-          icon: new fields.StringField(),
-          level: new fields.StringField(),
-          text: new fields.StringField(),
-        }),
+        new fields.SchemaField({ level: new fields.StringField(), text: new fields.StringField() }),
         { required: false, initial: () => [] },
       ),
     });
