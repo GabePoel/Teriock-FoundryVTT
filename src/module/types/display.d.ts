@@ -9,6 +9,7 @@ declare global {
       fieldset?: string;
       group?: string;
       hint?: string;
+      info?: string;
       label?: string;
       path: string;
       placeholder?: string;

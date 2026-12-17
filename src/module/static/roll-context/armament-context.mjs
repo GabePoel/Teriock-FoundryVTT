@@ -30,7 +30,7 @@ const armamentContext = {
   equipped: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipped.label",
   glued: "TERIOCK.SYSTEMS.Equipment.FIELDS.glued.label",
   identified: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label",
-  price: "TERIOCK.SYSTEMS.Equipment.FIELDS.price.label",
+  price: "TERIOCK.SYSTEMS.Price.FIELDS.price.label",
   read: "TERIOCK.ROLL_CONTEXT.Armament.read",
   shattered: "TERIOCK.SYSTEMS.Equipment.FIELDS.shattered.label",
   stashed: "TERIOCK.SYSTEMS.Equipment.FIELDS.stashed.label",

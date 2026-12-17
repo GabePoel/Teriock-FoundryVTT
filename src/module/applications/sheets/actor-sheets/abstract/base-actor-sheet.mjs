@@ -1,11 +1,7 @@
 import { mixClasses } from "../../../../utils/_module.mjs";
 import { BaseDocumentSheetMixin } from "../../../api/_module.mjs";
 import { HackStatApplicationMixin } from "../../../mixins/_module.mjs";
-import {
-  CommonSheetMixin,
-  InventoryManagementSheetMixin,
-  SystemSettingsButtonSheetMixin,
-} from "../../mixins/_module.mjs";
+import { CommonSheetMixin, InventoryManagementSheetMixin } from "../../mixins/_module.mjs";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -22,7 +18,6 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
  * @mixes BaseDocumentSheet
  * @mixes CommonSheet
  * @mixes InventoryManagementSheet
- * @mixes SystemSettingsButtonSheet
  * @property {TeriockActor} actor
  * @property {TeriockActor} document
  */
@@ -34,7 +29,6 @@ export default class BaseActorSheet
     BaseDocumentSheetMixin,
     CommonSheetMixin,
     InventoryManagementSheetMixin,
-    SystemSettingsButtonSheetMixin,
   )
 {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._ActorSheetConfiguration>} */

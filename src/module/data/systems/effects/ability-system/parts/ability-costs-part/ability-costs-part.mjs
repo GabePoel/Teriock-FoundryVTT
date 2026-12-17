@@ -26,6 +26,7 @@ export default function AbilityCostsPart(Base) {
         costs: new fields.SchemaField({
           components: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.cost.components.keys }), {
             columns: 3,
+            info: "core:components",
             inputType: "checkboxes",
           }),
           primary: new fields.SchemaField(
@@ -92,9 +93,17 @@ export default function AbilityCostsPart(Base) {
      */
     get _displayInputsCosts() {
       return [
-        ...Object.keys(TERIOCK.CONFIG.stat).map(k => ({ fieldset: "primary", path: `system.costs.primary.${k}` })),
+        ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) => ({
+          fieldset: "primary",
+          info: v.costIdentifier,
+          path: `system.costs.primary.${k}`,
+        })),
         { path: "system.costs.components" },
-        ...Object.keys(TERIOCK.CONFIG.cost.tweaks).map(k => ({ fieldset: "tweaks", path: `system.costs.tweaks.${k}` })),
+        ...Object.keys(TERIOCK.CONFIG.cost.tweaks).map(k => ({
+          fieldset: "tweaks",
+          info: `keyword:${k}`,
+          path: `system.costs.tweaks.${k}`,
+        })),
       ].map(f => ({ group: "costs", ...f }));
     }
 

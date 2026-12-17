@@ -39,10 +39,11 @@ export default function EquipmentWieldingPart(Base) {
           }),
           enabled: new fields.BooleanField({ persisted: false }),
           type: equipmentTypeField(),
-        }),
+        }, { info: "property:ammunition" }),
         equipped: new fields.BooleanField({ initial: false }),
         glued: new fields.BooleanField({ persisted: false }),
         minStr: new fields.NumberField({
+          info: "core:strength",
           initial: -3,
           integer: true,
           min: -3,

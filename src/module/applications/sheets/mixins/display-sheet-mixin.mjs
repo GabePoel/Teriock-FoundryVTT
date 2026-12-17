@@ -53,7 +53,6 @@ export default function DisplaySheetMixin(Base) {
         dataset: f.dataset,
         disabled: f.disabled || !this.isEditable,
         field: f.schema,
-        generate: f.generate,
         hint: f.hint,
         label: f.label,
         localize: true,

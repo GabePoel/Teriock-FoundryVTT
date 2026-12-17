@@ -20,7 +20,7 @@ export default function TaxonomySystemMixin(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         ...taxonomySchema(),
-        undeadLevel: levelField(TERIOCK.CONFIG.species.undeadLevels),
+        undeadLevel: levelField(TERIOCK.CONFIG.species.undeadLevels, { info: "keyword:undead" }),
       });
     }
 

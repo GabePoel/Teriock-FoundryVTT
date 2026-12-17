@@ -51,8 +51,8 @@ export default class PropertySystem
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      damageType: new SlugField({ types: ["damage"] }),
-      extraDamage: rollableFormulaField(),
+      damageType: new SlugField({ info: "core:damage", types: ["damage"] }),
+      extraDamage: rollableFormulaField({ info: "core:damage" }),
     });
   }
 

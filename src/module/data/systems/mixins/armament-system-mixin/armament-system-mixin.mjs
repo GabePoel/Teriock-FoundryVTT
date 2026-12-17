@@ -48,9 +48,9 @@ export default function ArmamentSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        av: new fields.EmbeddedDataField(DefenseModel),
-        bv: new fields.EmbeddedDataField(DefenseModel),
-        classifications: suggestionSlugSetField("classification"),
+        av: new fields.EmbeddedDataField(DefenseModel, { info: "core:armor-class" }),
+        bv: new fields.EmbeddedDataField(DefenseModel, { info: "interaction:block" }),
+        classifications: suggestionSlugSetField("classification", { info: "core:classifications" }),
         commands: new fields.SetField(
           new fields.StringField({
             choices: objectMap(TERIOCK.CONFIG.command, i => i.numeric?.take, {
@@ -61,19 +61,20 @@ export default function ArmamentSystemMixin(Base) {
           { initial: () => ["damage"] },
         ),
         damage: new MultiChangeField({
-          base: rollableFormulaField({ placeholder: _loc("COMMON.None") }),
-          twoHanded: rollableFormulaField({ placeholder: _loc("COMMON.None") }),
-          types: new ExtendedSetField(new SlugField()),
+          base: rollableFormulaField({ info: "core:base-damage", placeholder: _loc("COMMON.None") }),
+          twoHanded: rollableFormulaField({ info: "property:two-handed", placeholder: _loc("COMMON.None") }),
+          types: new ExtendedSetField(new SlugField(), { info: "core:damage" }),
         }, { multiChangePaths: ["base", "twoHanded"] }),
         range: new MultiChangeField({
           long: new UnitField(ArmamentRangeUnitModel),
-          reach: new UnitField(ArmamentReachUnitModel),
+          reach: new UnitField(ArmamentReachUnitModel, { info: "core:armament-reach" }),
           short: new UnitField(ArmamentRangeUnitModel),
-        }, { multiChangePaths: ["long", "short"] }),
-        rotators: new fields.BooleanField({ initial: false }),
+        }, { info: "core:armament-range", multiChangePaths: ["long", "short"] }),
+        rotators: new fields.BooleanField({ info: "ability:rotators", initial: false }),
         settings: new fields.EmbeddedDataField(documentSettingsModels.armament),
-        spellTurning: new fields.BooleanField(),
+        spellTurning: new fields.BooleanField({ info: "property:spell-turning" }),
         style: new SlugField({
+          info: "core:style-bonus",
           initial: null,
           nullable: true,
           placeholder: _loc("COMMON.None"),
@@ -84,7 +85,7 @@ export default function ArmamentSystemMixin(Base) {
               game.teriock.identifiers.getNames("style", { permission: "LIMITED" }),
             ),
         }),
-        vitals: new fields.BooleanField(),
+        vitals: new fields.BooleanField({ info: "target:vitals" }),
       });
     }
 
@@ -194,6 +195,7 @@ export default function ArmamentSystemMixin(Base) {
     get _rangeBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.ability.range,
+        info: "core:armament-range",
         label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.range.label"),
         wrappers: [this.meleeTag, this.rangedTag],
       };

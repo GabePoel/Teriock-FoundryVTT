@@ -63,12 +63,12 @@ export default class SpeciesSystem
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      br: new fields.NumberField({ initial: 1 }),
+      br: new fields.NumberField({ info: "core:battle-rating", initial: 1 }),
       lifespan: new fields.SchemaField({
         adulthood: new fields.NumberField({ initial: 0, min: 0, placeholder: _loc("COMMON.None") }),
         enabled: new fields.BooleanField({ initial: false }),
         max: new fields.ExtendedNumberField({ min: 0, required: true }),
-      }),
+      }, { info: "core:aging" }),
       size: new fields.SchemaField({
         enabled: new fields.BooleanField({ initial: true }),
         max: new fields.NumberField({ placeholder: _loc("COMMON.None") }),
@@ -81,7 +81,7 @@ export default class SpeciesSystem
           validate: validateNonZero,
           validationError: _loc("TERIOCK.SYSTEMS.Species.FIELDS.size.value.zeroValidationError"),
         }),
-      }),
+      }, { info: "core:size" }),
     });
   }
 

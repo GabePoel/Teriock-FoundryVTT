@@ -44,6 +44,7 @@ export default function StattedSystemMixin(Base) {
               ]
             ),
           ),
+          { info: "core:hit-points-and-mana-points" },
         ),
       });
     }
@@ -84,6 +85,7 @@ export default function StattedSystemMixin(Base) {
     get _statBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.ui.dice,
+        info: "core:hit-points-and-mana-points",
         label: _loc("TERIOCK.SYSTEMS.Statted.PANELS.statDice"),
         wrappers: POOL_STATS.map(k =>
           this.statDice[k].hasDice

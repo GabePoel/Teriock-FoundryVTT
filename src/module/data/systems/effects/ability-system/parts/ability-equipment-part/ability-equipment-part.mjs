@@ -23,9 +23,9 @@ export default function AbilityEquipmentPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        consumeSource: new fields.BooleanField(),
-        grantOnly: new fields.BooleanField(),
-        grantUse: new fields.BooleanField(),
+        consumeSource: new fields.BooleanField({ info: "property:granting" }),
+        grantOnly: new fields.BooleanField({ info: "property:granting" }),
+        grantUse: new fields.BooleanField({ info: "property:granting" }),
       });
     }
 

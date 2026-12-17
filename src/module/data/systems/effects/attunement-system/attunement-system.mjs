@@ -32,7 +32,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      inheritTier: new fields.BooleanField({ initial: true }),
+      inheritTier: new fields.BooleanField({ info: "core:presence", initial: true }),
       target: new LocalDocumentField(foundry.documents.BaseItem, {
         filter: (d, m) => {
           if (!d.metadata?.tags.attunable) { return false; }
@@ -40,7 +40,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
           return !first || first === m.getNearestDocument();
         },
       }),
-      tier: new fields.NumberField({ initial: 0 }),
+      tier: new fields.NumberField({ info: "core:presence", initial: 0 }),
     });
   }
 
@@ -117,6 +117,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
     const parts = await super.getPanelParts();
     parts.bars = this._withKindBar([{
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
+      info: "core:presence",
       label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),
       wrappers: [_loc("TERIOCK.SYSTEMS.Attunable.PANELS.tier", { value: this.tier || 0 })],
     }]);

@@ -80,15 +80,18 @@ export default function AccessDataMixin(Base) {
      * @returns {HTMLDivElement}
      */
     _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
+      const field = this.getFieldForProperty(path);
+      let info;
+      for (let f = field; f && !info; f = f.parent) { info = f.options?.info; }
       const gc = { localize: true, rootId: [config.rootId, this.localPath].filterJoin("-") };
       const ic = {
         context: this._inputContextKey,
-        dataset: { action: "openFieldUpdater" },
+        dataset: { action: "openFieldUpdater", ...(info && { info }) },
         model: this,
         name: `${this.localPath}.${path}`,
         value: foundry.utils.getProperty(this, `_source.${path}`),
       };
-      return this.getFieldForProperty(path).toFormGroup(Object.assign(gc, groupConfig), Object.assign(ic, inputConfig));
+      return field.toFormGroup(Object.assign(gc, groupConfig), Object.assign(ic, inputConfig));
     }
 
     /**

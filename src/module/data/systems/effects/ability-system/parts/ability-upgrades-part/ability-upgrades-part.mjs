@@ -28,11 +28,11 @@ export default function AbilityUpgradesPart(Base) {
           competence: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: true }),
             value: competenceField({ initial: 1 }),
-          }),
+          }, { info: "core:competence" }),
           score: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: false }),
             value: new fields.NumberField({ initial: 0, max: 5, min: -3, nullable: false }),
-          }),
+          }, { info: "core:attributes" }),
         }),
       });
     }

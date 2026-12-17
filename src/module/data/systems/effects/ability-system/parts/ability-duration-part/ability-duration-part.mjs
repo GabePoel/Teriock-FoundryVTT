@@ -22,7 +22,9 @@ export default function AbilityDurationPart(Base) {
   {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), { duration: new UnitField(AbilityDurationUnitModel) });
+      return Object.assign(super.defineSchema(), {
+        duration: new UnitField(AbilityDurationUnitModel, { info: "core:duration" }),
+      });
     }
 
     /** @inheritDoc */

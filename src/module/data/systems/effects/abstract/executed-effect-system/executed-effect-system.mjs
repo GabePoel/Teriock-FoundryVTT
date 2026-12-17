@@ -13,10 +13,10 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      critical: new fields.BooleanField(),
+      critical: new fields.BooleanField({ info: "core:standard-and-critical-damage" }),
       executor: new fields.DocumentUUIDField({ nullable: true, type: "Actor" }),
-      heightened: new fields.NumberField(),
-      sustained: new fields.BooleanField(),
+      heightened: new fields.NumberField({ info: "core:heightening" }),
+      sustained: new fields.BooleanField({ info: "core:sustained" }),
     });
   }
 

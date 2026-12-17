@@ -140,6 +140,7 @@ table {
   font-size: var(--font-size-12);
   min-height: fit-content;
   min-width: fit-content;
+  pointer-events: auto;
   position: absolute;
   right: 0.25em;
   top: 0.25em;
@@ -165,6 +166,24 @@ table {
 .teriock-block-display:has(> .teriock-info-icon),
 .actor-stats:has(> .teriock-info-icon) {
   position: relative;
+}
+
+.standard-form fieldset:disabled .form-group:hover {
+  > label {
+    color: var(--color-form-label);
+  }
+
+  .hint {
+    color: var(--color-form-hint);
+  }
+}
+
+.form-group > label > .teriock-info-icon {
+  align-items: center;
+  display: inline-flex;
+  margin-left: 0.25em;
+  position: static;
+  vertical-align: middle;
 }
 
 .tsubtle:has(> .teriock-info-icon),

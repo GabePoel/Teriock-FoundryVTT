@@ -31,6 +31,7 @@ export default function SpeciesPanelPart(Base) {
         },
         {
           icon: TERIOCK.DISPLAY.icons.manifest.species.size,
+          info: "core:size",
           label: _loc("TERIOCK.SYSTEMS.Species.FIELDS.size.enabled.label"),
           wrappers: this.size.enabled
             ? [

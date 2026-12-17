@@ -54,6 +54,7 @@ export default class RankSystem
       archetype: archetypeField({ blank: false, initial: "everyman", required: true }),
       class: classField({ blank: false, initial: "journeyman", required: true }),
       maxAv: new fields.ExtendedNumberField({
+        info: "core:armor-class",
         initial: TERIOCK.CONFIG.class.defaults.maxAv,
         integer: true,
         min: 0,
@@ -181,10 +182,12 @@ export default class RankSystem
     const classes = Object.entries(TERIOCK.CONFIG.class.classes).filter(([, c]) =>
       c.archetype === this._source.archetype
     );
-    return [...super._displayInputs.map(f => f === "system.kind" ? kind : f), "system.archetype", {
-      choices: Object.fromEntries(classes),
-      path: "system.class",
-    }, "system.number"];
+    return [
+      ...super._displayInputs.map(f => f === "system.kind" ? kind : f),
+      { info: `archetype:${this.archetype}`, path: "system.archetype" },
+      { choices: Object.fromEntries(classes), info: `class:${this.class}`, path: "system.class" },
+      "system.number",
+    ];
   }
 
   /** @inheritDoc */

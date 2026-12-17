@@ -6,6 +6,7 @@ import {
   FieldsSheetMixin,
   ImageEditingSheetMixin,
   LockingSheetMixin,
+  SystemSettingsButtonSheetMixin,
   WidgetsSheetMixin,
 } from "../mixins/_module.mjs";
 
@@ -20,6 +21,7 @@ const { JournalEntryPageProseMirrorSheet } = foundry.applications.sheets.journal
  * @extends {JournalEntryPageProseMirrorSheet}
  * @mixes BaseDocumentSheet
  * @mixes DisplaySheet
+ * @mixes SystemSettingsButtonSheet
  * @mixes DragDropSheet
  * @mixes FieldsSheet
  * @mixes ImageEditingSheet
@@ -32,6 +34,7 @@ export default class BasePageSheet
     JournalEntryPageProseMirrorSheet,
     BaseDocumentSheetMixin,
     DisplaySheetMixin,
+    SystemSettingsButtonSheetMixin,
     DragDropSheetMixin,
     FieldsSheetMixin,
     ImageEditingSheetMixin,

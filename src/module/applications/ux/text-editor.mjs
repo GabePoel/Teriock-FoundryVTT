@@ -105,12 +105,13 @@ export default class TeriockTextEditor extends TextEditor {
       html.innerHTML = content;
       // Add localized titles to the sections.
       for (const section of html.querySelectorAll("section[data-section]:not(:has(> .teriock-section-title))")) {
-        const key = section.dataset.section;
-        if (!(key in TERIOCK.CONFIG.section)) { continue; }
+        const entry = TERIOCK.CONFIG.section[section.dataset.section];
+        if (!entry) { continue; }
         const title = document.createElement("div");
         title.className = "teriock-section-title";
-        title.textContent = section.dataset.title || TERIOCK.CONFIG.section[key].label;
+        title.textContent = section.dataset.title || entry.label;
         section.prepend(title);
+        if (entry.derived) { section.classList.add("derived"); }
       }
       content = html.innerHTML;
     }

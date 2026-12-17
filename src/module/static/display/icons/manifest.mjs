@@ -106,7 +106,7 @@ export default {
     creature: "ms-owl",
     curse: "ms-skull-list",
     domain: "ms-temple-hindu",
-    effect: "ms-microbiology",
+    effect: "fa-person-rays",
     element: "ms-token",
     environment: "ms-thunderstorm",
     equipment: "ms-package-2",

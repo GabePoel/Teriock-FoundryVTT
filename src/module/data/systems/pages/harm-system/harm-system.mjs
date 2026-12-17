@@ -53,7 +53,9 @@ export default class HarmSystem
 
   /** @inheritDoc */
   static defineSchema() {
-    return Object.assign(super.defineSchema(), { duration: new UnitField(ExecutedDurationUnitModel) });
+    return Object.assign(super.defineSchema(), {
+      duration: new UnitField(ExecutedDurationUnitModel, { info: "core:duration" }),
+    });
   }
 
   /** @inheritDoc */
@@ -70,6 +72,7 @@ export default class HarmSystem
   get _panelBars() {
     return [{
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
+      info: "core:duration",
       label: _loc("TERIOCK.SYSTEMS.Harm.FIELDS.duration.label"),
       wrappers: [this.duration.tag],
     }, ...this._metaphysicsBars];

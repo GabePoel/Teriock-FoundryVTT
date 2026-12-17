@@ -42,7 +42,7 @@ export default function EquipmentStoragePart(Base) {
             }),
           }),
         }),
-        weight: new UnitField(EquipmentWeightUnitModel),
+        weight: new UnitField(EquipmentWeightUnitModel, { info: "core:weight" }),
       };
     }
 

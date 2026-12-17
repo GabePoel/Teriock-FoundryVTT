@@ -20,10 +20,12 @@ export default function MetaphysicsSystemMixin(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         ...metaphysicsSchema(),
-        illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
-        insanityLevel: levelField(TERIOCK.CONFIG.metaphysics.insanityLevels),
-        transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
-        visionLevel: levelField(TERIOCK.CONFIG.metaphysics.visionLevels),
+        illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels, { info: "keyword:illusionary" }),
+        insanityLevel: levelField(TERIOCK.CONFIG.metaphysics.insanityLevels, { info: "keyword:insanity" }),
+        transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels, {
+          info: "keyword:transformed",
+        }),
+        visionLevel: levelField(TERIOCK.CONFIG.metaphysics.visionLevels, { info: "keyword:visions" }),
       });
     }
 

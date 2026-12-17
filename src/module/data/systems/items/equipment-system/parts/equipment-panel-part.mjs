@@ -50,14 +50,8 @@ export default function EquipmentPanelPart(Base) {
           label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.load"),
           wrappers: [this.weight.tag, _loc("TERIOCK.SYSTEMS.Equipment.PANELS.minStr", { value: this.minStr })],
         },
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.stat.gp,
-          label: _loc("TERIOCK.SYSTEMS.Attunable.PANELS.value"),
-          wrappers: [
-            ...this._attunableWrappers,
-            !this.hasSecrets && this.price.unitType === "finite" ? this.price.tag : "",
-          ],
-        },
+        this._attunableBar,
+        { ...this._priceBar, wrappers: [!this.hasSecrets && this.price.unitType === "finite" && this.price.tag] },
         {
           icon: TERIOCK.DISPLAY.icons.manifest.equipment.identify,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label"),

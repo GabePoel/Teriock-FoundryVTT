@@ -1,4 +1,4 @@
-import { createElement, makeIconClass, mixClasses } from "../../../utils/_module.mjs";
+import { makeIconClass, mixClasses } from "../../../utils/_module.mjs";
 import BaseApplicationMixin from "./base-application-mixin.mjs";
 
 /**
@@ -39,23 +39,9 @@ export default function BaseDocumentSheetMixin(Base) {
     /** @inheritDoc */
     async _onRender(context, options) {
       await super._onRender(context, options);
-      const icon = this.options.teriock?.autoIcon && this.window.header && this.document.typeIcon;
+      if (!this.options.teriock?.autoIcon || !this.window.header) { return; }
+      const icon = this.document.typeIcon;
       if (icon) { this.window.icon.className = makeIconClass(icon, "title"); }
-      const license = this.element.querySelector("[name='system.reference.license']");
-      if (!license || license.querySelector("button")) { return; }
-      const getUrl = () => TERIOCK.CONFIG.reference.licenses[license.value]?.url;
-      const button = createElement("button", {
-        ariaLabel: _loc("TERIOCK.SYSTEMS.Reference.MENU.viewLicense"),
-        className: `icon ${makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.license, "button")}`,
-        dataset: { tooltip: "TERIOCK.SYSTEMS.Reference.MENU.viewLicense" },
-        type: "button",
-      });
-      button.addEventListener("click", () => window.open(getUrl(), "_blank"));
-      license.addEventListener("change", () => {
-        button.hidden = !getUrl();
-      });
-      button.hidden = !getUrl();
-      license.querySelector(".input-group").append(button);
     }
 
     /** @inheritDoc */

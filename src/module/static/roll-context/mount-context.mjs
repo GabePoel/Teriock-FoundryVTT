@@ -11,7 +11,7 @@ const mountContext = {
   attuned: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned",
   "mount.type": "TERIOCK.SYSTEMS.Mount.FIELDS.mountType.label",
   mounted: "TERIOCK.SYSTEMS.Mount.FIELDS.mounted.label",
-  price: "TERIOCK.SYSTEMS.Equipment.FIELDS.price.label",
+  price: "TERIOCK.SYSTEMS.Price.FIELDS.price.label",
   tier: "TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label",
 
   ...stattedContext,

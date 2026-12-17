@@ -31,13 +31,13 @@ export default function ConsumableSystemMixin(Base) {
         consumption: new fields.SchemaField({
           amount: new fields.NumberField({ initial: 1, integer: true, nullable: false, placeholder: "1" }),
           enabled: new fields.BooleanField({ initial: this.metadata.initialConsumable }),
-        }),
+        }, { info: "core:consumables" }),
         quantity: new fields.SchemaField({
           max: new fields.ExtendedNumberField({ min: 0, persisted: false, required: true }),
           maxFormula: new FormulaField({ deterministic: true, placeholder: _loc("COMMON.None") }),
           min: new fields.NumberField({ initial: 0, integer: true, persisted: false }),
           value: new fields.NumberField({ initial: 1, integer: true, nullable: false, placeholder: "1" }),
-        }),
+        }, { info: "core:consumables" }),
         settings: new fields.EmbeddedDataField(documentSettingsModels.consumable),
       });
     }

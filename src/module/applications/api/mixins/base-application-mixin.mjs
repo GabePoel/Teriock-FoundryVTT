@@ -1,3 +1,5 @@
+import uiHelpers from "../../../setup/handlebars/ui-helpers.mjs";
+
 /**
  * @import { ApplicationConfiguration, ApplicationHeaderControlsEntry, ApplicationRenderOptions } from "@client/applications/_types.mjs";
  * @import { ApplicationV2, DocumentSheetV2 } from "@client/applications/api/_module.mjs";
@@ -306,6 +308,12 @@ export default function BaseApplicationMixin(Base) {
       this.element.querySelectorAll("[data-disable]").forEach(el => {
         el.disabled = el.dataset.disable === "true";
         if (["IMG", "VIDEO"].includes(el.tagName)) { el.classList.toggle("disabled", el.disabled); }
+      });
+      this.element.querySelectorAll(".form-group [data-info]").forEach(el => {
+        el.closest(".form-group").querySelector(":scope > label:not(:has(.teriock-info-icon))")?.insertAdjacentHTML(
+          "beforeend",
+          uiHelpers.infoIcon(el.dataset.info).toString(),
+        );
       });
       this.#applyVerticalTabsDirection();
       this._syncSpinnerAnimations();

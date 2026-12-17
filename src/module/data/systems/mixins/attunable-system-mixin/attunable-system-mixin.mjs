@@ -35,7 +35,7 @@ export default function AttunableSystemMixin(Base) {
         tier: new fields.SchemaField({
           raw: new FormulaField({ deterministic: true, initial: "", placeholder: "0" }),
           value: new fields.NumberField({ integer: true, min: 0, persisted: false, placeholder: "0" }),
-        }),
+        }, { info: "core:presence" }),
       });
     }
 
@@ -46,6 +46,7 @@ export default function AttunableSystemMixin(Base) {
     get _attunableBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
+        info: "core:presence",
         label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),
         wrappers: this._attunableWrappers,
       };
@@ -86,7 +87,7 @@ export default function AttunableSystemMixin(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsAttunable() {
-      return ["system.tier.raw", "system.needsAttunement"].map(path => ({ fieldset: "value", path }));
+      return ["system.tier.raw", "system.needsAttunement"].map(path => ({ fieldset: "attunement", path }));
     }
 
     /** @inheritDoc */

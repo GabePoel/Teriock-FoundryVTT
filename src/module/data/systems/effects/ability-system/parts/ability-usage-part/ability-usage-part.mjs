@@ -32,6 +32,7 @@ export default function AbilityUsagePart(Base) {
         delivery: new fields.StringField({
           blank: false,
           choices: TERIOCK.CONFIG.ability.delivery,
+          info: "core:deliveries",
           initial: "weapon",
           nullable: false,
           required: true,
@@ -39,39 +40,44 @@ export default function AbilityUsagePart(Base) {
         executionTime: new fields.SchemaField({
           base: new fields.StringField({ blank: false, initial: "a1", required: true }),
           slow: new UnitField(SlowExecutionTimeUnitModel),
-        }),
+        }, { info: "core:maneuvers" }),
         expansion: new fields.SchemaField({
           cap: rollableFormulaField(),
           featSaveAttribute: new fields.StringField({
             blank: false,
             choices: TERIOCK.CONFIG.attribute,
+            info: "interaction:feat",
             initial: "mov",
             required: true,
           }),
           range: new UnitField(RangeUnitModel),
           type: new fields.StringField({ initial: null, nullable: true }),
-        }),
+        }, { info: "core:expansions" }),
         featSaveAttribute: new fields.StringField({
           blank: false,
           choices: TERIOCK.CONFIG.attribute,
+          info: "interaction:feat",
           initial: "mov",
           required: true,
         }),
         interaction: new fields.StringField({
           blank: false,
           choices: TERIOCK.CONFIG.ability.interaction,
+          info: "core:interactions",
           initial: "attack",
           required: true,
         }),
         maneuver: new fields.StringField({
           blank: false,
           choices: TERIOCK.CONFIG.ability.maneuver,
+          info: "core:maneuvers",
           initial: "active",
           nullable: false,
           required: true,
         }),
-        range: new UnitField(RangeUnitModel),
+        range: new UnitField(RangeUnitModel, { info: "core:ability-range" }),
         targets: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.ability.targets }), {
+          info: "core:targets",
           initial: () => ["creature"],
         }),
       });

@@ -7,6 +7,7 @@ import ImageEditingSheetMixin from "./image-editing-sheet-mixin.mjs";
 import LockingSheetMixin from "./locking-sheet-mixin.mjs";
 import PreviewSheetMixin from "./preview-sheet-mixin.mjs";
 import SourceRefreshButtonSheetMixin from "./source-refresh-button-sheet-mixin.mjs";
+import SystemSettingsButtonSheetMixin from "./system-settings-button-sheet-mixin.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
@@ -26,12 +27,14 @@ export default function CommonSheetMixin(Base) {
    * @mixes LockingSheet
    * @mixes PreviewSheet
    * @mixes SourceRefreshButtonSheet
+   * @mixes SystemSettingsButtonSheet
    * @mixin
    * @property {TeriockActiveEffect|TeriockActor|TeriockItem} document
    */
   class CommonSheet
     extends mixClasses(
       Base,
+      SystemSettingsButtonSheetMixin,
       DragDropSheetMixin,
       DocumentCreationSheetMixin,
       FieldsSheetMixin,

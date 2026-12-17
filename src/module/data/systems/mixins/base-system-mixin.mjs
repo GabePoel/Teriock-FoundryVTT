@@ -128,45 +128,7 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputs() {
-      return this._displayInputsSettings;
-    }
-
-    /**
-     * Inputs for the document's slug, sources, behavior, and paths.
-     * @returns {Teriock.Display.DisplayField[]}
-     */
-    get _displayInputsSettings() {
-      const doc = this.parent;
-      const slug = doc.constructor.getIdentifierSlug({ name: doc.name });
-      const none = _loc("TERIOCK.COMMON.None");
-      const sources = doc._stats?.compendiumSource === undefined || doc.isSecret
-        ? []
-        : [
-          { hint: "", path: "_stats.compendiumSource" },
-          { hint: "", path: "_stats.duplicateSource" },
-          ...this.metadata.tags.reference
-            ? [{ hint: "", path: "system.reference.wiki", placeholder: none }, {
-              hint: "",
-              path: "system.reference.url",
-              placeholder: none,
-            }, {
-              hint: "",
-              path: "system.reference.license",
-              placeholder: _loc("TERIOCK.SYSTEMS.Reference.FIELDS.reference.license.placeholder"),
-            }]
-            : [],
-        ];
-      return [
-        ...doc.isSecret ? [] : [{ generate: slug, path: "system.slug", placeholder: slug }],
-        ...sources.map(f => ({ ...f, group: "sources" })),
-        ...[
-          ...Object.values(this.settings?.schema.fields ?? {}).map(f => ({ fieldset: "behavior", path: f.fieldPath })),
-          ...Object.values(TERIOCK.CONFIG.path).filter(c => doc.getFieldForProperty(c.fieldPath)).map(c => ({
-            fieldset: "paths",
-            path: c.fieldPath,
-          })),
-        ].map(f => ({ ...f, group: "settings" })),
-      ];
+      return [];
     }
 
     /**

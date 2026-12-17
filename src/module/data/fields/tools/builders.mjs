@@ -454,10 +454,10 @@ export function suggestionSlugSetField(category, options = {}) {
 export function metaphysicsSchema() {
   const label = key => _sloc(`TERIOCK.SYSTEMS.Metaphysics.FIELDS.${key}.label`);
   return {
-    domains: suggestionSlugSetField("domain", { label: label("domains") }),
-    effectTypes: suggestionSlugSetField("effect", { label: label("effectTypes") }),
-    elements: suggestionSlugSetField("element", { label: label("elements") }),
-    powerSources: suggestionSlugSetField("source", { label: label("powerSources") }),
+    domains: suggestionSlugSetField("domain", { info: "core:domains", label: label("domains") }),
+    effectTypes: suggestionSlugSetField("effect", { info: "core:effect-types", label: label("effectTypes") }),
+    elements: suggestionSlugSetField("element", { info: "core:elements", label: label("elements") }),
+    powerSources: suggestionSlugSetField("source", { info: "core:power-sources", label: label("powerSources") }),
   };
 }
 
@@ -468,6 +468,7 @@ export function metaphysicsSchema() {
  */
 export function factionsField(options = {}) {
   return new ExtendedSetField(new SlugField({ types: ["faction"] }), {
+    info: "core:factions",
     label: "TERIOCK.SCHEMA.Factions.label",
     ...options,
   });
@@ -480,8 +481,8 @@ export function factionsField(options = {}) {
 export function taxonomySchema() {
   const label = key => _sloc(`TERIOCK.SYSTEMS.Taxonomy.FIELDS.${key}.label`);
   return {
-    families: suggestionSlugSetField("family", { label: label("families") }),
-    traits: suggestionSlugSetField("trait", { label: label("traits") }),
+    families: suggestionSlugSetField("family", { info: "core:families", label: label("families") }),
+    traits: suggestionSlugSetField("trait", { info: "core:traits", label: label("traits") }),
   };
 }
 

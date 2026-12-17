@@ -49,8 +49,8 @@ export default class FluencySystem
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      field: fieldField({ required: true }),
-      tradecraft: tradecraftField({ required: true }),
+      field: fieldField({ info: "core:tradecrafts", required: true }),
+      tradecraft: tradecraftField({ info: "core:tradecrafts", required: true }),
     });
   }
 

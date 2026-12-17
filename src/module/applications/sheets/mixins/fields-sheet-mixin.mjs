@@ -91,10 +91,12 @@ export default function FieldsSheetMixin(Base) {
       return fields.map(field => {
         const f = typeof field === "string" ? { path: field } : field;
         const schema = this.document?.getFieldForProperty(f.path);
+        let info = f.info;
+        for (let s = schema; s && !info; s = s.parent) { info = s.options?.info; }
         return {
           ...f,
           choices: f.choices || schema?.choices,
-          dataset: { action: "openFieldUpdater", ...f.dataset },
+          dataset: { action: "openFieldUpdater", ...(info && { info }), ...f.dataset },
           label: f.label || _loc(schema?.label),
           model: this.document.system,
           schema,

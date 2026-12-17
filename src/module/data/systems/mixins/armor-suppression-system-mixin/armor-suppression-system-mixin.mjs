@@ -22,7 +22,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        maxAv: new fields.ExtendedNumberField({ integer: true, min: 0, required: true }),
+        maxAv: new fields.ExtendedNumberField({ info: "core:armor-class", integer: true, min: 0, required: true }),
       });
     }
 
@@ -44,6 +44,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
     get _maxAvBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.armament.av,
+        info: "core:armor-class",
         label: _loc("TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label"),
         wrappers: [
           this.maxAv === 0

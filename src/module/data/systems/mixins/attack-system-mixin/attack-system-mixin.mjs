@@ -19,10 +19,16 @@ export default function AttackSystemMixin(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        attackPenalty: new FormulaField({ blank: false, deterministic: false, initial: "-3", placeholder: "-3" }),
+        attackPenalty: new FormulaField({
+          blank: false,
+          deterministic: false,
+          info: "core:multiple-attacks",
+          initial: "-3",
+          placeholder: "-3",
+        }),
         hitBonus: new FormulaField({ deterministic: false, placeholder: _loc("COMMON.None") }),
         piercing: new fields.EmbeddedDataField(PiercingModel),
-        warded: new fields.BooleanField(),
+        warded: new fields.BooleanField({ info: "keyword:warded" }),
       });
     }
 
@@ -36,11 +42,11 @@ export default function AttackSystemMixin(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsAttack() {
-      return ["system.hitBonus", "system.attackPenalty", "system.piercing.raw", "system.warded"].map(path => ({
-        fieldset: "attack",
-        group: "combat",
-        path,
-      }));
+      const piercing = TERIOCK.CONFIG.piercing.levels[Math.max(this._source.piercing.raw, 1)];
+      return [{ path: "system.hitBonus" }, { path: "system.attackPenalty" }, {
+        info: piercing.identifier,
+        path: "system.piercing.raw",
+      }, { path: "system.warded" }].map(f => ({ fieldset: "attack", group: "combat", ...f }));
     }
 
     /** @inheritDoc */

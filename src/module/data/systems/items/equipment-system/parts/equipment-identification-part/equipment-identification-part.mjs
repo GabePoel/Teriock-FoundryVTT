@@ -58,16 +58,7 @@ export default function EquipmentIdentificationPart(Base) {
 
     /** @inheritDoc */
     get _displayInputs() {
-      if (!game.user.isGM) {
-        return super._displayInputs.filter(f => this.identification.read || f !== "system.kind");
-      }
-      return [
-        ...super._displayInputs,
-        ...["identified", "read", "name"].map(k => ({
-          fieldset: "identification",
-          path: `system.identification.${k}`,
-        })),
-      ];
+      return super._displayInputs.filter(f => game.user.isGM || this.identification.read || f !== "system.kind");
     }
 
     /** @inheritDoc */

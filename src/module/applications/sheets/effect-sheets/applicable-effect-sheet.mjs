@@ -7,6 +7,7 @@ import {
   FieldsSheetMixin,
   LockingSheetMixin,
   PreviewSheetMixin,
+  SystemSettingsButtonSheetMixin,
   WidgetsSheetMixin,
 } from "../mixins/_module.mjs";
 
@@ -23,6 +24,7 @@ const { ActiveEffectConfig } = foundry.applications.sheets;
  * @extends {ActiveEffectConfig}
  * @mixes BaseDocumentSheet
  * @mixes DisplaySheet
+ * @mixes SystemSettingsButtonSheet
  * @mixes DocumentCreationSheet
  * @mixes DragDropSheet
  * @mixes FieldsSheet
@@ -36,6 +38,7 @@ export default class ApplicableEffectSheet
     ActiveEffectConfig,
     BaseDocumentSheetMixin,
     DisplaySheetMixin,
+    SystemSettingsButtonSheetMixin,
     DocumentCreationSheetMixin,
     DragDropSheetMixin,
     FieldsSheetMixin,

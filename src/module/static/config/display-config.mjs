@@ -22,7 +22,8 @@ export default {
     ammunition: { label: "TERIOCK.SHEETS.Common.FIELDSETS.ammunition" },
     carrying: { label: "TERIOCK.SHEETS.Common.FIELDSETS.carrying", sort: true },
     storage: { label: "TERIOCK.SHEETS.Common.FIELDSETS.storage" },
-    value: { label: "TERIOCK.SHEETS.Common.FIELDSETS.value", sort: true },
+    value: { label: "TERIOCK.SHEETS.Common.FIELDSETS.value" },
+    attunement: { label: "TERIOCK.SHEETS.Common.FIELDSETS.attunement", sort: true },
     statDice: { label: "TERIOCK.SHEETS.Common.FIELDSETS.statDice" },
     restrictions: { label: "TERIOCK.SHEETS.Common.FIELDSETS.restrictions" },
     lifespan: { label: "TERIOCK.SHEETS.Common.FIELDSETS.lifespan" },
@@ -40,10 +41,7 @@ export default {
     execution: { label: "TERIOCK.SHEETS.Common.FIELDSETS.execution", sort: true },
     hack: { label: "TERIOCK.SHEETS.Common.FIELDSETS.hack", sort: true },
     equipment: { label: "TERIOCK.SHEETS.Common.FIELDSETS.equipment" },
-    identification: { label: "TERIOCK.SHEETS.Common.FIELDSETS.identification" },
     status: { label: "TERIOCK.SHEETS.Common.FIELDSETS.status", sort: true },
-    behavior: { label: "TERIOCK.SHEETS.DocumentSettings.TABS.behavior" },
-    paths: { label: "TERIOCK.SHEETS.DocumentSettings.TABS.paths" },
   },
   // no sort
   groups: {
@@ -58,8 +56,6 @@ export default {
     effect: { icon: manifest.document.effect, label: "TERIOCK.SHEETS.Common.GROUPS.effect" },
     tags: { icon: manifest.ui.tags, label: "TERIOCK.SHEETS.Common.GROUPS.tags" },
     morph: { icon: manifest.effect.morph, label: "TERIOCK.SHEETS.Common.GROUPS.morph" },
-    settings: { icon: manifest.settings.documentBehavior, label: "TERIOCK.SHEETS.Common.GROUPS.settings" },
-    sources: { icon: manifest.ui.compendium, label: "TERIOCK.SHEETS.DocumentSettings.TABS.sources" },
   },
   // no sort
   sizes: {

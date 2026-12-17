@@ -75,6 +75,7 @@ export default class ApplicableEffectSystem
   get _durationBar() {
     return {
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
+      info: "core:duration",
       label: _loc("TERIOCK.SYSTEMS.Applicable.PANELS.duration"),
       wrappers: [this.parent.remainingString],
     };

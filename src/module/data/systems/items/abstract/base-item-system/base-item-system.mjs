@@ -39,7 +39,7 @@ export default class BaseItemSystem
       _dep: nullIdField(),
       description: new fields.HTMLField({ secret: true, textSearch: true }),
       disabled: new fields.BooleanField(),
-      rotators: new fields.BooleanField({ initial: true }),
+      rotators: new fields.BooleanField({ info: "ability:rotators", initial: true }),
     });
   }
 
