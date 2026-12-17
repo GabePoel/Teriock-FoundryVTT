@@ -232,6 +232,7 @@ declare global {
       labelData?: Record<string, string>;
       path?: string;
       types: Record<string, ((system: AbilitySystem) => boolean) | boolean>;
+      title?: (system?: AbilitySystem) => string;
     };
 
     export type PseudoDocumentEntry<TPseudo> = {

@@ -13,6 +13,7 @@ declare global {
       label?: string;
       path: string;
       placeholder?: string;
+      sheetOnly?: boolean;
       value?: unknown;
     };
 

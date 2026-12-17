@@ -109,7 +109,9 @@ export default function DisplaySheetMixin(Base) {
 
     /** @inheritDoc */
     async _prepareContext(options = {}) {
+      const panel = await this.document.toPanel();
       return Object.assign(await super._prepareContext(options), {
+        bars: (await panel.prepareContext({ associations: false, blocks: false })).bars,
         displayFields: await this._prepareTextFields(),
         displayTips: this.document.system.getVisibleTips("sheets"),
       });
@@ -119,10 +121,6 @@ export default function DisplaySheetMixin(Base) {
     async _preparePartContext(partId, context, options) {
       context = await super._preparePartContext(partId, context, options);
       context.tab = context.tabs?.[partId];
-      if (partId === "overview") {
-        const panel = await this.document.toPanel();
-        context.bars = (await panel.prepareContext({ associations: false, blocks: false })).bars;
-      }
       if (partId === "details") { context.detailsSections = this.#prepareDetailsSections(); }
       return context;
     }

@@ -162,7 +162,7 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.Panels.PanelBlock[]}
      */
     get _panelBlocks() {
-      return this._displayFields.map(f => {
+      return this._displayFields.filter(f => !f.sheetOnly).map(f => {
         const schema = this.parent.getFieldForProperty(f.path);
         const value = foundry.utils.getProperty(this.parent, f.path)
           || foundry.utils.getProperty(this.parent._source, f.path);

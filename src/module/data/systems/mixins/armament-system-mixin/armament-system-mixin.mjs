@@ -195,7 +195,6 @@ export default function ArmamentSystemMixin(Base) {
     get _rangeBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.ability.range,
-        info: "core:armament-range",
         label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.range.label"),
         wrappers: [this.meleeTag, this.rangedTag],
       };

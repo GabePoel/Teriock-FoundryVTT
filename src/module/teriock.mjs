@@ -417,6 +417,7 @@ Hooks.once("i18nInit", () => {
     }
   }
   helpers.localization.performPreLocalization(TERIOCK);
+  applications.ux.inserts.addSectionHeadings();
   game.tooltip.initializeLoadingTooltip();
 });
 

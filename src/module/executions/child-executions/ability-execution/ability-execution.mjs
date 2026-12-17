@@ -1,4 +1,5 @@
 import { CostPayer } from "../../../applications/dialogs/_module.mjs";
+import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
 import { FormulaField } from "../../../data/fields/_module.mjs";
 import { BaseRoll } from "../../../dice/rolls/_module.mjs";
 import { formatDynamicSelectOptions, mixClasses, objectMap, omit, prefixObject } from "../../../utils/_module.mjs";
@@ -288,6 +289,23 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
     const roll = new BaseRoll(this.formula, this.getRollData(), { flavor: this.flavor, styles });
     for (const rollIds of this.targets.values()) { rollIds.add(roll.id); }
     this.rolls.push(roll);
+  }
+
+  /** @inheritDoc */
+  async _buildSourcePanel() {
+    const panel = await super._buildSourcePanel();
+    if (!panel) { return panel; }
+    const sections = {
+      fluent: this.competence.fluent,
+      heightened: this.heightened,
+      proficient: this.competence.proficient,
+    };
+    for (const block of panel.blocks) {
+      for (const [key, active] of Object.entries(sections)) {
+        block.text = TeriockTextEditor.fadeSection(block.text, key, !active);
+      }
+    }
+    return panel;
   }
 
   /** @inheritDoc */

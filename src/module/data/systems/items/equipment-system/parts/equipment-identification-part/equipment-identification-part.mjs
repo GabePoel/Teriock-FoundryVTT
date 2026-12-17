@@ -52,7 +52,9 @@ export default function EquipmentIdentificationPart(Base) {
     /** @inheritDoc */
     get _displayFields() {
       const fields = super._displayFields;
-      if (game.user.isGM) { fields.push({ path: "system.identification.description" }); }
+      if (game.user.isGM) {
+        fields.push({ path: "system.identification.description", sheetOnly: this.identification.identified });
+      }
       return fields;
     }
 
@@ -118,6 +120,19 @@ export default function EquipmentIdentificationPart(Base) {
      */
     get isTierSecret() {
       return this.parent.isSecret && !this.isAttuned;
+    }
+
+    /** @inheritDoc */
+    appendToDescription(key, text, title) {
+      super.appendToDescription(key, text, title);
+      if (!this.identification.identified) {
+        this.identification.description = TeriockTextEditor.addSection(
+          this.identification.description,
+          key,
+          text,
+          title,
+        );
+      }
     }
 
     /** @inheritDoc */
@@ -220,6 +235,7 @@ export default function EquipmentIdentificationPart(Base) {
     prepareBaseData() {
       if (!this.identification.read) { this.kind = "unknown"; }
       super.prepareBaseData();
+      this.identification.description = this._source.identification.description;
     }
 
     /**

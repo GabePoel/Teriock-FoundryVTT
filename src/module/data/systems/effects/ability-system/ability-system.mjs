@@ -260,6 +260,14 @@ export default class AbilitySystem
   }
 
   /** @inheritDoc */
+  prepareDescriptionData() {
+    super.prepareDescriptionData();
+    for (const key of ["proficient", "fluent"]) {
+      this.parent.description = TeriockTextEditor.fadeSection(this.parent.description, key, !this.competence[key]);
+    }
+  }
+
+  /** @inheritDoc */
   toRefreshObject(document, options = {}) {
     const obj = super.toRefreshObject(document, options);
     if (!["flaw", "normal", "special"].includes(this.kind)) { foundry.utils.deleteProperty(obj, "system.kind"); }

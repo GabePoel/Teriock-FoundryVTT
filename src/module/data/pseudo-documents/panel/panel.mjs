@@ -64,7 +64,6 @@ export default class Panel extends BasePseudoDocument {
       bars: new fields.ArrayField(
         new fields.SchemaField({
           icon: new fields.StringField({ initial: "", required: false }),
-          info: new fields.StringField({ blank: true, nullable: true, required: false }),
           label: new fields.StringField({ blank: true, nullable: true, required: false }),
           wrappers: new fields.ArrayField(new fields.StringField({ blank: true, nullable: true }), {
             required: false,
@@ -158,7 +157,7 @@ export default class Panel extends BasePseudoDocument {
     for (const bar of context.bars) {
       const wrappers = (bar?.wrappers || []).filter(Boolean);
       if (!wrappers.length) { continue; }
-      bars.push({ icon: bar?.icon, info: bar?.info, label: bar?.label, wrappers });
+      bars.push({ icon: bar?.icon, label: bar?.label, wrappers });
     }
     await Promise.all(
       context.associations.flatMap(association =>

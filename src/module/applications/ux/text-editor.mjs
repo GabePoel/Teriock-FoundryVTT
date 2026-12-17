@@ -66,7 +66,7 @@ export default class TeriockTextEditor extends TextEditor {
       if (!p.children.length && !p.textContent.trim()) { p.remove(); }
     }
     const merged = {};
-    // Bring all sections to the top.
+    // Move all sections to the top level.
     for (const section of div.querySelectorAll("section[data-section]")) {
       const key = section.dataset.section;
       // Merge sections.
@@ -109,13 +109,26 @@ export default class TeriockTextEditor extends TextEditor {
         if (!entry) { continue; }
         const title = document.createElement("div");
         title.className = "teriock-section-title";
-        title.textContent = section.dataset.title || entry.label;
+        title.textContent = section.dataset.title || entry.title?.(options.relativeTo?.system) || entry.label;
         section.prepend(title);
         if (entry.derived) { section.classList.add("derived"); }
       }
       content = html.innerHTML;
     }
     return super.enrichHTML(content, options);
+  }
+
+  /**
+   * Set whether a section in some HTML is faded.
+   * @param {string} html
+   * @param {string} key
+   * @param {boolean} faded
+   * @returns {string}
+   */
+  static fadeSection(html, key, faded) {
+    const attribute = `data-section="${key}"`;
+    const fadedAttribute = `${attribute} data-faded="true"`;
+    return (html ?? "").replaceAll(fadedAttribute, attribute).replaceAll(attribute, faded ? fadedAttribute : attribute);
   }
 
   /**

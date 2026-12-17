@@ -29,6 +29,34 @@ export default function AbilityEquipmentPart(Base) {
       });
     }
 
+    /**
+     * On use icon (when ability is granted by equipment and can be toggled to activate only on use).
+     * @returns {Teriock.Embeds.EmbedIcon}
+     */
+    get grantUseIcon() {
+      return {
+        action: "toggleGrantUseDoc",
+        icon: this.grantUse
+          ? TERIOCK.DISPLAY.icons.manifest.ability.onUse
+          : TERIOCK.DISPLAY.icons.manifest.ability.notOnUse,
+        tooltip: this.grantUse
+          ? _loc("TERIOCK.SYSTEMS.Ability.USAGE.onlyOnUse")
+          : _loc("TERIOCK.SYSTEMS.Ability.USAGE.alwaysActive"),
+        visible: this.parent.isEditable && this.isArmamentChild,
+        onClick: async (_ev, doc) => {
+          if (doc === this.parent.parent) { await this.parent.update({ "system.grantUse": !this._source.grantUse }); }
+        },
+      };
+    }
+
+    /**
+     * Whether this is on an armament.
+     * @returns {boolean}
+     */
+    get isArmamentChild() {
+      return Boolean(this.parent.parent?.metadata.tags.armament);
+    }
+
     /** @inheritDoc */
     get isReference() {
       return this.grantUse || super.isReference;

@@ -24,6 +24,8 @@ function moveInsertsMenus(_menu, menus) {
   entries.splice(index, custom.children.length ? 0 : 1, ...moved);
 }
 
+export { addSectionHeadings } from "./section-inserts.mjs";
+
 /**
  * Register custom inserts.
  */

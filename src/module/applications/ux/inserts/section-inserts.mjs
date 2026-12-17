@@ -16,7 +16,7 @@ const sectionInserts = {
       if (entry.derived) { continue; }
       const insert = {
         action: `teriock.section-${key}`,
-        html: `<section class="teriock-section" data-section="${key}" data-label="${entry.label}">`
+        html: `<section class="teriock-section" data-section="${key}">`
           + `<selection><p>Add text here.</p></selection></section>`,
         title: entry.label,
       };
@@ -39,6 +39,17 @@ const sectionInserts = {
 };
 
 export default sectionInserts;
+
+/**
+ * Add a stylesheet with the headings that sections show while being edited.
+ */
+export function addSectionHeadings() {
+  const style = document.createElement("style");
+  style.textContent = Object.entries(TERIOCK.CONFIG.section).map(([key, { label }]) =>
+    `.ProseMirror section[data-section="${key}"]::before { content: "${CSS.escape(label)}"; }`
+  ).join("\n");
+  document.head.append(style);
+}
 
 /**
  * Add a button that cleans up the sections of the document being edited.

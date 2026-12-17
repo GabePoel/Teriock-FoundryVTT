@@ -46,7 +46,6 @@ export default function AttunableSystemMixin(Base) {
     get _attunableBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-        info: "core:presence",
         label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),
         wrappers: this._attunableWrappers,
       };

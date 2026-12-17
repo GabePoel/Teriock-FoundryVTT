@@ -117,7 +117,6 @@ export default class AttunementSystem extends CleanedEffectSystem {
     const parts = await super.getPanelParts();
     parts.bars = this._withKindBar([{
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-      info: "core:presence",
       label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),
       wrappers: [_loc("TERIOCK.SYSTEMS.Attunable.PANELS.tier", { value: this.tier || 0 })],
     }]);

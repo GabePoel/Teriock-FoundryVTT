@@ -39,6 +39,10 @@ const sectionConfig = {
     label: "TERIOCK.SECTIONS.elderSorcery",
     path: "system.elderSorceryIncant",
     types: { ability: s => s.provisions.has("elderSorcery"), ...executed },
+    title: s =>
+      s?.elements?.size
+        ? _loc("TERIOCK.SECTIONS.elderSorceryElements", { elements: s.getStringForProperty("elements") })
+        : "",
   },
   ...Object.fromEntries(
     Object.entries(statConfig).map((

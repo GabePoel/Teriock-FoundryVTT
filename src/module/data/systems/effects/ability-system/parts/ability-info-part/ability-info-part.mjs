@@ -38,7 +38,7 @@ export default function AbilityInfoPart(Base) {
     /** @inheritDoc */
     static migrateData(source, options) {
       const keys = Object.keys(TERIOCK.CONFIG.ability.provisions).filter(k => typeof source[k] === "boolean");
-      if (keys.length) {
+      if (keys.length && !options?.partial) {
         source.provisions = [...new Set([...(source.provisions ?? []), ...keys.filter(k => source[k])])];
         for (const k of keys) { delete source[k]; }
       }

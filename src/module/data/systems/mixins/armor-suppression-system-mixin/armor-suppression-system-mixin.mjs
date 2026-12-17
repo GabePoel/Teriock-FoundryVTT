@@ -44,7 +44,6 @@ export default function ArmorSuppressionSystemMixin(Base) {
     get _maxAvBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.armament.av,
-        info: "core:armor-class",
         label: _loc("TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label"),
         wrappers: [
           this.maxAv === 0

@@ -33,7 +33,6 @@ export default function PriceSystemMixin(Base) {
     get _priceBar() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.stat.gp,
-        info: "core:price",
         label: this.schema.fields.price.label,
         wrappers: this._priceWrappers,
       };
