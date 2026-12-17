@@ -88,7 +88,7 @@ export default class PseudoCollectionField extends TypedObjectField {
     const pseudos = Object.values(super.initialize(value, model, options) ?? {}).filter(p =>
       p instanceof this.documentClass
     ).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
-    return new PseudoCollection(this.name, model, pseudos, { field: this });
+    return new PseudoCollection(model, pseudos, { field: this });
   }
 
   /** @inheritDoc */

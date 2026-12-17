@@ -1,6 +1,6 @@
 import { mergeMetadata, objectMap, toSlug } from "../../../../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../../../../fields/_module.mjs";
-import { VirtualCondition } from "../../../../../../pseudo-documents/_module.mjs";
+import { TrackedCondition } from "../../../../../../pseudo-documents/_module.mjs";
 import { StatusExpiration } from "../../../../../../pseudo-documents/expirations/_module.mjs";
 import { BaseExpiration } from "../../../../../../pseudo-documents/expirations/abstract/_module.mjs";
 
@@ -29,7 +29,7 @@ export default function ActorConditionsPart(Base) {
     extends /** @type {InitializedDataModel<T, Teriock.Models.ActorConditionsPartData>} */ (Base)
   {
     /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, { pseudos: { VirtualCondition: "system.virtualConditions" } });
+    static metadata = mergeMetadata(super.metadata, { pseudos: { TrackedCondition: "system.trackedConditions" } });
 
     /** @inheritDoc */
     static defineSchema() {
@@ -40,16 +40,16 @@ export default function ActorConditionsPart(Base) {
           }),
           { persisted: false },
         ),
-        virtualConditions: new PseudoCollectionField(VirtualCondition, { persisted: false }),
+        trackedConditions: new PseudoCollectionField(TrackedCondition, { persisted: false }),
       });
     }
 
     /**
-     * Add a VirtualCondition for each status from ActiveEffects.
+     * Add a TrackedCondition for each status from ActiveEffects.
      */
-    #addAppliedVirtualConditions() {
+    #addAppliedTrackedConditions() {
       for (const e of this.parent.appliedEffects) {
-        this._addVirtualConditions(Array.from(e.statuses), e);
+        this._addTrackedConditions(Array.from(e.statuses), e);
       }
     }
 
@@ -66,24 +66,24 @@ export default function ActorConditionsPart(Base) {
     }
 
     /**
-     * Add a virtual condition to this actor.
+     * Add a tracked condition to this actor.
      * @param {Teriock.Keys.Condition} status
      * @param {TeriockDocument|string} source
      */
-    _addVirtualCondition(status, source) {
-      VirtualCondition.addVirtualCondition(this.parent, status, source);
+    _addTrackedCondition(status, source) {
+      TrackedCondition.addTrackedCondition(this.parent, status, source);
       this.parent.statuses.add(status);
-      this._addVirtualConditions(TERIOCK.STATUSES.conditions[status]?.statuses ?? [], source);
+      this._addTrackedConditions(TERIOCK.STATUSES.conditions[status]?.statuses ?? [], source);
     }
 
     /**
-     * Add virtual conditions to this actor.
+     * Add tracked conditions to this actor.
      * @param {Teriock.Keys.Condition[]} statuses
      * @param {TeriockDocument|string} source
      */
-    _addVirtualConditions(statuses, source) {
+    _addTrackedConditions(statuses, source) {
       for (const status of statuses) {
-        this._addVirtualCondition(status, source);
+        this._addTrackedCondition(status, source);
       }
     }
 
@@ -105,7 +105,7 @@ export default function ActorConditionsPart(Base) {
 
     /** @inheritDoc */
     prepareVirtualEffects() {
-      this.#addAppliedVirtualConditions();
+      this.#addAppliedTrackedConditions();
       super.prepareVirtualEffects();
     }
   }

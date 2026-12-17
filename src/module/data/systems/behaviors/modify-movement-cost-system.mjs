@@ -1,5 +1,5 @@
 import { mergeMetadata } from "../../../utils/_module.mjs";
-import { WrappedBehaviorSystemMixin } from "../mixins/_module.mjs";
+import { WrappedBehaviorSystemMixin } from "./abstract/_module.mjs";
 
 const { ModifyMovementCostRegionBehaviorType } = foundry.data.regionBehaviors;
 

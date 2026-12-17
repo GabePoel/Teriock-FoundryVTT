@@ -23,7 +23,7 @@ export default function ExpirableSystemMixin(Base) {
 
     /** @inheritDoc */
     async getEffectData(execution, toggle) {
-      const collection = new ExecutionPseudoCollection("expirations", execution, this.expirations.values(), {
+      const collection = new ExecutionPseudoCollection(execution, this.expirations.values(), {
         documentClass: BaseExpiration,
       });
       return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {

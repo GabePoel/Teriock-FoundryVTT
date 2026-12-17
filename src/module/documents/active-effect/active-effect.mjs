@@ -196,10 +196,7 @@ export default class TeriockActiveEffect
        * Collection of the Items that depend on this even though they are embedded in a parallel Collection.
        * @type {TypeCollection<TeriockItem>}
        */
-      dependents: {
-        value: new TypeCollection("dependents", this, [], { documentClass: Item.implementation }),
-        writable: false,
-      },
+      dependents: { value: new TypeCollection(this, [], { documentClass: Item.implementation }), writable: false },
     });
     super._configure(options);
   }

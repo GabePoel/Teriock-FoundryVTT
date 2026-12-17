@@ -27,15 +27,15 @@ export default function ActorAffinitiesPart(Base) {
      * @param {AffinityType} type
      * @param {Teriock.Keys.Category} category
      * @param {string} value
-     * @param {string} source
+     * @param {TrackedCondition} source
      * @param {object} data
      */
     _addVirtualAffinity(type, category, value, source, data) {
-      const id = toId(`${type}${category}${value}${source}`, { hash: true });
+      const id = toId(`${type}${category}${value}${source.name}`, { hash: true });
       const keyed = category === "other" ? { name: value } : { slug: value };
       const Affinity = TERIOCK.CONFIG.Affinity.dataModels[type];
       const affinity = new Affinity({ _id: id, category, type, ...keyed, ...data }, { parent: this });
-      affinity.sourceName = source;
+      affinity.sourceCondition = source;
       this.affinities.set(affinity.id, affinity);
     }
 
@@ -57,10 +57,10 @@ export default function ActorAffinitiesPart(Base) {
     prepareVirtualEffects() {
       super.prepareVirtualEffects();
       for (const { category, status, type, value } of TERIOCK.CONFIG.affinity.conditions) {
-        if (!this.parent.statuses.has(status)) { continue; }
-        const condition = TERIOCK.STATUSES.conditions[status];
-        this._addVirtualAffinity(type, category, category === "other" ? _loc(value) : value, condition?.name, {
-          img: condition?.img,
+        const condition = this.trackedConditions.get(toId(status, { hash: false }));
+        if (!condition) { continue; }
+        this._addVirtualAffinity(type, category, category === "other" ? _loc(value) : value, condition, {
+          img: condition.img,
         });
       }
     }

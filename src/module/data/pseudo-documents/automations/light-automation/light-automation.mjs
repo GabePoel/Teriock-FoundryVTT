@@ -4,8 +4,6 @@ import { BaseAutomation } from "../abstract/_module.mjs";
 
 const { fields, LightData } = foundry.data;
 
-// TODO: There is probably a way to not have to redefine LightData without breaking things
-
 /**
  * Modified light data that allows for blank type and color values so live updating works.
  * @inheritDoc
@@ -13,31 +11,10 @@ const { fields, LightData } = foundry.data;
 class AutomationLightData extends LightData {
   /** @inheritDoc */
   static defineSchema() {
-    return Object.assign(super.defineSchema(), {
-      animation: new fields.SchemaField({
-        intensity: new fields.NumberField({
-          initial: 5,
-          integer: true,
-          max: 10,
-          min: 1,
-          nullable: false,
-          required: true,
-          validationError: "Light animation intensity must be an integer between 1 and 10",
-        }),
-        reverse: new fields.BooleanField(),
-        speed: new fields.NumberField({
-          initial: 5,
-          integer: true,
-          max: 10,
-          min: 0,
-          nullable: false,
-          required: true,
-          validationError: "Light animation speed must be an integer between 0 and 10",
-        }),
-        type: new fields.StringField({ blank: true, initial: null, nullable: true }),
-      }),
-      color: new fields.ColorField({ blank: true, initial: null, nullable: true }),
-    });
+    const schema = super.defineSchema();
+    schema.animation.fields.type.blank = true;
+    schema.color.blank = true;
+    return schema;
   }
 }
 

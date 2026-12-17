@@ -1,4 +1,4 @@
-import { getName, mergeMetadata } from "../../../../utils/_module.mjs";
+import { getName } from "../../../../utils/_module.mjs";
 import { factionsField } from "../../../fields/tools/builders.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 
@@ -13,9 +13,6 @@ export default function AffiliationSystemMixin(Base) {
    * @implements {Teriock.Models.AffiliationSystemData}
    */
   class AffiliationSystem extends /** @type {InitializedDataModel<T, Teriock.Models.AffiliationSystemData>} */ (Base) {
-    /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, { tags: { affiliation: true } });
-
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), { factions: factionsField() });

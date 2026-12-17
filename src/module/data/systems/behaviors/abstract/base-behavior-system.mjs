@@ -1,5 +1,5 @@
-import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { BaseSystemMixin, UncommonSystemMixin } from "../mixins/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { BaseSystemMixin, UncommonSystemMixin } from "../../mixins/_module.mjs";
 
 const { RegionBehaviorType } = foundry.data.regionBehaviors;
 

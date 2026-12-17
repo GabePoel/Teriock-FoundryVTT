@@ -20,20 +20,18 @@ export default class TypeCollection extends Collection {
   static metadata = Object.freeze({ validate: false });
 
   /**
-   * @param {string} name
    * @param {DataModel} parent
    * @param {object[]} [sourceArray]
    * @param {object} [options]
    * @param {string[]} [options.types]
    * @param {typeof DataModel} [options.documentClass]
    */
-  constructor(name, parent, sourceArray = [], options = {}) {
+  constructor(parent, sourceArray = [], options = {}) {
     super();
     this.addDocuments(sourceArray);
     Object.defineProperties(this, {
       documentClass: { configurable: true, value: options.documentClass ?? parent?.constructor, writable: false },
       model: { configurable: false, value: parent, writable: true },
-      name: { configurable: false, value: name, writable: false },
       types: {
         configurable: false,
         value: options.types ?? options.documentClass?.TYPES ?? parent?.constructor?.TYPES ?? [],
@@ -103,13 +101,6 @@ export default class TypeCollection extends Collection {
    * @type {DataModel}
    */
   model;
-
-  /**
-   * The name of this collection in the parent Document.
-   * @type {string}
-   * @todo Maybe remove this or make it optional since it's really only used for one error message.
-   */
-  name;
 
   /**
    * The types of documents in this collection.

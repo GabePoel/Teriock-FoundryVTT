@@ -72,11 +72,7 @@ export default class ConstructionNode
    * @returns {PseudoCollection<ConstructionNode>}
    */
   get allChildNodes() {
-    return new PseudoCollection(
-      "allChildNodes",
-      this,
-      this.childNodes.contents.flatMap(n => [n, ...n.allChildNodes.contents]),
-    );
+    return new PseudoCollection(this, this.childNodes.contents.flatMap(n => [n, ...n.allChildNodes.contents]));
   }
 
   /**
@@ -84,7 +80,7 @@ export default class ConstructionNode
    * @returns {PseudoCollection<ConstructionNode>}
    */
   get childNodes() {
-    return new PseudoCollection("childNodes", this, this.collection.filter(n => n.parentId === this._id));
+    return new PseudoCollection(this, this.collection.filter(n => n.parentId === this._id));
   }
 
   /**
@@ -250,7 +246,9 @@ export default class ConstructionNode
         if (this.localUuids.size && this.actor) {
           name = fromUuidSync(this.localUuids.first(), { relative: this.actor })?.name ?? name;
         }
-        // TODO: Think of something for `localIdentifiers`.
+        if (this.localIdentifiers.size) {
+          name = game.teriock.identifiers.getName(this.localIdentifiers.first()) ?? name;
+        }
       }
       this.name = this.data.name ? BaseRoll.replaceFormulaData(this.data.name, { base: name }) : name;
     };

@@ -28,7 +28,7 @@ export default function AffinableSystemMixin(Base) {
 
     /** @inheritDoc */
     async getEffectData(execution, toggle) {
-      const collection = new ExecutionPseudoCollection("affinities", execution, this.affinities.values(), {
+      const collection = new ExecutionPseudoCollection(execution, this.affinities.values(), {
         documentClass: BaseAffinity,
       });
       return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {

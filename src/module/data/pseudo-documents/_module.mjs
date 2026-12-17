@@ -8,4 +8,4 @@ export * as expirations from "./expirations/_module.mjs";
 export * as mixins from "./mixins/_module.mjs";
 export { default as Panel } from "./panel/panel.mjs";
 export { default as StatDie } from "./stat-die/stat-die.mjs";
-export { default as VirtualCondition } from "./virtual-condition/virtual-condition.mjs";
+export { default as TrackedCondition } from "./tracked-condition/tracked-condition.mjs";

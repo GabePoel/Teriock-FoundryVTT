@@ -56,10 +56,7 @@ declare global {
       tags: PseudoDocumentTags & AutomationTags;
     };
 
-    /** @todo Remove the tags that don't actually get used for anything anymore */
     type SystemMetadataTags = {
-      /** Supports factions and maybe someday other affiliations {@link AffiliationSystemMixin} */
-      affiliation: boolean;
       /** Primarily applied to actors {@link ApplicableEffectSystem} */
       applicable: boolean;
       /** Is an armament {@link ArmamentSystemMixin} */
@@ -88,7 +85,7 @@ declare global {
       simple: boolean;
       /** Supplies stat dice */
       statted: boolean;
-      /** Supports triggers on its widgets @todo Maybe remove this since harms can have triggers now? */
+      /** Supports triggers on its widgets */
       triggerable: boolean;
       /** Should not be tracked by active effects registry */
       untrackable: boolean;

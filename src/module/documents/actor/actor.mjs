@@ -307,7 +307,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
      * Descendant documents that can be modified by ActiveEffect changes.
      * @type {ChildCollection<TeriockActiveEffect|TeriockItem>}
      */
-    this.modifiable = new ChildCollection("modifiable", this, this._modifiableSource, {
+    this.modifiable = new ChildCollection(this, this._modifiableSource, {
       types: [...ActiveEffect.implementation.TYPES, ...Item.implementation.TYPES],
     });
     super._initialize(options);

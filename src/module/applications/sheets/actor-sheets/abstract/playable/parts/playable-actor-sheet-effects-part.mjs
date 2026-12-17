@@ -59,7 +59,7 @@ export default function PlayableActorSheetEffectsPart(Base) {
         empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.effect.plural").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
-        docs: this.document.system.virtualConditions.contents,
+        docs: this.document.system.trackedConditions.contents,
         empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.condition.plural").toLocaleLowerCase(game.i18n.lang),
       }];
     }

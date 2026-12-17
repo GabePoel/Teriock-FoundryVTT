@@ -58,8 +58,6 @@ declare global {
     export type Classification = keyof typeof CONFIG.reference.wiki.classification;
     export type Style = keyof typeof CONFIG.reference.wiki.style;
     export type EquipmentKind = keyof typeof CONFIG.equipment.kind;
-    /** @deprecated Use {@link EquipmentKind} */
-    export type PowerLevel = EquipmentKind;
 
     // Property Keys
     export type Property = keyof typeof CONFIG.reference.wiki.property;

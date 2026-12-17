@@ -14,12 +14,12 @@ export default class PseudoCollection extends TypeCollection {
    * @inheritDoc
    * @param {PseudoCollectionField} [options.field]
    */
-  constructor(name, parent, sourceArray = [], options = {}) {
+  constructor(parent, sourceArray = [], options = {}) {
     const field = options.field;
     if (field) {
       options = { documentClass: field.documentClass, types: Object.keys(field.element.types), ...options };
     }
-    super(name, parent, sourceArray, options);
+    super(parent, sourceArray, options);
     Object.defineProperty(this, "field", { configurable: false, value: field ?? null, writable: false });
   }
 

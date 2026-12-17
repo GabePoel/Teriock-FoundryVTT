@@ -8,18 +8,17 @@ const { fields } = foundry.data;
 
 /**
  * @extends {BasePseudoDocument}
- * @todo Rename to `TrackedCondition`.
  * @mixes PanelData
  * @mixes EmbeddableData
  * @mixes ExecutableData
  */
-export default class VirtualCondition
+export default class TrackedCondition
   extends mixClasses(BasePseudoDocument, PanelDataMixin, EmbeddableDataMixin, ExecutableDataMixin)
 {
   static #ALLOWED_STATUSES;
 
   /** @inheritDoc */
-  static metadata = mergeMetadata(super.metadata, { documentName: "VirtualCondition" });
+  static metadata = mergeMetadata(super.metadata, { documentName: "TrackedCondition" });
 
   static get ALLOWED_STATUSES() {
     if (!this.#ALLOWED_STATUSES) { this.#ALLOWED_STATUSES = new Set(Object.keys(TERIOCK.STATUSES.conditions)); }
@@ -32,19 +31,19 @@ export default class VirtualCondition
   }
 
   /**
-   * Add a virtual condition to an Actor.
+   * Add a tracked condition to an Actor.
    * @param {TeriockActor} actor
    * @param {Teriock.Keys.Condition} status
    * @param {TeriockDocument|string} source
-   * @returns {VirtualCondition|null}
+   * @returns {TrackedCondition|null}
    */
-  static addVirtualCondition(actor, status, source) {
+  static addTrackedCondition(actor, status, source) {
     if (!this.ALLOWED_STATUSES.has(status)) { return null; }
     const conditionId = toId(status, { hash: false });
-    let condition = actor.system.virtualConditions.get(conditionId);
+    let condition = actor.system.trackedConditions.get(conditionId);
     if (!condition) {
-      condition = new VirtualCondition({ _id: conditionId, status }, { parent: actor.system });
-      actor.system.virtualConditions.set(conditionId, condition);
+      condition = new TrackedCondition({ _id: conditionId, status }, { parent: actor.system });
+      actor.system.trackedConditions.set(conditionId, condition);
     }
     if (source) {
       condition.addSource(source);
@@ -221,7 +220,7 @@ export default class VirtualCondition
   }
 
   /**
-   * A temporary stop-gap to connect the old trackers schema to VirtualConditions until I make a better solution.
+   * A temporary stop-gap to connect the old trackers schema to TrackedConditions until I make a better solution.
    * @deprecated
    * @returns {Promise<TeriockDocument[]>}
    */

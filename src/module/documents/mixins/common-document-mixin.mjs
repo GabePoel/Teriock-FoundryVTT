@@ -236,7 +236,7 @@ export default function CommonDocumentMixin(Base) {
          * @type {ChildCollection<TeriockActiveEffect|TeriockItem>}
          */
         children: {
-          value: new ChildCollection("children", this, [], {
+          value: new ChildCollection(this, [], {
             types: [...ActiveEffect.implementation.TYPES, ...Item.implementation.TYPES],
           }),
         },
@@ -247,7 +247,7 @@ export default function CommonDocumentMixin(Base) {
          * @type {ChildCollection<TeriockActiveEffect|TeriockItem>}
          */
         previewed: {
-          value: new ChildCollection("previewed", this, [], {
+          value: new ChildCollection(this, [], {
             types: [...ActiveEffect.implementation.TYPES, ...Item.implementation.TYPES],
           }),
         },

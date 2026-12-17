@@ -1,6 +1,6 @@
 import { mergeMetadata } from "../../../../utils/_module.mjs";
 import { terrainSchema } from "../../../fields/tools/builders.mjs";
-import BaseBehaviorSystem from "../base-behavior-system.mjs";
+import { BaseBehaviorSystem } from "../abstract/_module.mjs";
 
 /** @category Terrain */
 export default class SetTerrainSystem extends BaseBehaviorSystem {

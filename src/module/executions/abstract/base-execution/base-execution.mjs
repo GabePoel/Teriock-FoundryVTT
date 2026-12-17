@@ -451,7 +451,7 @@ export default class BaseExecution extends BaseDataModel {
     this._boosts = options.boosts ?? {};
     this._rollData = options.rollData ?? {};
     this._messageMode = options.messageMode ?? game.settings.get("core", "messageMode");
-    this.automations = new ExecutionPseudoCollection("automations", this, [], { documentClass: BaseAutomation });
+    this.automations = new ExecutionPseudoCollection(this, [], { documentClass: BaseAutomation });
   }
 
   /**

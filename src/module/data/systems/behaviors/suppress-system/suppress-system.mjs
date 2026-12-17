@@ -1,6 +1,6 @@
 import { mergeMetadata } from "../../../../utils/_module.mjs";
 import { SuppressionModel } from "../../../models/_module.mjs";
-import BaseBehaviorSystem from "../base-behavior-system.mjs";
+import { BaseBehaviorSystem } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
 

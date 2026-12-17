@@ -141,17 +141,17 @@ export default function ActorCapacitiesPart(Base) {
       ) {
         if (this.encumbranceLevel >= 1) { this.movementSpeed = Math.max(this.movementSpeed - 10, 0); }
         if (this.encumbranceLevel >= 2) {
-          this._addVirtualCondition("slowed", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.2");
+          this._addTrackedCondition("slowed", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.2");
         }
         switch (this.encumbranceLevel) {
           case 1:
-            this._addVirtualCondition("encumbered", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.1");
+            this._addTrackedCondition("encumbered", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.1");
             break;
           case 2:
-            this._addVirtualCondition("encumbered", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.2");
+            this._addTrackedCondition("encumbered", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.2");
             break;
           case 3:
-            this._addVirtualCondition("encumbered", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.3");
+            this._addTrackedCondition("encumbered", "TERIOCK.SYSTEMS.BaseActor.ENCUMBRANCE.3");
             break;
           default:
             break;

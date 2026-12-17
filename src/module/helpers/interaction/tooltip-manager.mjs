@@ -106,7 +106,7 @@ export default class TeriockTooltipManager extends TooltipManager {
   #validateUuid(uuid) {
     if (!uuid) { return false; }
     const type = foundry.utils.parseUuid(uuid)?.type;
-    const documentName = { Affinity: "JournalEntryPage", VirtualCondition: "ActiveEffect" }[type] ?? type;
+    const documentName = { Affinity: "JournalEntryPage", TrackedCondition: "ActiveEffect" }[type] ?? type;
     return game.settings.get("teriock", "documentTooltips").has(documentName);
   }
 

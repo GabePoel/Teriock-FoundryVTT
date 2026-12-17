@@ -1,5 +1,5 @@
 import { mergeMetadata } from "../../../utils/_module.mjs";
-import BaseBehaviorSystem from "./base-behavior-system.mjs";
+import { BaseBehaviorSystem } from "./abstract/_module.mjs";
 
 /** @category Terrain */
 export default class DifficultTerrainSystem extends BaseBehaviorSystem {

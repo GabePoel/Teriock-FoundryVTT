@@ -60,7 +60,7 @@ export default function ActorStatsPart(Base) {
       const autoUncn = !this.isProtected("condition:unconscious") && !autoCrit && !autoDead && !protDown;
 
       const add = (w, statuses, reason) =>
-        this._addVirtualConditions(
+        this._addTrackedConditions(
           statuses,
           `TERIOCK.SYSTEMS.BaseActor.VIRTUAL_EFFECTS.${reason}${w.stat.capitalize()}`,
         );

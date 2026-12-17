@@ -285,17 +285,17 @@ export default function HierarchyDocumentMixin(Base) {
          * The subs descendent to this Document or their indexes.
          * @type {TypeCollection<HierarchyDocument>}
          */
-        allSubs: { value: new TypeCollection("allSubs", this, [], { documentClass: this }), writable: false },
+        allSubs: { value: new TypeCollection(this, [], { documentClass: this }), writable: false },
         /**
          * The sups ancestral to this Document or their indexes.
          * @type {TypeCollection<HierarchyDocument>}
          */
-        allSups: { value: new TypeCollection("allSups", this, [], { documentClass: this }), writable: false },
+        allSups: { value: new TypeCollection(this, [], { documentClass: this }), writable: false },
         /**
          * The subs directly descendent to this Document or their indexes.
          * @type {TypeCollection<HierarchyDocument>}
          */
-        subs: { value: new SubCollection("subs", this, [], { documentClass: this }), writable: false },
+        subs: { value: new SubCollection(this, [], { documentClass: this }), writable: false },
       });
     }
 

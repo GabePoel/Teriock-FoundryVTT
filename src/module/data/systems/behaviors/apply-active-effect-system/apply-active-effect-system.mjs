@@ -1,6 +1,6 @@
 import { mergeMetadata } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, IdentifierField } from "../../../fields/_module.mjs";
-import { WrappedBehaviorSystemMixin } from "../../mixins/_module.mjs";
+import { WrappedBehaviorSystemMixin } from "../abstract/_module.mjs";
 
 const { ApplyActiveEffectRegionBehaviorType } = foundry.data.regionBehaviors;
 
