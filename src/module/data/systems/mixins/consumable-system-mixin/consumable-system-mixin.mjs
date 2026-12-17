@@ -50,10 +50,7 @@ export default function ConsumableSystemMixin(Base) {
       return [{
         icon,
         label,
-        wrappers: [
-          _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remaining", { value: this.quantity.value }),
-          _loc("TERIOCK.SYSTEMS.Consumable.PANELS.max", { value: asInf(this.quantity.max) }),
-        ],
+        wrappers: [this.remainingString],
       }, {
         icon,
         label,
