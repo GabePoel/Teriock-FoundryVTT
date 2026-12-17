@@ -48,23 +48,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You spend a @Identifier[core:short-rest]{short rest} preparing a vial of poison for your own uses. Once the
-          vial is prepared, you may either apply it to a @Identifier[property:weapon]{weapon}, which can then be used
-          for a single @Identifier[ability:poison-strike]{Poison Strike}, or get it ready to put on some other
-          @Pack[teriock.equipment]{armament}, which can in turn be applied with @Identifier[ability:poison-item]{Poison
-          Item}. Once prepared, the poison only lasts 24 hours before it expires.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Prepare Poison
-      skill: true
       slug: prepare-poison
-      standard: true
       targets:
         - self
     type: ability
@@ -72,6 +66,12 @@ effects:
     _key: "!items.effects!rU4PXSer6dSjaU7V.V33jSSpXn12Zy2HS"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.971a09e4791f1745
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:silenced]{silenced}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -85,9 +85,6 @@ effects:
           type: status
       competence:
         raw: 1
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
@@ -95,14 +92,13 @@ effects:
           type: combat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Vitals Silence
-      results:
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:silenced]{silenced}.</p>
-      skill: true
       slug: vitals-silence
-      standard: true
       targets:
         - vitals
     type: ability

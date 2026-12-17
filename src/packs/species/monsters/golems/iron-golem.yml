@@ -5,6 +5,14 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.ZJySV4S7gc1q9ZEv"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4f65a97250628523
+    description: >-
+      <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:flame-ray]{Flame Ray} or
+      @Identifier[ability:fire-ball]{Fire Ball}, you may @Identifier[core:targets]{target} an additional creature or the
+      same creature twice. Any costs you pay must be paid twice and be the same for both
+      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
+      they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
+      data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
+      repeated targets.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/amplify-flame-spells.webp
     name: Amplify Flame Spells
     system:
@@ -18,26 +26,19 @@ effects:
       interaction: manifest
       limitation: <p>@Identifier[ability:fire-ball]{Fire Ball} only.</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:flame-ray]{Flame Ray} or
-          @Identifier[ability:fire-ball]{Fire Ball}, you may @Identifier[core:targets]{target} an additional creature or
-          the same creature twice. Any costs you pay must be paid twice and be the same for both
-          @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
-          though they were two separate @Identifier[interaction:attack]{attacks}.</p>
-        fluent: <p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Amplify Flame Spells
-      skill: true
       slug: amplify-flame-spells
-      standard: true
       targets:
         - self
     type: ability
@@ -45,6 +46,10 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.1V9NYH4Cb8AzH53W"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -57,21 +62,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -115,6 +116,10 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.ZKdzCcPTxb6QHslK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cf282d75ba3feff2
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
+      @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
+      @Identifier[condition:allured]{allured}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/construct-mind.webp
     name: Construct Mind
     system:
@@ -147,11 +152,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
-          @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
-          @Identifier[condition:allured]{allured}.</p>
       powerSources:
         - magical
       range:
@@ -167,6 +167,13 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.m0ZnfwifY1CMBafU"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.59fbc7ba847855be
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+      fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/fire-ball.webp
     name: Fire Ball
     system:
@@ -182,33 +189,37 @@ effects:
         - damaging
       elements:
         - flame
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Fire Ball
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: fire-ball
-      spell: true
-      standard: true
     type: ability
   - _id: eRFaobmXQbsAeIkg
     _key: "!items.effects!4ef8a5e9cf4d34a3.eRFaobmXQbsAeIkg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c4cc918d2ab8080
+    description: >-
+      <p>You instantly regain all @Identifier[core:hit-points-and-mana-points]{hit dice} and
+      @Identifier[core:hit-points-and-mana-points]{mana dice}, @Identifier[effect:revival]{revive},
+      @Identifier[core:healing]{heal} once for each of your @Identifier[core:hit-points-and-mana-points]{hit dice}, and
+      @Identifier[core:revitalizing]{revitalize} once for each of your @Identifier[core:hit-points-and-mana-points]{mana
+      dice}. This does not consume any @Identifier[core:hit-points-and-mana-points]{hit dice} or
+      @Identifier[core:hit-points-and-mana-points]{mana dice}.</p><section class="teriock-section"
+      data-section="trigger"><p>Another creatures @Identifier[ability:pay-mana]{spends} 1 or more
+      @Identifier[core:hit-points-and-mana-points]{MP} into you. This triggers automatically. You cannot choose to not
+      use it if you are able to.</p></section><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[condition:down]{down}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/golem-reactivation.webp
     name: Golem Reactivation
     system:
@@ -241,15 +252,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You instantly regain all @Identifier[core:hit-points-and-mana-points]{hit dice} and
-          @Identifier[core:hit-points-and-mana-points]{mana dice}, @Identifier[effect:revival]{revive},
-          @Identifier[core:healing]{heal} once for each of your @Identifier[core:hit-points-and-mana-points]{hit dice},
-          and @Identifier[core:revitalizing]{revitalize} once for each of your
-          @Identifier[core:hit-points-and-mana-points]{mana dice}. This does not consume any
-          @Identifier[core:hit-points-and-mana-points]{hit dice} or @Identifier[core:hit-points-and-mana-points]{mana
-          dice}.</p>
       powerSources:
         - magical
       range:
@@ -257,14 +259,9 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Golem Reactivation
-      requirements: <p>You are @Identifier[condition:down]{down}.</p>
       slug: golem-reactivation
       targets:
         - self
-      trigger: >-
-        <p>Another creatures @Identifier[ability:pay-mana]{spends} 1 or more
-        @Identifier[core:hit-points-and-mana-points]{MP} into you. This triggers automatically. You cannot choose to not
-        use it if you are able to.</p>
     type: ability
   - _id: 95GlL67iZ3kjVxQb
     _key: "!items.effects!4ef8a5e9cf4d34a3.95GlL67iZ3kjVxQb"
@@ -301,6 +298,9 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.ukOV80nlhSKXQKkW"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.P5i3FWFMMYPBuVtV
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:mundane]{mundane}
+      @Identifier[core:damage]{damage}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/magical-durability.webp
     name: Magical Durability
     system:
@@ -321,10 +321,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:mundane]{mundane}
-          @Identifier[core:damage]{damage}.</p>
       powerSources:
         - magical
       range:
@@ -400,6 +396,13 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.IspN3RkBgwkyOr7k"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f011ddb94a535975
+    description: >-
+      <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
+      @Identifier[core:armor-class]{AV} for the purpose of [[lookup @this.doc.name]].</p><section
+      class="teriock-section" data-section="fail"><p>The @Identifier[core:interactions]{attack's} effect
+      applies.</p></section><section class="teriock-section" data-section="save"><p>@Pack[teriock.equipment]{Equipment}
+      that delivers @Identifier[interaction:attack]{attack} you @Identifier[interaction:block]{block} becomes
+      @Identifier[property:shattered]{shattered}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/shattering-armor.webp
     name: Shattering Armor
     system:
@@ -420,20 +423,11 @@ effects:
         base: r1
       interaction: block
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
-          @Identifier[core:armor-class]{AV} for the purpose of [[lookup @this.doc.name]].</p>
       powerSources:
         - magical
       reference:
         license: teriock-tabletop
         wiki: Ability:Shattering Armor
-      results:
-        fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-        save: >-
-          <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[interaction:attack]{attack} you
-          @Identifier[interaction:block]{block} becomes @Identifier[property:shattered]{shattered}.</p>
       slug: shattering-armor
       targets:
         - armament
@@ -442,6 +436,9 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.jIhKaPugcTjBt7f0"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43e713fbe3b3e0b9
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-immunity.webp
     name: Spell Immunity
     system:
@@ -463,8 +460,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p>
       powerSources:
         - magical
       range:
@@ -472,7 +467,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Immunity
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
       slug: spell-immunity
       targets:
         - self
@@ -481,6 +475,7 @@ effects:
     _key: "!items.effects!4ef8a5e9cf4d34a3.wvCKYQGTj7tiNVk7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.be49083356b0f9c7
+    description: <p>You are @Identifier[keyword:immunity]{immune} to falling @Identifier[condition:unconscious]{unconscious}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/unconsciousness-immunity.webp
     name: Unconsciousness Immunity
     system:
@@ -500,10 +495,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to falling
-          @Identifier[condition:unconscious]{unconscious}.</p>
       powerSources:
         - magical
       range:
@@ -519,12 +510,6 @@ folder: 68067747b6a57d8c
 img: systems/teriock/src/assets/thumbnails/creature/iron-golem.webp
 name: Iron Golem
 system:
-  appearance: <p>@Wiki[Category:Humanoid trait creatures]{Humanoid} statue made of iron.</p>
-  attributeIncrease: >-
-    <p>@Identifier[ability:improved-strength]{Improved Strength} if at least @Identifier[core:size]{size} 3.
-    @Identifier[ability:giant-strength]{Giant Strength} if at least @Identifier[core:size]{size} 4.
-    @Identifier[ability:supernatural-strength]{Supernatural Strength} if at least @Identifier[core:size]{size} 6.
-    @Identifier[ability:monstrous-strength]{Monstrous Strength} if at least @Identifier[core:size]{size} 8.</p>
   automations:
     - _id: b7dc74afdec1a704
       add:
@@ -578,14 +563,20 @@ system:
       type: toggleChildren
   br: 26
   description: >-
-    <p>@UUID[Compendium.teriock.tables.RollTable.68067747b6a57d8c]{Golems} are built as sentries to guard particular
-    spots or items and have a trigger system that activates them. They generally follow a set "program" while
-    active.</p>
+    <aside class="notification instructions"><p>Add the chosen innate @Pack[teriock.classes]{ranks}
+    manually.</p></aside><p>@UUID[Compendium.teriock.tables.RollTable.68067747b6a57d8c]{Golems} are built as sentries to
+    guard particular spots or items and have a trigger system that activates them. They generally follow a set "program"
+    while active.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1
+    additional size.</p></section><section class="teriock-section"
+    data-section="attributeIncrease"><p>@Identifier[ability:improved-strength]{Improved Strength} if at least
+    @Identifier[core:size]{size} 3. @Identifier[ability:giant-strength]{Giant Strength} if at least
+    @Identifier[core:size]{size} 4. @Identifier[ability:supernatural-strength]{Supernatural Strength} if at least
+    @Identifier[core:size]{size} 6. @Identifier[ability:monstrous-strength]{Monstrous Strength} if at least
+    @Identifier[core:size]{size} 8.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
+    @Pack[teriock.classes]{rank} 3.</p></section><section class="teriock-section"
+    data-section="appearance"><p>@Wiki[Category:Humanoid trait creatures]{Humanoid} statue made of iron.</p></section>
   families:
     - golem
-  hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
-  innateRanks: <p>Innately @Pack[teriock.classes]{rank} 3.</p>
-  instructions: <p>Add the chosen innate @Pack[teriock.classes]{ranks} manually.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/iron-golem.webp
     ring: true

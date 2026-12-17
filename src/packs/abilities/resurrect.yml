@@ -1,5 +1,24 @@
 _id: 5e1e504688ac1250
 _key: "!effects!5e1e504688ac1250"
+description: >-
+  <p>If @Identifier[core:targets]{target} is @Identifier[condition:dead]{dead}, they are brought back to life with 1
+  @Identifier[core:hit-points-and-mana-points]{HP}. If @Identifier[core:targets]{target} is
+  @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
+  @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not count as a
+  @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with it.</p><section
+  class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+  @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or has @Identifier[condition:dead]{died} within
+  the last 24 hours.</p></section><section class="teriock-section" data-section="proficient"><p>If
+  @Identifier[core:targets]{target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
+  @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P}
+  times.</p></section><section class="teriock-section" data-section="fluent"><p>If @Identifier[core:targets]{target} is
+  @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed} for
+  @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F} times.</p></section><section
+  class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been @Identifier[condition:dead]{dead} for an
+  additional 24 hours. If @Identifier[core:targets]{target} is
+  @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed} an
+  additional time.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/resurrect.webp
 name: Resurrect
 system:
@@ -24,42 +43,20 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
-    @Identifier[condition:dead]{dead} for an additional 24 hours. If @Identifier[core:targets]{target} is
-    @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed} an
-    additional time.</p>
   interaction: manifest
   maneuver: slow
-  overview:
-    base: >-
-      <p>If @Identifier[core:targets]{target} is @Identifier[condition:dead]{dead}, they are brought back to life with 1
-      @Identifier[core:hit-points-and-mana-points]{HP}. If @Identifier[core:targets]{target} is
-      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
-      @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not count
-      as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with it.</p>
-    fluent: >-
-      <p>If @Identifier[core:targets]{target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead},
-      they are @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F}
-      times.</p>
-    proficient: >-
-      <p>If @Identifier[core:targets]{target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead},
-      they are @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}
-      @Identifier[core:proficiency-bonus]{P} times.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - ritual
+    - spell
+    - standard
   range:
     raw: "5"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Resurrect
-  requirements: >-
-    <p>@Identifier[core:targets]{Target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or has
-    @Identifier[condition:dead]{died} within the last 24 hours.</p>
-  ritual: true
   slug: resurrect
-  spell: true
-  standard: true
 type: ability

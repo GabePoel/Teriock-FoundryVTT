@@ -7,6 +7,14 @@ effects:
     _key: "!items.effects!0UdyLj6cDRXGIf8V.j4OqsC7vHMFL273K"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e5d1e2700eada085
+    description: >-
+      <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:lightning-ray]{Lightning Ray} or
+      @Identifier[ability:ice-ball]{Ice Ball}, you may @Identifier[core:targets]{target} an additional creature or the
+      same creature twice. Any costs you pay must be paid twice and be the same for both
+      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
+      they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
+      data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
+      repeated targets.</p></section>
     flags:
       teriock:
         category: combat
@@ -23,24 +31,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:lightning-ray]{Lightning Ray} or
-          @Identifier[ability:ice-ball]{Ice Ball}, you may @Identifier[core:targets]{target} an additional creature or
-          the same creature twice. Any costs you pay must be paid twice and be the same for both
-          @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
-          though they were two separate @Identifier[interaction:attack]{attacks}.</p>
-        fluent: <p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Amplify Storm Spells
-      skill: true
       slug: amplify-storm-spells
-      standard: true
       targets:
         - self
     type: ability
@@ -74,29 +75,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Once per @Identifier[core:short-rest]{short rest}, you may cast a @Wiki[Category:Ritual abilities]{ritual}
-          @Identifier[element:storm]{storm spell} in half the time it would normally take. Additionally, once per long
-          rest, you may cast a @Identifier[element:storm]{storm spell} as though you were
-          @Identifier[keyword:adept]{adept} at it. You also gain the @Identifier[ability:bouncy-casting]{Bouncy} and
-          @Identifier[ability:illusive-casting]{Illusive} casting styles.</p>
-        fluent: >-
-          <p>You may now use the benefits from [[lookup @this.doc.name]] @Identifier[core:fluency-bonus]{F} times per
-          @Identifier[core:short-rest]{short rest}.</p>
-        proficient: >-
-          <p>You may now use the benefits from [[lookup @this.doc.name]] @Identifier[core:proficiency-bonus]{P} times
-          per @Identifier[core:long-rest]{long rest}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Storm Disciplines
-      skill: true
       slug: storm-disciplines
-      standard: true
       targets:
         - self
       upgrades:
@@ -142,6 +131,17 @@ effects:
     _key: "!items.effects!0UdyLj6cDRXGIf8V.P9kWyI5ntfJGAuqR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.05be51aae1ccc8d4
+    description: >-
+      <p>You may choose a new @Identifier[core:targets]{target} for the @Identifier[keyword:spell]{spell}. All
+      @Identifier[interaction:attack]{attack rolls}, @Identifier[interaction:feat]{feat saves}, and other dice rolls or
+      effects are re-rolled or re-calculated as if the @Identifier[keyword:spell]{spell} was cast on the new target. The
+      @Identifier[core:range]{range} of the @Identifier[keyword:spell]{spell} remains unchanged, but is calculated from
+      the new @Identifier[core:targets]{target} instead of from you.</p><aside class="notification info"><p>If the
+      @Identifier[keyword:spell]{spell} was @Identifier[core:heightening]{heightened}, or you spent any other
+      @Identifier[core:costs]{costs} on the @Identifier[keyword:spell]{spell}, those remain unchanged and do not need to
+      be re-spent.</p></aside><section class="teriock-section" data-section="trigger"><p>The
+      @Identifier[core:targets]{target} of a @Identifier[keyword:spell]{spell} does not get affected by your
+      @Identifier[keyword:spell]{spell}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/bouncy-casting.webp
     name: Bouncy Casting
     system:
@@ -150,8 +150,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       effectTypes:
         - displacement
@@ -161,31 +160,19 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may choose a new @Identifier[core:targets]{target} for the @Identifier[keyword:spell]{spell}. All
-          @Identifier[interaction:attack]{attack rolls}, @Identifier[interaction:feat]{feat saves}, and other dice rolls
-          or effects are re-rolled or re-calculated as if the @Identifier[keyword:spell]{spell} was cast on the new
-          target. The @Identifier[core:range]{range} of the @Identifier[keyword:spell]{spell} remains unchanged, but is
-          calculated from the new @Identifier[core:targets]{target} instead of from you.</p><aside class="notification
-          info"><p>If the @Identifier[keyword:spell]{spell} was @Identifier[core:heightening]{heightened}, or you spent
-          any other @Identifier[core:costs]{costs} on the @Identifier[keyword:spell]{spell}, those remain unchanged and
-          do not need to be re-spent.</p></aside>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Bouncy Casting
-      skill: true
       slug: bouncy-casting
-      standard: true
       targets:
         - spell
-      trigger: >-
-        <p>The @Identifier[core:targets]{target} of a @Identifier[keyword:spell]{spell} does not get affected by your
-        @Identifier[keyword:spell]{spell}.</p>
     type: ability
   - _id: ct9YumJr9fIiq6pL
     _key: "!items.effects!0UdyLj6cDRXGIf8V.ct9YumJr9fIiq6pL"
@@ -226,6 +213,13 @@ effects:
     _key: "!items.effects!0UdyLj6cDRXGIf8V.4hNVK93c67qMqS2b"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1QM3oXhyj81ZXmp3
+    description: >-
+      <p>The triggering @Identifier[keyword:spell]{spell} appears to be a different @Pack[teriock.abilities]{ability} of
+      the same @Wiki[Category:Abilities by delivery]{delivery}. This is a @Identifier[keyword:illusionary]{minor
+      illusion}.</p><section class="teriock-section" data-section="trigger"><p>You are casting a
+      @Identifier[keyword:spell]{spell}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You are no longer casting the triggering
+      @Identifier[keyword:spell]{spell}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/illusive-casting.webp
     name: Illusive Casting
     system:
@@ -234,8 +228,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       duration:
         raw: "24"
@@ -245,30 +238,24 @@ effects:
         - mental
       elements:
         - storm
-      endCondition: <p>You are no longer casting the triggering @Identifier[keyword:spell]{spell}.</p>
       executionTime:
         base: r0
       illusionLevel: 1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>The triggering @Identifier[keyword:spell]{spell} appears to be a different
-          @Pack[teriock.abilities]{ability} of the same @Wiki[Category:Abilities by delivery]{delivery}. This is a
-          @Identifier[keyword:illusionary]{minor illusion}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Illusive Casting
-      skill: true
       slug: illusive-casting
-      standard: true
       targets:
         - spell
-      trigger: <p>You are casting a @Identifier[keyword:spell]{spell}.</p>
     type: ability
 folder: 973c51c989f887b2
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-storm-mage.webp

@@ -1,5 +1,23 @@
 _id: OJa7qEXpvUsuQzvQ
 _key: "!effects!OJa7qEXpvUsuQzvQ"
+description: >-
+  <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
+  @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
+  @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
+  increased to 1 if they were less than that value. However, the target's maximum
+  @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both halved
+  to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
+  @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a @Identifier[effect:revival]{revival
+  effect} although it acts as one.</p><section class="teriock-section"
+  data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
+  @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section class="teriock-section"
+  data-section="proficient"><p>@Identifier[core:targets]{Target} has all
+  @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} restored, but
+  its maximum @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are
+  still halved. This does not count as a @Identifier[effect:healing]{healing effect} or a
+  @Identifier[effect:revival]{revival effect}.</p></section><section class="teriock-section"
+  data-section="fluent"><p>Target's @Identifier[core:hit-points-and-mana-points]{HP} and
+  @Identifier[core:hit-points-and-mana-points]{MP} are no longer halved.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/animate-dead.webp
 name: Animate Dead
 system:
@@ -63,8 +81,7 @@ system:
       - somatic
       - verbal
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: hand
   effectTypes:
     - reanimation
@@ -75,38 +92,17 @@ system:
       triggers:
         - shortRest
       type: trigger
-  heightenable: true
-  invoked: true
-  overview:
-    base: >-
-      <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
-      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
-      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-      increased to 1 if they were less than that value. However, the target's maximum
-      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-      halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
-      @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a @Identifier[effect:revival]{revival
-      effect} although it acts as one.</p>
-    fluent: >-
-      <p>Target's @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP}
-      are no longer halved.</p>
-    proficient: >-
-      <p>@Identifier[core:targets]{Target} has all @Identifier[core:hit-points-and-mana-points]{HP} and
-      @Identifier[core:hit-points-and-mana-points]{MP} restored, but its maximum
-      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are still
-      halved. This does not count as a @Identifier[effect:healing]{healing effect} or a
-      @Identifier[effect:revival]{revival effect}.</p>
   piercing:
     raw: 2
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Animate Dead
-  requirements: >-
-    <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
-    @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p>
   slug: animate-dead
-  spell: true
-  standard: true
 type: ability

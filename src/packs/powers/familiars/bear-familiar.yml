@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!385a4b1db6fcf5da.uV5wvALPRvXonQRj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1DpSwqGbKUAvbn3q
+    description: >-
+      <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
+      @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
     name: Battle Cry
     system:
@@ -15,20 +18,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
-          @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Cry
-      skill: true
       slug: battle-cry
-      standard: true
       targets:
         - self
     type: ability
@@ -49,6 +49,18 @@ effects:
     _key: "!items.effects!385a4b1db6fcf5da.tD6ff3hrdA9n9BVf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.eae89799c230fd18
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical,
+      you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
+      @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+      @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+      @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
+      @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is
+      random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take
+      the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section" data-section="trigger"><p>You
+      are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/endure.webp
     name: Endure
     system:
@@ -68,37 +80,32 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
-          critical, you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
-          @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-          @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
-          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
-          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
-          take the @Identifier[core:damage]{damage} normally.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Endure
-      skill: true
       slug: endure
-      standard: true
       targets:
         - self
-      trigger: >-
-        <p>You are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
-        you.</p>
     type: ability
   - _id: Cb7kQBBWvBMtZdVs
     _key: "!items.effects!385a4b1db6fcf5da.Cb7kQBBWvBMtZdVs"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf8b295f6088182
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+      @Identifier[condition:deaf]{deaf}.</p></section><section class="teriock-section"
+      data-section="fail"><p>@Identifier[core:targets]{Targets} become
+      @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{targets'}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-aura.webp
     name: Battle Cry Aura
     system:
@@ -117,17 +124,13 @@ effects:
         components:
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       duration:
         raw: "1"
         unit: minute
       effectTypes:
         - loud
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
@@ -136,23 +139,24 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Cry Aura
-      requirements: <p>@Identifier[core:targets]{Target} is not @Identifier[condition:deaf]{deaf}.</p>
-      results:
-        fail: <p>@Identifier[core:targets]{Targets} become @Identifier[condition:frightened]{frightened}.</p>
-      skill: true
       slug: battle-cry-aura
-      standard: true
     type: ability
   - _id: 2VyV17pZry0Ofbrs
     _key: "!items.effects!385a4b1db6fcf5da.2VyV17pZry0Ofbrs"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
+    description: >-
+      <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p><section
+      class="teriock-section" data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
     name: Battle Cry Resistance
     system:
@@ -168,22 +172,20 @@ effects:
         unit: minute
       effectTypes:
         - resistance
-      endCondition: <p>You die or 1 minute passes without combat.</p>
       executionTime:
         base: a0
       interaction: manifest
-      overview:
-        base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Cry Resistance
-      skill: true
       slug: battle-cry-resistance
-      standard: true
       targets:
         - self
     type: ability
@@ -192,11 +194,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Bear Familiar
 system:
   creatureType: bear
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

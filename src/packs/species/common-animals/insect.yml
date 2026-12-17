@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!5b149f9b33fe4a81.GTYbl8YubhuhksSj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -49,9 +52,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -99,6 +99,7 @@ effects:
     _key: "!items.effects!5b149f9b33fe4a81.n7NeCwECs20GluNM"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -128,8 +129,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -177,6 +176,9 @@ effects:
     _key: "!items.effects!5b149f9b33fe4a81.zMK2yxPZePH8CXhg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flying.webp
     name: Flying
     system:
@@ -221,19 +223,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Flying
-      skill: true
       slug: flying
-      standard: true
       targets:
         - self
     type: ability
@@ -241,6 +241,9 @@ effects:
     _key: "!items.effects!5b149f9b33fe4a81.RnFqfZOwNoU5kM1V"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+    description: >-
+      <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+      light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
     name: Night Vision
     system:
@@ -267,10 +270,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
-          light.</p>
       powerSources:
         - martial
       range:
@@ -286,6 +285,7 @@ effects:
     _key: "!items.effects!5b149f9b33fe4a81.eSC6pAl2S5sytZ4t"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -299,8 +299,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -378,6 +376,15 @@ effects:
     _key: "!items.effects!5b149f9b33fe4a81.J7Z5ZTL78bdVpZyc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1a046cd851f312b9
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:poisoned]{poisoned}. The @Identifier[condition:poisoned]{poison} deals [[/damage
+      1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8
+      toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10
+      toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/poison-strike.webp
     name: Poison Strike
     system:
@@ -425,31 +432,22 @@ effects:
         unit: hour
       effectTypes:
         - poison
-      endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
-      overview:
-        fluent: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-          @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-          @Identifier[core:damage]{damage}.</p>
       powerSources:
         - alchemical
+      provisions:
+        - skill
       reference:
         license: teriock-tabletop
         wiki: Ability:Poison Strike
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-          @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-          @Identifier[core:damage]{damage}.</p>
-      skill: true
       slug: poison-strike
     type: ability
   - _id: ospPHH3qOeug7D02
     _key: "!items.effects!5b149f9b33fe4a81.ospPHH3qOeug7D02"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3RmQZ2V83ob5T8p7
+    description: >-
+      <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
+      @Identifier[ability:perceive]{Perceive}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/scouting.webp
     name: Scouting
     system:
@@ -464,20 +462,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
-          @Identifier[ability:perceive]{Perceive}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scouting
-      skill: true
       slug: scouting
-      standard: true
       targets:
         - self
       upgrades:

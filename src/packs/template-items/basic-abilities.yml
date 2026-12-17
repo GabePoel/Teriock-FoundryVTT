@@ -5,10 +5,17 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.JRlqvzCG63CDtZJt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3be95c2ecedbb9b9
+    description: >-
+      <p>You use the @Identifier[core:hit-points-and-mana-points]{MP} in a @Identifier[property:mana-storing]{mana
+      storing} to pay 1 or more of the @Identifier[core:hit-points-and-mana-points]{MP} for the
+      @Pack[teriock.abilities]{ability}.</p><section class="teriock-section" data-section="trigger"><p>You are spending
+      @Identifier[core:hit-points-and-mana-points]{MP} on some @Pack[teriock.abilities]{ability}.</p></section><section
+      class="teriock-section" data-section="requirements"><p>The @Identifier[keyword:invoke]{invoked}
+      @Pack[teriock.equipment]{armament} must be @Identifier[property:mana-storing]{mana storing} and have more than 0
+      stored @Identifier[core:hit-points-and-mana-points]{MP}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/access-stored-mana.webp
     name: Access Stored Mana
     system:
-      basic: true
       competence:
         raw: 1
       costs:
@@ -19,38 +26,36 @@ effects:
       executionTime:
         base: r0
       interaction: manifest
-      invoked: true
       kind: intrinsic
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You use the @Identifier[core:hit-points-and-mana-points]{MP} in a @Identifier[property:mana-storing]{mana
-          storing} to pay 1 or more of the @Identifier[core:hit-points-and-mana-points]{MP} for the
-          @Pack[teriock.abilities]{ability}.</p>
       powerSources:
         - magical
+      provisions:
+        - basic
+        - invoked
       reference:
         license: teriock-tabletop
         wiki: Ability:Access Stored Mana
-      requirements: >-
-        <p>The @Identifier[keyword:invoke]{invoked} @Pack[teriock.equipment]{armament} must be
-        @Identifier[property:mana-storing]{mana storing} and have more than 0 stored
-        @Identifier[core:hit-points-and-mana-points]{MP}.</p>
       slug: access-stored-mana
       targets:
         - ability
-      trigger: >-
-        <p>You are spending @Identifier[core:hit-points-and-mana-points]{MP} on some
-        @Pack[teriock.abilities]{ability}.</p>
     type: ability
   - _id: E6mD3m3aqKEARma4
     _key: "!items.effects!fb31c853fddd91bb.E6mD3m3aqKEARma4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f9a3e9199ffccc61
+    description: >-
+      <p>You try to help the triggering creature with the task, this typically grants the creature a
+      @Identifier[core:boons-and-banes]{boon} with whatever they were attempting, but the
+      @Identifier[core:game-master]{GM} may rule otherwise.</p><section class="teriock-section"
+      data-section="trigger"><p>Another creature is about to use an action that requires a
+      @Identifier[core:tradecrafts]{tradecraft check}, @Identifier[interaction:attack]{attack roll}, or some other
+      check.</p></section><section class="teriock-section" data-section="requirements"><p>You have already use
+      @Identifier[ability:prepare-aid]{Prepare Aid} to prepare to assist the creature or the
+      @Identifier[core:game-master]{GM} rules that this is unnecessary.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/aid.webp
     name: Aid
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -59,30 +64,25 @@ effects:
       interaction: manifest
       kind: intrinsic
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You try to help the triggering creature with the task, this typically grants the creature a
-          @Identifier[core:boons-and-banes]{boon} with whatever they were attempting, but the
-          @Identifier[core:game-master]{GM} may rule otherwise.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: unlimited
       reference:
         license: teriock-tabletop
         wiki: Ability:Aid
-      requirements: >-
-        <p>You have already use @Identifier[ability:prepare-aid]{Prepare Aid} to prepare to assist the creature or the
-        @Identifier[core:game-master]{GM} rules that this is unnecessary.</p>
       slug: aid
-      trigger: >-
-        <p>Another creature is about to use an action that requires a @Identifier[core:tradecrafts]{tradecraft check},
-        @Identifier[interaction:attack]{attack roll}, or some other check.</p>
     type: ability
   - _id: PoWmWx6brcGlJ8KL
     _key: "!items.effects!fb31c853fddd91bb.PoWmWx6brcGlJ8KL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f9a3e0199ffcbd16
+    description: >-
+      <p>You gain @Identifier[core:style-bonus]{SB} with all your @Identifier[property:weapon]{weapons} until the start
+      of your next turn.</p><section class="teriock-section" data-section="endCondition"><p>The start of your next
+      @Identifier[core:turns]{turn}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/aim.webp
     name: Aim
     system:
@@ -98,33 +98,29 @@ effects:
               type: upgrade
               value: "true"
           type: changes
-      basic: true
       competence:
         raw: 1
       delivery: self
       duration:
         raw: "10"
         unit: second
-      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
       expirations:
         - _id: 2a949cb4ad557294
           relation: executor
           type: combat
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You gain @Identifier[core:style-bonus]{SB} with all your @Identifier[property:weapon]{weapons} until the
-          start of your next turn.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Aim
       slug: aim
-      sustained: true
       targets:
         - self
     type: ability
@@ -132,6 +128,14 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.82eKeAWGMwGgyT3H"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.588f8a30011c331a
+    description: >-
+      <p>You attempt a @Identifier[core:tradecrafts]{tradecraft check}. The @Identifier[core:game-master]{GM} chooses
+      which @UUID[Compendium.teriock.rules.JournalEntry.tradecraft000000]{tradecraft} and what the
+      @Identifier[core:difficulty-class]{DC} is. They may also specify who should or shouldn't have knowledge of the
+      result of the [[/roll d20]]{1d20} roll.</p><div class="metadata" data-type="embedded-table"
+      data-table-name="Tradecraft Checks"></div><section class="teriock-section" data-section="fail"><p>Results are
+      determined by the @Identifier[core:game-master]{GM}.</p></section><section class="teriock-section"
+      data-section="save"><p>Results are determined by the @Identifier[core:game-master]{GM}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/attempt-check.webp
     name: Attempt Check
     system:
@@ -171,29 +175,20 @@ effects:
             - tracker
             - trader
           type: tradecraft
-      basic: true
       competence:
         raw: 1
       delivery: self
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You attempt a @Identifier[core:tradecrafts]{tradecraft check}. The @Identifier[core:game-master]{GM}
-          chooses which @UUID[Compendium.teriock.rules.JournalEntry.tradecraft000000]{tradecraft} and what the
-          @Identifier[core:difficulty-class]{DC} is. They may also specify who should or shouldn't have knowledge of the
-          result of the [[/roll d20]]{1d20} roll.</p><div class="metadata" data-type="embedded-table"
-          data-table-name="Tradecraft Checks"></div>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Attempt Check
-      results:
-        fail: <p>Results are determined by the @Identifier[core:game-master]{GM}.</p>
-        save: <p>Results are determined by the @Identifier[core:game-master]{GM}.</p>
       slug: attempt-check
       targets:
         - other
@@ -202,6 +197,16 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.wDdvW5ZZMj5RvOSx"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ca0258589122fc5a
+    description: >-
+      <p>You attempt to become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than the @Identifier[core:perception]{passive perception} (10 + 2 ×
+      @Identifier[core:perception]{PER}) of any creatures that could see you, you become
+      @Identifier[condition:hidden]{hidden} from them. The value you rolled is your hidden
+      @Identifier[core:difficulty-class]{DC}.</p><section class="teriock-section" data-section="requirements"><p>You are
+      in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which
+      the @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}.
+      You must remain in areas that maintain these conditions to stay
+      @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/attempt-hide.webp
     name: Attempt Hide
     system:
@@ -213,32 +218,21 @@ effects:
           relation: apply
           status: hidden
           type: status
-      basic: true
       competence:
         raw: 1
       delivery: self
       featSaveAttribute: snk
       interaction: feat
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You attempt to become @Identifier[condition:hidden]{hidden}. If the result of your
-          @Identifier[core:sneak]{SNK} @Identifier[interaction:feat]{save} is greater than the
-          @Identifier[core:perception]{passive perception} (10 + 2 × @Identifier[core:perception]{PER}) of any creatures
-          that could see you, you become @Identifier[condition:hidden]{hidden} from them. The value you rolled is your
-          hidden @Identifier[core:difficulty-class]{DC}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Attempt Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
       slug: attempt-hide
       targets:
         - self
@@ -247,6 +241,12 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.V6pU2uL3s0ffZvvD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9431e12b5bcbf286
+    description: >-
+      <p>You take control over something that requires @Identifier[core:presence]{presence}, becoming
+      @Identifier[core:presence]{attuned} to it.</p><section class="teriock-section" data-section="requirements"><p>You
+      are using @Identifier[core:targets]{target} @Pack[teriock.equipment]{armament} or mounted on
+      @Identifier[core:targets]{target} creature.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>This effect ends if you @Identifier[condition:dead]{die}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/attune.webp
     name: Attune
     system:
@@ -258,13 +258,11 @@ effects:
         - _id: 2pSv4HFYvuxbxDSa
           makeEffect: false
           type: override
-      basic: true
       competence:
         raw: 1
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>This effect ends if you @Identifier[condition:dead]{die}.</p>
       expirations:
         - _id: 05f6d4dd9db56877
           statuses:
@@ -273,22 +271,17 @@ effects:
           type: status
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You take control over something that requires @Identifier[core:presence]{presence}, becoming
-          @Identifier[core:presence]{attuned} to it.</p>
       powerSources:
         - spiritual
+      provisions:
+        - basic
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Attune
-      requirements: >-
-        <p>You are using @Identifier[core:targets]{target} @Pack[teriock.equipment]{armament} or mounted on
-        @Identifier[core:targets]{target} creature.</p>
       slug: attune
-      sustained: true
       targets:
         - armament
         - creature
@@ -297,6 +290,14 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.LfyEGosBLJgI1GD2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.abe68a5fdb824d6f
+    description: >-
+      <aside class="notification info"><p>There are many @Pack[teriock.abilities]{abilities},
+      @Pack[teriock.properties]{properties}, and other effects that alter the amount or type of
+      @Identifier[core:damage]{damage} your @Identifier[property:weapon]{weapon} may deal. These typically apply to this
+      and other @Identifier[interaction:attack]{attacks}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Deal @Identifier[core:standard-and-critical-damage]{critical
+      damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/basic-attack.webp
     name: Basic Attack
     system:
@@ -305,36 +306,33 @@ effects:
           common:
             - standardDamage
           type: common
-      basic: true
       competence:
         raw: 1
       effectTypes:
         - damaging
       kind: intrinsic
-      overview:
-        base: >-
-          <aside class="notification info"><p>There are many @Pack[teriock.abilities]{abilities},
-          @Pack[teriock.properties]{properties}, and other effects that alter the amount or type of
-          @Identifier[core:damage]{damage} your @Identifier[property:weapon]{weapon} may deal. These typically apply to
-          this and other @Identifier[interaction:attack]{attacks}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Basic Attack
-      results:
-        critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
-        hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       slug: basic-attack
     type: ability
   - _id: HVgGx8RWDcG7ijoq
     _key: "!items.effects!fb31c853fddd91bb.HVgGx8RWDcG7ijoq"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.085135acb4c1abd8
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>You are being
+      @Identifier[core:interactions]{attacked}.</p></section><section class="teriock-section" data-section="fail"><p>The
+      @Identifier[core:interactions]{attack's} effect applies.</p></section><section class="teriock-section"
+      data-section="save"><p>The @Identifier[core:interactions]{attack's} effect
+      @Identifier[core:fizzles]{fizzles}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/basic-block.webp
     name: Basic Block
     system:
-      basic: true
       competence:
         raw: 1
       delivery: armament
@@ -345,55 +343,61 @@ effects:
       maneuver: reactive
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Basic Block
-      results:
-        fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-        save: <p>The @Identifier[core:interactions]{attack's} effect @Identifier[core:fizzles]{fizzles}.</p>
       slug: basic-block
       targets:
         - attack
-      trigger: <p>You are being @Identifier[core:interactions]{attacked}.</p>
     type: ability
   - _id: Ab465VXNrigaCB5c
     _key: "!items.effects!fb31c853fddd91bb.Ab465VXNrigaCB5c"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.70f8b29c56b38454
+    description: >-
+      <p>You issue a command to a @Identifier[core:minions]{minion} that acts at your discretion. It gains 2 actions
+      that it can use before the end of your @Identifier[core:turns]{turn}. If you somehow used [[lookup
+      @this.doc.name]] as a @Identifier[maneuver:active]{free action} instead of a @Identifier[maneuver:active]{single
+      action}, then the minion gains only 1 action instead.</p><section class="teriock-section"
+      data-section="requirements"><p>You have a minion under your control.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/basic-command.webp
     name: Basic Command
     system:
-      basic: true
       competence:
         raw: 1
       delivery: sight
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You issue a command to a @Identifier[core:minions]{minion} that acts at your discretion. It gains 2 actions
-          that it can use before the end of your @Identifier[core:turns]{turn}. If you somehow used [[lookup
-          @this.doc.name]] as a @Identifier[maneuver:active]{free action} instead of a
-          @Identifier[maneuver:active]{single action}, then the minion gains only 1 action instead.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Basic Command
-      requirements: <p>You have a minion under your control.</p>
       slug: basic-command
     type: ability
   - _id: iS5ChHLj1EGXTZmD
     _key: "!items.effects!fb31c853fddd91bb.iS5ChHLj1EGXTZmD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5b580a9f5c496734
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>Another creature within range is being
+      @Identifier[interaction:attack]{attacked}.</p></section><section class="teriock-section"
+      data-section="requirements"><p>The @Pack[teriock.equipment]{armament} you're
+      @Identifier[core:deliveries]{delivering} this with has the @Identifier[property:blocking]{blocking
+      property}.</p></section><section class="teriock-section" data-section="fail"><p>The
+      @Identifier[core:interactions]{attack's} effect applies.</p></section><section class="teriock-section"
+      data-section="save"><p>The @Identifier[interaction:attack]{attack's} effect
+      @Identifier[core:fizzles]{fizzles}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/block-ally.webp
     name: Block Ally
     system:
-      basic: true
       competence:
         raw: 1
       delivery: shield
@@ -404,35 +408,29 @@ effects:
       maneuver: reactive
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Block Ally
-      requirements: >-
-        <p>The @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
-        @Identifier[property:blocking]{blocking property}.</p>
-      results:
-        fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-        save: <p>The @Identifier[interaction:attack]{attack's} effect @Identifier[core:fizzles]{fizzles}.</p>
       slug: block-ally
       targets:
         - attack
-      trigger: <p>Another creature within range is being @Identifier[interaction:attack]{attacked}.</p>
     type: ability
   - _id: EAqmfpgAUGCoYLHN
     _key: "!items.effects!fb31c853fddd91bb.EAqmfpgAUGCoYLHN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.747e6b8e50ae3cad
     description: >-
-      <section class="teriock-section" data-section="componentBreak"><p>When [[lookup @this.doc.name]] is used, the item
-      that delivers it becomes @Identifier[property:shattered]{shattered}.</p></section><section class="teriock-section"
-      data-section="trigger"><p>A @Identifier[delivery:cone]{cone} would @Identifier[core:targets]{target}
-      you.</p></section><section class="teriock-section" data-section="requirements"><p>The
-      @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
-      @Identifier[property:blocking]{blocking property}. The @Pack[teriock.abilities]{ability}
-      @Identifier[core:targets]{targeting} you is a @Identifier[delivery:cone]{cone}.</p></section><section
-      class="teriock-section" data-section="fail"><p>The @Identifier[delivery:cone]{cone's} effect applies to
-      you.</p></section><section class="teriock-section" data-section="save"><p>The @Identifier[delivery:cone]{cone's}
-      effect @Identifier[core:fizzles]{fizzles} against you.</p></section>
+      <section class="teriock-section" data-section="trigger"><p>A @Identifier[delivery:cone]{cone} would
+      @Identifier[core:targets]{target} you.</p></section><section class="teriock-section"
+      data-section="requirements"><p>The @Pack[teriock.equipment]{armament} you're
+      @Identifier[core:deliveries]{delivering} this with has the @Identifier[property:blocking]{blocking property}. The
+      @Pack[teriock.abilities]{ability} @Identifier[core:targets]{targeting} you is a
+      @Identifier[delivery:cone]{cone}.</p></section><section class="teriock-section" data-section="fail"><p>The
+      @Identifier[delivery:cone]{cone's} effect applies to you.</p></section><section class="teriock-section"
+      data-section="save"><p>The @Identifier[delivery:cone]{cone's} effect @Identifier[core:fizzles]{fizzles} against
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/block-cone.webp
     name: Block Cone
     system:
@@ -441,7 +439,6 @@ effects:
           common:
             - shatter
           type: common
-      basic: true
       competence:
         raw: 1
       costs:
@@ -455,25 +452,24 @@ effects:
       maneuver: reactive
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Block Cone
-      requirements: >-
-        <p>The @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
-        @Identifier[property:blocking]{blocking property}. The @Pack[teriock.abilities]{ability}
-        @Identifier[core:targets]{targeting} you is a @Identifier[delivery:cone]{cone}.</p>
-      results:
-        fail: <p>The @Identifier[delivery:cone]{cone's} effect applies to you.</p>
-        save: <p>The @Identifier[delivery:cone]{cone's} effect @Identifier[core:fizzles]{fizzles} against you.</p>
       slug: block-cone
       targets:
         - ability
-      trigger: <p>A @Identifier[delivery:cone]{cone} would @Identifier[core:targets]{target} you.</p>
     type: ability
   - _id: cz8cKzPPUTA1DCeC
     _key: "!items.effects!fb31c853fddd91bb.cz8cKzPPUTA1DCeC"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.29ffc7a7e41b1e78
+    description: >-
+      <p>@Identifier[core:targets]{Target} is @Identifier[condition:burned]{burned}.</p><section class="teriock-section"
+      data-section="requirements"><p>The @Pack[teriock.equipment]{armament} you're
+      @Identifier[core:deliveries]{delivering} this with has the @Identifier[property:burning]{burning
+      property}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/burn.webp
     name: Burn
     system:
@@ -482,7 +478,6 @@ effects:
           relation: apply
           status: burned
           type: status
-      basic: true
       competence:
         raw: 1
       delivery: armament
@@ -491,22 +486,27 @@ effects:
       executionTime:
         base: a3
       kind: intrinsic
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is @Identifier[condition:burned]{burned}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Burn
-      requirements: >-
-        <p>The @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
-        @Identifier[property:burning]{burning property}.</p>
       slug: burn
     type: ability
   - _id: bvBJvXq6JaID24XD
     _key: "!items.effects!fb31c853fddd91bb.bvBJvXq6JaID24XD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6E1L4yHlYGd0QT0l
+    description: >-
+      <p>You catch the equipment. If multiple creatures are all trying to catch the same equipment, they all roll
+      [[/roll 1d20]]{1d20}. The creature with the highest roll catches the equipment. Ties are resolved by conducting
+      additional rolls until there is a winner.</p><section class="teriock-section" data-section="trigger"><p>A
+      @Pack[teriock.equipment]{piece of equipment} within @Identifier[core:range]{range} is falling or flying
+      by.</p></section><section class="teriock-section" data-section="proficient"><p>You instead roll [[/roll 1d20 +
+      @p]]{1d20 + P}.</p></section><section class="teriock-section" data-section="fluent"><p>You instead roll [[/roll
+      1d20 + @f]]{1d20 + F}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/catch-item.webp
     name: Catch Item
     system:
@@ -541,7 +541,6 @@ effects:
             label: Roll Contested Catch
           formula: 1d20 + @f
           type: roll
-      basic: true
       competence:
         raw: 1
       delivery: hand
@@ -550,33 +549,31 @@ effects:
       interaction: manifest
       kind: intrinsic
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You catch the equipment. If multiple creatures are all trying to catch the same equipment, they all roll
-          [[/roll 1d20]]{1d20}. The creature with the highest roll catches the equipment. Ties are resolved by
-          conducting additional rolls until there is a winner.</p>
-        fluent: <p>You instead roll [[/roll 1d20 + @f]]{1d20 + F}.</p>
-        proficient: <p>You instead roll [[/roll 1d20 + @p]]{1d20 + P}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Catch Item
       slug: catch-item
       targets:
         - armament
-      trigger: >-
-        <p>A @Pack[teriock.equipment]{piece of equipment} within @Identifier[core:range]{range} is falling or flying
-        by.</p>
     type: ability
   - _id: FGLipV3PVHtAIM3u
     _key: "!items.effects!fb31c853fddd91bb.FGLipV3PVHtAIM3u"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9f328bb1ed154fe2
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>You detect whether or not the
+      @Identifier[core:targets]{target} is @Identifier[condition:disguised]{disguised}, but you can't determine the true
+      form of the target.</p></section><section class="teriock-section" data-section="save"><p>You detect that the
+      @Identifier[core:targets]{target} is not @Identifier[condition:disguised]{disguised}, regardless of whether or not
+      they actually are. This also applies if [[lookup @this.doc.name]] is @Identifier[keyword:resistance]{resisted} or
+      @Identifier[core:fizzles]{fizzles} for some other reason.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/check-disguise.webp
     name: Check Disguise
     system:
-      basic: true
       competence:
         raw: 1
       delivery: sight
@@ -589,26 +586,23 @@ effects:
       kind: intrinsic
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Check Disguise
-      results:
-        fail: >-
-          <p>You detect whether or not the @Identifier[core:targets]{target} is
-          @Identifier[condition:disguised]{disguised}, but you can't determine the true form of the target.</p>
-        save: >-
-          <p>You detect that the @Identifier[core:targets]{target} is not @Identifier[condition:disguised]{disguised},
-          regardless of whether or not they actually are. This also applies if [[lookup @this.doc.name]] is
-          @Identifier[keyword:resistance]{resisted} or @Identifier[core:fizzles]{fizzles} for some other reason.</p>
       slug: check-disguise
     type: ability
   - _id: VDRAiOkwFeJb70dz
     _key: "!items.effects!fb31c853fddd91bb.VDRAiOkwFeJb70dz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a4b91c07bb029f21
+    description: >-
+      <p>You release control over something you were @Identifier[core:presence]{attuned} to that requires
+      @Identifier[core:presence]{presence}, freeing yourself to control something else in the process.</p>
     img: systems/teriock/src/assets/thumbnails/ability/deattune.webp
     name: Deattune
     system:
@@ -617,7 +611,6 @@ effects:
           common:
             - deattune
           type: common
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -628,12 +621,10 @@ effects:
       interaction: manifest
       kind: intrinsic
       maneuver: slow
-      overview:
-        base: >-
-          <p>You release control over something you were @Identifier[core:presence]{attuned} to that requires
-          @Identifier[core:presence]{presence}, freeing yourself to control something else in the process.</p>
       powerSources:
         - spiritual
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -647,10 +638,23 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.FBvq2pdPaGjoVd06"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.118631dc5df12c98
+    description: >-
+      <p>Rather than acting now, you [[lookup @this.doc.name style=lower]] until a later time. The rest of your
+      @Identifier[core:turns]{turn} doesn't happen yet. Instead, you're removed from the initiative order. You can
+      return to the initiative order at the end of any other creature's turn. This permanently changes your initiative
+      to the new position. You can't use any @Identifier[maneuver:reactive]{reaction abilities} until you return to the
+      initiative order. If you [[lookup @this.doc.name]] for an entire @Identifier[core:rounds]{round} without returning
+      to the initiative order, the actions from the [[lookup @this.doc.name style=lower]]ed turn are lost, your
+      initiative order doesn't change, and your next turn occurs at your original position in the initiative
+      order.</p><p>When you use [[lookup @this.doc.name]], any negative effects that normally occur at the start or end
+      of your turn occur immediately when you use the [[lookup @this.doc.name style=lower]]ed action. Any beneficial
+      effects that would end at any point during your turn also end. The @Identifier[core:game-master]{GM} might
+      determine that other effects end when you use [[lookup @this.doc.name]] as well. Essentially, you can't [[lookup
+      @this.doc.name]] to avoid negative consequences that would happen on your turn or to extend beneficial effects
+      that would end on your turn.</p>
     img: systems/teriock/src/assets/thumbnails/ability/delay.webp
     name: Delay
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -659,23 +663,10 @@ effects:
         unit: second
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>Rather than acting now, you [[lookup @this.doc.name style=lower]] until a later time. The rest of your
-          @Identifier[core:turns]{turn} doesn't happen yet. Instead, you're removed from the initiative order. You can
-          return to the initiative order at the end of any other creature's turn. This permanently changes your
-          initiative to the new position. You can't use any @Identifier[maneuver:reactive]{reaction abilities} until you
-          return to the initiative order. If you [[lookup @this.doc.name]] for an entire @Identifier[core:rounds]{round}
-          without returning to the initiative order, the actions from the [[lookup @this.doc.name style=lower]]ed turn
-          are lost, your initiative order doesn't change, and your next turn occurs at your original position in the
-          initiative order.</p><p>When you use [[lookup @this.doc.name]], any negative effects that normally occur at
-          the start or end of your turn occur immediately when you use the [[lookup @this.doc.name style=lower]]ed
-          action. Any beneficial effects that would end at any point during your turn also end. The
-          @Identifier[core:game-master]{GM} might determine that other effects end when you use [[lookup
-          @this.doc.name]] as well. Essentially, you can't [[lookup @this.doc.name]] to avoid negative consequences that
-          would happen on your turn or to extend beneficial effects that would end on your turn.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -689,6 +680,21 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.ykSyX5aXQvNgK5hO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.313897040d80e84d
+    description: >-
+      <p>The @Identifier[core:targets]{target} of [[lookup @this.doc.name]] can be anything that you suspect might be an
+      @Identifier[keyword:illusionary]{illusion}. Instead of the @Identifier[core:targets]{target} making the
+      @Identifier[interaction:feat]{feat save}, you do. The @Identifier[core:difficulty-class]{DC} of the [[lookup
+      @this.doc.name]] is determined by the type of @Identifier[keyword:illusionary]{illusion} are you
+      @Identifier[core:targets]{targeting}. If you @Identifier[keyword:resistance]{resist} or are
+      @Identifier[keyword:immunity]{immune} to @Identifier[effect:mental]{mental effects}, then you are
+      @Identifier[core:fluency-bonus]{fluent} in [[lookup @this.doc.name]].</p><section class="teriock-section"
+      data-section="requirements"><p>You are able to see or otherwise directly sense the
+      @Identifier[core:targets]{target}.</p></section><section class="teriock-section" data-section="save"><p>You
+      alleviate the effects of some @Identifier[keyword:illusionary]{illusion}, depending on its
+      strength.</p></section><section class="teriock-section" data-section="fluent"><p>You are
+      @Identifier[keyword:adept]{adept} at [[lookup @this.doc.name]].</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+      @Identifier[core:difficulty-class]{DC} of the [[lookup @this.doc.name]] decreases by 2.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/disbelieve.webp
     name: Disbelieve
     system:
@@ -711,7 +717,6 @@ effects:
         - _id: FMc6LWSrSgneDzxR
           rollFormula: "@choice.illusion - 2 * @h"
           type: override
-      basic: true
       competence:
         raw: 1
       delivery: sight
@@ -721,35 +726,19 @@ effects:
       effectTypes:
         - sensory
       featSaveAttribute: int
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:difficulty-class]{DC} of the [[lookup @this.doc.name]] decreases by 2.</p>
       interaction: feat
       kind: intrinsic
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{target} of [[lookup @this.doc.name]] can be anything that you suspect might
-          be an @Identifier[keyword:illusionary]{illusion}. Instead of the @Identifier[core:targets]{target} making the
-          @Identifier[interaction:feat]{feat save}, you do. The @Identifier[core:difficulty-class]{DC} of the [[lookup
-          @this.doc.name]] is determined by the type of @Identifier[keyword:illusionary]{illusion} are you
-          @Identifier[core:targets]{targeting}. If you @Identifier[keyword:resistance]{resist} or are
-          @Identifier[keyword:immunity]{immune} to @Identifier[effect:mental]{mental effects}, then you are
-          @Identifier[core:fluency-bonus]{fluent} in [[lookup @this.doc.name]].</p>
-        fluent: <p>You are @Identifier[keyword:adept]{adept} at [[lookup @this.doc.name]].</p>
       powerSources:
         - unknown
+      provisions:
+        - basic
+        - heightenable
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Disbelieve
-      requirements: <p>You are able to see or otherwise directly sense the @Identifier[core:targets]{target}.</p>
-      results:
-        save: >-
-          <p>You alleviate the effects of some @Identifier[keyword:illusionary]{illusion}, depending on its
-          strength.</p>
       slug: disbelieve
       targets:
         - other
@@ -758,17 +747,18 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.POHUeg3dSg1X1lyc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8b3b8ce88c26e514
+    description: >-
+      <p>Your @Identifier[ability:move]{movement} does not trigger @Identifier[ability:opportunity-attack]{Opportunity
+      Attack}.</p><section class="teriock-section" data-section="endCondition"><p>The turn ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/disengage.webp
     name: Disengage
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
       duration:
         raw: "5"
         unit: second
-      endCondition: <p>The turn ends.</p>
       expirations:
         - _id: f953eeab832f574e
           relation: everyone
@@ -776,12 +766,10 @@ effects:
           type: combat
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>Your @Identifier[ability:move]{movement} does not trigger
-          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -795,6 +783,9 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.lwgGDdBlrKl5Z1yA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a2f63e82f90e7b12
+    description: >-
+      <p>You fall @Identifier[condition:prone]{prone}.</p><section class="teriock-section"
+      data-section="requirements"><p>You are not @Identifier[condition:prone]{prone}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/drop-prone.webp
     name: Drop Prone
     system:
@@ -806,7 +797,6 @@ effects:
           relation: apply
           status: prone
           type: status
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -814,16 +804,15 @@ effects:
         - movement
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: <p>You fall @Identifier[condition:prone]{prone}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Drop Prone
-      requirements: <p>You are not @Identifier[condition:prone]{prone}.</p>
       slug: drop-prone
       targets:
         - self
@@ -832,6 +821,13 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.CmE0DL2HHoOjJtkT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e40086ba38f33cb
+    description: >-
+      <p>Make a @Identifier[core:difficulty-class]{DC} 10 [[/tc herbalist]]{herbalist check}.</p><section
+      class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:unconscious]{unconscious}.</p></section><section class="teriock-section"
+      data-section="fail"><p>@Identifier[core:targets]{Target} remains
+      @Identifier[condition:unconscious]{unconscious}.</p></section><section class="teriock-section"
+      data-section="save"><p>@Identifier[core:targets]{Target} is @Identifier[keyword:awaken]{awakened}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/first-aid.webp
     name: First Aid
     system:
@@ -846,7 +842,6 @@ effects:
           tradecrafts:
             - herbalist
           type: tradecraft
-      basic: true
       competence:
         raw: 1
       delivery: hand
@@ -854,44 +849,39 @@ effects:
         - awakening
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: <p>Make a @Identifier[core:difficulty-class]{DC} 10 [[/tc herbalist]]{herbalist check}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:First Aid
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:unconscious]{unconscious}.</p>
-      results:
-        fail: <p>@Identifier[core:targets]{Target} remains @Identifier[condition:unconscious]{unconscious}.</p>
-        save: <p>@Identifier[core:targets]{Target} is @Identifier[keyword:awaken]{awakened}.</p>
       slug: first-aid
     type: ability
   - _id: jssjsGUiEshizG7j
     _key: "!items.effects!fb31c853fddd91bb.jssjsGUiEshizG7j"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.647281a76d60124a
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>If the target was @Identifier[keyword:transformed]{minorly
+      transformed}, they revert to their original form.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/force-revert.webp
     name: Force Revert
     system:
-      basic: true
       competence:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       kind: intrinsic
       powerSources:
         - spiritual
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Force Revert
-      results:
-        hit: >-
-          <p>If the target was @Identifier[keyword:transformed]{minorly transformed}, they revert to their original
-          form.</p>
       slug: force-revert
       targets:
         - armament
@@ -901,6 +891,11 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.DbayMYsnFvfiLKnL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ee1a91137da362cf
+    description: >-
+      <p>You use your hand or hands to manipulate an object or the terrain. You can grab an unattended or stored object,
+      draw a weapon, swap a held @Pack[teriock.equipment]{armament} for another, open a door, or achieve a similar
+      effect. On rare occasions, the @Identifier[core:game-master]{GM} may request some sort of check or dice roll to
+      see if your [[lookup @this.doc.name]]ion was successful.</p>
     img: systems/teriock/src/assets/thumbnails/ability/interact.webp
     name: Interact
     system:
@@ -917,20 +912,15 @@ effects:
           localQualifier: "@type.equipment"
           overrideData: true
           type: useDocuments
-      basic: true
       competence:
         raw: 1
       delivery: hand
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You use your hand or hands to manipulate an object or the terrain. You can grab an unattended or stored
-          object, draw a weapon, swap a held @Pack[teriock.equipment]{armament} for another, open a door, or achieve a
-          similar effect. On rare occasions, the @Identifier[core:game-master]{GM} may request some sort of check or
-          dice roll to see if your [[lookup @this.doc.name]]ion was successful.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Interact
@@ -942,6 +932,13 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.D9ZSdArSez9A94R9"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.30c4bddc69acb03b
+    description: >-
+      <p>This cannot reduce the @Identifier[core:targets]{target's} @Identifier[core:hit-points-and-mana-points]{HP} to
+      below 0.</p><section class="teriock-section" data-section="requirements"><p>This
+      @Identifier[interaction:attack]{attack} must be @Identifier[keyword:melee]{mêlée}.</p></section><section
+      class="teriock-section" data-section="hit"><p>Deal @Identifier[core:standard-and-critical-damage]{standard
+      damage}.</p></section><section class="teriock-section" data-section="critHit"><p>Deal
+      @Identifier[core:standard-and-critical-damage]{critical damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockout-attack.webp
     name: Knockout Attack
     system:
@@ -950,37 +947,35 @@ effects:
           common:
             - standardDamage
           type: common
-      basic: true
       competence:
         raw: 1
       effectTypes:
         - damaging
         - knockout
       kind: intrinsic
-      overview:
-        base: >-
-          <p>This cannot reduce the @Identifier[core:targets]{target's} @Identifier[core:hit-points-and-mana-points]{HP}
-          to below 0.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockout Attack
-      requirements: <p>This @Identifier[interaction:attack]{attack} must be @Identifier[keyword:melee]{mêlée}.</p>
-      results:
-        critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
-        hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       slug: knockout-attack
     type: ability
   - _id: 6dqNppKnDRwO2C3W
     _key: "!items.effects!fb31c853fddd91bb.6dqNppKnDRwO2C3W"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6697b9b6136303bf
+    description: >-
+      <p>You are @Identifier[condition:melee-dodging]{mêlée dodging} until the start of your next
+      @Identifier[core:turns]{turn}.</p><section class="teriock-section" data-section="requirements"><p>You are not
+      @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
+      @Identifier[condition:immobilized]{immobilized}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>The start of your next @Identifier[core:turns]{turn}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/melee-dodge.webp
     name: Mêlée Dodge
     showIcon: 0
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -989,25 +984,19 @@ effects:
         unit: second
       effectTypes:
         - movement
-      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You are @Identifier[condition:melee-dodging]{mêlée dodging} until the start of your next
-          @Identifier[core:turns]{turn}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Mêlée Dodge
-      requirements: >-
-        <p>You are not @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
-        @Identifier[condition:immobilized]{immobilized}.</p>
       slug: melee-dodge
-      sustained: true
       targets:
         - self
     type: ability
@@ -1015,6 +1004,12 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.abmIBDAp1NZH9KOt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.867b29acdd898c64
+    description: >-
+      <p>You are @Identifier[condition:missile-dodging]{missile dodging} until the start of your next
+      @Identifier[core:turns]{turn}.</p><section class="teriock-section" data-section="requirements"><p>You are not
+      @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
+      @Identifier[condition:immobilized]{immobilized}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>The start of your next @Identifier[core:turns]{turn}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/missile-dodge.webp
     name: Missile Dodge
     system:
@@ -1022,7 +1017,6 @@ effects:
         - _id: 858320f85f928105
           status: missile-dodging
           type: status
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1031,29 +1025,23 @@ effects:
         unit: second
       effectTypes:
         - movement
-      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
       expirations:
         - _id: 66672059c7a29a30
           relation: executor
           type: combat
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You are @Identifier[condition:missile-dodging]{missile dodging} until the start of your next
-          @Identifier[core:turns]{turn}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Missile Dodge
-      requirements: >-
-        <p>You are not @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
-        @Identifier[condition:immobilized]{immobilized}.</p>
       slug: missile-dodge
-      sustained: true
       targets:
         - self
     type: ability
@@ -1061,10 +1049,14 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.U89GoivK4h73SKPe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.379c18aec5654894
+    description: >-
+      <p>You [[lookup @this.doc.name style=lower]] a distance up to your @Identifier[core:movement-speed]{movement
+      speed} on the ground. If you have a @Identifier[core:movement-speed]{fly speed} or
+      @Identifier[core:movement-speed]{swim speed} then you may [[lookup @this.doc.name style=lower]] in the air or in
+      water accordingly. The same applies for other types of [[lookup @this.doc.name style=lower]]ment as well.</p>
     img: systems/teriock/src/assets/thumbnails/ability/move.webp
     name: Move
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1072,15 +1064,10 @@ effects:
         - movement
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You [[lookup @this.doc.name style=lower]] a distance up to your @Identifier[core:movement-speed]{movement
-          speed} on the ground. If you have a @Identifier[core:movement-speed]{fly speed} or
-          @Identifier[core:movement-speed]{swim speed} then you may [[lookup @this.doc.name style=lower]] in the air or
-          in water accordingly. The same applies for other types of [[lookup @this.doc.name style=lower]]ment as
-          well.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -1094,6 +1081,15 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.1M0r5PLFMGHWJEz1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.17fc3243bc095d3c
+    description: >-
+      <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
+      @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature using a
+      different @Identifier[property:weapon]{weapon} or hand than the triggering
+      @Identifier[interaction:attack]{attack}.</p><section class="teriock-section" data-section="trigger"><p>You have
+      just made an @Identifier[interaction:attack]{attack} against a creature other than yourself.</p></section><section
+      class="teriock-section" data-section="requirements"><p>You have a second @Identifier[property:weapon]{weapon} or
+      hand that is capable of making an @Identifier[interaction:attack]{attack} and that did not make the triggering
+      @Identifier[interaction:attack]{attack}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/off-hand-attack.webp
     name: Off-Hand Attack
     system:
@@ -1102,7 +1098,6 @@ effects:
           interactInExecution: true
           localQualifier: and(@type.ability, @interaction.attack, @maneuver.active, @time.a1, or(@delivery.hand, @delivery.weapon))
           type: useDocuments
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1111,32 +1106,30 @@ effects:
       interaction: manifest
       kind: intrinsic
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
-          @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature using
-          a different @Identifier[property:weapon]{weapon} or hand than the triggering
-          @Identifier[interaction:attack]{attack}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Off-Hand Attack
-      requirements: >-
-        <p>You have a second @Identifier[property:weapon]{weapon} or hand that is capable of making an
-        @Identifier[interaction:attack]{attack} and that did not make the triggering
-        @Identifier[interaction:attack]{attack}.</p>
       slug: off-hand-attack
       targets:
         - self
-      trigger: <p>You have just made an @Identifier[interaction:attack]{attack} against a creature other than yourself.</p>
     type: ability
   - _id: jeCA9hap4ZyKB7HX
     _key: "!items.effects!fb31c853fddd91bb.jeCA9hap4ZyKB7HX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.af98c06b062a4f8a
+    description: >-
+      <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
+      @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering
+      creature.</p><section class="teriock-section" data-section="trigger"><p>A creature moves outside of your reach.
+      This is also triggered when a creature @Identifier[ability:reload]{reloads},
+      @Identifier[interaction:attack]{attacks} with, or @Identifier[ability:interact]{interacts} to activate an
+      @Identifier[property:involved]{involved} @Pack[teriock.equipment]{armament}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/opportunity-attack.webp
     name: Opportunity Attack
     system:
@@ -1145,7 +1138,6 @@ effects:
           interactInExecution: true
           localQualifier: and(@type.ability, @interaction.attack, @time.a1, or(@delivery.weapon, @delivery.hand))
           type: useDocuments
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1154,12 +1146,10 @@ effects:
       interaction: manifest
       kind: intrinsic
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
-          @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -1168,38 +1158,31 @@ effects:
       slug: opportunity-attack
       targets:
         - self
-      trigger: >-
-        <p>A creature moves outside of your reach. This is also triggered when a creature
-        @Identifier[ability:reload]{reloads}, @Identifier[interaction:attack]{attacks} with, or
-        @Identifier[ability:interact]{interacts} to activate an @Identifier[property:involved]{involved}
-        @Pack[teriock.equipment]{armament}.</p>
     type: ability
   - _id: CeQm0KAZm1TxPRKP
     _key: "!items.effects!fb31c853fddd91bb.CeQm0KAZm1TxPRKP"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ec08fec8a8fc0959
+    description: >-
+      <p>If the @Identifier[core:targets]{target} is "@Identifier[damage:financial]{indebted}", this pays off an amount
+      of their debt equal to the amount of [[gp]] paid upon using [[lookup @this.doc.name]].</p><section
+      class="teriock-section" data-section="costGp"><p>An amount of [[gp]] of your choosing.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/pay-gold.webp
     name: Pay Gold
     system:
-      basic: true
       competence:
         raw: 1
       costs:
         components:
           - material
-        primary:
-          gp:
-            description: <p>An amount of [[gp]] of your choosing.</p>
       delivery: self
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>If the @Identifier[core:targets]{target} is "@Identifier[damage:financial]{indebted}", this pays off an
-          amount of their debt equal to the amount of [[gp]] paid upon using [[lookup @this.doc.name]].</p>
       powerSources:
         - divine
         - financial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -1211,25 +1194,22 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.S98GABRDaGBT6Md1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a41c839412dab38c
+    description: >-
+      <p>The @Identifier[core:hit-points-and-mana-points]{MP} is spent into the target. Any effects are determined by
+      the @Identifier[core:game-master]{GM}.</p><section class="teriock-section" data-section="costMp"><p>An amount of
+      @Identifier[core:hit-points-and-mana-points]{MP} of your choosing.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/pay-mana.webp
     name: Pay Mana
     system:
-      basic: true
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: <p>An amount of @Identifier[core:hit-points-and-mana-points]{MP} of your choosing.</p>
       delivery: hand
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>The @Identifier[core:hit-points-and-mana-points]{MP} is spent into the target. Any effects are determined
-          by the @Identifier[core:game-master]{GM}.</p>
       powerSources:
         - spiritual
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Pay Mana
@@ -1243,10 +1223,14 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.QC2SlrNo7gXmKkEx"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3c07df0ef3481aa6
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>You do not see any @Identifier[condition:hidden]{hidden}
+      creatures with a hidden @Identifier[core:difficulty-class]{DC} greater than your roll.</p></section><section
+      class="teriock-section" data-section="save"><p>You see any @Identifier[condition:hidden]{hidden} creatures with a
+      hidden @Identifier[core:difficulty-class]{DC} less than or equal to your roll.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/perceive.webp
     name: Perceive
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1257,18 +1241,13 @@ effects:
       kind: intrinsic
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Perceive
-      results:
-        fail: >-
-          <p>You do not see any @Identifier[condition:hidden]{hidden} creatures with a hidden
-          @Identifier[core:difficulty-class]{DC} greater than your roll.</p>
-        save: >-
-          <p>You see any @Identifier[condition:hidden]{hidden} creatures with a hidden
-          @Identifier[core:difficulty-class]{DC} less than or equal to your roll.</p>
       slug: perceive
       targets:
         - self
@@ -1277,20 +1256,20 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.T1E2mFn4Y44btbo6"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c6ef7bdb1f16f36b
+    description: >-
+      <p>You can treat a type of @Identifier[damage:hack]{hack damage} you've taken as though it is one step
+      lower.</p><section class="teriock-section" data-section="endCondition"><p>The turn ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/power-through.webp
     name: Power Through
     system:
-      basic: true
       competence:
         raw: 1
       costs:
         primary:
-          hp:
-            formula: "5"
+          hp: "5"
       duration:
         raw: "5"
         unit: second
-      endCondition: <p>The turn ends.</p>
       executionTime:
         base: a0
       expirations:
@@ -1300,12 +1279,10 @@ effects:
           type: combat
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You can treat a type of @Identifier[damage:hack]{hack damage} you've taken as though it is one step
-          lower.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Power Through
@@ -1315,10 +1292,14 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.XsjuZ4s5lsUrpECL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3519f9ddb18ebec2
+    description: >-
+      <p>You prepare to help a creature you can see with something that requires a
+      @Identifier[core:tradecrafts]{tradecraft check}, @Identifier[interaction:attack]{attack roll}, or some other
+      check. You are now able to use @Identifier[ability:aid]{Aid} when they make the check. The
+      @Identifier[core:game-master]{GM} may rule that this takes additional time or add other stipulations.</p>
     img: systems/teriock/src/assets/thumbnails/ability/prepare-aid.webp
     name: Prepare Aid
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1327,14 +1308,10 @@ effects:
         unit: minute
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You prepare to help a creature you can see with something that requires a
-          @Identifier[core:tradecrafts]{tradecraft check}, @Identifier[interaction:attack]{attack roll}, or some other
-          check. You are now able to use @Identifier[ability:aid]{Aid} when they make the check. The
-          @Identifier[core:game-master]{GM} may rule that this takes additional time or add other stipulations.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -1348,6 +1325,12 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.2Bi90gjVzz73VGei"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d541e7e60ee1830a
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>If the @Identifier[core:targets]{target} is an
+      @Pack[teriock.equipment]{armament}, you know if it is @Identifier[property:magic]{magical} or not. If it is a
+      creature, then you know if they have any @Identifier[core:sustained]{sustained}
+      @Identifier[source:magical]{magical abilities} currently active on them or if they themselves are intrinsically
+      magical in some way.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/read-magic.webp
     name: Read Magic
     system:
@@ -1356,7 +1339,6 @@ effects:
           common:
             - readMagic
           type: common
-      basic: true
       competence:
         raw: 1
       delivery: hand
@@ -1365,15 +1347,11 @@ effects:
       kind: intrinsic
       powerSources:
         - magical
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Read Magic
-      results:
-        hit: >-
-          <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
-          @Identifier[property:magic]{magical} or not. If it is a creature, then you know if they have any
-          @Identifier[core:sustained]{sustained} @Identifier[source:magical]{magical abilities} currently active on them
-          or if they themselves are intrinsically magical in some way.</p>
       slug: read-magic
       targets:
         - armament
@@ -1383,10 +1361,19 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.5fCeEbbdHSiknGCj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c13a2548d254014
+    description: >-
+      <p>You prepare to use an action that will occur outside your turn. Choose a @Identifier[maneuver:active]{single
+      action} or @Identifier[maneuver:active]{free action ability} you can use, and designate a trigger. Your turn then
+      ends. If the trigger you designated occurs before the start of your next turn, you can use the chosen
+      @Identifier[maneuver:active]{ability} as a @Identifier[maneuver:reactive]{reaction} (provided you still meet the
+      requirements to use it).</p><p>If you have an @Identifier[core:multiple-attacks]{attack penalty} from making
+      multiple @Identifier[interaction:attack]{attacks} and your readied @Identifier[maneuver:active]{ability} is an
+      @Identifier[interaction:attack]{attack ability}, your readied @Identifier[maneuver:active]{ability} takes the same
+      @Identifier[core:multiple-attacks]{attack penalty} you had at the time you used [[lookup @this.doc.name]]. This is
+      one of the few times the @Identifier[core:multiple-attacks]{attack penalty} applies when it's not your turn.</p>
     img: systems/teriock/src/assets/thumbnails/ability/ready.webp
     name: Ready
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1395,28 +1382,17 @@ effects:
         unit: second
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You prepare to use an action that will occur outside your turn. Choose a
-          @Identifier[maneuver:active]{single action} or @Identifier[maneuver:active]{free action ability} you can use,
-          and designate a trigger. Your turn then ends. If the trigger you designated occurs before the start of your
-          next turn, you can use the chosen @Identifier[maneuver:active]{ability} as a
-          @Identifier[maneuver:reactive]{reaction} (provided you still meet the requirements to use it).</p><p>If you
-          have an @Identifier[core:multiple-attacks]{attack penalty} from making multiple
-          @Identifier[interaction:attack]{attacks} and your readied @Identifier[maneuver:active]{ability} is an
-          @Identifier[interaction:attack]{attack ability}, your readied @Identifier[maneuver:active]{ability} takes the
-          same @Identifier[core:multiple-attacks]{attack penalty} you had at the time you used [[lookup
-          @this.doc.name]]. This is one of the few times the @Identifier[core:multiple-attacks]{attack penalty} applies
-          when it's not your turn.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Ready
       slug: ready
-      sustained: true
       targets:
         - self
     type: ability
@@ -1424,6 +1400,17 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.BuQN3O8E5XFxzMoq"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.39fe143046e00a5b
+    description: >-
+      <p>You can spend one or more @Identifier[core:hit-points-and-mana-points]{hit} and
+      @Identifier[core:hit-points-and-mana-points]{mana dice} at the end of a @Identifier[core:short-rest]{short rest},
+      up to the creature's total number of @Identifier[core:hit-points-and-mana-points]{hit} and
+      @Identifier[core:hit-points-and-mana-points]{mana dice}. For each @Identifier[core:hit-points-and-mana-points]{hit
+      die} spent in this way, regain the number rolled plus @Identifier[core:proficiency-bonus]{P}
+      @Identifier[core:hit-points-and-mana-points]{HP}. Likewise, for each
+      @Identifier[core:hit-points-and-mana-points]{mana die} spent in this way, regain the number rolled plus
+      @Identifier[core:proficiency-bonus]{P} @Identifier[core:hit-points-and-mana-points]{MP}. A creature regains all
+      spent @Identifier[core:hit-points-and-mana-points]{hit} and @Identifier[core:hit-points-and-mana-points]{mana
+      dice} when it finishes a @Identifier[core:long-rest]{long rest}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/recover.webp
     name: Recover
     system:
@@ -1434,7 +1421,6 @@ effects:
         - _id: EQ1kK6KR929LbkWm
           substitution: "@base + @p"
           type: revitalize
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1445,21 +1431,10 @@ effects:
       interaction: manifest
       kind: intrinsic
       maneuver: slow
-      overview:
-        base: >-
-          <p>You can spend one or more @Identifier[core:hit-points-and-mana-points]{hit} and
-          @Identifier[core:hit-points-and-mana-points]{mana dice} at the end of a @Identifier[core:short-rest]{short
-          rest}, up to the creature's total number of @Identifier[core:hit-points-and-mana-points]{hit} and
-          @Identifier[core:hit-points-and-mana-points]{mana dice}. For each
-          @Identifier[core:hit-points-and-mana-points]{hit die} spent in this way, regain the number rolled plus
-          @Identifier[core:proficiency-bonus]{P} @Identifier[core:hit-points-and-mana-points]{HP}. Likewise, for each
-          @Identifier[core:hit-points-and-mana-points]{mana die} spent in this way, regain the number rolled plus
-          @Identifier[core:proficiency-bonus]{P} @Identifier[core:hit-points-and-mana-points]{MP}. A creature regains
-          all spent @Identifier[core:hit-points-and-mana-points]{hit} and
-          @Identifier[core:hit-points-and-mana-points]{mana dice} when it finishes a @Identifier[core:long-rest]{long
-          rest}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -1473,25 +1448,27 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.ZlOD5sD8FCpIviRh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d5b6130b4937488c
+    description: >-
+      <p>@Identifier[core:targets]{Target} is @Identifier[property:loading]{reloaded}.</p><section
+      class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} has the
+      @Identifier[property:loading]{loading property}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/reload.webp
     name: Reload
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is @Identifier[property:loading]{reloaded}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Reload
-      requirements: <p>@Identifier[core:targets]{Target} has the @Identifier[property:loading]{loading property}.</p>
       slug: reload
       targets:
         - armament
@@ -1500,26 +1477,28 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.XxVW2tUzwqiPLhS3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a9c73e3a8de2c497
+    description: >-
+      <p>You succeed the triggering @Identifier[keyword:resistance]{resistance save}.</p><section
+      class="teriock-section" data-section="trigger"><p>You fail a @Identifier[keyword:resistance]{resistance
+      save}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/resist.webp
     name: Resist
     system:
-      basic: true
       competence:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       executionTime:
         base: r1
       interaction: manifest
       kind: intrinsic
       maneuver: reactive
-      overview:
-        base: <p>You succeed the triggering @Identifier[keyword:resistance]{resistance save}.</p>
       powerSources:
         - spiritual
+      provisions:
+        - basic
       range:
         unit: self
       reference:
@@ -1528,16 +1507,18 @@ effects:
       slug: resist
       targets:
         - self
-      trigger: <p>You fail a @Identifier[keyword:resistance]{resistance save}.</p>
     type: ability
   - _id: gKZsddyKsoCxVd4j
     _key: "!items.effects!fb31c853fddd91bb.gKZsddyKsoCxVd4j"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5d929ff1619ac0c9
+    description: >-
+      <p>You take all of one type of @Identifier[property:searchable]{searchable} @Pack[teriock.equipment]{armament}
+      from target.</p><section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target}
+      is @Identifier[condition:down]{down}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/search.webp
     name: Search
     system:
-      basic: true
       competence:
         raw: 1
       delivery: hand
@@ -1547,22 +1528,30 @@ effects:
         base: a3
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>You take all of one type of @Identifier[property:searchable]{searchable} @Pack[teriock.equipment]{armament}
-          from target.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       reference:
         license: teriock-tabletop
         wiki: Ability:Search
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
       slug: search
     type: ability
   - _id: YqalD8uRs68lSiI0
     _key: "!items.effects!fb31c853fddd91bb.YqalD8uRs68lSiI0"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6d40ef344cb537d3
+    description: >-
+      <p>Instead of your normal @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}, the
+      @Identifier[core:difficulty-class]{DC} of [[lookup @this.doc.name]] is determined by the type of
+      @Identifier[keyword:transformed]{transformation}.</p><section class="teriock-section"
+      data-section="requirements"><p>You are @Identifier[keyword:transformed]{transformed}.</p></section><section
+      class="teriock-section" data-section="save"><p>You cease being
+      @Identifier[keyword:transformed]{transformed}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You are @Identifier[keyword:adept]{adept} at [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:difficulty-class]{DC} of the [[lookup
+      @this.doc.name]] decreases by 2.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/self-revert.webp
     name: Self Revert
     system:
@@ -1585,33 +1574,22 @@ effects:
         - _id: zrmJO7fsphQwHDFZ
           rollFormula: "@choice.transform - 2 * @h"
           type: override
-      basic: true
       competence:
         raw: 1
       delivery: self
       featSaveAttribute: int
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:difficulty-class]{DC} of the [[lookup @this.doc.name]] decreases by 2.</p>
       interaction: feat
       kind: intrinsic
-      overview:
-        base: >-
-          <p>Instead of your normal @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}, the
-          @Identifier[core:difficulty-class]{DC} of [[lookup @this.doc.name]] is determined by the type of
-          @Identifier[keyword:transformed]{transformation}.</p>
-        fluent: <p>You are @Identifier[keyword:adept]{adept} at [[lookup @this.doc.name]].</p>
       powerSources:
         - primal
+      provisions:
+        - basic
+        - heightenable
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Self Revert
-      requirements: <p>You are @Identifier[keyword:transformed]{transformed}.</p>
-      results:
-        save: <p>You cease being @Identifier[keyword:transformed]{transformed}.</p>
       slug: self-revert
       targets:
         - self
@@ -1620,6 +1598,9 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.7NiptxWezYPTJLuG"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.879873d707bc1d1c
+    description: >-
+      <p>You are no longer @Identifier[condition:prone]{prone}.</p><section class="teriock-section"
+      data-section="requirements"><p>You are @Identifier[condition:prone]{prone}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/stand-up.webp
     name: Stand Up
     system:
@@ -1630,7 +1611,6 @@ effects:
           relation: remove
           status: prone
           type: status
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1638,16 +1618,15 @@ effects:
         - movement
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: <p>You are no longer @Identifier[condition:prone]{prone}.</p>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Stand Up
-      requirements: <p>You are @Identifier[condition:prone]{prone}.</p>
       slug: stand-up
       targets:
         - self
@@ -1656,6 +1635,10 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.pBKSQg9wUTMBNVXl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a5a58830aeaf899a
+    description: >-
+      <p>Roll [[/roll 2d4kh1]]{2d4kh1}. If either die rolls a 4, you start
+      @Identifier[condition:wisping]{wisping}.</p><section class="teriock-section" data-section="requirements"><p>You
+      are @Identifier[condition:dead]{dead}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/start-wisping.webp
     name: Start Wisping
     system:
@@ -1664,7 +1647,6 @@ effects:
           relation: apply
           status: wisping
           type: status
-      basic: true
       competence:
         raw: 1
       delivery: self
@@ -1672,18 +1654,15 @@ effects:
         base: a3
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>Roll [[/roll 2d4kh1]]{2d4kh1}. If either die rolls a 4, you start
-          @Identifier[condition:wisping]{wisping}.</p>
       powerSources:
         - spiritual
+      provisions:
+        - basic
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Start Wisping
-      requirements: <p>You are @Identifier[condition:dead]{dead}.</p>
       slug: start-wisping
       targets:
         - self
@@ -1702,22 +1681,15 @@ effects:
     img: systems/teriock/src/assets/thumbnails/ability/sustain.webp
     name: Sustain
     system:
-      basic: true
       competence:
         raw: 1
       delivery: self
       interaction: manifest
       kind: intrinsic
-      overview:
-        base: >-
-          <p>Either start or continue some @Identifier[maneuver:slow]{slow ability} that has an execution time that's
-          well defined in one of the following
-          units.</p><ul><li>Seconds</li><li>Minutes</li><li>Hours</li><li>Days</li><li>Weeks</li><li>Months</li><li>Years</li></ul><aside
-          class="notification info"><p>If you do not use [[lookup @this.doc.name]] at least once per turn, then the
-          @Identifier[maneuver:slow]{slow ability} @Identifier[core:fizzles]{fizzles}. You will have to restart
-          it.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - basic
       range:
         unit: self
       reference:

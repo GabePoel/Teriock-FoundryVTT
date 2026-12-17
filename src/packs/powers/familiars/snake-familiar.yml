@@ -5,6 +5,16 @@ effects:
     _key: "!items.effects!177f14009521cab2.iaIlHIRvPyhxJuQV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c9a75c65c73fc72
+    description: >-
+      <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
+      @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
+      @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
+      @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
+      @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the armament
+      itself can be @Identifier[keyword:boosted]{boosted} in this way.</p><section class="teriock-section"
+      data-section="requirements"><p>You are not @Identifier[core:sustained]{sustaining} [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section" data-section="endCondition"><p>You move or are
+      moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/crit-elite.webp
     name: Crit Elite
     system:
@@ -32,7 +42,6 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: lTiZALQhWDYH7uP2
           triggers:
@@ -40,26 +49,18 @@ effects:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
-          @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
-          @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
-          @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
-          @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the
-          armament itself can be @Identifier[keyword:boosted]{boosted} in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Crit Elite
-      requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-      skill: true
       slug: crit-elite
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -67,6 +68,14 @@ effects:
     _key: "!items.effects!177f14009521cab2.208X9rXRFVKMIllx"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -85,8 +94,7 @@ effects:
           type: roll
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           gifted: 1
       effectTypes:
@@ -96,26 +104,17 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
   - _id: snakeTamer000000
     _key: "!items.effects!177f14009521cab2.snakeTamer000000"
@@ -135,11 +134,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Snake Familiar
 system:
   creatureType: snake
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

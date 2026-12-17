@@ -5,6 +5,15 @@ effects:
     _key: "!items.effects!15262db80e16841a.aFrkE6wN1paZhklt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+      @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
+      location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which the
+      @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}. You
+      must remain in areas that maintain these conditions to stay @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hide.webp
     name: Hide
     system:
@@ -22,30 +31,19 @@ effects:
       featSaveAttribute: snk
       interaction: feat
       limitation: <p>While wearing no @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} only.</p>
-      overview:
-        base: >-
-          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak}.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
-      skill: true
       slug: hide
-      standard: true
       targets:
         - self
       upgrades:
@@ -59,6 +57,9 @@ effects:
     _key: "!items.effects!15262db80e16841a.0iX5Rwb4sjV2nYfH"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3c5b1738067a1dd4
+    description: >-
+      <p>@UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{Armor classification armaments} you wear must be
+      custom-made to fit you.</p>
     img: systems/teriock/src/assets/thumbnails/ability/irregularly-shaped.webp
     name: Irregularly Shaped
     system:
@@ -72,10 +73,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{Armor classification armaments} you wear must
-          be custom-made to fit you.</p>
       powerSources:
         - martial
       range:
@@ -211,6 +208,13 @@ effects:
     _key: "!items.effects!15262db80e16841a.BK6gNGIm9w1iNYEA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/snare.webp
     name: Snare
     system:
@@ -222,9 +226,6 @@ effects:
         raw: 1
       duration:
         unit: unlimited
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -250,15 +251,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Snare
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: snare
-      standard: true
       targets:
         - leg
     type: ability
@@ -266,6 +265,14 @@ effects:
     _key: "!items.effects!15262db80e16841a.UP6gOZZkoUhjxHEG"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.93d9bac5c9d0fa9c
+    description: >-
+      <p>You crawl at @Identifier[core:movement-speed]{half speed} and can @Identifier[ability:move]{Move} at
+      @Identifier[core:movement-speed]{half speed} speed while @Identifier[condition:hidden]{hidden}. Additionally,
+      @Identifier[effect:movement]{movement effects} only require a @Identifier[core:difficulty-class]{DC} 10
+      @Identifier[core:sneak]{SNK} @Identifier[interaction:feat]{feat save} to keep from breaking your
+      @Identifier[condition:hidden]{hiding}.</p><section class="teriock-section" data-section="proficient"><p>You crawl
+      at @Identifier[core:movement-speed]{full speed} and can @Identifier[ability:move]{Move} at
+      @Identifier[core:movement-speed]{full speed} while @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/stealth.webp
     name: Stealth
     system:
@@ -299,28 +306,19 @@ effects:
       interaction: manifest
       limitation: <p>If @Identifier[core:leveling-up]{level} 6 or greater.</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>You crawl at @Identifier[core:movement-speed]{half speed} and can @Identifier[ability:move]{Move} at
-          @Identifier[core:movement-speed]{half speed} speed while @Identifier[condition:hidden]{hidden}. Additionally,
-          @Identifier[effect:movement]{movement effects} only require a @Identifier[core:difficulty-class]{DC} 10
-          @Identifier[core:sneak]{SNK} @Identifier[interaction:feat]{feat save} to keep from breaking your
-          @Identifier[condition:hidden]{hiding}.</p>
-        proficient: >-
-          <p>You crawl at @Identifier[core:movement-speed]{full speed} and can @Identifier[ability:move]{Move} at
-          @Identifier[core:movement-speed]{full speed} while @Identifier[condition:hidden]{hidden}.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Stealth
-      skill: true
       slug: stealth
-      standard: true
       targets:
         - self
       upgrades:
@@ -335,6 +333,7 @@ effects:
     _key: "!items.effects!15262db80e16841a.eBnGmPUGB91LFqzF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.dea6ac2f87245a09
+    description: <p>You pull an additional 5 stones from the @Identifier[core:death-bag]{death bag}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/thin-soul.webp
     name: Thin Soul
     system:
@@ -360,8 +359,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You pull an additional 5 stones from the @Identifier[core:death-bag]{death bag}.</p>
       powerSources:
         - unknown
       range:
@@ -377,12 +374,12 @@ folder: 2703b16cbd907cde
 img: systems/teriock/src/assets/thumbnails/creature/ocnexis.webp
 name: Ocnexis
 system:
-  appearance: >-
-    <p>Oxnexises have the torso of a purple-skinned @UUID[Compendium.teriock.tables.RollTable.de1d9513b900de6e]{elf}
-    with a slightly enlarged head, no hair, and the legs of an octopus.</p>
   description: >-
     <p>Because of their tentacles, [[lookup @this.doc.name style=lower]]es walk like @Wiki[Category:Spider family
-    creatures]{spiders}. These creatures are thought to originally be from another world.</p>
+    creatures]{spiders}. These creatures are thought to originally be from another world.</p><section
+    class="teriock-section" data-section="appearance"><p>Oxnexises have the torso of a purple-skinned
+    @UUID[Compendium.teriock.tables.RollTable.de1d9513b900de6e]{elf} with a slightly enlarged head, no hair, and the
+    legs of an octopus.</p></section>
   lifespan:
     adulthood: 100
     enabled: true

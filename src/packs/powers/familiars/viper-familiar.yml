@@ -5,6 +5,16 @@ effects:
     _key: "!items.effects!22cda12fb70a082e.RIjjI14Xxv1gBQNT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c9a75c65c73fc72
+    description: >-
+      <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
+      @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
+      @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
+      @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
+      @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the armament
+      itself can be @Identifier[keyword:boosted]{boosted} in this way.</p><section class="teriock-section"
+      data-section="requirements"><p>You are not @Identifier[core:sustained]{sustaining} [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section" data-section="endCondition"><p>You move or are
+      moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/crit-elite.webp
     name: Crit Elite
     system:
@@ -32,7 +42,6 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: lTiZALQhWDYH7uP2
           triggers:
@@ -40,26 +49,18 @@ effects:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
-          @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
-          @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
-          @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
-          @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the
-          armament itself can be @Identifier[keyword:boosted]{boosted} in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Crit Elite
-      requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-      skill: true
       slug: crit-elite
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -67,6 +68,19 @@ effects:
     _key: "!items.effects!22cda12fb70a082e.6w5je6TzlAU4pT1S"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.15e9b598e41c0f04
+    description: >-
+      <p>@Identifier[core:targets]{Target} makes a creature become @Identifier[condition:poisoned]{poisoned}. The
+      @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.
+      The way the @Pack[teriock.equipment]{equipment} delivers this to its user depends on the nature of the equipment.
+      If it's food or drink, it's when the equipment is consumed. The @Identifier[core:game-master]{GM} may approve
+      other cases as well. The equipment only delivers the @Identifier[condition:poisoned]{poison} effect
+      once.</p><section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+      a weapon.</p></section><section class="teriock-section" data-section="proficient"><p>The
+      @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/poison-item.webp
     name: Poison Item
     system:
@@ -99,31 +113,16 @@ effects:
       duration:
         raw: "24"
         unit: hour
-      endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} makes a creature become @Identifier[condition:poisoned]{poisoned}. The
-          @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-          @Identifier[core:damage]{damage}. The way the @Pack[teriock.equipment]{equipment} delivers this to its user
-          depends on the nature of the equipment. If it's food or drink, it's when the equipment is consumed. The
-          @Identifier[core:game-master]{GM} may approve other cases as well. The equipment only delivers the
-          @Identifier[condition:poisoned]{poison} effect once.</p>
-        fluent: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-          @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-          @Identifier[core:damage]{damage}.</p>
       powerSources:
         - alchemical
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Poison Item
-      requirements: <p>@Identifier[core:targets]{Target} is not a weapon.</p>
-      skill: true
       slug: poison-item
-      standard: true
       targets:
         - armament
     type: ability
@@ -145,11 +144,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Viper Familiar
 system:
   creatureType: viper
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

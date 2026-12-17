@@ -19,6 +19,11 @@ effects:
     _key: "!items.effects!c237f3dd76fa239f.iFd7xXRaepBbcrEu"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ecd0e39a19ac7442
+    description: >-
+      <p>You convincingly physically @Identifier[condition:disguised]{disguise} yourself to look like any similar
+      species within 1 @Identifier[core:size]{size} of your own @Identifier[core:size]{size}.</p><aside
+      class="notification info"><p>Any creature can attempt to @Identifier[ability:check-disguise]{Check Disguise} to
+      discover this.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/disguise.webp
     name: Disguise
     system:
@@ -32,22 +37,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You convincingly physically @Identifier[condition:disguised]{disguise} yourself to look like any similar
-          species within 1 @Identifier[core:size]{size} of your own @Identifier[core:size]{size}.</p><aside
-          class="notification info"><p>Any creature can attempt to @Identifier[ability:check-disguise]{Check Disguise}
-          to discover this.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Disguise
-      skill: true
       slug: disguise
-      standard: true
       targets:
         - self
     type: ability
@@ -55,6 +55,12 @@ effects:
     _key: "!items.effects!c237f3dd76fa239f.oXN5BBNj0brvtFwt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1f6b1e4ae24febc1
+    description: >-
+      <p>You become @Identifier[keyword:resistance]{resistant} to effects that would make you
+      @Identifier[condition:snared]{snared}, effects that would make you
+      @Identifier[condition:immobilized]{immobilized}, and to @Identifier[damage:hack]{hack damage} dealt by other
+      creatures. This does not clear any existing effects.</p><section class="teriock-section"
+      data-section="requirements"><p>You are not within 10 feet of any enemy creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/evasive-shimmering.webp
     name: Evasive Shimmering
     system:
@@ -75,12 +81,6 @@ effects:
       effectTypes:
         - resistance
       interaction: manifest
-      overview:
-        base: >-
-          <p>You become @Identifier[keyword:resistance]{resistant} to effects that would make you
-          @Identifier[condition:snared]{snared}, effects that would make you
-          @Identifier[condition:immobilized]{immobilized}, and to @Identifier[damage:hack]{hack damage} dealt by other
-          creatures. This does not clear any existing effects.</p>
       powerSources:
         - primal
       range:
@@ -88,7 +88,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Evasive Shimmering
-      requirements: <p>You are not within 10 feet of any enemy creature.</p>
       slug: evasive-shimmering
       targets:
         - self
@@ -98,11 +97,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Cuttlefish Familiar
 system:
   creatureType: cuttlefish
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

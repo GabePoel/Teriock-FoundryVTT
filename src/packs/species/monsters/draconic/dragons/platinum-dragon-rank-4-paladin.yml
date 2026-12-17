@@ -7,6 +7,15 @@ effects:
     _key: "!items.effects!PT4MX18MtzzxOPRU.vtIHdhj50rKsMcXQ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8fbe385fdebca862
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      @Identifier[core:healing]{heals}.</p></section><section class="teriock-section" data-section="critHit"><p>Double
+      the amount of times target @Identifier[core:healing]{heals}.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent,
+      @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again. This does not consume their
+      @Identifier[core:hit-points-and-mana-points]{hit dice} (including the
+      @Identifier[core:hit-points-and-mana-points]{hit dice} for the initial
+      @Identifier[core:healing]{healing}).</p></section>
     flags:
       teriock:
         category: combat
@@ -26,34 +35,29 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       effectTypes:
         - healing
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:healing]{heal}
-        the @Identifier[core:targets]{target} again. This does not consume their
-        @Identifier[core:hit-points-and-mana-points]{hit dice} (including the
-        @Identifier[core:hit-points-and-mana-points]{hit dice} for the initial @Identifier[core:healing]{healing}).</p>
-      invoked: true
       powerSources:
         - divine
+      provisions:
+        - heightenable
+        - invoked
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Miraculous Recovery
-      results:
-        critHit: <p>Double the amount of times target @Identifier[core:healing]{heals}.</p>
-        hit: <p>@Identifier[core:targets]{Target} @Identifier[core:healing]{heals}.</p>
-      skill: true
       slug: miraculous-recovery
-      standard: true
     type: ability
   - _id: 1cG0jJ1CR42WRMxp
     _key: "!items.effects!PT4MX18MtzzxOPRU.1cG0jJ1CR42WRMxp"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7ead47c000eea565
+    description: >-
+      <p>You gain @Identifier[ability:sense-motive]{Sense Motive} and @Identifier[ability:detect-alignment]{Detect
+      Alignment}.</p>
     flags:
       teriock:
         category: support
@@ -70,20 +74,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:sense-motive]{Sense Motive} and @Identifier[ability:detect-alignment]{Detect
-          Alignment}.</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Motive Discovery
-      skill: true
       slug: motive-discovery
-      standard: true
       targets:
         - self
     type: ability
@@ -107,8 +108,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - truth-detecting
@@ -119,22 +119,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You learn whether your deity considers the alignment of the @Identifier[core:targets]{target}.
-          (Good/neutral/evil, chaotic/neutral/lawful, etc.)</p>
       powerSources:
         - divine
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Detect Alignment
-      ritual: true
-      skill: true
       slug: detect-alignment
-      standard: true
       targets:
         - armament
         - creature
@@ -143,6 +140,11 @@ effects:
     _key: "!items.effects!PT4MX18MtzzxOPRU.RBdkA0zKjqawQvKe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4416620fb784b675
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>You know whether the @Identifier[core:targets]{target} is
+      hostile, neutral, or friendly towards you and your party.</p></section><section class="teriock-section"
+      data-section="save"><p>You do not learn the @Identifier[core:targets]{target's} disposition towards you and your
+      party.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/sense-motive.webp
     name: Sense Motive
     system:
@@ -159,20 +161,16 @@ effects:
       interaction: feat
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Sense Motive
-      results:
-        fail: >-
-          <p>You know whether the @Identifier[core:targets]{target} is hostile, neutral, or friendly towards you and
-          your party.</p>
-        save: <p>You do not learn the @Identifier[core:targets]{target's} disposition towards you and your party.</p>
-      skill: true
       slug: sense-motive
-      standard: true
     type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-paladin.webp

@@ -1,5 +1,16 @@
 _id: 31fda05244cf4b15
 _key: "!effects!31fda05244cf4b15"
+description: >-
+  <p>All @Identifier[effect:damaging]{damaging effects} in the triggering @Identifier[condition:dueling]{duel} instead
+  count as @Identifier[effect:draining]{draining effects}. They deal @Identifier[drain:mana]{mana}
+  @Identifier[core:drain]{drain} instead of @Identifier[core:damage]{damage}. They have no
+  @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} but are otherwise treated the same
+  <em>prior</em> to being resolved. So, @Identifier[ability:triumphant-damage-boost]{Triumphant Damage Boost} would
+  still @Identifier[keyword:boosted]{boost} @Identifier[interaction:attack]{attacks}, but
+  @Identifier[ability:improved-brace]{Improved Brace} would not @Identifier[keyword:deboosted]{deboost}
+  @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section" data-section="trigger"><p>You begin
+  @Identifier[condition:dueling]{dueling}.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>The @Identifier[condition:dueling]{duel} ends.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/chi-duel.webp
 name: Chi Duel
 system:
@@ -14,7 +25,6 @@ system:
     unit: unlimited
   effectTypes:
     - duel-modifying
-  endCondition: <p>The @Identifier[condition:dueling]{duel} ends.</p>
   executionTime:
     base: r0
   expirations:
@@ -25,16 +35,6 @@ system:
       type: status
   interaction: manifest
   maneuver: reactive
-  overview:
-    base: >-
-      <p>All @Identifier[effect:damaging]{damaging effects} in the triggering @Identifier[condition:dueling]{duel}
-      instead count as @Identifier[effect:draining]{draining effects}. They deal @Identifier[drain:mana]{mana}
-      @Identifier[core:drain]{drain} instead of @Identifier[core:damage]{damage}. They have no
-      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} but are otherwise treated the same
-      <em>prior</em> to being resolved. So, @Identifier[ability:triumphant-damage-boost]{Triumphant Damage Boost} would
-      still @Identifier[keyword:boosted]{boost} @Identifier[interaction:attack]{attacks}, but
-      @Identifier[ability:improved-brace]{Improved Brace} would not @Identifier[keyword:deboosted]{deboost}
-      @Identifier[interaction:attack]{attacks}.</p>
   powerSources:
     - spiritual
   range:
@@ -45,5 +45,4 @@ system:
   slug: chi-duel
   targets:
     - other
-  trigger: <p>You begin @Identifier[condition:dueling]{dueling}.</p>
 type: ability

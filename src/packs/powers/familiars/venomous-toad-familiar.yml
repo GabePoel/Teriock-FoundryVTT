@@ -40,37 +40,40 @@ effects:
         unit: minute
       elements:
         - nature
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic vine]]]{1d4 magic vine} @Identifier[core:damage]{damage} as well.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Earthbind Touch
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:grounded]{grounded} and
-          @Identifier[condition:immobilized]{immobilized}.</p>
       slug: earthbind-touch
-      spell: true
-      standard: true
     type: ability
   - _id: 41fsc3Q1RBaveobN
     _key: "!items.effects!d977c1bba463b68c.41fsc3Q1RBaveobN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.15e9b598e41c0f04
+    description: >-
+      <p>@Identifier[core:targets]{Target} makes a creature become @Identifier[condition:poisoned]{poisoned}. The
+      @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.
+      The way the @Pack[teriock.equipment]{equipment} delivers this to its user depends on the nature of the equipment.
+      If it's food or drink, it's when the equipment is consumed. The @Identifier[core:game-master]{GM} may approve
+      other cases as well. The equipment only delivers the @Identifier[condition:poisoned]{poison} effect
+      once.</p><section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+      a weapon.</p></section><section class="teriock-section" data-section="proficient"><p>The
+      @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/poison-item.webp
     name: Poison Item
     system:
@@ -103,31 +106,16 @@ effects:
       duration:
         raw: "24"
         unit: hour
-      endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} makes a creature become @Identifier[condition:poisoned]{poisoned}. The
-          @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-          @Identifier[core:damage]{damage}. The way the @Pack[teriock.equipment]{equipment} delivers this to its user
-          depends on the nature of the equipment. If it's food or drink, it's when the equipment is consumed. The
-          @Identifier[core:game-master]{GM} may approve other cases as well. The equipment only delivers the
-          @Identifier[condition:poisoned]{poison} effect once.</p>
-        fluent: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-          @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-          @Identifier[core:damage]{damage}.</p>
       powerSources:
         - alchemical
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Poison Item
-      requirements: <p>@Identifier[core:targets]{Target} is not a weapon.</p>
-      skill: true
       slug: poison-item
-      standard: true
       targets:
         - armament
     type: ability
@@ -149,11 +137,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Venomous Toad Familiar
 system:
   creatureType: venomous-toad
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

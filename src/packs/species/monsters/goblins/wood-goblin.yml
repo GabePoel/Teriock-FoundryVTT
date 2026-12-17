@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!72802936189f947f.Vx962mHeKl0jbBmL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.043078efb9756b45
+    description: >-
+      <p>You begin @Identifier[condition:defying-death]{defying death}.</p><section class="teriock-section"
+      data-section="trigger"><p>You would @Identifier[condition:down]{drop}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/defy-death.webp
     name: Defy Death
     system:
@@ -22,27 +25,26 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You begin @Identifier[condition:defying-death]{defying death}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Defy Death
-      skill: true
       slug: defy-death
-      standard: true
-      sustained: true
       targets:
         - self
-      trigger: <p>You would @Identifier[condition:down]{drop}.</p>
     type: ability
   - _id: xN485xe1kx4Jdl8f
     _key: "!items.effects!72802936189f947f.xN485xe1kx4Jdl8f"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -72,8 +74,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -243,6 +243,13 @@ effects:
     _key: "!items.effects!72802936189f947f.StZ0VqZDSYmx4rPq"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9843feda70d00cc1
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} becomes
+      @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="critHit"><p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4}
+      roll.</p></section><section class="teriock-section" data-section="endCondition"><p>At the start of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/threat.webp
     name: Threat
     system:
@@ -256,9 +263,6 @@ effects:
       duration:
         raw: "1"
         unit: minute
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -277,15 +281,13 @@ effects:
           type: combat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Threat
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} becomes @Identifier[condition:frightened]{frightened}.</p>
-      skill: true
       slug: threat
-      standard: true
       targets:
         - vitals
     type: ability
@@ -293,11 +295,11 @@ folder: 9742924ba797ce77
 img: systems/teriock/src/assets/thumbnails/creature/wood-goblin.webp
 name: Wood Goblin
 system:
-  appearance: <p>Green skinned, with a slight build, wide eyes, and sharp features.</p>
   br: 2
   description: >-
     <p>@UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{Goblins} have only a loose grasp on reality and are
-    easily fooled. In combat, they prefer to attack in large numbers.</p>
+    easily fooled. In combat, they prefer to attack in large numbers.</p><section class="teriock-section"
+    data-section="appearance"><p>Green skinned, with a slight build, wide eyes, and sharp features.</p></section>
   families:
     - goblin
   lifespan:

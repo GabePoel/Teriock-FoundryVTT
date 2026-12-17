@@ -5,6 +5,16 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.dsxT0UVmnhg5iJAe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0e75f7075511721e
+    description: >-
+      <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p><section
+      class="teriock-section" data-section="proficient"><p>You are also skilled at landing from difficult
+      @Identifier[core:falling]{falls} onto land. The @Identifier[core:damage]{damage} you would take from
+      @Identifier[core:falling]{falling} onto land is @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:proficiency-bonus]{P} times and you are not rendered @Identifier[condition:prone]{prone} if you
+      take no @Identifier[core:damage]{damage} from the @Identifier[core:falling]{fall}.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/acrobatics.webp
     name: Acrobatics
     system:
@@ -19,27 +29,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} onto land. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} onto land is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times and you are not
-          rendered @Identifier[condition:prone]{prone} if you take no @Identifier[core:damage]{damage} from the
-          @Identifier[core:falling]{fall}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Acrobatics
-      skill: true
       slug: acrobatics
-      standard: true
       targets:
         - self
       upgrades:
@@ -50,6 +50,9 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.vRmlkDPBRHdGJHnS"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1DpSwqGbKUAvbn3q
+    description: >-
+      <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
+      @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
     name: Battle Cry
     system:
@@ -62,20 +65,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
-          @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Cry
-      skill: true
       slug: battle-cry
-      standard: true
       targets:
         - self
     type: ability
@@ -83,6 +83,9 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.biqdFveft3Renitf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e78ddfb77227fa9b
+    description: >-
+      <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:forest]{forest terrain} at
+      @Identifier[core:movement-speed]{normal speed}.</p>
     img: icons/environment/wilderness/tree-spruce.webp
     name: Forest Native
     system:
@@ -95,10 +98,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:forest]{forest terrain}
-          at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -114,6 +113,13 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.bAW0yZl4ZktVcC8s"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+    description: >-
+      <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
+      accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target} takes
+      1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+      chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending
+      on what you chose.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hack.webp
     name: Hack
     system:
@@ -126,27 +132,17 @@ effects:
       competence:
         raw: 1
       limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
-      overview:
-        base: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
-          accordingly.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Hack
-      results:
-        critHit: >-
-          <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p>
-        hit: >-
-          <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-          leg, depending on what you chose.</p>
-      skill: true
       slug: hack
-      standard: true
       targets:
         - arm
         - leg
@@ -155,6 +151,11 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.7kzxNh28hwoZPYmW"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section" data-section="critHit"><p>If
+      you want, @Identifier[core:targets]{target} takes @Identifier[core:standard-and-critical-damage]{standard damage}
+      as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/impale.webp
     name: Impale
     system:
@@ -174,17 +175,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Impale
-      results:
-        critHit: >-
-          <p>If you want, @Identifier[core:targets]{target} takes
-          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-      skill: true
       slug: impale
-      standard: true
       targets:
         - vitals
     type: ability
@@ -224,6 +221,7 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.7OtQkV8LZbFiFjsw"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -237,8 +235,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -374,6 +370,11 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.MWWYBgLoQIsq35Og"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+      data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+      damage} as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
     name: Vitals Hack
     system:
@@ -397,15 +398,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Vitals Hack
-      results:
-        critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-      skill: true
       slug: vitals-hack
-      standard: true
       targets:
         - vitals
     type: ability
@@ -413,6 +412,14 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.OQJH1CBHSHTLvi4Q"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf8b295f6088182
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+      @Identifier[condition:deaf]{deaf}.</p></section><section class="teriock-section"
+      data-section="fail"><p>@Identifier[core:targets]{Targets} become
+      @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{targets'}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-aura.webp
     name: Battle Cry Aura
     system:
@@ -433,17 +440,13 @@ effects:
         components:
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       duration:
         raw: "1"
         unit: minute
       effectTypes:
         - loud
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
@@ -452,23 +455,24 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Cry Aura
-      requirements: <p>@Identifier[core:targets]{Target} is not @Identifier[condition:deaf]{deaf}.</p>
-      results:
-        fail: <p>@Identifier[core:targets]{Targets} become @Identifier[condition:frightened]{frightened}.</p>
-      skill: true
       slug: battle-cry-aura
-      standard: true
     type: ability
   - _id: 8tJXRBmGvrsrpT4L
     _key: "!items.effects!f9f2d419a0407d03.8tJXRBmGvrsrpT4L"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
+    description: >-
+      <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p><section
+      class="teriock-section" data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
     name: Battle Cry Resistance
     system:
@@ -486,22 +490,20 @@ effects:
         unit: minute
       effectTypes:
         - resistance
-      endCondition: <p>You die or 1 minute passes without combat.</p>
       executionTime:
         base: a0
       interaction: manifest
-      overview:
-        base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Cry Resistance
-      skill: true
       slug: battle-cry-resistance
-      standard: true
       targets:
         - self
     type: ability
@@ -509,6 +511,9 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.rGwNpcO8VQQ8XymV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -554,9 +559,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -572,6 +574,11 @@ effects:
     _key: "!items.effects!f9f2d419a0407d03.UiUWOVh6VXP465Rh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -633,23 +640,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -657,9 +658,6 @@ folder: 30f4d11e5e53d332
 img: systems/teriock/src/assets/thumbnails/creature/ape.webp
 name: Ape
 system:
-  attributeIncrease: >-
-    <p>@Identifier[ability:beastly-strength]{Beastly Strength} if at least @Identifier[core:size]{size} 3.
-    @Identifier[ability:improved-strength]{Improved Strength} if at least @Identifier[core:size]{size} 4.</p>
   automations:
     - _id: 1d5376fc7aec0a48
       add:
@@ -686,9 +684,14 @@ system:
         - ability:normal-strength
       type: toggleChildren
   br: 6
+  description: >-
+    <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
+    size.</p></section><section class="teriock-section"
+    data-section="attributeIncrease"><p>@Identifier[ability:beastly-strength]{Beastly Strength} if at least
+    @Identifier[core:size]{size} 3. @Identifier[ability:improved-strength]{Improved Strength} if at least
+    @Identifier[core:size]{size} 4.</p></section>
   families:
     - primate
-  hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/ape.webp
     ring: true

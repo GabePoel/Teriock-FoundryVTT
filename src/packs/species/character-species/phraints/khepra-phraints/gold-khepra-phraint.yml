@@ -5,6 +5,20 @@ effects:
     _key: "!items.effects!21c9064dfbfb0618.IcuhxeEmM0IftpIn"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2glVARVA7VNCOt4d
+    description: >-
+      <p>Choose 1 ability from your deity's @Identifier[core:domains]{domains chart}. You may
+      @Identifier[keyword:blessing]{bless} 1 @Identifier[core:targets]{target} with this ability, which counts as a
+      @Identifier[keyword:blessing]{blessing}.</p><p>@Embed[Compendium.teriock.tables.RollTable.63d836072ece673b
+      caption=false]</p><section class="teriock-section" data-section="requirements"><p>You are not
+      @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p></section><section class="teriock-section"
+      data-section="proficient"><p>You may choose 2 × @Identifier[core:proficiency-bonus]{P} abilities from your deity's
+      @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:proficiency-bonus]{P}
+      @Identifier[core:targets]{targets} with 1 of them.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You may choose 2 × @Identifier[core:fluency-bonus]{F} abilities from your deity's
+      @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:fluency-bonus]{F}
+      @Identifier[core:targets]{targets} with 2 of them.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
+      @Identifier[core:targets]{target} 1 additional creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/blessing.webp
     name: Blessing
     system:
@@ -40,8 +54,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "1"
@@ -55,48 +68,34 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
-        @Identifier[core:targets]{target} 1 additional creature.</p>
       interaction: manifest
-      invoked: true
       kind: special
       maneuver: slow
-      overview:
-        base: >-
-          <p>Choose 1 ability from your deity's @Identifier[core:domains]{domains chart}. You may
-          @Identifier[keyword:blessing]{bless} 1 @Identifier[core:targets]{target} with this ability, which counts as a
-          @Identifier[keyword:blessing]{blessing}.</p><p>@Embed[Compendium.teriock.tables.RollTable.63d836072ece673b
-          caption=false]</p>
-        fluent: >-
-          <p>You may choose 2 × @Identifier[core:fluency-bonus]{F} abilities from your deity's
-          @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:fluency-bonus]{F}
-          @Identifier[core:targets]{targets} with 2 of them.</p>
-        proficient: >-
-          <p>You may choose 2 × @Identifier[core:proficiency-bonus]{P} abilities from your deity's
-          @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:proficiency-bonus]{P}
-          @Identifier[core:targets]{targets} with 1 of them.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - ritual
+        - rotator
+        - spell
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Blessing
-      requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-      ritual: true
-      rotator: true
       slug: blessing
-      spell: true
-      standard: true
-      sustained: true
     type: ability
   - _id: mzTzbVAulDQusfcc
     _key: "!items.effects!21c9064dfbfb0618.mzTzbVAulDQusfcc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flying.webp
     name: Flying
     system:
@@ -141,19 +140,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Flying
-      skill: true
       slug: flying
-      standard: true
       targets:
         - self
     type: ability
@@ -161,6 +158,9 @@ effects:
     _key: "!items.effects!21c9064dfbfb0618.dQDBVPKVqN7Rcdca"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3c5b1738067a1dd4
+    description: >-
+      <p>@UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{Armor classification armaments} you wear must be
+      custom-made to fit you.</p>
     img: systems/teriock/src/assets/thumbnails/ability/irregularly-shaped.webp
     name: Irregularly Shaped
     system:
@@ -174,10 +174,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{Armor classification armaments} you wear must
-          be custom-made to fit you.</p>
       powerSources:
         - martial
       range:
@@ -343,17 +339,17 @@ folder: 49f8908883a7d43d
 img: systems/teriock/src/assets/thumbnails/creature/gold-khepra-phraint.webp
 name: Gold Khepra Phraint
 system:
-  appearance: >-
-    <p>Gold khepra phraints look like their @Identifier[creature:red-khepra-phraint]{red kin}, but are smaller. Khepra
-    phraints look like sexless insectoid people. They are like scarab beetles, but with only two arms and two legs. They
-    have large bulky wings.</p>
   description: >-
     <p>Khepra phraints are from the Jungalabrai Isles and have a hierarchical hive-like culture in which they are
     constantly serving the queen, who in turn is a representative of the divine. Khepra phraints do not feel emotions
     other than faith. Most common khepra phraints are @Identifier[creature:green-khepra-phraint]{green} and incapable of
     going mage, though rarely there are @Identifier[creature:red-khepra-phraint]{red khepra phraints} which must go
     mage. Phraint Queen's are gold and extremely rare and the only type that can show emotion. Khepra phraints have
-    become much less common since the loss of their queen during the Second Folding and may even be extinct.</p>
+    become much less common since the loss of their queen during the Second Folding and may even be extinct.</p><section
+    class="teriock-section" data-section="appearance"><p>Gold khepra phraints look like their
+    @Identifier[creature:red-khepra-phraint]{red kin}, but are smaller. Khepra phraints look like sexless insectoid
+    people. They are like scarab beetles, but with only two arms and two legs. They have large bulky
+    wings.</p></section>
   families:
     - insect
     - khepra-phraint

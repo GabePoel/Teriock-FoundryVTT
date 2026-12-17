@@ -37,6 +37,7 @@ effects:
     _key: "!items.effects!9ef934de35013a7c.AF4JowzfdAduBZ2Y"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a47673c035f0ea5
+    description: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:lightning]{lightning effects}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/lightning-immunity.webp
     name: Lightning Immunity
     system:
@@ -54,8 +55,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:lightning]{lightning effects}.</p>
       powerSources:
         - primal
       range:
@@ -103,6 +102,7 @@ effects:
     _key: "!items.effects!9ef934de35013a7c.uuzl5LuGvkGML8ep"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -116,8 +116,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -261,9 +259,6 @@ effects:
         - temporal
       elements:
         - storm
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If
-        either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -284,29 +279,27 @@ effects:
           skip: 1
           timing: end
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
-      invoked: true
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Shock Touch
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}.</p>
       slug: shock-touch
-      spell: true
-      standard: true
     type: ability
   - _id: ngGNNV3XPWa6u5xS
     _key: "!items.effects!9ef934de35013a7c.ngGNNV3XPWa6u5xS"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.19925cf09e2d82c7
+    description: >-
+      <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but have
+      @Identifier[core:movement-speed]{no walk speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/water-home.webp
     name: Water Home
     system:
@@ -331,10 +324,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but have
-          @Identifier[core:movement-speed]{no walk speed}.</p>
       powerSources:
         - martial
       range:
@@ -350,6 +339,14 @@ effects:
     _key: "!items.effects!9ef934de35013a7c.E0TIZVXrUPH9cG4v"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+    description: >-
+      <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into
+      water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
+      @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -375,25 +372,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Diving
-      skill: true
       slug: diving
-      standard: true
       targets:
         - self
     type: ability
@@ -401,6 +390,9 @@ effects:
     _key: "!items.effects!9ef934de35013a7c.Hs4BXyuaK04JNVhB"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -437,20 +429,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -458,7 +447,6 @@ folder: 30f4d11e5e53d332
 img: systems/teriock/src/assets/thumbnails/creature/electric-eel.webp
 name: Electric Eel
 system:
-  attributeIncrease: <p>@Identifier[ability:normal-strength]{Normal Strength} if at least @Identifier[core:size]{size} 2.</p>
   automations:
     - _id: 554a612832c648e9
       add:
@@ -475,7 +463,11 @@ system:
         - ability:normal-strength
       type: toggleChildren
   br: 4
-  hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
+  description: >-
+    <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
+    size.</p></section><section class="teriock-section"
+    data-section="attributeIncrease"><p>@Identifier[ability:normal-strength]{Normal Strength} if at least
+    @Identifier[core:size]{size} 2.</p></section>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/electric-eel.webp
     ring: true

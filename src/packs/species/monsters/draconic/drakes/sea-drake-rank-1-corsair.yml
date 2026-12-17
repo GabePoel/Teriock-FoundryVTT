@@ -7,6 +7,11 @@ effects:
     _key: "!items.effects!RA3nYCHzXYF8sITM.scaVOzWMaud5etIU"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section" data-section="critHit"><p>If
+      you want, @Identifier[core:targets]{target} takes @Identifier[core:standard-and-critical-damage]{standard damage}
+      as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/impale.webp
     name: Impale
     system:
@@ -23,17 +28,13 @@ effects:
         raw: 1
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Impale
-      results:
-        critHit: >-
-          <p>If you want, @Identifier[core:targets]{target} takes
-          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-      skill: true
       slug: impale
-      standard: true
       targets:
         - vitals
     type: ability
@@ -41,6 +42,24 @@ effects:
     _key: "!items.effects!RA3nYCHzXYF8sITM.nzAe45xz0SRaadH9"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.784d022aa6b16299
+    description: >-
+      <p>@Identifier[core:targets]{Target} gains one @Pack[teriock.abilities]{ability} of your choice that you have from
+      your first rank in a @Pack[teriock.classes]{class}. They are not @Identifier[core:proficiency-bonus]{proficient}
+      in it. The @Pack[teriock.abilities]{ability} must not be @Wiki[Category:Elder Sorcery abilities]{Elder Sorcery},
+      must not be a @Identifier[effect:contract]{contract effect}, must be one you are
+      @Identifier[core:proficiency-bonus]{proficient} in, and must be one you aren't
+      @Identifier[keyword:incapable]{incapable} of. The @Identifier[core:targets]{target} also becomes
+      @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]]. You may only have this active on one
+      creature at a time. You may not share @Pack[teriock.abilities]{abilities} you gain from
+      @Pack[teriock.classes]{class} <em>archetypes</em> such as @Identifier[ability:staff-touch]{Staff Touch} or
+      @Identifier[ability:warrior-techniques]{Warrior Techniques}, just from the specific
+      @Pack[teriock.classes]{classes} themselves.</p><section class="teriock-section" data-section="proficient"><p>You
+      can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
+      @Identifier[core:proficiency-bonus]{P} ranks in a @Pack[teriock.classes]{class}.</p></section><section
+      class="teriock-section" data-section="fluent"><p>You can now share @Pack[teriock.abilities]{abilities} you have
+      from any of your first 1 + @Identifier[core:fluency-bonus]{F} ranks in a
+      @Pack[teriock.classes]{class}.</p></section><section class="teriock-section" data-section="endCondition"><p>You
+      use [[lookup @this.doc.name]] again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/skill-share.webp
     name: Skill Share
     system:
@@ -105,44 +124,28 @@ effects:
         unit: hour
       effectTypes:
         - contract
-      endCondition: <p>You use [[lookup @this.doc.name]] again.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} gains one @Pack[teriock.abilities]{ability} of your choice that you have
-          from your first rank in a @Pack[teriock.classes]{class}. They are not
-          @Identifier[core:proficiency-bonus]{proficient} in it. The @Pack[teriock.abilities]{ability} must not be
-          @Wiki[Category:Elder Sorcery abilities]{Elder Sorcery}, must not be a @Identifier[effect:contract]{contract
-          effect}, must be one you are @Identifier[core:proficiency-bonus]{proficient} in, and must be one you aren't
-          @Identifier[keyword:incapable]{incapable} of. The @Identifier[core:targets]{target} also becomes
-          @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]]. You may only have this active on one
-          creature at a time. You may not share @Pack[teriock.abilities]{abilities} you gain from
-          @Pack[teriock.classes]{class} <em>archetypes</em> such as @Identifier[ability:staff-touch]{Staff Touch} or
-          @Identifier[ability:warrior-techniques]{Warrior Techniques}, just from the specific
-          @Pack[teriock.classes]{classes} themselves.</p>
-        fluent: >-
-          <p>You can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
-          @Identifier[core:fluency-bonus]{F} ranks in a @Pack[teriock.classes]{class}.</p>
-        proficient: >-
-          <p>You can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
-          @Identifier[core:proficiency-bonus]{P} ranks in a @Pack[teriock.classes]{class}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Skill Share
-      skill: true
       slug: skill-share
-      standard: true
-      sustained: true
     type: ability
   - _id: ej0nV0N8AIv6Di9W
     _key: "!items.effects!RA3nYCHzXYF8sITM.ej0nV0N8AIv6Di9W"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -178,20 +181,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -199,6 +199,16 @@ effects:
     _key: "!items.effects!RA3nYCHzXYF8sITM.ftTSlyY9ltUAbZor"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e3d01d3859cf7b5d
+    description: >-
+      <p>All @Identifier[property:thrown]{thrown} @Identifier[property:weapon]{weapons} are
+      @Identifier[keyword:armor-voiding]{AV0} for you.</p><section class="teriock-section"
+      data-section="proficient"><p>The @Identifier[core:range]{range} of all @Identifier[property:thrown]{thrown}
+      @Identifier[property:weapon]{weapons} you use is doubled and whenever you throw one or more
+      @Identifier[property:weapon]{weapons} you may @Identifier[ability:interact]{Interact} to draw
+      @Identifier[property:thrown]{thrown equipment} as a @Identifier[maneuver:reactive]{free
+      reaction}.</p></section><section class="teriock-section" data-section="fluent"><p>Instead, the
+      @Identifier[core:range]{range} of all @Identifier[property:thrown]{thrown} @Identifier[property:weapon]{weapons}
+      you use is tripled.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/throwing-training.webp
     name: Throwing Training
     system:
@@ -240,28 +250,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>All @Identifier[property:thrown]{thrown} @Identifier[property:weapon]{weapons} are
-          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
-        fluent: >-
-          <p>Instead, the @Identifier[core:range]{range} of all @Identifier[property:thrown]{thrown}
-          @Identifier[property:weapon]{weapons} you use is tripled.</p>
-        proficient: >-
-          <p>The @Identifier[core:range]{range} of all @Identifier[property:thrown]{thrown}
-          @Identifier[property:weapon]{weapons} you use is doubled and whenever you throw one or more
-          @Identifier[property:weapon]{weapons} you may @Identifier[ability:interact]{Interact} to draw
-          @Identifier[property:thrown]{thrown equipment} as a @Identifier[maneuver:reactive]{free reaction}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Throwing Training
-      skill: true
       slug: throwing-training
-      standard: true
       targets:
         - self
     type: ability
@@ -269,6 +268,19 @@ effects:
     _key: "!items.effects!RA3nYCHzXYF8sITM.TghrjNoOWxDv9x4I"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f63ae9581ed77486
+    description: >-
+      <p>You shape the air into a sharp spinning disk resembling a @Identifier[equipment:shuriken]{shuriken} and launch
+      it at the @Identifier[core:targets]{target}. [[lookup @this.doc.name]] counts as a
+      @Identifier[property:weapon]{weapon} in the @Wiki[Category:Specialty weapon classification armaments]{specialty
+      weapon} and @Wiki[Category:Dagger classification armaments]{dagger weapon classes}. It does not deal
+      @Identifier[damage:magic]{magic damage} on its own, but can be made to using @Pack[teriock.abilities]{abilities}
+      such as @Identifier[ability:might-strike]{Might Strike}.</p><section class="teriock-section"
+      data-section="hit"><p>Deal [[/damage 1d8]]{1d8} @Identifier[core:damage]{damage} to
+      @Identifier[core:targets]{target}.</p></section><section class="teriock-section" data-section="critHit"><p>Double
+      @Identifier[core:damage]{damage dice}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>Instead, deal [[/damage 1d10]]{1d10} @Identifier[core:damage]{damage} to
+      @Identifier[core:targets]{target}.</p></section><section class="teriock-section" data-section="fluent"><p>Instead,
+      deal [[/damage 1d12]]{1d12} @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/wind-shuriken.webp
     name: Wind Shuriken
     system:
@@ -305,36 +317,20 @@ effects:
       delivery: missile
       effectTypes:
         - damaging
-      overview:
-        base: >-
-          <p>You shape the air into a sharp spinning disk resembling a @Identifier[equipment:shuriken]{shuriken} and
-          launch it at the @Identifier[core:targets]{target}. [[lookup @this.doc.name]] counts as a
-          @Identifier[property:weapon]{weapon} in the @Wiki[Category:Specialty weapon classification
-          armaments]{specialty weapon} and @Wiki[Category:Dagger classification armaments]{dagger weapon classes}. It
-          does not deal @Identifier[damage:magic]{magic damage} on its own, but can be made to using
-          @Pack[teriock.abilities]{abilities} such as @Identifier[ability:might-strike]{Might Strike}.</p>
-        fluent: >-
-          <p>Instead, deal [[/damage 1d12]]{1d12} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
-        proficient: >-
-          <p>Instead, deal [[/damage 1d10]]{1d10} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       piercing:
         raw: 1
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         raw: "300"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Wind Shuriken
-      results:
-        critHit: <p>Double @Identifier[core:damage]{damage dice}.</p>
-        hit: <p>Deal [[/damage 1d8]]{1d8} @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p>
-      skill: true
       slug: wind-shuriken
-      standard: true
     type: ability
 folder: c2095fb63315614f
 img: systems/teriock/src/assets/thumbnails/rank/rank-1-corsair.webp

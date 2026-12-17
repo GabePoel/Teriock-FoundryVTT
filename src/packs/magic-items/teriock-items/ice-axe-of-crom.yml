@@ -57,9 +57,6 @@ effects:
         - temporal
       elements:
         - storm
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If
-        either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -78,24 +75,26 @@ effects:
           method: roll
           skip: 1
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
       reference:
         license: teriock-tabletop
         wiki: Ability:Freezing Strike
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}.</p>
       slug: freezing-strike
     type: ability
   - _id: 1EO2Yxp6wl6EfVCr
     _key: "!items.effects!100fb18d0812833e.1EO2Yxp6wl6EfVCr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+    description: >-
+      <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
+      accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target} takes
+      1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+      chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending
+      on what you chose.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hack.webp
     name: Hack
     system:
@@ -106,27 +105,17 @@ effects:
             - leg
           type: hacks
       grantOnly: true
-      overview:
-        base: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
-          accordingly.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.grantOnly
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Hack
-      results:
-        critHit: >-
-          <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p>
-        hit: >-
-          <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-          leg, depending on what you chose.</p>
-      skill: true
       slug: hack
-      standard: true
       targets:
         - arm
         - leg
@@ -135,6 +124,14 @@ effects:
     _key: "!items.effects!100fb18d0812833e.kw5J0AvEGmFFVw84"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -153,8 +150,7 @@ effects:
           type: roll
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       effectTypes:
         - damaging
         - killing
@@ -162,24 +158,15 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
   - _id: 2NUbdpSCrYIIuTFD
     _key: "!items.effects!100fb18d0812833e.2NUbdpSCrYIIuTFD"

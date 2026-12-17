@@ -1,5 +1,18 @@
 _id: 15e9b598e41c0f04
 _key: "!effects!15e9b598e41c0f04"
+description: >-
+  <p>@Identifier[core:targets]{Target} makes a creature become @Identifier[condition:poisoned]{poisoned}. The
+  @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}. The
+  way the @Pack[teriock.equipment]{equipment} delivers this to its user depends on the nature of the equipment. If it's
+  food or drink, it's when the equipment is consumed. The @Identifier[core:game-master]{GM} may approve other cases as
+  well. The equipment only delivers the @Identifier[condition:poisoned]{poison} effect once.</p><section
+  class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not a
+  weapon.</p></section><section class="teriock-section" data-section="proficient"><p>The
+  @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
+  @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+  @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
+  @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/poison-item.webp
 name: Poison Item
 system:
@@ -32,30 +45,16 @@ system:
   duration:
     raw: "24"
     unit: hour
-  endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
   interaction: manifest
-  overview:
-    base: >-
-      <p>@Identifier[core:targets]{Target} makes a creature become @Identifier[condition:poisoned]{poisoned}. The
-      @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.
-      The way the @Pack[teriock.equipment]{equipment} delivers this to its user depends on the nature of the equipment.
-      If it's food or drink, it's when the equipment is consumed. The @Identifier[core:game-master]{GM} may approve
-      other cases as well. The equipment only delivers the @Identifier[condition:poisoned]{poison} effect once.</p>
-    fluent: >-
-      <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-      @Identifier[core:damage]{damage}.</p>
-    proficient: >-
-      <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-      @Identifier[core:damage]{damage}.</p>
   powerSources:
     - alchemical
+  provisions:
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Poison Item
-  requirements: <p>@Identifier[core:targets]{Target} is not a weapon.</p>
-  skill: true
   slug: poison-item
-  standard: true
   targets:
     - armament
 type: ability

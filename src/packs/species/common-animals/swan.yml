@@ -37,6 +37,9 @@ effects:
     _key: "!items.effects!cf281a2518a7088c.EtjjGxFkzAKzpcBH"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flying.webp
     name: Flying
     system:
@@ -81,19 +84,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Flying
-      skill: true
       slug: flying
-      standard: true
       targets:
         - self
     type: ability
@@ -101,6 +102,12 @@ effects:
     _key: "!items.effects!cf281a2518a7088c.rCDjikfEkQMgMR71"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -115,21 +122,15 @@ effects:
           type: move
       competence:
         raw: 1
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
   - _id: PCrFXJ9eHpNrFQaB
     _key: "!items.effects!cf281a2518a7088c.PCrFXJ9eHpNrFQaB"
@@ -167,6 +168,7 @@ effects:
     _key: "!items.effects!cf281a2518a7088c.sACA0I6iGKJymYNv"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -180,8 +182,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -287,6 +287,9 @@ effects:
     _key: "!items.effects!cf281a2518a7088c.AZ8dQTr9yZYeywX8"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -322,20 +325,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -343,6 +343,11 @@ effects:
     _key: "!items.effects!cf281a2518a7088c.dE8DFpUUYmzDDijk"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+      data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+      damage} as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
     name: Vitals Hack
     system:
@@ -366,15 +371,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Vitals Hack
-      results:
-        critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-      skill: true
       slug: vitals-hack
-      standard: true
       targets:
         - vitals
     type: ability

@@ -18,6 +18,11 @@ effects:
     _key: "!items.effects!42bb2efb74eb656d.V9ZFSyBHmTQIuWNf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section" data-section="critHit"><p>If
+      you want, @Identifier[core:targets]{target} takes @Identifier[core:standard-and-critical-damage]{standard damage}
+      as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/impale.webp
     name: Impale
     system:
@@ -32,17 +37,13 @@ effects:
           type: hacks
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Impale
-      results:
-        critHit: >-
-          <p>If you want, @Identifier[core:targets]{target} takes
-          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-      skill: true
       slug: impale
-      standard: true
       targets:
         - vitals
     type: ability
@@ -50,6 +51,12 @@ effects:
     _key: "!items.effects!42bb2efb74eb656d.ZxqiEHdl0GTCizcX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -62,32 +69,28 @@ effects:
           distance: "20"
           movementAction: walk
           type: move
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Goat Familiar
 system:
   creatureType: goat
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

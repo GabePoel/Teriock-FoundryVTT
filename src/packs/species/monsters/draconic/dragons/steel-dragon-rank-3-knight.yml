@@ -7,6 +7,17 @@ effects:
     _key: "!items.effects!9HZjQYuJQ9uAObxC.otmQfm8JwQvgfOUN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf50ff94a38d2e1
+    description: >-
+      <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup @this.doc.name]]
+      can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><aside
+      class="notification info"><p>This ability can trigger in the middle of @Identifier[ability:move]{moving}. You
+      could approach an enemy, trigger this ability, take an @Identifier[ability:opportunity-attack]{Opportunity Attack}
+      against them, keep moving towards them, and trigger this ability again.</p></aside><section
+      class="teriock-section" data-section="trigger"><p>Moving at least 10 feet in a straight line towards the
+      @Identifier[core:targets]{target} and becoming adjacent to them.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     flags:
       teriock:
         category: combat
@@ -19,35 +30,27 @@ effects:
       executionTime:
         base: r0
       maneuver: reactive
-      overview:
-        base: >-
-          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
-          @this.doc.name]] can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity
-          Attack}.</p></aside><aside class="notification info"><p>This ability can trigger in the middle of
-          @Identifier[ability:move]{moving}. You could approach an enemy, trigger this ability, take an
-          @Identifier[ability:opportunity-attack]{Opportunity Attack} against them, keep moving towards them, and
-          trigger this ability again.</p></aside>
       piercing:
         raw: 2
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Charge
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: battle-charge
-      standard: true
-      trigger: >-
-        <p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming
-        adjacent to them.</p>
     type: ability
   - _id: yhs17sF1okrnhirI
     _key: "!items.effects!9HZjQYuJQ9uAObxC.yhs17sF1okrnhirI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.482911f78a64a6c5
+    description: >-
+      <p>You wave your hand over a weapon as arcane runes appear on its surface. While you are
+      @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted} weapon, it is
+      @Identifier[property:runic]{runic} and effects that would render it @Identifier[property:destroyed]{destroyed}
+      cause it to be @Identifier[property:shattered]{shattered} instead.</p>
     flags:
       teriock:
         category: support
@@ -69,8 +72,7 @@ effects:
         components:
           - somatic
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "8"
@@ -84,24 +86,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You wave your hand over a weapon as arcane runes appear on its surface. While you are
-          @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted} weapon, it is
-          @Identifier[property:runic]{runic} and effects that would render it @Identifier[property:destroyed]{destroyed}
-          cause it to be @Identifier[property:shattered]{shattered} instead.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Mystic Weapon Repair
-      ritual: true
-      skill: true
       slug: mystic-weapon-repair
-      standard: true
       targets:
         - weapon
     type: ability

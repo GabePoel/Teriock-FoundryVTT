@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!f8d322bc14c77180.DEYgtHG2EarOS22i"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.bbe99f5ce3a86868
+    description: >-
+      <p>You @Identifier[keyword:resistance]{resist} @Identifier[delivery:bite]{bite delivery abilities} and being
+      @Identifier[interaction:attack]{attacked} by @Identifier[property:biting]{biting armaments}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/bad-tasting.webp
     name: Bad Tasting
     system:
@@ -28,10 +31,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You @Identifier[keyword:resistance]{resist} @Identifier[delivery:bite]{bite delivery abilities} and being
-          @Identifier[interaction:attack]{attacked} by @Identifier[property:biting]{biting armaments}.</p>
       powerSources:
         - alchemical
       range:
@@ -47,6 +46,14 @@ effects:
     _key: "!items.effects!f8d322bc14c77180.ya14qD000wgHRBkT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.746fee84700f8918
+    description: >-
+      <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
+      @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p><section
+      class="teriock-section" data-section="proficient"><p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/brace.webp
     name: Brace
     system:
@@ -95,30 +102,24 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
-          @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p>
-        fluent: <p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-        proficient: <p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Brace
-      skill: true
       slug: brace
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -126,6 +127,9 @@ effects:
     _key: "!items.effects!f8d322bc14c77180.vUoUwPsVTJTkkGr7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -170,9 +174,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -252,6 +253,7 @@ effects:
     _key: "!items.effects!f8d322bc14c77180.xBeoxSYVkYfB4QdJ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -265,8 +267,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:

@@ -1,5 +1,15 @@
 _id: 6316aceedc30da69
 _key: "!effects!6316aceedc30da69"
+description: >-
+  <p>All @Pack[teriock.equipment]{armaments} within this area are @Identifier[property:runic]{runic}. However, they only
+  repair themselves if they were @Identifier[property:shattered]{shattered} within the past 10 minutes.</p><section
+  class="teriock-section" data-section="proficient"><p>Armaments are instead repaired if they were
+  @Identifier[property:shattered]{shattered} within the past 10 × (1 + @Identifier[core:proficiency-bonus]{P})
+  minutes.</p></section><section class="teriock-section" data-section="fluent"><p>Armaments are instead repaired if they
+  were @Identifier[property:shattered]{shattered} within the past 10 × (1 + @Identifier[core:fluency-bonus]{F})
+  minutes.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+  increases by 24 hours.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/reconstruction-field.webp
 name: Reconstruction Field
 system:
@@ -75,8 +85,7 @@ system:
       type: region
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: hand
   duration:
     raw: "8"
@@ -90,33 +99,21 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p>
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>All @Pack[teriock.equipment]{armaments} within this area are @Identifier[property:runic]{runic}. However, they
-      only repair themselves if they were @Identifier[property:shattered]{shattered} within the past 10 minutes.</p>
-    fluent: >-
-      <p>Armaments are instead repaired if they were @Identifier[property:shattered]{shattered} within the past 10 × (1
-      + @Identifier[core:fluency-bonus]{F}) minutes.</p>
-    proficient: >-
-      <p>Armaments are instead repaired if they were @Identifier[property:shattered]{shattered} within the past 10 × (1
-      + @Identifier[core:proficiency-bonus]{P}) minutes.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - ritual
+    - rotator
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Reconstruction Field
-  ritual: true
-  rotator: true
   slug: reconstruction-field
-  spell: true
-  standard: true
   targets:
     - area
 type: ability

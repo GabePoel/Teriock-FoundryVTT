@@ -7,6 +7,16 @@ effects:
     _key: "!items.effects!HWjqw8yIhMjiYt7G.pg50QWBmgeGGvg7O"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2e216f53b653a40d
+    description: >-
+      <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
+      @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration is
+      @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
+      @Identifier[interaction:feat]{feat saves}.</p></aside><section class="teriock-section" data-section="fail"><p>If
+      you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
+      @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an enemy,
+      they become @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On
+      a 4, this effect ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -29,8 +39,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       duration:
         raw: "5"
@@ -39,37 +48,29 @@ effects:
         - healing
         - loud
         - mental
-      endCondition: <p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On a 4, this effect ends.</p>
       featSaveAttribute: int
       interaction: feat
-      overview:
-        base: >-
-          <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
-          @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration
-          is @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
-          @Identifier[interaction:feat]{feat saves}.</p></aside>
       powerSources:
         - magical
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Rallying Cry
-      results:
-        fail: >-
-          <p>If you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
-          @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an
-          enemy, they become @Identifier[condition:frightened]{frightened}.</p>
-      skill: true
       slug: rallying-cry
-      standard: true
     type: ability
   - _id: 2XbGKAhqGfH3U5Pb
     _key: "!items.effects!HWjqw8yIhMjiYt7G.2XbGKAhqGfH3U5Pb"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ae0660890181252f
+    description: >-
+      <p>You gain @Identifier[ability:triumphant-healing-surge]{Triumphant Healing Surge} and
+      @Identifier[ability:withstand]{Withstand}.</p>
     flags:
       teriock:
         category: support
@@ -86,20 +87,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:triumphant-healing-surge]{Triumphant Healing Surge} and
-          @Identifier[ability:withstand]{Withstand}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Warrior Stance
-      skill: true
       slug: warrior-stance
-      standard: true
       targets:
         - self
       upgrades:
@@ -111,6 +109,9 @@ effects:
     _key: "!items.effects!HWjqw8yIhMjiYt7G.2TyqjyWhzGnOsFOl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7d0230842661c0e5
+    description: >-
+      <p>You @Identifier[core:healing]{heal}.</p><section class="teriock-section"
+      data-section="trigger"><p>@Identifier[condition:down]{Dropping} an opponent.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/triumphant-healing-surge.webp
     name: Triumphant Healing Surge
     system:
@@ -127,26 +128,30 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You @Identifier[core:healing]{heal}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Triumphant Healing Surge
-      skill: true
       slug: triumphant-healing-surge
-      standard: true
       targets:
         - self
-      trigger: <p>@Identifier[condition:down]{Dropping} an opponent.</p>
     type: ability
   - _id: 9xLyGNlkaqxPD4wc
     _key: "!items.effects!HWjqw8yIhMjiYt7G.9xLyGNlkaqxPD4wc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.896d98c58238c8d7
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{body hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply.</p><section
+      class="teriock-section" data-section="trigger"><p>You would take
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="requirements"><p>You
+      are not @Identifier[damage:hack]{body hacked}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/withstand.webp
     name: Withstand
     system:
@@ -168,24 +173,19 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{body hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Withstand
-      requirements: <p>You are not @Identifier[damage:hack]{body hacked}.</p>
-      skill: true
       slug: withstand
-      standard: true
       targets:
         - self
-      trigger: <p>You would take @Identifier[core:damage]{damage}.</p>
     type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-knight.webp

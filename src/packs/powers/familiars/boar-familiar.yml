@@ -18,6 +18,9 @@ effects:
     _key: "!items.effects!0512891a3ba36a78.YDnITgPGV831s6pL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.043078efb9756b45
+    description: >-
+      <p>You begin @Identifier[condition:defying-death]{defying death}.</p><section class="teriock-section"
+      data-section="trigger"><p>You would @Identifier[condition:down]{drop}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/defy-death.webp
     name: Defy Death
     system:
@@ -33,27 +36,26 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You begin @Identifier[condition:defying-death]{defying death}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Defy Death
-      skill: true
       slug: defy-death
-      standard: true
-      sustained: true
       targets:
         - self
-      trigger: <p>You would @Identifier[condition:down]{drop}.</p>
     type: ability
   - _id: nDxSnyWPawkL83CV
     _key: "!items.effects!0512891a3ba36a78.nDxSnyWPawkL83CV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.80cff6953e6e95aa
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:enforcer]{enforcer}.</p>
     img: icons/skills/melee/unarmed-punch-fist-white.webp
     name: Talented Enforcer
     system:
@@ -76,8 +78,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:enforcer]{enforcer}.</p>
       powerSources:
         - martial
       range:
@@ -94,11 +94,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Boar Familiar
 system:
   creatureType: boar
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

@@ -5,6 +5,12 @@ effects:
     _key: "!items.effects!86b73303ad261b89.Mi0nKd0FhidAmd3W"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
+    description: >-
+      <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
+      creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+      @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
+      creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
     name: Advanced Smell
     system:
@@ -19,23 +25,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
-          @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-          creatures in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Advanced Smell
-      requirements: <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
-      skill: true
       slug: advanced-smell
-      standard: true
       targets:
         - self
       upgrades:
@@ -47,6 +47,9 @@ effects:
     _key: "!items.effects!86b73303ad261b89.bIBgCaeuzVGwAV3l"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -91,9 +94,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -109,6 +109,13 @@ effects:
     _key: "!items.effects!86b73303ad261b89.abgDXJpmkQGNab1I"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9d2b1c5b20cc42f6
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is your
+      @Identifier[core:size]{size} or smaller. You cannot move while using [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section"
+      data-section="fail"><p>@Identifier[core:targets]{Target} is @Identifier[condition:suffocating]{suffocating} and
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>The start of your next @Identifier[core:turns]{turn}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/constrict.webp
     name: Constrict
     system:
@@ -118,7 +125,6 @@ effects:
       duration:
         raw: "10"
         unit: second
-      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
       expirations:
         - _id: 66672059c7a29a30
           relation: executor
@@ -131,18 +137,12 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      provisions:
+        - sustained
       reference:
         license: teriock-tabletop
         wiki: Ability:Constrict
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is your @Identifier[core:size]{size} or smaller. You cannot move while
-        using [[lookup @this.doc.name]].</p>
-      results:
-        fail: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:suffocating]{suffocating} and
-          @Identifier[condition:snared]{snared}.</p>
       slug: constrict
-      sustained: true
     type: ability
   - _id: hSiTGS2tCMQTjuSz
     _key: "!items.effects!86b73303ad261b89.hSiTGS2tCMQTjuSz"
@@ -180,6 +180,13 @@ effects:
     _key: "!items.effects!86b73303ad261b89.Z3VDx69vGqDCJBYE"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+    description: >-
+      <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
+      accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target} takes
+      1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+      chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending
+      on what you chose.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hack.webp
     name: Hack
     system:
@@ -192,27 +199,17 @@ effects:
       competence:
         raw: 1
       limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
-      overview:
-        base: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
-          accordingly.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Hack
-      results:
-        critHit: >-
-          <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p>
-        hit: >-
-          <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-          leg, depending on what you chose.</p>
-      skill: true
       slug: hack
-      standard: true
       targets:
         - arm
         - leg
@@ -221,6 +218,15 @@ effects:
     _key: "!items.effects!86b73303ad261b89.owagPOyQ6x50THBa"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+      @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
+      location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which the
+      @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}. You
+      must remain in areas that maintain these conditions to stay @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hide.webp
     name: Hide
     system:
@@ -237,28 +243,17 @@ effects:
       delivery: self
       featSaveAttribute: snk
       interaction: feat
-      overview:
-        base: >-
-          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
-      skill: true
       slug: hide
-      standard: true
       targets:
         - self
       upgrades:
@@ -272,6 +267,11 @@ effects:
     _key: "!items.effects!86b73303ad261b89.Ylxf1rE7JVijnlzA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section" data-section="critHit"><p>If
+      you want, @Identifier[core:targets]{target} takes @Identifier[core:standard-and-critical-damage]{standard damage}
+      as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/impale.webp
     name: Impale
     system:
@@ -291,17 +291,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Impale
-      results:
-        critHit: >-
-          <p>If you want, @Identifier[core:targets]{target} takes
-          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-      skill: true
       slug: impale
-      standard: true
       targets:
         - vitals
     type: ability
@@ -309,6 +305,7 @@ effects:
     _key: "!items.effects!86b73303ad261b89.T055p9GXfQS5ZDFB"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -322,8 +319,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -459,6 +454,11 @@ effects:
     _key: "!items.effects!86b73303ad261b89.rr5qyiLRZA27tu5k"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+      data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+      damage} as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
     name: Vitals Hack
     system:
@@ -482,15 +482,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Vitals Hack
-      results:
-        critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-      skill: true
       slug: vitals-hack
-      standard: true
       targets:
         - vitals
     type: ability
@@ -498,6 +496,11 @@ effects:
     _key: "!items.effects!86b73303ad261b89.mHZiMOkfJwNpYzzL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c43c5ea09e100d5
+    description: >-
+      <p>You have a powerful sense of smell that lets you know the location of all @Identifier[core:targets]{targets}
+      within 10 feet.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
+      @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/scent-seeing.webp
     name: Scent Seeing
     system:
@@ -526,23 +529,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a powerful sense of smell that lets you know the location of all
-          @Identifier[core:targets]{targets} within 10 feet.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scent Seeing
-      requirements: >-
-        <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
-        @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p>
-      skill: true
       slug: scent-seeing
-      standard: true
       targets:
         - self
     type: ability
@@ -550,10 +547,6 @@ folder: 30f4d11e5e53d332
 img: systems/teriock/src/assets/thumbnails/creature/boa-constrictor.webp
 name: Boa Constrictor
 system:
-  attributeIncrease: >-
-    <p>@Identifier[ability:beastly-strength]{Beastly Strength} if at least @Identifier[core:size]{size} 3.
-    @Identifier[ability:improved-strength]{Improved Strength} if at least @Identifier[core:size]{size} 4.
-    @Identifier[ability:giant-strength]{Giant Strength} if at least @Identifier[core:size]{size} 5.</p>
   automations:
     - _id: 1d5376fc7aec0a48
       add:
@@ -592,9 +585,15 @@ system:
         - ability:normal-strength
       type: toggleChildren
   br: 4
+  description: >-
+    <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
+    size.</p></section><section class="teriock-section"
+    data-section="attributeIncrease"><p>@Identifier[ability:beastly-strength]{Beastly Strength} if at least
+    @Identifier[core:size]{size} 3. @Identifier[ability:improved-strength]{Improved Strength} if at least
+    @Identifier[core:size]{size} 4. @Identifier[ability:giant-strength]{Giant Strength} if at least
+    @Identifier[core:size]{size} 5.</p></section>
   families:
     - snake
-  hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/boa-constrictor.webp
     ring: true

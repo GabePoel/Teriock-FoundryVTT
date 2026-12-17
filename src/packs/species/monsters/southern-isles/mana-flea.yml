@@ -5,6 +5,12 @@ effects:
     _key: "!items.effects!ded016d78d39e75e.HgMghqH2fJ20eeHQ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0ab65ceea762bb46
+    description: >-
+      <p>You are @Identifier[keyword:resistance]{resistant} to being hit by non-critical
+      @Identifier[interaction:attack]{attacks} when the @Identifier[interaction:attack]{attack roll} is less than your
+      @Identifier[core:armor-class]{AC} + 2. If you @Identifier[interaction:block]{block} the
+      @Identifier[interaction:attack]{attack}, you @Identifier[keyword:resistance]{resist} it if it is less than or
+      equal to your @Identifier[core:armor-class]{AC} + @Identifier[interaction:block]{BV} + 2.</p>
     img: systems/teriock/src/assets/thumbnails/ability/attack-resistance.webp
     name: Attack Resistance
     system:
@@ -25,13 +31,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:resistance]{resistant} to being hit by non-critical
-          @Identifier[interaction:attack]{attacks} when the @Identifier[interaction:attack]{attack roll} is less than
-          your @Identifier[core:armor-class]{AC} + 2. If you @Identifier[interaction:block]{block} the
-          @Identifier[interaction:attack]{attack}, you @Identifier[keyword:resistance]{resist} it if it is less than or
-          equal to your @Identifier[core:armor-class]{AC} + @Identifier[interaction:block]{BV} + 2.</p>
       powerSources:
         - magical
       range:
@@ -111,6 +110,11 @@ effects:
     _key: "!items.effects!ded016d78d39e75e.V7fgyd8xfahV7qVY"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -171,23 +175,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -195,6 +193,18 @@ effects:
     _key: "!items.effects!ded016d78d39e75e.9oaFYxIyhikaWPv6"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.18371c254c379643
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>You bury yourself into the body of the creature you're
+      infesting. On your own, this does nothing. But if many creatures are infested in someone, they start taking
+      negative consequences. For every 25 creatures [[lookup @this.doc.name]]ed into the target, they lose 1
+      @Identifier[core:hit-points-and-mana-points]{mana die}. If they have no
+      @Identifier[core:hit-points-and-mana-points]{mana dice} remaining, they become
+      @Identifier[condition:paralyzed]{paralyzed}. At that point, if 25 additional infestations occur, the
+      @Identifier[core:targets]{target} is dealt enough @Identifier[drain:mana]{mana drain} to
+      @Identifier[condition:dead]{dead} kill them the next time they fall
+      @Identifier[condition:unconscious]{unconscious}. While infested in someone, you cannot be
+      @Identifier[core:targets]{target} by @Identifier[interaction:attack]{attacks}, but you are
+      @Identifier[condition:paralyzed]{paralyzed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/mana-flea-infest.webp
     name: Mana Flea Infest
     system:
@@ -217,18 +227,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Mana Flea Infest
-      results:
-        hit: >-
-          <p>You bury yourself into the body of the creature you're infesting. On your own, this does nothing. But if
-          many creatures are infested in someone, they start taking negative consequences. For every 25 creatures
-          [[lookup @this.doc.name]]ed into the target, they lose 1 @Identifier[core:hit-points-and-mana-points]{mana
-          die}. If they have no @Identifier[core:hit-points-and-mana-points]{mana dice} remaining, they become
-          @Identifier[condition:paralyzed]{paralyzed}. At that point, if 25 additional infestations occur, the
-          @Identifier[core:targets]{target} is dealt enough @Identifier[drain:mana]{mana drain} to
-          @Identifier[condition:dead]{dead} kill them the next time they fall
-          @Identifier[condition:unconscious]{unconscious}. While infested in someone, you cannot be
-          @Identifier[core:targets]{target} by @Identifier[interaction:attack]{attacks}, but you are
-          @Identifier[condition:paralyzed]{paralyzed}.</p>
       slug: mana-flea-infest
     type: ability
   - _id: btYZ3dWtxXk1cPq1
@@ -354,12 +352,6 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>Deal [[/drain 1d4[mana]]]{1d4 mana} @UUID[Compendium.teriock.rules.JournalEntry.drain00000000000]{drain} to
-          the target. If this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-          @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
-          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
       powerSources:
         - martial
       reference:
@@ -371,14 +363,14 @@ folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/creature/mana-flea.webp
 name: Mana Flea
 system:
-  appearance: <p>Tiny colorful ticks.</p>
   br: 2
   description: >-
     <p>These are tiny relatives to the infamous @Identifier[creature:monsquito]{monsquito}. After feeding, they look
     like tiny ticks. They feed off @Identifier[core:hit-points-and-mana-points]{MP} and are relatively harmless at
     first. After four days, they fall off their victims to lay their eggs which will hatch in 24 hours. Mana fleas can
     have anywhere from one hundred to two hundred offspring. If a party becomes infested by these critters, there can
-    soon be an epidemic of @Identifier[core:hit-points-and-mana-points]{MP} loss.</p>
+    soon be an epidemic of @Identifier[core:hit-points-and-mana-points]{MP} loss.</p><section class="teriock-section"
+    data-section="appearance"><p>Tiny colorful ticks.</p></section>
   families:
     - insect
   morph:

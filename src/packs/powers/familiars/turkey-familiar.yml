@@ -5,6 +5,7 @@ effects:
     _key: "!items.effects!9e8940fa64f87946.hnvnGObPxS0X20xD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e5b2bbfde23b7935
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:farmer]{farmer}.</p>
     img: icons/skills/trades/farming-plant-seeds-gray.webp
     name: Talented Farmer
     system:
@@ -27,8 +28,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:farmer]{farmer}.</p>
       powerSources:
         - martial
       range:
@@ -58,6 +57,13 @@ effects:
     _key: "!items.effects!9e8940fa64f87946.1D0mVri3bnxK28cw"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.32f0310ea8b6f03c
+    description: >-
+      <p>You may spend a @Identifier[core:short-rest]{short rest} setting up a watch on an area no greater than 30 feet
+      wide in any direction. You and your allies that are in this area during the @Identifier[core:short-rest]{short
+      rest} or when @Identifier[core:combat]{combat} begins may each spend 1
+      @Identifier[core:hit-points-and-mana-points]{MP} to gain @Identifier[ability:cat-sense]{Cat Sense} while in this
+      area.</p><section class="teriock-section" data-section="requirements"><p>You remain in the
+      @Identifier[core:targets]{targeted} area.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/watchman.webp
     name: Watchman
     system:
@@ -100,24 +106,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You may spend a @Identifier[core:short-rest]{short rest} setting up a watch on an area no greater than 30
-          feet wide in any direction. You and your allies that are in this area during the
-          @Identifier[core:short-rest]{short rest} or when @Identifier[core:combat]{combat} begins may each spend 1
-          @Identifier[core:hit-points-and-mana-points]{MP} to gain @Identifier[ability:cat-sense]{Cat Sense} while in
-          this area.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Watchman
-      requirements: <p>You remain in the @Identifier[core:targets]{targeted} area.</p>
-      skill: true
       slug: watchman
-      standard: true
       targets:
         - area
     type: ability
@@ -126,11 +125,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Turkey Familiar
 system:
   creatureType: turkey
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

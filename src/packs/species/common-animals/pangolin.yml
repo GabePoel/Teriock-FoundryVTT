@@ -5,6 +5,12 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.SI0fOZgQsFtAvyS3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
+    description: >-
+      <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
+      creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+      @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
+      creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
     name: Advanced Smell
     system:
@@ -19,23 +25,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
-          @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-          creatures in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Advanced Smell
-      requirements: <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
-      skill: true
       slug: advanced-smell
-      standard: true
       targets:
         - self
       upgrades:
@@ -47,6 +47,14 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.ngUuKdBFKC5RGvkd"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.746fee84700f8918
+    description: >-
+      <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
+      @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p><section
+      class="teriock-section" data-section="proficient"><p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/brace.webp
     name: Brace
     system:
@@ -95,30 +103,24 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
-          @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p>
-        fluent: <p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-        proficient: <p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Brace
-      skill: true
       slug: brace
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -126,6 +128,9 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.wt7Jvv0W99cqxRtK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -170,9 +175,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -220,6 +222,7 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.qEculE4TMaUtRRE1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -249,8 +252,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -298,6 +299,9 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.3B2iiHa03wDH8Tsh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+    description: >-
+      <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+      light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
     name: Night Vision
     system:
@@ -324,10 +328,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
-          light.</p>
       powerSources:
         - martial
       range:
@@ -343,6 +343,7 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.bMZasjYxiANEeX4d"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -356,8 +357,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -433,6 +432,11 @@ effects:
     _key: "!items.effects!ebf2eb829abb55cd.xzuN5J1HnKGgc9ce"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c43c5ea09e100d5
+    description: >-
+      <p>You have a powerful sense of smell that lets you know the location of all @Identifier[core:targets]{targets}
+      within 10 feet.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
+      @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/scent-seeing.webp
     name: Scent Seeing
     system:
@@ -461,23 +465,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a powerful sense of smell that lets you know the location of all
-          @Identifier[core:targets]{targets} within 10 feet.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scent Seeing
-      requirements: >-
-        <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
-        @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p>
-      skill: true
       slug: scent-seeing
-      standard: true
       targets:
         - self
     type: ability

@@ -5,6 +5,13 @@ effects:
     _key: "!items.effects!5c8b41c1e2f7cff6.e73U6cQJmiaoXkXA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5mq2yWHo9SivIxO9
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d6[magic
+      fire]]]{1d6 fire magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/burning-touch.webp
     name: Burning Touch
     system:
@@ -22,26 +29,19 @@ effects:
         - damaging
       elements:
         - flame
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage}.</p>
-      invoked: true
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Burning Touch
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: burning-touch
-      spell: true
-      standard: true
     type: ability
   - _id: ZrlQ6ULP1UcagvH8
     _key: "!items.effects!5c8b41c1e2f7cff6.ZrlQ6ULP1UcagvH8"
@@ -110,6 +110,14 @@ effects:
     _key: "!items.effects!5c8b41c1e2f7cff6.81xRyexcNCpSw4IY"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -128,8 +136,7 @@ effects:
           type: roll
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       effectTypes:
         - damaging
         - killing
@@ -138,26 +145,17 @@ effects:
       interaction: manifest
       limitation: <p>Trolls only.</p>
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
   - _id: jzzvRKzEvcANdWVW
     _key: "!items.effects!5c8b41c1e2f7cff6.jzzvRKzEvcANdWVW"
@@ -184,6 +182,16 @@ effects:
     _key: "!items.effects!5c8b41c1e2f7cff6.6ZVulFfTJa1j7Ek2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c7c6d2ea32608e7b
+    description: >-
+      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
+      @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
+      @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
+      @Wiki[Category:Armaments by classification]{classification}, you may trigger a @Identifier[maneuver:active]{single
+      action} non-attack @Identifier[power:basic-abilities]{basic ability} as a @Identifier[maneuver:reactive]{free
+      reaction} as well.</p><section class="teriock-section" data-section="proficient"><p>You may also trigger
+      @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class abilities]{Assassin
+      abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/weapons-mastery.webp
     name: Weapons Mastery
     system:
@@ -250,30 +258,19 @@ effects:
       interaction: manifest
       limitation: <p>@Identifier[equipment:longsword]{Longswords} only.</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
-          @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
-          @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
-          @Wiki[Category:Armaments by classification]{classification}, you may trigger a
-          @Identifier[maneuver:active]{single action} non-attack @Identifier[power:basic-abilities]{basic ability} as a
-          @Identifier[maneuver:reactive]{free reaction} as well.</p>
-        proficient: >-
-          <p>You may also trigger @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class
-          abilities]{Assassin abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapons Mastery
-      skill: true
       slug: weapons-mastery
-      standard: true
       targets:
         - self
     type: ability

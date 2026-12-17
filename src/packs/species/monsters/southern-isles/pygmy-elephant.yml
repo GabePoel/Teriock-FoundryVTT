@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!3aab8683cacdb88a.Tb6PtYxD72UAYNWv"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.63b8c75f371412f7
+    description: >-
+      <p>Anything held by the @Identifier[core:targets]{targeted} arm is knocked out of its grasp. This triggers
+      @Identifier[ability:catch-item]{Catch Item}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/disarm.webp
     name: Disarm
     system:
@@ -26,20 +29,17 @@ effects:
       competence:
         raw: 1
       limitation: <p>@Wiki[Category:Trunk classification armaments]{Trunk classification armaments} only.</p>
-      overview:
-        base: >-
-          <p>Anything held by the @Identifier[core:targets]{targeted} arm is knocked out of its grasp. This triggers
-          @Identifier[ability:catch-item]{Catch Item}.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Disarm
-      skill: true
       slug: disarm
-      standard: true
       targets:
         - arm
     type: ability
@@ -47,6 +47,9 @@ effects:
     _key: "!items.effects!3aab8683cacdb88a.yLk3pyelQnMX4Z3r"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -59,20 +62,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -206,6 +206,13 @@ effects:
     _key: "!items.effects!3aab8683cacdb88a.GIQoGvMicA66HPRB"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/snare.webp
     name: Snare
     system:
@@ -217,9 +224,6 @@ effects:
         raw: 1
       duration:
         unit: unlimited
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -243,15 +247,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Snare
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: snare
-      standard: true
       targets:
         - leg
     type: ability
@@ -259,6 +261,14 @@ effects:
     _key: "!items.effects!3aab8683cacdb88a.LUm4C1QmWN9ucyyv"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.091ad414d8b0e678
+    description: >-
+      <p>If you use [[lookup @this.doc.name]] on a @Pack[teriock.creatures]{creature} at least one
+      @Identifier[core:size]{size category} smaller than you, add [[/damage 1d6]]{1d6} @Identifier[core:damage]{damage}
+      to its @Identifier[core:standard-and-critical-damage]{standard damage}.</p><section class="teriock-section"
+      data-section="trigger"><p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target}
+      and becoming adjacent to them.</p></section><section class="teriock-section" data-section="hit"><p>Deal
+      @Identifier[core:standard-and-critical-damage]{standard damage}.</p></section><section class="teriock-section"
+      data-section="critHit"><p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/trample.webp
     name: Trample
     system:
@@ -276,11 +286,6 @@ effects:
       executionTime:
         base: r0
       maneuver: reactive
-      overview:
-        base: >-
-          <p>If you use [[lookup @this.doc.name]] on a @Pack[teriock.creatures]{creature} at least one
-          @Identifier[core:size]{size category} smaller than you, add [[/damage 1d6]]{1d6}
-          @Identifier[core:damage]{damage} to its @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       piercing:
         raw: 2
       powerSources:
@@ -288,18 +293,22 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Trample
-      results:
-        critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
-        hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       slug: trample
-      trigger: >-
-        <p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming
-        adjacent to them.</p>
     type: ability
   - _id: wj7XERyi9yj8jtNF
     _key: "!items.effects!3aab8683cacdb88a.wj7XERyi9yj8jtNF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c7c6d2ea32608e7b
+    description: >-
+      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
+      @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
+      @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
+      @Wiki[Category:Armaments by classification]{classification}, you may trigger a @Identifier[maneuver:active]{single
+      action} non-attack @Identifier[power:basic-abilities]{basic ability} as a @Identifier[maneuver:reactive]{free
+      reaction} as well.</p><section class="teriock-section" data-section="proficient"><p>You may also trigger
+      @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class abilities]{Assassin
+      abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/weapons-mastery.webp
     name: Weapons Mastery
     system:
@@ -368,30 +377,19 @@ effects:
       interaction: manifest
       limitation: <p>@Wiki[Category:Trunk classification armaments]{Trunk classification armaments} only.</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
-          @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
-          @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
-          @Wiki[Category:Armaments by classification]{classification}, you may trigger a
-          @Identifier[maneuver:active]{single action} non-attack @Identifier[power:basic-abilities]{basic ability} as a
-          @Identifier[maneuver:reactive]{free reaction} as well.</p>
-        proficient: >-
-          <p>You may also trigger @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class
-          abilities]{Assassin abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapons Mastery
-      skill: true
       slug: weapons-mastery
-      standard: true
       targets:
         - self
     type: ability
@@ -399,6 +397,10 @@ effects:
     _key: "!items.effects!3aab8683cacdb88a.eaQjpAoEV6pUHcwl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -412,21 +414,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -438,6 +436,7 @@ effects:
     _key: "!items.effects!3aab8683cacdb88a.rVUC9gVwbTG0Ibkc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -451,20 +450,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -472,11 +468,11 @@ folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/creature/pygmy-elephant.webp
 name: Pygmy Elephant
 system:
-  appearance: <p>Miniature @Identifier[creature:elephant]{elephants}.</p>
   br: 9
   description: >-
     <p>Pygmy elephants are common mounts in the Oni Isles. They are half the size of traditional
-    @Identifier[creature:elephant]{elephants}, but are just as dangerous!</p>
+    @Identifier[creature:elephant]{elephants}, but are just as dangerous!</p><section class="teriock-section"
+    data-section="appearance"><p>Miniature @Identifier[creature:elephant]{elephants}.</p></section>
   families:
     - elephant
   morph:

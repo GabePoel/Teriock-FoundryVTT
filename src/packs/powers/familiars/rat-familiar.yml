@@ -5,6 +5,15 @@ effects:
     _key: "!items.effects!9524e96e2ddfadfb.NIFpxj9Zr1mhuMqg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+      @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
+      location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which the
+      @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}. You
+      must remain in areas that maintain these conditions to stay @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hide.webp
     name: Hide
     system:
@@ -19,28 +28,17 @@ effects:
       delivery: self
       featSaveAttribute: snk
       interaction: feat
-      overview:
-        base: >-
-          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
-      skill: true
       slug: hide
-      standard: true
       targets:
         - self
       upgrades:
@@ -67,6 +65,7 @@ effects:
     _key: "!items.effects!9524e96e2ddfadfb.vdcGgogifbOsG7Sy"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3b5d535895cf0e0f
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:investigator]{investigator}.</p>
     img: icons/skills/trades/academics-investigation-study-blue.webp
     name: Talented Investigator
     system:
@@ -89,8 +88,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:investigator]{investigator}.</p>
       powerSources:
         - martial
       range:
@@ -107,11 +104,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Rat Familiar
 system:
   creatureType: rat
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

@@ -52,9 +52,6 @@ effects:
         - mental
       elements:
         - necromancy
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -73,28 +70,26 @@ effects:
           skip: 1
           timing: end
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic terror]]]{1d4 magic terror} @Identifier[core:damage]{damage} as well.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Fear Touch
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frightened]{frightened}.</p>
       slug: fear-touch
-      spell: true
-      standard: true
     type: ability
   - _id: jycmf3hOwJXsYswu
     _key: "!items.effects!6fc97d9708db26ab.jycmf3hOwJXsYswu"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+    description: >-
+      <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+      light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
     name: Night Vision
     system:
@@ -119,10 +114,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
-          light.</p>
       powerSources:
         - martial
       range:
@@ -139,11 +130,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Bat Familiar
 system:
   creatureType: bat
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

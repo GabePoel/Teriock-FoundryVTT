@@ -1,5 +1,11 @@
 _id: 6a8a47ffaed9e67c
 _key: "!effects!6a8a47ffaed9e67c"
+description: >-
+  <p>You enchant an area no larger than 30 feet in any direction. Any creature within this area
+  @Identifier[core:healing]{heals} at the start of each of their @Identifier[core:turns]{turns}.</p><section
+  class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+  increases by 24 hours.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/circle-of-healing.webp
 name: Circle of Healing
 system:
@@ -30,8 +36,7 @@ system:
       type: region
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: hand
   duration:
     raw: "8"
@@ -45,27 +50,21 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p>
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>You enchant an area no larger than 30 feet in any direction. Any creature within this area
-      @Identifier[core:healing]{heals} at the start of each of their @Identifier[core:turns]{turns}.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - ritual
+    - rotator
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Circle of Healing
-  ritual: true
-  rotator: true
   slug: circle-of-healing
-  spell: true
-  standard: true
   targets:
     - area
 type: ability

@@ -5,6 +5,7 @@ effects:
     _key: "!items.effects!ac6392d16ec300a6.q4ip8BthbjqNkVbD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -34,8 +35,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -173,6 +172,28 @@ effects:
     _key: "!items.effects!ac6392d16ec300a6.cy73rDjFS5pLC3jD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6d9709931a4aa169
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or has @Identifier[condition:dead]{died}
+      within the last 10 minutes.</p></section><section class="teriock-section" data-section="hit"><p>If target is
+      @Identifier[condition:dead]{dead}, they are brought back to life. If they had less than 1
+      @Identifier[core:hit-points-and-mana-points]{HP}, they have 1 @Identifier[core:hit-points-and-mana-points]{HP}. If
+      they had less than 1 @Identifier[core:hit-points-and-mana-points]{MP}, they have 1
+      @Identifier[core:hit-points-and-mana-points]{MP}. Otherwise, their
+      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do not
+      change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have
+      them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not
+      count as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with
+      it.</p></section><section class="teriock-section" data-section="proficient"><p>If target is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
+      for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>If target is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
+      for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F} times.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been @Identifier[condition:dead]{dead} for
+      an additional 10 minutes. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they
+      are @Identifier[core:healing]{healed} an additional time.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/rebirth.webp
     name: Rebirth
     system:
@@ -193,55 +214,26 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       effectTypes:
         - healing
         - revival
       elements:
         - life
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
-        @Identifier[condition:dead]{dead} for an additional 10 minutes. If target is
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
-        an additional time.</p>
-      invoked: true
       kind: special
-      overview:
-        fluent: >-
-          <p>If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F}
-          times.</p>
-        proficient: >-
-          <p>If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P}
-          times.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - rotator
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Rebirth
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or
-        has @Identifier[condition:dead]{died} within the last 10 minutes.</p>
-      results:
-        hit: >-
-          <p>If target is @Identifier[condition:dead]{dead}, they are brought back to life. If they had less than 1
-          @Identifier[core:hit-points-and-mana-points]{HP}, they have 1
-          @Identifier[core:hit-points-and-mana-points]{HP}. If they had less than 1
-          @Identifier[core:hit-points-and-mana-points]{MP}, they have 1
-          @Identifier[core:hit-points-and-mana-points]{MP}. Otherwise, their
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do not
-          change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to
-          have them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]]
-          does not count as a @Identifier[effect:healing]{healing effect} unless you choose to
-          @Identifier[core:healing]{heal} with it.</p>
-      rotator: true
       slug: rebirth
-      spell: true
-      standard: true
     type: ability
   - _id: 14uHQZtRv3Bm02yf
     _key: "!items.effects!ac6392d16ec300a6.14uHQZtRv3Bm02yf"
@@ -279,11 +271,11 @@ folder: 9742924ba797ce77
 img: systems/teriock/src/assets/thumbnails/creature/prairie-goblin.webp
 name: Prairie Goblin
 system:
-  appearance: <p>Green skinned, with a slight build, wide eyes, and sharp features.</p>
   br: 2
   description: >-
     <p>@UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{Goblins} have only a loose grasp on reality and are
-    easily fooled. In combat, they prefer to attack in large numbers.</p>
+    easily fooled. In combat, they prefer to attack in large numbers.</p><section class="teriock-section"
+    data-section="appearance"><p>Green skinned, with a slight build, wide eyes, and sharp features.</p></section>
   families:
     - goblin
   lifespan:

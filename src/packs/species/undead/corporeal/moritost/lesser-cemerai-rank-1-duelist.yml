@@ -7,6 +7,9 @@ effects:
     _key: "!items.effects!JkajfZGOJ9YaeWX8.Uz1hvRPju7UkGtEK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.043078efb9756b45
+    description: >-
+      <p>You begin @Identifier[condition:defying-death]{defying death}.</p><section class="teriock-section"
+      data-section="trigger"><p>You would @Identifier[condition:down]{drop}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/defy-death.webp
     name: Defy Death
     system:
@@ -24,27 +27,38 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You begin @Identifier[condition:defying-death]{defying death}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Defy Death
-      skill: true
       slug: defy-death
-      standard: true
-      sustained: true
       targets:
         - self
-      trigger: <p>You would @Identifier[condition:down]{drop}.</p>
     type: ability
   - _id: A4WZCzLVp8Jq9ykR
     _key: "!items.effects!JkajfZGOJ9YaeWX8.A4WZCzLVp8Jq9ykR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.47728b72f6c25e3b
+    description: >-
+      <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
+      @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and begin
+      @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then they are
+      considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to have "lost"
+      it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
+      @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
+      style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are not @Identifier[condition:dueling]{dueling} and can
+      only use this on an opponent.</p></section><section class="teriock-section" data-section="proficient"><p>You may
+      also @Identifier[ability:move]{Move} or make a @Identifier[maneuver:active]{single action} @Wiki[Category:Duelist
+      class abilities]{Duelist ability} as a @Identifier[maneuver:reactive]{free reaction} to the
+      @Identifier[core:targets]{target's} decision and subsequent movement.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/duel.webp
     name: Duel
     system:
@@ -69,36 +83,26 @@ effects:
       effectTypes:
         - duel-modifying
       interaction: manifest
-      overview:
-        base: >-
-          <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
-          @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and
-          begin @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then
-          they are considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to
-          have "lost" it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
-          @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
-          style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p>
-        proficient: >-
-          <p>You may also @Identifier[ability:move]{Move} or make a @Identifier[maneuver:active]{single action}
-          @Wiki[Category:Duelist class abilities]{Duelist ability} as a @Identifier[maneuver:reactive]{free reaction} to
-          the @Identifier[core:targets]{target's} decision and subsequent movement.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Duel
-      requirements: <p>You are not @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p>
-      skill: true
       slug: duel
-      standard: true
     type: ability
   - _id: ez42WB6ZV9yzul09
     _key: "!items.effects!JkajfZGOJ9YaeWX8.ez42WB6ZV9yzul09"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.10797b5ac88b2f6b
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:peacekeeper]{peacekeeper}. In
+      addition, you gain @Identifier[ability:detect-lie]{Detect Lie}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/resolve-conflict.webp
     name: Resolve Conflict
     system:
@@ -123,20 +127,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:peacekeeper]{peacekeeper}. In
-          addition, you gain @Identifier[ability:detect-lie]{Detect Lie}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Resolve Conflict
-      skill: true
       slug: resolve-conflict
-      standard: true
       targets:
         - self
     type: ability
@@ -144,6 +145,10 @@ effects:
     _key: "!items.effects!JkajfZGOJ9YaeWX8.5arLieEJyYCLDwNj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.BtsHXqEsRV6Snbao
+    description: >-
+      <p>You determine if the target believes the statement is technically true. This does not say anything about
+      whether its speaker is attempting to be deceitful.</p><section class="teriock-section"
+      data-section="trigger"><p>Someone makes a statement which could, in principle, be true or false.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/detect-lie.webp
     name: Detect Lie
     system:
@@ -152,8 +157,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - truth-detecting
@@ -161,22 +165,18 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You determine if the target believes the statement is technically true. This does not say anything about
-          whether its speaker is attempting to be deceitful.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "15"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Detect Lie
-      skill: true
       slug: detect-lie
-      standard: true
-      trigger: <p>Someone makes a statement which could, in principle, be true or false.</p>
     type: ability
 folder: 0b00935e53673daa
 img: systems/teriock/src/assets/thumbnails/rank/rank-1-duelist.webp
@@ -185,8 +185,9 @@ system:
   _sup: cc923cf5e6bd82b1
   archetype: warrior
   class: duelist
-  description: <p>@Embed[class:duelist description inline]</p>
-  flaws: <p>Duelists cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p>
+  description: >-
+    <p>@Embed[class:duelist description inline]</p><section class="teriock-section" data-section="flaws"><p>Duelists
+    cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 1
   reference:

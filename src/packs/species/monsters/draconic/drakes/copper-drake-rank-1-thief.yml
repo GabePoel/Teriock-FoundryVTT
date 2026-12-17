@@ -7,6 +7,23 @@ effects:
     _key: "!items.effects!w9BXNraCZlzlg4e0.pLl3eyOVyPolHKkX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0bcfcca93a41eab
+    description: >-
+      <section class="teriock-section" data-section="costMp"><p>This costs 0
+      @Identifier[core:hit-points-and-mana-points]{MP} if the triggering @Pack[teriock.abilities]{ability} was used on
+      you or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear}. It costs 1
+      @Identifier[core:hit-points-and-mana-points]{MP} otherwise.</p></section><section class="teriock-section"
+      data-section="trigger"><p>Another creature uses a non-@Identifier[power:basic-abilities]{basic}
+      @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
+      @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment} that
+      different creature @Identifier[keyword:bearing]{bares}.</p></section><section class="teriock-section"
+      data-section="requirements"><p>You may only @Identifier[core:targets]{target} the triggering
+      creature.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      becomes @Identifier[keyword:incapable]{incapable} of the @Pack[teriock.abilities]{ability} they were
+      using.</p></section><section class="teriock-section" data-section="proficient"><p>This also makes the effect of
+      that @Pack[teriock.abilities]{ability} @Identifier[core:fizzles]{fizzle}.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/disable-ray.webp
     name: Disable Ray
     system:
@@ -17,21 +34,10 @@ effects:
           type: incapability
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>This costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the triggering
-              @Pack[teriock.abilities]{ability} was used on you or some @Pack[teriock.equipment]{equipment} you
-              @Identifier[keyword:bearing]{bear}. It costs 1 @Identifier[core:hit-points-and-mana-points]{MP}
-              otherwise.</p>
       delivery: missile
       duration:
         raw: "1"
         unit: minute
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -40,36 +46,30 @@ effects:
           timing: end
           type: combat
       maneuver: reactive
-      overview:
-        proficient: <p>This also makes the effect of that @Pack[teriock.abilities]{ability} @Identifier[core:fizzles]{fizzle}.</p>
       piercing:
         raw: 1
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Disable Ray
-      requirements: <p>You may only @Identifier[core:targets]{target} the triggering creature.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of the
-          @Pack[teriock.abilities]{ability} they were using.</p>
-      skill: true
       slug: disable-ray
-      standard: true
-      trigger: >-
-        <p>Another creature uses a non-@Identifier[power:basic-abilities]{basic} @Identifier[maneuver:active]{active} or
-        @Identifier[maneuver:reactive]{reactive ability} that isn't a @Identifier[keyword:spell]{spell} against a
-        different creature or some @Pack[teriock.equipment]{equipment} that different creature
-        @Identifier[keyword:bearing]{bares}.</p>
     type: ability
   - _id: B57L4hOAEP7S1PZt
     _key: "!items.effects!w9BXNraCZlzlg4e0.B57L4hOAEP7S1PZt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cf1a117e14199f5c
+    description: >-
+      <p>@Identifier[core:targets]{Target} is @Identifier[property:glued]{glued} to the creature
+      @Identifier[keyword:bearing]{bearing} it.</p><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} @Pack[teriock.equipment]{armament} must be
+      @Identifier[keyword:bearing]{beared} by a creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/glue.webp
     name: Glue
     system:
@@ -96,25 +96,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[property:glued]{glued} to the creature
-          @Identifier[keyword:bearing]{bearing} it.</p>
       powerSources:
         - spiritual
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Glue
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} @Pack[teriock.equipment]{armament} must be
-        @Identifier[keyword:bearing]{beared} by a creature.</p>
-      ritual: true
-      skill: true
       slug: glue
-      standard: true
       targets:
         - armament
     type: ability
@@ -122,6 +116,15 @@ effects:
     _key: "!items.effects!w9BXNraCZlzlg4e0.YDyX9dmo6gtY702e"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+      @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
+      location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which the
+      @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}. You
+      must remain in areas that maintain these conditions to stay @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hide.webp
     name: Hide
     system:
@@ -138,28 +141,17 @@ effects:
       delivery: self
       featSaveAttribute: snk
       interaction: feat
-      overview:
-        base: >-
-          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
-      skill: true
       slug: hide
-      standard: true
       targets:
         - self
       upgrades:
@@ -173,6 +165,7 @@ effects:
     _key: "!items.effects!w9BXNraCZlzlg4e0.VgHo3DycU5e8Ragl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.85ec1030b2693cfc
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:locksmith]{locksmith}.</p>
     img: icons/skills/trades/security-locksmith-key-gray.webp
     name: Talented Locksmith
     system:
@@ -197,18 +190,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:locksmith]{locksmith}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Talented Locksmith
-      skill: true
       slug: talented-locksmith
-      standard: true
       targets:
         - self
     type: ability
@@ -216,6 +208,13 @@ effects:
     _key: "!items.effects!w9BXNraCZlzlg4e0.kXI7EUy5B5Hqz4C7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaa59cf7fb2b88ab
+    description: >-
+      <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p><section
+      class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] does not cost any
+      @Identifier[core:hit-points-and-mana-points]{MP} when used on @Identifier[property:searchable]{searchable
+      equipment}. Otherwise, it costs 1 @Identifier[core:hit-points-and-mana-points]{MP}.</p></section><section
+      class="teriock-section" data-section="requirements"><p>Target's bearer is @Identifier[condition:down]{down} or
+      target it @Identifier[property:searchable]{searchable}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/unglue.webp
     name: Unglue
     system:
@@ -226,30 +225,19 @@ effects:
           type: common
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] does not cost any @Identifier[core:hit-points-and-mana-points]{MP} when used
-              on @Identifier[property:searchable]{searchable equipment}. Otherwise, it costs 1
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
       delivery: hand
       effectTypes:
         - stealing
       interaction: manifest
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Unglue
-      requirements: >-
-        <p>Target's bearer is @Identifier[condition:down]{down} or target it
-        @Identifier[property:searchable]{searchable}.</p>
-      skill: true
       slug: unglue
-      standard: true
       targets:
         - armament
     type: ability

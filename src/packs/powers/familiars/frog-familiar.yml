@@ -40,32 +40,22 @@ effects:
         unit: minute
       elements:
         - nature
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic vine]]]{1d4 magic vine} @Identifier[core:damage]{damage} as well.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Earthbind Touch
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:grounded]{grounded} and
-          @Identifier[condition:immobilized]{immobilized}.</p>
       slug: earthbind-touch
-      spell: true
-      standard: true
     type: ability
   - _id: frogTamer0000000
     _key: "!items.effects!f94156e03c14504e.frogTamer0000000"
@@ -84,6 +74,11 @@ effects:
     _key: "!items.effects!f94156e03c14504e.UlUW3Zx0q3tNUMt5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -142,23 +137,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -167,11 +156,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Frog Familiar
 system:
   creatureType: frog
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

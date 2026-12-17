@@ -5,6 +5,24 @@ effects:
     _key: "!items.effects!9c65254ddba55b34.1kALtmHs4eoCEvNI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3055b234b402b5ec
+    description: >-
+      <p>Make an [[/tc herbalist]]{herbalist check} to remove a @Identifier[effect:disease]{disease or illness} from
+      some creature. The @Identifier[core:game-master]{GM} determines the difficulty based on the severity of the
+      illness. The @Identifier[core:game-master]{GM} may also require you to have access to specific ingredients or
+      tools or put other conditions in place. If the illness is mental in nature, then [[lookup @this.doc.name]] acts as
+      a @Identifier[effect:mental]{mental effect}.</p><section class="teriock-section" data-section="fail"><p>The target
+      is not cured, but the illness does not worsen for the duration of Healing Touch. You may cast [[lookup
+      @this.doc.name]] again to keep the disease from progressing, but you may not attempt the check
+      again.</p></section><section class="teriock-section" data-section="save"><p>The target is cured of the
+      illness.</p></section><section class="teriock-section" data-section="proficient"><p>You are
+      @Identifier[keyword:adept]{adept} at [[lookup @this.doc.name]]. Before you make the check, you may spend 1
+      additional @Identifier[core:hit-points-and-mana-points]{MP} to know the @Identifier[core:difficulty-class]{DC} if
+      it is less than your total @Identifier[core:leveling-up]{level}. You may also add your
+      @Identifier[core:proficiency-bonus]{proficiency bonus} to the [[/tc herbalist]]{herbalist check} regardless of
+      whether or not you are proficient in @Identifier[tradecraft:herbalist]{herbalist}.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, The @Identifier[core:difficulty-class]{DC} of the check is
+      reduced by 1.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/cure-illness.webp
     name: Cure Illness
     system:
@@ -18,8 +36,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "1"
@@ -33,52 +50,32 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, The
-        @Identifier[core:difficulty-class]{DC} of the check is reduced by 1.</p>
       interaction: manifest
-      invoked: true
       limitation: <p>Mental only.</p>
       maneuver: slow
-      overview:
-        base: >-
-          <p>Make an [[/tc herbalist]]{herbalist check} to remove a @Identifier[effect:disease]{disease or illness} from
-          some creature. The @Identifier[core:game-master]{GM} determines the difficulty based on the severity of the
-          illness. The @Identifier[core:game-master]{GM} may also require you to have access to specific ingredients or
-          tools or put other conditions in place. If the illness is mental in nature, then [[lookup @this.doc.name]]
-          acts as a @Identifier[effect:mental]{mental effect}.</p>
-        proficient: >-
-          <p>You are @Identifier[keyword:adept]{adept} at [[lookup @this.doc.name]]. Before you make the check, you may
-          spend 1 additional @Identifier[core:hit-points-and-mana-points]{MP} to know the
-          @Identifier[core:difficulty-class]{DC} if it is less than your total @Identifier[core:leveling-up]{level}. You
-          may also add your @Identifier[core:proficiency-bonus]{proficiency bonus} to the [[/tc herbalist]]{herbalist
-          check} regardless of whether or not you are proficient in @Identifier[tradecraft:herbalist]{herbalist}.</p>
       powerSources:
         - magical
       preservedPaths:
         - system.limitation
+      provisions:
+        - heightenable
+        - invoked
+        - ritual
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Cure Illness
-      results:
-        fail: >-
-          <p>The target is not cured, but the illness does not worsen for the duration of Healing Touch. You may cast
-          [[lookup @this.doc.name]] again to keep the disease from progressing, but you may not attempt the check
-          again.</p>
-        save: <p>The target is cured of the illness.</p>
-      ritual: true
       slug: cure-illness
-      spell: true
-      standard: true
     type: ability
   - _id: dmhMCQrMMF6gKgY4
     _key: "!items.effects!9c65254ddba55b34.dmhMCQrMMF6gKgY4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.34ea66cec75b375e
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:tracker]{tracker}.</p>
     img: icons/creatures/abilities/paw-print-tan.webp
     name: Talented Tracker
     system:
@@ -101,8 +98,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:tracker]{tracker}.</p>
       powerSources:
         - martial
       range:
@@ -132,11 +127,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Wolf Familiar
 system:
   creatureType: wolf
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

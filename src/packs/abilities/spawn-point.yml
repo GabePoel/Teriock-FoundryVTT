@@ -1,5 +1,10 @@
 _id: efecd8f8bb8a1c1e
 _key: "!effects!efecd8f8bb8a1c1e"
+description: >-
+  <p>You enchant an area no larger than 30 feet in any direction. This area casts @Identifier[ability:zombify]{Zombify}
+  on all creatures within it at the start of each @Identifier[core:turns]{turn}.</p><section class="teriock-section"
+  data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+  @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/spawn-point.webp
 name: Spawn Point
 system:
@@ -34,8 +39,7 @@ system:
       type: useDocuments
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: hand
   duration:
     raw: "8"
@@ -49,28 +53,21 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p>
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>You enchant an area no larger than 30 feet in any direction. This area casts
-      @Identifier[ability:zombify]{Zombify} on all creatures within it at the start of each
-      @Identifier[core:turns]{turn}.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - ritual
+    - rotator
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Spawn Point
-  ritual: true
-  rotator: true
   slug: spawn-point
-  spell: true
-  standard: true
   targets:
     - area
 type: ability

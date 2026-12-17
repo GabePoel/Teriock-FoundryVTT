@@ -5,6 +5,18 @@ effects:
     _key: "!items.effects!bd019c69c826c592.U4Tn9pFsPH4oDOmA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.eae89799c230fd18
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical,
+      you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
+      @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+      @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+      @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
+      @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is
+      random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take
+      the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section" data-section="trigger"><p>You
+      are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/endure.webp
     name: Endure
     system:
@@ -24,32 +36,19 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
-          critical, you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
-          @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-          @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
-          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
-          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
-          take the @Identifier[core:damage]{damage} normally.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Endure
-      skill: true
       slug: endure
-      standard: true
       targets:
         - self
-      trigger: >-
-        <p>You are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
-        you.</p>
     type: ability
   - _id: a20230f2d4baa4b6
     _key: "!items.effects!bd019c69c826c592.a20230f2d4baa4b6"
@@ -69,6 +68,7 @@ effects:
     _key: "!items.effects!bd019c69c826c592.8zaYSFJ7iNGuRAXe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43fc57e585ca955a
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:peacekeeper]{peacekeeper}.</p>
     img: icons/environment/settlement/columned-forum.webp
     name: Talented Peacekeeper
     system:
@@ -91,8 +91,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:peacekeeper]{peacekeeper}.</p>
       powerSources:
         - martial
       range:
@@ -109,11 +107,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Panda Familiar
 system:
   creatureType: panda
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

@@ -5,6 +5,10 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.WusCPI0UhjS6RGth"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cf282d75ba3feff2
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
+      @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
+      @Identifier[condition:allured]{allured}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/construct-mind.webp
     name: Construct Mind
     system:
@@ -37,11 +41,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
-          @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
-          @Identifier[condition:allured]{allured}.</p>
       powerSources:
         - magical
       range:
@@ -97,28 +96,6 @@ effects:
         though it were a @Identifier[property:weapon]{weapon}.</p>
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
-          @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities}
-          are those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-          @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-          @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
-          @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-          @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
-          @Identifier[core:damage]{damage} has all the
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-          @Identifier[property:weapon]{weapon} would deal in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
-          Take [[/damage 1d10]]{1d10}
-          @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}: Take a
-          @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
-          @Identifier[delivery:self]{self delivery ability} you use is
-          @Identifier[keyword:warded]{warded}.</li></ul><p>For any other passive @Pack[teriock.properties]{properties}
-          that the @Pack[teriock.equipment]{equipment} may gain, your @Pack[teriock.bodyParts]{body parts} gain those
-          @Pack[teriock.properties]{properties}. Additionally, any @Wiki[Category:AV granting abilities]{natural AV} you
-          may have counts as @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} for these purposes.</p>
       powerSources:
         - martial
       preservedPaths:
@@ -168,6 +145,14 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.Mim0ZAypq5ccEwkO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+    description: >-
+      <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into
+      water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
+      @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -192,25 +177,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Diving
-      skill: true
       slug: diving
-      standard: true
       targets:
         - self
     type: ability
@@ -218,6 +195,11 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.vQzAf0UNlfQsoMXj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e138089ee679e115
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles at
+      @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the ground
+      and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30 feet per 5
+      seconds).</p>
     img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
     name: Gliding
     system:
@@ -247,12 +229,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles
-          at @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the
-          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30
-          feet per 5 seconds).</p>
       powerSources:
         - magical
       range:
@@ -268,6 +244,12 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.KLN6KWHGv1KWSd08"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -282,21 +264,15 @@ effects:
           type: move
       competence:
         raw: 1
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
   - _id: 8K29wLTycJAhZuv2
     _key: "!items.effects!b45564e2a6752ff0.8K29wLTycJAhZuv2"
@@ -422,6 +398,11 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.ywW6M9Qok3rRgO5u"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d855ff1ebb086f7f
+    description: >-
+      <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of @Pack[teriock.abilities]{abilities},
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage}, and other
+      @Identifier[core:effects]{effects}. You also gain @Identifier[ability:healing-sensitivity]{Healing
+      Sensitivity}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/partial-undead.webp
     name: Partial Undead
     system:
@@ -454,12 +435,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
-          @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
-          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:healing-sensitivity]{Healing
-          Sensitivity}.</p>
       powerSources:
         - magical
       range:
@@ -475,6 +450,9 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.liKQhZjTim7EGWMD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43e713fbe3b3e0b9
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-immunity.webp
     name: Spell Immunity
     system:
@@ -496,8 +474,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p>
       powerSources:
         - magical
       range:
@@ -505,7 +481,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Immunity
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
       slug: spell-immunity
       targets:
         - self
@@ -514,6 +489,9 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.cfeWQJFqE2lQhx45"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -549,20 +527,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -570,6 +545,7 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.EvPPKfHYT5wZ8co7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.85555c2a26ececda
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:mariner]{mariner}.</p>
     img: icons/skills/trades/profession-sailing-ship.webp
     name: Talented Mariner
     system:
@@ -594,8 +570,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:mariner]{mariner}.</p>
       powerSources:
         - martial
       range:
@@ -611,6 +585,13 @@ effects:
     _key: "!items.effects!b45564e2a6752ff0.SFjeKN8et4UgCELV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
+    description: >-
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
+      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
+      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
+      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
+      @Identifier[core:healing]{healing} effect. This does not consume any of your
+      @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -627,14 +608,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
       powerSources:
         - magical
       range:
@@ -650,11 +623,11 @@ folder: b7395e9186081f19
 img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-rudder.webp
 name: Ghost Ship Rudder
 system:
-  appearance: <p>Animated pieces of old ships.</p>
   br: 12
   description: >-
     <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost ship
-    pieces} that collectively make up a complete ship.</p>
+    pieces} that collectively make up a complete ship.</p><section class="teriock-section"
+    data-section="appearance"><p>Animated pieces of old ships.</p></section>
   families:
     - ghost-ship-piece
   morph:

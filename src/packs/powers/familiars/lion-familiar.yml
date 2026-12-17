@@ -18,6 +18,9 @@ effects:
     _key: "!items.effects!e4781b08f06660b6.I7VyUeLfs4ermo1Q"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e4f10469b5a423c1
+    description: >-
+      <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
+      @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/martial-arts.webp
     name: Martial Arts
     system:
@@ -28,20 +31,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
-          @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Martial Arts
-      skill: true
       slug: martial-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -49,6 +49,14 @@ effects:
     _key: "!items.effects!e4781b08f06660b6.bpx6OlRPssqYhzmq"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -67,8 +75,7 @@ effects:
           type: roll
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           gifted: 1
       effectTypes:
@@ -78,31 +85,30 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
   - _id: GTwV0a8OAJVobgS3
     _key: "!items.effects!e4781b08f06660b6.GTwV0a8OAJVobgS3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8axMH45Og1OFpGIu
+    description: >-
+      <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
+      @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
+      target abilities]{abilities that target them} (although they cannot be @Identifier[property:shattered]{shattered}
+      or @Identifier[property:destroyed]{destroyed}). You may @Identifier[interaction:block]{block} with them and their
+      @Identifier[interaction:block]{BV} is +1.</p><section class="teriock-section" data-section="proficient"><p>The
+      @Identifier[interaction:block]{BV} is now +2.</p></section><section class="teriock-section"
+      data-section="fluent"><p>The @Identifier[interaction:block]{BV} is now +3.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/defensive-martial-arts.webp
     name: Defensive Martial Arts
     system:
@@ -160,25 +166,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
-          target abilities]{abilities that target them} (although they cannot be
-          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-          @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is +1.</p>
-        fluent: <p>The @Identifier[interaction:block]{BV} is now +3.</p>
-        proficient: <p>The @Identifier[interaction:block]{BV} is now +2.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Defensive Martial Arts
-      skill: true
       slug: defensive-martial-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -186,6 +184,15 @@ effects:
     _key: "!items.effects!e4781b08f06660b6.gYKjH1s3HLKfqxXl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.RyFFAAlAAYdNnAGF
+    description: >-
+      <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
+      @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities that
+      target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
+      @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+      @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p><section
+      class="teriock-section" data-section="proficient"><p>The damage die is instead [[/damage
+      1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is instead
+      [[/damage 1d8]]{1d8}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
     name: Offensive Martial Arts
     system:
@@ -267,25 +274,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
-          @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities
-          that target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
-          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-          @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p>
-        fluent: <p>The damage die is instead [[/damage 1d8]]{1d8}.</p>
-        proficient: <p>The damage die is instead [[/damage 1d6]]{1d6}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Offensive Martial Arts
-      skill: true
       slug: offensive-martial-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -294,11 +293,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Lion Familiar
 system:
   creatureType: lion
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

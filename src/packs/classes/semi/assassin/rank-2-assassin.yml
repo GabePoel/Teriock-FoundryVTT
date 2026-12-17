@@ -5,6 +5,15 @@ effects:
     _key: "!items.effects!f11823bdfbc329f2.3jZPi7VXyvPT6qYL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6b570aa53edcf9a4
+    description: >-
+      <p>When you use @Identifier[ability:hitman]{Hitman}, you may instead prepare an area up to 15 feet by 15 feet. In
+      addition, you @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised} in
+      @Identifier[terrain:urban]{urban areas}. You also gain @Identifier[ability:reactive-hide]{Reactive
+      Hide}.</p><section class="teriock-section" data-section="proficient"><p>The size of area you can prepare is
+      (@Identifier[core:proficiency-bonus]{P} + 2) × 5 feet by (@Identifier[core:proficiency-bonus]{P} + 2) × 5
+      feet.</p></section><section class="teriock-section" data-section="fluent"><p>The size of area you can prepare is
+      (@Identifier[core:fluency-bonus]{F} + 2) × 5 feet by (@Identifier[core:fluency-bonus]{F} + 2) × 5
+      feet.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/careful-planning.webp
     name: Careful Planning
     system:
@@ -24,27 +33,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you use @Identifier[ability:hitman]{Hitman}, you may instead prepare an area up to 15 feet by 15 feet.
-          In addition, you @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised} in
-          @Identifier[terrain:urban]{urban areas}. You also gain @Identifier[ability:reactive-hide]{Reactive Hide}.</p>
-        fluent: >-
-          <p>The size of area you can prepare is (@Identifier[core:fluency-bonus]{F} + 2) × 5 feet by
-          (@Identifier[core:fluency-bonus]{F} + 2) × 5 feet.</p>
-        proficient: >-
-          <p>The size of area you can prepare is (@Identifier[core:proficiency-bonus]{P} + 2) × 5 feet by
-          (@Identifier[core:proficiency-bonus]{P} + 2) × 5 feet.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Careful Planning
-      skill: true
       slug: careful-planning
-      standard: true
       targets:
         - self
     type: ability
@@ -52,6 +51,14 @@ effects:
     _key: "!items.effects!f11823bdfbc329f2.Qp4EozMa6bGC47pj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -72,8 +79,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       effectTypes:
         - damaging
         - killing
@@ -81,29 +87,30 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
   - _id: 2pTkWDwm4qO9nGUR
     _key: "!items.effects!f11823bdfbc329f2.2pTkWDwm4qO9nGUR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c7c6d2ea32608e7b
+    description: >-
+      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
+      @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
+      @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
+      @Wiki[Category:Armaments by classification]{classification}, you may trigger a @Identifier[maneuver:active]{single
+      action} non-attack @Identifier[power:basic-abilities]{basic ability} as a @Identifier[maneuver:reactive]{free
+      reaction} as well.</p><section class="teriock-section" data-section="proficient"><p>You may also trigger
+      @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class abilities]{Assassin
+      abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/weapons-mastery.webp
     name: Weapons Mastery
     system:
@@ -171,28 +178,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
-          @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
-          @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
-          @Wiki[Category:Armaments by classification]{classification}, you may trigger a
-          @Identifier[maneuver:active]{single action} non-attack @Identifier[power:basic-abilities]{basic ability} as a
-          @Identifier[maneuver:reactive]{free reaction} as well.</p>
-        proficient: >-
-          <p>You may also trigger @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class
-          abilities]{Assassin abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapons Mastery
-      skill: true
       slug: weapons-mastery
-      standard: true
       targets:
         - self
     type: ability
@@ -200,6 +196,9 @@ effects:
     _key: "!items.effects!f11823bdfbc329f2.nGatNM8pZdmWF4gG"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7395e721b52f256e
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}.</p><section class="teriock-section"
+      data-section="trigger"><p>You @Identifier[condition:down]{drop} another creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/reactive-hide.webp
     name: Reactive Hide
     system:
@@ -216,21 +215,19 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You become @Identifier[condition:hidden]{hidden}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Reactive Hide
-      skill: true
       slug: reactive-hide
-      standard: true
       targets:
         - self
-      trigger: <p>You @Identifier[condition:down]{drop} another creature.</p>
     type: ability
 folder: c00337a27e3585c4
 img: systems/teriock/src/assets/thumbnails/rank/rank-2-assassin.webp

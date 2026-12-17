@@ -5,6 +5,16 @@ effects:
     _key: "!items.effects!9ed0e6b1c40ed718.3o37l571s4fOrs2X"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c02f2ec8c3f52a4
+    description: >-
+      <p>You aim your weapon with deadly precision, causing @Identifier[delivery:weapon]{weapon attacks} you make to be
+      @Identifier[keyword:warded]{warded}.</p><section class="teriock-section" data-section="requirements"><p>You must
+      remain stationary until you make the @Identifier[keyword:warded]{warded}
+      @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>If the @Identifier[delivery:weapon]{weapon attack} is
+      @Identifier[keyword:ranged]{ranged} then its range is doubled.</p></section><section class="teriock-section"
+      data-section="fluent"><p>If the @Identifier[delivery:weapon]{weapon attack} is @Identifier[keyword:ranged]{ranged}
+      then its range is instead tripled.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/accuracy.webp
     name: Accuracy
     system:
@@ -14,7 +24,6 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       executionTime:
         base: a2
       expirations:
@@ -24,32 +33,20 @@ effects:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You aim your weapon with deadly precision, causing @Identifier[delivery:weapon]{weapon attacks} you make to
-          be @Identifier[keyword:warded]{warded}.</p>
-        fluent: >-
-          <p>If the @Identifier[delivery:weapon]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-          then its range is instead tripled.</p>
-        proficient: >-
-          <p>If the @Identifier[delivery:weapon]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-          then its range is doubled.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Accuracy
-      requirements: >-
-        <p>You must remain stationary until you make the @Identifier[keyword:warded]{warded}
-        @Identifier[interaction:attack]{attack}.</p>
-      skill: true
       slug: accuracy
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -70,6 +67,9 @@ effects:
     _key: "!items.effects!9ed0e6b1c40ed718.zdnx01NQfEcKE6el"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3RmQZ2V83ob5T8p7
+    description: >-
+      <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
+      @Identifier[ability:perceive]{Perceive}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/scouting.webp
     name: Scouting
     system:
@@ -82,20 +82,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
-          @Identifier[ability:perceive]{Perceive}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scouting
-      skill: true
       slug: scouting
-      standard: true
       targets:
         - self
       upgrades:
@@ -110,11 +107,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Raptor Familiar
 system:
   creatureType: raptor
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

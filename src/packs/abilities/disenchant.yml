@@ -43,16 +43,6 @@ system:
       tradecrafts:
         - priest
       type: tradecraft
-  costs:
-    primary:
-      hp:
-        description: >-
-          <p>An amount of @Identifier[core:hit-points-and-mana-points]{HP} equal to the [[/tc priest]]{priest check's}
-          @Identifier[core:difficulty-class]{DC}. Paid only on failure.</p>
-      mp:
-        description: >-
-          <p>An amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to the [[/tc priest]]{priest check's}
-          @Identifier[core:difficulty-class]{DC}. Paid only on failure.</p>
   delivery: sight
   effectTypes:
     - destruction
@@ -63,45 +53,19 @@ system:
       unit: minute
   interaction: manifest
   maneuver: slow
-  overview:
-    base: >-
-      <p>When this ritual is completed, make a [[/tc priest]]{priest check} to see if the
-      @Identifier[core:targets]{targeted} @Pack[teriock.equipment]{equipment} is [[lookup @this.doc.name
-      style=lower]]ed. The check's @Identifier[core:difficulty-class]{DC} is entirely up to
-      @Identifier[core:game-master]{GM} discretion, but the following can be used as a
-      benchmark.</p><ul><li>Non-passively magic items: 4</li><li>Common passively magic items: 8</li><li>Uncommon
-      passively magic items: 12</li><li>Rare passively magic items: 16</li><li>Mythic passively magic items:
-      20</li><li>Legendary passively magic items: 50+</li></ul><p>These benchmarks are for reference only and the
-      @Identifier[core:game-master]{GM} may adjust them as they see fit. Equipment rarity may or may not correspond to
-      how challenging it is to [[lookup @this.doc.name style=lower]].</p>
-    fluent: >-
-      <p>You may add @Identifier[core:fluency-bonus]{F} to the [[/tc priest]]{priest check} regardless of whether or not
-      you are fluent in @Identifier[tradecraft:priest]{priest}.</p>
-    proficient: >-
-      <p>You may add @Identifier[core:proficiency-bonus]{P} to the [[/tc priest]]{priest check} regardless of whether or
-      not you are proficient in @Identifier[tradecraft:priest]{priest}.</p>
   powerSources:
     - divine
+  provisions:
+    - ritual
+    - skill
+    - standard
   range:
     raw: "5"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Disenchant
-  results:
-    fail: >-
-      <p>You pay an amount of @Identifier[core:hit-points-and-mana-points]{MP} and
-      @Identifier[core:hit-points-and-mana-points]{HP} equal to the [[/tc priest]]{priest check's}
-      @Identifier[core:difficulty-class]{DC}.</p>
-    save: >-
-      <p>The equipment is @Identifier[property:destroyed]{destroyed} and any @Wiki[Category:Magical power source
-      properties]{magical properties} of it are removed. An amount of @Identifier[core:hit-points-and-mana-points]{MP}
-      equal to 20 times the [[/tc priest]]{priest check's} @Identifier[core:difficulty-class]{DC} is released (although
-      you do not gain it).</p>
-  ritual: true
-  skill: true
   slug: disenchant
-  standard: true
   targets:
     - armament
 type: ability

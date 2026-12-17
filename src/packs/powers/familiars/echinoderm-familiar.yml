@@ -5,6 +5,14 @@ effects:
     _key: "!items.effects!bfc86ba748bf4b96.n74y06MAD7TyqPq7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.746fee84700f8918
+    description: >-
+      <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
+      @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p><section
+      class="teriock-section" data-section="proficient"><p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/brace.webp
     name: Brace
     system:
@@ -51,30 +59,24 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
-          @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p>
-        fluent: <p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-        proficient: <p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Brace
-      skill: true
       slug: brace
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -152,8 +154,7 @@ effects:
           type: override
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           gifted: 1
       delivery: self
@@ -164,46 +165,24 @@ effects:
         - resistance
       elements:
         - storm
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may pick one additional
-        @Identifier[core:effects]{effect type} to @Identifier[keyword:resistance]{resist}.</p>
       interaction: manifest
       kind: special
-      overview:
-        base: >-
-          <p>Pick one of the following @Identifier[core:effects]{effect types}. You
-          @Identifier[keyword:resistance]{resist} @Identifier[core:effects]{effects} of that
-          type.</p><div><ol><li>@Identifier[effect:awakening]{Awakening
-          effects}</li><li>@Identifier[effect:control]{Control
-          effects}</li><li>@Identifier[effect:displacement]{Displacement
-          effects}</li><li>@Identifier[effect:duel-modifying]{Duel modifying
-          effects}</li><li>@Identifier[effect:financial]{Financial effects}</li><li>@Identifier[effect:healing]{Healing
-          effects}</li><li>@Identifier[effect:killing]{Killing effects}</li><li>@Identifier[effect:knockout]{Knockout
-          effects}</li><li>@Identifier[effect:loud]{Loud effects}</li><li>@Identifier[effect:mental]{Mental
-          effects}</li><li>@Identifier[effect:poison]{Poison
-          effects}</li><li>@Identifier[effect:reanimation]{Reanimation
-          effects}</li><li>@Identifier[effect:regeneration]{Regeneration
-          effects}</li><li>@Identifier[effect:revitalization]{Revitalization
-          effects}</li><li>@Identifier[effect:revival]{Revival effects}</li><li>@Identifier[effect:stealing]{Stealing
-          effects}</li><li>@Identifier[effect:summoning]{Summoning
-          effects}</li><li>@Identifier[effect:temporal]{Temporal
-          effects}</li><li>@Identifier[effect:transformation]{Transformation
-          effects}</li><li>@Identifier[effect:truth-detecting]{Truth detecting effects}</li></ol></div>
       powerSources:
         - magical
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - heightenable
+        - rotator
+        - spell
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Resist Effects
-      rotator: true
       slug: resist-effects
-      spell: true
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -212,11 +191,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Echinoderm Familiar
 system:
   creatureType: echinoderm
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

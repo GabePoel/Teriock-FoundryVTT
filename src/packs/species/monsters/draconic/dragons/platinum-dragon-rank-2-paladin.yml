@@ -53,16 +53,6 @@ effects:
           type: tradecraft
       competence:
         raw: 1
-      costs:
-        primary:
-          hp:
-            description: >-
-              <p>An amount of @Identifier[core:hit-points-and-mana-points]{HP} equal to the [[/tc priest]]{priest
-              check's} @Identifier[core:difficulty-class]{DC}. Paid only on failure.</p>
-          mp:
-            description: >-
-              <p>An amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to the [[/tc priest]]{priest
-              check's} @Identifier[core:difficulty-class]{DC}. Paid only on failure.</p>
       delivery: sight
       effectTypes:
         - destruction
@@ -73,45 +63,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>When this ritual is completed, make a [[/tc priest]]{priest check} to see if the
-          @Identifier[core:targets]{targeted} @Pack[teriock.equipment]{equipment} is [[lookup @this.doc.name
-          style=lower]]ed. The check's @Identifier[core:difficulty-class]{DC} is entirely up to
-          @Identifier[core:game-master]{GM} discretion, but the following can be used as a
-          benchmark.</p><ul><li>Non-passively magic items: 4</li><li>Common passively magic items: 8</li><li>Uncommon
-          passively magic items: 12</li><li>Rare passively magic items: 16</li><li>Mythic passively magic items:
-          20</li><li>Legendary passively magic items: 50+</li></ul><p>These benchmarks are for reference only and the
-          @Identifier[core:game-master]{GM} may adjust them as they see fit. Equipment rarity may or may not correspond
-          to how challenging it is to [[lookup @this.doc.name style=lower]].</p>
-        fluent: >-
-          <p>You may add @Identifier[core:fluency-bonus]{F} to the [[/tc priest]]{priest check} regardless of whether or
-          not you are fluent in @Identifier[tradecraft:priest]{priest}.</p>
-        proficient: >-
-          <p>You may add @Identifier[core:proficiency-bonus]{P} to the [[/tc priest]]{priest check} regardless of
-          whether or not you are proficient in @Identifier[tradecraft:priest]{priest}.</p>
       powerSources:
         - divine
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Disenchant
-      results:
-        fail: >-
-          <p>You pay an amount of @Identifier[core:hit-points-and-mana-points]{MP} and
-          @Identifier[core:hit-points-and-mana-points]{HP} equal to the [[/tc priest]]{priest check's}
-          @Identifier[core:difficulty-class]{DC}.</p>
-        save: >-
-          <p>The equipment is @Identifier[property:destroyed]{destroyed} and any @Wiki[Category:Magical power source
-          properties]{magical properties} of it are removed. An amount of
-          @Identifier[core:hit-points-and-mana-points]{MP} equal to 20 times the [[/tc priest]]{priest check's}
-          @Identifier[core:difficulty-class]{DC} is released (although you do not gain it).</p>
-      ritual: true
-      skill: true
       slug: disenchant
-      standard: true
       targets:
         - armament
     type: ability
@@ -166,16 +130,6 @@ effects:
     system:
       competence:
         raw: 1
-      costs:
-        primary:
-          hp:
-            description: >-
-              <p>An amount of @Identifier[core:hit-points-and-mana-points]{HP} equal to the [[/tc priest]]{priest
-              check's} @Identifier[core:difficulty-class]{DC}. Paid only on failure.</p>
-          mp:
-            description: >-
-              <p>An amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to the [[/tc priest]]{priest
-              check's} @Identifier[core:difficulty-class]{DC}. Paid only on failure.</p>
       delivery: sight
       executionTime:
         base: 10 Minutes
@@ -184,67 +138,28 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>If the @Identifier[core:targets]{target} of this ritual is
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, it is
-          @Identifier[keyword:incapable]{incapable} of @Identifier[effect:regeneration]{regeneration effects} and
-          @Identifier[effect:reanimation]{reanimation effects} while this ritual is being cast. In addition, any
-          @Identifier[effect:regeneration]{regeneration effects} or @Identifier[effect:reanimation]{reanimation effects}
-          that @Identifier[core:targets]{target} them during this time @Identifier[core:fizzles]{fizzle}.</p><p>When
-          this ritual is completed, make a [[/tc priest]]{priest check} to see if the
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} @Identifier[core:targets]{target} is
-          destroyed. The check's @Identifier[core:difficulty-class]{DC} is typically equal to the
-          @Wiki[Chart:Creatures]{Battle Rating} of the target's
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead type}. The
-          @Identifier[core:game-master]{GM} may adjust the @Identifier[core:difficulty-class]{DC} based on other factors
-          as they see fit.</p><p>[[lookup @this.doc.name]] can also be used to cleanse effects other than being
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}. The @Identifier[core:game-master]{GM}
-          decides the @Identifier[core:difficulty-class]{DC} of the [[/tc priest]]{priest check} based on the severity
-          of the effect being cleansed. If the check is successful, the effect is removed and the
-          @Identifier[core:targets]{target} is destroyed in a similar manner to an
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} target. The
-          @Identifier[core:targets]{target} pulls stones from the [[/bag]]{death bag} based on the severity of the
-          effect being cleansed (see @Identifier[core:game-master]{GM}).</p>
-        fluent: >-
-          <p>You may add @Identifier[core:fluency-bonus]{F} to the [[/tc priest]]{priest check} regardless of whether or
-          not you are fluent in @Identifier[tradecraft:priest]{priest}.</p>
-        proficient: >-
-          <p>You may add @Identifier[core:proficiency-bonus]{P} to the [[/tc priest]]{priest check} regardless of
-          whether or not you are proficient in @Identifier[tradecraft:priest]{priest}.</p>
       powerSources:
         - divine
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Exorcism
-      results:
-        fail: >-
-          <p>You pay an amount of @Identifier[core:hit-points-and-mana-points]{MP} and
-          @Identifier[core:hit-points-and-mana-points]{HP} equal to the [[/tc priest]]{priest check's}
-          @Identifier[core:difficulty-class]{DC}.</p>
-        save: >-
-          <p>The @Identifier[core:targets]{target} is "destroyed". They @Identifier[condition:dead]{die}, they are
-          @Identifier[condition:ruined]{ruined}, and they pull additional stones from the
-          @Identifier[core:death-bag]{death bag} depending on the extent of the undead blight being cleansed from
-          them.</p><ul><li>@Identifier[ability:partial-undead]{Partial undead}: +1
-          stone</li><li>@Identifier[ability:minor-undead]{Minor undead}: +2
-          stones</li><li>@Identifier[ability:full-undead]{Full undead}: +5
-          stones</li><li>@Identifier[ability:greater-undead]{Greater undead}: +10 stones</li></ul><p>The
-          @Identifier[core:targets]{target} also pulls an additional stone for each century they've spent as an undead
-          creature. Assuming they survive, their body must be @Identifier[ability:summon-the-dead]{reconstructed} and
-          then they can be @Identifier[effect:revival]{revived} in a non-undead state.</p>
-      ritual: true
-      skill: true
       slug: exorcism
-      standard: true
     type: ability
   - _id: DLbSGOGZ9mvP0fgF
     _key: "!items.effects!ltzPz9v3rwOMaOkw.DLbSGOGZ9mvP0fgF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1590289ddbf253d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is no longer
+      @Identifier[condition:charmed]{charmed} and any other @Identifier[effect:mental]{mental effects} on them
+      @Identifier[core:fizzles]{fizzles}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/remove-charm.webp
     name: Remove Charm
     system:
@@ -259,26 +174,25 @@ effects:
         components:
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Remove Charm
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is no longer @Identifier[condition:charmed]{charmed} and any other
-          @Identifier[effect:mental]{mental effects} on them @Identifier[core:fizzles]{fizzles}.</p>
-      skill: true
       slug: remove-charm
-      standard: true
     type: ability
   - _id: trdDL9tNPFxpiHKe
     _key: "!items.effects!ltzPz9v3rwOMaOkw.trdDL9tNPFxpiHKe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2c8b71b1f4604456
+    description: >-
+      <p>@UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{Shield classification armaments} you use are
+      @Identifier[property:spell-turning]{spell turning}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/spell-turning-shields.webp
     name: Spell Turning Shields
     system:
@@ -304,20 +218,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{Shield classification armaments} you use are
-          @Identifier[property:spell-turning]{spell turning}.</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Turning Shields
-      skill: true
       slug: spell-turning-shields
-      standard: true
       targets:
         - self
     type: ability
@@ -325,6 +236,12 @@ effects:
     _key: "!items.effects!ltzPz9v3rwOMaOkw.EPaobOpGnTW5g8FI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.329ff445c914960c
+    description: >-
+      <p>You gain a @Wiki[Category:Ritual abilities]{ritual spell} corresponding to the
+      @Identifier[core:domains]{domain} of your deity. It is @Identifier[source:divine]{divinely powered} instead of
+      @Identifier[source:magical]{magically powered}. You may spend 1 @Identifier[core:hit-points-and-mana-points]{MP}
+      when casting it to do so as a @Identifier[maneuver:active]{single
+      action}.</p><p>@Embed[Compendium.teriock.tables.RollTable.5f902e7d607cfddb caption=false rollable]</p>
     img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
     name: Zone of Divinity
     system:
@@ -351,24 +268,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain a @Wiki[Category:Ritual abilities]{ritual spell} corresponding to the
-          @Identifier[core:domains]{domain} of your deity. It is @Identifier[source:divine]{divinely powered} instead of
-          @Identifier[source:magical]{magically powered}. You may spend 1
-          @Identifier[core:hit-points-and-mana-points]{MP} when casting it to do so as a
-          @Identifier[maneuver:active]{single action}.</p><p>@Embed[Compendium.teriock.tables.RollTable.5f902e7d607cfddb
-          caption=false rollable]</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Zone of Divinity
-      skill: true
       slug: zone-of-divinity
-      standard: true
       targets:
         - self
     type: ability

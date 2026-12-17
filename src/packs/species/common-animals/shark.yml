@@ -5,6 +5,12 @@ effects:
     _key: "!items.effects!2df073aface0d752.qevAZYp2c5J59tWM"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
+    description: >-
+      <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
+      creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+      @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
+      creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
     name: Advanced Smell
     system:
@@ -19,23 +25,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
-          @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-          creatures in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Advanced Smell
-      requirements: <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
-      skill: true
       slug: advanced-smell
-      standard: true
       targets:
         - self
       upgrades:
@@ -47,6 +47,15 @@ effects:
     _key: "!items.effects!2df073aface0d752.LUEdfi9kW7D98KBk"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5c693a8ba90502ed
+    description: >-
+      <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
+      @Identifier[condition:frenzied]{frenzied}.</p><section class="teriock-section" data-section="proficient"><p>You
+      gain an additional 5 × @Identifier[core:proficiency-bonus]{P} @Identifier[core:temporary-hit-points]{temporary HP}
+      and gain @Identifier[ability:fast]{Fast}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
+      @Identifier[core:temporary-hit-points]{temporary HP} and gain
+      @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
     name: Berserk
     system:
@@ -88,7 +97,6 @@ effects:
       duration:
         raw: "5"
         unit: minute
-      endCondition: <p>You die or 1 minute passes without combat.</p>
       expirations:
         - _id: b50b3ee67eddc9f9
           statuses:
@@ -96,26 +104,17 @@ effects:
               - dead
           type: status
       interaction: manifest
-      overview:
-        base: >-
-          <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
-          @Identifier[condition:frenzied]{frenzied}.</p>
-        fluent: >-
-          <p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
-          @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:swift]{Swift}.</p>
-        proficient: >-
-          <p>You gain an additional 5 × @Identifier[core:proficiency-bonus]{P}
-          @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:fast]{Fast}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Berserk
-      skill: true
       slug: berserk
-      standard: true
       targets:
         - self
     type: ability
@@ -155,6 +154,12 @@ effects:
     _key: "!items.effects!2df073aface0d752.0JxgFzimzXSWCZai"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+      @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+      @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/devour.webp
     name: Devour
     system:
@@ -168,18 +173,18 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Devour
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
       slug: devour
     type: ability
   - _id: OnRCeR6CUALNttxn
     _key: "!items.effects!2df073aface0d752.OnRCeR6CUALNttxn"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -194,21 +199,15 @@ effects:
           type: move
       competence:
         raw: 1
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
   - _id: 0SKXqdsvPcav4zWO
     _key: "!items.effects!2df073aface0d752.0SKXqdsvPcav4zWO"
@@ -246,6 +245,7 @@ effects:
     _key: "!items.effects!2df073aface0d752.16XUt4ft0Uhen4pZ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -259,8 +259,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -366,6 +364,9 @@ effects:
     _key: "!items.effects!2df073aface0d752.ncKdIdklPmWSchjx"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.19925cf09e2d82c7
+    description: >-
+      <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but have
+      @Identifier[core:movement-speed]{no walk speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/water-home.webp
     name: Water Home
     system:
@@ -390,10 +391,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but have
-          @Identifier[core:movement-speed]{no walk speed}.</p>
       powerSources:
         - martial
       range:
@@ -409,6 +406,14 @@ effects:
     _key: "!items.effects!2df073aface0d752.G1HTN84p4xIshEjz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+    description: >-
+      <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into
+      water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
+      @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -434,25 +439,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Diving
-      skill: true
       slug: diving
-      standard: true
       targets:
         - self
     type: ability
@@ -460,6 +457,11 @@ effects:
     _key: "!items.effects!2df073aface0d752.5acAEoFc61AhLvNc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c43c5ea09e100d5
+    description: >-
+      <p>You have a powerful sense of smell that lets you know the location of all @Identifier[core:targets]{targets}
+      within 10 feet.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
+      @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/scent-seeing.webp
     name: Scent Seeing
     system:
@@ -488,23 +490,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a powerful sense of smell that lets you know the location of all
-          @Identifier[core:targets]{targets} within 10 feet.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scent Seeing
-      requirements: >-
-        <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
-        @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p>
-      skill: true
       slug: scent-seeing
-      standard: true
       targets:
         - self
     type: ability
@@ -512,6 +508,9 @@ effects:
     _key: "!items.effects!2df073aface0d752.BvZ8SezrAH1mHPPi"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -548,20 +547,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -569,11 +565,6 @@ folder: 30f4d11e5e53d332
 img: systems/teriock/src/assets/thumbnails/creature/shark.webp
 name: Shark
 system:
-  attributeIncrease: >-
-    <p>@Identifier[ability:normal-strength]{Normal Strength} if at least @Identifier[core:size]{size} 2.
-    @Identifier[ability:beastly-strength]{Beastly Strength} if at least @Identifier[core:size]{size} 3.
-    @Identifier[ability:improved-strength]{Improved Strength} if at least @Identifier[core:size]{size} 4.
-    @Identifier[ability:giant-strength]{Giant Strength} if at least @Identifier[core:size]{size} 5.</p>
   automations:
     - _id: 554a612832c648e9
       add:
@@ -626,7 +617,14 @@ system:
         - ability:normal-strength
       type: toggleChildren
   br: 12
-  hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
+  description: >-
+    <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
+    size.</p></section><section class="teriock-section"
+    data-section="attributeIncrease"><p>@Identifier[ability:normal-strength]{Normal Strength} if at least
+    @Identifier[core:size]{size} 2. @Identifier[ability:beastly-strength]{Beastly Strength} if at least
+    @Identifier[core:size]{size} 3. @Identifier[ability:improved-strength]{Improved Strength} if at least
+    @Identifier[core:size]{size} 4. @Identifier[ability:giant-strength]{Giant Strength} if at least
+    @Identifier[core:size]{size} 5.</p></section>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/shark.webp
     ring: true

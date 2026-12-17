@@ -36,11 +36,6 @@ effects:
           - material
           - somatic
           - verbal
-        primary:
-          hp:
-            description: <p>You may sacrifice any amount of health as a part of this ritual.</p>
-          mp:
-            description: <p>You may sacrifice any amount of mana as a part of this ritual.</p>
       delivery: sight
       duration:
         unit: passive
@@ -52,39 +47,26 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>[[lookup @this.doc.name]] is a ritual that improves your @Identifier[ability:divine-gift]{Divine Gift}. It
-          follows the same rules as that ritual, but allows you to revise and strengthen that ritual's effects. Remind
-          the @Identifier[core:game-master]{GM} of the effects of your Divine Gift, as they determine the effects of
-          this ritual. The improved @Identifier[ability:divine-gift]{Divine Gift} still counts as a
-          @Identifier[keyword:blessing]{blessing}.</p><aside class="notification info"><p>Keep track of your original
-          @Identifier[ability:divine-gift]{Divine Gift's} effects. If you loose or become
-          @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]], your
-          @Identifier[ability:divine-gift]{Divine Gift} returns to the state it was in before. If you loose or become
-          @Identifier[keyword:incapable]{incapable} of @Identifier[ability:divine-gift]{Divine Gift}, then you loose the
-          effects of [[lookup @this.doc.name]].</p></aside>
       powerSources:
         - divine
+      provisions:
+        - ritual
+        - skill
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Bless
-      requirements: >-
-        <p>You already have a @Identifier[ability:divine-gift]{Divine Gift}. This ritual can typically be used only
-        once.</p>
-      ritual: true
-      skill: true
       slug: bless
-      standard: true
-      sustained: true
     type: ability
   - _id: q2jjzulkWyMGcIFJ
     _key: "!items.effects!43367307f523beb5.q2jjzulkWyMGcIFJ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cd5b9831ed863bb4
+    description: <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:might-strike]{Might Strike}.</p>
     flags:
       teriock:
         category: combat
@@ -107,18 +89,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:might-strike]{Might Strike}.</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Might Strike
-      skill: true
       slug: improved-might-strike
-      standard: true
       targets:
         - self
     type: ability
@@ -126,6 +107,15 @@ effects:
     _key: "!items.effects!43367307f523beb5.vtIHdhj50rKsMcXQ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8fbe385fdebca862
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      @Identifier[core:healing]{heals}.</p></section><section class="teriock-section" data-section="critHit"><p>Double
+      the amount of times target @Identifier[core:healing]{heals}.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent,
+      @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again. This does not consume their
+      @Identifier[core:hit-points-and-mana-points]{hit dice} (including the
+      @Identifier[core:hit-points-and-mana-points]{hit dice} for the initial
+      @Identifier[core:healing]{healing}).</p></section>
     flags:
       teriock:
         category: combat
@@ -144,34 +134,29 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       effectTypes:
         - healing
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:healing]{heal}
-        the @Identifier[core:targets]{target} again. This does not consume their
-        @Identifier[core:hit-points-and-mana-points]{hit dice} (including the
-        @Identifier[core:hit-points-and-mana-points]{hit dice} for the initial @Identifier[core:healing]{healing}).</p>
-      invoked: true
       powerSources:
         - divine
+      provisions:
+        - heightenable
+        - invoked
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Miraculous Recovery
-      results:
-        critHit: <p>Double the amount of times target @Identifier[core:healing]{heals}.</p>
-        hit: <p>@Identifier[core:targets]{Target} @Identifier[core:healing]{heals}.</p>
-      skill: true
       slug: miraculous-recovery
-      standard: true
     type: ability
   - _id: bOWSk8n8vCiTWks9
     _key: "!items.effects!43367307f523beb5.bOWSk8n8vCiTWks9"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7ead47c000eea565
+    description: >-
+      <p>You gain @Identifier[ability:sense-motive]{Sense Motive} and @Identifier[ability:detect-alignment]{Detect
+      Alignment}.</p>
     flags:
       teriock:
         category: support
@@ -187,20 +172,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:sense-motive]{Sense Motive} and @Identifier[ability:detect-alignment]{Detect
-          Alignment}.</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Motive Discovery
-      skill: true
       slug: motive-discovery
-      standard: true
       targets:
         - self
     type: ability
@@ -208,6 +190,9 @@ effects:
     _key: "!items.effects!43367307f523beb5.kTUf7jsbcKixG6dO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c26c333694e2480
+    description: >-
+      <p>You gain an @Identifier[delivery:aura]{aura} depending on the @Identifier[core:domains]{domain} of your
+      deity.</p><p>@Embed[Compendium.teriock.tables.RollTable.1402a35befc8c8e9 caption=false rollable]</p>
     flags:
       teriock:
         category: combat
@@ -223,20 +208,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain an @Identifier[delivery:aura]{aura} depending on the @Identifier[core:domains]{domain} of your
-          deity.</p><p>@Embed[Compendium.teriock.tables.RollTable.1402a35befc8c8e9 caption=false rollable]</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Righteous Aura
-      skill: true
       slug: righteous-aura
-      standard: true
       targets:
         - self
     type: ability
@@ -332,8 +314,7 @@ effects:
         components:
           - material
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       duration:
         unit: unlimited
@@ -349,67 +330,19 @@ effects:
       featSaveAttribute: unp
       interaction: feat
       maneuver: slow
-      overview:
-        base: >-
-          <p>Set up a ritual space no greater than 30 feet wide in any direction that a
-          @Identifier[condition:dueling]{duel} will take place in. You must be the only creature within this ritual
-          space. The @Identifier[core:targets]{target} then makes their @Identifier[core:presence]{UNP}
-          @Identifier[interaction:feat]{feat save}. They adds their @Identifier[core:fluency-bonus]{fluency bonus} to
-          their @Identifier[interaction:feat]{feat} roll against you in <em>addition</em> to any
-          @Identifier[core:presence]{UNP} bonuses (including @Identifier[core:proficiency-bonus]{proficiency} and
-          @Identifier[core:fluency-bonus]{fluency}) that they may have. They do not get this bonus if you speak their
-          @Identifier[core:elder-sorcery]{true name} as a part of this ritual's incantation. The
-          @Identifier[core:game-master]{GM} may also adjust the target's bonus up or down for other reasons at their
-          discretion. If the @Identifier[core:targets]{target} is aware that you are hunting them, they make their roll
-          with a @Identifier[core:boons-and-banes]{boon}.</p>
-        fluent: >-
-          <p>The range of this ritual becomes 10 × (1 + @Identifier[core:fluency-bonus]{F}) miles and the number of
-          additional creatures you can bring increases to @Identifier[core:fluency-bonus]{F}.</p>
-        proficient: >-
-          <p>The range of this ritual becomes 10 × (1 + @Identifier[core:proficiency-bonus]{P}) miles. You may also have
-          up to @Identifier[core:proficiency-bonus]{P} additional creatures be within the ritual space as you use
-          [[lookup @this.doc.name]]. They will be part of the @Identifier[condition:dueling]{duel}. However, the
-          @Identifier[core:targets]{target} may choose to bring a number of creatures with them equal to the number that
-          you have joining you. The @Identifier[core:targets]{target} must select from creatures they have
-          @Identifier[effect:control]{control} over and can only be creatures within their proximity at the moment
-          [[lookup @this.doc.name]] is executed. The @Identifier[core:battle-rating]{BR} and
-          @Identifier[core:leveling-up]{LVL} of each creature the @Identifier[core:targets]{target} brings cannot exceed
-          their own. The @Identifier[condition:dueling]{duel} still ends when either you or the
-          @Identifier[core:targets]{target} @Identifier[condition:dead]{dies}.</p>
       powerSources:
         - divine
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "10"
         unit: mile
       reference:
         license: teriock-tabletop
         wiki: Ability:Undead Hunter
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} must be
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p>
-      results:
-        fail: >-
-          <p>@Identifier[core:targets]{Target} is summoned to within the ritual and is forced into a
-          @Identifier[condition:dueling]{duel} with you. This @Identifier[condition:dueling]{duel} is
-          @Identifier[effect:duel-modifying]{modified} such that nobody can exit or enter the space until the
-          @Identifier[condition:dueling]{duel} is complete. Creatures within the space cannot affect creatures outside
-          it or vice versa. The @Identifier[condition:dueling]{duel} only ends if either you or the
-          @Identifier[core:targets]{target} @Identifier[condition:dead]{die}. It cannot be forfeited. If you lose, the
-          @Identifier[core:targets]{target} can choose to remain in the site of the ritual or return to where it came
-          from. If you win, the @Identifier[core:targets]{target} is forced to remain at the ritual site. These are
-          @Identifier[effect:duel-modifying]{duel modifying effects}. So, if
-          @Identifier[ability:reactive-bow-out]{Reactive Bow Out} is used on [[lookup @this.doc.name]], it becomes an
-          ordinary @Identifier[condition:dueling]{duel}. @Identifier[ability:duel-swap]{Duel Swap} can be used to change
-          places with a creature within the @Identifier[condition:dueling]{duel} from outside it.</p>
-        save: >-
-          <p>@Identifier[core:targets]{Target} is aware that you are hunting them, becomes
-          @Identifier[keyword:resistance]{resistant} to your @Identifier[source:divine]{divine abilities}, and you
-          become @Identifier[keyword:incapable]{incapable} of @Identifier[core:targets]{targeting} them with [[lookup
-          @this.doc.name]] for 1 week.</p>
-      ritual: true
-      skill: true
       slug: undead-hunter
-      standard: true
     type: ability
   - _id: sB1aueVO55rRjH6M
     _key: "!items.effects!43367307f523beb5.sB1aueVO55rRjH6M"
@@ -431,8 +364,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - truth-detecting
@@ -443,22 +375,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You learn whether your deity considers the alignment of the @Identifier[core:targets]{target}.
-          (Good/neutral/evil, chaotic/neutral/lawful, etc.)</p>
       powerSources:
         - divine
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Detect Alignment
-      ritual: true
-      skill: true
       slug: detect-alignment
-      standard: true
       targets:
         - armament
         - creature
@@ -467,6 +396,11 @@ effects:
     _key: "!items.effects!43367307f523beb5.TyP1TOgqLiKbpEh7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4416620fb784b675
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>You know whether the @Identifier[core:targets]{target} is
+      hostile, neutral, or friendly towards you and your party.</p></section><section class="teriock-section"
+      data-section="save"><p>You do not learn the @Identifier[core:targets]{target's} disposition towards you and your
+      party.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/sense-motive.webp
     name: Sense Motive
     system:
@@ -483,20 +417,16 @@ effects:
       interaction: feat
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Sense Motive
-      results:
-        fail: >-
-          <p>You know whether the @Identifier[core:targets]{target} is hostile, neutral, or friendly towards you and
-          your party.</p>
-        save: <p>You do not learn the @Identifier[core:targets]{target's} disposition towards you and your party.</p>
-      skill: true
       slug: sense-motive
-      standard: true
     type: ability
 folder: c3517c4ac8ebe97c
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-paladin.webp

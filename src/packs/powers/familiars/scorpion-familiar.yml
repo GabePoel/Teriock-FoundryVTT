@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!7fb7fbccafdec14b.jWKiBcN0s7OV8omr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+    description: >-
+      <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+      light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
     name: Night Vision
     system:
@@ -29,10 +32,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
-          light.</p>
       powerSources:
         - martial
       range:
@@ -61,6 +60,14 @@ effects:
     _key: "!items.effects!7fb7fbccafdec14b.rw0UPlGQu9w3saCd"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -79,8 +86,7 @@ effects:
           type: roll
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           gifted: 1
       effectTypes:
@@ -90,37 +96,30 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Scorpion Familiar
 system:
   creatureType: scorpion
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

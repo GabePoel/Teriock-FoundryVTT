@@ -5,6 +5,11 @@ effects:
     _key: "!items.effects!095f3fa213df7d32.C7SvOkseaHRWbev4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.bc223260c6f1bc70
+    description: >-
+      <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
+      @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p><section
+      class="teriock-section" data-section="trigger"><p>This triggers automatically. You cannot choose to not use it if
+      you are able to.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/acidic-blood.webp
     name: Acidic Blood
     system:
@@ -19,10 +24,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Any @Identifier[property:weapon]{weapon} that deals @Identifier[core:damage]{damage} to you becomes
-          @Identifier[property:shattered]{shattered} at the start of your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - alchemical
       range:
@@ -33,12 +34,16 @@ effects:
       slug: acidic-blood
       targets:
         - self
-      trigger: <p>This triggers automatically. You cannot choose to not use it if you are able to.</p>
     type: ability
   - _id: FMmpr9ahSyRCpBeC
     _key: "!items.effects!095f3fa213df7d32.FMmpr9ahSyRCpBeC"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7f9e17153212f5a6
+    description: >-
+      <p>You @Identifier[keyword:resistance]{resist} @Identifier[condition:unconscious]{unconsciousness} and
+      @Identifier[condition:down]{dropping} due to being at negative @Identifier[core:hit-points-and-mana-points]{HP}.
+      You still @Identifier[condition:dead]{die} when you reach half your maximum
+      @Identifier[core:hit-points-and-mana-points]{HP} below zero.</p>
     img: systems/teriock/src/assets/thumbnails/ability/adrenaline.webp
     name: Adrenaline
     system:
@@ -70,12 +75,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You @Identifier[keyword:resistance]{resist} @Identifier[condition:unconscious]{unconsciousness} and
-          @Identifier[condition:down]{dropping} due to being at negative
-          @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you reach
-          half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero.</p>
       powerSources:
         - martial
       range:
@@ -91,6 +90,10 @@ effects:
     _key: "!items.effects!095f3fa213df7d32.hYTbFZ3nKvetvdpA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -103,21 +106,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -129,6 +128,7 @@ effects:
     _key: "!items.effects!095f3fa213df7d32.DmbIHBkJzZoTuYcg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0d78f7478e1024cb
+    description: <p>You can see in the dark up to 60 feet as though it is dim light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/dark-vision.webp
     name: Dark Vision
     system:
@@ -155,8 +155,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You can see in the dark up to 60 feet as though it is dim light.</p>
       powerSources:
         - martial
       range:
@@ -331,16 +329,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
-          that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
-          @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due to
-          @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to
-          life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
-          @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
-          @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-          successfully [[lookup @this.doc.name style=lower]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
       powerSources:
         - primal
       range:
@@ -356,13 +344,12 @@ folder: c8142ec7ec7ecbbd
 img: systems/teriock/src/assets/thumbnails/creature/dark-troll.webp
 name: Dark Troll
 system:
-  appearance: >-
-    <p>Ugly and hunched with a lanky build and dark leathery skin, long razor sharp claws, and huge yellow
-    @Identifier[creature:cat]{cat}-like eyes.</p>
   br: 20
   description: >-
     <p>Dark trolls are nocturnal and wilder than @Identifier[creature:war-troll]{war trolls}. They are often deadly
-    @Identifier[archetype:mage]{mages}.</p>
+    @Identifier[archetype:mage]{mages}.</p><section class="teriock-section" data-section="appearance"><p>Ugly and
+    hunched with a lanky build and dark leathery skin, long razor sharp claws, and huge yellow
+    @Identifier[creature:cat]{cat}-like eyes.</p></section>
   families:
     - troll
   morph:

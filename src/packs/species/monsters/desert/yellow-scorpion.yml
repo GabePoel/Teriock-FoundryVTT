@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!239f7e99d9a0717e.eHugvJtDbVA3JwU5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c71fdb57374ade38
+    description: >-
+      <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't have
+      @Identifier[property:prehensile]{prehensile body parts}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/carrying.webp
     name: Carrying
     system:
@@ -17,10 +20,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
-          have @Identifier[property:prehensile]{prehensile body parts}.</p>
       powerSources:
         - martial
       range:
@@ -68,6 +67,12 @@ effects:
     _key: "!items.effects!239f7e99d9a0717e.pDCBBQ0baIFmHW5p"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+      @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+      @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/devour.webp
     name: Devour
     system:
@@ -81,12 +86,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Devour
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
       slug: devour
     type: ability
   - _id: HDY8w78BigZWf4k4
@@ -213,6 +212,12 @@ effects:
     _key: "!items.effects!239f7e99d9a0717e.xr5sMm3sg1XvBm7i"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d2e17acc87d63790
+    description: >-
+      <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The damage gets dealt accordingly.</p><section
+      class="teriock-section" data-section="hit"><p>The target takes 1 @Identifier[damage:hack]{hack damage} on either
+      an arm or leg, depending on what you chose.</p></section><section class="teriock-section"
+      data-section="critHit"><p>The target takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
+      depending on what you chose.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/pince.webp
     name: Pince
     system:
@@ -224,8 +229,6 @@ effects:
           type: hacks
       competence:
         raw: 1
-      overview:
-        base: <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The damage gets dealt accordingly.</p>
       piercing:
         raw: 1
       powerSources:
@@ -233,13 +236,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Pince
-      results:
-        critHit: >-
-          <p>The target takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending on what you
-          chose.</p>
-        hit: >-
-          <p>The target takes 1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
-          chose.</p>
       slug: pince
       targets:
         - arm
@@ -249,6 +245,15 @@ effects:
     _key: "!items.effects!239f7e99d9a0717e.eep4WqgmVifMKECV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1a046cd851f312b9
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:poisoned]{poisoned}. The @Identifier[condition:poisoned]{poison} deals [[/damage
+      1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8
+      toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10
+      toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/poison-strike.webp
     name: Poison Strike
     system:
@@ -299,35 +304,26 @@ effects:
         unit: hour
       effectTypes:
         - poison
-      endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
       limitation: <p>@Wiki[Category:Stinger classification armaments]{Stinger classification armaments} only.</p>
-      overview:
-        fluent: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-          @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-          @Identifier[core:damage]{damage}.</p>
       powerSources:
         - alchemical
       preservedPaths:
         - system.costs.tweaks.gifted
         - system.limitation
+      provisions:
+        - skill
       reference:
         license: teriock-tabletop
         wiki: Ability:Poison Strike
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-          @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-          @Identifier[core:damage]{damage}.</p>
-      skill: true
       slug: poison-strike
     type: ability
   - _id: t0GMdD2li6EqDtKR
     _key: "!items.effects!239f7e99d9a0717e.t0GMdD2li6EqDtKR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -363,20 +359,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -384,11 +377,11 @@ folder: 8185a98b7551093c
 img: systems/teriock/src/assets/thumbnails/creature/yellow-scorpion.webp
 name: Yellow Scorpion
 system:
-  appearance: <p>Huge [[lookup @this.doc.name style=lower]]s with razor sharp claws.</p>
   br: 4
   description: >-
     <p>These scavenge on the deserts and rocks of Teriock making the creepy sounds like "skidachum skatachum". They will
-    only eat their food once claim over it is not challenged.</p>
+    only eat their food once claim over it is not challenged.</p><section class="teriock-section"
+    data-section="appearance"><p>Huge [[lookup @this.doc.name style=lower]]s with razor sharp claws.</p></section>
   families:
     - scorpion
   morph:

@@ -7,6 +7,11 @@ effects:
     _key: "!items.effects!pT1jMMnSZYOxEtQ5.nwd3lnopHlclWt88"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5e14d2a1432e9a93
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section" data-section="critHit"><p>If
+      you want, @Identifier[core:targets]{target} takes @Identifier[core:standard-and-critical-damage]{standard damage}
+      as well.</p></section>
     flags:
       teriock:
         category: combat
@@ -27,23 +32,18 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       piercing:
         raw: 2
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Penetrate
-      results:
-        critHit: >-
-          <p>If you want, @Identifier[core:targets]{target} takes
-          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-      skill: true
       slug: penetrate
-      standard: true
       targets:
         - vitals
     type: ability
@@ -51,6 +51,9 @@ effects:
     _key: "!items.effects!pT1jMMnSZYOxEtQ5.F69GpGYStcH2u5mI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f61fc497c9342eea
+    description: >-
+      <p>You gain @Identifier[ability:ship-lore]{Ship Lore} and @Identifier[ability:improvised-ship-repairs]{Improvised
+      Ship Repairs}.</p>
     flags:
       teriock:
         category: support
@@ -67,20 +70,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:ship-lore]{Ship Lore} and
-          @Identifier[ability:improvised-ship-repairs]{Improvised Ship Repairs}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Shipwright
-      skill: true
       slug: shipwright
-      standard: true
       targets:
         - self
     type: ability
@@ -145,26 +145,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and [[/repair]]{repair} 1
-          part of a ship. This part is @Identifier[property:improvised]{improvised}. The types of repairs you can make
-          are as follows.</p><ul><li>A mast.</li><li>A sail.</li><li>A steering wheel.</li><li>A rudder.</li><li>A hole
-          in the hull.</li><li>A cannon.</li><li>A crow's nest.</li><li>A figurehead.</li><li>A plank.</li><li>A
-          ladder.</li><li>An anchor.</li></ul><p>With @Identifier[core:game-master]{GM} permission, you may be able to
-          repair other parts of a ship as well.</p>
-        fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} repairs.</p>
-        proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} repairs.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improvised Ship Repairs
-      skill: true
       slug: improvised-ship-repairs
-      standard: true
       targets:
         - ship
     type: ability
@@ -194,33 +185,24 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - lore
         - truth-detecting
       interaction: manifest
-      overview:
-        base: >-
-          <p>You recognize details about ships by sight. For a given ship, you know the following.</p><ul><li>Where it
-          was built.</li><li>How damaged it is.</li><li>What it was built for (warship, cargo ship, and so
-          on).</li><li>How old it is (roughly).</li><li>How fast it can go (roughly).</li><li>Any noteworthy features of
-          of the ship.</li></ul><p>You may also make a @Identifier[tradecraft:mariner]{mariner}
-          @Identifier[core:tradecrafts]{check} to learn more about the ship, its crew, its captain, or other details the
-          @Identifier[core:game-master]{GM} allows.</p><p>At @Identifier[core:game-master]{GM} discretion, you can also
-          spend 10 minutes studying a ship up close to get additional information.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "120"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Ship Lore
-      skill: true
       slug: ship-lore
-      standard: true
       targets:
         - ship
     type: ability

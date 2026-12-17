@@ -7,6 +7,15 @@ effects:
     _key: "!items.effects!Ti3b351EdT2O66Rj.T9boNaMCYQ6rnTzO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5c693a8ba90502ed
+    description: >-
+      <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
+      @Identifier[condition:frenzied]{frenzied}.</p><section class="teriock-section" data-section="proficient"><p>You
+      gain an additional 5 × @Identifier[core:proficiency-bonus]{P} @Identifier[core:temporary-hit-points]{temporary HP}
+      and gain @Identifier[ability:fast]{Fast}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
+      @Identifier[core:temporary-hit-points]{temporary HP} and gain
+      @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
     flags:
       teriock:
         category: combat
@@ -52,7 +61,6 @@ effects:
       duration:
         raw: "5"
         unit: minute
-      endCondition: <p>You die or 1 minute passes without combat.</p>
       expirations:
         - _id: b50b3ee67eddc9f9
           statuses:
@@ -60,26 +68,17 @@ effects:
               - dead
           type: status
       interaction: manifest
-      overview:
-        base: >-
-          <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
-          @Identifier[condition:frenzied]{frenzied}.</p>
-        fluent: >-
-          <p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
-          @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:swift]{Swift}.</p>
-        proficient: >-
-          <p>You gain an additional 5 × @Identifier[core:proficiency-bonus]{P}
-          @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:fast]{Fast}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Berserk
-      skill: true
       slug: berserk
-      standard: true
       targets:
         - self
     type: ability
@@ -87,6 +86,9 @@ effects:
     _key: "!items.effects!Ti3b351EdT2O66Rj.dbJPDVq2wmgowY99"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.904daaa5413081e7
+    description: >-
+      <p>You gain @Identifier[ability:intimidating-presence]{Intimidating Presence} and
+      @Identifier[ability:terrify]{Terrify}.</p>
     flags:
       teriock:
         category: support
@@ -103,20 +105,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:intimidating-presence]{Intimidating Presence} and
-          @Identifier[ability:terrify]{Terrify}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Intimidate
-      skill: true
       slug: intimidate
-      standard: true
       targets:
         - self
     type: ability
@@ -124,6 +123,7 @@ effects:
     _key: "!items.effects!Ti3b351EdT2O66Rj.2HhZ4pMtftCaNv4N"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ab234b9ebceaec9d
+    description: <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:enforcer]{enforcer}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/intimidating-presence.webp
     name: Intimidating Presence
     system:
@@ -149,18 +149,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:enforcer]{enforcer}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Intimidating Presence
-      skill: true
       slug: intimidating-presence
-      standard: true
       targets:
         - self
     type: ability
@@ -168,6 +167,12 @@ effects:
     _key: "!items.effects!Ti3b351EdT2O66Rj.SdhooKPnRmeo0BA0"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.VcgCaSiWMSU15jS8
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>If the @Identifier[core:targets]{target} is
+      @Identifier[condition:frightened]{frightened}, they immediately take [[/damage 1d4[psychic]]]{1d4 psychic}
+      @Identifier[core:damage]{damage}. Additionally, if some effect would cause them to become
+      @Identifier[condition:frightened]{frightened}, they take [[/damage 1d4[psychic]]]{1d4 psychic}
+      @Identifier[core:damage]{damage} as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/terrify.webp
     name: Terrify
     system:
@@ -192,21 +197,16 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Terrify
-      results:
-        fail: >-
-          <p>If the @Identifier[core:targets]{target} is @Identifier[condition:frightened]{frightened}, they immediately
-          take [[/damage 1d4[psychic]]]{1d4 psychic} @Identifier[core:damage]{damage}. Additionally, if some effect
-          would cause them to become @Identifier[condition:frightened]{frightened}, they take [[/damage
-          1d4[psychic]]]{1d4 psychic} @Identifier[core:damage]{damage} as well.</p>
-      skill: true
       slug: terrify
-      standard: true
     type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-berserker.webp

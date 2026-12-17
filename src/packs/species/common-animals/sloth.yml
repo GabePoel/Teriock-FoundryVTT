@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!f96b2ccd3921fbbb.GgRtg1MWNPrBYz4T"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -49,9 +52,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -99,6 +99,15 @@ effects:
     _key: "!items.effects!f96b2ccd3921fbbb.ALjCxLEZ0vpJWB4R"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+      @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
+      location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which the
+      @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}. You
+      must remain in areas that maintain these conditions to stay @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hide.webp
     name: Hide
     system:
@@ -115,28 +124,17 @@ effects:
       delivery: self
       featSaveAttribute: snk
       interaction: feat
-      overview:
-        base: >-
-          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
-      skill: true
       slug: hide
-      standard: true
       targets:
         - self
       upgrades:
@@ -150,6 +148,9 @@ effects:
     _key: "!items.effects!f96b2ccd3921fbbb.sWWz25EpGZT5RhG4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.81f1c9fa00f9be87
+    description: >-
+      <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:jungle]{jungle terrain} at
+      @Identifier[core:movement-speed]{normal speed}.</p>
     img: icons/consumables/plants/thorned-stem-vine-green.webp
     name: Jungle Native
     showIcon: 0
@@ -163,10 +164,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:jungle]{jungle terrain}
-          at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -214,6 +211,7 @@ effects:
     _key: "!items.effects!f96b2ccd3921fbbb.wI8X7kpctle9aM23"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -227,8 +225,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -304,6 +300,9 @@ effects:
     _key: "!items.effects!f96b2ccd3921fbbb.ok2PzCnVqug96oV7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -339,20 +338,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability

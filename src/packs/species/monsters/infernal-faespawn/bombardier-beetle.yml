@@ -5,6 +5,13 @@ effects:
     _key: "!items.effects!bf4352c6cce98fb1.1MvBQ98Et4kZmnAi"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5mq2yWHo9SivIxO9
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d6[magic
+      fire]]]{1d6 fire magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/burning-touch.webp
     name: Burning Touch
     system:
@@ -24,26 +31,19 @@ effects:
         - damaging
       elements:
         - flame
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage}.</p>
-      invoked: true
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Burning Touch
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: burning-touch
-      spell: true
-      standard: true
     type: ability
   - _id: e4vo1y5WbNM26FXv
     _key: "!items.effects!bf4352c6cce98fb1.e4vo1y5WbNM26FXv"
@@ -81,6 +81,9 @@ effects:
     _key: "!items.effects!bf4352c6cce98fb1.alVjjlKrCGvrRO5M"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flying.webp
     name: Flying
     system:
@@ -125,19 +128,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Flying
-      skill: true
       slug: flying
-      standard: true
       targets:
         - self
     type: ability
@@ -145,6 +146,9 @@ effects:
     _key: "!items.effects!bf4352c6cce98fb1.JYOKvHJ1Z9GwzC8Q"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.de2ca2408aead09a
+    description: >-
+      <p>Your @Pack[teriock.bodyParts]{natural} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} is
+      @Identifier[property:unbreachable]{unbreachable}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/natural-unbreachability.webp
     name: Natural Unbreachability
     system:
@@ -168,20 +172,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Your @Pack[teriock.bodyParts]{natural} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}
-          is @Identifier[property:unbreachable]{unbreachable}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Natural Unbreachability
-      skill: true
       slug: natural-unbreachability
-      standard: true
       targets:
         - self
     type: ability
@@ -309,6 +310,7 @@ effects:
     _key: "!items.effects!bf4352c6cce98fb1.pc0dE3D5QfKuby18"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e1da3c1686df4a04
+    description: <p>You @Pack[teriock.bodyParts]{body parts} are @Identifier[property:spell-turning]{spell turning}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/spell-turning-body.webp
     name: Spell Turning Body
     system:
@@ -334,8 +336,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You @Pack[teriock.bodyParts]{body parts} are @Identifier[property:spell-turning]{spell turning}.</p>
       powerSources:
         - primal
       range:

@@ -1,5 +1,14 @@
 _id: ef2c3af737a0f660
 _key: "!effects!ef2c3af737a0f660"
+description: >-
+  <p>Any flammable @Pack[teriock.equipment]{armaments} that are not being @Identifier[keyword:bearing]{bared} within the
+  @Identifier[expansion:detonate]{detonation} radius are lit on fire.</p><section class="teriock-section"
+  data-section="fail"><p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage} to
+  target.</p></section><section class="teriock-section" data-section="critFail"><p>Double the
+  @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p></section><section
+  class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d6[magic fire]]]{1d6 fire magic}
+  @Identifier[core:damage]{damage}.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/explosion.webp
 name: Explosion
 system:
@@ -16,8 +25,7 @@ system:
       type: target
   costs:
     primary:
-      mp:
-        formula: "2"
+      mp: "2"
   delivery: missile
   effectTypes:
     - damaging
@@ -29,29 +37,20 @@ system:
       raw: "15"
       unit: ft
     type: detonate
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-    1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage}.</p>
   interaction: feat
   kind: special
-  overview:
-    base: >-
-      <p>Any flammable @Pack[teriock.equipment]{armaments} that are not being @Identifier[keyword:bearing]{bared} within
-      the @Identifier[expansion:detonate]{detonation} radius are lit on fire.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - rotator
+    - spell
+    - standard
   range:
     raw: "30"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Explosion
-  results:
-    critFail: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-    fail: <p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage} to target.</p>
-  rotator: true
   slug: explosion
-  spell: true
-  standard: true
 type: ability

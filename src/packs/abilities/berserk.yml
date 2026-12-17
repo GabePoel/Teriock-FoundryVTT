@@ -1,5 +1,13 @@
 _id: 5c693a8ba90502ed
 _key: "!effects!5c693a8ba90502ed"
+description: >-
+  <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
+  @Identifier[condition:frenzied]{frenzied}.</p><section class="teriock-section" data-section="proficient"><p>You gain
+  an additional 5 × @Identifier[core:proficiency-bonus]{P} @Identifier[core:temporary-hit-points]{temporary HP} and gain
+  @Identifier[ability:fast]{Fast}.</p></section><section class="teriock-section" data-section="fluent"><p>You instead
+  gain an additional 5 × @Identifier[core:fluency-bonus]{F} @Identifier[core:temporary-hit-points]{temporary HP} and
+  gain @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
 name: Berserk
 system:
@@ -39,7 +47,6 @@ system:
   duration:
     raw: "5"
     unit: minute
-  endCondition: <p>You die or 1 minute passes without combat.</p>
   expirations:
     - _id: b50b3ee67eddc9f9
       statuses:
@@ -47,26 +54,17 @@ system:
           - dead
       type: status
   interaction: manifest
-  overview:
-    base: >-
-      <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
-      @Identifier[condition:frenzied]{frenzied}.</p>
-    fluent: >-
-      <p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
-      @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:swift]{Swift}.</p>
-    proficient: >-
-      <p>You gain an additional 5 × @Identifier[core:proficiency-bonus]{P}
-      @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:fast]{Fast}.</p>
   powerSources:
     - martial
+  provisions:
+    - skill
+    - standard
   range:
     unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Berserk
-  skill: true
   slug: berserk
-  standard: true
   targets:
     - self
 type: ability

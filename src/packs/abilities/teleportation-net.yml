@@ -1,5 +1,11 @@
 _id: 7c84d9500f4279f0
 _key: "!effects!7c84d9500f4279f0"
+description: >-
+  <p>Any @Identifier[ability:teleport]{teleportation} or other @Identifier[effect:displacement]{displacement effects}
+  that would pass through the @Identifier[core:targets]{targeted} area are intercepted. They end with whatever was being
+  displaced manifests within the @Identifier[core:targets]{targeted} area.</p><section class="teriock-section"
+  data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+  @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/teleportation-net.webp
 name: Teleportation Net
 system:
@@ -21,8 +27,7 @@ system:
       type: region
   costs:
     primary:
-      mp:
-        formula: "3"
+      mp: "3"
   delivery: aura
   duration:
     raw: "1"
@@ -36,32 +41,25 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>Any @Identifier[ability:teleport]{teleportation} or other @Identifier[effect:displacement]{displacement
-      effects} that would pass through the @Identifier[core:targets]{targeted} area are intercepted. They end with
-      whatever was being displaced manifests within the @Identifier[core:targets]{targeted} area.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - ritual
+    - rotator
+    - spell
+    - standard
+    - sustained
   range:
     raw: "30"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Teleportation Net
-  ritual: true
-  rotator: true
   slug: teleportation-net
-  spell: true
-  standard: true
-  sustained: true
   targets:
     - area
 type: ability

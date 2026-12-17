@@ -18,6 +18,12 @@ effects:
     _key: "!items.effects!cd8cda4f78f966c9.ba4LTEFjSeR57BBe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5451b5caee0b5380
+    description: >-
+      <p>You and the @Identifier[core:targets]{target} gain @Identifier[keyword:limited]{Limited}
+      @Identifier[ability:instant-awaken]{Instant Awaken} and @Identifier[keyword:limited]{Limited}
+      @Identifier[ability:reactive-awaken]{Reactive Awaken} (only usable on each other). You may only have this active
+      on one creature at a time.</p><section class="teriock-section" data-section="endCondition"><p>You use [[lookup
+      @this.doc.name]] again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/partner-awaken.webp
     name: Partner Awaken
     system:
@@ -48,30 +54,42 @@ effects:
       duration:
         raw: "1"
         unit: hour
-      endCondition: <p>You use [[lookup @this.doc.name]] again.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>You and the @Identifier[core:targets]{target} gain @Identifier[keyword:limited]{Limited}
-          @Identifier[ability:instant-awaken]{Instant Awaken} and @Identifier[keyword:limited]{Limited}
-          @Identifier[ability:reactive-awaken]{Reactive Awaken} (only usable on each other). You may only have this
-          active on one creature at a time.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Partner Awaken
-      skill: true
       slug: partner-awaken
-      standard: true
     type: ability
   - _id: zvgWCZDTMdFsnmaf
     _key: "!items.effects!cd8cda4f78f966c9.zvgWCZDTMdFsnmaf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.784d022aa6b16299
+    description: >-
+      <p>@Identifier[core:targets]{Target} gains one @Pack[teriock.abilities]{ability} of your choice that you have from
+      your first rank in a @Pack[teriock.classes]{class}. They are not @Identifier[core:proficiency-bonus]{proficient}
+      in it. The @Pack[teriock.abilities]{ability} must not be @Wiki[Category:Elder Sorcery abilities]{Elder Sorcery},
+      must not be a @Identifier[effect:contract]{contract effect}, must be one you are
+      @Identifier[core:proficiency-bonus]{proficient} in, and must be one you aren't
+      @Identifier[keyword:incapable]{incapable} of. The @Identifier[core:targets]{target} also becomes
+      @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]]. You may only have this active on one
+      creature at a time. You may not share @Pack[teriock.abilities]{abilities} you gain from
+      @Pack[teriock.classes]{class} <em>archetypes</em> such as @Identifier[ability:staff-touch]{Staff Touch} or
+      @Identifier[ability:warrior-techniques]{Warrior Techniques}, just from the specific
+      @Pack[teriock.classes]{classes} themselves.</p><section class="teriock-section" data-section="proficient"><p>You
+      can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
+      @Identifier[core:proficiency-bonus]{P} ranks in a @Pack[teriock.classes]{class}.</p></section><section
+      class="teriock-section" data-section="fluent"><p>You can now share @Pack[teriock.abilities]{abilities} you have
+      from any of your first 1 + @Identifier[core:fluency-bonus]{F} ranks in a
+      @Pack[teriock.classes]{class}.</p></section><section class="teriock-section" data-section="endCondition"><p>You
+      use [[lookup @this.doc.name]] again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/skill-share.webp
     name: Skill Share
     system:
@@ -134,50 +152,33 @@ effects:
         unit: hour
       effectTypes:
         - contract
-      endCondition: <p>You use [[lookup @this.doc.name]] again.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} gains one @Pack[teriock.abilities]{ability} of your choice that you have
-          from your first rank in a @Pack[teriock.classes]{class}. They are not
-          @Identifier[core:proficiency-bonus]{proficient} in it. The @Pack[teriock.abilities]{ability} must not be
-          @Wiki[Category:Elder Sorcery abilities]{Elder Sorcery}, must not be a @Identifier[effect:contract]{contract
-          effect}, must be one you are @Identifier[core:proficiency-bonus]{proficient} in, and must be one you aren't
-          @Identifier[keyword:incapable]{incapable} of. The @Identifier[core:targets]{target} also becomes
-          @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]]. You may only have this active on one
-          creature at a time. You may not share @Pack[teriock.abilities]{abilities} you gain from
-          @Pack[teriock.classes]{class} <em>archetypes</em> such as @Identifier[ability:staff-touch]{Staff Touch} or
-          @Identifier[ability:warrior-techniques]{Warrior Techniques}, just from the specific
-          @Pack[teriock.classes]{classes} themselves.</p>
-        fluent: >-
-          <p>You can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
-          @Identifier[core:fluency-bonus]{F} ranks in a @Pack[teriock.classes]{class}.</p>
-        proficient: >-
-          <p>You can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
-          @Identifier[core:proficiency-bonus]{P} ranks in a @Pack[teriock.classes]{class}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Skill Share
-      skill: true
       slug: skill-share
-      standard: true
-      sustained: true
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Buffalo Familiar
 system:
   creatureType: buffalo
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

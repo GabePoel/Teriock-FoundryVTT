@@ -1,5 +1,11 @@
 _id: 867b29acdd898c64
 _key: "!effects!867b29acdd898c64"
+description: >-
+  <p>You are @Identifier[condition:missile-dodging]{missile dodging} until the start of your next
+  @Identifier[core:turns]{turn}.</p><section class="teriock-section" data-section="requirements"><p>You are not
+  @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
+  @Identifier[condition:immobilized]{immobilized}.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>The start of your next @Identifier[core:turns]{turn}.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/missile-dodge.webp
 name: Missile Dodge
 system:
@@ -7,36 +13,29 @@ system:
     - _id: 858320f85f928105
       status: missile-dodging
       type: status
-  basic: true
   delivery: self
   duration:
     raw: "10"
     unit: second
   effectTypes:
     - movement
-  endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
   expirations:
     - _id: 66672059c7a29a30
       relation: executor
       type: combat
   interaction: manifest
   kind: intrinsic
-  overview:
-    base: >-
-      <p>You are @Identifier[condition:missile-dodging]{missile dodging} until the start of your next
-      @Identifier[core:turns]{turn}.</p>
   powerSources:
     - martial
+  provisions:
+    - basic
+    - sustained
   range:
     unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Missile Dodge
-  requirements: >-
-    <p>You are not @Identifier[condition:prone]{prone}, @Identifier[condition:snared]{snared}, or
-    @Identifier[condition:immobilized]{immobilized}.</p>
   slug: missile-dodge
-  sustained: true
   targets:
     - self
 type: ability

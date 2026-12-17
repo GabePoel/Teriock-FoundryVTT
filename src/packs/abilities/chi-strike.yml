@@ -1,5 +1,16 @@
 _id: 3e3bec7c2738ffa5
 _key: "!effects!3e3bec7c2738ffa5"
+description: >-
+  <p>This strike deals @Identifier[drain:mana]{mana drain} instead of @Identifier[core:damage]{damage}. It has no
+  @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types}, but is otherwise treated as any other
+  @Identifier[interaction:attack]{attack} <em>prior</em> to hitting. So,
+  @Identifier[ability:triumphant-damage-boost]{Triumphant Damage Boost} would @Identifier[keyword:boosted]{boost} it,
+  but @Identifier[ability:improved-brace]{Improved Brace} would not @Identifier[keyword:deboosted]{deboost}
+  it.</p><section class="teriock-section" data-section="hit"><p>Deal an amount of @Identifier[drain:mana]{mana drain}
+  equal to the @Identifier[core:standard-and-critical-damage]{standard damage} you would otherwise
+  deal.</p></section><section class="teriock-section" data-section="critHit"><p>Deal an amount of
+  @Identifier[drain:mana]{mana drain} equal to the amount of @Identifier[core:standard-and-critical-damage]{critical
+  damage} you would otherwise deal.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/chi-strike.webp
 name: Chi Strike
 system:
@@ -10,31 +21,16 @@ system:
       type: common
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   effectTypes:
     - draining
-  overview:
-    base: >-
-      <p>This strike deals @Identifier[drain:mana]{mana drain} instead of @Identifier[core:damage]{damage}. It has no
-      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types}, but is otherwise treated as any other
-      @Identifier[interaction:attack]{attack} <em>prior</em> to hitting. So,
-      @Identifier[ability:triumphant-damage-boost]{Triumphant Damage Boost} would @Identifier[keyword:boosted]{boost}
-      it, but @Identifier[ability:improved-brace]{Improved Brace} would not @Identifier[keyword:deboosted]{deboost}
-      it.</p>
   powerSources:
     - spiritual
+  provisions:
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Chi Strike
-  results:
-    critHit: >-
-      <p>Deal an amount of @Identifier[drain:mana]{mana drain} equal to the amount of
-      @Identifier[core:standard-and-critical-damage]{critical damage} you would otherwise deal.</p>
-    hit: >-
-      <p>Deal an amount of @Identifier[drain:mana]{mana drain} equal to the
-      @Identifier[core:standard-and-critical-damage]{standard damage} you would otherwise deal.</p>
-  skill: true
   slug: chi-strike
-  standard: true
 type: ability

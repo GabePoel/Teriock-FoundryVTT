@@ -5,6 +5,7 @@ effects:
     _key: "!items.effects!c8f2a238bab00520.1Rc7J3b0nFSlfRPH"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f1ec4acb8d744ed9
+    description: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/alert.webp
     name: Alert
     system:
@@ -23,8 +24,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}.</p>
       powerSources:
         - martial
       range:
@@ -43,6 +42,11 @@ effects:
     _key: "!items.effects!c8f2a238bab00520.D5AeiUu6Bkyl7klT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -101,23 +105,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -139,11 +137,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Rabbit Familiar
 system:
   creatureType: rabbit
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

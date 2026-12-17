@@ -37,6 +37,13 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.ylMkAT600VCpOVrY"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a609aa9a4e997d71
+    description: >-
+      <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of @Pack[teriock.abilities]{abilities},
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage}, and other
+      @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal Senses},
+      @Identifier[ability:healing-sensitivity]{Healing Sensitivity}, @Identifier[ability:impure-durability]{Impure
+      Durability}, @Identifier[ability:mana-drain-grasp]{Mana Drain Grasp}, @Identifier[ability:undead-mind]{Undead
+      Mind}, and @Identifier[ability:undying-durability]{Undying Durability}.</p><div class="expandable-table"></div>
     img: systems/teriock/src/assets/thumbnails/ability/full-undead.webp
     name: Full Undead
     system:
@@ -70,15 +77,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
-          @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
-          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal
-          Senses}, @Identifier[ability:healing-sensitivity]{Healing Sensitivity},
-          @Identifier[ability:impure-durability]{Impure Durability}, @Identifier[ability:mana-drain-grasp]{Mana Drain
-          Grasp}, @Identifier[ability:undead-mind]{Undead Mind}, and @Identifier[ability:undying-durability]{Undying
-          Durability}.</p><div class="expandable-table"></div>
       powerSources:
         - magical
       range:
@@ -94,6 +92,9 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.4CV0N3lwEDYny3lE"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -106,20 +107,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -131,6 +129,26 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.lsI1yFqRBD5ncomu"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c068be7b15c85bae
+    description: >-
+      <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
+      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
+      increased to 1 if they were less than that value. However, the target's maximum
+      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
+      halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
+      @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a @Identifier[effect:revival]{revival
+      effect} although it acts as one. These effects apply at the start of the target's next
+      @Identifier[core:turns]{turn}.</p><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>@Identifier[core:targets]{Target} has all
+      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} restored,
+      but its maximum @Identifier[core:hit-points-and-mana-points]{HP} and
+      @Identifier[core:hit-points-and-mana-points]{MP} are still halved. This does not count as a
+      @Identifier[effect:healing]{healing effect} or a @Identifier[effect:revival]{revival
+      effect}.</p></section><section class="teriock-section" data-section="fluent"><p>Target's
+      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are no
+      longer halved.}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/jumpstart-animate-dead.webp
     name: Jumpstart Animate Dead
     system:
@@ -193,8 +211,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       effectTypes:
         - reanimation
@@ -206,26 +223,6 @@ effects:
             - shortRest
           type: trigger
       limitation: <p>Allies only.</p>
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-          increased to 1 if they were less than that value. However, the target's maximum
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-          halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
-          @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a
-          @Identifier[effect:revival]{revival effect} although it acts as one. These effects apply at the start of the
-          target's next @Identifier[core:turns]{turn}.</p>
-        fluent: >-
-          <p>Target's @Identifier[core:hit-points-and-mana-points]{HP} and
-          @Identifier[core:hit-points-and-mana-points]{MP} are no longer halved.}.</p>
-        proficient: >-
-          <p>@Identifier[core:targets]{Target} has all @Identifier[core:hit-points-and-mana-points]{HP} and
-          @Identifier[core:hit-points-and-mana-points]{MP} restored, but its maximum
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are
-          still halved. This does not count as a @Identifier[effect:healing]{healing effect} or a
-          @Identifier[effect:revival]{revival effect}.</p>
       powerSources:
         - magical
       preservedPaths:
@@ -233,9 +230,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Jumpstart Animate Dead
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p>
       slug: jumpstart-animate-dead
     type: ability
   - _id: mYb7huhvxq2ZxYgx
@@ -334,6 +328,21 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.NcqqjKqpZmzh1LPN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.24a2a3db4a940311
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is reanimated as a @Identifier[creature:zombie]{zombie}.
+      It is not under your command, but is hostile to everyone other than you that is not
+      @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{another zombie}. The
+      @Identifier[creature:zombie]{zombie} keeps the @Identifier[core:size]{size} it had before, but loses all other
+      traits and abilities. If the @Identifier[core:targets]{target} was already
+      @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{some kind of zombie}, then it is reanimated as that
+      type.</p></section><section class="teriock-section" data-section="proficient"><p>[[lookup @this.doc.name]] is
+      @Identifier[keyword:warded]{warded}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      base @Identifier[core:duration]{duration} of this effect is 1 hour and the @Identifier[creature:zombie]{zombie} is
+      a @Identifier[core:minions]{minion} under your command.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+      @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/zombify.webp
     name: Zombify
     system:
@@ -399,41 +408,28 @@ effects:
         - reanimation
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
-      invoked: true
-      overview:
-        fluent: >-
-          <p>The base @Identifier[core:duration]{duration} of this effect is 1 hour and the
-          @Identifier[creature:zombie]{zombie} is a @Identifier[core:minions]{minion} under your command.</p>
-        proficient: <p>[[lookup @this.doc.name]] is @Identifier[keyword:warded]{warded}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Zombify
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is reanimated as a @Identifier[creature:zombie]{zombie}. It is not under
-          your command, but is hostile to everyone other than you that is not
-          @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{another zombie}. The
-          @Identifier[creature:zombie]{zombie} keeps the @Identifier[core:size]{size} it had before, but loses all other
-          traits and abilities. If the @Identifier[core:targets]{target} was already
-          @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{some kind of zombie}, then it is reanimated as
-          that type.</p>
       slug: zombify
-      spell: true
-      standard: true
     type: ability
   - _id: yJ4kXi5XQX03SLgy
     _key: "!items.effects!24d635e2d6a39d07.yJ4kXi5XQX03SLgy"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -447,21 +443,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -473,6 +465,7 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.wNNL6MHg98m63m7E"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
+    description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
     img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
     name: Ethereal Senses
     system:
@@ -502,8 +495,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
       powerSources:
         - magical
         - primal
@@ -521,6 +512,13 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.h6YsCtD7zBtKSKwN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
+    description: >-
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
+      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
+      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
+      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
+      @Identifier[core:healing]{healing} effect. This does not consume any of your
+      @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -537,14 +535,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
       powerSources:
         - magical
       range:
@@ -560,6 +550,7 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.KSSCp0WsfO3NWpAg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -573,20 +564,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -594,6 +582,9 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.oCPTewGJPTB2A7nF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.97218864bf0987c8
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to non-@Identifier[damage:magic]{magic}
+      non-@Identifier[damage:silver]{silver} @Identifier[core:damage]{damage}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/impure-durability.webp
     name: Impure Durability
     system:
@@ -615,10 +606,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to non-@Identifier[damage:magic]{magic}
-          non-@Identifier[damage:silver]{silver} @Identifier[core:damage]{damage}.</p>
       powerSources:
         - magical
       range:
@@ -669,23 +656,16 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Mana Drain Grasp
-      results:
-        critHit: >-
-          <p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If this
-          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-          @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
-          only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
-        hit: >-
-          <p>Deal [[/drain 1d8[mana]]]{1d8 mana} @Identifier[core:drain]{drain} to the target. If this
-          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-          @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
-          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
       slug: mana-drain-grasp
     type: ability
   - _id: RI4wk0HTPau30nd6
     _key: "!items.effects!24d635e2d6a39d07.RI4wk0HTPau30nd6"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
+      @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
+      @Identifier[keyword:transformed]{transformed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
     name: Undead Mind
     system:
@@ -713,11 +693,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-          @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-          @Identifier[keyword:transformed]{transformed}.</p>
       powerSources:
         - magical
       range:
@@ -733,6 +708,13 @@ effects:
     _key: "!items.effects!24d635e2d6a39d07.cTdkeeHM11hVIpg3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3a19d7ff7a1f3b26
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[condition:unconscious]{unconsciousness},
+      @Identifier[condition:suffocating]{suffocating}, and being @Identifier[condition:poisoned]{poisoned}. You do not
+      @Identifier[condition:down]{drop} due to being at negative @Identifier[core:hit-points-and-mana-points]{HP}. You
+      still @Identifier[condition:dead]{die} when you reach half your maximum
+      @Identifier[core:hit-points-and-mana-points]{HP} below zero. You also do not have to
+      @Identifier[core:drowning]{breathe}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/undying-durability.webp
     name: Undying Durability
     system:
@@ -764,14 +746,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[condition:unconscious]{unconsciousness},
-          @Identifier[condition:suffocating]{suffocating}, and being @Identifier[condition:poisoned]{poisoned}. You do
-          not @Identifier[condition:down]{drop} due to being at negative
-          @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you reach
-          half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero. You also do not have to
-          @Identifier[core:drowning]{breathe}.</p>
       powerSources:
         - magical
       range:
@@ -787,12 +761,13 @@ folder: 1444272ba695c166
 img: systems/teriock/src/assets/thumbnails/creature/crypt-hulk.webp
 name: Crypt Hulk
 system:
-  appearance: <p>@Identifier[creature:gorilla]{Gorillas} with no heads and empty @Identifier[equipment:helm]{helmets} instead.</p>
   br: 7
   description: >-
     <p>These beings seem to be created from protective mother @Identifier[creature:gorilla]{gorillas} twisted to view
     allied undead as their babies. They are very healing focused and will even @Identifier[ability:first-aid]{First Aid}
-    allied living troops.</p>
+    allied living troops.</p><section class="teriock-section"
+    data-section="appearance"><p>@Identifier[creature:gorilla]{Gorillas} with no heads and empty
+    @Identifier[equipment:helm]{helmets} instead.</p></section>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/crypt-hulk.webp
     ring: true

@@ -1,5 +1,13 @@
 _id: d925d61a1bd38260
 _key: "!effects!d925d61a1bd38260"
+description: >-
+  <p>Targets make their @Identifier[interaction:feat]{feat save} for [[lookup @this.doc.name]] when it is first
+  executed, when they first enter its @Identifier[core:range]{range}, and every @Identifier[core:turns]{turn} they start
+  within its @Identifier[core:range]{range}.</p><section class="teriock-section" data-section="requirements"><p>You
+  remain stationary.</p></section><section class="teriock-section"
+  data-section="fail"><p>@Identifier[core:targets]{Target} is moved away from you until they are out of
+  @Identifier[core:range]{range} of [[lookup @this.doc.name]].</p></section><section class="teriock-section"
+  data-section="endCondition"><p>You move or are moved.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/howling-gale.webp
 name: Howling Gale
 system:
@@ -8,10 +16,8 @@ system:
       type: target
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: aura
-  endCondition: <p>You move or are moved.</p>
   expirations:
     - _id: d1f6b6eaa581aa10
       triggers:
@@ -19,24 +25,15 @@ system:
       type: trigger
   featSaveAttribute: str
   interaction: feat
-  overview:
-    base: >-
-      <p>Targets make their @Identifier[interaction:feat]{feat save} for [[lookup @this.doc.name]] when it is first
-      executed, when they first enter its @Identifier[core:range]{range}, and every @Identifier[core:turns]{turn} they
-      start within its @Identifier[core:range]{range}.</p>
   powerSources:
     - magical
+  provisions:
+    - sustained
   range:
     raw: "10"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Howling Gale
-  requirements: <p>You remain stationary.</p>
-  results:
-    fail: >-
-      <p>@Identifier[core:targets]{Target} is moved away from you until they are out of @Identifier[core:range]{range}
-      of [[lookup @this.doc.name]].</p>
   slug: howling-gale
-  sustained: true
 type: ability

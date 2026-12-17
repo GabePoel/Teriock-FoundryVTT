@@ -43,30 +43,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You may declare "fealty" 1 group or individual. You are said to have declared fealty to these individuals
-          and members of these groups. They must accept your declaration of fealty and can revoke it at any time. You
-          get bonuses while defending, fighting with, or doing a quest given by something or someone you have declared
-          fealty to, you get various bonuses. They are as follows.</p><ul><li>@Identifier[keyword:adept]{Adept} at
-          @Identifier[ability:duel-swap]{Duel Swap} with creatures you have declared fealty to.</li><li>If you have
-          @Identifier[ability:resolve-conflict]{Resolve Conflict}, it is @Identifier[keyword:warded]{warded} when used
-          in defense of those you have declared fealty to, or when used in the interest of a quest given by
-          them.</li><li>@Identifier[ability:tea-ceremony]{Tea Ceremony} is @Identifier[keyword:warded]{warded} on those
-          you have declared fealty to and costs one less @Identifier[core:hit-points-and-mana-points]{MP} per
-          participant you've declared fealty to.</li></ul><div style="padding:0em"></div>
-        fluent: <p>You may declare "fealty" to up to @Identifier[core:fluency-bonus]{F} groups or individuals.</p>
-        proficient: <p>You may declare "fealty" to up to @Identifier[core:proficiency-bonus]{P} groups or individuals.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Clan Fealty
-      skill: true
       slug: clan-fealty
-      standard: true
       targets:
         - self
     type: ability
@@ -74,6 +61,15 @@ effects:
     _key: "!items.effects!DyaQ3DSw481Uibn6.yCLjgtUua4ROR3qi"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f59e54740feac012
+    description: >-
+      <p>The @Identifier[core:targets]{target} leaves their @Identifier[condition:dueling]{duel} and you enter in their
+      place. This does not end the @Identifier[condition:dueling]{duel} and the @Identifier[core:targets]{target} is not
+      considered to have "lost" or "forfeited". Any @Identifier[effect:duel-modifying]{duel modifying effects} remain in
+      place.</p><aside class="notification info"><p>This ability costs no
+      @Identifier[core:hit-points-and-mana-points]{MP} to use on creatures you have sworn
+      @Identifier[ability:clan-fealty]{Clan Fealty} with.</p></aside><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} must be an allied creature in a
+      @Identifier[condition:dueling]{duel} within @Identifier[core:range]{range}.</p></section>
     flags:
       teriock:
         category: combat
@@ -94,32 +90,21 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       interaction: manifest
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{target} leaves their @Identifier[condition:dueling]{duel} and you enter in
-          their place. This does not end the @Identifier[condition:dueling]{duel} and the
-          @Identifier[core:targets]{target} is not considered to have "lost" or "forfeited". Any
-          @Identifier[effect:duel-modifying]{duel modifying effects} remain in place.</p><aside class="notification
-          info"><p>This ability costs no @Identifier[core:hit-points-and-mana-points]{MP} to use on creatures you have
-          sworn @Identifier[ability:clan-fealty]{Clan Fealty} with.</p></aside>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "15"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Duel Swap
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} must be an allied creature in a @Identifier[condition:dueling]{duel} within
-        @Identifier[core:range]{range}.</p>
-      skill: true
       slug: duel-swap
-      standard: true
     type: ability
 folder: 0b00935e53673daa
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-duelist.webp
@@ -128,8 +113,9 @@ system:
   _sup: fe39a707e5e065ad
   archetype: warrior
   class: duelist
-  description: <p>@Embed[class:duelist description inline]</p>
-  flaws: <p>Duelists cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p>
+  description: >-
+    <p>@Embed[class:duelist description inline]</p><section class="teriock-section" data-section="flaws"><p>Duelists
+    cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 3
   preservedPaths:

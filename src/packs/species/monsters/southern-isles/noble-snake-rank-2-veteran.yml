@@ -7,6 +7,9 @@ effects:
     _key: "!items.effects!vlG9bGua2MYDseyC.WPnSLdXPauH6iDwJ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.96a3ad260a44b6d0
+    description: >-
+      <p>You gain @Identifier[ability:bodyguard-backup]{Bodyguard Backup} and
+      @Identifier[ability:bodyguard-taunt]{Bodyguard Taunt}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/bodyguard-training.webp
     name: Bodyguard Training
     system:
@@ -19,20 +22,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:bodyguard-backup]{Bodyguard Backup} and
-          @Identifier[ability:bodyguard-taunt]{Bodyguard Taunt}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Bodyguard Training
-      skill: true
       slug: bodyguard-training
-      standard: true
       targets:
         - self
     type: ability
@@ -40,6 +40,17 @@ effects:
     _key: "!items.effects!vlG9bGua2MYDseyC.0PHdhRQSojTzyJig"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1a2785f526c7ad57
+    description: >-
+      <p>You may spend a @Identifier[core:short-rest]{short rest} building defensive fortifications around the area you
+      are resting in. The area must not be greater than 30 feet wide in any direction. You and your allies that are in
+      this are when @Identifier[core:combat]{combat} begins gain [[/gainTempHp 1d10]]{1d10}
+      @Identifier[core:temporary-hit-points]{temporary HP} for the duration of that @Identifier[core:combat]{combat}.
+      This area counts as having been "fortified".</p><section class="teriock-section"
+      data-section="requirements"><p>You remain in the @Identifier[core:targets]{targeted} area.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You and your allies instead gain [[/gainTempHp 1d10 +
+      (@p)d10]]{1d10 + Pd10} @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section
+      class="teriock-section" data-section="fluent"><p>You and your allies instead gain [[/gainTempHp 1d10 +
+      (@f)d10]]{1d10 + Fd10} @Identifier[core:temporary-hit-points]{temporary HP}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/fortify-area.webp
     name: Fortify Area
     system:
@@ -85,30 +96,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You may spend a @Identifier[core:short-rest]{short rest} building defensive fortifications around the area
-          you are resting in. The area must not be greater than 30 feet wide in any direction. You and your allies that
-          are in this are when @Identifier[core:combat]{combat} begins gain [[/gainTempHp 1d10]]{1d10}
-          @Identifier[core:temporary-hit-points]{temporary HP} for the duration of that
-          @Identifier[core:combat]{combat}. This area counts as having been "fortified".</p>
-        fluent: >-
-          <p>You and your allies instead gain [[/gainTempHp 1d10 + (@f)d10]]{1d10 + Fd10}
-          @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-        proficient: >-
-          <p>You and your allies instead gain [[/gainTempHp 1d10 + (@p)d10]]{1d10 + Pd10}
-          @Identifier[core:temporary-hit-points]{temporary HP}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Fortify Area
-      requirements: <p>You remain in the @Identifier[core:targets]{targeted} area.</p>
-      skill: true
       slug: fortify-area
-      standard: true
       targets:
         - area
     type: ability
@@ -116,6 +114,17 @@ effects:
     _key: "!items.effects!vlG9bGua2MYDseyC.A4im5MWvCxmM8xzm"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7521f8bdad437902
+    description: >-
+      <p>You are moved 5 feet in the direction opposite the source of the damage and become
+      @Identifier[condition:snared]{snared}. If there is no direction associated with the source of the
+      @Identifier[core:damage]{damage}, you move in a random direction instead. This movement does not count as a
+      trigger for @Identifier[ability:opportunity-attack]{Opportunity Attack}. If this all completes without
+      interruption, you take only half the triggering @Identifier[core:damage]{damage}. If the
+      @Identifier[core:damage]{damage} has multiple types, each type is rounded down independently.</p><section
+      class="teriock-section" data-section="trigger"><p>You would take
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="endCondition"><p>At
+      the start of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of these dice
+      roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/tumble.webp
     name: Tumble
     system:
@@ -145,9 +154,6 @@ effects:
         unit: minute
       effectTypes:
         - movement
-      endCondition: >-
-        <p>At the start of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of these
-        dice roll a 4, this effect ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -157,32 +163,25 @@ effects:
           type: combat
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You are moved 5 feet in the direction opposite the source of the damage and become
-          @Identifier[condition:snared]{snared}. If there is no direction associated with the source of the
-          @Identifier[core:damage]{damage}, you move in a random direction instead. This movement does not count as a
-          trigger for @Identifier[ability:opportunity-attack]{Opportunity Attack}. If this all completes without
-          interruption, you take only half the triggering @Identifier[core:damage]{damage}. If the
-          @Identifier[core:damage]{damage} has multiple types, each type is rounded down independently.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Tumble
-      skill: true
       slug: tumble
-      standard: true
       targets:
         - self
-      trigger: <p>You would take @Identifier[core:damage]{damage}.</p>
     type: ability
   - _id: QTwygiNnoFgmLtLQ
     _key: "!items.effects!vlG9bGua2MYDseyC.QTwygiNnoFgmLtLQ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4f0fea9742a070ef
+    description: <p>Armor you wear is @Identifier[property:unbreachable]{unbreachable}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/unbreachability.webp
     name: Unbreachability
     system:
@@ -206,18 +205,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>Armor you wear is @Identifier[property:unbreachable]{unbreachable}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Unbreachability
-      skill: true
       slug: unbreachability
-      standard: true
       targets:
         - self
     type: ability
@@ -225,6 +223,13 @@ effects:
     _key: "!items.effects!vlG9bGua2MYDseyC.keOFrfkaSf94Ua3J"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0a310dcb43626a6c
+    description: >-
+      <p>Pick another creature within range. They gain a @Identifier[core:boons-and-banes]{boon} on the next
+      @Identifier[core:movement]{MOV} or @Identifier[core:strength]{STR} @Identifier[interaction:feat]{feat save} they
+      make.</p><section class="teriock-section" data-section="trigger"><p>You attempt an
+      @Identifier[interaction:attack]{attack} against another creature.</p></section><section class="teriock-section"
+      data-section="requirements"><p>You are not also using @Identifier[ability:bodyguard-taunt]{Bodyguard
+      Taunt}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/bodyguard-backup.webp
     name: Bodyguard Backup
     system:
@@ -243,29 +248,29 @@ effects:
           type: trigger
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>Pick another creature within range. They gain a @Identifier[core:boons-and-banes]{boon} on the next
-          @Identifier[core:movement]{MOV} or @Identifier[core:strength]{STR} @Identifier[interaction:feat]{feat save}
-          they make.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Bodyguard Backup
-      requirements: <p>You are not also using @Identifier[ability:bodyguard-taunt]{Bodyguard Taunt}.</p>
-      skill: true
       slug: bodyguard-backup
-      standard: true
-      trigger: <p>You attempt an @Identifier[interaction:attack]{attack} against another creature.</p>
     type: ability
   - _id: mSw2CW6mb42PhKGi
     _key: "!items.effects!vlG9bGua2MYDseyC.mSw2CW6mb42PhKGi"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e5f8ee3fe3112156
+    description: >-
+      <p>Pick another creature within @Identifier[core:range]{range}. They are @Identifier[condition:goaded]{goaded}
+      until the start of your next @Identifier[core:turns]{turn}.</p><section class="teriock-section"
+      data-section="trigger"><p>You attempt an @Identifier[interaction:attack]{attack} against another
+      creature.</p></section><section class="teriock-section" data-section="requirements"><p>You are not also using
+      @Identifier[ability:bodyguard-backup]{Bodyguard Backup}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/bodyguard-taunt.webp
     name: Bodyguard Taunt
     system:
@@ -288,23 +293,18 @@ effects:
           type: combat
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>Pick another creature within @Identifier[core:range]{range}. They are @Identifier[condition:goaded]{goaded}
-          until the start of your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Bodyguard Taunt
-      requirements: <p>You are not also using @Identifier[ability:bodyguard-backup]{Bodyguard Backup}.</p>
-      skill: true
       slug: bodyguard-taunt
-      standard: true
-      trigger: <p>You attempt an @Identifier[interaction:attack]{attack} against another creature.</p>
     type: ability
 folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/rank/rank-2-veteran.webp

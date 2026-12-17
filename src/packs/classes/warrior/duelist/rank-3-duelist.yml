@@ -41,30 +41,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You may declare "fealty" 1 group or individual. You are said to have declared fealty to these individuals
-          and members of these groups. They must accept your declaration of fealty and can revoke it at any time. You
-          get bonuses while defending, fighting with, or doing a quest given by something or someone you have declared
-          fealty to, you get various bonuses. They are as follows.</p><ul><li>@Identifier[keyword:adept]{Adept} at
-          @Identifier[ability:duel-swap]{Duel Swap} with creatures you have declared fealty to.</li><li>If you have
-          @Identifier[ability:resolve-conflict]{Resolve Conflict}, it is @Identifier[keyword:warded]{warded} when used
-          in defense of those you have declared fealty to, or when used in the interest of a quest given by
-          them.</li><li>@Identifier[ability:tea-ceremony]{Tea Ceremony} is @Identifier[keyword:warded]{warded} on those
-          you have declared fealty to and costs one less @Identifier[core:hit-points-and-mana-points]{MP} per
-          participant you've declared fealty to.</li></ul><div style="padding:0em"></div>
-        fluent: <p>You may declare "fealty" to up to @Identifier[core:fluency-bonus]{F} groups or individuals.</p>
-        proficient: <p>You may declare "fealty" to up to @Identifier[core:proficiency-bonus]{P} groups or individuals.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Clan Fealty
-      skill: true
       slug: clan-fealty
-      standard: true
       targets:
         - self
     type: ability
@@ -72,6 +59,15 @@ effects:
     _key: "!items.effects!4d084b2bd2d58aec.yCLjgtUua4ROR3qi"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f59e54740feac012
+    description: >-
+      <p>The @Identifier[core:targets]{target} leaves their @Identifier[condition:dueling]{duel} and you enter in their
+      place. This does not end the @Identifier[condition:dueling]{duel} and the @Identifier[core:targets]{target} is not
+      considered to have "lost" or "forfeited". Any @Identifier[effect:duel-modifying]{duel modifying effects} remain in
+      place.</p><aside class="notification info"><p>This ability costs no
+      @Identifier[core:hit-points-and-mana-points]{MP} to use on creatures you have sworn
+      @Identifier[ability:clan-fealty]{Clan Fealty} with.</p></aside><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} must be an allied creature in a
+      @Identifier[condition:dueling]{duel} within @Identifier[core:range]{range}.</p></section>
     flags:
       teriock:
         category: combat
@@ -92,37 +88,34 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       interaction: manifest
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{target} leaves their @Identifier[condition:dueling]{duel} and you enter in
-          their place. This does not end the @Identifier[condition:dueling]{duel} and the
-          @Identifier[core:targets]{target} is not considered to have "lost" or "forfeited". Any
-          @Identifier[effect:duel-modifying]{duel modifying effects} remain in place.</p><aside class="notification
-          info"><p>This ability costs no @Identifier[core:hit-points-and-mana-points]{MP} to use on creatures you have
-          sworn @Identifier[ability:clan-fealty]{Clan Fealty} with.</p></aside>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "15"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Duel Swap
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} must be an allied creature in a @Identifier[condition:dueling]{duel} within
-        @Identifier[core:range]{range}.</p>
-      skill: true
       slug: duel-swap
-      standard: true
     type: ability
   - _id: InKLgMMWFVEQTpGk
     _key: "!items.effects!4d084b2bd2d58aec.InKLgMMWFVEQTpGk"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2979c948c07b8151
+    description: >-
+      <p>While @Identifier[condition:defying-death]{defying death}, your @Identifier[delivery:weapon]{weapon}
+      @Identifier[interaction:attack]{attacks} are @Identifier[keyword:boosted]{boosted} and
+      @Identifier[keyword:unblockable]{UB}. When you stop @Identifier[condition:defying-death]{defying death}, you
+      @Identifier[condition:dead]{die} and your body is @Identifier[condition:ruined]{ruined}.</p><section
+      class="teriock-section" data-section="trigger"><p>You start @Identifier[condition:defying-death]{defying
+      death}.</p></section><section class="teriock-section" data-section="endCondition"><p>You are no longer
+      @Identifier[condition:defying-death]{defying death}.</p></section>
     flags:
       teriock:
         category: combat
@@ -159,7 +152,6 @@ effects:
       delivery: self
       duration:
         unit: passive
-      endCondition: <p>You are no longer @Identifier[condition:defying-death]{defying death}.</p>
       executionTime:
         base: r0
       expirations:
@@ -170,30 +162,35 @@ effects:
           type: status
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>While @Identifier[condition:defying-death]{defying death}, your @Identifier[delivery:weapon]{weapon}
-          @Identifier[interaction:attack]{attacks} are @Identifier[keyword:boosted]{boosted} and
-          @Identifier[keyword:unblockable]{UB}. When you stop @Identifier[condition:defying-death]{defying death}, you
-          @Identifier[condition:dead]{die} and your body is @Identifier[condition:ruined]{ruined}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Final Fury
-      skill: true
       slug: final-fury
-      standard: true
       targets:
         - self
-      trigger: <p>You start @Identifier[condition:defying-death]{defying death}.</p>
     type: ability
   - _id: BpqCFcyosxmNw45i
     _key: "!items.effects!4d084b2bd2d58aec.BpqCFcyosxmNw45i"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07806fe5345b9727
+    description: >-
+      <p>The next time you would pull from the @Identifier[core:death-bag]{death bag}, you will pull twice with a total
+      number of stones between the two pulls equal to the amount you would have pulled had you not used [[lookup
+      @this.doc.name]]. You declare how many stones are in each group prior to pulling and then do both pulls from the
+      @Identifier[core:death-bag]{death bag}. The pulls are independent and you take the effects of both pulls. Add one
+      black stone to the @Identifier[core:death-bag]{death bag} prior to making each pull. You may not use [[lookup
+      @this.doc.name]] if you would pull less than 3 stones from the @Identifier[core:death-bag]{death bag}.</p><section
+      class="teriock-section" data-section="proficient"><p>You do not need to add an additional black stone to each
+      pull.</p></section><section class="teriock-section" data-section="fluent"><p>You know all the details of any
+      @Identifier[core:permanent-death]{divine intervention} you are offered if you
+      @Identifier[core:permanent-death]{permanently die} from these pulls.</p></section>
     flags:
       teriock:
         category: support
@@ -212,37 +209,30 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>The next time you would pull from the @Identifier[core:death-bag]{death bag}, you will pull twice with a
-          total number of stones between the two pulls equal to the amount you would have pulled had you not used
-          [[lookup @this.doc.name]]. You declare how many stones are in each group prior to pulling and then do both
-          pulls from the @Identifier[core:death-bag]{death bag}. The pulls are independent and you take the effects of
-          both pulls. Add one black stone to the @Identifier[core:death-bag]{death bag} prior to making each pull. You
-          may not use [[lookup @this.doc.name]] if you would pull less than 3 stones from the
-          @Identifier[core:death-bag]{death bag}.</p>
-        fluent: >-
-          <p>You know all the details of any @Identifier[core:permanent-death]{divine intervention} you are offered if
-          you @Identifier[core:permanent-death]{permanently die} from these pulls.</p>
-        proficient: <p>You do not need to add an additional black stone to each pull.</p>
       powerSources:
         - spiritual
+      provisions:
+        - ritual
+        - skill
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Hara-Kiri
-      ritual: true
-      skill: true
       slug: hara-kiri
-      standard: true
-      sustained: true
     type: ability
   - _id: 5SCwWu1v6UtAFQau
     _key: "!items.effects!4d084b2bd2d58aec.5SCwWu1v6UtAFQau"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fa250fcc3c870227
+    description: >-
+      <p>Your first @Identifier[package:strike]{strike} in any @Identifier[condition:dueling]{duel} deals
+      @Identifier[keyword:boosted]{boosted} @Identifier[core:damage]{damage} and is
+      @Identifier[keyword:warded]{warded}.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}.</p></section>
     flags:
       teriock:
         category: support
@@ -258,22 +248,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Your first @Identifier[package:strike]{strike} in any @Identifier[condition:dueling]{duel} deals
-          @Identifier[keyword:boosted]{boosted} @Identifier[core:damage]{damage} and is
-          @Identifier[keyword:warded]{warded}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Iaido
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
-      skill: true
       slug: iaido
-      standard: true
       targets:
         - self
     type: ability
@@ -281,6 +266,12 @@ effects:
     _key: "!items.effects!4d084b2bd2d58aec.sNb0MpCuNQOiPQM4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b3c6b1b76ac377a9
+    description: >-
+      <p>The triggering creature takes [[/damage 1d6[spiritual]]]{1d6 spiritual} @Identifier[core:damage]{damage} and is
+      @Identifier[condition:lighted]{lighted} towards a creature of your choice.</p><section class="teriock-section"
+      data-section="trigger"><p>A creature forfeits a @Identifier[condition:dueling]{duel} with
+      you.</p></section><section class="teriock-section" data-section="endCondition"><p>Your next
+      @Identifier[core:turns]{turn} ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -302,7 +293,6 @@ effects:
       duration:
         raw: "10"
         unit: second
-      endCondition: <p>Your next @Identifier[core:turns]{turn} ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -312,22 +302,18 @@ effects:
           type: combat
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>The triggering creature takes [[/damage 1d6[spiritual]]]{1d6 spiritual} @Identifier[core:damage]{damage}
-          and is @Identifier[condition:lighted]{lighted} towards a creature of your choice.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "90"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Rebuke
-      skill: true
       slug: rebuke
-      standard: true
-      trigger: <p>A creature forfeits a @Identifier[condition:dueling]{duel} with you.</p>
     type: ability
 folder: 3743957c10da8991
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-duelist.webp
@@ -337,8 +323,9 @@ system:
   class: duelist
   description: >-
     <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:duelist description inline]</p>
-  flaws: <p>Duelists cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p>
+    inline]</p></aside><p>@Embed[class:duelist description inline]</p><section class="teriock-section"
+    data-section="flaws"><p>Duelists cannot use
+    @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 3
   reference:

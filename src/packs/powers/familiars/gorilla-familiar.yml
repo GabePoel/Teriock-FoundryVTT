@@ -19,6 +19,15 @@ effects:
     _key: "!items.effects!6a88fbb1309615a0.Fq6wHXCVaq8DNIyh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8ea4d2796e90be74
+    description: >-
+      <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
+      @Identifier[keyword:melee]{mêlée} @Identifier[property:weapon]{weapon}. It is
+      @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
+      @Pack[teriock.equipment]{equipment} can typically be made in this way, but the @Identifier[core:game-master]{GM}
+      may specify if other options are available to you.</p><section class="teriock-section"
+      data-section="proficient"><p>You can instead make up to @Identifier[core:proficiency-bonus]{P}
+      weapons.</p></section><section class="teriock-section" data-section="fluent"><p>You can instead make up to
+      @Identifier[core:fluency-bonus]{F} weapons.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/improvised-weapons.webp
     name: Improvised Weapons
     system:
@@ -62,25 +71,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
-          @Identifier[keyword:melee]{mêlée} @Identifier[property:weapon]{weapon}. It is
-          @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
-          @Pack[teriock.equipment]{equipment} can typically be made in this way, but the
-          @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
-        fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p>
-        proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} weapons.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improvised Weapons
-      skill: true
       slug: improvised-weapons
-      standard: true
       targets:
         - other
     type: ability
@@ -88,6 +89,7 @@ effects:
     _key: "!items.effects!6a88fbb1309615a0.gAmUQ6EzbqTn4rgo"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43fc57e585ca955a
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:peacekeeper]{peacekeeper}.</p>
     img: icons/environment/settlement/columned-forum.webp
     name: Talented Peacekeeper
     system:
@@ -110,8 +112,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:peacekeeper]{peacekeeper}.</p>
       powerSources:
         - martial
       range:
@@ -128,11 +128,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Gorilla Familiar
 system:
   creatureType: gorilla
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

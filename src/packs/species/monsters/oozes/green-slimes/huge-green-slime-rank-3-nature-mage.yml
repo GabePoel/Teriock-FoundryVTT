@@ -7,6 +7,10 @@ effects:
     _key: "!items.effects!caOZkH74DrGplM1f.jbDXpSjfQaxxp5lb"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07956e3c22ee4a4b
+    description: >-
+      <p>Add @Identifier[ability:advanced-hack-healing]{Advanced Hack Healing} and
+      @Identifier[ability:transmute]{Transmute} to your list of possible @Wiki[Category:Rotator abilities]{rotator
+      spells}.</p>
     flags:
       teriock:
         category: combat
@@ -23,19 +27,15 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Add @Identifier[ability:advanced-hack-healing]{Advanced Hack Healing} and
-          @Identifier[ability:transmute]{Transmute} to your list of possible @Wiki[Category:Rotator abilities]{rotator
-          spells}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Additional Nature Rotators
-      skill: true
       slug: additional-nature-rotators
       targets:
         - self
@@ -44,6 +44,26 @@ effects:
     _key: "!items.effects!caOZkH74DrGplM1f.YJcITkDfr8DrRLtf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a2da7de653802e32
+    description: >-
+      <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator abilities]{spells}
+      created by others. When you come across a fully created spell using only words you are
+      @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
+      @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat save}
+      to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed, you can add it
+      to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable} of attempting to learn
+      that spell again. The @Identifier[core:game-master]{GM} may modify the @Identifier[core:difficulty-class]{DC}
+      based on the spell's complexity, your knowledge of the spell, any special training you receive, if the spell's
+      creator is there to assist you, or for any other factors they see fit. You may also attempt to learn words that
+      you come across as long as they are of elements you are @Identifier[core:fluency-bonus]{fluent} in. The
+      @Identifier[core:game-master]{GM} may adjust the @Identifier[core:difficulty-class]{DC} for these as they see fit
+      as well, but the default is @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
+      @Identifier[interaction:feat]{feat save}.</p><section class="teriock-section" data-section="fail"><p>You are
+      @Identifier[keyword:incapable]{incapable} of attempting to learn that spell or word again.</p></section><section
+      class="teriock-section" data-section="save"><p>You learn the spell or word.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You are @Identifier[core:fluency-bonus]{fluent} in
+      @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation},
+      @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
+      @Identifier[ability:nature-elder-sorcery-words]{Nature Elder Sorcery Words}.</p></section>
     flags:
       teriock:
         category: support
@@ -105,7 +125,6 @@ effects:
       delivery: self
       duration:
         unit: passive
-      elderSorcery: true
       elements:
         - nature
       executionTime:
@@ -114,39 +133,18 @@ effects:
       interaction: feat
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator
-          abilities]{spells} created by others. When you come across a fully created spell using only words you are
-          @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
-          @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat
-          save} to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed, you
-          can add it to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable} of
-          attempting to learn that spell again. The @Identifier[core:game-master]{GM} may modify the
-          @Identifier[core:difficulty-class]{DC} based on the spell's complexity, your knowledge of the spell, any
-          special training you receive, if the spell's creator is there to assist you, or for any other factors they see
-          fit. You may also attempt to learn words that you come across as long as they are of elements you are
-          @Identifier[core:fluency-bonus]{fluent} in. The @Identifier[core:game-master]{GM} may adjust the
-          @Identifier[core:difficulty-class]{DC} for these as they see fit as well, but the default is
-          @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
-          @Identifier[interaction:feat]{feat save}.</p>
-        proficient: >-
-          <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:elder-sorcery-creation]{Elder
-          Sorcery Creation}, @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
-          @Identifier[ability:nature-elder-sorcery-words]{Nature Elder Sorcery Words}.</p>
       powerSources:
         - magical
+      provisions:
+        - elderSorcery
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Expanded Nature Elder Sorcery
-      results:
-        fail: <p>You are @Identifier[keyword:incapable]{incapable} of attempting to learn that spell or word again.</p>
-        save: <p>You learn the spell or word.</p>
-      skill: true
       slug: expanded-nature-elder-sorcery
-      standard: true
       targets:
         - self
     type: ability
@@ -154,6 +152,9 @@ effects:
     _key: "!items.effects!caOZkH74DrGplM1f.prE49bBcDxNGtOaz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3ddde616d16291fa
+    description: >-
+      <p>Whenever you @Identifier[core:healing]{heal}, you may @Identifier[core:healing]{heal} a
+      @Identifier[damage:hack]{hack} as well.</p>
     img: systems/teriock/src/assets/thumbnails/ability/advanced-hack-healing.webp
     name: Advanced Hack Healing
     system:
@@ -169,8 +170,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       duration:
         raw: "8"
@@ -181,24 +181,21 @@ effects:
       elements:
         - nature
       interaction: manifest
-      invoked: true
       kind: special
-      overview:
-        base: >-
-          <p>Whenever you @Identifier[core:healing]{heal}, you may @Identifier[core:healing]{heal} a
-          @Identifier[damage:hack]{hack} as well.</p>
       powerSources:
         - magical
         - primal
+      provisions:
+        - invoked
+        - rotator
+        - spell
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Advanced Hack Healing
-      rotator: true
       slug: advanced-hack-healing
-      spell: true
-      standard: true
       targets:
         - self
     type: ability
@@ -241,8 +238,7 @@ effects:
         components:
           - hack
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       effectTypes:
         - transformation
@@ -253,36 +249,21 @@ effects:
       interaction: manifest
       kind: special
       maneuver: reactive
-      overview:
-        base: >-
-          <p>The triggering @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} is "transformed" into
-          a @Identifier[damage:hack]{hack} instead of its normal effect. The type of the @Identifier[damage:hack]{hack}
-          is determined by the target of the triggering ability.</p><dl><dt>@Identifier[target:creature]{Creature target
-          abilities}</dt><dd>Transformed into a body hack.</dd><dt>@Identifier[target:vitals]{Vitals target
-          abilities}</dt><dd>Transformed into a vitals hack of your choice.</dd><dt>@Identifier[target:limb]{Arm target
-          abilities}</dt><dd>Transformed into an arm hack.</dd><dt>@Identifier[target:limb]{Leg target
-          abilities}</dt><dd>Transformed into a leg hack.</dd><dt>@Identifier[target:limb]{Limb target
-          abilities}</dt><dd>If no limb is specified in either the target or the effect, it is transformed into a limb
-          hack of your choice.</dd></dl><p>If the triggering
-          @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} was
-          @Identifier[keyword:unblockable]{UB}, but you otherwise would have been able to
-          @Identifier[ability:basic-block]{Block} it, you may treat it as though it @Identifier[core:targets]{targeted}
-          your arm.</p>
       powerSources:
         - magical
         - primal
+      provisions:
+        - rotator
+        - spell
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Transmute
-      rotator: true
       slug: transmute
-      spell: true
-      standard: true
       targets:
         - self
-      trigger: <p>You would take a @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{standard ability}.</p>
     type: ability
 folder: 1c2657666be68efd
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-nature-mage.webp

@@ -2,6 +2,21 @@ _id: 06vxk8u74h60VCqd
 _key: "!effects!06vxk8u74h60VCqd"
 _stats:
   compendiumSource: Compendium.teriock.abilities.ActiveEffect.2mJqBVXyACqBNics
+description: >-
+  <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} has no effect within range.</p><section
+  class="teriock-section" data-section="trigger"><p>A @Identifier[keyword:conjured]{conjured spell} would have some
+  effect within range.</p></section><section class="teriock-section"
+  data-section="requirements"><p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured
+  spell}.</p></section><section class="teriock-section" data-section="proficient"><p>You may now use [[lookup
+  @this.doc.name]] @Identifier[core:proficiency-bonus]{P} additional times as a @Identifier[maneuver:reactive]{free
+  reaction} before the start of your next turn. These additional uses do not in turn allow for additional
+  uses.</p></section><section class="teriock-section" data-section="fluent"><p>You may now use [[lookup @this.doc.name]]
+  @Identifier[core:fluency-bonus]{F} additional times as a @Identifier[maneuver:reactive]{free reaction} before the
+  start of your next turn. These additional uses do not in turn allow for additional uses.</p></section><section
+  class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:range]{range} of this increases by 10
+  feet.</p></section><section class="teriock-section" data-section="endCondition"><p>The start of your next
+  turn.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/dispel-magic.webp
 name: Dispel Magic
 system:
@@ -19,41 +34,26 @@ system:
   delivery: aura
   elements:
     - storm
-  endCondition: <p>The start of your next turn.</p>
   executionTime:
     base: r1
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:range]{range} of
-    this increases by 10 feet.</p>
   interaction: manifest
-  invoked: true
   kind: special
   maneuver: reactive
-  overview:
-    base: <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} has no effect within range.</p>
-    fluent: >-
-      <p>You may now use [[lookup @this.doc.name]] @Identifier[core:fluency-bonus]{F} additional times as a
-      @Identifier[maneuver:reactive]{free reaction} before the start of your next turn. These additional uses do not in
-      turn allow for additional uses.</p>
-    proficient: >-
-      <p>You may now use [[lookup @this.doc.name]] @Identifier[core:proficiency-bonus]{P} additional times as a
-      @Identifier[maneuver:reactive]{free reaction} before the start of your next turn. These additional uses do not in
-      turn allow for additional uses.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - rotator
+    - spell
+    - standard
   range:
     raw: "30"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Dispel Magic
-  requirements: <p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured spell}.</p>
-  rotator: true
   slug: dispel-magic
-  spell: true
-  standard: true
   targets:
     - spell
-  trigger: <p>A @Identifier[keyword:conjured]{conjured spell} would have some effect within range.</p>
 type: ability

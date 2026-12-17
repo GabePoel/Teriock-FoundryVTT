@@ -7,6 +7,7 @@ effects:
     _key: "!items.effects!zyoPZRVXn0zfnM3k.IVnTbfny3bXUHzhY"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c4f05f971df8b65
+    description: <p>You gain @Identifier[ability:bow-blocking]{Bow Blocking} and @Identifier[ability:free-reload]{Free Reload}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/archery-training.webp
     name: Archery Training
     system:
@@ -19,20 +20,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:bow-blocking]{Bow Blocking} and @Identifier[ability:free-reload]{Free
-          Reload}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Archery Training
-      skill: true
       slug: archery-training
-      standard: true
       targets:
         - self
     type: ability
@@ -40,6 +38,16 @@ effects:
     _key: "!items.effects!zyoPZRVXn0zfnM3k.kicVfFFQVM83uIGK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c9a75c65c73fc72
+    description: >-
+      <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
+      @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
+      @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
+      @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
+      @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the armament
+      itself can be @Identifier[keyword:boosted]{boosted} in this way.</p><section class="teriock-section"
+      data-section="requirements"><p>You are not @Identifier[core:sustained]{sustaining} [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section" data-section="endCondition"><p>You move or are
+      moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/crit-elite.webp
     name: Crit Elite
     system:
@@ -69,7 +77,6 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: lTiZALQhWDYH7uP2
           triggers:
@@ -77,26 +84,18 @@ effects:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
-          @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
-          @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
-          @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
-          @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the
-          armament itself can be @Identifier[keyword:boosted]{boosted} in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Crit Elite
-      requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-      skill: true
       slug: crit-elite
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -104,6 +103,16 @@ effects:
     _key: "!items.effects!zyoPZRVXn0zfnM3k.gGESbPOeFPXUymWp"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.972b0fc767390b61
+    description: >-
+      <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
+      @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bow} a set of 5 @Identifier[equipment:arrow]{arrows}
+      (these count as "1 piece of equipment" for the purpose of [[lookup @this.doc.name]]), general
+      @Wiki[Category:Supply classification armaments]{supplies}. They are @Identifier[property:improvised]{improvised}.
+      Only common @Identifier[damage:mundane]{mundane} @Pack[teriock.equipment]{equipment} can typically be made in this
+      way, but the @Identifier[core:game-master]{GM} may specify if other options are available to you.</p><section
+      class="teriock-section" data-section="proficient"><p>You can instead make up to
+      @Identifier[core:proficiency-bonus]{P} weapons.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/improvised-items.webp
     name: Improvised Items
     system:
@@ -155,27 +164,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
-          @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bow} a set of 5
-          @Identifier[equipment:arrow]{arrows} (these count as "1 piece of equipment" for the purpose of [[lookup
-          @this.doc.name]]), general @Wiki[Category:Supply classification armaments]{supplies}. They are
-          @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
-          @Pack[teriock.equipment]{equipment} can typically be made in this way, but the
-          @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
-        fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p>
-        proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} weapons.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improvised Items
-      skill: true
       slug: improvised-items
-      standard: true
       targets:
         - other
     type: ability
@@ -183,6 +182,14 @@ effects:
     _key: "!items.effects!zyoPZRVXn0zfnM3k.XbFCbez2nXLc0aqO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a0c35128baad7e9d
+    description: >-
+      <p>When you @Identifier[interaction:attack]{attack} with a @Wiki[Category:Ranged equipment]{ranged weapons}, you
+      may @Identifier[interaction:attack]{attack} up to 2 additional @Identifier[core:targets]{targets} as well. You
+      must have enough @Identifier[property:ammunition]{ammunition} or @Identifier[property:thrown]{thrown} weapons to
+      make these additional @Identifier[interaction:attack]{attacks}. These all share the same
+      @Identifier[core:multiple-attacks]{attack penalty} although you roll for the
+      @Identifier[interaction:attack]{attacks} against each @Identifier[core:targets]{target} separately. Only the
+      original @Identifier[interaction:attack]{attack} incurs additional attack penalties.</p>
     img: systems/teriock/src/assets/thumbnails/ability/multi-shot.webp
     name: Multi-Shot
     system:
@@ -195,25 +202,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you @Identifier[interaction:attack]{attack} with a @Wiki[Category:Ranged equipment]{ranged weapons},
-          you may @Identifier[interaction:attack]{attack} up to 2 additional @Identifier[core:targets]{targets} as well.
-          You must have enough @Identifier[property:ammunition]{ammunition} or @Identifier[property:thrown]{thrown}
-          weapons to make these additional @Identifier[interaction:attack]{attacks}. These all share the same
-          @Identifier[core:multiple-attacks]{attack penalty} although you roll for the
-          @Identifier[interaction:attack]{attacks} against each @Identifier[core:targets]{target} separately. Only the
-          original @Identifier[interaction:attack]{attack} incurs additional attack penalties.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Multi-Shot
-      skill: true
       slug: multi-shot
-      standard: true
       targets:
         - self
     type: ability
@@ -221,6 +220,9 @@ effects:
     _key: "!items.effects!zyoPZRVXn0zfnM3k.cRWBROmfwJDZK9gR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8bcdde0881ed580a
+    description: >-
+      <p>@UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{Bow classification armaments} you use have their
+      @Identifier[interaction:block]{BV} increased by 2.</p>
     img: systems/teriock/src/assets/thumbnails/ability/bow-blocking.webp
     name: Bow Blocking
     system:
@@ -246,20 +248,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{Bow classification armaments} you use have
-          their @Identifier[interaction:block]{BV} increased by 2.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Bow Blocking
-      skill: true
       slug: bow-blocking
-      standard: true
       targets:
         - self
     type: ability
@@ -267,6 +266,10 @@ effects:
     _key: "!items.effects!zyoPZRVXn0zfnM3k.hExpEk86n68mMbwM"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.L4Q1MaAAm7rtdqje
+    description: >-
+      <p>@Identifier[core:targets]{Target} is reloaded.</p><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} has the @Identifier[property:loading]{loading
+      property}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/free-reload.webp
     name: Free Reload
     system:
@@ -277,19 +280,17 @@ effects:
       executionTime:
         base: a0
       interaction: manifest
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is reloaded.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Free Reload
-      requirements: <p>@Identifier[core:targets]{Target} has the @Identifier[property:loading]{loading property}.</p>
-      skill: true
       slug: free-reload
-      standard: true
       targets:
         - armament
     type: ability

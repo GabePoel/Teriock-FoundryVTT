@@ -37,6 +37,7 @@ effects:
     _key: "!items.effects!1dfbd5470d47ed54.TBMgzCLozgGvmtQk"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -66,8 +67,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -115,6 +114,7 @@ effects:
     _key: "!items.effects!1dfbd5470d47ed54.jVLKPXfa2vQ7wQzI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -128,8 +128,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -235,6 +233,9 @@ effects:
     _key: "!items.effects!1dfbd5470d47ed54.ZJgCs4ZWpy7b4ei7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d95453884a713aab
+    description: >-
+      <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but are
+      @Identifier[condition:slowed]{slow} on land.</p>
     img: systems/teriock/src/assets/thumbnails/ability/water-native.webp
     name: Water Native
     system:
@@ -247,10 +248,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but are
-          @Identifier[condition:slowed]{slow} on land.</p>
       powerSources:
         - martial
       range:
@@ -266,6 +263,14 @@ effects:
     _key: "!items.effects!1dfbd5470d47ed54.SWcWjLx6WO7nLiwV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+    description: >-
+      <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into
+      water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
+      @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -291,25 +296,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Diving
-      skill: true
       slug: diving
-      standard: true
       targets:
         - self
     type: ability
@@ -317,6 +314,9 @@ effects:
     _key: "!items.effects!1dfbd5470d47ed54.y7YohPPgtLnsXlpN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -353,20 +353,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability

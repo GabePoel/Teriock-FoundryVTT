@@ -1,5 +1,12 @@
 _id: af98c06b062a4f8a
 _key: "!effects!af98c06b062a4f8a"
+description: >-
+  <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
+  @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature.</p><section
+  class="teriock-section" data-section="trigger"><p>A creature moves outside of your reach. This is also triggered when
+  a creature @Identifier[ability:reload]{reloads}, @Identifier[interaction:attack]{attacks} with, or
+  @Identifier[ability:interact]{interacts} to activate an @Identifier[property:involved]{involved}
+  @Pack[teriock.equipment]{armament}.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/opportunity-attack.webp
 name: Opportunity Attack
 system:
@@ -8,19 +15,16 @@ system:
       interactInExecution: true
       localQualifier: and(@type.ability, @interaction.attack, @time.a1, or(@delivery.weapon, @delivery.hand))
       type: useDocuments
-  basic: true
   delivery: self
   executionTime:
     base: r1
   interaction: manifest
   kind: intrinsic
   maneuver: reactive
-  overview:
-    base: >-
-      <p>You may make a @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon} or
-      @Identifier[delivery:hand]{hand} @Identifier[interaction:attack]{attack} against the triggering creature.</p>
   powerSources:
     - martial
+  provisions:
+    - basic
   range:
     unit: self
   reference:
@@ -29,9 +33,4 @@ system:
   slug: opportunity-attack
   targets:
     - self
-  trigger: >-
-    <p>A creature moves outside of your reach. This is also triggered when a creature
-    @Identifier[ability:reload]{reloads}, @Identifier[interaction:attack]{attacks} with, or
-    @Identifier[ability:interact]{interacts} to activate an @Identifier[property:involved]{involved}
-    @Pack[teriock.equipment]{armament}.</p>
 type: ability

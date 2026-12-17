@@ -5,6 +5,11 @@ effects:
     _key: "!items.effects!b178f6794385765b.jGxYIhywDBAO3cZ6"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7f9e17153212f5a6
+    description: >-
+      <p>You @Identifier[keyword:resistance]{resist} @Identifier[condition:unconscious]{unconsciousness} and
+      @Identifier[condition:down]{dropping} due to being at negative @Identifier[core:hit-points-and-mana-points]{HP}.
+      You still @Identifier[condition:dead]{die} when you reach half your maximum
+      @Identifier[core:hit-points-and-mana-points]{HP} below zero.</p>
     img: systems/teriock/src/assets/thumbnails/ability/adrenaline.webp
     name: Adrenaline
     system:
@@ -36,12 +41,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You @Identifier[keyword:resistance]{resist} @Identifier[condition:unconscious]{unconsciousness} and
-          @Identifier[condition:down]{dropping} due to being at negative
-          @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you reach
-          half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero.</p>
       powerSources:
         - martial
       range:
@@ -89,6 +88,12 @@ effects:
     _key: "!items.effects!b178f6794385765b.EOUeJPB2AUATCsJ6"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+      @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+      @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/devour.webp
     name: Devour
     system:
@@ -102,18 +107,24 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Devour
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
       slug: devour
     type: ability
   - _id: lONNSFAJgcEIrace
     _key: "!items.effects!b178f6794385765b.lONNSFAJgcEIrace"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.eae89799c230fd18
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical,
+      you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
+      @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+      @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+      @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
+      @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is
+      random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take
+      the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section" data-section="trigger"><p>You
+      are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/endure.webp
     name: Endure
     system:
@@ -135,37 +146,25 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
-          critical, you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
-          @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-          @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
-          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
-          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
-          take the @Identifier[core:damage]{damage} normally.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Endure
-      skill: true
       slug: endure
-      standard: true
       targets:
         - self
-      trigger: >-
-        <p>You are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
-        you.</p>
     type: ability
   - _id: yBa87eu3c8EreUT7
     _key: "!items.effects!b178f6794385765b.yBa87eu3c8EreUT7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4ef7b58f3074bf1c
+    description: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:fire]{fire damage}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/fire-damage-immunity.webp
     name: Fire Damage Immunity
     system:
@@ -185,8 +184,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:fire]{fire damage}.</p>
       powerSources:
         - magical
       range:
@@ -202,6 +199,9 @@ effects:
     _key: "!items.effects!b178f6794385765b.YNmXF8cEZpre0ehO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.bfdf39d793039447
+    description: >-
+      <p>You are @Identifier[keyword:adept]{adept} at @Identifier[source:magical]{magical}
+      @Identifier[element:flame]{flame abilities}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/flame-magic-adept.webp
     name: Flame Magic Adept
     system:
@@ -224,10 +224,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:adept]{adept} at @Identifier[source:magical]{magical}
-          @Identifier[element:flame]{flame abilities}.</p>
       powerSources:
         - magical
       range:
@@ -243,6 +239,9 @@ effects:
     _key: "!items.effects!b178f6794385765b.Ls8uO3avRrZDUxHK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flying.webp
     name: Flying
     system:
@@ -290,21 +289,19 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - magical
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Flying
-      skill: true
       slug: flying
-      standard: true
       targets:
         - self
     type: ability
@@ -312,6 +309,10 @@ effects:
     _key: "!items.effects!b178f6794385765b.Q5ybnfCZgf3Sybyz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+    description: >-
+      <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+      @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+      consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
     name: Giant Strength
     system:
@@ -333,23 +334,19 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Giant Strength
-      skill: true
       slug: giant-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -361,6 +358,11 @@ effects:
     _key: "!items.effects!b178f6794385765b.HKKHVIKnzPiSyb9N"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e138089ee679e115
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles at
+      @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the ground
+      and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30 feet per 5
+      seconds).</p>
     img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
     name: Gliding
     system:
@@ -390,12 +392,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles
-          at @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the
-          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30
-          feet per 5 seconds).</p>
       powerSources:
         - magical
       range:
@@ -411,6 +407,9 @@ effects:
     _key: "!items.effects!b178f6794385765b.kpSC4VdL2FFzrBBG"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -423,20 +422,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -448,6 +444,12 @@ effects:
     _key: "!items.effects!b178f6794385765b.Cx2iDX3R232R3sRV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.TjGzX2qZGteBzniJ
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d6[magic fire]]]{1d6 fire
+      magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/inferno-aura.webp
     name: Inferno Aura
     system:
@@ -466,8 +468,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           adept: 1
       delivery: aura
@@ -475,29 +476,23 @@ effects:
         - damaging
       elements:
         - flame
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage}.</p>
       interaction: feat
-      invoked: true
       powerSources:
         - magical
       preservedPaths:
         - system.costs.tweaks.adept
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Inferno Aura
-      results:
-        fail: >-
-          <p>Deal [[/damage 1d6[magic fire]]]{1d6 fire magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: inferno-aura
-      spell: true
-      standard: true
     type: ability
   - _id: U16F8AIaJzDDLMGY
     _key: "!items.effects!b178f6794385765b.U16F8AIaJzDDLMGY"
@@ -535,6 +530,9 @@ effects:
     _key: "!items.effects!b178f6794385765b.w7fVhERRieNZe5Ni"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7f3cd0fbae1f710f
+    description: >-
+      <p>You are @Identifier[keyword:inept]{inept} at @Identifier[source:magical]{magical}
+      @Identifier[element:nature]{nature abilities}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/nature-magic-inept.webp
     name: Nature Magic Inept
     system:
@@ -554,10 +552,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:inept]{inept} at @Identifier[source:magical]{magical}
-          @Identifier[element:nature]{nature abilities}.</p>
       powerSources:
         - martial
       range:
@@ -671,16 +665,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
-          that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
-          @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due to
-          @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to
-          life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
-          @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
-          @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-          successfully [[lookup @this.doc.name style=lower]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
       powerSources:
         - primal
       range:
@@ -696,6 +680,12 @@ effects:
     _key: "!items.effects!b178f6794385765b.MUiDxrsPNemR8daN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.896d98c58238c8d7
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{body hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply.</p><section
+      class="teriock-section" data-section="trigger"><p>You would take
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="requirements"><p>You
+      are not @Identifier[damage:hack]{body hacked}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/withstand.webp
     name: Withstand
     system:
@@ -716,29 +706,28 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{body hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Withstand
-      requirements: <p>You are not @Identifier[damage:hack]{body hacked}.</p>
-      skill: true
       slug: withstand
-      standard: true
       targets:
         - self
-      trigger: <p>You would take @Identifier[core:damage]{damage}.</p>
     type: ability
   - _id: JNjzJm3SyDo9Pxys
     _key: "!items.effects!b178f6794385765b.JNjzJm3SyDo9Pxys"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -752,21 +741,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -778,6 +763,10 @@ effects:
     _key: "!items.effects!b178f6794385765b.CHp3jHu2WKLxbeS4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -791,21 +780,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -817,6 +802,7 @@ effects:
     _key: "!items.effects!b178f6794385765b.jZVcdkptFekQlSie"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -830,20 +816,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -851,6 +834,7 @@ effects:
     _key: "!items.effects!b178f6794385765b.mtymuZFMyMsVqz4r"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -864,20 +848,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -885,6 +866,9 @@ effects:
     _key: "!items.effects!b178f6794385765b.vBz7XoBJlmSODBJ9"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -898,20 +882,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -923,6 +904,14 @@ effects:
     _key: "!items.effects!b178f6794385765b.HYOL5MnjdNszPhaF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+    description: >-
+      <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+      triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+      have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+      @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+      @Identifier[core:damage]{damage} again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
     name: Mêlée Damage Boost
     showIcon: 0
@@ -936,38 +925,29 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-          triggering @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Mêlée Damage Boost
-      skill: true
       slug: melee-damage-boost
-      standard: true
-      trigger: >-
-        <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
 folder: 69c46aee850a3137
 img: systems/teriock/src/assets/thumbnails/creature/mozomatli.webp
 name: Mozomatli
 system:
-  appearance: >-
-    <p>Enormous @Identifier[creature:ape]{gorillas} with crusty stone backs and volcanic jets bursting from their
-    skin.</p>
   br: 28
+  description: >-
+    <section class="teriock-section" data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 2
+    @Identifier[class:flame-mage]{Flame Mage}. Innately @Pack[teriock.classes]{rank} 2
+    @Identifier[class:nature-mage]{Nature Mage}.</p></section><section class="teriock-section"
+    data-section="appearance"><p>Enormous @Identifier[creature:ape]{gorillas} with crusty stone backs and volcanic jets
+    bursting from their skin.</p></section>
   families:
     - primate
-  innateRanks: >-
-    <p>Innately @Pack[teriock.classes]{rank} 2 @Identifier[class:flame-mage]{Flame Mage}. Innately
-    @Pack[teriock.classes]{rank} 2 @Identifier[class:nature-mage]{Nature Mage}.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/mozomatli.webp
     ring: true

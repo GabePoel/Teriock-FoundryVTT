@@ -5,6 +5,25 @@ effects:
     _key: "!items.effects!76900d7e3ab7c821.dJM53bvDeVxfIV49"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5e1e504688ac1250
+    description: >-
+      <p>If @Identifier[core:targets]{target} is @Identifier[condition:dead]{dead}, they are brought back to life with 1
+      @Identifier[core:hit-points-and-mana-points]{HP}. If @Identifier[core:targets]{target} is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
+      @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not count
+      as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with
+      it.</p><section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or has @Identifier[condition:dead]{died}
+      within the last 24 hours.</p></section><section class="teriock-section" data-section="proficient"><p>If
+      @Identifier[core:targets]{target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
+      @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P}
+      times.</p></section><section class="teriock-section" data-section="fluent"><p>If @Identifier[core:targets]{target}
+      is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
+      for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F} times.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been @Identifier[condition:dead]{dead} for
+      an additional 24 hours. If @Identifier[core:targets]{target} is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed} an
+      additional time.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/resurrect.webp
     name: Resurrect
     system:
@@ -29,47 +48,22 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
-        @Identifier[condition:dead]{dead} for an additional 24 hours. If @Identifier[core:targets]{target} is
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
-        an additional time.</p>
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>If @Identifier[core:targets]{target} is @Identifier[condition:dead]{dead}, they are brought back to life
-          with 1 @Identifier[core:hit-points-and-mana-points]{HP}. If @Identifier[core:targets]{target} is
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not
-          count as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal}
-          with it.</p>
-        fluent: >-
-          <p>If @Identifier[core:targets]{target} is
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F}
-          times.</p>
-        proficient: >-
-          <p>If @Identifier[core:targets]{target} is
-          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P}
-          times.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - ritual
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Resurrect
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or
-        has @Identifier[condition:dead]{died} within the last 24 hours.</p>
-      ritual: true
       slug: resurrect
-      spell: true
-      standard: true
     type: ability
   - _id: sharkTamer000000
     _key: "!items.effects!76900d7e3ab7c821.sharkTamer000000"
@@ -88,21 +82,26 @@ effects:
     _key: "!items.effects!76900d7e3ab7c821.XjojStGt56g9QFCj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e03c8211ae426819
+    description: >-
+      <p>If you have the body of the @Identifier[core:targets]{target} in your possession, you can put the spirit back
+      into its body such that it is no longer @Identifier[condition:wisping]{wisping}. The body maintains all damage it
+      had when it died.</p><section class="teriock-section" data-section="costHp"><p>[[lookup @this.doc.name]] costs 0
+      @Identifier[core:hit-points-and-mana-points]{HP} if the body is in your possession. Otherwise, it costs 3
+      @Identifier[core:hit-points-and-mana-points]{HP} per @Identifier[core:size]{size} of the
+      body.</p></section><section class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] costs 0
+      @Identifier[core:hit-points-and-mana-points]{MP} if the body is in your possession. Otherwise, it costs 2
+      @Identifier[core:hit-points-and-mana-points]{MP} per @Identifier[core:size]{size} of the
+      body.</p></section><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} must be
+      @Identifier[condition:wisping]{wisping}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>If the body is thoroughly damaged (such as if it's
+      @Identifier[condition:ruined]{ruined}) or missing entirely, you can expend some of your own life force to recreate
+      the body from the spirit for additional @Identifier[core:hit-points-and-mana-points]{MP} and
+      @Identifier[core:hit-points-and-mana-points]{HP}. The creature is still dead, but the body is now
+      intact.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/summon-the-dead.webp
     name: Summon the Dead
     system:
-      costs:
-        primary:
-          hp:
-            description: >-
-              <p>[[lookup @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{HP} if the body is in
-              your possession. Otherwise, it costs 3 @Identifier[core:hit-points-and-mana-points]{HP} per
-              @Identifier[core:size]{size} of the body.</p>
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the body is in
-              your possession. Otherwise, it costs 2 @Identifier[core:hit-points-and-mana-points]{MP} per
-              @Identifier[core:size]{size} of the body.</p>
       delivery: sight
       effectTypes:
         - summoning
@@ -115,42 +114,34 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>If you have the body of the @Identifier[core:targets]{target} in your possession, you can put the spirit
-          back into its body such that it is no longer @Identifier[condition:wisping]{wisping}. The body maintains all
-          damage it had when it died.</p>
-        proficient: >-
-          <p>If the body is thoroughly damaged (such as if it's @Identifier[condition:ruined]{ruined}) or missing
-          entirely, you can expend some of your own life force to recreate the body from the spirit for additional
-          @Identifier[core:hit-points-and-mana-points]{MP} and @Identifier[core:hit-points-and-mana-points]{HP}. The
-          creature is still dead, but the body is now intact.</p>
       powerSources:
         - magical
         - primal
         - spiritual
+      provisions:
+        - ritual
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Summon the Dead
-      requirements: <p>@Identifier[core:targets]{Target} must be @Identifier[condition:wisping]{wisping}.</p>
-      ritual: true
       slug: summon-the-dead
-      spell: true
-      standard: true
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Shark Familiar
 system:
   creatureType: shark
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

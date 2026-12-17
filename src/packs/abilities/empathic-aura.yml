@@ -1,5 +1,19 @@
 _id: c9897680878187fb
 _key: "!effects!c9897680878187fb"
+description: >-
+  <p>As you execute [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on what
+  you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if you choose
+  "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose "healing".</p><p>If you do not take
+  any damage before the start of your next @Identifier[core:turns]{turn}, you regain the
+  @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This counts as a
+  @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing effect}. This is the
+  only part of [[lookup @this.doc.name]] that counts as a @Identifier[effect:regeneration]{regeneration
+  effect}.</p><section class="teriock-section" data-section="fail"><p>Deal [[/damage 1d6[magic]]]{1d6 magic}
+  @Identifier[core:damage]{damage} to @Identifier[core:targets]{target} or @Identifier[core:healing]{heal} them
+  (depending on what you chose).</p></section><section class="teriock-section" data-section="heightened"><p>For each
+  additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d6[magic]]]{1d6
+  magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again (depending on what you
+  chose).</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/empathic-aura.webp
 name: Empathic Aura
 system:
@@ -35,10 +49,8 @@ system:
       type: target
   costs:
     primary:
-      hp:
-        formula: 1d4
-      mp:
-        formula: "1"
+      hp: 1d4
+      mp: "1"
   delivery: aura
   effectTypes:
     - damaging
@@ -47,35 +59,18 @@ system:
   elements:
     - nature
   featSaveAttribute: unp
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-    1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again (depending on
-    what you chose).</p>
   interaction: feat
-  overview:
-    base: >-
-      <p>As you execute [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on
-      what you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if you
-      choose "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose "healing".</p><p>If you do
-      not take any damage before the start of your next @Identifier[core:turns]{turn}, you regain the
-      @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This counts as a
-      @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing effect}. This is
-      the only part of [[lookup @this.doc.name]] that counts as a @Identifier[effect:regeneration]{regeneration
-      effect}.</p>
   powerSources:
     - divine
+  provisions:
+    - heightenable
+    - skill
+    - standard
   range:
     raw: "10"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Empathic Aura
-  results:
-    fail: >-
-      <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to @Identifier[core:targets]{target} or
-      @Identifier[core:healing]{heal} them (depending on what you chose).</p>
-  skill: true
   slug: empathic-aura
-  standard: true
 type: ability

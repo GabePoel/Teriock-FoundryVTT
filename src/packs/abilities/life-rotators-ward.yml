@@ -2,6 +2,14 @@ _id: d94TIPhvfIM9h3MF
 _key: "!effects!d94TIPhvfIM9h3MF"
 _stats:
   compendiumSource: Compendium.teriock.abilities.ActiveEffect.88c798022d5a9113
+description: >-
+  <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+  @Pack[teriock.equipment]{armament}'s next @Identifier[interaction:attack]{attack} is
+  @Identifier[keyword:warded]{warded}. You may instead choose to @Identifier[core:targets]{target} a creature's hand. If
+  you do, the creature's next @Identifier[delivery:hand]{hand} or @Identifier[delivery:missile]{missile spell} is
+  @Identifier[keyword:warded]{warded} as well.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>An @Identifier[interaction:attack]{attack} or @Identifier[keyword:spell]{spell} is made
+  @Identifier[keyword:warded]{warded} by [[lookup @this.doc.name]].</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/ward.webp
 name: Ward
 system:
@@ -42,17 +50,12 @@ system:
     unit: minute
   elements:
     - life
-  endCondition: >-
-    <p>An @Identifier[interaction:attack]{attack} or @Identifier[keyword:spell]{spell} is made
-    @Identifier[keyword:warded]{warded} by [[lookup @this.doc.name]].</p>
   expirations:
     - _id: wlQFNbMQfPC7oxJ9
       triggerQualifier: and(@exec.interaction.attack, @this.armament)
       triggers:
         - executeAbility
       type: trigger
-  heightenable: true
-  invoked: true
   kind: special
   powerSources:
     - magical
@@ -65,17 +68,7 @@ system:
   reference:
     license: teriock-tabletop
     wiki: Ability:Ward
-  results:
-    hit: >-
-      <p>@Identifier[core:targets]{Target} @Pack[teriock.equipment]{armament}'s next
-      @Identifier[interaction:attack]{attack} is @Identifier[keyword:warded]{warded}. You may instead choose to
-      @Identifier[core:targets]{target} a creature's hand. If you do, the creature's next
-      @Identifier[delivery:hand]{hand} or @Identifier[delivery:missile]{missile spell} is
-      @Identifier[keyword:warded]{warded} as well.</p>
-  rotator: true
   slug: ward
-  spell: true
-  standard: true
   targets:
     - armament
 type: ability

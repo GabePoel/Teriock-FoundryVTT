@@ -1,5 +1,20 @@
 _id: 313897040d80e84d
 _key: "!effects!313897040d80e84d"
+description: >-
+  <p>The @Identifier[core:targets]{target} of [[lookup @this.doc.name]] can be anything that you suspect might be an
+  @Identifier[keyword:illusionary]{illusion}. Instead of the @Identifier[core:targets]{target} making the
+  @Identifier[interaction:feat]{feat save}, you do. The @Identifier[core:difficulty-class]{DC} of the [[lookup
+  @this.doc.name]] is determined by the type of @Identifier[keyword:illusionary]{illusion} are you
+  @Identifier[core:targets]{targeting}. If you @Identifier[keyword:resistance]{resist} or are
+  @Identifier[keyword:immunity]{immune} to @Identifier[effect:mental]{mental effects}, then you are
+  @Identifier[core:fluency-bonus]{fluent} in [[lookup @this.doc.name]].</p><section class="teriock-section"
+  data-section="requirements"><p>You are able to see or otherwise directly sense the
+  @Identifier[core:targets]{target}.</p></section><section class="teriock-section" data-section="save"><p>You alleviate
+  the effects of some @Identifier[keyword:illusionary]{illusion}, depending on its strength.</p></section><section
+  class="teriock-section" data-section="fluent"><p>You are @Identifier[keyword:adept]{adept} at [[lookup
+  @this.doc.name]].</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:difficulty-class]{DC} of the [[lookup
+  @this.doc.name]] decreases by 2.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/disbelieve.webp
 name: Disbelieve
 system:
@@ -22,7 +37,6 @@ system:
     - _id: FMc6LWSrSgneDzxR
       rollFormula: "@choice.illusion - 2 * @h"
       type: override
-  basic: true
   delivery: sight
   duration:
     raw: "24"
@@ -30,33 +44,19 @@ system:
   effectTypes:
     - sensory
   featSaveAttribute: int
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:difficulty-class]{DC} of the [[lookup @this.doc.name]] decreases by 2.</p>
   interaction: feat
   kind: intrinsic
-  overview:
-    base: >-
-      <p>The @Identifier[core:targets]{target} of [[lookup @this.doc.name]] can be anything that you suspect might be an
-      @Identifier[keyword:illusionary]{illusion}. Instead of the @Identifier[core:targets]{target} making the
-      @Identifier[interaction:feat]{feat save}, you do. The @Identifier[core:difficulty-class]{DC} of the [[lookup
-      @this.doc.name]] is determined by the type of @Identifier[keyword:illusionary]{illusion} are you
-      @Identifier[core:targets]{targeting}. If you @Identifier[keyword:resistance]{resist} or are
-      @Identifier[keyword:immunity]{immune} to @Identifier[effect:mental]{mental effects}, then you are
-      @Identifier[core:fluency-bonus]{fluent} in [[lookup @this.doc.name]].</p>
-    fluent: <p>You are @Identifier[keyword:adept]{adept} at [[lookup @this.doc.name]].</p>
   powerSources:
     - unknown
+  provisions:
+    - basic
+    - heightenable
   range:
     raw: "30"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Disbelieve
-  requirements: <p>You are able to see or otherwise directly sense the @Identifier[core:targets]{target}.</p>
-  results:
-    save: <p>You alleviate the effects of some @Identifier[keyword:illusionary]{illusion}, depending on its strength.</p>
   slug: disbelieve
   targets:
     - other

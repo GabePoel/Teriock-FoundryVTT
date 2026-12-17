@@ -7,6 +7,14 @@ effects:
     _key: "!items.effects!0ApuhDrS0EnQ7cBs.ygSqYQJfPOv9a0Fr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2979c948c07b8151
+    description: >-
+      <p>While @Identifier[condition:defying-death]{defying death}, your @Identifier[delivery:weapon]{weapon}
+      @Identifier[interaction:attack]{attacks} are @Identifier[keyword:boosted]{boosted} and
+      @Identifier[keyword:unblockable]{UB}. When you stop @Identifier[condition:defying-death]{defying death}, you
+      @Identifier[condition:dead]{die} and your body is @Identifier[condition:ruined]{ruined}.</p><section
+      class="teriock-section" data-section="trigger"><p>You start @Identifier[condition:defying-death]{defying
+      death}.</p></section><section class="teriock-section" data-section="endCondition"><p>You are no longer
+      @Identifier[condition:defying-death]{defying death}.</p></section>
     flags:
       teriock:
         category: combat
@@ -44,7 +52,6 @@ effects:
       delivery: self
       duration:
         unit: passive
-      endCondition: <p>You are no longer @Identifier[condition:defying-death]{defying death}.</p>
       executionTime:
         base: r0
       expirations:
@@ -55,30 +62,35 @@ effects:
           type: status
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>While @Identifier[condition:defying-death]{defying death}, your @Identifier[delivery:weapon]{weapon}
-          @Identifier[interaction:attack]{attacks} are @Identifier[keyword:boosted]{boosted} and
-          @Identifier[keyword:unblockable]{UB}. When you stop @Identifier[condition:defying-death]{defying death}, you
-          @Identifier[condition:dead]{die} and your body is @Identifier[condition:ruined]{ruined}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Final Fury
-      skill: true
       slug: final-fury
-      standard: true
       targets:
         - self
-      trigger: <p>You start @Identifier[condition:defying-death]{defying death}.</p>
     type: ability
   - _id: yZ3N79vChFytd8iT
     _key: "!items.effects!0ApuhDrS0EnQ7cBs.yZ3N79vChFytd8iT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07806fe5345b9727
+    description: >-
+      <p>The next time you would pull from the @Identifier[core:death-bag]{death bag}, you will pull twice with a total
+      number of stones between the two pulls equal to the amount you would have pulled had you not used [[lookup
+      @this.doc.name]]. You declare how many stones are in each group prior to pulling and then do both pulls from the
+      @Identifier[core:death-bag]{death bag}. The pulls are independent and you take the effects of both pulls. Add one
+      black stone to the @Identifier[core:death-bag]{death bag} prior to making each pull. You may not use [[lookup
+      @this.doc.name]] if you would pull less than 3 stones from the @Identifier[core:death-bag]{death bag}.</p><section
+      class="teriock-section" data-section="proficient"><p>You do not need to add an additional black stone to each
+      pull.</p></section><section class="teriock-section" data-section="fluent"><p>You know all the details of any
+      @Identifier[core:permanent-death]{divine intervention} you are offered if you
+      @Identifier[core:permanent-death]{permanently die} from these pulls.</p></section>
     flags:
       teriock:
         category: support
@@ -98,32 +110,20 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>The next time you would pull from the @Identifier[core:death-bag]{death bag}, you will pull twice with a
-          total number of stones between the two pulls equal to the amount you would have pulled had you not used
-          [[lookup @this.doc.name]]. You declare how many stones are in each group prior to pulling and then do both
-          pulls from the @Identifier[core:death-bag]{death bag}. The pulls are independent and you take the effects of
-          both pulls. Add one black stone to the @Identifier[core:death-bag]{death bag} prior to making each pull. You
-          may not use [[lookup @this.doc.name]] if you would pull less than 3 stones from the
-          @Identifier[core:death-bag]{death bag}.</p>
-        fluent: >-
-          <p>You know all the details of any @Identifier[core:permanent-death]{divine intervention} you are offered if
-          you @Identifier[core:permanent-death]{permanently die} from these pulls.</p>
-        proficient: <p>You do not need to add an additional black stone to each pull.</p>
       powerSources:
         - spiritual
+      provisions:
+        - ritual
+        - skill
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Hara-Kiri
-      ritual: true
-      skill: true
       slug: hara-kiri
-      standard: true
-      sustained: true
     type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-duelist.webp
@@ -132,8 +132,9 @@ system:
   _sup: 71f0c5b445734477
   archetype: warrior
   class: duelist
-  description: <p>@Embed[class:duelist description inline]</p>
-  flaws: <p>Duelists cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p>
+  description: >-
+    <p>@Embed[class:duelist description inline]</p><section class="teriock-section" data-section="flaws"><p>Duelists
+    cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 4
   preservedPaths:

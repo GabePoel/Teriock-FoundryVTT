@@ -5,6 +5,7 @@ effects:
     _key: "!items.effects!fe6cfc379b2f057b.brfdXjWPAQSrXQ9v"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -34,8 +35,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -51,6 +50,16 @@ effects:
     _key: "!items.effects!fe6cfc379b2f057b.PALUH4VHW0Bkjj0f"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3cdda1c6a497d527
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>Another creature within @Identifier[core:range]{range}
+      uses a non-@Identifier[power:basic-abilities]{basic} @Identifier[maneuver:active]{active} or
+      @Identifier[maneuver:reactive]{reactive ability} that isn't a @Identifier[keyword:spell]{spell} against a
+      different creature or some @Pack[teriock.equipment]{equipment} that different creature
+      @Identifier[keyword:bearing]{bares}.</p></section><section class="teriock-section"
+      data-section="fail"><p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of the
+      @Pack[teriock.abilities]{ability} they were using.</p></section><section class="teriock-section"
+      data-section="proficient"><p>This may be triggered by @Identifier[power:basic-abilities]{basic abilities} as
+      well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/disruption-aura.webp
     name: Disruption Aura
     system:
@@ -67,35 +76,24 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       duration:
         raw: "1"
         unit: hour
       interaction: feat
-      overview:
-        proficient: <p>This may be triggered by @Identifier[power:basic-abilities]{basic abilities} as well.</p>
       powerSources:
         - divine
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Disruption Aura
-      results:
-        fail: >-
-          <p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of the
-          @Pack[teriock.abilities]{ability} they were using.</p>
-      skill: true
       slug: disruption-aura
-      standard: true
-      trigger: >-
-        <p>Another creature within @Identifier[core:range]{range} uses a non-@Identifier[power:basic-abilities]{basic}
-        @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
-        @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment} that
-        different creature @Identifier[keyword:bearing]{bares}.</p>
     type: ability
   - _id: hClIcslXMdVAbboT
     _key: "!items.effects!fe6cfc379b2f057b.hClIcslXMdVAbboT"
@@ -255,6 +253,9 @@ effects:
     _key: "!items.effects!fe6cfc379b2f057b.5FmSAeY6Y8gWOWG5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d95453884a713aab
+    description: >-
+      <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but are
+      @Identifier[condition:slowed]{slow} on land.</p>
     img: systems/teriock/src/assets/thumbnails/ability/water-native.webp
     name: Water Native
     system:
@@ -267,10 +268,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but are
-          @Identifier[condition:slowed]{slow} on land.</p>
       powerSources:
         - martial
       range:
@@ -286,6 +283,14 @@ effects:
     _key: "!items.effects!fe6cfc379b2f057b.2jc8BMPeJEScHRiz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+    description: >-
+      <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into
+      water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
+      @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -311,25 +316,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Diving
-      skill: true
       slug: diving
-      standard: true
       targets:
         - self
     type: ability
@@ -337,6 +334,9 @@ effects:
     _key: "!items.effects!fe6cfc379b2f057b.XnCDmEb5ihwL7Awe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -373,20 +373,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -394,11 +391,11 @@ folder: 9742924ba797ce77
 img: systems/teriock/src/assets/thumbnails/creature/sea-goblin.webp
 name: Sea Goblin
 system:
-  appearance: <p>Green skinned, with a slight build, wide eyes, and sharp features.</p>
   br: 2
   description: >-
     <p>@UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{Goblins} have only a loose grasp on reality and are
-    easily fooled. In combat, they prefer to attack in large numbers.</p>
+    easily fooled. In combat, they prefer to attack in large numbers.</p><section class="teriock-section"
+    data-section="appearance"><p>Green skinned, with a slight build, wide eyes, and sharp features.</p></section>
   families:
     - goblin
   lifespan:

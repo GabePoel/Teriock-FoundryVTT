@@ -37,6 +37,10 @@ effects:
     _key: "!items.effects!e156fef9403c5e63.8Z6XhQi3zA75oh8D"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.afb836aee9c366cf
+    description: >-
+      <p>You gain @Identifier[ability:desert-resilience]{Desert Resilience}. You also move through
+      @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:desert]{desert terrain} at
+      @Identifier[core:movement-speed]{normal speed}.</p>
     img: icons/environment/wilderness/terrain-rocks-brown.webp
     name: Desert Native
     system:
@@ -49,11 +53,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:desert-resilience]{Desert Resilience}. You also move through
-          @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:desert]{desert terrain} at
-          @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -69,6 +68,7 @@ effects:
     _key: "!items.effects!e156fef9403c5e63.VGtnoqAGg0s0LPmo"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4ef7b58f3074bf1c
+    description: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:fire]{fire damage}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/fire-damage-immunity.webp
     name: Fire Damage Immunity
     system:
@@ -88,8 +88,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:fire]{fire damage}.</p>
       powerSources:
         - magical
       range:
@@ -105,6 +103,7 @@ effects:
     _key: "!items.effects!e156fef9403c5e63.vHupEBGnZb7Pvk9m"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a47673c035f0ea5
+    description: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:lightning]{lightning effects}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/lightning-immunity.webp
     name: Lightning Immunity
     system:
@@ -122,8 +121,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:lightning]{lightning effects}.</p>
       powerSources:
         - primal
       range:
@@ -233,6 +230,13 @@ effects:
     _key: "!items.effects!e156fef9403c5e63.c9QDHtBaPKhfL1xA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c86ef5877a48d710
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror}
+      @Identifier[core:damage]{damage} to target.</p></section><section class="teriock-section"
+      data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+      terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/terror-ball.webp
     name: Terror Ball
     system:
@@ -248,26 +252,21 @@ effects:
         - damaging
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Terror Ball
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: <p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror} @Identifier[core:damage]{damage} to target.</p>
       slug: terror-ball
-      spell: true
-      standard: true
     type: ability
   - _id: Fp4UHjeSN5LGOvIJ
     _key: "!items.effects!e156fef9403c5e63.Fp4UHjeSN5LGOvIJ"
@@ -305,6 +304,9 @@ effects:
     _key: "!items.effects!e156fef9403c5e63.1OXt99meWhIP7OP1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b988f8f996a9d6d1
+    description: >-
+      <p>You @Identifier[keyword:deboosted]{deboost} @Identifier[core:damage]{damage} caused by
+      @Identifier[terrain:desert]{desert} weather.</p>
     img: systems/teriock/src/assets/thumbnails/ability/desert-resilience.webp
     name: Desert Resilience
     system:
@@ -318,10 +320,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You @Identifier[keyword:deboosted]{deboost} @Identifier[core:damage]{damage} caused by
-          @Identifier[terrain:desert]{desert} weather.</p>
       powerSources:
         - martial
       range:
@@ -337,12 +335,12 @@ folder: 8185a98b7551093c
 img: systems/teriock/src/assets/thumbnails/creature/terrobuton-succulent.webp
 name: Terrobuton Succulent
 system:
-  appearance: <p>Large hybrid cactus-@Identifier[creature:toad]{toads}. Terrobuton succulents are red with black spots.</p>
   br: 4
   description: >-
     <p>Immature @Identifier[creature:deathcap-succulent]{deathcap succulents}. They are very dangerous but have many
     uses when properly harvested by herbalists. Terrobuton toadstools cannot yet hop and are rooted to old logs and
-    decaying matter.</p>
+    decaying matter.</p><section class="teriock-section" data-section="appearance"><p>Large hybrid
+    cactus-@Identifier[creature:toad]{toads}. Terrobuton succulents are red with black spots.</p></section>
   families:
     - amphibian
   morph:

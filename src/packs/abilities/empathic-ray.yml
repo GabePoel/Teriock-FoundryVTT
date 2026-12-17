@@ -1,5 +1,22 @@
 _id: 559bdf5a1380888c
 _key: "!effects!559bdf5a1380888c"
+description: >-
+  <p>As you cast [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on what you
+  choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if you choose
+  "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose "healing".</p><p>If you do not take
+  any damage before the start of your next @Identifier[core:turns]{turn}, you regain the
+  @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This counts as a
+  @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing effect}. This is the
+  only part of [[lookup @this.doc.name]] that counts as a @Identifier[effect:regeneration]{regeneration
+  effect}.</p><section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic]]]{1d6 magic}
+  @Identifier[core:damage]{damage} to @Identifier[core:targets]{target} or @Identifier[core:healing]{heal} them
+  (depending on what you chose).</p></section><section class="teriock-section" data-section="critHit"><p>Double the
+  @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}. Or, if you chose "healing",
+  double the number of times that @Identifier[core:targets]{target}
+  @Identifier[core:healing]{heals}.</p></section><section class="teriock-section" data-section="heightened"><p>For each
+  additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d6[magic]]]{1d6
+  magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again (depending on what you
+  chose).</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/empathic-ray.webp
 name: Empathic Ray
 system:
@@ -32,8 +49,7 @@ system:
       type: roll
   costs:
     primary:
-      hp:
-        formula: 1d4
+      hp: 1d4
   delivery: missile
   effectTypes:
     - damaging
@@ -41,40 +57,19 @@ system:
     - regeneration
   elements:
     - nature
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-    1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again (depending on
-    what you chose).</p>
-  overview:
-    base: >-
-      <p>As you cast [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on what
-      you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if you choose
-      "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose "healing".</p><p>If you do not
-      take any damage before the start of your next @Identifier[core:turns]{turn}, you regain the
-      @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This counts as a
-      @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing effect}. This is
-      the only part of [[lookup @this.doc.name]] that counts as a @Identifier[effect:regeneration]{regeneration
-      effect}.</p>
   piercing:
     raw: 1
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - spell
+    - standard
   range:
     raw: "60"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Empathic Ray
-  results:
-    critHit: >-
-      <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}. Or, if you
-      chose "healing", double the number of times that @Identifier[core:targets]{target}
-      @Identifier[core:healing]{heals}.</p>
-    hit: >-
-      <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to @Identifier[core:targets]{target} or
-      @Identifier[core:healing]{heal} them (depending on what you chose).</p>
   slug: empathic-ray
-  spell: true
-  standard: true
 type: ability

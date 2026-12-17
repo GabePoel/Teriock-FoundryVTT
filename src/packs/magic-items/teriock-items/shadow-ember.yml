@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!13c047601064b99e.FiSNgjACXxhy51cC"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.63b8c75f371412f7
+    description: >-
+      <p>Anything held by the @Identifier[core:targets]{targeted} arm is knocked out of its grasp. This triggers
+      @Identifier[ability:catch-item]{Catch Item}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/disarm.webp
     name: Disarm
     system:
@@ -23,18 +26,15 @@ effects:
           localIdentifiers:
             - ability:catch-item
           type: useDocuments
-      overview:
-        base: >-
-          <p>Anything held by the @Identifier[core:targets]{targeted} arm is knocked out of its grasp. This triggers
-          @Identifier[ability:catch-item]{Catch Item}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Disarm
-      skill: true
       slug: disarm
-      standard: true
       targets:
         - arm
     type: ability
@@ -42,6 +42,19 @@ effects:
     _key: "!items.effects!13c047601064b99e.DI3hrm9tJWEGUHcj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.47728b72f6c25e3b
+    description: >-
+      <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
+      @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and begin
+      @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then they are
+      considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to have "lost"
+      it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
+      @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
+      style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are not @Identifier[condition:dueling]{dueling} and can
+      only use this on an opponent.</p></section><section class="teriock-section" data-section="proficient"><p>You may
+      also @Identifier[ability:move]{Move} or make a @Identifier[maneuver:active]{single action} @Wiki[Category:Duelist
+      class abilities]{Duelist ability} as a @Identifier[maneuver:reactive]{free reaction} to the
+      @Identifier[core:targets]{target's} decision and subsequent movement.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/duel.webp
     name: Duel
     system:
@@ -64,34 +77,22 @@ effects:
       effectTypes:
         - duel-modifying
       interaction: manifest
-      overview:
-        base: >-
-          <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
-          @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and
-          begin @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then
-          they are considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to
-          have "lost" it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
-          @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
-          style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p>
-        proficient: >-
-          <p>You may also @Identifier[ability:move]{Move} or make a @Identifier[maneuver:active]{single action}
-          @Wiki[Category:Duelist class abilities]{Duelist ability} as a @Identifier[maneuver:reactive]{free reaction} to
-          the @Identifier[core:targets]{target's} decision and subsequent movement.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Duel
-      requirements: <p>You are not @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p>
-      skill: true
       slug: duel
-      standard: true
     type: ability
   - _id: bFl9WiVPizkOyDa6
     _key: "!items.effects!13c047601064b99e.bFl9WiVPizkOyDa6"
+    description: <p>You are incapable of casting @Wiki[Category:Life element spells]{life spells}.</p>
     img: icons/magic/control/voodoo-doll-pain-damage-tan.webp
     name: Incapable of Life Spells
     system:
@@ -103,8 +104,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You are incapable of casting @Wiki[Category:Life element spells]{life spells}.</p>
       powerSources:
         - magical
       range:
@@ -156,6 +155,14 @@ effects:
     _key: "!items.effects!13c047601064b99e.ZpS051RhVoapWJDU"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -174,8 +181,7 @@ effects:
           type: roll
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       effectTypes:
         - damaging
         - killing
@@ -184,26 +190,17 @@ effects:
       interaction: manifest
       limitation: <p>With @Identifier[equipment:dagger]{daggers} only.</p>
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
   - _id: A7JvIXUEmGC4U67D
     _key: "!items.effects!13c047601064b99e.A7JvIXUEmGC4U67D"
@@ -230,6 +227,16 @@ effects:
     _key: "!items.effects!13c047601064b99e.O0mxfYVztMnFVFOX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c7c6d2ea32608e7b
+    description: >-
+      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
+      @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
+      @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
+      @Wiki[Category:Armaments by classification]{classification}, you may trigger a @Identifier[maneuver:active]{single
+      action} non-attack @Identifier[power:basic-abilities]{basic ability} as a @Identifier[maneuver:reactive]{free
+      reaction} as well.</p><section class="teriock-section" data-section="proficient"><p>You may also trigger
+      @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class abilities]{Assassin
+      abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/weapons-mastery.webp
     name: Weapons Mastery
     system:
@@ -296,30 +303,19 @@ effects:
       interaction: manifest
       limitation: <p>With @Identifier[equipment:saber]{sabers} only.</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
-          @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
-          @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
-          @Wiki[Category:Armaments by classification]{classification}, you may trigger a
-          @Identifier[maneuver:active]{single action} non-attack @Identifier[power:basic-abilities]{basic ability} as a
-          @Identifier[maneuver:reactive]{free reaction} as well.</p>
-        proficient: >-
-          <p>You may also trigger @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class
-          abilities]{Assassin abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapons Mastery
-      skill: true
       slug: weapons-mastery
-      standard: true
       targets:
         - self
     type: ability

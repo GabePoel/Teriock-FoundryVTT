@@ -7,6 +7,14 @@ effects:
     _key: "!items.effects!Gx5gRQLPVT20IRAg.i5ClxMJqr4B84tsr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fbddb3658dcb042e
+    description: >-
+      <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:light-ray]{Light Ray} or
+      @Identifier[ability:medicine-ball]{Medicine Ball}, you may @Identifier[core:targets]{target} an additional
+      creature or the same creature twice. Any costs you pay must be paid twice and be the same for both
+      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
+      they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
+      data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
+      repeated targets.</p></section>
     flags:
       teriock:
         category: combat
@@ -23,24 +31,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:light-ray]{Light Ray} or
-          @Identifier[ability:medicine-ball]{Medicine Ball}, you may @Identifier[core:targets]{target} an additional
-          creature or the same creature twice. Any costs you pay must be paid twice and be the same for both
-          @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
-          though they were two separate @Identifier[interaction:attack]{attacks}.</p>
-        fluent: <p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Amplify Life Spells
-      skill: true
       slug: amplify-life-spells
-      standard: true
       targets:
         - self
     type: ability
@@ -74,29 +75,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Once per @Identifier[core:short-rest]{short rest}, you may cast a @Wiki[Category:Ritual abilities]{ritual}
-          @Identifier[element:life]{life spell} in half the time it would normally take. Additionally, once per long
-          rest, you may cast a @Identifier[element:life]{life spell} as though you were
-          @Identifier[keyword:adept]{adept} at it. You also gain the @Identifier[ability:emergency-casting]{Emergency}
-          and @Identifier[ability:sheltered-casting]{Sheltered} casting styles.</p>
-        fluent: >-
-          <p>You may now use the benefits from [[lookup @this.doc.name]] @Identifier[core:fluency-bonus]{F} times per
-          @Identifier[core:short-rest]{short rest}.</p>
-        proficient: >-
-          <p>You may now use the benefits from [[lookup @this.doc.name]] @Identifier[core:proficiency-bonus]{P} times
-          per @Identifier[core:long-rest]{long rest}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Life Disciplines
-      skill: true
       slug: life-disciplines
-      standard: true
       targets:
         - self
       upgrades:
@@ -142,6 +131,10 @@ effects:
     _key: "!items.effects!Gx5gRQLPVT20IRAg.ilaFnRNjdamS5RBi"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f68fe7471c02cad3
+    description: >-
+      <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering creature.</p><section
+      class="teriock-section" data-section="trigger"><p>You are being @Identifier[interaction:attack]{attacked} by
+      another creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/emergency-casting.webp
     name: Emergency Casting
     system:
@@ -156,8 +149,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       elements:
         - life
@@ -165,21 +157,19 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering creature.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Emergency Casting
-      skill: true
       slug: emergency-casting
-      standard: true
       targets:
         - spell
-      trigger: <p>You are being @Identifier[interaction:attack]{attacked} by another creature.</p>
     type: ability
   - _id: mcwdTHDKIh2NhDeN
     _key: "!items.effects!Gx5gRQLPVT20IRAg.mcwdTHDKIh2NhDeN"
@@ -220,6 +210,11 @@ effects:
     _key: "!items.effects!Gx5gRQLPVT20IRAg.zpIYBHyiHUXXmBeR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.671450423362e586
+    description: >-
+      <p>You may keep the triggering @Identifier[keyword:spell]{spell} from @Identifier[core:targets]{targeting} up to
+      @Identifier[core:proficiency-bonus]{P} @Identifier[core:targets]{targets} of your choice that it would otherwise
+      target.</p><section class="teriock-section" data-section="trigger"><p>You are casting a
+      @Identifier[keyword:spell]{spell}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/sheltered-casting.webp
     name: Sheltered Casting
     system:
@@ -228,8 +223,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       elements:
         - life
@@ -237,24 +231,19 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may keep the triggering @Identifier[keyword:spell]{spell} from @Identifier[core:targets]{targeting} up
-          to @Identifier[core:proficiency-bonus]{P} @Identifier[core:targets]{targets} of your choice that it would
-          otherwise target.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Sheltered Casting
-      skill: true
       slug: sheltered-casting
-      standard: true
       targets:
         - spell
-      trigger: <p>You are casting a @Identifier[keyword:spell]{spell}.</p>
     type: ability
 folder: c602ce7a824494c1
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-life-mage.webp

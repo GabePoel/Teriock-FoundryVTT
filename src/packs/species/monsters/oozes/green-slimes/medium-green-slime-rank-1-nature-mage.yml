@@ -7,6 +7,23 @@ effects:
     _key: "!items.effects!tLtQZ3NU0O1Ojh6m.oy1A5zdakXd9Rhxu"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.559bdf5a1380888c
+    description: >-
+      <p>As you cast [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on what
+      you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if you choose
+      "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose "healing".</p><p>If you do not
+      take any damage before the start of your next @Identifier[core:turns]{turn}, you regain the
+      @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This counts as a
+      @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing effect}. This is
+      the only part of [[lookup @this.doc.name]] that counts as a @Identifier[effect:regeneration]{regeneration
+      effect}.</p><section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic]]]{1d6 magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target} or @Identifier[core:healing]{heal} them
+      (depending on what you chose).</p></section><section class="teriock-section" data-section="critHit"><p>Double the
+      @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}. Or, if you chose "healing",
+      double the number of times that @Identifier[core:targets]{target}
+      @Identifier[core:healing]{heals}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
+      1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again (depending
+      on what you chose).</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/empathic-ray.webp
     name: Empathic Ray
     system:
@@ -41,8 +58,7 @@ effects:
         raw: 1
       costs:
         primary:
-          hp:
-            formula: 1d4
+          hp: 1d4
       delivery: missile
       effectTypes:
         - damaging
@@ -50,42 +66,21 @@ effects:
         - regeneration
       elements:
         - nature
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again
-        (depending on what you chose).</p>
-      overview:
-        base: >-
-          <p>As you cast [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on
-          what you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if
-          you choose "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose
-          "healing".</p><p>If you do not take any damage before the start of your next @Identifier[core:turns]{turn},
-          you regain the @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This
-          counts as a @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing
-          effect}. This is the only part of [[lookup @this.doc.name]] that counts as a
-          @Identifier[effect:regeneration]{regeneration effect}.</p>
       piercing:
         raw: 1
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Empathic Ray
-      results:
-        critHit: >-
-          <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}. Or, if
-          you chose "healing", double the number of times that @Identifier[core:targets]{target}
-          @Identifier[core:healing]{heals}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target} or @Identifier[core:healing]{heal} them (depending on what you chose).</p>
       slug: empathic-ray
-      spell: true
-      standard: true
     type: ability
   - _id: 3B8CCaqeJdPsJBDU
     _key: "!items.effects!tLtQZ3NU0O1Ojh6m.3B8CCaqeJdPsJBDU"
@@ -130,8 +125,7 @@ effects:
         components:
           - material
         primary:
-          mp:
-            formula: "3"
+          mp: "3"
       delivery: sight
       duration:
         unit: passive
@@ -146,42 +140,42 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>[[lookup @this.doc.name]] is a ritual that allows you to bond with an animal companion. As part of this
-          ritual, you call an animal to you and it chooses whether or not to become your <strong>familiar</strong>. If
-          it chooses to be your familiar, you and it are @Identifier[effect:spiritual]{spiritually} bonded. You can
-          sense feelings and emotions from your familiar and speak to other animals of the same species. Your familiar
-          can sense your feelings and emotions as well. You also gain an @Identifier[tradecraft:tamer]{animal tamer}
-          @Identifier[core:fluency-bonus]{fluency} for your familiar's species. This does not grant you
-          @Identifier[core:proficiency-bonus]{proficiency} with @Identifier[tradecraft:tamer]{animal tamer} in general.
-          If your familiar is in combat with you, treat it as a @Identifier[core:minions]{minion} under your
-          command.</p>
-        proficient: >-
-          <p>You also gain an @Pack[teriock.abilities]{ability} chosen by the @Identifier[core:game-master]{GM} when
-          your familiar is within 100 feet of you. The @Pack[teriock.abilities]{ability} is something your familiar can
-          do naturally, is symbolic of, or that is related to your relationship with it.</p>
       powerSources:
         - magical
         - primal
         - spiritual
+      provisions:
+        - ritual
+        - spell
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Familiar Bond
-      requirements: <p>This ritual can typically be used only once.</p>
-      ritual: true
       slug: familiar-bond
-      spell: true
-      standard: true
-      sustained: true
     type: ability
   - _id: xK4OnVF5jnqLxb3g
     _key: "!items.effects!tLtQZ3NU0O1Ojh6m.xK4OnVF5jnqLxb3g"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.edbed0d0ed06dd37
+    description: >-
+      <p>You may ask a question to a deity or other supernatural being with which you have a connection and receive a
+      @Identifier[keyword:visions]{vision} in response. There are limitations on how often you can do this and the
+      strength of the answer you receive. Once per @Identifier[core:short-rest]{short rest}, you may ask a question and
+      get a @Identifier[keyword:visions]{minor vision} in response. If you are at a place of great power or significance
+      to the deity or entity you are asking, you will receive a @Identifier[keyword:visions]{full vision}
+      instead.</p><section class="teriock-section" data-section="proficient"><p>Once per
+      @Identifier[core:long-rest]{long rest}, you may ask a question and get a @Identifier[keyword:visions]{full vision}
+      in response. If you are at a place of great power or significance to the deity or entity you are asking, you will
+      receive a @Identifier[keyword:visions]{greater vision} instead.</p></section><section class="teriock-section"
+      data-section="fluent"><p>Your @Identifier[core:short-rest]{short rest} questions receive a
+      @Identifier[keyword:visions]{full vision} and your @Identifier[core:long-rest]{long rest} questions receive a
+      @Identifier[keyword:visions]{greater vision}. If you are at a place of great power or significance to the deity or
+      entity you are asking, your visions are made even more powerful at @Identifier[core:game-master]{GM}
+      discretion.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/oracle.webp
     name: Oracle
     system:
@@ -213,8 +207,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       effectTypes:
         - vision
@@ -227,43 +220,40 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You may ask a question to a deity or other supernatural being with which you have a connection and receive
-          a @Identifier[keyword:visions]{vision} in response. There are limitations on how often you can do this and the
-          strength of the answer you receive. Once per @Identifier[core:short-rest]{short rest}, you may ask a question
-          and get a @Identifier[keyword:visions]{minor vision} in response. If you are at a place of great power or
-          significance to the deity or entity you are asking, you will receive a @Identifier[keyword:visions]{full
-          vision} instead.</p>
-        fluent: >-
-          <p>Your @Identifier[core:short-rest]{short rest} questions receive a @Identifier[keyword:visions]{full vision}
-          and your @Identifier[core:long-rest]{long rest} questions receive a @Identifier[keyword:visions]{greater
-          vision}. If you are at a place of great power or significance to the deity or entity you are asking, your
-          visions are made even more powerful at @Identifier[core:game-master]{GM} discretion.</p>
-        proficient: >-
-          <p>Once per @Identifier[core:long-rest]{long rest}, you may ask a question and get a
-          @Identifier[keyword:visions]{full vision} in response. If you are at a place of great power or significance to
-          the deity or entity you are asking, you will receive a @Identifier[keyword:visions]{greater vision}
-          instead.</p>
       powerSources:
         - divine
         - magical
+      provisions:
+        - ritual
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Oracle
-      ritual: true
       slug: oracle
-      spell: true
-      standard: true
       visionLevel: 1
     type: ability
   - _id: synfq4mv5z7bw03a
     _key: "!items.effects!tLtQZ3NU0O1Ojh6m.synfq4mv5z7bw03a"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f55f8feaed060d94
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or revert a
+      @Identifier[keyword:transformed]{minor transformation}. The @Identifier[core:size]{size} of the tree is equal to
+      the @Identifier[core:targets]{target's} @Identifier[core:size]{size} prior to being
+      @Identifier[keyword:transformed]{transformed}. If a treeformed creature is reduced to 0
+      @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
+      @Identifier[core:damage]{damage} carries over to their reverted state.</p></section><section
+      class="teriock-section" data-section="critHit"><p>If you want, the target must spend 1
+      @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
+      Revert}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition turn without the target
+      being able to @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>The break of dawn.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/treeform-ball.webp
     name: Treeform Ball
     system:
@@ -306,40 +296,26 @@ effects:
         - transformation
       elements:
         - nature
-      endCondition: <p>The break of dawn.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - dawn
           type: trigger
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition
-        turn without the target being able to @Identifier[ability:self-revert]{Self Revert}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Treeform Ball
-      results:
-        critHit: >-
-          <p>If you want, the target must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to
-          @Identifier[ability:self-revert]{Self Revert}.</p>
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{minorly transformed} into a
-          @Identifier[creature:tree]{tree} or revert a @Identifier[keyword:transformed]{minor transformation}. The
-          @Identifier[core:size]{size} of the tree is equal to the @Identifier[core:targets]{target's}
-          @Identifier[core:size]{size} prior to being @Identifier[keyword:transformed]{transformed}. If a treeformed
-          creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
-          @Identifier[core:damage]{damage} carries over to their reverted state.</p>
       slug: treeform-ball
-      spell: true
-      standard: true
       transformationLevel: 1
     type: ability
 folder: 1c2657666be68efd

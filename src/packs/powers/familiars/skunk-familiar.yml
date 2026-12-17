@@ -5,6 +5,23 @@ effects:
     _key: "!items.effects!c64018675b6990f0.JMtK1yCnqAhbEEZV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0bcfcca93a41eab
+    description: >-
+      <section class="teriock-section" data-section="costMp"><p>This costs 0
+      @Identifier[core:hit-points-and-mana-points]{MP} if the triggering @Pack[teriock.abilities]{ability} was used on
+      you or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear}. It costs 1
+      @Identifier[core:hit-points-and-mana-points]{MP} otherwise.</p></section><section class="teriock-section"
+      data-section="trigger"><p>Another creature uses a non-@Identifier[power:basic-abilities]{basic}
+      @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
+      @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment} that
+      different creature @Identifier[keyword:bearing]{bares}.</p></section><section class="teriock-section"
+      data-section="requirements"><p>You may only @Identifier[core:targets]{target} the triggering
+      creature.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      becomes @Identifier[keyword:incapable]{incapable} of the @Pack[teriock.abilities]{ability} they were
+      using.</p></section><section class="teriock-section" data-section="proficient"><p>This also makes the effect of
+      that @Pack[teriock.abilities]{ability} @Identifier[core:fizzles]{fizzle}.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/disable-ray.webp
     name: Disable Ray
     system:
@@ -13,21 +30,10 @@ effects:
           category: other
           name: Disabled Ability
           type: incapability
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>This costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the triggering
-              @Pack[teriock.abilities]{ability} was used on you or some @Pack[teriock.equipment]{equipment} you
-              @Identifier[keyword:bearing]{bear}. It costs 1 @Identifier[core:hit-points-and-mana-points]{MP}
-              otherwise.</p>
       delivery: missile
       duration:
         raw: "1"
         unit: minute
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -36,36 +42,30 @@ effects:
           timing: end
           type: combat
       maneuver: reactive
-      overview:
-        proficient: <p>This also makes the effect of that @Pack[teriock.abilities]{ability} @Identifier[core:fizzles]{fizzle}.</p>
       piercing:
         raw: 1
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Disable Ray
-      requirements: <p>You may only @Identifier[core:targets]{target} the triggering creature.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of the
-          @Pack[teriock.abilities]{ability} they were using.</p>
-      skill: true
       slug: disable-ray
-      standard: true
-      trigger: >-
-        <p>Another creature uses a non-@Identifier[power:basic-abilities]{basic} @Identifier[maneuver:active]{active} or
-        @Identifier[maneuver:reactive]{reactive ability} that isn't a @Identifier[keyword:spell]{spell} against a
-        different creature or some @Pack[teriock.equipment]{equipment} that different creature
-        @Identifier[keyword:bearing]{bares}.</p>
     type: ability
   - _id: WzJUOYpyjt2Hr9w7
     _key: "!items.effects!c64018675b6990f0.WzJUOYpyjt2Hr9w7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8326cdc148aa31f3
+    description: >-
+      <p>You are @Identifier[keyword:resistance]{resistant} to being @Identifier[delivery:bite]{bite delivery
+      abilities}.</p><aside class="notification warning"><p>This does not make you
+      @Identifier[keyword:resistance]{resistant} to all @Identifier[delivery:weapon]{weapon delivery abilities} where a
+      @Identifier[body:mouth]{mouth} is the @Identifier[property:weapon]{weapon} being used.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/inedible.webp
     name: Inedible
     system:
@@ -84,12 +84,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:resistance]{resistant} to being @Identifier[delivery:bite]{bite delivery
-          abilities}.</p><aside class="notification warning"><p>This does not make you
-          @Identifier[keyword:resistance]{resistant} to all @Identifier[delivery:weapon]{weapon delivery abilities}
-          where a @Identifier[body:mouth]{mouth} is the @Identifier[property:weapon]{weapon} being used.</p></aside>
       powerSources:
         - martial
       range:
@@ -119,11 +113,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Skunk Familiar
 system:
   creatureType: skunk
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

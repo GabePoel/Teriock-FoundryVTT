@@ -1,5 +1,17 @@
 _id: 055b03ea8025d30b
 _key: "!effects!055b03ea8025d30b"
+description: >-
+  <p>Whenever you are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage} you,
+  you take that @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
+  @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical, you
+  instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
+  @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+  @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+  @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
+  @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is random.
+  Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take the
+  @Identifier[core:damage]{damage} normally.</p><section class="teriock-section" data-section="trigger"><p>This triggers
+  automatically. You cannot choose to not use it if you are able to.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/passive-endure.webp
 name: Passive Endure
 system:
@@ -22,18 +34,6 @@ system:
     base: passive
   interaction: manifest
   maneuver: passive
-  overview:
-    base: >-
-      <p>Whenever you are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
-      you, you take that @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
-      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical,
-      you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
-      @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-      @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-      @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
-      @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is
-      random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take
-      the @Identifier[core:damage]{damage} normally.</p>
   powerSources:
     - martial
   range:
@@ -44,5 +44,4 @@ system:
   slug: passive-endure
   targets:
     - self
-  trigger: <p>This triggers automatically. You cannot choose to not use it if you are able to.</p>
 type: ability

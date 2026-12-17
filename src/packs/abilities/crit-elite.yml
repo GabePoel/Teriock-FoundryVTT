@@ -1,5 +1,15 @@
 _id: 9c9a75c65c73fc72
 _key: "!effects!9c9a75c65c73fc72"
+description: >-
+  <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
+  @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
+  @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
+  @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
+  @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the armament
+  itself can be @Identifier[keyword:boosted]{boosted} in this way.</p><section class="teriock-section"
+  data-section="requirements"><p>You are not @Identifier[core:sustained]{sustaining} [[lookup
+  @this.doc.name]].</p></section><section class="teriock-section" data-section="endCondition"><p>You move or are
+  moved.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/crit-elite.webp
 name: Crit Elite
 system:
@@ -27,7 +37,6 @@ system:
   delivery: self
   duration:
     unit: unlimited
-  endCondition: <p>You move or are moved.</p>
   expirations:
     - _id: lTiZALQhWDYH7uP2
       triggers:
@@ -35,26 +44,18 @@ system:
         - movement
       type: trigger
   interaction: manifest
-  overview:
-    base: >-
-      <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
-      @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
-      @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
-      @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
-      @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the armament
-      itself can be @Identifier[keyword:boosted]{boosted} in this way.</p>
   powerSources:
     - martial
+  provisions:
+    - skill
+    - standard
+    - sustained
   range:
     unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Crit Elite
-  requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-  skill: true
   slug: crit-elite
-  standard: true
-  sustained: true
   targets:
     - self
 type: ability

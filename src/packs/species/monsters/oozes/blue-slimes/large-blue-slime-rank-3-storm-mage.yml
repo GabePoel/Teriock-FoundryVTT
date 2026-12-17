@@ -7,6 +7,9 @@ effects:
     _key: "!items.effects!01ySNwJ1bAdh4pe9.BVSGkZaYwHz2UPKP"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6ae94df41a06b229
+    description: >-
+      <p>Add @Identifier[ability:reflect-magic]{Reflect Magic} and @Identifier[ability:teleport]{Teleport} to your list
+      of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
     flags:
       teriock:
         category: combat
@@ -23,18 +26,15 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Add @Identifier[ability:reflect-magic]{Reflect Magic} and @Identifier[ability:teleport]{Teleport} to your
-          list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Additional Storm Rotators
-      skill: true
       slug: additional-storm-rotators
       targets:
         - self
@@ -43,6 +43,26 @@ effects:
     _key: "!items.effects!01ySNwJ1bAdh4pe9.zxnrJAzQWxbgpBqf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.388e8e4ac752e0d8
+    description: >-
+      <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator abilities]{spells}
+      created by others. When you come across a fully created spell using only words you are
+      @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
+      @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat save}
+      to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed, you can add it
+      to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable} of attempting to learn
+      that spell again. The @Identifier[core:game-master]{GM} may modify the @Identifier[core:difficulty-class]{DC}
+      based on the spell's complexity, your knowledge of the spell, any special training you receive, if the spell's
+      creator is there to assist you, or for any other factors they see fit. You may also attempt to learn words that
+      you come across as long as they are of elements you are @Identifier[core:fluency-bonus]{fluent} in. The
+      @Identifier[core:game-master]{GM} may adjust the @Identifier[core:difficulty-class]{DC} for these as they see fit
+      as well, but the default is @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
+      @Identifier[interaction:feat]{feat save}.</p><section class="teriock-section" data-section="fail"><p>You are
+      @Identifier[keyword:incapable]{incapable} of attempting to learn that spell or word again.</p></section><section
+      class="teriock-section" data-section="save"><p>You learn the spell or word.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You are @Identifier[core:fluency-bonus]{fluent} in
+      @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation},
+      @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
+      @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p></section>
     flags:
       teriock:
         category: support
@@ -104,7 +124,6 @@ effects:
       delivery: self
       duration:
         unit: passive
-      elderSorcery: true
       elements:
         - storm
       executionTime:
@@ -113,39 +132,18 @@ effects:
       interaction: feat
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator
-          abilities]{spells} created by others. When you come across a fully created spell using only words you are
-          @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
-          @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat
-          save} to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed, you
-          can add it to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable} of
-          attempting to learn that spell again. The @Identifier[core:game-master]{GM} may modify the
-          @Identifier[core:difficulty-class]{DC} based on the spell's complexity, your knowledge of the spell, any
-          special training you receive, if the spell's creator is there to assist you, or for any other factors they see
-          fit. You may also attempt to learn words that you come across as long as they are of elements you are
-          @Identifier[core:fluency-bonus]{fluent} in. The @Identifier[core:game-master]{GM} may adjust the
-          @Identifier[core:difficulty-class]{DC} for these as they see fit as well, but the default is
-          @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
-          @Identifier[interaction:feat]{feat save}.</p>
-        proficient: >-
-          <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:elder-sorcery-creation]{Elder
-          Sorcery Creation}, @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
-          @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p>
       powerSources:
         - magical
+      provisions:
+        - elderSorcery
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Expanded Storm Elder Sorcery
-      results:
-        fail: <p>You are @Identifier[keyword:incapable]{incapable} of attempting to learn that spell or word again.</p>
-        save: <p>You learn the spell or word.</p>
-      skill: true
       slug: expanded-storm-elder-sorcery
-      standard: true
       targets:
         - self
     type: ability
@@ -153,6 +151,15 @@ effects:
     _key: "!items.effects!01ySNwJ1bAdh4pe9.hIupvzG6jq8nVkmB"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.45d262c72421007d
+    description: >-
+      <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} and any others cast simultaneously have
+      no effect within range. Their casters take the @Identifier[keyword:conjured]{spells'} effects instead.</p><section
+      class="teriock-section" data-section="trigger"><p>A @Identifier[keyword:conjured]{conjured spell} would have some
+      effect within range.</p></section><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured
+      spell}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:range]{range} of this increases by 15
+      feet.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/reflect-magic.webp
     name: Reflect Magic
     system:
@@ -170,47 +177,52 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       elements:
         - storm
       executionTime:
         base: r1
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:range]{range} of this increases by 15 feet.</p>
       interaction: manifest
-      invoked: true
       kind: special
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} and any others cast simultaneously
-          have no effect within range. Their casters take the @Identifier[keyword:conjured]{spells'} effects
-          instead.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - rotator
+        - spell
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Reflect Magic
-      requirements: <p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured spell}.</p>
-      rotator: true
       slug: reflect-magic
-      spell: true
-      standard: true
       targets:
         - spell
-      trigger: <p>A @Identifier[keyword:conjured]{conjured spell} would have some effect within range.</p>
     type: ability
   - _id: gnI00Em2bRS2YalH
     _key: "!items.effects!01ySNwJ1bAdh4pe9.gnI00Em2bRS2YalH"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5fcca28d2423539e
+    description: >-
+      <p>@Identifier[core:targets]{Target} creature is moved to a location you have studied within your
+      @Identifier[core:leveling-up]{level} in miles. You can study locations by performing this ritual on an area you
+      are in over the course of a @Identifier[core:long-rest]{long rest}. This location must be a static part of the
+      environment, not a moving location like a wagon or ship. If the location substantially changes beyond recognition,
+      your ritual will fail to transport creatures there. You can only have 2 location studied at a time.</p><section
+      class="teriock-section" data-section="proficient"><p>You may now have 2 × @Identifier[core:proficiency-bonus]{P}
+      locations studied and can [[lookup @this.doc.name style=lower]] a distance of up to
+      @Identifier[core:proficiency-bonus]{P} × your @Identifier[core:leveling-up]{level} in miles.</p></section><section
+      class="teriock-section" data-section="fluent"><p>You may now have 2 × @Identifier[core:fluency-bonus]{F} locations
+      studied and can [[lookup @this.doc.name style=lower]] a distance of up to @Identifier[core:fluency-bonus]{F} ×
+      your @Identifier[core:leveling-up]{level} in miles.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, your
+      maximum [[lookup @this.doc.name style=lower]] distance increases by your @Identifier[core:leveling-up]{level} in
+      miles.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/teleport.webp
     name: Teleport
     system:
@@ -222,8 +234,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - displacement
@@ -235,43 +246,25 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, your maximum [[lookup
-        @this.doc.name style=lower]] distance increases by your @Identifier[core:leveling-up]{level} in miles.</p>
       interaction: manifest
-      invoked: true
       kind: special
       maneuver: slow
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} creature is moved to a location you have studied within your
-          @Identifier[core:leveling-up]{level} in miles. You can study locations by performing this ritual on an area
-          you are in over the course of a @Identifier[core:long-rest]{long rest}. This location must be a static part of
-          the environment, not a moving location like a wagon or ship. If the location substantially changes beyond
-          recognition, your ritual will fail to transport creatures there. You can only have 2 location studied at a
-          time.</p>
-        fluent: >-
-          <p>You may now have 2 × @Identifier[core:fluency-bonus]{F} locations studied and can [[lookup @this.doc.name
-          style=lower]] a distance of up to @Identifier[core:fluency-bonus]{F} × your
-          @Identifier[core:leveling-up]{level} in miles.</p>
-        proficient: >-
-          <p>You may now have 2 × @Identifier[core:proficiency-bonus]{P} locations studied and can [[lookup
-          @this.doc.name style=lower]] a distance of up to @Identifier[core:proficiency-bonus]{P} × your
-          @Identifier[core:leveling-up]{level} in miles.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - ritual
+        - rotator
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Teleport
-      ritual: true
-      rotator: true
       slug: teleport
-      spell: true
-      standard: true
       targets:
         - area
         - creature

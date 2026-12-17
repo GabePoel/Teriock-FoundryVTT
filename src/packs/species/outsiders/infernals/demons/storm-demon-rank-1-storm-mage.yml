@@ -41,9 +41,6 @@ effects:
         - temporal
       elements:
         - storm
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If
-        either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -62,31 +59,35 @@ effects:
           method: roll
           skip: 1
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Ice Ball
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}.</p>
       slug: ice-ball
-      spell: true
-      standard: true
     type: ability
   - _id: mF8W0tXnFIwY7ClK
     _key: "!items.effects!8oA7Imz5r8cL10Q0.mF8W0tXnFIwY7ClK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.95134173d346c11d
+    description: >-
+      <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
+      @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
+      @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament. You also
+      learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a creature, you learn
+      what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting it.</p><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
+      @Identifier[core:targets]{target}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/identify.webp
     name: Identify
     system:
@@ -107,31 +108,22 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
-        @Identifier[core:targets]{target}.</p>
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
-          @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
-          @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament. You
-          also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a creature, you
-          learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting it.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - ritual
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Identify
-      ritual: true
       slug: identify
-      spell: true
-      standard: true
       targets:
         - armament
         - creature
@@ -140,6 +132,9 @@ effects:
     _key: "!items.effects!8oA7Imz5r8cL10Q0.XGWcDOE95PgdyWli"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.be58f3fa3692eede
+    description: >-
+      <p>You gain @Identifier[ability:simple-illusion-creation]{Simple Illusion Creation} and
+      @Identifier[ability:detect-illusion]{Detect Illusion}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/illusionary-arts.webp
     name: Illusionary Arts
     system:
@@ -152,20 +147,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:simple-illusion-creation]{Simple Illusion Creation} and
-          @Identifier[ability:detect-illusion]{Detect Illusion}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Illusionary Arts
-      skill: true
       slug: illusionary-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -173,6 +165,13 @@ effects:
     _key: "!items.effects!8oA7Imz5r8cL10Q0.tJclZapWI7l0kdLc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fe210e6f35d67501
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic]]]{1d6 magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
+      1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/lightning-ray.webp
     name: Lightning Ray
     system:
@@ -189,33 +188,32 @@ effects:
         - lightning
       elements:
         - storm
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 1
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Lightning Ray
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: lightning-ray
-      spell: true
-      standard: true
     type: ability
   - _id: h7KyHRanT7jOovAs
     _key: "!items.effects!8oA7Imz5r8cL10Q0.h7KyHRanT7jOovAs"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.16e6d790f80ca4e1
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>You know if the @Identifier[core:targets]{target} is
+      @Identifier[keyword:illusionary]{illusionary}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>You also know what <em>type</em> of @Identifier[keyword:illusionary]{illusion} it is
+      (Minor, Full, or Greater) as well as the @Identifier[core:difficulty-class]{DC} needed to
+      @Identifier[ability:disbelieve]{Disbelieve} it. This does not count as "disbelieving" the illusion.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/detect-illusion.webp
     name: Detect Illusion
     system:
@@ -227,24 +225,18 @@ effects:
         - mental
       elements:
         - storm
-      heightenable: true
-      overview:
-        proficient: >-
-          <p>You also know what <em>type</em> of @Identifier[keyword:illusionary]{illusion} it is (Minor, Full, or
-          Greater) as well as the @Identifier[core:difficulty-class]{DC} needed to
-          @Identifier[ability:disbelieve]{Disbelieve} it. This does not count as "disbelieving" the illusion.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Detect Illusion
-      results:
-        hit: <p>You know if the @Identifier[core:targets]{target} is @Identifier[keyword:illusionary]{illusionary}.</p>
       slug: detect-illusion
-      spell: true
-      standard: true
       targets:
         - area
         - armament
@@ -254,6 +246,11 @@ effects:
     _key: "!items.effects!8oA7Imz5r8cL10Q0.7tzc9xyek23kZCEt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6d663fd2b1fa3a13
+    description: >-
+      <p>You create a @Identifier[keyword:illusionary]{minor illusion} of a simple object or effect that fits within
+      your hand. As soon as it leaves your hand, the illusion fades.</p><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+      @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/simple-illusion-creation.webp
     name: Simple Illusion Creation
     system:
@@ -278,26 +275,20 @@ effects:
         - illusion
       elements:
         - storm
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
       illusionLevel: 1
       interaction: manifest
-      overview:
-        base: >-
-          <p>You create a @Identifier[keyword:illusionary]{minor illusion} of a simple object or effect that fits within
-          your hand. As soon as it leaves your hand, the illusion fades.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Simple Illusion Creation
       slug: simple-illusion-creation
-      spell: true
-      standard: true
       targets:
         - self
     type: ability

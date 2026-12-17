@@ -5,6 +5,10 @@ effects:
     _key: "!items.effects!4p0LeGiT4e9rLnyR.wwP9ae7Mz2P1D07L"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.38377e8f6fb80fcb
+    description: >-
+      <p>You function in water as though it were the open air. You can breathe in it and fall through it as though it
+      wasn't there. This makes your @Identifier[core:movement-speed]{swim speed} in water irrelevant. If you have a
+      @Identifier[core:movement-speed]{fly speed}, then you can fly through it freely.</p>
     img: systems/teriock/src/assets/thumbnails/ability/aqueous-alignment.webp
     name: Aqueous Alignment
     system:
@@ -16,11 +20,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You function in water as though it were the open air. You can breathe in it and fall through it as though
-          it wasn't there. This makes your @Identifier[core:movement-speed]{swim speed} in water irrelevant. If you have
-          a @Identifier[core:movement-speed]{fly speed}, then you can fly through it freely.</p>
       powerSources:
         - magical
       range:
@@ -182,6 +181,11 @@ effects:
     _key: "!items.effects!4p0LeGiT4e9rLnyR.4f214gWxx1kUEEjl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.259640b5a397bdbc
+    description: >-
+      <p>@Identifier[core:targets]{Target} is @Identifier[condition:blind]{blinded}.</p><section class="teriock-section"
+      data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/stardust-blinding-strike.webp
     name: Stardust Blinding Strike
     system:
@@ -192,17 +196,12 @@ effects:
       duration:
         raw: "1"
         unit: minute
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
           timing: end
           type: combat
       kind: special
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is @Identifier[condition:blind]{blinded}.</p>
       piercing:
         raw: 2
       powerSources:
@@ -237,6 +236,16 @@ effects:
     _key: "!items.effects!4p0LeGiT4e9rLnyR.zvMNfkh7EIx90YCj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c7c6d2ea32608e7b
+    description: >-
+      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
+      @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
+      @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
+      @Wiki[Category:Armaments by classification]{classification}, you may trigger a @Identifier[maneuver:active]{single
+      action} non-attack @Identifier[power:basic-abilities]{basic ability} as a @Identifier[maneuver:reactive]{free
+      reaction} as well.</p><section class="teriock-section" data-section="proficient"><p>You may also trigger
+      @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class abilities]{Assassin
+      abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/weapons-mastery.webp
     name: Weapons Mastery
     system:
@@ -303,30 +312,19 @@ effects:
       grantOnly: true
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
-          @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
-          @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
-          @Wiki[Category:Armaments by classification]{classification}, you may trigger a
-          @Identifier[maneuver:active]{single action} non-attack @Identifier[power:basic-abilities]{basic ability} as a
-          @Identifier[maneuver:reactive]{free reaction} as well.</p>
-        proficient: >-
-          <p>You may also trigger @Identifier[maneuver:active]{single action} non-attack @Wiki[Category:Assassin class
-          abilities]{Assassin abilities} as @Identifier[maneuver:reactive]{free reactions} in this way.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.grantOnly
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapons Mastery
-      skill: true
       slug: weapons-mastery
-      standard: true
       targets:
         - self
     type: ability

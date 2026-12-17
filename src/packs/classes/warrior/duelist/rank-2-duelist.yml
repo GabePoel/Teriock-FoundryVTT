@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!8e0c2b8d16a120d3.vU4DiB0u1DAfzrs5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5bb5b13ca45f582b
+    description: >-
+      <p>You gain @Identifier[ability:active-bow-out]{Active Bow Out} and @Identifier[ability:reactive-bow-out]{Reactive
+      Bow Out}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/bow-out.webp
     name: Bow Out
     system:
@@ -17,20 +20,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:active-bow-out]{Active Bow Out} and
-          @Identifier[ability:reactive-bow-out]{Reactive Bow Out}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Bow Out
-      skill: true
       slug: bow-out
-      standard: true
       targets:
         - self
     type: ability
@@ -38,6 +38,14 @@ effects:
     _key: "!items.effects!8e0c2b8d16a120d3.Ckzn261n62CcGUwr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2670da014614edb4
+    description: >-
+      <p>A @Identifier[property:weapon]{weapon} you are @Identifier[keyword:using]{using} of your choice becomes
+      @Identifier[property:armor-voiding]{AV0} against creatures you are @Identifier[condition:dueling]{dueling} and you
+      gain @Identifier[keyword:limited]{Limited} @Identifier[ability:chi-strike]{Chi Strike} with that weapon against
+      those creatures.</p><section class="teriock-section" data-section="requirements"><p>You must be
+      @Identifier[condition:dueling]{dueling} and wielding the @Identifier[core:targets]{targeted}
+      weapon.</p></section><section class="teriock-section" data-section="endCondition"><p>You are no longer
+      @Identifier[condition:dueling]{dueling}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/dueling-techniques.webp
     name: Dueling Techniques
     system:
@@ -79,7 +87,6 @@ effects:
       delivery: self
       duration:
         unit: passive
-      endCondition: <p>You are no longer @Identifier[condition:dueling]{dueling}.</p>
       expirations:
         - _id: 05f6d4dd9db56877
           statuses:
@@ -87,25 +94,17 @@ effects:
               - dueling
           type: status
       interaction: manifest
-      overview:
-        base: >-
-          <p>A @Identifier[property:weapon]{weapon} you are @Identifier[keyword:using]{using} of your choice becomes
-          @Identifier[property:armor-voiding]{AV0} against creatures you are @Identifier[condition:dueling]{dueling} and
-          you gain @Identifier[keyword:limited]{Limited} @Identifier[ability:chi-strike]{Chi Strike} with that weapon
-          against those creatures.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Dueling Techniques
-      requirements: >-
-        <p>You must be @Identifier[condition:dueling]{dueling} and wielding the @Identifier[core:targets]{targeted}
-        weapon.</p>
-      skill: true
       slug: dueling-techniques
-      standard: true
       targets:
         - weapon
     type: ability
@@ -113,6 +112,31 @@ effects:
     _key: "!items.effects!8e0c2b8d16a120d3.aMpBM1gwJl2mau2J"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43df205ab1de2597
+    description: >-
+      <p>[[lookup @this.doc.name]] is done in collaboration with up to 1 other creature (although they do not need to
+      have [[lookup @this.doc.name]]). It requires willing and active participation from all
+      @Identifier[core:targets]{targets}. As part of [[lookup @this.doc.name]], you must ask three questions about the
+      alignment, motives, or intentions of the group. Each participant (including yourself) must individually answer
+      these questions. The questions are asked one at a time, and each participant must answer before the next question
+      is asked. If anyone refuses to answer truthfully, the [[lookup @this.doc.name]] fails and all participants are
+      @Identifier[keyword:vulnerability]{vulnerable} to @Identifier[drain:mana]{mana drain} and
+      @Identifier[drain:mana]{mana drain} is @Identifier[keyword:boosted]{boosted} against them for 24 hours. This
+      occurs once everyone has answered the latest question or immediately if someone refuses to answer whatsoever. If
+      the [[lookup @this.doc.name]] is successful, all participants are @Identifier[keyword:resistance]{resistant} to
+      @Identifier[drain:mana]{mana drain} for 24 hours and suffer no negative effects of
+      @Identifier[core:hit-points-and-mana-points]{mana loss} other than @Identifier[condition:dead]{death} and
+      @Identifier[condition:unconscious]{unconsciousness}. [[lookup @this.doc.name]] can only be performed once per
+      @Identifier[core:long-rest]{long rest}.</p><aside class="notification info"><p>[[lookup @this.doc.name]] detects
+      only whether the participants believe their answers to be true, not whether or not they are.</p></aside><aside
+      class="notification info"><p>If an effect such as @Identifier[ability:lie]{Lie} is used to deceive the [[lookup
+      @this.doc.name]], it continues as if the lie were true.</p></aside><section class="teriock-section"
+      data-section="costMp"><p>2 MP per participant. Each participant must pay at least 1 MP. After that, the remaining
+      cost of may be paid in any combination by any of the participants.</p></section><section class="teriock-section"
+      data-section="proficient"><p>You may now @Identifier[core:targets]{target} up to 2 ×
+      @Identifier[core:proficiency-bonus]{P} creatures (including yourself) with [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section" data-section="fluent"><p>You may now
+      @Identifier[core:targets]{target} up to 2 × @Identifier[core:fluency-bonus]{F} creatures (including yourself) with
+      [[lookup @this.doc.name]].</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/tea-ceremony.webp
     name: Tea Ceremony
     system:
@@ -142,12 +166,6 @@ effects:
           type: override
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>2 MP per participant. Each participant must pay at least 1 MP. After that, the remaining cost of may be
-              paid in any combination by any of the participants.</p>
       delivery: sight
       duration:
         raw: "24"
@@ -161,49 +179,30 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>[[lookup @this.doc.name]] is done in collaboration with up to 1 other creature (although they do not need
-          to have [[lookup @this.doc.name]]). It requires willing and active participation from all
-          @Identifier[core:targets]{targets}. As part of [[lookup @this.doc.name]], you must ask three questions about
-          the alignment, motives, or intentions of the group. Each participant (including yourself) must individually
-          answer these questions. The questions are asked one at a time, and each participant must answer before the
-          next question is asked. If anyone refuses to answer truthfully, the [[lookup @this.doc.name]] fails and all
-          participants are @Identifier[keyword:vulnerability]{vulnerable} to @Identifier[drain:mana]{mana drain} and
-          @Identifier[drain:mana]{mana drain} is @Identifier[keyword:boosted]{boosted} against them for 24 hours. This
-          occurs once everyone has answered the latest question or immediately if someone refuses to answer whatsoever.
-          If the [[lookup @this.doc.name]] is successful, all participants are
-          @Identifier[keyword:resistance]{resistant} to @Identifier[drain:mana]{mana drain} for 24 hours and suffer no
-          negative effects of @Identifier[core:hit-points-and-mana-points]{mana loss} other than
-          @Identifier[condition:dead]{death} and @Identifier[condition:unconscious]{unconsciousness}. [[lookup
-          @this.doc.name]] can only be performed once per @Identifier[core:long-rest]{long rest}.</p><aside
-          class="notification info"><p>[[lookup @this.doc.name]] detects only whether the participants believe their
-          answers to be true, not whether or not they are.</p></aside><aside class="notification info"><p>If an effect
-          such as @Identifier[ability:lie]{Lie} is used to deceive the [[lookup @this.doc.name]], it continues as if the
-          lie were true.</p></aside>
-        fluent: >-
-          <p>You may now @Identifier[core:targets]{target} up to 2 × @Identifier[core:fluency-bonus]{F} creatures
-          (including yourself) with [[lookup @this.doc.name]].</p>
-        proficient: >-
-          <p>You may now @Identifier[core:targets]{target} up to 2 × @Identifier[core:proficiency-bonus]{P} creatures
-          (including yourself) with [[lookup @this.doc.name]].</p>
       powerSources:
         - spiritual
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Tea Ceremony
-      ritual: true
-      skill: true
       slug: tea-ceremony
-      standard: true
     type: ability
   - _id: uVeAqGa6g93QayzR
     _key: "!items.effects!8e0c2b8d16a120d3.uVeAqGa6g93QayzR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.Gs4jCmyXyojxu0WM
+    description: >-
+      <p>You end a @Identifier[condition:dueling]{duel} you are currently in. You do not count as "forfeiting" or
+      "losing" if you use [[lookup @this.doc.name]] to stop @Identifier[condition:dueling]{dueling}.</p><section
+      class="teriock-section" data-section="proficient"><p>If you want, everyone in the
+      @Identifier[condition:dueling]{duel} returns to the number of @Identifier[core:hit-points-and-mana-points]{HP}
+      they had prior to @Identifier[condition:dueling]{dueling}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/active-bow-out.webp
     name: Active Bow Out
     system:
@@ -219,24 +218,17 @@ effects:
       effectTypes:
         - duel-modifying
       interaction: manifest
-      overview:
-        base: >-
-          <p>You end a @Identifier[condition:dueling]{duel} you are currently in. You do not count as "forfeiting" or
-          "losing" if you use [[lookup @this.doc.name]] to stop @Identifier[condition:dueling]{dueling}.</p>
-        proficient: >-
-          <p>If you want, everyone in the @Identifier[condition:dueling]{duel} returns to the number of
-          @Identifier[core:hit-points-and-mana-points]{HP} they had prior to
-          @Identifier[condition:dueling]{dueling}.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Active Bow Out
-      skill: true
       slug: active-bow-out
-      standard: true
       targets:
         - self
     type: ability
@@ -244,6 +236,13 @@ effects:
     _key: "!items.effects!8e0c2b8d16a120d3.WBiUo69COVnzYhbu"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c0042e5fff873fda
+    description: >-
+      <p>The effect causing you to enter a @Identifier[condition:dueling]{duel} or that would
+      @Identifier[effect:duel-modifying]{modify} a @Identifier[condition:dueling]{duel} you are in
+      @Identifier[core:fizzles]{fizzles}. You do not count as "forfeiting" or "losing" if you use [[lookup
+      @this.doc.name]] to stop @Identifier[condition:dueling]{dueling}.</p><section class="teriock-section"
+      data-section="trigger"><p>Some effect would cause you to start @Identifier[condition:dueling]{dueling} or
+      @Identifier[effect:duel-modifying]{modify} a @Identifier[condition:dueling]{duel} you are in.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/reactive-bow-out.webp
     name: Reactive Bow Out
     system:
@@ -255,27 +254,19 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>The effect causing you to enter a @Identifier[condition:dueling]{duel} or that would
-          @Identifier[effect:duel-modifying]{modify} a @Identifier[condition:dueling]{duel} you are in
-          @Identifier[core:fizzles]{fizzles}. You do not count as "forfeiting" or "losing" if you use [[lookup
-          @this.doc.name]] to stop @Identifier[condition:dueling]{dueling}.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Reactive Bow Out
-      skill: true
       slug: reactive-bow-out
-      standard: true
       targets:
         - self
-      trigger: >-
-        <p>Some effect would cause you to start @Identifier[condition:dueling]{dueling} or
-        @Identifier[effect:duel-modifying]{modify} a @Identifier[condition:dueling]{duel} you are in.</p>
     type: ability
 folder: 3743957c10da8991
 img: systems/teriock/src/assets/thumbnails/rank/rank-2-duelist.webp
@@ -283,8 +274,9 @@ name: Rank 2 Duelist
 system:
   archetype: warrior
   class: duelist
-  description: <p>@Embed[class:duelist description inline]</p>
-  flaws: <p>Duelists cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p>
+  description: >-
+    <p>@Embed[class:duelist description inline]</p><section class="teriock-section" data-section="flaws"><p>Duelists
+    cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 2
   reference:

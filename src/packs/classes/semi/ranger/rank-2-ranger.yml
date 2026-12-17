@@ -5,6 +5,18 @@ effects:
     _key: "!items.effects!31e542529bb7e382.5BKsotRMe1Ct9xju"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.68e0e3a2bab7ce3e
+    description: >-
+      <p>You may @Identifier[ability:stand-up]{Stand Up} or @Identifier[ability:drop-prone]{Drop Prone}. If, after doing
+      this, you would no longer be able to be hit by the triggering @Pack[teriock.abilities]{ability}, it
+      @Identifier[core:fizzles]{fizzles} against you and any @Pack[teriock.equipment]{equipment} you bear.</p><section
+      class="teriock-section" data-section="trigger"><p>You or some @Pack[teriock.equipment]{equipment} you
+      @Identifier[keyword:bearing]{bear} would be hit by an @Identifier[maneuver:active]{active} or
+      @Identifier[maneuver:reactive]{reactive} @Identifier[interaction:attack]{attack} you can
+      see.</p></section><section class="teriock-section" data-section="proficient"><p>You may now
+      @Identifier[ability:move]{Move} instead of using @Identifier[ability:stand-up]{Stand Up} or
+      @Identifier[ability:drop-prone]{Drop Prone}. The maximum distance you can @Identifier[ability:move]{Move} is 5 ×
+      @Identifier[core:proficiency-bonus]{P} feet. This also does not trigger
+      @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/avoid.webp
     name: Avoid
     system:
@@ -40,37 +52,33 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may @Identifier[ability:stand-up]{Stand Up} or @Identifier[ability:drop-prone]{Drop Prone}. If, after
-          doing this, you would no longer be able to be hit by the triggering @Pack[teriock.abilities]{ability}, it
-          @Identifier[core:fizzles]{fizzles} against you and any @Pack[teriock.equipment]{equipment} you bear.</p>
-        proficient: >-
-          <p>You may now @Identifier[ability:move]{Move} instead of using @Identifier[ability:stand-up]{Stand Up} or
-          @Identifier[ability:drop-prone]{Drop Prone}. The maximum distance you can @Identifier[ability:move]{Move} is 5
-          × @Identifier[core:proficiency-bonus]{P} feet. This also does not trigger
-          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Avoid
-      skill: true
       slug: avoid
-      standard: true
       targets:
         - self
-      trigger: >-
-        <p>You or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear} would be hit by an
-        @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive}
-        @Identifier[interaction:attack]{attack} you can see.</p>
     type: ability
   - _id: jvjQqGr5JQAC23oS
     _key: "!items.effects!31e542529bb7e382.jvjQqGr5JQAC23oS"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4a062a304b141fc0
+    description: >-
+      <p>Pick 1 species you're familiar with. Your allies have @Identifier[keyword:gifted]{Gifted}
+      @Identifier[ability:snare]{Snare} against creatures of that species. You also have
+      @Identifier[keyword:limited]{Limited} @Identifier[ability:flanking]{Flanking} against creatures of that
+      species.</p><section class="teriock-section" data-section="requirements"><p>You are not
+      @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p></section><section class="teriock-section"
+      data-section="proficient"><p>You may instead pick up to @Identifier[core:proficiency-bonus]{P} species you're
+      familiar with.</p></section><section class="teriock-section" data-section="fluent"><p>You may instead pick up to
+      @Identifier[core:fluency-bonus]{F} species you're familiar with.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hunting-party.webp
     name: Hunting Party
     system:
@@ -107,26 +115,18 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>Pick 1 species you're familiar with. Your allies have @Identifier[keyword:gifted]{Gifted}
-          @Identifier[ability:snare]{Snare} against creatures of that species. You also have
-          @Identifier[keyword:limited]{Limited} @Identifier[ability:flanking]{Flanking} against creatures of that
-          species.</p>
-        fluent: <p>You may instead pick up to @Identifier[core:fluency-bonus]{F} species you're familiar with.</p>
-        proficient: <p>You may instead pick up to @Identifier[core:proficiency-bonus]{P} species you're familiar with.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hunting Party
-      requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-      skill: true
       slug: hunting-party
-      standard: true
-      sustained: true
       targets:
         - other
     type: ability
@@ -157,40 +157,32 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - lore
         - truth-detecting
       interaction: manifest
-      overview:
-        base: >-
-          <p>You recognize details about living creatures by sight. For a given creature, you know the
-          following.</p><ul><li>If it's a species you know of, even if it is obscured or
-          @Identifier[condition:disguised]{disguised}.</li><li>Its typical habitat and behavior.</li><li>Whether it is
-          predator or prey.</li><li>Whether it is adolescent or adult.</li><li>If it is native to the area you are
-          in.</li><li>Any noteworthy features of of the creature.</li></ul><p>You may also make a
-          @Identifier[tradecraft:hunter]{hunter} @Identifier[core:tradecrafts]{check} to learn more about the creature,
-          its behavior, its natural @Pack[teriock.abilities]{abilities}, or other details the
-          @Identifier[core:game-master]{GM} allows.</p><p>At @Identifier[core:game-master]{GM} discretion, you can also
-          spend 10 minutes studying a creature up close to get additional information.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "120"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Species Lore
-      skill: true
       slug: species-lore
-      standard: true
     type: ability
   - _id: V7lXEXqPJXLHnbds
     _key: "!items.effects!31e542529bb7e382.V7lXEXqPJXLHnbds"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.88756c8c064b2bad
+    description: >-
+      <p>@Identifier[property:weapon]{Weapon property armaments} you use are @Identifier[property:spell-turning]{spell
+      turning}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/spell-turning-weapons.webp
     name: Spell Turning Weapons
     system:
@@ -216,20 +208,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[property:weapon]{Weapon property armaments} you use are
-          @Identifier[property:spell-turning]{spell turning}.</p>
       powerSources:
         - primal
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Turning Weapons
-      skill: true
       slug: spell-turning-weapons
-      standard: true
       targets:
         - self
     type: ability

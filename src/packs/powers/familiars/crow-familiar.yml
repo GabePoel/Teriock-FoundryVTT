@@ -19,6 +19,15 @@ effects:
     _key: "!items.effects!e6703d156281fc6d.SjY1o3m5tgsAlMjd"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8ea4d2796e90be74
+    description: >-
+      <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
+      @Identifier[keyword:melee]{mêlée} @Identifier[property:weapon]{weapon}. It is
+      @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
+      @Pack[teriock.equipment]{equipment} can typically be made in this way, but the @Identifier[core:game-master]{GM}
+      may specify if other options are available to you.</p><section class="teriock-section"
+      data-section="proficient"><p>You can instead make up to @Identifier[core:proficiency-bonus]{P}
+      weapons.</p></section><section class="teriock-section" data-section="fluent"><p>You can instead make up to
+      @Identifier[core:fluency-bonus]{F} weapons.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/improvised-weapons.webp
     name: Improvised Weapons
     system:
@@ -62,25 +71,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1
-          @Identifier[keyword:melee]{mêlée} @Identifier[property:weapon]{weapon}. It is
-          @Identifier[property:improvised]{improvised}. Only common @Identifier[damage:mundane]{mundane}
-          @Pack[teriock.equipment]{equipment} can typically be made in this way, but the
-          @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
-        fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p>
-        proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} weapons.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improvised Weapons
-      skill: true
       slug: improvised-weapons
-      standard: true
       targets:
         - other
     type: ability
@@ -88,6 +89,13 @@ effects:
     _key: "!items.effects!e6703d156281fc6d.W4YwSpEVzporAUAg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaa59cf7fb2b88ab
+    description: >-
+      <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p><section
+      class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] does not cost any
+      @Identifier[core:hit-points-and-mana-points]{MP} when used on @Identifier[property:searchable]{searchable
+      equipment}. Otherwise, it costs 1 @Identifier[core:hit-points-and-mana-points]{MP}.</p></section><section
+      class="teriock-section" data-section="requirements"><p>Target's bearer is @Identifier[condition:down]{down} or
+      target it @Identifier[property:searchable]{searchable}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/unglue.webp
     name: Unglue
     system:
@@ -96,30 +104,19 @@ effects:
           common:
             - unglue
           type: common
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] does not cost any @Identifier[core:hit-points-and-mana-points]{MP} when used
-              on @Identifier[property:searchable]{searchable equipment}. Otherwise, it costs 1
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
       delivery: hand
       effectTypes:
         - stealing
       interaction: manifest
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Unglue
-      requirements: >-
-        <p>Target's bearer is @Identifier[condition:down]{down} or target it
-        @Identifier[property:searchable]{searchable}.</p>
-      skill: true
       slug: unglue
-      standard: true
       targets:
         - armament
     type: ability
@@ -128,11 +125,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Crow Familiar
 system:
   creatureType: crow
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

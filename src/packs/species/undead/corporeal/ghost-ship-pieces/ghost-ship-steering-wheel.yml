@@ -5,6 +5,16 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.HcJyFJb0Iz2iexql"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c02f2ec8c3f52a4
+    description: >-
+      <p>You aim your weapon with deadly precision, causing @Identifier[delivery:weapon]{weapon attacks} you make to be
+      @Identifier[keyword:warded]{warded}.</p><section class="teriock-section" data-section="requirements"><p>You must
+      remain stationary until you make the @Identifier[keyword:warded]{warded}
+      @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>If the @Identifier[delivery:weapon]{weapon attack} is
+      @Identifier[keyword:ranged]{ranged} then its range is doubled.</p></section><section class="teriock-section"
+      data-section="fluent"><p>If the @Identifier[delivery:weapon]{weapon attack} is @Identifier[keyword:ranged]{ranged}
+      then its range is instead tripled.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/accuracy.webp
     name: Accuracy
     system:
@@ -13,7 +23,6 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       executionTime:
         base: a2
       expirations:
@@ -23,30 +32,18 @@ effects:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You aim your weapon with deadly precision, causing @Identifier[delivery:weapon]{weapon attacks} you make to
-          be @Identifier[keyword:warded]{warded}.</p>
-        fluent: >-
-          <p>If the @Identifier[delivery:weapon]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-          then its range is instead tripled.</p>
-        proficient: >-
-          <p>If the @Identifier[delivery:weapon]{weapon attack} is a @Wiki[Category:Ranged equipment]{ranged attack},
-          then its range is doubled.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Accuracy
-      requirements: >-
-        <p>You must remain stationary until you make the @Identifier[keyword:warded]{warded}
-        @Identifier[interaction:attack]{attack}.</p>
-      skill: true
       slug: accuracy
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -54,6 +51,10 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.lodPRezQga0UICfa"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0edf94bf33b8d05a
+    description: >-
+      <p>You have @Identifier[keyword:limited]{Limited} @Identifier[ability:instant-awaken]{Instant Awaken} for allies
+      aboard the ship you are captaining.</p><section class="teriock-section" data-section="requirements"><p>You are
+      captaining a ship.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/captain-morale-awaken.webp
     name: Captain Morale Awaken
     system:
@@ -66,21 +67,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have @Identifier[keyword:limited]{Limited} @Identifier[ability:instant-awaken]{Instant Awaken} for
-          allies aboard the ship you are captaining.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Captain Morale Awaken
-      requirements: <p>You are captaining a ship.</p>
-      skill: true
       slug: captain-morale-awaken
-      standard: true
       targets:
         - self
     type: ability
@@ -88,6 +85,10 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.dQrOdTK2wVtSk1Au"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cf282d75ba3feff2
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
+      @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
+      @Identifier[condition:allured]{allured}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/construct-mind.webp
     name: Construct Mind
     system:
@@ -120,11 +121,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
-          @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
-          @Identifier[condition:allured]{allured}.</p>
       powerSources:
         - magical
       range:
@@ -180,28 +176,6 @@ effects:
         though it were a @Identifier[property:weapon]{weapon}.</p>
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
-          @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities}
-          are those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-          @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-          @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
-          @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-          @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
-          @Identifier[core:damage]{damage} has all the
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-          @Identifier[property:weapon]{weapon} would deal in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
-          Take [[/damage 1d10]]{1d10}
-          @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}: Take a
-          @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
-          @Identifier[delivery:self]{self delivery ability} you use is
-          @Identifier[keyword:warded]{warded}.</li></ul><p>For any other passive @Pack[teriock.properties]{properties}
-          that the @Pack[teriock.equipment]{equipment} may gain, your @Pack[teriock.bodyParts]{body parts} gain those
-          @Pack[teriock.properties]{properties}. Additionally, any @Wiki[Category:AV granting abilities]{natural AV} you
-          may have counts as @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} for these purposes.</p>
       powerSources:
         - martial
       preservedPaths:
@@ -219,6 +193,11 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.agwQOVQLZYGqkGHD"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e138089ee679e115
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles at
+      @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the ground
+      and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30 feet per 5
+      seconds).</p>
     img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
     name: Gliding
     system:
@@ -248,12 +227,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles
-          at @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the
-          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30
-          feet per 5 seconds).</p>
       powerSources:
         - magical
       range:
@@ -269,6 +242,9 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.vGh4S4JkemR18coR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e4f10469b5a423c1
+    description: >-
+      <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
+      @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/martial-arts.webp
     name: Martial Arts
     system:
@@ -281,20 +257,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
-          @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Martial Arts
-      skill: true
       slug: martial-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -302,6 +275,7 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.raWceMXF5twB7VDI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6453684d0d3c7a53
+    description: <p>You are a @Identifier[keyword:mastery]{master} @Identifier[tradecraft:mariner]{mariner}.</p>
     img: icons/skills/trades/profession-sailing-ship.webp
     name: Master Mariner
     system:
@@ -326,8 +300,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:mastery]{master} @Identifier[tradecraft:mariner]{mariner}.</p>
       powerSources:
         - martial
       range:
@@ -463,6 +435,11 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.88CeJZ2Z5x47h6r4"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d855ff1ebb086f7f
+    description: >-
+      <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of @Pack[teriock.abilities]{abilities},
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage}, and other
+      @Identifier[core:effects]{effects}. You also gain @Identifier[ability:healing-sensitivity]{Healing
+      Sensitivity}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/partial-undead.webp
     name: Partial Undead
     system:
@@ -495,12 +472,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
-          @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
-          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:healing-sensitivity]{Healing
-          Sensitivity}.</p>
       powerSources:
         - magical
       range:
@@ -516,6 +487,16 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.Prpz7LDezb5k9wwf"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2e216f53b653a40d
+    description: >-
+      <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
+      @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration is
+      @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
+      @Identifier[interaction:feat]{feat saves}.</p></aside><section class="teriock-section" data-section="fail"><p>If
+      you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
+      @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an enemy,
+      they become @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On
+      a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/rallying-cry.webp
     name: Rallying Cry
     system:
@@ -534,8 +515,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       duration:
         raw: "5"
@@ -544,37 +524,29 @@ effects:
         - healing
         - loud
         - mental
-      endCondition: <p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On a 4, this effect ends.</p>
       featSaveAttribute: int
       interaction: feat
-      overview:
-        base: >-
-          <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
-          @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration
-          is @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
-          @Identifier[interaction:feat]{feat saves}.</p></aside>
       powerSources:
         - magical
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Rallying Cry
-      results:
-        fail: >-
-          <p>If you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
-          @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an
-          enemy, they become @Identifier[condition:frightened]{frightened}.</p>
-      skill: true
       slug: rallying-cry
-      standard: true
     type: ability
   - _id: guQrhjgJOg7KRPxO
     _key: "!items.effects!9eb20816b3972d46.guQrhjgJOg7KRPxO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43e713fbe3b3e0b9
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-immunity.webp
     name: Spell Immunity
     system:
@@ -596,8 +568,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p>
       powerSources:
         - magical
       range:
@@ -605,7 +575,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Immunity
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
       slug: spell-immunity
       targets:
         - self
@@ -614,6 +583,14 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.brghUKUe52z9r1Sy"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8axMH45Og1OFpGIu
+    description: >-
+      <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
+      @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
+      target abilities]{abilities that target them} (although they cannot be @Identifier[property:shattered]{shattered}
+      or @Identifier[property:destroyed]{destroyed}). You may @Identifier[interaction:block]{block} with them and their
+      @Identifier[interaction:block]{BV} is +1.</p><section class="teriock-section" data-section="proficient"><p>The
+      @Identifier[interaction:block]{BV} is now +2.</p></section><section class="teriock-section"
+      data-section="fluent"><p>The @Identifier[interaction:block]{BV} is now +3.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/defensive-martial-arts.webp
     name: Defensive Martial Arts
     system:
@@ -673,25 +650,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
-          target abilities]{abilities that target them} (although they cannot be
-          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-          @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is +1.</p>
-        fluent: <p>The @Identifier[interaction:block]{BV} is now +3.</p>
-        proficient: <p>The @Identifier[interaction:block]{BV} is now +2.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Defensive Martial Arts
-      skill: true
       slug: defensive-martial-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -699,6 +668,13 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.I6M9H75637Nk2gDF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
+    description: >-
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
+      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
+      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
+      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
+      @Identifier[core:healing]{healing} effect. This does not consume any of your
+      @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -715,14 +691,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
       powerSources:
         - magical
       range:
@@ -738,6 +706,9 @@ effects:
     _key: "!items.effects!9eb20816b3972d46.PUUgDGHHbSyQexT1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.GTwa9EG1h2n986ZO
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[keyword:awaken]{awakened}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/instant-awaken.webp
     name: Instant Awaken
     system:
@@ -757,19 +728,27 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Instant Awaken
-      results:
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[keyword:awaken]{awakened}.</p>
-      skill: true
       slug: instant-awaken
-      standard: true
     type: ability
   - _id: 4K84pgk8oBsQ67JR
     _key: "!items.effects!9eb20816b3972d46.4K84pgk8oBsQ67JR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.RyFFAAlAAYdNnAGF
+    description: >-
+      <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
+      @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities that
+      target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
+      @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+      @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p><section
+      class="teriock-section" data-section="proficient"><p>The damage die is instead [[/damage
+      1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is instead
+      [[/damage 1d8]]{1d8}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
     name: Offensive Martial Arts
     system:
@@ -853,25 +832,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
-          @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities
-          that target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
-          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-          @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p>
-        fluent: <p>The damage die is instead [[/damage 1d8]]{1d8}.</p>
-        proficient: <p>The damage die is instead [[/damage 1d6]]{1d6}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Offensive Martial Arts
-      skill: true
       slug: offensive-martial-arts
-      standard: true
       targets:
         - self
     type: ability
@@ -879,17 +850,16 @@ folder: b7395e9186081f19
 img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-steering-wheel.webp
 name: Ghost Ship Steering Wheel
 system:
-  appearance: <p>Animated pieces of old ships.</p>
   br: 23
   description: >-
     <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost ship
-    pieces} that collectively make up a complete ship.</p>
+    pieces} that collectively make up a complete ship.</p><section class="teriock-section"
+    data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:knight]{Knight}. Gain 1
+    innate @Pack[teriock.classes]{rank} in @Identifier[class:corsair]{Corsair} per
+    @Identifier[creature:ghost-ship-mast]{ghost ship mast} in party.</p></section><section class="teriock-section"
+    data-section="appearance"><p>Animated pieces of old ships.</p></section>
   families:
     - ghost-ship-piece
-  innateRanks: >-
-    <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:knight]{Knight}. Gain 1 innate
-    @Pack[teriock.classes]{rank} in @Identifier[class:corsair]{Corsair} per @Identifier[creature:ghost-ship-mast]{ghost
-    ship mast} in party.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-steering-wheel.webp
     ring: true

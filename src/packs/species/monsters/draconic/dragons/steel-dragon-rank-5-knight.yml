@@ -7,6 +7,12 @@ effects:
     _key: "!items.effects!GdVIsC6M3H3OhQLi.p6uxscnoyCy8JtwB"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b58996906c5c62e3
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>You and the @Identifier[core:targets]{target} are
+      @Identifier[keyword:vulnerability]{vulnerable} to each other.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{target's}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -26,9 +32,6 @@ effects:
       duration:
         raw: "1"
         unit: minute
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
@@ -37,24 +40,24 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Taunt
-      results:
-        fail: >-
-          <p>You and the @Identifier[core:targets]{target} are @Identifier[keyword:vulnerability]{vulnerable} to each
-          other.</p>
-      skill: true
       slug: taunt
-      standard: true
     type: ability
   - _id: 3g1a1LvEjlpO8mii
     _key: "!items.effects!GdVIsC6M3H3OhQLi.3g1a1LvEjlpO8mii"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1ea706273a40abd1
+    description: >-
+      <p>You gain @Identifier[ability:master-weapon-smith]{Master Weapon Smith} and
+      @Identifier[ability:runic-weapons]{Runic Weapons}.</p>
     flags:
       teriock:
         category: support
@@ -71,20 +74,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:master-weapon-smith]{Master Weapon Smith} and
-          @Identifier[ability:runic-weapons]{Runic Weapons}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapon Master
-      skill: true
       slug: weapon-master
-      standard: true
       targets:
         - self
     type: ability
@@ -92,6 +92,9 @@ effects:
     _key: "!items.effects!GdVIsC6M3H3OhQLi.OpizkzgBUNhVfLNp"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.29d83a03609fbb9a
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In addition,
+      you gain the ability to create @Identifier[property:master-crafted]{Master Crafted} weapons.</p>
     img: systems/teriock/src/assets/thumbnails/ability/master-weapon-smith.webp
     name: Master Weapon Smith
     system:
@@ -117,20 +120,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In
-          addition, you gain the ability to create @Identifier[property:master-crafted]{Master Crafted} weapons.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Master Weapon Smith
-      skill: true
       slug: master-weapon-smith
-      standard: true
       targets:
         - self
     type: ability
@@ -138,6 +138,9 @@ effects:
     _key: "!items.effects!GdVIsC6M3H3OhQLi.zWvNyliUR5izM9WU"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f48c3fc32a01ac3b
+    description: >-
+      <p>The @Identifier[core:targets]{targeted} @Identifier[property:weapon]{weapon} becomes
+      @Identifier[property:runic]{runic}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/runic-weapons.webp
     name: Runic Weapons
     system:
@@ -154,8 +157,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "24"
@@ -167,22 +169,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{targeted} @Identifier[property:weapon]{weapon} becomes
-          @Identifier[property:runic]{runic}.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Runic Weapons
-      ritual: true
-      skill: true
       slug: runic-weapons
-      standard: true
       targets:
         - weapon
     type: ability

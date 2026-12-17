@@ -1,5 +1,10 @@
 _id: 78a12e93c2a29241
 _key: "!effects!78a12e93c2a29241"
+description: >-
+  <p>You become @Identifier[condition:ethereal]{Ethereal}.</p><section class="teriock-section"
+  data-section="elderSorcery"><p>I [[lookup @this.doc.name style=lower]].</p></section><section class="teriock-section"
+  data-section="endCondition"><p>At the end of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}.
+  If either of these dice roll a 4, this effect ends.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/flash-ethereal.webp
 name: Flash Ethereal
 system:
@@ -9,19 +14,13 @@ system:
       type: status
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: self
   duration:
     raw: "1"
     unit: minute
-  elderSorcery: true
-  elderSorceryIncant: <p>I [[lookup @this.doc.name style=lower]].</p>
   elements:
     - necromancy
-  endCondition: >-
-    <p>At the end of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of these dice
-    roll a 4, this effect ends.</p>
   expirations:
     - _id: 66672059c7a29a30
       method: roll
@@ -30,17 +29,17 @@ system:
       type: combat
   interaction: manifest
   kind: special
-  overview:
-    base: <p>You become @Identifier[condition:ethereal]{Ethereal}.</p>
   powerSources:
     - magical
+  provisions:
+    - elderSorcery
+    - spell
   range:
     unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Flash Ethereal
   slug: flash-ethereal
-  spell: true
   targets:
     - self
   warded: true

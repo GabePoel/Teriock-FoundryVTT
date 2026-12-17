@@ -1,5 +1,13 @@
 _id: 2df0fe3db5f1d113
 _key: "!effects!2df0fe3db5f1d113"
+description: >-
+  <p>You enchant an area no larger than 30 feet in any direction. Creatures within this area that are lower
+  @Identifier[core:leveling-up]{level} than you cannot knowingly lie. Any other creature must make a [[/tc
+  courtier]]{courtier check} with a @Identifier[core:difficulty-class]{DC} equal to the difference between your
+  @Identifier[core:leveling-up]{level} and theirs when they enter. If they fail, they cannot knowingly lie. You do not
+  know the results of the check.</p><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+  increases by 24 hours.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/circle-of-truth.webp
 name: Circle of Truth
 system:
@@ -30,8 +38,7 @@ system:
       type: region
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: hand
   duration:
     raw: "8"
@@ -46,30 +53,21 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p>
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>You enchant an area no larger than 30 feet in any direction. Creatures within this area that are lower
-      @Identifier[core:leveling-up]{level} than you cannot knowingly lie. Any other creature must make a [[/tc
-      courtier]]{courtier check} with a @Identifier[core:difficulty-class]{DC} equal to the difference between your
-      @Identifier[core:leveling-up]{level} and theirs when they enter. If they fail, they cannot knowingly lie. You do
-      not know the results of the check.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - ritual
+    - rotator
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Circle of Truth
-  ritual: true
-  rotator: true
   slug: circle-of-truth
-  spell: true
-  standard: true
   targets:
     - area
 type: ability

@@ -5,6 +5,12 @@ effects:
     _key: "!items.effects!9c72540317a2ef8e.xWXijOOS3a8yqqLv"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
+    description: >-
+      <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
+      creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+      @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
+      creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
     name: Advanced Smell
     system:
@@ -17,23 +23,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
-          @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-          creatures in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Advanced Smell
-      requirements: <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
-      skill: true
       slug: advanced-smell
-      standard: true
       targets:
         - self
       upgrades:
@@ -45,6 +45,10 @@ effects:
     _key: "!items.effects!9c72540317a2ef8e.f2UZl448yNCZkR82"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2b31a644ef36f5de
+    description: >-
+      <p>You are @Identifier[keyword:resistance]{resistant} to @Identifier[effect:disease]{disease} and have a
+      @Identifier[core:boons-and-banes]{boon} on @Identifier[interaction:feat]{feat saves} against
+      @Identifier[effect:disease]{disease}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/disease-resistance.webp
     name: Disease Resistance
     system:
@@ -62,11 +66,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:resistance]{resistant} to @Identifier[effect:disease]{disease} and have a
-          @Identifier[core:boons-and-banes]{boon} on @Identifier[interaction:feat]{feat saves} against
-          @Identifier[effect:disease]{disease}.</p>
       powerSources:
         - martial
       range:
@@ -96,6 +95,11 @@ effects:
     _key: "!items.effects!9c72540317a2ef8e.rACTX9nU5MqL91tF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c43c5ea09e100d5
+    description: >-
+      <p>You have a powerful sense of smell that lets you know the location of all @Identifier[core:targets]{targets}
+      within 10 feet.</p><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
+      @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/scent-seeing.webp
     name: Scent Seeing
     system:
@@ -122,23 +126,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a powerful sense of smell that lets you know the location of all
-          @Identifier[core:targets]{targets} within 10 feet.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scent Seeing
-      requirements: >-
-        <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
-        @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p>
-      skill: true
       slug: scent-seeing
-      standard: true
       targets:
         - self
     type: ability
@@ -147,11 +145,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Monitor Lizard Familiar
 system:
   creatureType: monitor-lizard
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

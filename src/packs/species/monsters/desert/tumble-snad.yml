@@ -5,6 +5,15 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.Rs2a22ZffE6kWXtz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5c693a8ba90502ed
+    description: >-
+      <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
+      @Identifier[condition:frenzied]{frenzied}.</p><section class="teriock-section" data-section="proficient"><p>You
+      gain an additional 5 × @Identifier[core:proficiency-bonus]{P} @Identifier[core:temporary-hit-points]{temporary HP}
+      and gain @Identifier[ability:fast]{Fast}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
+      @Identifier[core:temporary-hit-points]{temporary HP} and gain
+      @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
     name: Berserk
     system:
@@ -46,7 +55,6 @@ effects:
       duration:
         raw: "5"
         unit: minute
-      endCondition: <p>You die or 1 minute passes without combat.</p>
       expirations:
         - _id: b50b3ee67eddc9f9
           statuses:
@@ -54,26 +62,17 @@ effects:
               - dead
           type: status
       interaction: manifest
-      overview:
-        base: >-
-          <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
-          @Identifier[condition:frenzied]{frenzied}.</p>
-        fluent: >-
-          <p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
-          @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:swift]{Swift}.</p>
-        proficient: >-
-          <p>You gain an additional 5 × @Identifier[core:proficiency-bonus]{P}
-          @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:fast]{Fast}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Berserk
-      skill: true
       slug: berserk
-      standard: true
       targets:
         - self
     type: ability
@@ -81,6 +80,9 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.Tsxq9eTl45Md3OsW"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c71fdb57374ade38
+    description: >-
+      <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't have
+      @Identifier[property:prehensile]{prehensile body parts}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/carrying.webp
     name: Carrying
     system:
@@ -93,10 +95,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
-          have @Identifier[property:prehensile]{prehensile body parts}.</p>
       powerSources:
         - martial
       range:
@@ -112,6 +110,9 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.p7zVwUw7SJtk9hz2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5d7a1ffdffe63805
+    description: >-
+      <p>If you would take a @Identifier[effect:transformation]{transformation effect}, you instead
+      @Identifier[core:healing]{heal}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/channel-transformation.webp
     name: Channel Transformation
     system:
@@ -127,10 +128,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>If you would take a @Identifier[effect:transformation]{transformation effect}, you instead
-          @Identifier[core:healing]{heal}.</p>
       powerSources:
         - magical
       range:
@@ -146,6 +143,9 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.gXZQkKQWMBeo7aQh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fc5f4122bf8815be
+    description: >-
+      <p>You are @Identifier[keyword:hexseal]{hexseal} to @Identifier[effect:transformation]{transformation
+      effects}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/form-control.webp
     name: Form Control
     system:
@@ -166,10 +166,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:hexseal]{hexseal} to @Identifier[effect:transformation]{transformation
-          effects}.</p>
       powerSources:
         - magical
       range:
@@ -185,6 +181,10 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.miEjKJ7WvzodnNF2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+    description: >-
+      <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+      @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+      consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
     name: Giant Strength
     system:
@@ -203,21 +203,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Giant Strength
-      skill: true
       slug: giant-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -229,6 +225,11 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.RRAPFdSU8umhfg8Y"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -289,23 +290,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -403,6 +398,13 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.LpB6GMbskY6p2I8f"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/snare.webp
     name: Snare
     system:
@@ -414,9 +416,6 @@ effects:
         raw: 1
       duration:
         unit: unlimited
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -437,15 +436,13 @@ effects:
           type: combat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Snare
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: snare
-      standard: true
       targets:
         - leg
     type: ability
@@ -485,6 +482,11 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.L0TabGUV1Zr6yKId"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fa4334f5eefe523e
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>You take @Identifier[damage:fire]{fire damage}. This
+      triggers automatically. You cannot choose to not use it if you are able to.</p></section><section
+      class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} creatures take [[/damage
+      1d10[fire]]]{1d10 fire} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/tinder-box.webp
     name: Tinder Box
     system:
@@ -513,19 +515,20 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Tinder Box
-      results:
-        fail: >-
-          <p>@Identifier[core:targets]{Target} creatures take [[/damage 1d10[fire]]]{1d10 fire}
-          @Identifier[core:damage]{damage}.</p>
       slug: tinder-box
-      trigger: >-
-        <p>You take @Identifier[damage:fire]{fire damage}. This triggers automatically. You cannot choose to not use it
-        if you are able to.</p>
     type: ability
   - _id: EjQmlhKdV8Qb4CeS
     _key: "!items.effects!e781990bc3ad4636.EjQmlhKdV8Qb4CeS"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.091ad414d8b0e678
+    description: >-
+      <p>If you use [[lookup @this.doc.name]] on a @Pack[teriock.creatures]{creature} at least one
+      @Identifier[core:size]{size category} smaller than you, add [[/damage 1d6]]{1d6} @Identifier[core:damage]{damage}
+      to its @Identifier[core:standard-and-critical-damage]{standard damage}.</p><section class="teriock-section"
+      data-section="trigger"><p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target}
+      and becoming adjacent to them.</p></section><section class="teriock-section" data-section="hit"><p>Deal
+      @Identifier[core:standard-and-critical-damage]{standard damage}.</p></section><section class="teriock-section"
+      data-section="critHit"><p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/trample.webp
     name: Trample
     system:
@@ -543,11 +546,6 @@ effects:
       executionTime:
         base: r0
       maneuver: reactive
-      overview:
-        base: >-
-          <p>If you use [[lookup @this.doc.name]] on a @Pack[teriock.creatures]{creature} at least one
-          @Identifier[core:size]{size category} smaller than you, add [[/damage 1d6]]{1d6}
-          @Identifier[core:damage]{damage} to its @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       piercing:
         raw: 2
       powerSources:
@@ -555,18 +553,13 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Trample
-      results:
-        critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
-        hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
       slug: trample
-      trigger: >-
-        <p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming
-        adjacent to them.</p>
     type: ability
   - _id: sPt7Z7zexd9taBjG
     _key: "!items.effects!e781990bc3ad4636.sPt7Z7zexd9taBjG"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fa1d5f3fe195a923
+    description: <p>You @Identifier[keyword:resistance]{resist} @Identifier[damage:vine]{vine damage}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/vine-damage-resistance.webp
     name: Vine Damage Resistance
     system:
@@ -586,8 +579,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You @Identifier[keyword:resistance]{resist} @Identifier[damage:vine]{vine damage}.</p>
       powerSources:
         - magical
       range:
@@ -603,6 +594,10 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.OXRO52eK587RaIyP"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -616,21 +611,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -642,6 +633,7 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.ufLxWmqby5Dwj5NV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -655,20 +647,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -676,6 +665,9 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.tGlkUD27J2KSssSc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -689,20 +681,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -714,6 +703,14 @@ effects:
     _key: "!items.effects!e781990bc3ad4636.HYOL5MnjdNszPhaF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+    description: >-
+      <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+      triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+      have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+      @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+      @Identifier[core:damage]{damage} again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
     name: Mêlée Damage Boost
     showIcon: 0
@@ -727,35 +724,26 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-          triggering @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Mêlée Damage Boost
-      skill: true
       slug: melee-damage-boost
-      standard: true
-      trigger: >-
-        <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
 folder: 8185a98b7551093c
 img: systems/teriock/src/assets/thumbnails/creature/tumble-snad.webp
 name: Tumble Snad
 system:
-  appearance: <p>Strange giant tumbleweeds that seem to be part tentacle as well.</p>
   br: 8
   description: >-
     <p>Tumble snads sometimes have other @Pack[teriock.equipment]{equipment} tangled up in them and sometimes use
     @Identifier[property:weapon]{weapons} they tangle up. Oftentimes [[lookup @this.doc.name style=lower]]s accidentally
-    burn each other to @Identifier[condition:dead]{death}.</p>
+    burn each other to @Identifier[condition:dead]{death}.</p><section class="teriock-section"
+    data-section="appearance"><p>Strange giant tumbleweeds that seem to be part tentacle as well.</p></section>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/tumble-snad.webp
     ring: true

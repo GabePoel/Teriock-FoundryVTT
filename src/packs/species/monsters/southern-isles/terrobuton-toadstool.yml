@@ -37,6 +37,7 @@ effects:
     _key: "!items.effects!23dd19585361c834.C8L4HJDteiFsttH3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4ef7b58f3074bf1c
+    description: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:fire]{fire damage}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/fire-damage-immunity.webp
     name: Fire Damage Immunity
     system:
@@ -56,8 +57,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[damage:fire]{fire damage}.</p>
       powerSources:
         - magical
       range:
@@ -73,6 +72,7 @@ effects:
     _key: "!items.effects!23dd19585361c834.tZhZZhAbkJ8VYMvL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a47673c035f0ea5
+    description: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:lightning]{lightning effects}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/lightning-immunity.webp
     name: Lightning Immunity
     system:
@@ -90,8 +90,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:lightning]{lightning effects}.</p>
       powerSources:
         - primal
       range:
@@ -201,6 +199,13 @@ effects:
     _key: "!items.effects!23dd19585361c834.cVBcPpKNrBKU8V82"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c86ef5877a48d710
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror}
+      @Identifier[core:damage]{damage} to target.</p></section><section class="teriock-section"
+      data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+      terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/terror-ball.webp
     name: Terror Ball
     system:
@@ -216,26 +221,21 @@ effects:
         - damaging
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Terror Ball
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: <p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror} @Identifier[core:damage]{damage} to target.</p>
       slug: terror-ball
-      spell: true
-      standard: true
     type: ability
   - _id: tFnsgmRf92Lu7WhJ
     _key: "!items.effects!23dd19585361c834.tFnsgmRf92Lu7WhJ"
@@ -273,12 +273,12 @@ folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/creature/terrobuton-toadstool.webp
 name: Terrobuton Toadstool
 system:
-  appearance: <p>Large hybrid mushroom-@Identifier[creature:toad]{toads}. Terrobuton toadstools are red with black spots.</p>
   br: 4
   description: >-
     <p>Immature @Identifier[creature:deathcap-toadstool]{deathcap toadstools}. They are very dangerous but have many
     uses when properly harvested by herbalists. Terrobuton toadstools cannot yet hop and are rooted to old logs and
-    decaying matter.</p>
+    decaying matter.</p><section class="teriock-section" data-section="appearance"><p>Large hybrid
+    mushroom-@Identifier[creature:toad]{toads}. Terrobuton toadstools are red with black spots.</p></section>
   families:
     - amphibian
   morph:

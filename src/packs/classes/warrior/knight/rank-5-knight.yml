@@ -5,6 +5,17 @@ effects:
     _key: "!items.effects!23f54898abcb8eed.otmQfm8JwQvgfOUN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf50ff94a38d2e1
+    description: >-
+      <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup @this.doc.name]]
+      can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><aside
+      class="notification info"><p>This ability can trigger in the middle of @Identifier[ability:move]{moving}. You
+      could approach an enemy, trigger this ability, take an @Identifier[ability:opportunity-attack]{Opportunity Attack}
+      against them, keep moving towards them, and trigger this ability again.</p></aside><section
+      class="teriock-section" data-section="trigger"><p>Moving at least 10 feet in a straight line towards the
+      @Identifier[core:targets]{target} and becoming adjacent to them.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     flags:
       teriock:
         category: combat
@@ -16,35 +27,27 @@ effects:
       executionTime:
         base: r0
       maneuver: reactive
-      overview:
-        base: >-
-          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
-          @this.doc.name]] can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity
-          Attack}.</p></aside><aside class="notification info"><p>This ability can trigger in the middle of
-          @Identifier[ability:move]{moving}. You could approach an enemy, trigger this ability, take an
-          @Identifier[ability:opportunity-attack]{Opportunity Attack} against them, keep moving towards them, and
-          trigger this ability again.</p></aside>
       piercing:
         raw: 2
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Battle Charge
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: battle-charge
-      standard: true
-      trigger: >-
-        <p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming
-        adjacent to them.</p>
     type: ability
   - _id: yhs17sF1okrnhirI
     _key: "!items.effects!23f54898abcb8eed.yhs17sF1okrnhirI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.482911f78a64a6c5
+    description: >-
+      <p>You wave your hand over a weapon as arcane runes appear on its surface. While you are
+      @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted} weapon, it is
+      @Identifier[property:runic]{runic} and effects that would render it @Identifier[property:destroyed]{destroyed}
+      cause it to be @Identifier[property:shattered]{shattered} instead.</p>
     flags:
       teriock:
         category: support
@@ -65,8 +68,7 @@ effects:
         components:
           - somatic
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "8"
@@ -80,24 +82,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You wave your hand over a weapon as arcane runes appear on its surface. While you are
-          @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted} weapon, it is
-          @Identifier[property:runic]{runic} and effects that would render it @Identifier[property:destroyed]{destroyed}
-          cause it to be @Identifier[property:shattered]{shattered} instead.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Mystic Weapon Repair
-      ritual: true
-      skill: true
       slug: mystic-weapon-repair
-      standard: true
       targets:
         - weapon
     type: ability
@@ -105,6 +102,16 @@ effects:
     _key: "!items.effects!23f54898abcb8eed.pg50QWBmgeGGvg7O"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2e216f53b653a40d
+    description: >-
+      <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
+      @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration is
+      @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
+      @Identifier[interaction:feat]{feat saves}.</p></aside><section class="teriock-section" data-section="fail"><p>If
+      you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
+      @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an enemy,
+      they become @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On
+      a 4, this effect ends.</p></section>
     flags:
       teriock:
         category: support
@@ -126,8 +133,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: aura
       duration:
         raw: "5"
@@ -136,37 +142,32 @@ effects:
         - healing
         - loud
         - mental
-      endCondition: <p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On a 4, this effect ends.</p>
       featSaveAttribute: int
       interaction: feat
-      overview:
-        base: >-
-          <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
-          @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration
-          is @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
-          @Identifier[interaction:feat]{feat saves}.</p></aside>
       powerSources:
         - magical
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Rallying Cry
-      results:
-        fail: >-
-          <p>If you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
-          @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an
-          enemy, they become @Identifier[condition:frightened]{frightened}.</p>
-      skill: true
       slug: rallying-cry
-      standard: true
     type: ability
   - _id: p6uxscnoyCy8JtwB
     _key: "!items.effects!23f54898abcb8eed.p6uxscnoyCy8JtwB"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b58996906c5c62e3
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>You and the @Identifier[core:targets]{target} are
+      @Identifier[keyword:vulnerability]{vulnerable} to each other.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{target's}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -186,9 +187,6 @@ effects:
       duration:
         raw: "1"
         unit: minute
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
@@ -197,24 +195,24 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Taunt
-      results:
-        fail: >-
-          <p>You and the @Identifier[core:targets]{target} are @Identifier[keyword:vulnerability]{vulnerable} to each
-          other.</p>
-      skill: true
       slug: taunt
-      standard: true
     type: ability
   - _id: MRAS29b0On4vPKnY
     _key: "!items.effects!23f54898abcb8eed.MRAS29b0On4vPKnY"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ae0660890181252f
+    description: >-
+      <p>You gain @Identifier[ability:triumphant-healing-surge]{Triumphant Healing Surge} and
+      @Identifier[ability:withstand]{Withstand}.</p>
     flags:
       teriock:
         category: combat
@@ -231,20 +229,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:triumphant-healing-surge]{Triumphant Healing Surge} and
-          @Identifier[ability:withstand]{Withstand}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Warrior Stance
-      skill: true
       slug: warrior-stance
-      standard: true
       targets:
         - self
       upgrades:
@@ -256,6 +251,9 @@ effects:
     _key: "!items.effects!23f54898abcb8eed.3g1a1LvEjlpO8mii"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1ea706273a40abd1
+    description: >-
+      <p>You gain @Identifier[ability:master-weapon-smith]{Master Weapon Smith} and
+      @Identifier[ability:runic-weapons]{Runic Weapons}.</p>
     flags:
       teriock:
         category: support
@@ -272,20 +270,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:master-weapon-smith]{Master Weapon Smith} and
-          @Identifier[ability:runic-weapons]{Runic Weapons}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Weapon Master
-      skill: true
       slug: weapon-master
-      standard: true
       targets:
         - self
     type: ability
@@ -293,6 +288,9 @@ effects:
     _key: "!items.effects!23f54898abcb8eed.IG2HplPcN9LVcxzV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.29d83a03609fbb9a
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In addition,
+      you gain the ability to create @Identifier[property:master-crafted]{Master Crafted} weapons.</p>
     img: systems/teriock/src/assets/thumbnails/ability/master-weapon-smith.webp
     name: Master Weapon Smith
     system:
@@ -318,20 +316,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In
-          addition, you gain the ability to create @Identifier[property:master-crafted]{Master Crafted} weapons.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Master Weapon Smith
-      skill: true
       slug: master-weapon-smith
-      standard: true
       targets:
         - self
     type: ability
@@ -339,6 +334,9 @@ effects:
     _key: "!items.effects!23f54898abcb8eed.qf3hMbSRsuokiXTJ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f48c3fc32a01ac3b
+    description: >-
+      <p>The @Identifier[core:targets]{targeted} @Identifier[property:weapon]{weapon} becomes
+      @Identifier[property:runic]{runic}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/runic-weapons.webp
     name: Runic Weapons
     system:
@@ -355,8 +353,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "24"
@@ -368,22 +365,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{targeted} @Identifier[property:weapon]{weapon} becomes
-          @Identifier[property:runic]{runic}.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Runic Weapons
-      ritual: true
-      skill: true
       slug: runic-weapons
-      standard: true
       targets:
         - weapon
     type: ability
@@ -391,6 +385,9 @@ effects:
     _key: "!items.effects!23f54898abcb8eed.Zpxe5RsuasYADD7j"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7d0230842661c0e5
+    description: >-
+      <p>You @Identifier[core:healing]{heal}.</p><section class="teriock-section"
+      data-section="trigger"><p>@Identifier[condition:down]{Dropping} an opponent.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/triumphant-healing-surge.webp
     name: Triumphant Healing Surge
     system:
@@ -407,26 +404,30 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>You @Identifier[core:healing]{heal}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Triumphant Healing Surge
-      skill: true
       slug: triumphant-healing-surge
-      standard: true
       targets:
         - self
-      trigger: <p>@Identifier[condition:down]{Dropping} an opponent.</p>
     type: ability
   - _id: tF7v9cS1uQVVeay7
     _key: "!items.effects!23f54898abcb8eed.tF7v9cS1uQVVeay7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.896d98c58238c8d7
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{body hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply.</p><section
+      class="teriock-section" data-section="trigger"><p>You would take
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="requirements"><p>You
+      are not @Identifier[damage:hack]{body hacked}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/withstand.webp
     name: Withstand
     system:
@@ -448,24 +449,19 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{body hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Withstand
-      requirements: <p>You are not @Identifier[damage:hack]{body hacked}.</p>
-      skill: true
       slug: withstand
-      standard: true
       targets:
         - self
-      trigger: <p>You would take @Identifier[core:damage]{damage}.</p>
     type: ability
 folder: 00689e4c34a8455c
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-knight.webp

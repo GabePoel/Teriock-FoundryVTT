@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!391d0f8b89e39fc7.z7i2gC8kIWPNzvxl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.63b8c75f371412f7
+    description: >-
+      <p>Anything held by the @Identifier[core:targets]{targeted} arm is knocked out of its grasp. This triggers
+      @Identifier[ability:catch-item]{Catch Item}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/disarm.webp
     name: Disarm
     system:
@@ -23,18 +26,15 @@ effects:
           localIdentifiers:
             - ability:catch-item
           type: useDocuments
-      overview:
-        base: >-
-          <p>Anything held by the @Identifier[core:targets]{targeted} arm is knocked out of its grasp. This triggers
-          @Identifier[ability:catch-item]{Catch Item}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Disarm
-      skill: true
       slug: disarm
-      standard: true
       targets:
         - arm
     type: ability
@@ -42,6 +42,13 @@ effects:
     _key: "!items.effects!391d0f8b89e39fc7.d1dRqZrY8Gc6jYl1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+    description: >-
+      <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
+      accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target} takes
+      1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+      chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending
+      on what you chose.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hack.webp
     name: Hack
     system:
@@ -51,25 +58,15 @@ effects:
             - arm
             - leg
           type: hacks
-      overview:
-        base: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
-          accordingly.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Hack
-      results:
-        critHit: >-
-          <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p>
-        hit: >-
-          <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-          leg, depending on what you chose.</p>
-      skill: true
       slug: hack
-      standard: true
       targets:
         - arm
         - leg
@@ -110,40 +107,32 @@ effects:
           type: tradecraft
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       effectTypes:
         - lore
         - truth-detecting
       interaction: manifest
-      overview:
-        base: >-
-          <p>You recognize details about living creatures by sight. For a given creature, you know the
-          following.</p><ul><li>If it's a species you know of, even if it is obscured or
-          @Identifier[condition:disguised]{disguised}.</li><li>Its typical habitat and behavior.</li><li>Whether it is
-          predator or prey.</li><li>Whether it is adolescent or adult.</li><li>If it is native to the area you are
-          in.</li><li>Any noteworthy features of of the creature.</li></ul><p>You may also make a
-          @Identifier[tradecraft:hunter]{hunter} @Identifier[core:tradecrafts]{check} to learn more about the creature,
-          its behavior, its natural @Pack[teriock.abilities]{abilities}, or other details the
-          @Identifier[core:game-master]{GM} allows.</p><p>At @Identifier[core:game-master]{GM} discretion, you can also
-          spend 10 minutes studying a creature up close to get additional information.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "120"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Species Lore
-      skill: true
       slug: species-lore
-      standard: true
     type: ability
   - _id: YXkj0Qmqht2RsBux
     _key: "!items.effects!391d0f8b89e39fc7.YXkj0Qmqht2RsBux"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -177,20 +166,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability

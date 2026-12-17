@@ -19,6 +19,16 @@ effects:
     _key: "!items.effects!714b741c89a5ffe7.XgbtLa2zbx4nhfOm"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c9a75c65c73fc72
+    description: >-
+      <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
+      @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
+      @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
+      @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
+      @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the armament
+      itself can be @Identifier[keyword:boosted]{boosted} in this way.</p><section class="teriock-section"
+      data-section="requirements"><p>You are not @Identifier[core:sustained]{sustaining} [[lookup
+      @this.doc.name]].</p></section><section class="teriock-section" data-section="endCondition"><p>You move or are
+      moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/crit-elite.webp
     name: Crit Elite
     system:
@@ -46,7 +56,6 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: lTiZALQhWDYH7uP2
           triggers:
@@ -54,26 +63,18 @@ effects:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You aim with deadly precision, causing the next @Identifier[interaction:attack]{attack} you make with an
-          @Pack[teriock.equipment]{armament} to be @Identifier[keyword:boosted]{boosted}. This
-          @Identifier[interaction:attack]{attack} must hit the @Identifier[core:targets]{target's}
-          @Identifier[target:vitals]{vitals} (@Identifier[core:armor-class]{AC} + 3) or the
-          @Identifier[interaction:attack]{attack} does nothing. Only the @Identifier[core:damage]{damage} from the
-          armament itself can be @Identifier[keyword:boosted]{boosted} in this way.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Crit Elite
-      requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-      skill: true
       slug: crit-elite
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -81,6 +82,9 @@ effects:
     _key: "!items.effects!714b741c89a5ffe7.M9ekjE0dm759NVHM"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -114,20 +118,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -136,11 +137,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Alligator Familiar
 system:
   creatureType: alligator
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

@@ -5,6 +5,14 @@ effects:
     _key: "!items.effects!27c05953b37f9e5f.0EQaGjqrpEjgyaL0"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.746fee84700f8918
+    description: >-
+      <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
+      @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p><section
+      class="teriock-section" data-section="proficient"><p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/brace.webp
     name: Brace
     system:
@@ -51,30 +59,24 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
-          @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p>
-        fluent: <p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-        proficient: <p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Brace
-      skill: true
       slug: brace
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -96,6 +98,11 @@ effects:
     _key: "!items.effects!27c05953b37f9e5f.uIZumcLjOgMcReMz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8326cdc148aa31f3
+    description: >-
+      <p>You are @Identifier[keyword:resistance]{resistant} to being @Identifier[delivery:bite]{bite delivery
+      abilities}.</p><aside class="notification warning"><p>This does not make you
+      @Identifier[keyword:resistance]{resistant} to all @Identifier[delivery:weapon]{weapon delivery abilities} where a
+      @Identifier[body:mouth]{mouth} is the @Identifier[property:weapon]{weapon} being used.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/inedible.webp
     name: Inedible
     system:
@@ -114,12 +121,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:resistance]{resistant} to being @Identifier[delivery:bite]{bite delivery
-          abilities}.</p><aside class="notification warning"><p>This does not make you
-          @Identifier[keyword:resistance]{resistant} to all @Identifier[delivery:weapon]{weapon delivery abilities}
-          where a @Identifier[body:mouth]{mouth} is the @Identifier[property:weapon]{weapon} being used.</p></aside>
       powerSources:
         - martial
       range:
@@ -136,11 +137,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Hedgehog Familiar
 system:
   creatureType: hedgehog
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

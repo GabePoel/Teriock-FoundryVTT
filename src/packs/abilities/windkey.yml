@@ -1,5 +1,12 @@
 _id: 4d625e7f797cf8be
 _key: "!effects!4d625e7f797cf8be"
+description: >-
+  <p>You create a spherical bubble that remains centered on you. Stormy weather within it is calmed. Any
+  @Identifier[core:damage]{damage} it would deal is @Identifier[keyword:deboosted]{deboosted} twice and it cannot
+  @Identifier[effect:movement]{move} creatures or objects. Any wind from the weather blows roughly in the direction you
+  desire. If a boat or other object with sails is within the range of this effect, it travels in the direction you
+  choose. If multiple creatures are using [[lookup @this.doc.name]] to move objects in different directions, then these
+  effects cancel each other out and the objects are not moved.</p>
 img: systems/teriock/src/assets/thumbnails/ability/windkey.webp
 name: Windkey
 system:
@@ -19,15 +26,13 @@ system:
       type: region
   costs:
     primary:
-      mp:
-        formula: "4"
+      mp: "4"
   delivery: aura
   duration:
     raw: "8"
     unit: hour
   effectTypes:
     - weather
-  elderSorcery: true
   elements:
     - storm
   executionTime:
@@ -38,16 +43,12 @@ system:
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>You create a spherical bubble that remains centered on you. Stormy weather within it is calmed. Any
-      @Identifier[core:damage]{damage} it would deal is @Identifier[keyword:deboosted]{deboosted} twice and it cannot
-      @Identifier[effect:movement]{move} creatures or objects. Any wind from the weather blows roughly in the direction
-      you desire. If a boat or other object with sails is within the range of this effect, it travels in the direction
-      you choose. If multiple creatures are using [[lookup @this.doc.name]] to move objects in different directions,
-      then these effects cancel each other out and the objects are not moved.</p>
   powerSources:
     - magical
+  provisions:
+    - elderSorcery
+    - spell
+    - sustained
   range:
     raw: "60"
     unit: ft
@@ -55,8 +56,6 @@ system:
     license: teriock-tabletop
     wiki: Ability:Windkey
   slug: windkey
-  spell: true
-  sustained: true
   targets:
     - other
 type: ability

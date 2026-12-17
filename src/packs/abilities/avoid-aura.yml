@@ -1,5 +1,14 @@
 _id: b0056a7a1a2931f1
 _key: "!effects!b0056a7a1a2931f1"
+description: >-
+  <section class="teriock-section" data-section="trigger"><p>One or more creature within range or some
+  @Pack[teriock.equipment]{equipment} they @Identifier[keyword:bearing]{bear} would be hit by an
+  @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive}
+  @Identifier[interaction:attack]{attack} you can see.</p></section><section class="teriock-section"
+  data-section="fail"><p>@Identifier[core:targets]{Target} may @Identifier[ability:stand-up]{Stand Up} or
+  @Identifier[ability:drop-prone]{Drop Prone}. If, after doing this, they would no longer be able to be hit by the
+  triggering @Pack[teriock.abilities]{ability}, it @Identifier[core:fizzles]{fizzles} against them and any
+  @Pack[teriock.equipment]{equipment} they bear.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/avoid-aura.webp
 name: Avoid Aura
 system:
@@ -14,8 +23,7 @@ system:
       type: useDocuments
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: aura
   executionTime:
     base: r1
@@ -23,23 +31,14 @@ system:
   maneuver: reactive
   powerSources:
     - divine
+  provisions:
+    - skill
+    - standard
   range:
     raw: "10"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Avoid Aura
-  results:
-    fail: >-
-      <p>@Identifier[core:targets]{Target} may @Identifier[ability:stand-up]{Stand Up} or
-      @Identifier[ability:drop-prone]{Drop Prone}. If, after doing this, they would no longer be able to be hit by the
-      triggering @Pack[teriock.abilities]{ability}, it @Identifier[core:fizzles]{fizzles} against them and any
-      @Pack[teriock.equipment]{equipment} they bear.</p>
-  skill: true
   slug: avoid-aura
-  standard: true
-  trigger: >-
-    <p>One or more creature within range or some @Pack[teriock.equipment]{equipment} they
-    @Identifier[keyword:bearing]{bear} would be hit by an @Identifier[maneuver:active]{active} or
-    @Identifier[maneuver:reactive]{reactive} @Identifier[interaction:attack]{attack} you can see.</p>
 type: ability

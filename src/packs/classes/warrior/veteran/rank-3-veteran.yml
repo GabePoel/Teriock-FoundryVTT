@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!296ddd5ebb48aebd.PioQvKwJDZKIYNi3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0c96045f72875ba
+    description: >-
+      <p>You gain @Identifier[ability:master-armor-smith]{Master Armor Smith} and @Identifier[ability:runic-armor]{Runic
+      Armor}.</p>
     flags:
       teriock:
         category: support
@@ -21,20 +24,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:master-armor-smith]{Master Armor Smith} and
-          @Identifier[ability:runic-armor]{Runic Armor}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Armor Master
-      skill: true
       slug: armor-master
-      standard: true
       targets:
         - self
     type: ability
@@ -46,10 +46,8 @@ effects:
       <p>The triggering effect @Identifier[core:fizzles]{fizzles} against you (and only you).</p><aside
       class="notification info"><p>[[lookup @this.doc.name]] requires that you are wearing the armor. If you have
       @Identifier[core:armor-class]{AV} from some other source, it cannot be used for [[lookup
-      @this.doc.name]].</p></aside><section class="teriock-section" data-section="componentBreak"><p>When [[lookup
-      @this.doc.name]] is used, the item that delivers it becomes
-      @Identifier[property:shattered]{shattered}.</p></section><section class="teriock-section"
-      data-section="trigger"><p>You would take damage.</p></section>
+      @this.doc.name]].</p></aside><section class="teriock-section" data-section="trigger"><p>You would take
+      damage.</p></section>
     flags:
       teriock:
         category: combat
@@ -72,28 +70,32 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>The triggering effect @Identifier[core:fizzles]{fizzles} against you (and only you).</p><aside
-          class="notification info"><p>[[lookup @this.doc.name]] requires that you are wearing the armor. If you have
-          @Identifier[core:armor-class]{AV} from some other source, it cannot be used for [[lookup
-          @this.doc.name]].</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Armor Wound
-      skill: true
       slug: armor-wound
-      standard: true
       targets:
         - self
-      trigger: <p>You would take damage.</p>
     type: ability
   - _id: v0Xb1GopbJqrtB0N
     _key: "!items.effects!296ddd5ebb48aebd.v0Xb1GopbJqrtB0N"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4fcc59a8f11a75a2
+    description: >-
+      <p>When you use @Identifier[ability:brace]{Brace}, you gain @Identifier[core:temporary-hit-points]{temporary HP}
+      in multiples of [[/roll 1d10]]{1d10} instead of [[/roll 1d6]]{1d6}. All the same rules regarding the
+      @Identifier[core:temporary-hit-points]{temporary HP} from @Identifier[ability:brace]{Brace} still apply. In
+      addition, using @Identifier[ability:brace]{Brace} causes you to @Identifier[keyword:deboosted]{deboost} all
+      @Identifier[core:damage]{damage} you take as long as you remain stationary.</p><aside class="notification
+      info"><p>Any extra damage dice rolled due to a @Identifier[keyword:boosted]{boost} or critical hit are added
+      before the @Identifier[keyword:deboosted]{deboost} from [[lookup @this.doc.name]] takes them
+      away.</p></aside><section class="teriock-section" data-section="requirements"><p>You are
+      @Identifier[keyword:up]{up}.</p></section>
     flags:
       teriock:
         category: combat
@@ -130,26 +132,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you use @Identifier[ability:brace]{Brace}, you gain @Identifier[core:temporary-hit-points]{temporary
-          HP} in multiples of [[/roll 1d10]]{1d10} instead of [[/roll 1d6]]{1d6}. All the same rules regarding the
-          @Identifier[core:temporary-hit-points]{temporary HP} from @Identifier[ability:brace]{Brace} still apply. In
-          addition, using @Identifier[ability:brace]{Brace} causes you to @Identifier[keyword:deboosted]{deboost} all
-          @Identifier[core:damage]{damage} you take as long as you remain stationary.</p><aside class="notification
-          info"><p>Any extra damage dice rolled due to a @Identifier[keyword:boosted]{boost} or critical hit are added
-          before the @Identifier[keyword:deboosted]{deboost} from [[lookup @this.doc.name]] takes them away.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Brace
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
-      skill: true
       slug: improved-brace
-      standard: true
       targets:
         - self
     type: ability
@@ -157,6 +150,15 @@ effects:
     _key: "!items.effects!296ddd5ebb48aebd.nEWl3ZXUcMWe83ed"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c4cd252b5b66fa15
+    description: >-
+      <p>If the effect causing the @Identifier[condition:unconscious]{unconsciousness} or
+      @Identifier[condition:dead]{death} was a cost, then [[lookup @this.doc.name]] @Identifier[core:fizzles]{fizzles}.
+      [[lookup @this.doc.name]]'s cost can be paid with @Identifier[core:temporary-hit-points]{temporary HP}.</p><aside
+      class="notification info"><p>Creatures can choose to be hit by attacks while up.</p></aside><section
+      class="teriock-section" data-section="trigger"><p>A creature within @Identifier[core:range]{range} would be
+      @Identifier[condition:down]{dropped}.</p></section><section class="teriock-section" data-section="hit"><p>The
+      effect causing the @Identifier[core:targets]{target} to become @Identifier[condition:down]{down}
+      @Identifier[core:fizzles]{fizzles}.</p></section>
     flags:
       teriock:
         category: combat
@@ -167,37 +169,31 @@ effects:
         raw: 1
       costs:
         primary:
-          hp:
-            formula: 1d8
+          hp: 1d8
       delivery: hand
       executionTime:
         base: r1
       maneuver: reactive
-      overview:
-        base: >-
-          <p>If the effect causing the @Identifier[condition:unconscious]{unconsciousness} or
-          @Identifier[condition:dead]{death} was a cost, then [[lookup @this.doc.name]]
-          @Identifier[core:fizzles]{fizzles}. [[lookup @this.doc.name]]'s cost can be paid with
-          @Identifier[core:temporary-hit-points]{temporary HP}.</p><aside class="notification info"><p>Creatures can
-          choose to be hit by attacks while up.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Intercept
-      results:
-        hit: >-
-          <p>The effect causing the @Identifier[core:targets]{target} to become @Identifier[condition:down]{down}
-          @Identifier[core:fizzles]{fizzles}.</p>
-      skill: true
       slug: intercept
-      standard: true
-      trigger: <p>A creature within @Identifier[core:range]{range} would be @Identifier[condition:down]{dropped}.</p>
     type: ability
   - _id: VBoKPDCDrZYSanpd
     _key: "!items.effects!296ddd5ebb48aebd.VBoKPDCDrZYSanpd"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.72171ab5cf29dd50
+    description: >-
+      <p>You wave your hand over a @Pack[teriock.equipment]{piece of equipment} as arcane runes appear on its surface.
+      While you are @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted} equipment, it is
+      @Identifier[property:runic]{runic} and effects that would render it @Identifier[property:destroyed]{destroyed}
+      cause it to be @Identifier[property:shattered]{shattered} instead.</p><section class="teriock-section"
+      data-section="requirements"><p>The equipment must not be a @Identifier[property:weapon]{weapon}.</p></section>
     flags:
       teriock:
         category: support
@@ -218,8 +214,7 @@ effects:
         components:
           - somatic
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: sight
       duration:
         raw: "8"
@@ -233,26 +228,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You wave your hand over a @Pack[teriock.equipment]{piece of equipment} as arcane runes appear on its
-          surface. While you are @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted}
-          equipment, it is @Identifier[property:runic]{runic} and effects that would render it
-          @Identifier[property:destroyed]{destroyed} cause it to be @Identifier[property:shattered]{shattered}
-          instead.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Mystic Item Repair
-      requirements: <p>The equipment must not be a @Identifier[property:weapon]{weapon}.</p>
-      ritual: true
-      skill: true
       slug: mystic-item-repair
-      standard: true
       targets:
         - armament
     type: ability
@@ -305,29 +293,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>When in an area that's been "fortified" with @Identifier[ability:fortify-area]{Fortify Area}, you
-          @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}, becoming
-          @Identifier[condition:frightened]{frightened}, and all @Wiki[Category:Mediator field tradecrafts]{mediator
-          tradecrafts}. You also gain these benefits when you use @Identifier[ability:brace]{Brace} as long as you
-          remain stationary and while performing "guard duty". Whether or not something counts as "guard duty" is up to
-          the discretion of the @Identifier[core:game-master]{GM}. Being on the front lines in a normal
-          @Identifier[core:combat]{combat} encounter would not typically count, but some cases that might are as
-          follows.</p><ul><li>Being a hired guard for a nobleman.</li><li>Keeping watch during a
-          @Identifier[core:long-rest]{long rest}.</li><li>Standing guard while a @Identifier[archetype:mage]{mage}
-          completes a @Wiki[Category:Ritual abilities]{ritual}.</li></ul>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Sentry
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
-      skill: true
       slug: sentry
-      standard: true
       targets:
         - self
     type: ability
@@ -335,6 +311,9 @@ effects:
     _key: "!items.effects!296ddd5ebb48aebd.vq3ihca92fDEpEkc"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1FOF5FOKhsdzaKby
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In addition,
+      you gain the ability to create @Identifier[property:master-crafted]{master crafted} armor.</p>
     img: systems/teriock/src/assets/thumbnails/ability/master-armor-smith.webp
     name: Master Armor Smith
     system:
@@ -360,20 +339,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In
-          addition, you gain the ability to create @Identifier[property:master-crafted]{master crafted} armor.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Master Armor Smith
-      skill: true
       slug: master-armor-smith
-      standard: true
       targets:
         - self
     type: ability
@@ -381,6 +357,11 @@ effects:
     _key: "!items.effects!296ddd5ebb48aebd.0g7fEaT1cE8QQyTd"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.Y7MbOSBjwwdMPo90
+    description: >-
+      <p>The @Identifier[core:targets]{targeted} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}
+      becomes @Identifier[property:runic]{runic}.</p><section class="teriock-section" data-section="costMp"><p>[[lookup
+      @this.doc.name]] costs an amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to the armor's
+      @Identifier[core:armor-class]{AV}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/runic-armor.webp
     name: Runic Armor
     system:
@@ -395,12 +376,6 @@ effects:
           type: addDocuments
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] costs an amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to
-              the armor's @Identifier[core:armor-class]{AV}.</p>
       delivery: sight
       duration:
         raw: "24"
@@ -412,22 +387,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{targeted} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}
-          becomes @Identifier[property:runic]{runic}.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Runic Armor
-      ritual: true
-      skill: true
       slug: runic-armor
-      standard: true
       targets:
         - armor
     type: ability

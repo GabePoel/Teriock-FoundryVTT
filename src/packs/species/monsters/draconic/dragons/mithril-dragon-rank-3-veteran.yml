@@ -7,6 +7,9 @@ effects:
     _key: "!items.effects!hKf8GDcXF4Ft5Z28.PioQvKwJDZKIYNi3"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0c96045f72875ba
+    description: >-
+      <p>You gain @Identifier[ability:master-armor-smith]{Master Armor Smith} and @Identifier[ability:runic-armor]{Runic
+      Armor}.</p>
     flags:
       teriock:
         category: support
@@ -23,20 +26,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:master-armor-smith]{Master Armor Smith} and
-          @Identifier[ability:runic-armor]{Runic Armor}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Armor Master
-      skill: true
       slug: armor-master
-      standard: true
       targets:
         - self
     type: ability
@@ -48,10 +48,8 @@ effects:
       <p>The triggering effect @Identifier[core:fizzles]{fizzles} against you (and only you).</p><aside
       class="notification info"><p>[[lookup @this.doc.name]] requires that you are wearing the armor. If you have
       @Identifier[core:armor-class]{AV} from some other source, it cannot be used for [[lookup
-      @this.doc.name]].</p></aside><section class="teriock-section" data-section="componentBreak"><p>When [[lookup
-      @this.doc.name]] is used, the item that delivers it becomes
-      @Identifier[property:shattered]{shattered}.</p></section><section class="teriock-section"
-      data-section="trigger"><p>You would take damage.</p></section>
+      @this.doc.name]].</p></aside><section class="teriock-section" data-section="trigger"><p>You would take
+      damage.</p></section>
     flags:
       teriock:
         category: combat
@@ -74,28 +72,25 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>The triggering effect @Identifier[core:fizzles]{fizzles} against you (and only you).</p><aside
-          class="notification info"><p>[[lookup @this.doc.name]] requires that you are wearing the armor. If you have
-          @Identifier[core:armor-class]{AV} from some other source, it cannot be used for [[lookup
-          @this.doc.name]].</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Armor Wound
-      skill: true
       slug: armor-wound
-      standard: true
       targets:
         - self
-      trigger: <p>You would take damage.</p>
     type: ability
   - _id: 7qwAiZLxVh8oW8mL
     _key: "!items.effects!hKf8GDcXF4Ft5Z28.7qwAiZLxVh8oW8mL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1FOF5FOKhsdzaKby
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In addition,
+      you gain the ability to create @Identifier[property:master-crafted]{master crafted} armor.</p>
     img: systems/teriock/src/assets/thumbnails/ability/master-armor-smith.webp
     name: Master Armor Smith
     system:
@@ -121,20 +116,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:blacksmith]{blacksmith}. In
-          addition, you gain the ability to create @Identifier[property:master-crafted]{master crafted} armor.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Master Armor Smith
-      skill: true
       slug: master-armor-smith
-      standard: true
       targets:
         - self
     type: ability
@@ -142,6 +134,11 @@ effects:
     _key: "!items.effects!hKf8GDcXF4Ft5Z28.DreKYWZOOFiAvgjR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.Y7MbOSBjwwdMPo90
+    description: >-
+      <p>The @Identifier[core:targets]{targeted} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}
+      becomes @Identifier[property:runic]{runic}.</p><section class="teriock-section" data-section="costMp"><p>[[lookup
+      @this.doc.name]] costs an amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to the armor's
+      @Identifier[core:armor-class]{AV}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/runic-armor.webp
     name: Runic Armor
     system:
@@ -156,12 +153,6 @@ effects:
           type: addDocuments
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] costs an amount of @Identifier[core:hit-points-and-mana-points]{MP} equal to
-              the armor's @Identifier[core:armor-class]{AV}.</p>
       delivery: sight
       duration:
         raw: "24"
@@ -173,22 +164,19 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>The @Identifier[core:targets]{targeted} @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}
-          becomes @Identifier[property:runic]{runic}.</p>
       powerSources:
         - magical
+      provisions:
+        - ritual
+        - skill
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Runic Armor
-      ritual: true
-      skill: true
       slug: runic-armor
-      standard: true
       targets:
         - armor
     type: ability

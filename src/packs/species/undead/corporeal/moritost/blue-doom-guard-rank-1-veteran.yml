@@ -7,6 +7,14 @@ effects:
     _key: "!items.effects!fcj5uDVx0vtfegqM.j5OCoQExiifYlXXK"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.746fee84700f8918
+    description: >-
+      <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
+      @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p><section
+      class="teriock-section" data-section="proficient"><p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6}
+      @Identifier[core:temporary-hit-points]{temporary HP}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>You move or are moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/brace.webp
     name: Brace
     system:
@@ -55,30 +63,24 @@ effects:
       delivery: self
       duration:
         unit: unlimited
-      endCondition: <p>You move or are moved.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - movement
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>Lose all @Identifier[core:temporary-hit-points]{temporary HP} and gain [[/roll 1d6]]{1d6}
-          @Identifier[core:temporary-hit-points]{temporary HP} as long as you remain stationary.</p>
-        fluent: <p>Instead gain [[/roll 1d6 + (@f)d6]]{1d6 + Fd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
-        proficient: <p>Instead gain [[/roll 1d6 + (@p)d6]]{1d6 + Pd6} @Identifier[core:temporary-hit-points]{temporary HP}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Brace
-      skill: true
       slug: brace
-      standard: true
-      sustained: true
       targets:
         - self
     type: ability
@@ -86,6 +88,20 @@ effects:
     _key: "!items.effects!fcj5uDVx0vtfegqM.Nel4kQU109RUj1k2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.612719b68991bdad
+    description: >-
+      <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1 piece of
+      @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} or a
+      @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}. It is
+      @Identifier[property:improvised]{improvised}. Any
+      @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} you make in this way counts as a number of
+      @Pack[teriock.equipment]{pieces of equipment} equal to the
+      @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor's} @Identifier[core:armor-class]{AV} for the
+      purpose of this ability. Only common @Identifier[damage:mundane]{mundane} equipment can typically be made in this
+      way, but the @Identifier[core:game-master]{GM} may specify if other options are available to you.</p><section
+      class="teriock-section" data-section="proficient"><p>You can instead make up to
+      @Identifier[core:proficiency-bonus]{P} pieces of equipment.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You can instead make up to @Identifier[core:fluency-bonus]{F} pieces of
+      equipment.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/improvised-armor-and-shields.webp
     name: Improvised Armor and Shields
     system:
@@ -131,29 +147,17 @@ effects:
           unit: shortRest
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>During a @Identifier[core:short-rest]{short rest}, you may scavenge materials and make 1 piece of
-          @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} or a
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}. It is
-          @Identifier[property:improvised]{improvised}. Any
-          @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} you make in this way counts as a number of
-          @Pack[teriock.equipment]{pieces of equipment} equal to the
-          @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor's} @Identifier[core:armor-class]{AV} for the
-          purpose of this ability. Only common @Identifier[damage:mundane]{mundane} equipment can typically be made in
-          this way, but the @Identifier[core:game-master]{GM} may specify if other options are available to you.</p>
-        fluent: <p>You can instead make up to @Identifier[core:fluency-bonus]{F} pieces of equipment.</p>
-        proficient: <p>You can instead make up to @Identifier[core:proficiency-bonus]{P} pieces of equipment.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improvised Armor and Shields
-      skill: true
       slug: improvised-armor-and-shields
-      standard: true
       targets:
         - other
     type: ability
@@ -161,6 +165,12 @@ effects:
     _key: "!items.effects!fcj5uDVx0vtfegqM.shn8qx3LbBe4ktYg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5451b5caee0b5380
+    description: >-
+      <p>You and the @Identifier[core:targets]{target} gain @Identifier[keyword:limited]{Limited}
+      @Identifier[ability:instant-awaken]{Instant Awaken} and @Identifier[keyword:limited]{Limited}
+      @Identifier[ability:reactive-awaken]{Reactive Awaken} (only usable on each other). You may only have this active
+      on one creature at a time.</p><section class="teriock-section" data-section="endCondition"><p>You use [[lookup
+      @this.doc.name]] again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/partner-awaken.webp
     name: Partner Awaken
     system:
@@ -193,25 +203,19 @@ effects:
       duration:
         raw: "1"
         unit: hour
-      endCondition: <p>You use [[lookup @this.doc.name]] again.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>You and the @Identifier[core:targets]{target} gain @Identifier[keyword:limited]{Limited}
-          @Identifier[ability:instant-awaken]{Instant Awaken} and @Identifier[keyword:limited]{Limited}
-          @Identifier[ability:reactive-awaken]{Reactive Awaken} (only usable on each other). You may only have this
-          active on one creature at a time.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Partner Awaken
-      skill: true
       slug: partner-awaken
-      standard: true
     type: ability
 folder: 0b00935e53673daa
 img: systems/teriock/src/assets/thumbnails/rank/rank-1-veteran.webp

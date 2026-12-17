@@ -1,5 +1,15 @@
 _id: 096e4fe03c38ec16
 _key: "!effects!096e4fe03c38ec16"
+description: >-
+  <p>You are instantly transported to a location you can see within @Identifier[core:range]{range}.</p><section
+  class="teriock-section" data-section="trigger"><p>You cast a @Identifier[delivery:missile]{missile} or
+  @Identifier[delivery:weapon]{weapon delivery spell}.</p></section><section class="teriock-section"
+  data-section="proficient"><p>The @Identifier[core:range]{range} becomes 10 × (1 +
+  @Identifier[core:proficiency-bonus]{P}) feet.</p></section><section class="teriock-section"
+  data-section="fluent"><p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:fluency-bonus]{F})
+  feet.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:range]{range} increases by 10
+  feet.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/displace.webp
 name: Displace
 system:
@@ -42,30 +52,23 @@ system:
     - storm
   executionTime:
     base: r0
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:range]{range}
-    increases by 10 feet.</p>
   interaction: manifest
   kind: special
   maneuver: reactive
-  overview:
-    base: <p>You are instantly transported to a location you can see within @Identifier[core:range]{range}.</p>
-    fluent: <p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:fluency-bonus]{F}) feet.</p>
-    proficient: <p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:proficiency-bonus]{P}) feet.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - rotator
+    - spell
+    - standard
   range:
     raw: "10"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Displace
-  rotator: true
   slug: displace
-  spell: true
-  standard: true
   targets:
     - area
-  trigger: <p>You cast a @Identifier[delivery:missile]{missile} or @Identifier[delivery:weapon]{weapon delivery spell}.</p>
 type: ability

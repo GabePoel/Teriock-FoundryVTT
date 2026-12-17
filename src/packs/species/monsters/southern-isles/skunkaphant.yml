@@ -5,6 +5,10 @@ effects:
     _key: "!items.effects!aec7270858e37035.9OYcdvc5KYP5PCJn"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -17,21 +21,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -167,6 +167,17 @@ effects:
     _key: "!items.effects!aec7270858e37035.EClEPoZ9gthqcWv7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.68bbb7cc4d72397e
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} must not be
+      @Identifier[condition:anosmatic]{anosmatic}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:blind]{blinded}, loses their
+      largest remaining @Identifier[core:hit-points-and-mana-points]{hit die}, and loses their largest remaining
+      @Identifier[core:hit-points-and-mana-points]{mana die}. It is though those dice are spent, but without providing
+      any @Identifier[core:healing]{healing} or
+      @Identifier[effect:revitalization]{revitalization}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/stink-packet.webp
     name: Stink Packet
     system:
@@ -181,9 +192,6 @@ effects:
         unit: unlimited
       effectTypes:
         - sensory
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           method: roll
@@ -199,19 +207,18 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Stink Packet
-      requirements: <p>@Identifier[core:targets]{Target} must not be @Identifier[condition:anosmatic]{anosmatic}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:blind]{blinded}, loses their largest remaining
-          @Identifier[core:hit-points-and-mana-points]{hit die}, and loses their largest remaining
-          @Identifier[core:hit-points-and-mana-points]{mana die}. It is though those dice are spent, but without
-          providing any @Identifier[core:healing]{healing} or @Identifier[effect:revitalization]{revitalization}.</p>
       slug: stink-packet
     type: ability
   - _id: 02WiCOFKwQ3fpl0M
     _key: "!items.effects!aec7270858e37035.02WiCOFKwQ3fpl0M"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ed731092e7a1c6d7
+    description: >-
+      <section class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} is covered with a
+      terrible stench that is extremely hard to remove. Their @Identifier[core:sneak]{SNK} is set to a maximum of -3,
+      they are @Identifier[keyword:incapable]{incapable} of and @Identifier[keyword:immunity]{immune} to becoming
+      @Identifier[condition:odorless]{odorless} or @Identifier[condition:hidden]{hidden} to creatures that are not
+      @Identifier[condition:anosmatic]{anosmatic}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/stink-spray.webp
     name: Stink Spray
     system:
@@ -256,8 +263,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: cone
       duration:
         raw: "1"
@@ -271,24 +277,18 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Stink Spray
-      results:
-        fail: >-
-          <p>@Identifier[core:targets]{Target} is covered with a terrible stench that is extremely hard to remove. Their
-          @Identifier[core:sneak]{SNK} is set to a maximum of -3, they are @Identifier[keyword:incapable]{incapable} of
-          and @Identifier[keyword:immunity]{immune} to becoming @Identifier[condition:odorless]{odorless} or
-          @Identifier[condition:hidden]{hidden} to creatures that are not
-          @Identifier[condition:anosmatic]{anosmatic}.</p>
       slug: stink-spray
     type: ability
 folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/creature/skunkaphant.webp
 name: Skunkaphant
 system:
-  appearance: <p>Black and white short-haired @Identifier[creature:mammoth]{mammoth}-@Identifier[creature:skunk]{skunks}.</p>
   br: 14
   description: >-
     <p>[[lookup @this.doc.name]]s trample through the jungles scavenging for food and trample-stink anything that
-    threatens them. Their trample can be healed, but their stench remains.</p>
+    threatens them. Their trample can be healed, but their stench remains.</p><section class="teriock-section"
+    data-section="appearance"><p>Black and white short-haired
+    @Identifier[creature:mammoth]{mammoth}-@Identifier[creature:skunk]{skunks}.</p></section>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/skunkaphant.webp
     ring: true

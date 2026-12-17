@@ -1,5 +1,10 @@
 _id: e5e6dd6581a15fef
 _key: "!effects!e5e6dd6581a15fef"
+description: >-
+  <p>You create a spherical bubble that remains centered on you. Effects that would
+  @Identifier[property:destroyed]{destroy} @Pack[teriock.equipment]{armaments} within it render them
+  @Identifier[property:shattered]{shattered} instead. Armaments that become @Identifier[property:shattered]{shattered}
+  within this effect will become repaired after 10 minutes if they stay within this area the whole time.</p>
 img: systems/teriock/src/assets/thumbnails/ability/forgekey.webp
 name: Forgekey
 system:
@@ -24,15 +29,13 @@ system:
       type: region
   costs:
     primary:
-      mp:
-        formula: "4"
+      mp: "4"
   delivery: aura
   duration:
     raw: "8"
     unit: hour
   effectTypes:
     - construction
-  elderSorcery: true
   elements:
     - flame
   executionTime:
@@ -43,15 +46,12 @@ system:
   interaction: manifest
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>You create a spherical bubble that remains centered on you. Effects that would
-      @Identifier[property:destroyed]{destroy} @Pack[teriock.equipment]{armaments} within it render them
-      @Identifier[property:shattered]{shattered} instead. Armaments that become
-      @Identifier[property:shattered]{shattered} within this effect will become repaired after 10 minutes if they stay
-      within this area the whole time.</p>
   powerSources:
     - magical
+  provisions:
+    - elderSorcery
+    - spell
+    - sustained
   range:
     raw: "60"
     unit: ft
@@ -59,8 +59,6 @@ system:
     license: teriock-tabletop
     wiki: Ability:Forgekey
   slug: forgekey
-  spell: true
-  sustained: true
   targets:
     - other
 type: ability

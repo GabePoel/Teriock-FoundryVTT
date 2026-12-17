@@ -5,6 +5,7 @@ effects:
     _key: "!items.effects!f5d73c9ee128ff4c.FtNsEjMxXLgMjFgv"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -34,8 +35,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -51,6 +50,12 @@ effects:
     _key: "!items.effects!f5d73c9ee128ff4c.EotSna7n3UklExL2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -65,26 +70,25 @@ effects:
           type: move
       competence:
         raw: 1
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
   - _id: fa94flpVrba7U5oR
     _key: "!items.effects!f5d73c9ee128ff4c.fa94flpVrba7U5oR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -145,23 +149,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -323,11 +321,11 @@ folder: 9742924ba797ce77
 img: systems/teriock/src/assets/thumbnails/creature/cliff-goblin.webp
 name: Cliff Goblin
 system:
-  appearance: <p>Green skinned, with a slight build, wide eyes, and sharp features.</p>
   br: 2
   description: >-
     <p>@UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{Goblins} have only a loose grasp on reality and are
-    easily fooled. In combat, they prefer to attack in large numbers.</p>
+    easily fooled. In combat, they prefer to attack in large numbers.</p><section class="teriock-section"
+    data-section="appearance"><p>Green skinned, with a slight build, wide eyes, and sharp features.</p></section>
   families:
     - goblin
   lifespan:

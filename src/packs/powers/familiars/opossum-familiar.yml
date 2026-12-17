@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!c8dbb79bc421731e.JaShmZEdTQvQsx4l"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+    description: >-
+      <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+      light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
     name: Night Vision
     system:
@@ -29,10 +32,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
-          light.</p>
       powerSources:
         - martial
       range:
@@ -61,6 +60,21 @@ effects:
     _key: "!items.effects!c8dbb79bc421731e.1Eu5rkZFZJUrtkok"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.24a2a3db4a940311
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is reanimated as a @Identifier[creature:zombie]{zombie}.
+      It is not under your command, but is hostile to everyone other than you that is not
+      @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{another zombie}. The
+      @Identifier[creature:zombie]{zombie} keeps the @Identifier[core:size]{size} it had before, but loses all other
+      traits and abilities. If the @Identifier[core:targets]{target} was already
+      @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{some kind of zombie}, then it is reanimated as that
+      type.</p></section><section class="teriock-section" data-section="proficient"><p>[[lookup @this.doc.name]] is
+      @Identifier[keyword:warded]{warded}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      base @Identifier[core:duration]{duration} of this effect is 1 hour and the @Identifier[creature:zombie]{zombie} is
+      a @Identifier[core:minions]{minion} under your command.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+      @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/zombify.webp
     name: Zombify
     system:
@@ -126,49 +140,34 @@ effects:
         - reanimation
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
-      invoked: true
-      overview:
-        fluent: >-
-          <p>The base @Identifier[core:duration]{duration} of this effect is 1 hour and the
-          @Identifier[creature:zombie]{zombie} is a @Identifier[core:minions]{minion} under your command.</p>
-        proficient: <p>[[lookup @this.doc.name]] is @Identifier[keyword:warded]{warded}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Zombify
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is reanimated as a @Identifier[creature:zombie]{zombie}. It is not under
-          your command, but is hostile to everyone other than you that is not
-          @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{another zombie}. The
-          @Identifier[creature:zombie]{zombie} keeps the @Identifier[core:size]{size} it had before, but loses all other
-          traits and abilities. If the @Identifier[core:targets]{target} was already
-          @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{some kind of zombie}, then it is reanimated as
-          that type.</p>
       slug: zombify
-      spell: true
-      standard: true
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Opossum Familiar
 system:
   creatureType: opossum
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

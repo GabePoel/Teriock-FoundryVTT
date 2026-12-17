@@ -5,6 +5,24 @@ effects:
     _key: "!items.effects!cc563f69fcef8b3c.S7al1vHgW2kMOT46"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.784d022aa6b16299
+    description: >-
+      <p>@Identifier[core:targets]{Target} gains one @Pack[teriock.abilities]{ability} of your choice that you have from
+      your first rank in a @Pack[teriock.classes]{class}. They are not @Identifier[core:proficiency-bonus]{proficient}
+      in it. The @Pack[teriock.abilities]{ability} must not be @Wiki[Category:Elder Sorcery abilities]{Elder Sorcery},
+      must not be a @Identifier[effect:contract]{contract effect}, must be one you are
+      @Identifier[core:proficiency-bonus]{proficient} in, and must be one you aren't
+      @Identifier[keyword:incapable]{incapable} of. The @Identifier[core:targets]{target} also becomes
+      @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]]. You may only have this active on one
+      creature at a time. You may not share @Pack[teriock.abilities]{abilities} you gain from
+      @Pack[teriock.classes]{class} <em>archetypes</em> such as @Identifier[ability:staff-touch]{Staff Touch} or
+      @Identifier[ability:warrior-techniques]{Warrior Techniques}, just from the specific
+      @Pack[teriock.classes]{classes} themselves.</p><section class="teriock-section" data-section="proficient"><p>You
+      can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
+      @Identifier[core:proficiency-bonus]{P} ranks in a @Pack[teriock.classes]{class}.</p></section><section
+      class="teriock-section" data-section="fluent"><p>You can now share @Pack[teriock.abilities]{abilities} you have
+      from any of your first 1 + @Identifier[core:fluency-bonus]{F} ranks in a
+      @Pack[teriock.classes]{class}.</p></section><section class="teriock-section" data-section="endCondition"><p>You
+      use [[lookup @this.doc.name]] again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/skill-share.webp
     name: Skill Share
     system:
@@ -67,44 +85,28 @@ effects:
         unit: hour
       effectTypes:
         - contract
-      endCondition: <p>You use [[lookup @this.doc.name]] again.</p>
       interaction: manifest
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} gains one @Pack[teriock.abilities]{ability} of your choice that you have
-          from your first rank in a @Pack[teriock.classes]{class}. They are not
-          @Identifier[core:proficiency-bonus]{proficient} in it. The @Pack[teriock.abilities]{ability} must not be
-          @Wiki[Category:Elder Sorcery abilities]{Elder Sorcery}, must not be a @Identifier[effect:contract]{contract
-          effect}, must be one you are @Identifier[core:proficiency-bonus]{proficient} in, and must be one you aren't
-          @Identifier[keyword:incapable]{incapable} of. The @Identifier[core:targets]{target} also becomes
-          @Identifier[keyword:incapable]{incapable} of [[lookup @this.doc.name]]. You may only have this active on one
-          creature at a time. You may not share @Pack[teriock.abilities]{abilities} you gain from
-          @Pack[teriock.classes]{class} <em>archetypes</em> such as @Identifier[ability:staff-touch]{Staff Touch} or
-          @Identifier[ability:warrior-techniques]{Warrior Techniques}, just from the specific
-          @Pack[teriock.classes]{classes} themselves.</p>
-        fluent: >-
-          <p>You can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
-          @Identifier[core:fluency-bonus]{F} ranks in a @Pack[teriock.classes]{class}.</p>
-        proficient: >-
-          <p>You can now share @Pack[teriock.abilities]{abilities} you have from any of your first 1 +
-          @Identifier[core:proficiency-bonus]{P} ranks in a @Pack[teriock.classes]{class}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
+        - sustained
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Skill Share
-      skill: true
       slug: skill-share
-      standard: true
-      sustained: true
     type: ability
   - _id: EpySDJMwIfMwFEWh
     _key: "!items.effects!cc563f69fcef8b3c.EpySDJMwIfMwFEWh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -138,20 +140,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -173,11 +172,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Toothed Whale Familiar
 system:
   creatureType: toothed-whale
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

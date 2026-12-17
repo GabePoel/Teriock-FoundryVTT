@@ -5,6 +5,14 @@ effects:
     _key: "!items.effects!7ac2e3e0c5fc8493.CBXbSN5d5NYEN84e"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e5d1e2700eada085
+    description: >-
+      <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:lightning-ray]{Lightning Ray} or
+      @Identifier[ability:ice-ball]{Ice Ball}, you may @Identifier[core:targets]{target} an additional creature or the
+      same creature twice. Any costs you pay must be paid twice and be the same for both
+      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
+      they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
+      data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
+      repeated targets.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/amplify-storm-spells.webp
     name: Amplify Storm Spells
     system:
@@ -17,32 +25,28 @@ effects:
       interaction: manifest
       limitation: <p>This only applies to abilities provided by [[lookup @this.doc.parent.name]].</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:lightning-ray]{Lightning Ray} or
-          @Identifier[ability:ice-ball]{Ice Ball}, you may @Identifier[core:targets]{target} an additional creature or
-          the same creature twice. Any costs you pay must be paid twice and be the same for both
-          @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
-          though they were two separate @Identifier[interaction:attack]{attacks}.</p>
-        fluent: <p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.improvement
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Amplify Storm Spells
-      skill: true
       slug: amplify-storm-spells
-      standard: true
       targets:
         - self
     type: ability
   - _id: XpjYFtONtH4Iibfz
     _key: "!items.effects!7ac2e3e0c5fc8493.XpjYFtONtH4Iibfz"
+    description: >-
+      <p>@Identifier[core:damage] dealt to you by storms is @Identifier[damage:lethal]{lethal} and
+      @Identifier[keyword:boosted]{boosted}.</p>
     img: icons/magic/lightning/bolt-forked-red.webp
     name: Lethal Storms
     system:
@@ -65,10 +69,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[core:damage] dealt to you by storms is @Identifier[damage:lethal]{lethal} and
-          @Identifier[keyword:boosted]{boosted}.</p>
       powerSources:
         - magical
       range:
@@ -80,6 +80,13 @@ effects:
     _key: "!items.effects!7ac2e3e0c5fc8493.qfR4yt0Gi3yY6RNr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.fe210e6f35d67501
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic]]]{1d6 magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
+      1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/lightning-ray.webp
     name: Lightning Ray
     system:
@@ -94,33 +101,34 @@ effects:
         - lightning
       elements:
         - storm
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 1
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Lightning Ray
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: lightning-ray
-      spell: true
-      standard: true
     type: ability
   - _id: 3ZP0r8x7Ibw7Q5MN
     _key: "!items.effects!7ac2e3e0c5fc8493.3ZP0r8x7Ibw7Q5MN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.HXidffXqZoxo8wog
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile spell}
+      that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical hit, then
+      the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p><section
+      class="teriock-section" data-section="trigger"><p>You have just landed a hit with a
+      @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite} @Identifier[interaction:attack]{attack}
+      on another creature, the effect has successfully applied, and you have not used any other
+      @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-strike.webp
     name: Spell Strike
     system:
@@ -137,34 +145,25 @@ effects:
           type: useDocuments
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       executionTime:
         base: r0
       grantOnly: true
       interaction: manifest
       limitation: <p>Can only be used on @Wiki[Category:Spells]{spells} provided by [[lookup @this.doc.parent.name]].</p>
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile
-          spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical
-          hit, then the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p>
       powerSources:
         - magical
       preservedPaths:
         - system.grantOnly
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Strike
-      skill: true
       slug: spell-strike
-      standard: true
-      trigger: >-
-        <p>You have just landed a hit with a @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite}
-        @Identifier[interaction:attack]{attack} on another creature, the effect has successfully applied, and you have
-        not used any other @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p>
     type: ability
   - _id: 2dXH2jxURSr7hRYp
     _key: "!items.effects!7ac2e3e0c5fc8493.2dXH2jxURSr7hRYp"
@@ -191,6 +190,14 @@ effects:
     _key: "!items.effects!7ac2e3e0c5fc8493.usdaWXZ6v1ZwnioY"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.322356b984a8fa0a
+    description: >-
+      <p>This cannot reduce the @Identifier[core:targets]{target's} @Identifier[core:hit-points-and-mana-points]{HP} to
+      below 0.</p><section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d10[magic]]]{1d10 magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
+      1d10[magic]]]{1d10 magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/thunderbolt.webp
     name: Thunderbolt
     system:
@@ -207,32 +214,21 @@ effects:
         - loud
       elements:
         - storm
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d10[magic]]]{1d10 magic} @Identifier[core:damage]{damage}.</p>
-      overview:
-        base: >-
-          <p>This cannot reduce the @Identifier[core:targets]{target's} @Identifier[core:hit-points-and-mana-points]{HP}
-          to below 0.</p>
       piercing:
         raw: 1
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Thunderbolt
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d10[magic]]]{1d10 magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: thunderbolt
-      spell: true
-      standard: true
     type: ability
   - _id: vhVR5ybsuJjACo8Z
     _key: "!items.effects!7ac2e3e0c5fc8493.vhVR5ybsuJjACo8Z"

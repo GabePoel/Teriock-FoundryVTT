@@ -2,6 +2,20 @@ _id: SHwIiiLACBUyCBR8
 _key: "!effects!SHwIiiLACBUyCBR8"
 _stats:
   compendiumSource: Compendium.teriock.abilities.ActiveEffect.2glVARVA7VNCOt4d
+description: >-
+  <p>Choose 1 ability from your deity's @Identifier[core:domains]{domains chart}. You may
+  @Identifier[keyword:blessing]{bless} 1 @Identifier[core:targets]{target} with this ability, which counts as a
+  @Identifier[keyword:blessing]{blessing}.</p><p>@Embed[Compendium.teriock.tables.RollTable.63d836072ece673b
+  caption=false]</p><section class="teriock-section" data-section="requirements"><p>You are not
+  @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p></section><section class="teriock-section"
+  data-section="proficient"><p>You may choose 2 × @Identifier[core:proficiency-bonus]{P} abilities from your deity's
+  @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:proficiency-bonus]{P}
+  @Identifier[core:targets]{targets} with 1 of them.</p></section><section class="teriock-section"
+  data-section="fluent"><p>You may choose 2 × @Identifier[core:fluency-bonus]{F} abilities from your deity's
+  @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:fluency-bonus]{F}
+  @Identifier[core:targets]{targets} with 2 of them.</p></section><section class="teriock-section"
+  data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
+  @Identifier[core:targets]{target} 1 additional creature.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/blessing.webp
 name: Blessing
 system:
@@ -36,8 +50,7 @@ system:
       - somatic
       - verbal
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: sight
   duration:
     raw: "1"
@@ -51,41 +64,24 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
-    @Identifier[core:targets]{target} 1 additional creature.</p>
   interaction: manifest
-  invoked: true
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>Choose 1 ability from your deity's @Identifier[core:domains]{domains chart}. You may
-      @Identifier[keyword:blessing]{bless} 1 @Identifier[core:targets]{target} with this ability, which counts as a
-      @Identifier[keyword:blessing]{blessing}.</p><p>@Embed[Compendium.teriock.tables.RollTable.63d836072ece673b
-      caption=false]</p>
-    fluent: >-
-      <p>You may choose 2 × @Identifier[core:fluency-bonus]{F} abilities from your deity's
-      @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:fluency-bonus]{F}
-      @Identifier[core:targets]{targets} with 2 of them.</p>
-    proficient: >-
-      <p>You may choose 2 × @Identifier[core:proficiency-bonus]{P} abilities from your deity's
-      @Identifier[core:domains]{domains chart} and bless 2 × @Identifier[core:proficiency-bonus]{P}
-      @Identifier[core:targets]{targets} with 1 of them.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - ritual
+    - rotator
+    - spell
+    - standard
+    - sustained
   range:
     raw: "5"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Blessing
-  requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-  ritual: true
-  rotator: true
   slug: blessing
-  spell: true
-  standard: true
-  sustained: true
 type: ability

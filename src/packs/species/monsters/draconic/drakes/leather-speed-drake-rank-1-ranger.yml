@@ -7,6 +7,18 @@ effects:
     _key: "!items.effects!vUbOd8jVHI5oZVkJ.r2w21pFuh00q2GxO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.eae89799c230fd18
+    description: >-
+      <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical,
+      you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
+      @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+      @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+      @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
+      @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is
+      random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take
+      the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section" data-section="trigger"><p>You
+      are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/endure.webp
     name: Endure
     system:
@@ -28,37 +40,27 @@ effects:
         base: r1
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You take the triggering @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead.
-          All @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
-          critical, you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
-          @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-          @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
-          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
-          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
-          take the @Identifier[core:damage]{damage} normally.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Endure
-      skill: true
       slug: endure
-      standard: true
       targets:
         - self
-      trigger: >-
-        <p>You are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
-        you.</p>
     type: ability
   - _id: vYfWfB2gqCDhVYD9
     _key: "!items.effects!vUbOd8jVHI5oZVkJ.vYfWfB2gqCDhVYD9"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3RmQZ2V83ob5T8p7
+    description: >-
+      <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
+      @Identifier[ability:perceive]{Perceive}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/scouting.webp
     name: Scouting
     system:
@@ -73,20 +75,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
-          @Identifier[ability:perceive]{Perceive}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Scouting
-      skill: true
       slug: scouting
-      standard: true
       targets:
         - self
       upgrades:
@@ -100,6 +99,13 @@ effects:
     _key: "!items.effects!vUbOd8jVHI5oZVkJ.z25LqcqD6c28mo5v"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/snare.webp
     name: Snare
     system:
@@ -111,9 +117,6 @@ effects:
         raw: 1
       duration:
         unit: unlimited
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -134,15 +137,13 @@ effects:
           type: combat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Snare
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: snare
-      standard: true
       targets:
         - leg
     type: ability
@@ -150,6 +151,9 @@ effects:
     _key: "!items.effects!vUbOd8jVHI5oZVkJ.73XTtMsKQjCbNICt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9e85800d3700e31c
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:tracker]{tracker}. In addition, you
+      gain @Identifier[ability:agile]{Agile} outside @Identifier[terrain:urban]{urban areas}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/track.webp
     name: Track
     system:
@@ -176,20 +180,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:tracker]{tracker}. In addition,
-          you gain @Identifier[ability:agile]{Agile} outside @Identifier[terrain:urban]{urban areas}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Track
-      skill: true
       slug: track
-      standard: true
       targets:
         - self
       upgrades:
@@ -201,6 +202,9 @@ effects:
     _key: "!items.effects!vUbOd8jVHI5oZVkJ.48uZF9GwaWNoBGMk"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0S4l1JqVpE7OUDZL
+    description: >-
+      <p>You move through @Identifier[core:difficult-terrain]{difficult terrain} at
+      @Identifier[core:movement-speed]{normal speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/agile.webp
     name: Agile
     system:
@@ -228,10 +232,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You move through @Identifier[core:difficult-terrain]{difficult terrain} at
-          @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:

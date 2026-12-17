@@ -1,5 +1,17 @@
 _id: 8c13e3761d6b86cf
 _key: "!effects!8c13e3761d6b86cf"
+description: >-
+  <p>Your body dissolves into countless tiny @Wiki[Category:Insect family creatures]{insects}, giving you
+  @Identifier[ability:swarm]{Swarm} for the duration of this effect. The @Wiki[Category:Insect family
+  creatures]{insects} that compose you are fully functional, coordinated, and under your control. They move as a mass
+  that resembles your prior shape and can still @Identifier[keyword:bearing]{bare}, but not
+  @Identifier[keyword:using]{use} @Pack[teriock.equipment]{armaments}. Collectively, the @Wiki[Category:Insect family
+  creatures]{insects} retain your prior @Identifier[core:size]{size} and @Identifier[core:weight]{weight}. However, they
+  can now move through small physical barriers.</p><section class="teriock-section" data-section="heightened"><p>For
+  each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this lasts an additional
+  @Identifier[core:turns]{turn} without needing to roll [[/roll 2d4]]{2d4}.</p></section><section
+  class="teriock-section" data-section="endCondition"><p>At the end of each of your @Identifier[core:turns]{turns}, you
+  roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/swarm-form.webp
 name: Swarm Form
 showIcon: 0
@@ -17,10 +29,8 @@ system:
       type: addDocuments
   costs:
     primary:
-      hp:
-        formula: "1"
-      mp:
-        formula: "1"
+      hp: "1"
+      mp: "1"
   delivery: self
   duration:
     raw: "1"
@@ -29,36 +39,22 @@ system:
     - transformation
   elements:
     - nature
-  endCondition: >-
-    <p>At the end of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of these dice
-    roll a 4, this effect ends.</p>
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this lasts an additional
-    @Identifier[core:turns]{turn} without needing to roll [[/roll 2d4]]{2d4}.</p>
   interaction: manifest
   kind: special
-  overview:
-    base: >-
-      <p>Your body dissolves into countless tiny @Wiki[Category:Insect family creatures]{insects}, giving you
-      @Identifier[ability:swarm]{Swarm} for the duration of this effect. The @Wiki[Category:Insect family
-      creatures]{insects} that compose you are fully functional, coordinated, and under your control. They move as a
-      mass that resembles your prior shape and can still @Identifier[keyword:bearing]{bare}, but not
-      @Identifier[keyword:using]{use} @Pack[teriock.equipment]{armaments}. Collectively, the @Wiki[Category:Insect
-      family creatures]{insects} retain your prior @Identifier[core:size]{size} and @Identifier[core:weight]{weight}.
-      However, they can now move through small physical barriers.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - rotator
+    - spell
+    - standard
+    - sustained
   range:
     unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Swarm Form
-  rotator: true
   slug: swarm-form
-  spell: true
-  standard: true
-  sustained: true
   targets:
     - self
   transformationLevel: 3

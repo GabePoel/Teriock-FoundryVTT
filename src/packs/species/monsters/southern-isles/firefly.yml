@@ -5,6 +5,12 @@ effects:
     _key: "!items.effects!34e3b3aead96a91e.uUqnDuKqKMWRbnR5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0ab65ceea762bb46
+    description: >-
+      <p>You are @Identifier[keyword:resistance]{resistant} to being hit by non-critical
+      @Identifier[interaction:attack]{attacks} when the @Identifier[interaction:attack]{attack roll} is less than your
+      @Identifier[core:armor-class]{AC} + 2. If you @Identifier[interaction:block]{block} the
+      @Identifier[interaction:attack]{attack}, you @Identifier[keyword:resistance]{resist} it if it is less than or
+      equal to your @Identifier[core:armor-class]{AC} + @Identifier[interaction:block]{BV} + 2.</p>
     img: systems/teriock/src/assets/thumbnails/ability/attack-resistance.webp
     name: Attack Resistance
     system:
@@ -25,13 +31,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:resistance]{resistant} to being hit by non-critical
-          @Identifier[interaction:attack]{attacks} when the @Identifier[interaction:attack]{attack roll} is less than
-          your @Identifier[core:armor-class]{AC} + 2. If you @Identifier[interaction:block]{block} the
-          @Identifier[interaction:attack]{attack}, you @Identifier[keyword:resistance]{resist} it if it is less than or
-          equal to your @Identifier[core:armor-class]{AC} + @Identifier[interaction:block]{BV} + 2.</p>
       powerSources:
         - magical
       range:
@@ -111,6 +110,13 @@ effects:
     _key: "!items.effects!34e3b3aead96a91e.7uQokUMWh4oZrIrl"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.59fbc7ba847855be
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+      fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/fire-ball.webp
     name: Fire Ball
     system:
@@ -126,33 +132,30 @@ effects:
         - damaging
       elements:
         - flame
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Fire Ball
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: fire-ball
-      spell: true
-      standard: true
     type: ability
   - _id: fLuDGgFgT5iRhKBw
     _key: "!items.effects!34e3b3aead96a91e.fLuDGgFgT5iRhKBw"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.897bac536400cbb3
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[source:magical]{magical}
+      @Identifier[element:flame]{flame abilities}.</p><section class="teriock-section"
+      data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flame-magic-immunity.webp
     name: Flame Magic Immunity
     system:
@@ -176,10 +179,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[source:magical]{magical}
-          @Identifier[element:flame]{flame abilities}.</p>
       powerSources:
         - magical
       range:
@@ -187,7 +186,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Flame Magic Immunity
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
       slug: flame-magic-immunity
       targets:
         - self
@@ -196,6 +194,9 @@ effects:
     _key: "!items.effects!34e3b3aead96a91e.lpTSgAfY5e4WjJ75"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/flying.webp
     name: Flying
     system:
@@ -240,19 +241,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Flying
-      skill: true
       slug: flying
-      standard: true
       targets:
         - self
     type: ability
@@ -352,13 +351,13 @@ folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/creature/firefly.webp
 name: Firefly
 system:
-  appearance: <p>Bright red and glowing bugs.</p>
   br: 7
   description: >-
     <p>These creatures are found in the jungles and swamps of the Oni Islands. They seem to be attracted to dry wood in
     which they eat, feed, and breed. They tend to attack and burn any dry wood they can see (including weapons).
     However, they tend to stay clear of mushrooms like the @Identifier[creature:deathcap-toadstool]{deathcap toadstools}
-    that prey on them.</p>
+    that prey on them.</p><section class="teriock-section" data-section="appearance"><p>Bright red and glowing
+    bugs.</p></section>
   families:
     - insect
   morph:

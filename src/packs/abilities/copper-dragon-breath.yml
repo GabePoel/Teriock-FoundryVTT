@@ -1,5 +1,17 @@
 _id: 066b3c8d5695c007
 _key: "!effects!066b3c8d5695c007"
+description: >-
+  <section class="teriock-section" data-section="fail"><p>All @Pack[teriock.equipment]{equipment}
+  @Identifier[core:targets]{targeted} and @Identifier[keyword:bearing]{bared} by @Identifier[core:targets]{targets} is
+  stolen and instantly transported to a location of your choosing within 1 mile.</p></section><section
+  class="teriock-section" data-section="save"><p>Only the @Identifier[property:magic]{magic}
+  @Pack[teriock.equipment]{equipment} that is not being @Identifier[keyword:using]{used} is stolen and transported.
+  Target takes half as much @Identifier[core:damage]{damage} from this as they would otherwise. This is calculated after
+  any @Identifier[keyword:boosted]{boosts} or @Identifier[keyword:deboosted]{deboosts}.</p></section><section
+  class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 2d10[magic]]]{2d10 magic}
+  @Identifier[core:damage]{damage}. The maximum distance you can transport @Pack[teriock.equipment]{equipment} to is
+  increased by 1 mile. Additionally, the @Identifier[core:range]{range} of this increases by 5 feet.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/copper-dragon-breath.webp
 name: Copper Dragon Breath
 system:
@@ -23,39 +35,24 @@ system:
       type: target
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: cone
   effectTypes:
     - displacement
     - long-range
     - stealing
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-    2d10[magic]]]{2d10 magic} @Identifier[core:damage]{damage}. The maximum distance you can transport
-    @Pack[teriock.equipment]{equipment} to is increased by 1 mile. Additionally, the @Identifier[core:range]{range} of
-    this increases by 5 feet.</p>
   interaction: feat
   kind: special
   powerSources:
     - magical
+  provisions:
+    - heightenable
   range:
     raw: "30"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Copper Dragon Breath
-  results:
-    fail: >-
-      <p>All @Pack[teriock.equipment]{equipment} @Identifier[core:targets]{targeted} and
-      @Identifier[keyword:bearing]{bared} by @Identifier[core:targets]{targets} is stolen and instantly transported to a
-      location of your choosing within 1 mile.</p>
-    save: >-
-      <p>Only the @Identifier[property:magic]{magic} @Pack[teriock.equipment]{equipment} that is not being
-      @Identifier[keyword:using]{used} is stolen and transported. Target takes half as much
-      @Identifier[core:damage]{damage} from this as they would otherwise. This is calculated after any
-      @Identifier[keyword:boosted]{boosts} or @Identifier[keyword:deboosted]{deboosts}.</p>
   slug: copper-dragon-breath
   targets:
     - armament

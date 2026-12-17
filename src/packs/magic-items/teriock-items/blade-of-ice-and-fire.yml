@@ -27,6 +27,10 @@ effects:
     type: property
   - _id: qiHq9J5Sr1DhQRfv
     _key: "!items.effects!4870dad6b10f41a8.qiHq9J5Sr1DhQRfv"
+    description: >-
+      <p>@Wiki[Category:Nature element spells]{Nature spells} deal you an additional [[/damage 1d10[vine]]]
+      @Identifier[core:damage]{damage} and @Wiki[Category:Life element spells]{life spells} deal you an additional
+      [[/damage 1d10[holy]]] @Identifier[core:damage]{damage}.</p>
     img: icons/skills/wounds/blood-spurt-spray-red.webp
     name: Damaged by Nature and Life Spells
     system:
@@ -38,11 +42,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Wiki[Category:Nature element spells]{Nature spells} deal you an additional [[/damage 1d10[vine]]]
-          @Identifier[core:damage]{damage} and @Wiki[Category:Life element spells]{life spells} deal you an additional
-          [[/damage 1d10[holy]]] @Identifier[core:damage]{damage}.</p>
       powerSources:
         - magical
       range:
@@ -54,6 +53,13 @@ effects:
     _key: "!items.effects!4870dad6b10f41a8.IoTrrCnoDENu0KbJ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.59fbc7ba847855be
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic}
+      @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+      fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/fire-ball.webp
     name: Fire Ball
     system:
@@ -67,28 +73,21 @@ effects:
         - damaging
       elements:
         - flame
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Fire Ball
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: >-
-          <p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage} to
-          @Identifier[core:targets]{target}.</p>
       slug: fire-ball
-      spell: true
-      standard: true
     type: ability
   - _id: affM4Lt512RmbNEC
     _key: "!items.effects!4870dad6b10f41a8.affM4Lt512RmbNEC"
@@ -126,9 +125,6 @@ effects:
         - temporal
       elements:
         - storm
-      endCondition: >-
-        <p>At the start of each of the @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If
-        either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -147,31 +143,29 @@ effects:
           method: roll
           skip: 1
           type: combat
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Ice Ball
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}.</p>
       slug: ice-ball
-      spell: true
-      standard: true
     type: ability
   - _id: B9VhH9YdxK5DYCMx
     _key: "!items.effects!4870dad6b10f41a8.B9VhH9YdxK5DYCMx"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.88756c8c064b2bad
+    description: >-
+      <p>@Identifier[property:weapon]{Weapon property armaments} you use are @Identifier[property:spell-turning]{spell
+      turning}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/spell-turning-weapons.webp
     name: Spell Turning Weapons
     system:
@@ -199,23 +193,20 @@ effects:
         <p>Can only be used on @Wiki[Category:Storm element abilities]{storm} and @Wiki[Category:Flame element
         abilities]{flame} abilities.</p>
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[property:weapon]{Weapon property armaments} you use are
-          @Identifier[property:spell-turning]{spell turning}.</p>
       powerSources:
         - primal
       preservedPaths:
         - system.grantOnly
         - system.limitation
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Turning Weapons
-      skill: true
       slug: spell-turning-weapons
-      standard: true
       targets:
         - self
     type: ability

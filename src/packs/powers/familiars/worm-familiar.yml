@@ -5,6 +5,10 @@ effects:
     _key: "!items.effects!e10b9df3ae9ef5a1.AD9w2PbQvvBO62mT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.187e38f244e18cbf
+    description: >-
+      <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal}. You cannot
+      restore @Identifier[core:hit-points-and-mana-points]{HP} in this way.</p><section class="teriock-section"
+      data-section="requirements"><p>You are @Identifier[keyword:alive]{alive}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/berserker-healing-factor.webp
     name: Berserker Healing Factor
     system:
@@ -28,23 +32,19 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal}. You
-          cannot restore @Identifier[core:hit-points-and-mana-points]{HP} in this way.</p>
       powerSources:
         - primal
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Berserker Healing Factor
-      requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
-      skill: true
       slug: berserker-healing-factor
-      standard: true
       targets:
         - self
     type: ability
@@ -52,6 +52,7 @@ effects:
     _key: "!items.effects!e10b9df3ae9ef5a1.G3NDx7RjBpZLH213"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+    description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/digging.webp
     name: Digging
     system:
@@ -79,8 +80,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
       powerSources:
         - martial
       range:
@@ -111,11 +110,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Worm Familiar
 system:
   creatureType: worm
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

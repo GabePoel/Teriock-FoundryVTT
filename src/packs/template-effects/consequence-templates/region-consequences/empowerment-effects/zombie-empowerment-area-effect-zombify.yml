@@ -2,6 +2,21 @@ _id: LlyTzuXlCoirjyBY
 _key: "!effects!LlyTzuXlCoirjyBY"
 _stats:
   compendiumSource: Compendium.teriock.abilities.ActiveEffect.24a2a3db4a940311
+description: >-
+  <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+  @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
+  data-section="hit"><p>@Identifier[core:targets]{Target} is reanimated as a @Identifier[creature:zombie]{zombie}. It is
+  not under your command, but is hostile to everyone other than you that is not
+  @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{another zombie}. The @Identifier[creature:zombie]{zombie}
+  keeps the @Identifier[core:size]{size} it had before, but loses all other traits and abilities. If the
+  @Identifier[core:targets]{target} was already @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{some kind of
+  zombie}, then it is reanimated as that type.</p></section><section class="teriock-section"
+  data-section="proficient"><p>[[lookup @this.doc.name]] is @Identifier[keyword:warded]{warded}.</p></section><section
+  class="teriock-section" data-section="fluent"><p>The base @Identifier[core:duration]{duration} of this effect is 1
+  hour and the @Identifier[creature:zombie]{zombie} is a @Identifier[core:minions]{minion} under your
+  command.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+  increases by 1 hour.</p></section>
 folder: 5KNWh31mrodPV6SR
 img: systems/teriock/src/assets/thumbnails/ability/zombify.webp
 name: Zombify
@@ -67,34 +82,17 @@ system:
     - reanimation
   elements:
     - necromancy
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
-  invoked: true
-  overview:
-    fluent: >-
-      <p>The base @Identifier[core:duration]{duration} of this effect is 1 hour and the
-      @Identifier[creature:zombie]{zombie} is a @Identifier[core:minions]{minion} under your command.</p>
-    proficient: <p>[[lookup @this.doc.name]] is @Identifier[keyword:warded]{warded}.</p>
   piercing:
     raw: 2
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Zombify
-  requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead}.</p>
-  results:
-    hit: >-
-      <p>@Identifier[core:targets]{Target} is reanimated as a @Identifier[creature:zombie]{zombie}. It is not under your
-      command, but is hostile to everyone other than you that is not
-      @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{another zombie}. The
-      @Identifier[creature:zombie]{zombie} keeps the @Identifier[core:size]{size} it had before, but loses all other
-      traits and abilities. If the @Identifier[core:targets]{target} was already
-      @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{some kind of zombie}, then it is reanimated as that
-      type.</p>
   slug: zombify
-  spell: true
-  standard: true
 type: ability

@@ -2,6 +2,14 @@ _id: rHT1o2DkMAvQMmfo
 _key: "!effects!rHT1o2DkMAvQMmfo"
 _stats:
   compendiumSource: Compendium.teriock.abilities.ActiveEffect.HXidffXqZoxo8wog
+description: >-
+  <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile spell} that
+  you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical hit, then the
+  @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p><section class="teriock-section"
+  data-section="trigger"><p>You have just landed a hit with a @Identifier[delivery:weapon]{weapon} or
+  @Identifier[delivery:bite]{bite} @Identifier[interaction:attack]{attack} on another creature, the effect has
+  successfully applied, and you have not used any other @Identifier[maneuver:reactive]{reactive abilities} from this
+  trigger.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/spell-strike.webp
 name: Spell Strike
 system:
@@ -19,30 +27,21 @@ system:
       type: useDocuments
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   executionTime:
     base: r0
   interaction: manifest
   limitation: <p>@Identifier[ability:flame-ray]{Flame Ray} and @Identifier[ability:fire-ball]{Fire Ball} only.</p>
   maneuver: reactive
-  overview:
-    base: >-
-      <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile spell}
-      that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical hit, then
-      the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p>
   powerSources:
     - magical
   preservedPaths:
     - system.limitation
+  provisions:
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Spell Strike
-  skill: true
   slug: spell-strike
-  standard: true
-  trigger: >-
-    <p>You have just landed a hit with a @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite}
-    @Identifier[interaction:attack]{attack} on another creature, the effect has successfully applied, and you have not
-    used any other @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p>
 type: ability

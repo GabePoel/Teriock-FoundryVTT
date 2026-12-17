@@ -1,5 +1,13 @@
 _id: 23dbmrZ4Rm0lCBPv
 _key: "!effects!23dbmrZ4Rm0lCBPv"
+description: >-
+  <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is immediately no longer
+  @Identifier[condition:poisoned]{poisoned} and is also @Identifier[core:healing]{healed} at the start of your next
+  @Identifier[core:turns]{turn} if they do not take any @Identifier[core:damage]{damage} before
+  then.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:healing]{heal} the
+  @Identifier[core:targets]{target} again.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>The start of your next @Identifier[core:turns]{turn}.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/healing-touch.webp
 name: Healing Touch
 system:
@@ -22,7 +30,6 @@ system:
     - healing
   elements:
     - life
-  endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
   expirations:
     - _id: e69e6a8cea6409b3
       relation: executor
@@ -31,24 +38,17 @@ system:
       triggers:
         - damage
       type: trigger
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:healing]{heal} the
-    @Identifier[core:targets]{target} again.</p>
-  invoked: true
   piercing:
     raw: 2
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - spell
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Healing Touch
-  results:
-    hit: >-
-      <p>@Identifier[core:targets]{Target} is immediately no longer @Identifier[condition:poisoned]{poisoned} and is
-      also @Identifier[core:healing]{healed} at the start of your next @Identifier[core:turns]{turn} if they do not take
-      any @Identifier[core:damage]{damage} before then.</p>
   slug: healing-touch
-  spell: true
-  standard: true
 type: ability

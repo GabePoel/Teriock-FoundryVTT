@@ -45,38 +45,22 @@ effects:
         components:
           - material
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: self
       executionTime:
         base: a0
       interaction: manifest
-      overview:
-        base: >-
-          <p>You turn an arrow into a @Identifier[keyword:conjured]{conjured} @Identifier[package:ray]{ray spell} of
-          your choice and may cast it as your next @Identifier[interaction:attack]{attack}. If you choose to make it
-          @Identifier[keyword:unblockable]{UB} using @Identifier[ability:energy-blast-arrow]{Energy Blast Arrow}, you
-          may turn it into a @Identifier[keyword:conjured]{conjured} @Identifier[package:ball]{ball spell} instead. You
-          are not @Identifier[core:proficiency-bonus]{proficient} with this @Identifier[interaction:attack]{attack} and
-          cannot @Identifier[core:heightening]{heighten}
-          it.</p><p>@Embed[Compendium.teriock.tables.RollTable.412794b2cb657a29
-          caption=false]</p><p>@Embed[Compendium.teriock.tables.RollTable.3b1c5fce9a12eb06 caption=false]</p>
-        fluent: >-
-          <p>You are now @Identifier[core:fluency-bonus]{fluent} with the @Identifier[keyword:spell]{spells} you arrows
-          turn into.</p>
-        proficient: >-
-          <p>You are now @Identifier[core:proficiency-bonus]{proficient} with the @Identifier[keyword:spell]{spells} you
-          arrows turn into. You still cannot @Identifier[core:heightening]{heighten} them.</p>
       powerSources:
         - magical
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Arcane Archery
-      skill: true
       slug: arcane-archery
-      standard: true
       targets:
         - self
     type: ability
@@ -84,6 +68,9 @@ effects:
     _key: "!items.effects!d6687ab8592c4fc9.IaI9g2Rz0OYG1Kpy"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8b11706e4310b221
+    description: >-
+      <p>The extra @Identifier[interaction:attack]{attacks} you make with @Identifier[ability:multi-shot]{Multi-Shot}
+      can @Identifier[core:targets]{target} the same creature.</p>
     flags:
       teriock:
         category: support
@@ -100,20 +87,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>The extra @Identifier[interaction:attack]{attacks} you make with
-          @Identifier[ability:multi-shot]{Multi-Shot} can @Identifier[core:targets]{target} the same creature.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Archery Brigade
-      skill: true
       slug: archery-brigade
-      standard: true
       targets:
         - self
     type: ability
@@ -121,6 +105,10 @@ effects:
     _key: "!items.effects!d6687ab8592c4fc9.gAy8nWStTqTaMRsI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f17e1c273c579c38
+    description: >-
+      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:hunter]{hunter}. In addition, you have
+      @Identifier[keyword:adept]{adept} @Identifier[ability:slay]{Slay} for one species of your choice. You can change
+      the species once per a @Identifier[core:short-rest]{short rest}.</p>
     flags:
       teriock:
         category: support
@@ -154,21 +142,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:hunter]{hunter}. In addition, you
-          have @Identifier[keyword:adept]{adept} @Identifier[ability:slay]{Slay} for one species of your choice. You can
-          change the species once per a @Identifier[core:short-rest]{short rest}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Gamesman
-      skill: true
       slug: gamesman
-      standard: true
       targets:
         - self
     type: ability
@@ -176,6 +160,17 @@ effects:
     _key: "!items.effects!d6687ab8592c4fc9.W9ekYaonCEkM8hNy"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a4f96105cc140a51
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>You are being
+      @Identifier[core:interactions]{attacked}.</p></section><section class="teriock-section"
+      data-section="requirements"><p>You block with a @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bow}
+      or your hand.</p></section><section class="teriock-section" data-section="fail"><p>The
+      @Identifier[core:interactions]{attack's} effect applies.</p></section><section class="teriock-section"
+      data-section="save"><p>The @Identifier[core:interactions]{attack's} effect @Identifier[core:fizzles]{fizzles} and
+      the @Identifier[interaction:attack]{attacker} is @Identifier[condition:snared]{snared}.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -185,9 +180,6 @@ effects:
       competence:
         raw: 1
       delivery: armament
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -199,26 +191,24 @@ effects:
       maneuver: reactive
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Misdirect
-      requirements: <p>You block with a @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bow} or your hand.</p>
-      results:
-        fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-        save: >-
-          <p>The @Identifier[core:interactions]{attack's} effect @Identifier[core:fizzles]{fizzles} and the
-          @Identifier[interaction:attack]{attacker} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: misdirect
-      standard: true
       targets:
         - attack
-      trigger: <p>You are being @Identifier[core:interactions]{attacked}.</p>
     type: ability
   - _id: 1C0jsWbWQHRAU0PO
     _key: "!items.effects!d6687ab8592c4fc9.1C0jsWbWQHRAU0PO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bd2540824523148
+    description: >-
+      <p>Any @Identifier[keyword:warded]{warded} @Identifier[interaction:attack]{attacks} you make with
+      @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bows} or arrows are
+      @Identifier[keyword:boosted]{boosted}.</p>
     flags:
       teriock:
         category: support
@@ -234,21 +224,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Any @Identifier[keyword:warded]{warded} @Identifier[interaction:attack]{attacks} you make with
-          @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bows} or arrows are
-          @Identifier[keyword:boosted]{boosted}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Precision Shooting
-      skill: true
       slug: precision-shooting
-      standard: true
       targets:
         - self
     type: ability
@@ -256,6 +242,11 @@ effects:
     _key: "!items.effects!d6687ab8592c4fc9.ZKcH3xktroS6otxI"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+      data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+      damage} as well.</p></section>
     flags:
       teriock:
         category: combat
@@ -279,15 +270,13 @@ effects:
         - damaging
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Vitals Hack
-      results:
-        critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-      skill: true
       slug: vitals-hack
-      standard: true
       targets:
         - vitals
     type: ability
@@ -295,6 +284,14 @@ effects:
     _key: "!items.effects!d6687ab8592c4fc9.y3l1gK49vcFkz9Yn"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+    description: >-
+      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+      @Identifier[core:damage]{damage}. This also has all
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
+      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
+      them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -316,8 +313,7 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           adept: 1
       effectTypes:
@@ -328,27 +324,18 @@ effects:
       interaction: manifest
       limitation: <p>Only usable against one species, as specified when you use <a class="mw-selflink selflink">Gamesman</a>.</p>
       maneuver: reactive
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-          @Identifier[core:damage]{damage}. This also has all
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.adept
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Slay
-      skill: true
       slug: slay
-      standard: true
-      trigger: >-
-        <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-        @Identifier[core:damage]{damage} from it.</p>
     type: ability
 folder: 2066ab65e0fb1342
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-archer.webp

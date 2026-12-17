@@ -5,6 +5,10 @@ effects:
     _key: "!items.effects!60d48f89305b47a6.BQHBznO9CRJSF2CT"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b40cffa9b0adf7c6
+    description: >-
+      <p>Harsh conditions or long exertions do not easily tire you. You @Identifier[keyword:resistance]{resist}
+      @Identifier[condition:suffocating]{suffocation} and have a @Identifier[core:boons-and-banes]{boon} on all saves or
+      checks made against exhaustion, running out of breath, starvation, thirst, heat, and cold.</p>
     img: systems/teriock/src/assets/thumbnails/ability/endurance.webp
     name: Endurance
     system:
@@ -22,11 +26,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Harsh conditions or long exertions do not easily tire you. You @Identifier[keyword:resistance]{resist}
-          @Identifier[condition:suffocating]{suffocation} and have a @Identifier[core:boons-and-banes]{boon} on all
-          saves or checks made against exhaustion, running out of breath, starvation, thirst, heat, and cold.</p>
       powerSources:
         - martial
       range:
@@ -42,6 +41,9 @@ effects:
     _key: "!items.effects!60d48f89305b47a6.feeVsd3h27OUPZ32"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -52,20 +54,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -90,6 +89,10 @@ effects:
     _key: "!items.effects!60d48f89305b47a6.TFRJHGAm4q0V7juo"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -101,21 +104,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -127,6 +126,7 @@ effects:
     _key: "!items.effects!60d48f89305b47a6.Y8u2ivHB2vEzMzSz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -138,20 +138,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -160,11 +157,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Zebra Familiar
 system:
   creatureType: zebra
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

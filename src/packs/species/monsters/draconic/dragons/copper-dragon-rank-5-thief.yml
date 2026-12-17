@@ -7,6 +7,23 @@ effects:
     _key: "!items.effects!jVnLKxTs9Um0NCzk.JkLji1ELigqkIeeA"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f01fd6d1dab77571
+    description: >-
+      <section class="teriock-section" data-section="costMp"><p>This costs 0
+      @Identifier[core:hit-points-and-mana-points]{MP} if the triggering @Identifier[maneuver:active]{ability} was used
+      on you or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear}. It costs 1
+      @Identifier[core:hit-points-and-mana-points]{MP} otherwise.</p></section><section class="teriock-section"
+      data-section="trigger"><p>Another creature uses a non-@Identifier[power:basic-abilities]{basic}
+      @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
+      @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment} that
+      different creature @Identifier[keyword:bearing]{bares}.</p></section><section class="teriock-section"
+      data-section="requirements"><p>You may only @Identifier[core:targets]{target} the triggering
+      creature.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      becomes @Identifier[keyword:incapable]{incapable} of the @Pack[teriock.abilities]{ability} they were
+      using.</p></section><section class="teriock-section" data-section="proficient"><p>This may be triggered by
+      @Identifier[power:basic-abilities]{basic abilities} as well.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+      @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+      ends.</p></section>
     flags:
       teriock:
         category: combat
@@ -21,21 +38,10 @@ effects:
           type: incapability
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>This costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the triggering
-              @Identifier[maneuver:active]{ability} was used on you or some @Pack[teriock.equipment]{equipment} you
-              @Identifier[keyword:bearing]{bear}. It costs 1 @Identifier[core:hit-points-and-mana-points]{MP}
-              otherwise.</p>
       delivery: missile
       duration:
         raw: "1"
         unit: hour
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -44,36 +50,33 @@ effects:
           timing: end
           type: combat
       maneuver: reactive
-      overview:
-        proficient: <p>This may be triggered by @Identifier[power:basic-abilities]{basic abilities} as well.</p>
       piercing:
         raw: 2
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Disruption Ball
-      requirements: <p>You may only @Identifier[core:targets]{target} the triggering creature.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of the
-          @Pack[teriock.abilities]{ability} they were using.</p>
-      skill: true
       slug: disruption-ball
-      standard: true
-      trigger: >-
-        <p>Another creature uses a non-@Identifier[power:basic-abilities]{basic} @Identifier[maneuver:active]{active} or
-        @Identifier[maneuver:reactive]{reactive ability} that isn't a @Identifier[keyword:spell]{spell} against a
-        different creature or some @Pack[teriock.equipment]{equipment} that different creature
-        @Identifier[keyword:bearing]{bares}.</p>
     type: ability
   - _id: X8v4zO1AAxXLZdD8
     _key: "!items.effects!jVnLKxTs9Um0NCzk.X8v4zO1AAxXLZdD8"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.830ae015c264e103
+    description: >-
+      <p>@Identifier[core:targets]{Target} becomes @Identifier[condition:hidden]{hidden}. As you hide them, you may roll
+      a @Identifier[core:sneak]{SNK} @Identifier[interaction:feat]{save}. You may choose to use this as their hidden
+      @Identifier[core:difficulty-class]{DC}.</p><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} is in a location with shadows, dim light, or
+      @Identifier[core:cover]{three-quarters cover}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>@Identifier[core:targets]{Target} moves or is no longer in a location with shadows,
+      dim light, or @Identifier[core:cover]{three-quarters cover}.</p></section>
     flags:
       teriock:
         category: support
@@ -93,27 +96,17 @@ effects:
       competence:
         raw: 1
       delivery: hand
-      endCondition: >-
-        <p>@Identifier[core:targets]{Target} moves or is no longer in a location with shadows, dim light, or
-        @Identifier[core:cover]{three-quarters cover}.</p>
-      overview:
-        base: >-
-          <p>@Identifier[core:targets]{Target} becomes @Identifier[condition:hidden]{hidden}. As you hide them, you may
-          roll a @Identifier[core:sneak]{SNK} @Identifier[interaction:feat]{save}. You may choose to use this as their
-          hidden @Identifier[core:difficulty-class]{DC}.</p>
       piercing:
         raw: 2
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide Other
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is in a location with shadows, dim light, or
-        @Identifier[core:cover]{three-quarters cover}.</p>
-      skill: true
       slug: hide-other
-      standard: true
     type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-thief.webp

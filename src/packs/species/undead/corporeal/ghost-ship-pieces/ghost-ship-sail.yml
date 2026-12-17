@@ -37,6 +37,10 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.YIFjjVxJZfipBaRk"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cf282d75ba3feff2
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
+      @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
+      @Identifier[condition:allured]{allured}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/construct-mind.webp
     name: Construct Mind
     system:
@@ -69,11 +73,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened},
-          @Identifier[condition:frenzied]{frenzied}, @Identifier[condition:charmed]{charmed}, and
-          @Identifier[condition:allured]{allured}.</p>
       powerSources:
         - magical
       range:
@@ -129,28 +128,6 @@ effects:
         though it were a @Identifier[property:weapon]{weapon}.</p>
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
-          @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities}
-          are those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-          @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-          @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
-          @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-          @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
-          @Identifier[core:damage]{damage} has all the
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-          @Identifier[property:weapon]{weapon} would deal in addition to its other
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
-          Take [[/damage 1d10]]{1d10}
-          @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}: Take a
-          @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
-          @Identifier[delivery:self]{self delivery ability} you use is
-          @Identifier[keyword:warded]{warded}.</li></ul><p>For any other passive @Pack[teriock.properties]{properties}
-          that the @Pack[teriock.equipment]{equipment} may gain, your @Pack[teriock.bodyParts]{body parts} gain those
-          @Pack[teriock.properties]{properties}. Additionally, any @Wiki[Category:AV granting abilities]{natural AV} you
-          may have counts as @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} for these purposes.</p>
       powerSources:
         - martial
       preservedPaths:
@@ -200,6 +177,11 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.FUedqOFR5GqiOoli"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e138089ee679e115
+    description: >-
+      <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles at
+      @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the ground
+      and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30 feet per 5
+      seconds).</p>
     img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
     name: Gliding
     system:
@@ -229,12 +211,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles
-          at @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the
-          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30
-          feet per 5 seconds).</p>
       powerSources:
         - magical
       range:
@@ -250,6 +226,12 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.otTaaa6jhNzTRbKg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -264,26 +246,23 @@ effects:
           type: move
       competence:
         raw: 1
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
   - _id: Zc9ki6LDAHoSK6hE
     _key: "!items.effects!1de4d2621aca6827.Zc9ki6LDAHoSK6hE"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ae7478f48ccbf072
+    description: >-
+      <p>You always have at least 1 @Identifier[core:armor-class]{AV}. This is the case even when you are not wearing
+      @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/natural-hide.webp
     name: Natural Hide
     system:
@@ -308,10 +287,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You always have at least 1 @Identifier[core:armor-class]{AV}. This is the case even when you are not
-          wearing @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}.</p>
       powerSources:
         - martial
       range:
@@ -387,6 +362,11 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.8oqNjROw4f5W3PH1"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.d855ff1ebb086f7f
+    description: >-
+      <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of @Pack[teriock.abilities]{abilities},
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage}, and other
+      @Identifier[core:effects]{effects}. You also gain @Identifier[ability:healing-sensitivity]{Healing
+      Sensitivity}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/partial-undead.webp
     name: Partial Undead
     system:
@@ -419,12 +399,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
-          @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
-          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:healing-sensitivity]{Healing
-          Sensitivity}.</p>
       powerSources:
         - magical
       range:
@@ -440,6 +414,18 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.ggAoW4Lxi3vzVYmX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.055b03ea8025d30b
+    description: >-
+      <p>Whenever you are hit by an @Identifier[interaction:attack]{attack} that would @Identifier[core:damage]{damage}
+      you, you take that @Identifier[core:damage]{damage} as a @Identifier[damage:hack]{limb hack} instead. All
+      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was critical,
+      you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
+      @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+      @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+      @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if the
+      @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it is
+      random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you take
+      the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section" data-section="trigger"><p>This
+      triggers automatically. You cannot choose to not use it if you are able to.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/passive-endure.webp
     name: Passive Endure
     system:
@@ -464,19 +450,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>Whenever you are hit by an @Identifier[interaction:attack]{attack} that would
-          @Identifier[core:damage]{damage} you, you take that @Identifier[core:damage]{damage} as a
-          @Identifier[damage:hack]{limb hack} instead. All
-          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
-          critical, you instead take it as <em>two</em> @Identifier[damage:hack]{limb hacks}. If you attempted to
-          @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
-          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-          @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
-          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
-          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
-          take the @Identifier[core:damage]{damage} normally.</p>
       powerSources:
         - martial
       range:
@@ -487,12 +460,18 @@ effects:
       slug: passive-endure
       targets:
         - self
-      trigger: <p>This triggers automatically. You cannot choose to not use it if you are able to.</p>
     type: ability
   - _id: oYAZHc7qF7T8ANPt
     _key: "!items.effects!1de4d2621aca6827.oYAZHc7qF7T8ANPt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/snare.webp
     name: Snare
     system:
@@ -504,9 +483,6 @@ effects:
         raw: 1
       duration:
         unit: unlimited
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -527,15 +503,13 @@ effects:
           type: combat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Snare
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: snare
-      standard: true
       targets:
         - leg
     type: ability
@@ -543,6 +517,9 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.PAsaCSCuDK6CdH21"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.43e713fbe3b3e0b9
+    description: >-
+      <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-immunity.webp
     name: Spell Immunity
     system:
@@ -564,8 +541,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[keyword:spell]{spells}.</p>
       powerSources:
         - magical
       range:
@@ -573,7 +548,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Spell Immunity
-      requirements: <p>You are @Identifier[keyword:up]{up}.</p>
       slug: spell-immunity
       targets:
         - self
@@ -582,6 +556,7 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.fnpdOM8KhvstMoF2"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.85555c2a26ececda
+    description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:mariner]{mariner}.</p>
     img: icons/skills/trades/profession-sailing-ship.webp
     name: Talented Mariner
     system:
@@ -606,8 +581,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:mariner]{mariner}.</p>
       powerSources:
         - martial
       range:
@@ -655,6 +628,17 @@ effects:
     _key: "!items.effects!1de4d2621aca6827.vHJwWD20v5pruCIt"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7521f8bdad437902
+    description: >-
+      <p>You are moved 5 feet in the direction opposite the source of the damage and become
+      @Identifier[condition:snared]{snared}. If there is no direction associated with the source of the
+      @Identifier[core:damage]{damage}, you move in a random direction instead. This movement does not count as a
+      trigger for @Identifier[ability:opportunity-attack]{Opportunity Attack}. If this all completes without
+      interruption, you take only half the triggering @Identifier[core:damage]{damage}. If the
+      @Identifier[core:damage]{damage} has multiple types, each type is rounded down independently.</p><section
+      class="teriock-section" data-section="trigger"><p>You would take
+      @Identifier[core:damage]{damage}.</p></section><section class="teriock-section" data-section="endCondition"><p>At
+      the start of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of these dice
+      roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/tumble.webp
     name: Tumble
     system:
@@ -684,9 +668,6 @@ effects:
         unit: minute
       effectTypes:
         - movement
-      endCondition: >-
-        <p>At the start of each of your @Identifier[core:turns]{turns}, you roll [[/roll 2d4]]{2d4}. If either of these
-        dice roll a 4, this effect ends.</p>
       executionTime:
         base: r1
       expirations:
@@ -696,32 +677,30 @@ effects:
           type: combat
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You are moved 5 feet in the direction opposite the source of the damage and become
-          @Identifier[condition:snared]{snared}. If there is no direction associated with the source of the
-          @Identifier[core:damage]{damage}, you move in a random direction instead. This movement does not count as a
-          trigger for @Identifier[ability:opportunity-attack]{Opportunity Attack}. If this all completes without
-          interruption, you take only half the triggering @Identifier[core:damage]{damage}. If the
-          @Identifier[core:damage]{damage} has multiple types, each type is rounded down independently.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Tumble
-      skill: true
       slug: tumble
-      standard: true
       targets:
         - self
-      trigger: <p>You would take @Identifier[core:damage]{damage}.</p>
     type: ability
   - _id: YtxHShREaBVriVzj
     _key: "!items.effects!1de4d2621aca6827.YtxHShREaBVriVzj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.507877ee802b0850
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>You descend at least 15 feet to the
+      ground.</p></section><section class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} is
+      moved 10 feet away from you and @Identifier[keyword:awaken]{awakened}.</p></section><section
+      class="teriock-section" data-section="proficient"><p>If you want, @Identifier[core:targets]{target} is moved a
+      distance away from you equal to the distance you descended (with a maximum distance of 100 feet).</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/whirlwind-aura.webp
     name: Whirlwind Aura
     system:
@@ -745,31 +724,30 @@ effects:
       featSaveAttribute: str
       interaction: feat
       maneuver: reactive
-      overview:
-        proficient: >-
-          <p>If you want, @Identifier[core:targets]{target} is moved a distance away from you equal to the distance you
-          descended (with a maximum distance of 100 feet).</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         raw: "10"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Whirlwind Aura
-      results:
-        fail: >-
-          <p>@Identifier[core:targets]{Target} is moved 10 feet away from you and
-          @Identifier[keyword:awaken]{awakened}.</p>
-      skill: true
       slug: whirlwind-aura
-      standard: true
-      trigger: <p>You descend at least 15 feet to the ground.</p>
     type: ability
   - _id: gNr8cmvb7gWpCYov
     _key: "!items.effects!1de4d2621aca6827.gNr8cmvb7gWpCYov"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
+    description: >-
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
+      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
+      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
+      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
+      @Identifier[core:healing]{healing} effect. This does not consume any of your
+      @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -786,14 +764,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
       powerSources:
         - magical
       range:
@@ -809,11 +779,11 @@ folder: b7395e9186081f19
 img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-sail.webp
 name: Ghost Ship Sail
 system:
-  appearance: <p>Animated pieces of old ships.</p>
   br: 5
   description: >-
     <p>These usually travel as a party with other @UUID[Compendium.teriock.tables.RollTable.b7395e9186081f19]{ghost ship
-    pieces} that collectively make up a complete ship.</p>
+    pieces} that collectively make up a complete ship.</p><section class="teriock-section"
+    data-section="appearance"><p>Animated pieces of old ships.</p></section>
   families:
     - ghost-ship-piece
   morph:

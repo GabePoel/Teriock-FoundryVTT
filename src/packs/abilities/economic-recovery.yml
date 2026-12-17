@@ -1,5 +1,11 @@
 _id: 0a90079dc6a93f1b
 _key: "!effects!0a90079dc6a93f1b"
+description: >-
+  <section class="teriock-section" data-section="hit"><p>A @Pack[teriock.equipment]{piece of equipment} of your choice
+  that was non-contractually @Identifier[effect:stealing]{stolen} from the @Identifier[core:targets]{target} within the
+  past 1 minute is returned to them.</p></section><section class="teriock-section" data-section="heightened"><p>For each
+  additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the amount of time increases by 10
+  minutes.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/economic-recovery.webp
 name: Economic Recovery
 system:
@@ -8,29 +14,21 @@ system:
       - somatic
       - verbal
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: hand
   effectTypes:
     - displacement
     - stealing
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the amount of time increases by 10
-    minutes.</p>
-  invoked: true
   powerSources:
     - divine
     - financial
+  provisions:
+    - heightenable
+    - invoked
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Economic Recovery
-  results:
-    hit: >-
-      <p>A @Pack[teriock.equipment]{piece of equipment} of your choice that was non-contractually
-      @Identifier[effect:stealing]{stolen} from the @Identifier[core:targets]{target} within the past 1 minute is
-      returned to them.</p>
-  skill: true
   slug: economic-recovery
-  standard: true
 type: ability

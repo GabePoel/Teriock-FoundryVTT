@@ -18,6 +18,15 @@ effects:
     _key: "!items.effects!c19ff14f51e4c53b.TBYG84ZNAR1k61DX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.22c986b97b5f3050
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} cannot become
+      @Identifier[condition:wisping]{wisping}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>This effect lasts 10 minutes instead of 1.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+      increases by 1 hour.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spirit-bury.webp
     name: Spirit Bury
     system:
@@ -50,31 +59,36 @@ effects:
         unit: minute
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-        @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
-      invoked: true
       kind: special
-      overview:
-        proficient: <p>This effect lasts 10 minutes instead of 1.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - rotator
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Spirit Bury
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead}.</p>
-      results:
-        hit: <p>@Identifier[core:targets]{Target} cannot become @Identifier[condition:wisping]{wisping}.</p>
-      rotator: true
       slug: spirit-bury
-      spell: true
-      standard: true
     type: ability
   - _id: LWApwcIIJDEvc91f
     _key: "!items.effects!c19ff14f51e4c53b.LWApwcIIJDEvc91f"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cb297af126bd9530
+    description: >-
+      <p>You can see, hear, and speak to spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
+      feet.</p><section class="teriock-section" data-section="requirements"><p>Unless
+      @Identifier[core:proficiency-bonus]{proficient}, you may only target yourself.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You can target @Identifier[condition:ethereal]{Ethereal}
+      creatures with @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells} such as
+      @Identifier[ability:summon-the-dead]{Summon the Dead}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
+      @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual abilities]{ritual spells} such as
+      @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
+      target an additional creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spirit-guide.webp
     name: Spirit Guide
     system:
@@ -107,49 +121,36 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may target an additional
-        creature.</p>
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You can see, hear, and speak to spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
-          feet.</p>
-        fluent: >-
-          <p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-          @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual abilities]{ritual spells} such as
-          @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p>
-        proficient: >-
-          <p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-          @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells} such as
-          @Identifier[ability:summon-the-dead]{Summon the Dead}.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - ritual
+        - spell
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Spirit Guide
-      requirements: <p>Unless @Identifier[core:proficiency-bonus]{proficient}, you may only target yourself.</p>
-      ritual: true
       slug: spirit-guide
-      spell: true
-      standard: true
-      sustained: true
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Hyena Familiar
 system:
   creatureType: hyena
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

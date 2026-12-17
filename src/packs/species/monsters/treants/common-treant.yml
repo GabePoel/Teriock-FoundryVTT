@@ -5,6 +5,14 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.Eijk7BChtpeUdCEP"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.23dbmrZ4Rm0lCBPv
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is immediately no longer
+      @Identifier[condition:poisoned]{poisoned} and is also @Identifier[core:healing]{healed} at the start of your next
+      @Identifier[core:turns]{turn} if they do not take any @Identifier[core:damage]{damage} before
+      then.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:healing]{heal} the
+      @Identifier[core:targets]{target} again.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>The start of your next @Identifier[core:turns]{turn}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/healing-touch.webp
     name: Healing Touch
     system:
@@ -29,7 +37,6 @@ effects:
         - healing
       elements:
         - life
-      endCondition: <p>The start of your next @Identifier[core:turns]{turn}.</p>
       expirations:
         - _id: e69e6a8cea6409b3
           relation: executor
@@ -38,26 +45,19 @@ effects:
           triggers:
             - damage
           type: trigger
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:healing]{heal}
-        the @Identifier[core:targets]{target} again.</p>
-      invoked: true
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - invoked
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Healing Touch
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is immediately no longer @Identifier[condition:poisoned]{poisoned} and is
-          also @Identifier[core:healing]{healed} at the start of your next @Identifier[core:turns]{turn} if they do not
-          take any @Identifier[core:damage]{damage} before then.</p>
       slug: healing-touch
-      spell: true
-      standard: true
     type: ability
   - _id: kZl1wfRcH1zxmLM7
     _key: "!items.effects!ccd0715987a869ba.kZl1wfRcH1zxmLM7"
@@ -92,12 +92,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
-          that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
-          @Identifier[core:hit-points-and-mana-points]{hit die}. If you take @Identifier[damage:fire]{fire damage}, this
-          effect doesn't apply on your next @Identifier[core:turns]{turn}.</p>
       powerSources:
         - primal
       range:
@@ -105,7 +99,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Healing Factor
-      requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
       slug: improved-healing-factor
       targets:
         - self
@@ -114,6 +107,11 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.gsna80Va4M0x2TWO"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.eabb35503034070a
+    description: >-
+      <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
+      @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+      @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+      @Identifier[keyword:armor-voiding]{AV0} for you.</p>
     img: systems/teriock/src/assets/thumbnails/ability/monstrous-strength.webp
     name: Monstrous Strength
     system:
@@ -148,12 +146,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
-          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
-          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
       powerSources:
         - martial
       range:
@@ -293,6 +285,9 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.MnXvLiBKbu1KDkUV"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.47774661e781e960
+    description: >-
+      <p>You do not have real opposable thumbs. All @Pack[teriock.equipment]{armaments} are
+      @Identifier[property:two-handed]{two-handed} for you.</p>
     img: systems/teriock/src/assets/thumbnails/ability/partial-hands.webp
     name: Partial Hands
     system:
@@ -306,10 +301,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: >-
-          <p>You do not have real opposable thumbs. All @Pack[teriock.equipment]{armaments} are
-          @Identifier[property:two-handed]{two-handed} for you.</p>
       powerSources:
         - martial
       range:
@@ -325,6 +316,28 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.eBtgFLnrhhPn45rX"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6d9709931a4aa169
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or has @Identifier[condition:dead]{died}
+      within the last 10 minutes.</p></section><section class="teriock-section" data-section="hit"><p>If target is
+      @Identifier[condition:dead]{dead}, they are brought back to life. If they had less than 1
+      @Identifier[core:hit-points-and-mana-points]{HP}, they have 1 @Identifier[core:hit-points-and-mana-points]{HP}. If
+      they had less than 1 @Identifier[core:hit-points-and-mana-points]{MP}, they have 1
+      @Identifier[core:hit-points-and-mana-points]{MP}. Otherwise, their
+      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do not
+      change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have
+      them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not
+      count as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with
+      it.</p></section><section class="teriock-section" data-section="proficient"><p>If target is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
+      for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>If target is
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
+      for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F} times.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been @Identifier[condition:dead]{dead} for
+      an additional 10 minutes. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they
+      are @Identifier[core:healing]{healed} an additional time.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/rebirth.webp
     name: Rebirth
     system:
@@ -345,8 +358,7 @@ effects:
           - somatic
           - verbal
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
         tweaks:
           adept: 1
       delivery: hand
@@ -355,56 +367,42 @@ effects:
         - revival
       elements:
         - life
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been
-        @Identifier[condition:dead]{dead} for an additional 10 minutes. If target is
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are @Identifier[core:healing]{healed}
-        an additional time.</p>
-      invoked: true
       kind: special
       limitation: <p>Only @Identifier[keyword:adept]{adept} in home forest.</p>
-      overview:
-        fluent: >-
-          <p>If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F}
-          times.</p>
-        proficient: >-
-          <p>If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:proficiency-bonus]{P}
-          times.</p>
       powerSources:
         - magical
       preservedPaths:
         - system.costs.tweaks.adept
         - system.limitation
+      provisions:
+        - heightenable
+        - invoked
+        - rotator
+        - spell
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Rebirth
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or
-        has @Identifier[condition:dead]{died} within the last 10 minutes.</p>
-      results:
-        hit: >-
-          <p>If target is @Identifier[condition:dead]{dead}, they are brought back to life. If they had less than 1
-          @Identifier[core:hit-points-and-mana-points]{HP}, they have 1
-          @Identifier[core:hit-points-and-mana-points]{HP}. If they had less than 1
-          @Identifier[core:hit-points-and-mana-points]{MP}, they have 1
-          @Identifier[core:hit-points-and-mana-points]{MP}. Otherwise, their
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do not
-          change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to
-          have them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]]
-          does not count as a @Identifier[effect:healing]{healing effect} unless you choose to
-          @Identifier[core:healing]{heal} with it.</p>
-      rotator: true
       slug: rebirth
-      spell: true
-      standard: true
     type: ability
   - _id: VYYFKjYr09oDezqe
     _key: "!items.effects!ccd0715987a869ba.VYYFKjYr09oDezqe"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f55f8feaed060d94
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or revert a
+      @Identifier[keyword:transformed]{minor transformation}. The @Identifier[core:size]{size} of the tree is equal to
+      the @Identifier[core:targets]{target's} @Identifier[core:size]{size} prior to being
+      @Identifier[keyword:transformed]{transformed}. If a treeformed creature is reduced to 0
+      @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
+      @Identifier[core:damage]{damage} carries over to their reverted state.</p></section><section
+      class="teriock-section" data-section="critHit"><p>If you want, the target must spend 1
+      @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
+      Revert}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition turn without the target
+      being able to @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>The break of dawn.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/treeform-ball.webp
     name: Treeform Ball
     system:
@@ -447,46 +445,37 @@ effects:
         - transformation
       elements:
         - nature
-      endCondition: <p>The break of dawn.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - dawn
           type: trigger
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition
-        turn without the target being able to @Identifier[ability:self-revert]{Self Revert}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Treeform Ball
-      results:
-        critHit: >-
-          <p>If you want, the target must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to
-          @Identifier[ability:self-revert]{Self Revert}.</p>
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{minorly transformed} into a
-          @Identifier[creature:tree]{tree} or revert a @Identifier[keyword:transformed]{minor transformation}. The
-          @Identifier[core:size]{size} of the tree is equal to the @Identifier[core:targets]{target's}
-          @Identifier[core:size]{size} prior to being @Identifier[keyword:transformed]{transformed}. If a treeformed
-          creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
-          @Identifier[core:damage]{damage} carries over to their reverted state.</p>
       slug: treeform-ball
-      spell: true
-      standard: true
       transformationLevel: 1
     type: ability
   - _id: LDr9hY1Nv8eC5TMN
     _key: "!items.effects!ccd0715987a869ba.LDr9hY1Nv8eC5TMN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5dd79b5c15a16247
+    description: >-
+      <p>You are @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or revert
+      from being one. You may do this even if you are @Identifier[keyword:transformed]{minorly transformed} into a
+      @Identifier[creature:tree]{tree}.</p><section class="teriock-section" data-section="endCondition"><p>The break of
+      dawn.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/treeform-self.webp
     name: Treeform Self
     system:
@@ -529,18 +518,12 @@ effects:
         - transformation
       elements:
         - nature
-      endCondition: <p>The break of dawn.</p>
       expirations:
         - _id: d1f6b6eaa581aa10
           triggers:
             - dawn
           type: trigger
       interaction: manifest
-      overview:
-        base: >-
-          <p>You are @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or
-          revert from being one. You may do this even if you are @Identifier[keyword:transformed]{minorly transformed}
-          into a @Identifier[creature:tree]{tree}.</p>
       powerSources:
         - magical
       range:
@@ -557,6 +540,10 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.KLWm3ha4NdkE8NcJ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
+      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -570,21 +557,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Beastly Strength
-      skill: true
       slug: beastly-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -596,6 +579,10 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.vMAzz0AfSX9kKKLj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+    description: >-
+      <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+      @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+      consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
     name: Giant Strength
     system:
@@ -615,21 +602,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Giant Strength
-      skill: true
       slug: giant-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -641,6 +624,7 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.DgviC26xUDvYw2eo"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -654,20 +638,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Armor Piercing
-      skill: true
       slug: improved-armor-piercing
-      standard: true
       targets:
         - self
     type: ability
@@ -675,6 +656,9 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.zuAgWP6Rw5gqSdM0"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
     name: Improved Strength
     system:
@@ -688,20 +672,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Improved Strength
-      skill: true
       slug: improved-strength
-      standard: true
       targets:
         - self
       upgrades:
@@ -713,6 +694,14 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.vvNeZkJanEXYCa7E"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+    description: >-
+      <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+      triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+      have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+      @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+      @Identifier[core:damage]{damage} again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
     name: Mêlée Damage Boost
     showIcon: 0
@@ -726,29 +715,23 @@ effects:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: >-
-          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-          triggering @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Mêlée Damage Boost
-      skill: true
       slug: melee-damage-boost
-      standard: true
-      trigger: >-
-        <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-        @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
     type: ability
   - _id: OoCdVrm3i40nSGIb
     _key: "!items.effects!ccd0715987a869ba.OoCdVrm3i40nSGIb"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.DYr6GrWagYhH1EZW
+    description: >-
+      <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p><section
+      class="teriock-section" data-section="requirements"><p>You are holding the target.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/shattering-grip.webp
     name: Shattering Grip
     system:
@@ -762,22 +745,18 @@ effects:
         raw: 1
       costs:
         primary:
-          mp:
-            formula: "1"
+          mp: "1"
       delivery: hand
       effectTypes:
         - destruction
       executionTime:
         base: a2
       interaction: manifest
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p>
       powerSources:
         - martial
       reference:
         license: teriock-tabletop
         wiki: Ability:Shattering Grip
-      requirements: <p>You are holding the target.</p>
       slug: shattering-grip
       targets:
         - armament
@@ -786,6 +765,11 @@ effects:
     _key: "!items.effects!ccd0715987a869ba.GiQvaq44AnGXK4I6"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.ItRjMpo3XSZAYYQQ
+    description: >-
+      <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
+      @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
+      @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée} @Identifier[property:weapon]{weapon}
+      @Identifier[interaction:attack]{attack} to make it @Identifier[keyword:armor-voiding]{AV0}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/supernatural-strength.webp
     name: Supernatural Strength
     system:
@@ -800,13 +784,6 @@ effects:
       interaction: manifest
       kind: special
       maneuver: passive
-      overview:
-        base: >-
-          <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
-          @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
-          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
-          @Identifier[keyword:armor-voiding]{AV0}.</p>
       powerSources:
         - martial
       range:
@@ -826,7 +803,6 @@ folder: 615ff873d830ae70
 img: systems/teriock/src/assets/thumbnails/creature/common-treant.webp
 name: Common Treant
 system:
-  appearance: <p>Walking @Identifier[creature:tree]{tree} with a rough face, branches for arms, and roots as feet.</p>
   br: 15
   description: >-
     <p>Common treants usually @Identifier[core:healing]{heal} anyone in need, but will attack anyone with an
@@ -835,7 +811,8 @@ system:
     @UUID[Compendium.teriock.tables.RollTable.f2c29b199c990ab7]{fae}. Each is native to a particular forest which it
     protects and maintains for hundreds of years. @UUID[Compendium.teriock.tables.RollTable.615ff873d830ae70]{Treants}
     are slow, patient beings, ever on the watch for threats to nature and protecting beings who can't protect
-    themselves.</p>
+    themselves.</p><section class="teriock-section" data-section="appearance"><p>Walking
+    @Identifier[creature:tree]{tree} with a rough face, branches for arms, and roots as feet.</p></section>
   families:
     - treant
   morph:

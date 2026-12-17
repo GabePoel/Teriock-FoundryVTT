@@ -18,6 +18,12 @@ effects:
     _key: "!items.effects!e30d9dd728ede468.356RTrchcVKHXAJj"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
+    description: >-
+      <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke reactions
+      like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+      you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
     name: Knockback
     system:
@@ -30,26 +36,25 @@ effects:
           distance: "20"
           movementAction: walk
           type: move
-      overview:
-        base: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Knockback
-      results:
-        critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-        hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-      skill: true
       slug: knockback
-      standard: true
     type: ability
   - _id: 5Y62W5N02jY5kes5
     _key: "!items.effects!e30d9dd728ede468.5Y62W5N02jY5kes5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7b787574c711d9c1
+    description: >-
+      <p>Your next @Identifier[interaction:attack]{attack} is @Identifier[keyword:boosted]{boosted}.</p><section
+      class="teriock-section" data-section="trigger"><p>@Identifier[condition:down]{Dropping} an
+      opponent.</p></section><section class="teriock-section" data-section="endCondition"><p>You make another
+      @Identifier[interaction:attack]{attack}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/triumphant-damage-boost.webp
     name: Triumphant Damage Boost
     system:
@@ -60,39 +65,38 @@ effects:
       duration:
         raw: "1"
         unit: minute
-      endCondition: <p>You make another @Identifier[interaction:attack]{attack}.</p>
       executionTime:
         base: r0
       interaction: manifest
       maneuver: reactive
-      overview:
-        base: <p>Your next @Identifier[interaction:attack]{attack} is @Identifier[keyword:boosted]{boosted}.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.costs.tweaks.gifted
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Triumphant Damage Boost
-      skill: true
       slug: triumphant-damage-boost
-      standard: true
       targets:
         - self
-      trigger: <p>@Identifier[condition:down]{Dropping} an opponent.</p>
     type: ability
 folder: 31fe961f0b485187
 img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Elk Familiar
 system:
   creatureType: elk
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

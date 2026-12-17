@@ -37,6 +37,12 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.cvzteJE6jg6HbmFh"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+      @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+      @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/devour.webp
     name: Devour
     system:
@@ -50,18 +56,20 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Devour
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
       slug: devour
     type: ability
   - _id: zhwqSumwjh1TvOlr
     _key: "!items.effects!77263cb2d4ea408b.zhwqSumwjh1TvOlr"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+    description: >-
+      <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into
+      water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
+      @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -86,25 +94,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Diving
-      skill: true
       slug: diving
-      standard: true
       targets:
         - self
     type: ability
@@ -112,6 +112,13 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.V9MXaP5OdtfvtH0T"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+    description: >-
+      <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
+      accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target} takes
+      1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+      chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending
+      on what you chose.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hack.webp
     name: Hack
     system:
@@ -124,27 +131,17 @@ effects:
       competence:
         raw: 1
       limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
-      overview:
-        base: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
-          accordingly.</p>
       powerSources:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Hack
-      results:
-        critHit: >-
-          <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p>
-        hit: >-
-          <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-          leg, depending on what you chose.</p>
-      skill: true
       slug: hack
-      standard: true
       targets:
         - arm
         - leg
@@ -153,6 +150,15 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.vaOHnrz83HOGpC1x"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+    description: >-
+      <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+      @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+      @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+      @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
+      location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which the
+      @Identifier[core:game-master]{GM} determines is appropriate for being @Identifier[condition:hidden]{hidden}. You
+      must remain in areas that maintain these conditions to stay @Identifier[condition:hidden]{hidden}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/hide.webp
     name: Hide
     system:
@@ -169,28 +175,17 @@ effects:
       delivery: self
       featSaveAttribute: snk
       interaction: feat
-      overview:
-        base: >-
-          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-          @Identifier[core:sneak]{sneak}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Hide
-      requirements: >-
-        <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other
-        feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-        @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-        @Identifier[condition:hidden]{hidden}.</p>
-      skill: true
       slug: hide
-      standard: true
       targets:
         - self
       upgrades:
@@ -204,6 +199,11 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.iwCB5XBIkUS0UZeR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section" data-section="critHit"><p>If
+      you want, @Identifier[core:targets]{target} takes @Identifier[core:standard-and-critical-damage]{standard damage}
+      as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/impale.webp
     name: Impale
     system:
@@ -223,17 +223,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Impale
-      results:
-        critHit: >-
-          <p>If you want, @Identifier[core:targets]{target} takes
-          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-      skill: true
       slug: impale
-      standard: true
       targets:
         - vitals
     type: ability
@@ -241,6 +237,7 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.S05gp7FmDTiipHFL"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -254,8 +251,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -391,6 +386,9 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.wIpmBKGOJUccGQPN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.41de37fe7bb714e2
+    description: >-
+      <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:swamp]{swamp terrain} at
+      @Identifier[core:movement-speed]{normal speed}.</p>
     img: icons/creatures/slimes/slime-bubble-green.webp
     name: Swamp Native
     system:
@@ -403,10 +401,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:swamp]{swamp terrain}
-          at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -422,6 +416,9 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.PESEgFCUkTBBK867"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+    description: >-
+      <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+      speed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
     name: Swimming
     system:
@@ -457,20 +454,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
-          speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Swimming
-      skill: true
       slug: swimming
-      standard: true
       targets:
         - self
     type: ability
@@ -478,6 +472,11 @@ effects:
     _key: "!items.effects!77263cb2d4ea408b.1qVOfMy7pPwkKWod"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+      @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+      data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+      damage} as well.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
     name: Vitals Hack
     system:
@@ -501,15 +500,13 @@ effects:
         - martial
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Vitals Hack
-      results:
-        critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-        hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-      skill: true
       slug: vitals-hack
-      standard: true
       targets:
         - vitals
     type: ability
@@ -517,10 +514,6 @@ folder: 30f4d11e5e53d332
 img: systems/teriock/src/assets/thumbnails/creature/crocodile.webp
 name: Crocodile
 system:
-  attributeIncrease: >-
-    <p>@Identifier[ability:beastly-strength]{Beastly Strength} if at least @Identifier[core:size]{size} 3.
-    @Identifier[ability:improved-strength]{Improved Strength} if at least @Identifier[core:size]{size} 4.
-    @Identifier[ability:giant-strength]{Giant Strength} if at least @Identifier[core:size]{size} 5.</p>
   automations:
     - _id: 1d5376fc7aec0a48
       add:
@@ -559,9 +552,15 @@ system:
         - ability:normal-strength
       type: toggleChildren
   br: 8
+  description: >-
+    <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
+    size.</p></section><section class="teriock-section"
+    data-section="attributeIncrease"><p>@Identifier[ability:beastly-strength]{Beastly Strength} if at least
+    @Identifier[core:size]{size} 3. @Identifier[ability:improved-strength]{Improved Strength} if at least
+    @Identifier[core:size]{size} 4. @Identifier[ability:giant-strength]{Giant Strength} if at least
+    @Identifier[core:size]{size} 5.</p></section>
   families:
     - crocodilian
-  hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/crocodile.webp
     ring: true

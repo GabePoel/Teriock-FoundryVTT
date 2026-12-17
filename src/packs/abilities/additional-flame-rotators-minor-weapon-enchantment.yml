@@ -2,6 +2,17 @@ _id: nbx320Mg4p1chg7h
 _key: "!effects!nbx320Mg4p1chg7h"
 _stats:
   compendiumSource: Compendium.teriock.abilities.ActiveEffect.7e1e0b3ce0953833
+description: >-
+  <p>@Identifier[core:targets]{Target} weapon is enchanted to deal @Identifier[damage:magic]{magic damage} and
+  @Identifier[property:granting]{grant} a @Identifier[keyword:conjured]{conjured} @Identifier[package:ray]{ray spell}
+  that you know. Except, the spell has the @Identifier[keyword:armor-voiding]{AV0} @Identifier[delivery:weapon]{weapon
+  delivery} instead, is @Identifier[keyword:gifted]{gifted}, and can only be delivered with the enchanted weapon. The
+  enchanted weapon is @Identifier[core:presence]{tier 1}. If the weapon is @Identifier[property:shattered]{shattered},
+  this enchantment fades.</p><section class="teriock-section"
+  data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[core:presence]{tier 0} and not
+  @Identifier[property:magic]{magic}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+  each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of
+  this effect increases by 1 hour.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/minor-weapon-enchantment.webp
 name: Minor Weapon Enchantment
 system:
@@ -73,8 +84,7 @@ system:
       - somatic
       - verbal
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: sight
   duration:
     raw: "1"
@@ -86,38 +96,25 @@ system:
     slow:
       raw: "10"
       unit: minute
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-    @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
   interaction: manifest
-  invoked: true
   kind: special
   maneuver: slow
-  overview:
-    base: >-
-      <p>@Identifier[core:targets]{Target} weapon is enchanted to deal @Identifier[damage:magic]{magic damage} and
-      @Identifier[property:granting]{grant} a @Identifier[keyword:conjured]{conjured} @Identifier[package:ray]{ray
-      spell} that you know. Except, the spell has the @Identifier[keyword:armor-voiding]{AV0}
-      @Identifier[delivery:weapon]{weapon delivery} instead, is @Identifier[keyword:gifted]{gifted}, and can only be
-      delivered with the enchanted weapon. The enchanted weapon is @Identifier[core:presence]{tier 1}. If the weapon is
-      @Identifier[property:shattered]{shattered}, this enchantment fades.</p>
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - ritual
+    - rotator
+    - spell
+    - standard
   range:
     raw: "5"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Minor Weapon Enchantment
-  requirements: >-
-    <p>@Identifier[core:targets]{Target} is @Identifier[core:presence]{tier 0} and not
-    @Identifier[property:magic]{magic}.</p>
-  ritual: true
-  rotator: true
   slug: minor-weapon-enchantment
-  spell: true
-  standard: true
   targets:
     - weapon
 type: ability

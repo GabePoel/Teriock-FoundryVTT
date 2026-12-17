@@ -1,5 +1,12 @@
 _id: 9843feda70d00cc1
 _key: "!effects!9843feda70d00cc1"
+description: >-
+  <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} becomes
+  @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+  data-section="critHit"><p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4}
+  roll.</p></section><section class="teriock-section" data-section="endCondition"><p>At the start of each of the
+  @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these
+  dice roll a 4, this effect ends.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/threat.webp
 name: Threat
 system:
@@ -11,9 +18,6 @@ system:
   duration:
     raw: "1"
     unit: minute
-  endCondition: >-
-    <p>At the start of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll
-    2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
   expirations:
     - _id: 66672059c7a29a30
       disabledToggles:
@@ -32,15 +36,13 @@ system:
       type: combat
   powerSources:
     - martial
+  provisions:
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Threat
-  results:
-    critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-    hit: <p>@Identifier[core:targets]{Target} becomes @Identifier[condition:frightened]{frightened}.</p>
-  skill: true
   slug: threat
-  standard: true
   targets:
     - vitals
 type: ability

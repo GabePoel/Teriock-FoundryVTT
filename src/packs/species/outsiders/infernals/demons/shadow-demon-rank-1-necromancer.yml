@@ -7,6 +7,16 @@ effects:
     _key: "!items.effects!kpkUJ0b4pYyUTK2z.Q3bElOKJWjw3DI9t"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b231c43502dd9d39
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is neither
+      @Identifier[condition:dead]{dead} nor
+      @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section class="teriock-section"
+      data-section="hit"><p>Roll [[/kill 2d6]]{2d6} if this is greater than or equal to the number of
+      @Identifier[core:hit-points-and-mana-points]{HP} the @Identifier[core:targets]{target} has, they
+      @Identifier[condition:dead]{die}. This does not deal @Identifier[core:damage]{damage}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Double the number of dice rolled.</p></section><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/kill 1d6]]{1d6}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/death-ray.webp
     name: Death Ray
     system:
@@ -22,37 +32,38 @@ effects:
         - killing
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/kill
-        1d6]]{1d6}.</p>
       piercing:
         raw: 1
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "60"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Death Ray
-      requirements: >-
-        <p>@Identifier[core:targets]{Target} is neither @Identifier[condition:dead]{dead} nor
-        @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p>
-      results:
-        critHit: <p>Double the number of dice rolled.</p>
-        hit: >-
-          <p>Roll [[/kill 2d6]]{2d6} if this is greater than or equal to the number of
-          @Identifier[core:hit-points-and-mana-points]{HP} the @Identifier[core:targets]{target} has, they
-          @Identifier[condition:dead]{die}. This does not deal @Identifier[core:damage]{damage}.</p>
       slug: death-ray
-      spell: true
-      standard: true
     type: ability
   - _id: 15t1ifTnUgXbHDY7
     _key: "!items.effects!kpkUJ0b4pYyUTK2z.15t1ifTnUgXbHDY7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cb297af126bd9530
+    description: >-
+      <p>You can see, hear, and speak to spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
+      feet.</p><section class="teriock-section" data-section="requirements"><p>Unless
+      @Identifier[core:proficiency-bonus]{proficient}, you may only target yourself.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You can target @Identifier[condition:ethereal]{Ethereal}
+      creatures with @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells} such as
+      @Identifier[ability:summon-the-dead]{Summon the Dead}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
+      @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual abilities]{ritual spells} such as
+      @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may
+      target an additional creature.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spirit-guide.webp
     name: Spirit Guide
     system:
@@ -87,60 +98,50 @@ effects:
         slow:
           raw: "10"
           unit: minute
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may target an additional
-        creature.</p>
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>You can see, hear, and speak to spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
-          feet.</p>
-        fluent: >-
-          <p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-          @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual abilities]{ritual spells} such as
-          @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p>
-        proficient: >-
-          <p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-          @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells} such as
-          @Identifier[ability:summon-the-dead]{Summon the Dead}.</p>
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - ritual
+        - spell
+        - standard
+        - sustained
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Spirit Guide
-      requirements: <p>Unless @Identifier[core:proficiency-bonus]{proficient}, you may only target yourself.</p>
-      ritual: true
       slug: spirit-guide
-      spell: true
-      standard: true
-      sustained: true
     type: ability
   - _id: 6ouKT638ARM4Cphm
     _key: "!items.effects!kpkUJ0b4pYyUTK2z.6ouKT638ARM4Cphm"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.e03c8211ae426819
+    description: >-
+      <p>If you have the body of the @Identifier[core:targets]{target} in your possession, you can put the spirit back
+      into its body such that it is no longer @Identifier[condition:wisping]{wisping}. The body maintains all damage it
+      had when it died.</p><section class="teriock-section" data-section="costHp"><p>[[lookup @this.doc.name]] costs 0
+      @Identifier[core:hit-points-and-mana-points]{HP} if the body is in your possession. Otherwise, it costs 3
+      @Identifier[core:hit-points-and-mana-points]{HP} per @Identifier[core:size]{size} of the
+      body.</p></section><section class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] costs 0
+      @Identifier[core:hit-points-and-mana-points]{MP} if the body is in your possession. Otherwise, it costs 2
+      @Identifier[core:hit-points-and-mana-points]{MP} per @Identifier[core:size]{size} of the
+      body.</p></section><section class="teriock-section"
+      data-section="requirements"><p>@Identifier[core:targets]{Target} must be
+      @Identifier[condition:wisping]{wisping}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>If the body is thoroughly damaged (such as if it's
+      @Identifier[condition:ruined]{ruined}) or missing entirely, you can expend some of your own life force to recreate
+      the body from the spirit for additional @Identifier[core:hit-points-and-mana-points]{MP} and
+      @Identifier[core:hit-points-and-mana-points]{HP}. The creature is still dead, but the body is now
+      intact.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/summon-the-dead.webp
     name: Summon the Dead
     system:
       competence:
         raw: 1
-      costs:
-        primary:
-          hp:
-            description: >-
-              <p>[[lookup @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{HP} if the body is in
-              your possession. Otherwise, it costs 3 @Identifier[core:hit-points-and-mana-points]{HP} per
-              @Identifier[core:size]{size} of the body.</p>
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the body is in
-              your possession. Otherwise, it costs 2 @Identifier[core:hit-points-and-mana-points]{MP} per
-              @Identifier[core:size]{size} of the body.</p>
       delivery: sight
       effectTypes:
         - summoning
@@ -153,36 +154,33 @@ effects:
           unit: minute
       interaction: manifest
       maneuver: slow
-      overview:
-        base: >-
-          <p>If you have the body of the @Identifier[core:targets]{target} in your possession, you can put the spirit
-          back into its body such that it is no longer @Identifier[condition:wisping]{wisping}. The body maintains all
-          damage it had when it died.</p>
-        proficient: >-
-          <p>If the body is thoroughly damaged (such as if it's @Identifier[condition:ruined]{ruined}) or missing
-          entirely, you can expend some of your own life force to recreate the body from the spirit for additional
-          @Identifier[core:hit-points-and-mana-points]{MP} and @Identifier[core:hit-points-and-mana-points]{HP}. The
-          creature is still dead, but the body is now intact.</p>
       powerSources:
         - magical
         - primal
         - spiritual
+      provisions:
+        - ritual
+        - spell
+        - standard
       range:
         raw: "5"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Summon the Dead
-      requirements: <p>@Identifier[core:targets]{Target} must be @Identifier[condition:wisping]{wisping}.</p>
-      ritual: true
       slug: summon-the-dead
-      spell: true
-      standard: true
     type: ability
   - _id: epbHgxy8x6bO3jkQ
     _key: "!items.effects!kpkUJ0b4pYyUTK2z.epbHgxy8x6bO3jkQ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c86ef5877a48d710
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror}
+      @Identifier[core:damage]{damage} to target.</p></section><section class="teriock-section"
+      data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
+      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="heightened"><p>For
+      each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+      terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/terror-ball.webp
     name: Terror Ball
     system:
@@ -198,26 +196,21 @@ effects:
         - damaging
       elements:
         - necromancy
-      heightenable: true
-      heightened: >-
-        <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-        1d4[magic terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p>
       piercing:
         raw: 2
       powerSources:
         - magical
+      provisions:
+        - heightenable
+        - spell
+        - standard
       range:
         raw: "30"
         unit: ft
       reference:
         license: teriock-tabletop
         wiki: Ability:Terror Ball
-      results:
-        critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-        hit: <p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror} @Identifier[core:damage]{damage} to target.</p>
       slug: terror-ball
-      spell: true
-      standard: true
     type: ability
 folder: c602ce7a824494c1
 img: systems/teriock/src/assets/thumbnails/rank/rank-1-necromancer.webp

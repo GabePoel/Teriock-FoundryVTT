@@ -1,5 +1,13 @@
 _id: 91b30624f59c08d8
 _key: "!effects!91b30624f59c08d8"
+description: >-
+  <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+  @Identifier[core:damage]{damage}. This also has all
+  @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+  @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical hit,
+  this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+  data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
+  @Identifier[core:damage]{damage} from it.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/slay.webp
 name: Slay
 system:
@@ -18,8 +26,7 @@ system:
       type: roll
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   effectTypes:
     - damaging
     - killing
@@ -27,22 +34,13 @@ system:
     base: r0
   interaction: manifest
   maneuver: reactive
-  overview:
-    base: >-
-      <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-      @Identifier[core:damage]{damage}. This also has all
-      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-      @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
-      hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
   powerSources:
     - martial
+  provisions:
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Slay
-  skill: true
   slug: slay
-  standard: true
-  trigger: >-
-    <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-    @Identifier[core:damage]{damage} from it.</p>
 type: ability

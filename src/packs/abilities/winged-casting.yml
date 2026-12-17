@@ -1,5 +1,15 @@
 _id: c0c88425b480998e
 _key: "!effects!c0c88425b480998e"
+description: >-
+  <p>The triggering @Identifier[delivery:missile]{missile spell} becomes animated as a small colorful
+  @Identifier[creature:insect]{insect} with faint glowing runes resembling the @Identifier[delivery:missile]{spell} you
+  cast. The @Identifier[creature:insect]{insect} is a @Identifier[core:minions]{minion} under your command and has
+  @Identifier[keyword:limited]{Limited} @Identifier[keyword:adept]{Adept} @Identifier[ability:spell-strike]{Spell
+  Strike} that causes the effect of your @Identifier[delivery:missile]{spell} you cast. Any
+  @Identifier[core:costs]{costs} for that @Identifier[delivery:missile]{spell} do not need to be paid again. Once this
+  is used, the @Identifier[creature:insect]{insect} @Identifier[condition:dead]{dies} and dissipates.</p><section
+  class="teriock-section" data-section="trigger"><p>You are casting a @Identifier[delivery:missile]{missile
+  spell}.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/winged-casting.webp
 name: Winged Casting
 showIcon: 0
@@ -39,8 +49,7 @@ system:
       type: summon
   costs:
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: self
   duration:
     raw: "10"
@@ -53,27 +62,17 @@ system:
     base: r0
   interaction: manifest
   maneuver: reactive
-  overview:
-    base: >-
-      <p>The triggering @Identifier[delivery:missile]{missile spell} becomes animated as a small colorful
-      @Identifier[creature:insect]{insect} with faint glowing runes resembling the @Identifier[delivery:missile]{spell}
-      you cast. The @Identifier[creature:insect]{insect} is a @Identifier[core:minions]{minion} under your command and
-      has @Identifier[keyword:limited]{Limited} @Identifier[keyword:adept]{Adept}
-      @Identifier[ability:spell-strike]{Spell Strike} that causes the effect of your
-      @Identifier[delivery:missile]{spell} you cast. Any @Identifier[core:costs]{costs} for that
-      @Identifier[delivery:missile]{spell} do not need to be paid again. Once this is used, the
-      @Identifier[creature:insect]{insect} @Identifier[condition:dead]{dies} and dissipates.</p>
   powerSources:
     - magical
+  provisions:
+    - skill
+    - standard
   range:
     unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Winged Casting
-  skill: true
   slug: winged-casting
-  standard: true
   targets:
     - spell
-  trigger: <p>You are casting a @Identifier[delivery:missile]{missile spell}.</p>
 type: ability

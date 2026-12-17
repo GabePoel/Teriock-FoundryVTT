@@ -5,6 +5,16 @@ effects:
     _key: "!items.effects!3735d81b5a5bc1b8.o4Lz0k0QHm5Vrtco"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.0e75f7075511721e
+    description: >-
+      <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p><section
+      class="teriock-section" data-section="proficient"><p>You are also skilled at landing from difficult
+      @Identifier[core:falling]{falls} onto land. The @Identifier[core:damage]{damage} you would take from
+      @Identifier[core:falling]{falling} onto land is @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:proficiency-bonus]{P} times and you are not rendered @Identifier[condition:prone]{prone} if you
+      take no @Identifier[core:damage]{damage} from the @Identifier[core:falling]{fall}.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+      @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+      @Identifier[core:fluency-bonus]{F} times.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/acrobatics.webp
     name: Acrobatics
     system:
@@ -17,27 +27,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p>
-        fluent: >-
-          <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-        proficient: >-
-          <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} onto land. The
-          @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} onto land is
-          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times and you are not
-          rendered @Identifier[condition:prone]{prone} if you take no @Identifier[core:damage]{damage} from the
-          @Identifier[core:falling]{fall}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Acrobatics
-      skill: true
       slug: acrobatics
-      standard: true
       targets:
         - self
       upgrades:
@@ -62,6 +62,9 @@ effects:
     _key: "!items.effects!3735d81b5a5bc1b8.hC5hoZDXstfPOX4p"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+    description: >-
+      <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+      light.</p>
     img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
     name: Night Vision
     system:
@@ -86,10 +89,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
-          light.</p>
       powerSources:
         - martial
       range:
@@ -105,6 +104,9 @@ effects:
     _key: "!items.effects!3735d81b5a5bc1b8.dkwez3njg8qMAjZQ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+    description: >-
+      <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+      data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
     name: Climbing
     system:
@@ -148,9 +150,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
       powerSources:
         - martial
       range:
@@ -166,6 +165,11 @@ effects:
     _key: "!items.effects!3735d81b5a5bc1b8.eacjPabLznr8GenF"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+    description: >-
+      <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+      @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section" data-section="proficient"><p>You
+      instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
+      @Identifier[core:movement-speed]{full speed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
     name: Leaping
     system:
@@ -225,23 +229,17 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-          @Identifier[core:movement-speed]{half speed}.</p>
-        proficient: >-
-          <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-          @Identifier[core:movement-speed]{full speed}.</p>
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       range:
         unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Leaping
-      skill: true
       slug: leaping
-      standard: true
       targets:
         - self
     type: ability
@@ -250,11 +248,13 @@ img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
 name: Flying Squirrel Familiar
 system:
   creatureType: flying-squirrel
+  description: >-
+    <aside class="notification instructions"><p>Select one @Pack[teriock.abilities]{ability} from [[lookup
+    @this.doc.name]] to gain and delete the other one.</p></aside>
   effectTypes:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

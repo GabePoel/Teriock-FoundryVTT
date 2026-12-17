@@ -1,5 +1,12 @@
 _id: 6f1e35c05a5589d6
 _key: "!effects!6f1e35c05a5589d6"
+description: >-
+  <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+  @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+  @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+  class="teriock-section" data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+  @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+  ends.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/snare.webp
 name: Snare
 system:
@@ -9,9 +16,6 @@ system:
       type: status
   duration:
     unit: unlimited
-  endCondition: >-
-    <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll
-    2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
   expirations:
     - _id: 66672059c7a29a30
       disabledToggles:
@@ -32,15 +36,13 @@ system:
       type: combat
   powerSources:
     - martial
+  provisions:
+    - skill
+    - standard
   reference:
     license: teriock-tabletop
     wiki: Ability:Snare
-  results:
-    critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-    hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-  skill: true
   slug: snare
-  standard: true
   targets:
     - leg
 type: ability

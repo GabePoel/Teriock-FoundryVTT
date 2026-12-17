@@ -37,6 +37,7 @@ effects:
     _key: "!items.effects!bb67288dd5ab8a1e.E0JzPDQTcqKGb1o7"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+    description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
     name: No Hands
     system:
@@ -50,8 +51,6 @@ effects:
       interaction: manifest
       kind: flaw
       maneuver: passive
-      overview:
-        base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
       powerSources:
         - martial
       range:
@@ -157,6 +156,15 @@ effects:
     _key: "!items.effects!bb67288dd5ab8a1e.Y2NCFDxs63L9MhRz"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1a046cd851f312b9
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:poisoned]{poisoned}. The @Identifier[condition:poisoned]{poison} deals [[/damage
+      1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8
+      toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10
+      toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/poison-strike.webp
     name: Poison Strike
     system:
@@ -204,28 +212,16 @@ effects:
         unit: hour
       effectTypes:
         - poison
-      endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
       limitation: <p>@Identifier[property:biting]{Biting property armaments} only.</p>
-      overview:
-        fluent: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-          @Identifier[core:damage]{damage}.</p>
-        proficient: >-
-          <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-          @Identifier[core:damage]{damage}.</p>
       powerSources:
         - alchemical
       preservedPaths:
         - system.limitation
+      provisions:
+        - skill
       reference:
         license: teriock-tabletop
         wiki: Ability:Poison Strike
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-          @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-          @Identifier[core:damage]{damage}.</p>
-      skill: true
       slug: poison-strike
     type: ability
   - _id: Gpccs6xFTNLjQj3A
@@ -264,6 +260,13 @@ effects:
     _key: "!items.effects!bb67288dd5ab8a1e.IEo89tfLbVX23EkR"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaa59cf7fb2b88ab
+    description: >-
+      <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p><section
+      class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] does not cost any
+      @Identifier[core:hit-points-and-mana-points]{MP} when used on @Identifier[property:searchable]{searchable
+      equipment}. Otherwise, it costs 1 @Identifier[core:hit-points-and-mana-points]{MP}.</p></section><section
+      class="teriock-section" data-section="requirements"><p>Target's bearer is @Identifier[condition:down]{down} or
+      target it @Identifier[property:searchable]{searchable}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/unglue.webp
     name: Unglue
     system:
@@ -274,30 +277,19 @@ effects:
           type: common
       competence:
         raw: 1
-      costs:
-        primary:
-          mp:
-            description: >-
-              <p>[[lookup @this.doc.name]] does not cost any @Identifier[core:hit-points-and-mana-points]{MP} when used
-              on @Identifier[property:searchable]{searchable equipment}. Otherwise, it costs 1
-              @Identifier[core:hit-points-and-mana-points]{MP}.</p>
       delivery: hand
       effectTypes:
         - stealing
       interaction: manifest
-      overview:
-        base: <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p>
       powerSources:
         - spiritual
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Unglue
-      requirements: >-
-        <p>Target's bearer is @Identifier[condition:down]{down} or target it
-        @Identifier[property:searchable]{searchable}.</p>
-      skill: true
       slug: unglue
-      standard: true
       targets:
         - armament
     type: ability

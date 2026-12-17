@@ -1,5 +1,14 @@
 _id: 2463bfe6bbd3d9ec
 _key: "!effects!2463bfe6bbd3d9ec"
+description: >-
+  <section class="teriock-section" data-section="elderSorcery"><p>I control your mind.</p></section><section
+  class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} is
+  @Identifier[condition:charmed]{charmed}. In addition, you may provide a 1 word command that the target must follow for
+  the duration of this spell. If the command is directly harmful to the target, this spell
+  @Identifier[core:fizzles]{fizzles} and they do not need to follow it. The target must understand the language that the
+  command was given in.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, the maximum length of the command can be increased by 1
+  word.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/elder-mind-control.webp
 name: Elder Mind Control
 system:
@@ -11,8 +20,7 @@ system:
     components:
       - verbal
     primary:
-      mp:
-        formula: "1"
+      mp: "1"
   delivery: sight
   duration:
     raw: "1"
@@ -20,32 +28,23 @@ system:
   effectTypes:
     - control
     - mental
-  elderSorcery: true
-  elderSorceryIncant: <p>I control your mind.</p>
   elements:
     - storm
   featSaveAttribute: int
-  heightenable: true
-  heightened: >-
-    <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the maximum length of the command can
-    be increased by 1 word.</p>
   interaction: feat
   kind: special
   powerSources:
     - magical
+  provisions:
+    - elderSorcery
+    - heightenable
+    - spell
   range:
     raw: "60"
     unit: ft
   reference:
     license: teriock-tabletop
     wiki: Ability:Elder Mind Control
-  results:
-    fail: >-
-      <p>@Identifier[core:targets]{Target} is @Identifier[condition:charmed]{charmed}. In addition, you may provide a 1
-      word command that the target must follow for the duration of this spell. If the command is directly harmful to the
-      target, this spell @Identifier[core:fizzles]{fizzles} and they do not need to follow it. The target must
-      understand the language that the command was given in.</p>
   slug: elder-mind-control
-  spell: true
   warded: true
 type: ability

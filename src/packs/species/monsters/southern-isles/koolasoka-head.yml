@@ -5,6 +5,9 @@ effects:
     _key: "!items.effects!1387fb59c0c1828d.Mngk8rX8lJ2lg7z5"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c71fdb57374ade38
+    description: >-
+      <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't have
+      @Identifier[property:prehensile]{prehensile body parts}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/carrying.webp
     name: Carrying
     system:
@@ -17,10 +20,6 @@ effects:
         base: passive
       interaction: manifest
       maneuver: passive
-      overview:
-        base: >-
-          <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
-          have @Identifier[property:prehensile]{prehensile body parts}.</p>
       powerSources:
         - martial
       range:
@@ -36,6 +35,12 @@ effects:
     _key: "!items.effects!1387fb59c0c1828d.UrKgyBGCpE4gq4su"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+    description: >-
+      <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+      data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+      @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+      @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/devour.webp
     name: Devour
     system:
@@ -49,12 +54,6 @@ effects:
       reference:
         license: teriock-tabletop
         wiki: Ability:Devour
-      requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-      results:
-        hit: >-
-          <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
       slug: devour
     type: ability
   - _id: V329jxR4svGItiob
@@ -151,6 +150,13 @@ effects:
     _key: "!items.effects!1387fb59c0c1828d.eYy2NYPKJIsiSHNW"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+    description: >-
+      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+      @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section" data-section="critHit"><p>The
+      @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p></section><section
+      class="teriock-section" data-section="endCondition"><p>At the end of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/snare.webp
     name: Snare
     system:
@@ -162,9 +168,6 @@ effects:
         raw: 1
       duration:
         unit: unlimited
-      endCondition: >-
-        <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-        [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
       expirations:
         - _id: 66672059c7a29a30
           disabledToggles:
@@ -185,15 +188,13 @@ effects:
           type: combat
       powerSources:
         - martial
+      provisions:
+        - skill
+        - standard
       reference:
         license: teriock-tabletop
         wiki: Ability:Snare
-      results:
-        critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-        hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-      skill: true
       slug: snare
-      standard: true
       targets:
         - leg
     type: ability
@@ -201,7 +202,6 @@ folder: dbf885a327caa735
 img: systems/teriock/src/assets/thumbnails/creature/koolasoka-head.webp
 name: Koolasoka Head
 system:
-  appearance: <p>Koolasokas look like giant sea-faring amphibians with striking tongues and limbs.</p>
   br: 11
   description: >-
     <p>Koolasokas are found throughout the seas of Teriock in coastal caves they always have four legs. A single
@@ -212,7 +212,8 @@ system:
     @UUID[Compendium.teriock.rules.JournalEntry.condition0000000]{conditions} other than
     @Identifier[condition:dead]{death} are shared. However, each @Identifier[creature:koolasoka-leg]{koolasoka leg}
     cannot go more than the [[lookup @this.doc.name style=lower]]'s @Identifier[core:size]{size} × 5 feet away from the
-    [[lookup @this.doc.name style=lower]].</p>
+    [[lookup @this.doc.name style=lower]].</p><section class="teriock-section" data-section="appearance"><p>Koolasokas
+    look like giant sea-faring amphibians with striking tongues and limbs.</p></section>
   families:
     - amphibian
   morph:
