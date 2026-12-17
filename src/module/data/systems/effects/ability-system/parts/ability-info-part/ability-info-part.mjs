@@ -8,7 +8,6 @@ const { fields } = foundry.data;
  * Relevant wiki pages:
  * - [Guildmaster abilities](https://wiki.teriock.com/index.php/Category:Guildmaster_abilities)
  * - [Invoke](https://wiki.teriock.com/index.php/Keyword:Invoke)
- * - [Lore abilities](https://wiki.teriock.com/index.php/Category:Lore_abilities)
  * - [Ritual delivery abilities](https://wiki.teriock.com/index.php/Category:Ritual_delivery_abilities)
  * - [Rotator abilities](https://wiki.teriock.com/index.php/Category:Rotator_abilities)
  * - [Skills](https://wiki.teriock.com/index.php/Category:Skills)
@@ -37,6 +36,11 @@ export default function AbilityInfoPart(Base) {
 
     /** @inheritDoc */
     static migrateData(source, options) {
+      if ((source.lore || source.provisions?.includes("lore")) && !options?.partial) {
+        source.effectTypes = [...new Set([...(source.effectTypes ?? []), "lore"])];
+        source.provisions = (source.provisions ?? []).filter(k => k !== "lore");
+        delete source.lore;
+      }
       const keys = Object.keys(TERIOCK.CONFIG.ability.provisions).filter(k => typeof source[k] === "boolean");
       if (keys.length && !options?.partial) {
         source.provisions = [...new Set([...(source.provisions ?? []), ...keys.filter(k => source[k])])];

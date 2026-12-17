@@ -208,7 +208,6 @@ export default {
     guildmaster: "TERIOCK.SYSTEMS.Ability.PROVISIONS.guildmaster",
     heightenable: "TERIOCK.SYSTEMS.Ability.PROVISIONS.heightenable",
     invoked: "TERIOCK.SYSTEMS.Ability.PROVISIONS.invoked",
-    lore: "TERIOCK.SYSTEMS.Ability.PROVISIONS.lore",
     ritual: "TERIOCK.SYSTEMS.Ability.PROVISIONS.ritual",
     rotator: "TERIOCK.SYSTEMS.Ability.PROVISIONS.rotator",
     skill: "TERIOCK.SYSTEMS.Ability.PROVISIONS.skill",
