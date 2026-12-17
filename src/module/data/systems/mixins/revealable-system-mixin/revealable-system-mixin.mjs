@@ -29,6 +29,12 @@ export default function RevealableSystemMixin(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      const inputs = super._displayInputs;
+      return game.user.isGM ? [...inputs, { fieldset: "status", path: "system.revealed" }] : inputs;
+    }
+
+    /** @inheritDoc */
     get _nameTags() {
       const tags = super._nameTags;
       if (!this.revealed) { tags.unshift(_loc("TERIOCK.SYSTEMS.Revealable.NAME.unrevealed")); }

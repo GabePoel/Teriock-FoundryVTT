@@ -1,5 +1,5 @@
-import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { SlugField } from "../../../fields/_module.mjs";
+import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { FormulaField, SlugField } from "../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../fields/tools/builders.mjs";
 import {
   AdjustableSystemMixin,
@@ -57,13 +57,29 @@ export default class PropertySystem
   }
 
   /** @inheritDoc */
-  get _displayToggles() {
-    return ["system.consumption.enabled", ...super._displayToggles];
+  get _displayInputs() {
+    return [
+      ...super._displayInputs,
+      ...["system.damageType", "system.extraDamage"].map(path => ({ fieldset: "damage", group: "combat", path })),
+    ];
   }
 
   /** @inheritDoc */
   get _panelBars() {
-    return [this._metaphysicsBar];
+    return [
+      {
+        icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
+        label: _loc("TERIOCK.SYSTEMS.Property.PANELS.damage"),
+        wrappers: [
+          this.damageType ? getName(`damage:${this.damageType}`) : "",
+          FormulaField.exists(this.extraDamage)
+            ? _loc("TERIOCK.SYSTEMS.Property.PANELS.extraDamage", { value: this.extraDamage })
+            : "",
+        ],
+      },
+      this._consumableBar,
+      ...this._metaphysicsBars,
+    ];
   }
 
   /** @inheritDoc */

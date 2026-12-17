@@ -54,6 +54,16 @@ export default function EquipmentWieldingPart(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      const ammunition = this.ammunition.enabled ? ["system.ammunition.type", "system.ammunition.amount"] : [];
+      return [
+        ...super._displayInputs,
+        { fieldset: "carrying", group: "load", path: "system.minStr" },
+        ...ammunition.map(path => ({ fieldset: "ammunition", group: "consumption", path })),
+      ];
+    }
+
+    /** @inheritDoc */
     get _embedIcons() {
       return [
         {

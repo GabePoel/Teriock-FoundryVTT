@@ -1,7 +1,10 @@
 <div class="children-container">
-  {{#if (exists @root/document.system.childTypes)}}
+  {{#if (and @root.previews.children (exists @root/document.system.childTypes))}}
     {{#if (or @root/editable (exists @root/document.previewed))}}
       <div class="teriock-sheet-main teriock-block-display">
+        {{> "teriock/ui/tips"
+          tips=@root.childrenTips
+        }}
         {{> "teriock/ui/preview"
           @root.previews.children
         }}

@@ -27,6 +27,11 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
   });
 
   /** @inheritDoc */
+  get _displayInputs() {
+    return super._displayInputs.filter(f => f.path !== "disabled");
+  }
+
+  /** @inheritDoc */
   get _embedIcons() {
     return [{
       action: "removeConditionDoc",

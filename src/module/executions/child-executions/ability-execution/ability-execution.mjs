@@ -166,7 +166,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
 
   /** @returns {boolean} */
   get canHeighten() {
-    return this.competence.proficient && this.source.system.heightenable && !this.noHeighten
+    return this.competence.proficient && this.source.system.provisions.has("heightenable") && !this.noHeighten
       && ((this.actor?.system.scaling.p ?? 0) > 0);
   }
 
@@ -187,7 +187,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   /** @inheritDoc */
   get executionNames() {
     const names = [...super.executionNames, "Ability"];
-    if (this.source.system.spell) { names.push("Spell"); }
+    if (this.source.system.provisions.has("spell")) { names.push("Spell"); }
     return names;
   }
 

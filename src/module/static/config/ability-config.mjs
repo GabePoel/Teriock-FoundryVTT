@@ -202,6 +202,20 @@ export default {
       label: "TERIOCK.TERMS.Maneuver.slow",
     },
   },
+  provisions: {
+    basic: "TERIOCK.SYSTEMS.Ability.PROVISIONS.basic",
+    elderSorcery: "TERIOCK.SYSTEMS.Ability.PROVISIONS.elderSorcery",
+    guildmaster: "TERIOCK.SYSTEMS.Ability.PROVISIONS.guildmaster",
+    heightenable: "TERIOCK.SYSTEMS.Ability.PROVISIONS.heightenable",
+    invoked: "TERIOCK.SYSTEMS.Ability.PROVISIONS.invoked",
+    lore: "TERIOCK.SYSTEMS.Ability.PROVISIONS.lore",
+    ritual: "TERIOCK.SYSTEMS.Ability.PROVISIONS.ritual",
+    rotator: "TERIOCK.SYSTEMS.Ability.PROVISIONS.rotator",
+    skill: "TERIOCK.SYSTEMS.Ability.PROVISIONS.skill",
+    spell: "TERIOCK.SYSTEMS.Ability.PROVISIONS.spell",
+    standard: "TERIOCK.SYSTEMS.Ability.PROVISIONS.standard",
+    sustained: "TERIOCK.SYSTEMS.Ability.PROVISIONS.sustained",
+  },
   targetParent: { ability: "TERIOCK.TERMS.TargetParent.ability", item: "TERIOCK.TERMS.TargetParent.item" },
   targets: /** @enum {Teriock.Config.TargetEntry} */ {
     ability: { label: "TERIOCK.TERMS.Targets.ability" },
@@ -235,5 +249,6 @@ preLocalizeObject("CONFIG.ability.maneuver.active.executionTimes", { keys: ["lab
 preLocalizeObject("CONFIG.ability.maneuver.passive.executionTimes", { keys: ["label"] });
 preLocalizeObject("CONFIG.ability.maneuver.reactive.executionTimes", { keys: ["label"] });
 preLocalizeObject("CONFIG.ability.maneuver.slow.executionTimes", { keys: ["label"], last: "custom", sort: true });
+preLocalizeObject("CONFIG.ability.provisions", { sort: true });
 preLocalizeObject("CONFIG.ability.targetParent", { sort: true });
 preLocalizeObject("CONFIG.ability.targets", { keys: ["label"], last: "other", sort: true });

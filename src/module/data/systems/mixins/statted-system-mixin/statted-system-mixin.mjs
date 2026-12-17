@@ -49,6 +49,19 @@ export default function StattedSystemMixin(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      return [
+        ...super._displayInputs,
+        ...POOL_STATS.map(k => ({
+          fieldset: "statDice",
+          group: "stats",
+          label: _loc(`TERIOCK.SYSTEMS.Statted.FIELDS.statDice.${k}.label`),
+          path: `system.statDice.${k}.formula`,
+        })),
+      ];
+    }
+
+    /** @inheritDoc */
     get _embedIcons() {
       return [
         ...POOL_STATS.map(stat => {

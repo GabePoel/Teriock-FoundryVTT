@@ -95,13 +95,13 @@ export default class EquipmentSystem
   }
 
   /** @inheritDoc */
-  get _displayTags() {
-    return [...super._displayTags, ...this._identificationTags, ...this._attunableTags];
+  get _displayInputs() {
+    return ["system.equipmentType", ...super._displayInputs];
   }
 
   /** @inheritDoc */
-  get _displayToggles() {
-    return [{ path: "system.consumption.enabled", visible: !this.storage.enabled }, ...super._displayToggles];
+  get _displayInputsConsumable() {
+    return this._source.storage.enabled ? [] : super._displayInputsConsumable;
   }
 
   /** @inheritDoc */

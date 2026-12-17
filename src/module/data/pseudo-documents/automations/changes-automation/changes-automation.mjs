@@ -56,7 +56,7 @@ export default class ChangesAutomation extends BaseAutomation {
             label: "TERIOCK.SCHEMA.Change.qualifier.label",
           }),
           target: new fields.StringField({
-            choices: objectMap(TERIOCK.CONFIG.change.targets, t => t.label, { localize: true }),
+            choices: TERIOCK.CONFIG.change.targets,
             initial: "actor",
             label: "TERIOCK.SCHEMA.Change.target.label",
             required: true,

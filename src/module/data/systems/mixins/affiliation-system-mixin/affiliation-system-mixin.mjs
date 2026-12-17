@@ -46,12 +46,7 @@ export default function AffiliationSystemMixin(Base) {
 
     /** @inheritDoc */
     get _displayInputs() {
-      return [...super._displayInputs, "system.factions"];
-    }
-
-    /** @inheritDoc */
-    get _displayTags() {
-      return [...super._displayTags, ...this._affiliationTags];
+      return [...super._displayInputs, { fieldset: "affiliation", group: "tags", path: "system.factions" }];
     }
 
     /** @inheritDoc */

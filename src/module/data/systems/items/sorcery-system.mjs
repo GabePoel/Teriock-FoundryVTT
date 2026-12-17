@@ -30,7 +30,7 @@ export default class SorcerySystem
 
   /** @inheritDoc */
   get _panelBars() {
-    return [this._metaphysicsBar];
+    return [...this._metaphysicsBars];
   }
 
   /** @inheritDoc */

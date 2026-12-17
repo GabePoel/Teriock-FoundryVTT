@@ -24,12 +24,6 @@ export default class ConditionSheet extends DependeeSheet {
   }
 
   /** @inheritDoc */
-  _replaceHTML(result, content, options) {
-    result.details.querySelectorAll(".form-group:has([name='disabled'])").forEach(el => el.remove());
-    super._replaceHTML(result, content, options);
-  }
-
-  /** @inheritDoc */
   async render(options) {
     // If this is a known condition, open its journal entry instead of its sheet. Information is displayed more nicely.
     if (this.document.isStatus && game.settings.get("teriock", "openConditionsAsJournalEntryPages")) {

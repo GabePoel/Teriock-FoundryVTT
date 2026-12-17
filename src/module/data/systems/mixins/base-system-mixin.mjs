@@ -108,14 +108,6 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Options to add values from the sheet menu that aren't HTML fields from {@link _displayFields}.
-     * @returns {Teriock.Display.DisplayAddOption[]}
-     */
-    get _displayAddOptions() {
-      return [];
-    }
-
-    /**
      * The canonical description field.
      * @returns {Teriock.Display.FancyDisplayField}
      */
@@ -132,27 +124,49 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Inputs to display in sheet menus.
+     * Inputs to display on the details tab of sheets.
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputs() {
-      return [];
+      return this._displayInputsSettings;
     }
 
     /**
-     * Tags to display on sheets below the menu.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _displayTags() {
-      return [];
-    }
-
-    /**
-     * Toggles to display in sheet menus.
+     * Inputs for the document's slug, sources, behavior, and paths.
      * @returns {Teriock.Display.DisplayField[]}
      */
-    get _displayToggles() {
-      return [];
+    get _displayInputsSettings() {
+      const doc = this.parent;
+      const slug = doc.constructor.getIdentifierSlug({ name: doc.name });
+      const none = _loc("TERIOCK.COMMON.None");
+      const sources = doc._stats?.compendiumSource === undefined || doc.isSecret
+        ? []
+        : [
+          { hint: "", path: "_stats.compendiumSource" },
+          { hint: "", path: "_stats.duplicateSource" },
+          ...this.metadata.tags.reference
+            ? [{ hint: "", path: "system.reference.wiki", placeholder: none }, {
+              hint: "",
+              path: "system.reference.url",
+              placeholder: none,
+            }, {
+              hint: "",
+              path: "system.reference.license",
+              placeholder: _loc("TERIOCK.SYSTEMS.Reference.FIELDS.reference.license.placeholder"),
+            }]
+            : [],
+        ];
+      return [
+        ...doc.isSecret ? [] : [{ generate: slug, path: "system.slug", placeholder: slug }],
+        ...sources.map(f => ({ ...f, group: "sources" })),
+        ...[
+          ...Object.values(this.settings?.schema.fields ?? {}).map(f => ({ fieldset: "behavior", path: f.fieldPath })),
+          ...Object.values(TERIOCK.CONFIG.path).filter(c => doc.getFieldForProperty(c.fieldPath)).map(c => ({
+            fieldset: "paths",
+            path: c.fieldPath,
+          })),
+        ].map(f => ({ ...f, group: "settings" })),
+      ];
     }
 
     /**

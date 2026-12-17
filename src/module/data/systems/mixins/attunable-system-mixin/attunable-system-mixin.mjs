@@ -77,8 +77,16 @@ export default function AttunableSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get _displayToggles() {
-      return ["system.needsAttunement", ...super._displayToggles];
+    get _displayInputs() {
+      return [...super._displayInputs, ...this._displayInputsAttunable];
+    }
+
+    /**
+     * Attunable display inputs.
+     * @returns {Teriock.Display.DisplayField[]}
+     */
+    get _displayInputsAttunable() {
+      return ["system.tier.raw", "system.needsAttunement"].map(path => ({ fieldset: "value", path }));
     }
 
     /** @inheritDoc */

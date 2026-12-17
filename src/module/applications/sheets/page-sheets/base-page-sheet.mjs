@@ -6,9 +6,7 @@ import {
   FieldsSheetMixin,
   ImageEditingSheetMixin,
   LockingSheetMixin,
-  SystemSettingsButtonSheetMixin,
   WidgetsSheetMixin,
-  WidgetsTabsSheetMixin,
 } from "../mixins/_module.mjs";
 
 const { JournalEntryPageProseMirrorSheet } = foundry.applications.sheets.journal;
@@ -22,13 +20,11 @@ const { JournalEntryPageProseMirrorSheet } = foundry.applications.sheets.journal
  * @extends {JournalEntryPageProseMirrorSheet}
  * @mixes BaseDocumentSheet
  * @mixes DisplaySheet
- * @mixes SystemSettingsButtonSheet
  * @mixes DragDropSheet
  * @mixes FieldsSheet
  * @mixes ImageEditingSheet
  * @mixes LockingSheet
  * @mixes WidgetsSheet
- * @mixes WidgetsTabsSheet
  * @property {TeriockJournalEntryPage} document
  */
 export default class BasePageSheet
@@ -36,13 +32,11 @@ export default class BasePageSheet
     JournalEntryPageProseMirrorSheet,
     BaseDocumentSheetMixin,
     DisplaySheetMixin,
-    SystemSettingsButtonSheetMixin,
     DragDropSheetMixin,
     FieldsSheetMixin,
     ImageEditingSheetMixin,
     LockingSheetMixin,
     WidgetsSheetMixin,
-    WidgetsTabsSheetMixin,
   )
 {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
@@ -53,7 +47,7 @@ export default class BasePageSheet
   };
 
   /** @type {Record<string, HandlebarsTemplatePart>} */
-  static EDIT_PARTS = { ...this.DISPLAY_PARTS };
+  static EDIT_PARTS = { ...this.PARTS };
 
   /** @type {Record<string, HandlebarsTemplatePart>} */
   static VIEW_PARTS = { content: { template: "teriock/sheets/pages/text-view" } };
@@ -88,12 +82,6 @@ export default class BasePageSheet
       // If we don't do this then the description looks weird next to normal text pages.
       const description = context.displayFields.find(f => f.path === this.document.system.metadata.descriptionPath);
       if (description) { description.label = ""; }
-    } else {
-      const category = this.document.parent?.categories.get(this.document.category);
-      context.displayTags.unshift({
-        label: category?.name ?? _loc("JOURNAL.Uncategorized"),
-        tooltip: _loc("DOCUMENT.JournalEntryCategory"),
-      });
     }
     return context;
   }

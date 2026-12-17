@@ -106,32 +106,6 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /**
-     * Armament tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _armamentTags() {
-      return [...this._propertyTags, ...this._rangeTags];
-    }
-
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _attackBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.interaction.attack,
-        label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.attack"),
-        wrappers: [
-          this.piercing.label,
-          this.damageTag,
-          FormulaField.exists(this.hitBonus)
-            ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.hitBonus", { value: this.hitBonus })
-            : "",
-          this.attackPenalty
-            ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.attackPenalty", { value: this.attackPenalty })
-            : "",
-        ],
-      };
-    }
-
-    /**
      * Equipment classes tags.
      * @returns {Teriock.Display.DisplayTag[]}
      */
@@ -152,93 +126,77 @@ export default function ArmamentSystemMixin(Base) {
         wrappers: [
           this.av.value ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.av", { value: this.av.value }) : "",
           this.bv.value ? this.summarizedBlock : "",
+          this.spellTurning ? _loc("TERIOCK.TERMS.Properties.spellTurning") : "",
         ],
       };
     }
 
     /** @inheritDoc */
-    get _displayAddOptions() {
-      const options = super._displayAddOptions;
-      if (!this.damage.base) {
-        options.push({
-          group: "combat",
-          id: "damage",
-          label: "TERIOCK.SYSTEMS.Armament.FIELDS.damage.label",
-          subgroup: "offense",
-          update: { "system.damage.base": "1" },
-        });
-      }
-      if (!this.av.raw) {
-        options.push({
-          group: "combat",
-          id: "av",
-          label: "TERIOCK.SYSTEMS.Armament.FIELDS.av.raw.label",
-          subgroup: "defense",
-          update: { "system.av.raw": "1" },
-        });
-      }
-      if (!this.bv.raw) {
-        options.push({
-          group: "combat",
-          id: "bv",
-          label: "TERIOCK.SYSTEMS.Armament.FIELDS.bv.raw.label",
-          subgroup: "defense",
-          update: { "system.bv.raw": "1" },
-        });
-      }
-      if (!FormulaField.exists(this.hitBonus)) {
-        options.push({
-          group: "combat",
-          id: "hit",
-          label: "TERIOCK.SYSTEMS.Attack.FIELDS.hitBonus.label",
-          subgroup: "offense",
-          update: { "system.hitBonus": "1" },
-        });
-      }
-      return options;
-    }
-
-    /** @inheritDoc */
     get _displayInputs() {
-      return ["system.classifications", ...super._displayInputs, ...this._displayInputsArmament];
-    }
-
-    /**
-     * Armament display inputs.
-     * @returns {Teriock.Display.DisplayField[]}
-     */
-    get _displayInputsArmament() {
-      return [{ group: "combat", path: "system.style" }];
+      return [
+        ...super._displayInputs,
+        { fieldset: "classification", group: "tags", path: "system.classifications" },
+        ...["system.av.raw", "system.bv.raw", "system.spellTurning"].map(path => ({
+          fieldset: "defense",
+          group: "combat",
+          path,
+        })),
+      ];
     }
 
     /** @inheritDoc */
-    get _displayTags() {
-      return [...super._displayTags, ...this._classificationTags, ...this._armamentTags];
+    get _displayInputsAttack() {
+      const range = [{ fieldset: "range", path: "system.range.long" }];
+      if (ArmamentRangeUnitModel.finiteChoiceEntries.some(e => e.id === this._source.range.long.unit)) {
+        range.push({
+          fieldset: "range",
+          hint: "",
+          label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.range.short.raw.label"),
+          path: "system.range.short.raw",
+        });
+      }
+      range.push({ fieldset: "range", path: "system.range.reach" });
+      return [
+        { fieldset: "damage", path: "system.damage.base" },
+        {
+          fieldset: "damage",
+          path: "system.damage.twoHanded",
+          placeholder: this._source.damage.base || _loc("COMMON.None"),
+        },
+        { fieldset: "damage", path: "system.damage.types" },
+        { fieldset: "damage", path: "system.commands" },
+        ...super._displayInputsAttack,
+        ...["system.style", "system.vitals"].map(path => ({ fieldset: "attack", path })),
+        ...range,
+      ].map(f => ({ group: "combat", ...f }));
     }
 
-    /**
-     * Property tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _propertyTags() {
-      const tags = [];
-      if (this.spellTurning) {
-        tags.push({ label: "TERIOCK.TERMS.Properties.spellTurning", tooltip: "TERIOCK.DOCUMENTS.property.plural" });
-      }
-      if (this.warded) {
-        tags.push({ label: "TERIOCK.TERMS.Properties.warded", tooltip: "TERIOCK.DOCUMENTS.property.plural" });
-      }
-      return tags;
+    /** @returns {Teriock.Panels.PanelBar} */
+    get _offenseBar() {
+      return {
+        icon: TERIOCK.DISPLAY.icons.manifest.interaction.attack,
+        label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.offense"),
+        wrappers: [
+          this.piercing.label,
+          this.damageTag,
+          FormulaField.exists(this.hitBonus)
+            ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.hitBonus", { value: this.hitBonus })
+            : "",
+          this.attackPenalty
+            ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.attackPenalty", { value: this.attackPenalty })
+            : "",
+          this.warded ? _loc("TERIOCK.TERMS.Properties.warded") : "",
+        ],
+      };
     }
 
-    /**
-     * Range tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _rangeTags() {
-      return [this.meleeTag, this.rangedTag].filter(Boolean).map(label => {
-        return { label, tooltip: "TERIOCK.SYSTEMS.Armament.FIELDS.range.label" };
-      });
+    /** @returns {Teriock.Panels.PanelBar} */
+    get _rangeBar() {
+      return {
+        icon: TERIOCK.DISPLAY.icons.manifest.ability.range,
+        label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.range.label"),
+        wrappers: [this.meleeTag, this.rangedTag],
+      };
     }
 
     /**
@@ -357,7 +315,7 @@ export default function ArmamentSystemMixin(Base) {
      * @returns {string}
      */
     get summarizedAttack() {
-      return dotJoin(this._attackBar.wrappers);
+      return dotJoin(this._offenseBar.wrappers);
     }
 
     /**

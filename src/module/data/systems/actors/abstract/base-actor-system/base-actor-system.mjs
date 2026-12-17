@@ -131,11 +131,6 @@ export default class BaseActorSystem
     return Object.entries(TERIOCK.CONFIG.attribute).map(([k, v]) => `${this.attributes[k].score} ${v.abbreviation}`);
   }
 
-  /** @inheritDoc */
-  get _displayToggles() {
-    return [...super._displayToggles, "disabled"];
-  }
-
   /**
    * Labeled tags that represent how this scales.
    * @returns {string[]}

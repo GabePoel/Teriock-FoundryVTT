@@ -47,11 +47,6 @@ export default class ClassSystem extends mixClasses(BasePageSystem, GmNotesSyste
   }
 
   /** @inheritDoc */
-  get _displayTags() {
-    return [...super._displayTags, getName(`archetype:${this.archetype}`)];
-  }
-
-  /** @inheritDoc */
   get _panelBars() {
     return [{
       icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,

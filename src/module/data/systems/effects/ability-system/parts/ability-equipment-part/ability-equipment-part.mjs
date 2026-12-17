@@ -48,7 +48,7 @@ export default function AbilityEquipmentPart(Base) {
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ability.scroll, "contextMenu"),
         label: _loc("TERIOCK.SYSTEMS.Ability.EMBED.makeScroll"),
         visible: Boolean(
-          this.parent.parent?.isOwner && this.spell && doc !== this.parent
+          this.parent.parent?.isOwner && this.provisions.has("spell") && doc !== this.parent
             && (!doc?.actor || doc?.actor?.sheet?.isEditable),
         ),
         onClick: async () => {

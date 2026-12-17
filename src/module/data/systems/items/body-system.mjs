@@ -33,15 +33,11 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
   async getPanelParts() {
     return {
       ...(await super.getPanelParts()),
-      bars: this._withKindBar([this._attackBar, this._defenseBar, {
+      bars: this._withKindBar([this._offenseBar, this._defenseBar, this._rangeBar, {
         icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
         label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label"),
-        wrappers: [
-          this.range.description,
-          ...Panel.simplifyTags(this._classificationTags),
-          ...Panel.simplifyTags(this._armamentTags),
-        ],
-      }, this._metaphysicsBar]),
+        wrappers: Panel.simplifyTags(this._classificationTags),
+      }, ...this._metaphysicsBars]),
     };
   }
 

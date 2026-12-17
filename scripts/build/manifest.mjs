@@ -63,8 +63,6 @@ const DOCUMENT_TYPES = {
     ability: mergeObjects(ADJUSTABLE, INSTRUCTIONS, MAKES_EFFECT, {
       htmlFields: [
         "automations.*.description",
-        "costs.components.*.description",
-        "costs.primary.*.description",
         "elderSorceryIncant",
         "endCondition",
         "heightened",

@@ -2,6 +2,7 @@ export default {
   ability: {
     adept: "ms-add",
     break: "ms-destruction",
+    components: "ms-extension",
     cost: "ms-toll",
     delivery: "ms-send",
     duration: "ms-timelapse",
@@ -454,6 +455,7 @@ export default {
     system: "ms-dashboard-2-gear",
     tabLeft: "ms-keyboard-double-arrow-left",
     tabRight: "ms-double-arrow",
+    tags: "ms-sell",
     terrain: "ms-landscape-2",
     time: "ms-nest-clock-farsight-analog",
     toggle: "ms-toggle-on",

@@ -72,7 +72,7 @@ Hooks.once("teriock.identifiersInit", () => {
   });
   Object.entries({ ...TERIOCK.CONFIG.equipment.kind, intrinsic: TERIOCK.CONFIG.effect.kind.intrinsic }).forEach(
     ([k, v]) => {
-      armamentContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.kind", { name: v.label });
+      armamentContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
     },
   );
 });

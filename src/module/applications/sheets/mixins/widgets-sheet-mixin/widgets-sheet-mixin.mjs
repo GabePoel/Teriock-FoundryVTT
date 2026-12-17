@@ -188,7 +188,9 @@ export default function WidgetsSheetMixin(Base) {
       await super._onDragOver(event);
       if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
       const tabId = this._widgetCollectionFor(TeriockDragDrop.payload?.type)?.id;
-      if (tabId) { this._revealDragTab(tabId, "widgets"); }
+      if (!tabId) { return; }
+      this._revealDragTab("widgets", "sheet");
+      this._revealDragTab(tabId, "widgets");
     }
 
     /** @inheritDoc */
@@ -262,8 +264,6 @@ export default function WidgetsSheetMixin(Base) {
         }),
       );
       context.widgetsTabs = tabs;
-      context.splitWidgets = context.widgetSections.length > 1;
-      context.soleWidgetSection = context.widgetSections.length === 1 ? context.widgetSections[0] : null;
       return context;
     }
 

@@ -63,6 +63,7 @@ declare global {
 
     // Property Keys
     export type Property = keyof typeof CONFIG.reference.wiki.property;
+    export type Provision = keyof typeof CONFIG.ability.provisions;
 
     // Species Keys
     export type Family = keyof typeof CONFIG.reference.wiki.family;

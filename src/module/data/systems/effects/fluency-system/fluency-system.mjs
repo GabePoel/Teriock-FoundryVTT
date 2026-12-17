@@ -79,6 +79,17 @@ export default class FluencySystem
   }
 
   /** @inheritDoc */
+  get _displayInputs() {
+    const tradecrafts = Object.entries(TERIOCK.CONFIG.tradecraft.tradecrafts).filter(([, c]) =>
+      c.field === this._source.field
+    );
+    return [...super._displayInputs, "system.field", {
+      choices: Object.fromEntries(tradecrafts),
+      path: "system.tradecraft",
+    }];
+  }
+
+  /** @inheritDoc */
   get embedParts() {
     const parts = super.embedParts;
     parts.subtitle = TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label;
@@ -110,6 +121,17 @@ export default class FluencySystem
   async _preUpdate(changes, options, user) {
     const yes = await super._preUpdate(changes, options, user);
     if (yes === false) { return false; }
+
+    const field = foundry.utils.getProperty(changes, "system.field");
+    const tradecrafts = TERIOCK.CONFIG.tradecraft.tradecrafts;
+    const tc = foundry.utils.getProperty(changes, "system.tradecraft") ?? this._source.tradecraft;
+    if (field && tradecrafts[tc]?.field !== field) {
+      foundry.utils.setProperty(
+        changes,
+        "system.tradecraft",
+        Object.keys(tradecrafts).find(k => tradecrafts[k].field === field),
+      );
+    }
 
     if (
       Object.values(TERIOCK.DISPLAY.thumbnails.manifest.tradecraft).includes(this.parent.img)

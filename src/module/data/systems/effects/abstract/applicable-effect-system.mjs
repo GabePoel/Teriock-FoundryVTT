@@ -45,6 +45,29 @@ export default class ApplicableEffectSystem
     return teriock.executions.child.ExpirationExecution;
   }
 
+  /** @inheritDoc */
+  get _displayInputs() {
+    const appearance = [{ path: "tint", placeholder: "#ffffff" }, {
+      choices: Object.fromEntries(Object.values(CONFIG.statusEffects).map(s => [s.id, _loc(s.name)])),
+      path: "statuses",
+    }, {
+      choices: Object.fromEntries(
+        Object.entries(CONST.ACTIVE_EFFECT_SHOW_ICON).map(([k, v]) => [v, _loc(`EFFECT.SHOW_ICON.${k.toLowerCase()}`)]),
+      ),
+      path: "showIcon",
+    }];
+    const transfer = [];
+    if (this.parent.parent?.documentName === "Actor") { transfer.push({ disabled: true, path: "origin" }); }
+    else if (Object.values(CONFIG.Item.dataModels).some(m => m.metadata.childTypes.includes(this.parent.type))) {
+      transfer.push({ path: "transfer" });
+    }
+    return [
+      ...super._displayInputs,
+      ...appearance.map(f => ({ fieldset: "appearance", group: "effect", ...f })),
+      ...transfer.map(f => ({ fieldset: "transfer", group: "effect", ...f })),
+    ];
+  }
+
   /**
    * A message bar with duration information.
    * @returns {Teriock.Panels.PanelBar}
@@ -58,13 +81,8 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
-  get _formPaths() {
-    return ["kind", ...super._formPaths];
-  }
-
-  /** @inheritDoc */
   get _panelBars() {
-    return [this._durationBar, this._metaphysicsBar, this._statusBar];
+    return [this._durationBar, ...this._metaphysicsBars, this._statusBar];
   }
 
   /**

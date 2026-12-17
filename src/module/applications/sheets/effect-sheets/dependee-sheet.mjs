@@ -2,7 +2,7 @@ import { makeIconClass } from "../../../utils/_module.mjs";
 import ApplicableEffectSheet from "./applicable-effect-sheet.mjs";
 
 /**
- * @import { ApplicationConfiguration, ApplicationTabsConfiguration } from "@client/applications/_types.mjs";
+ * @import { ApplicationTabsConfiguration } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
  */
 
@@ -12,9 +12,6 @@ import ApplicableEffectSheet from "./applicable-effect-sheet.mjs";
  * @mixes WidgetsSheet
  */
 export default class DependeeSheet extends ApplicableEffectSheet {
-  /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
-  static DEFAULT_OPTIONS = { position: { width: 600 } };
-
   /** @type {Record<string, HandlebarsTemplatePart>} */
   static PARTS = {
     ...super.PARTS,

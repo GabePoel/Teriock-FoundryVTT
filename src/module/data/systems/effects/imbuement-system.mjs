@@ -15,9 +15,4 @@ export default class ImbuementSystem extends mixClasses(ExecutedEffectSystem, Gr
     initialKind: "other",
     type: "imbuement",
   });
-
-  /** @inheritDoc */
-  get _formPaths() {
-    return [...super._formPaths, "ignoredSuppressions"];
-  }
 }

@@ -47,11 +47,11 @@ export default function AbilityUpgradesPart(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsUpgrades() {
-      const inputs = ["system.upgrades.score.attribute"];
-      if (this.upgrades.score.attribute) { inputs.push("system.upgrades.score.value"); }
-      inputs.push("system.upgrades.competence.attribute");
-      if (this.upgrades.competence.attribute) { inputs.push("system.upgrades.competence.value"); }
-      return inputs.map(path => ({ group: "attributes", path }));
+      return ["score", "competence"].flatMap(k => {
+        const inputs = [`system.upgrades.${k}.attribute`];
+        if (this._source.upgrades[k].attribute) { inputs.push(`system.upgrades.${k}.value`); }
+        return inputs.map(path => ({ fieldset: "upgrades", path }));
+      });
     }
 
     /** @inheritDoc */

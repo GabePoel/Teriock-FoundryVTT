@@ -22,7 +22,7 @@ export default class SimpleItemSystem
 
   /** @inheritDoc */
   get _panelBars() {
-    return [this._statBar, this._metaphysicsBar];
+    return [this._statBar, ...this._metaphysicsBars];
   }
 
   /** @inheritDoc */

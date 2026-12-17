@@ -59,7 +59,10 @@ export default class RuleSheet
   };
 
   /** @type {Record<string, HandlebarsTemplatePart>} */
-  static EDIT_PARTS = { ...super.EDIT_PARTS, header: { template: "teriock/sheets/pages/rule-header" } };
+  static EDIT_PARTS = {
+    ...super.EDIT_PARTS,
+    header: { ...super.EDIT_PARTS.header, template: "teriock/sheets/pages/rule-header" },
+  };
 
   /** @type {Record<string, HandlebarsTemplatePart>} */
   static VIEW_PARTS = { content: { root: true, template: "teriock/sheets/pages/text-view" } };

@@ -1,6 +1,5 @@
-import { localizeChoices } from "../../../../../../helpers/localization.mjs";
 import { objectMap } from "../../../../../../utils/_module.mjs";
-import { FormulaField } from "../../../../../fields/_module.mjs";
+import { ExtendedSetField, FormulaField } from "../../../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../../../fields/tools/builders.mjs";
 
 const { fields } = foundry.data;
@@ -25,22 +24,14 @@ export default function AbilityCostsPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         costs: new fields.SchemaField({
-          components: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.components.keys, v => {
-            const label = _loc("TERIOCK.COSTS.Long.component", { key: _loc(v) });
-            return new fields.SchemaField({
-              type: new fields.StringField({
-                blank: true,
-                choices: localizeChoices(TERIOCK.CONFIG.cost.components.types, { none: true }),
-                initial: null,
-                label,
-                nullable: true,
-              }),
-            }, { label });
-          })),
-          primary: new fields.SchemaField(objectMap(TERIOCK.CONFIG.stat, v => {
-            const label = _loc("TERIOCK.COSTS.Long.primary", { key: _loc(v.label) });
-            return new fields.SchemaField({ formula: rollableFormulaField({ label }) }, { label });
-          })),
+          components: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.cost.components.keys }), {
+            columns: 3,
+            inputType: "checkboxes",
+          }),
+          primary: new fields.SchemaField(
+            objectMap(TERIOCK.CONFIG.stat, v =>
+              rollableFormulaField({ label: _loc("TERIOCK.COSTS.Long.primary", { key: _loc(v.label) }) })),
+          ),
           tweaks: new fields.SchemaField(
             objectMap(TERIOCK.CONFIG.cost.tweaks, v =>
               new fields.NumberField({ initial: 0, integer: true, label: v.label, min: 0, nullable: false })),
@@ -49,12 +40,16 @@ export default function AbilityCostsPart(Base) {
       });
     }
 
-    /**
-     * Cost tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _costTags() {
-      return [...this._costTagsComponents, ...this._costTagsPrimary];
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      const costs = source.costs;
+      for (const [k, v] of Object.entries(costs?.primary ?? {})) {
+        if (v && typeof v === "object") { costs.primary[k] = v.formula ?? ""; }
+      }
+      if (costs?.components && !Array.isArray(costs.components)) {
+        costs.components = Object.entries(costs.components).filter(([, v]) => v?.type).map(([k]) => k);
+      }
+      return super.migrateData(source, options);
     }
 
     /**
@@ -63,8 +58,10 @@ export default function AbilityCostsPart(Base) {
      */
     get _costTagsComponents() {
       return [
-        ...Object.entries(TERIOCK.CONFIG.cost.components.keys).map(([k, v]) => this.costs.components[k].type ? v : "")
-          .filter(Boolean).map(w => ({ label: w, tooltip: _loc("TERIOCK.COMMON.Components") })),
+        ...(this.provisions.has("invoked") ? ["TERIOCK.COSTS.Components.invoked"] : []),
+        ...Object.entries(TERIOCK.CONFIG.cost.components.keys).filter(([k]) => this.costs.components.has(k)).map((
+          [, v],
+        ) => ({ label: v, tooltip: _loc("TERIOCK.COMMON.Components") })),
       ];
     }
 
@@ -75,44 +72,13 @@ export default function AbilityCostsPart(Base) {
     get _costTagsPrimary() {
       return [
         ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) =>
-          FormulaField.exists(this.costs.primary[k].formula)
-            ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.constant", {
-              cost: v.abbreviation,
-              value: this.costs.primary[k].formula,
-            })
+          FormulaField.exists(this.costs.primary[k])
+            ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.constant", { cost: v.abbreviation, value: this.costs.primary[k] })
             : this.hasSection(`cost${k.capitalize()}`)
             ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.variable", { cost: v.abbreviation })
             : ""
         ).filter(Boolean).map(w => ({ label: w, tooltip: _loc("TERIOCK.COMMON.Costs") })),
       ];
-    }
-
-    /** @inheritDoc */
-    get _displayAddOptions() {
-      const options = super._displayAddOptions;
-      for (const [k, v] of Object.entries(TERIOCK.CONFIG.stat)) {
-        if (!FormulaField.exists(this.costs.primary[k].formula)) {
-          options.push({
-            group: "costs",
-            id: `cost${k.capitalize()}`,
-            label: _loc("TERIOCK.COSTS.Long.formula", { key: v.label }),
-            subgroup: "formulas",
-            update: { [`system.costs.primary.${k}.formula`]: "1" },
-          });
-        }
-      }
-      for (const [k, v] of Object.entries(TERIOCK.CONFIG.cost.tweaks)) {
-        if (!this.costs.tweaks[k]) {
-          options.push({
-            group: "costs",
-            id: `tweak${k.capitalize()}`,
-            label: v.label,
-            subgroup: "tweaks",
-            update: { [`system.costs.tweaks.${k}`]: 1 },
-          });
-        }
-      }
-      return options;
     }
 
     /** @inheritDoc */
@@ -125,10 +91,11 @@ export default function AbilityCostsPart(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsCosts() {
-      return Object.keys(TERIOCK.CONFIG.cost.components.keys).map(k => ({
-        group: "costs",
-        path: `system.costs.components.${k}.type`,
-      }));
+      return [
+        ...Object.keys(TERIOCK.CONFIG.stat).map(k => ({ fieldset: "primary", path: `system.costs.primary.${k}` })),
+        { path: "system.costs.components" },
+        ...Object.keys(TERIOCK.CONFIG.cost.tweaks).map(k => ({ fieldset: "tweaks", path: `system.costs.tweaks.${k}` })),
+      ].map(f => ({ group: "costs", ...f }));
     }
 
     /** @inheritDoc */
@@ -136,15 +103,14 @@ export default function AbilityCostsPart(Base) {
       return Object.assign(super.getLocalRollData(), {
         ...Object.fromEntries(Object.entries(this.costs.tweaks).map(([k, v]) => [`tweak.${k}`, v])),
         ...Object.fromEntries(
-          Object.entries(this.costs.components).map(([k, v]) => [`component.${k}`, Number(Boolean(v.type))]),
+          Object.keys(TERIOCK.CONFIG.cost.components.keys).map(
+            k => [`component.${k}`, Number(this.costs.components.has(k))]
+          ),
         ),
         ...Object.fromEntries(
           Object.entries(this.costs.primary).map((
             [k, v],
-          ) => [
-            `cost.${k}`,
-            FormulaField.exists(v.formula) ? v.formula : Number(this.hasSection(`cost${k.capitalize()}`)),
-          ]),
+          ) => [`cost.${k}`, FormulaField.exists(v) ? v : Number(this.hasSection(`cost${k.capitalize()}`))]),
         ),
       });
     }
@@ -154,9 +120,8 @@ export default function AbilityCostsPart(Base) {
       super.prepareDerivedData();
 
       // Enforce invoked costs
-      if (this.invoked) {
-        this.costs.components.somatic.type ||= "tag";
-        this.costs.components.verbal.type ||= "tag";
+      if (this.provisions.has("invoked")) {
+        this.costs.components.add("somatic").add("verbal");
       }
     }
   }

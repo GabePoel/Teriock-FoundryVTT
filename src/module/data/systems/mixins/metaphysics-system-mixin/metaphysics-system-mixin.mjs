@@ -37,43 +37,39 @@ export default function MetaphysicsSystemMixin(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsMetaphysics() {
-      return this._formPathsMetaphysics.map(p => ({ group: "metaphysics", path: `system.${p}` }));
-    }
-
-    /** @inheritDoc */
-    get _displayTags() {
-      return [...super._displayTags, ...this._metaphysicsTags];
-    }
-
-    /** @inheritDoc */
-    get _formPaths() {
-      return [...super._formPaths, { legend: "TERIOCK.COMMON.Metaphysics", paths: this._formPathsMetaphysics }];
-    }
-
-    /**
-     * Metaphysics form paths.
-     * @returns {string[]}
-     */
-    get _formPathsMetaphysics() {
       return [
-        "powerSources",
-        "domains",
-        "elements",
-        "effectTypes",
-        ...TERIOCK.CONFIG.metaphysics.levelEffectTypes.filter(t => this.effectTypes.has(t)).map(t => `${t}Level`),
+        ...["powerSources", "domains", "elements", "effectTypes"].map(p => ({
+          fieldset: "metaphysics",
+          group: "tags",
+          path: `system.${p}`,
+        })),
+        ...TERIOCK.CONFIG.metaphysics.levelEffectTypes.filter(t => this.effectTypes.has(t)).map(t => ({
+          fieldset: "levels",
+          group: "tags",
+          path: `system.${t}Level`,
+        })),
       ];
     }
 
     /**
-     * Metaphysics panel bar.
-     * @returns {Teriock.Panels.PanelBar}
+     * Metaphysics panel bars, one per kind of tag.
+     * @returns {Teriock.Panels.PanelBar[]}
      */
-    get _metaphysicsBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.ability.effectType,
-        label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.metaphysics"),
-        wrappers: Panel.simplifyTags(this._metaphysicsTags),
-      };
+    get _metaphysicsBars() {
+      const icons = TERIOCK.DISPLAY.icons.manifest;
+      const bars = [["powerSources", icons.document.source], ["domains", icons.document.domain], [
+        "elements",
+        icons.document.element,
+      ], ["effectTypes", icons.ability.effectType]];
+      const tags = Object.groupBy(this._metaphysicsTags, t => {
+        const key = t.tooltip?.split(".").at(-2);
+        return bars.some(([k]) => k === key) ? key : "effectTypes";
+      });
+      return bars.map(([k, icon]) => ({
+        icon,
+        label: _loc(`TERIOCK.SYSTEMS.Metaphysics.FIELDS.${k}.label`),
+        wrappers: Panel.simplifyTags(tags[k] ?? []),
+      }));
     }
 
     /**
@@ -100,36 +96,15 @@ export default function MetaphysicsSystemMixin(Base) {
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.elements.label",
           };
         }),
-        ...Array.from(this.effectTypes.difference(this.powerSources)).map(t => {
+        ...Array.from(this.effectTypes).map(t => {
+          const level = this[`${t}Level`];
           return {
-            label: TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label ?? getName(`effect:${t}`),
+            label: level
+              ? TERIOCK.CONFIG.metaphysics[`${t}Levels`][level].label
+              : (TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label ?? getName(`effect:${t}`)),
             tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.effectTypes.label",
           };
         }),
-        ...(this.illusionLevel
-          ? [{
-            label: TERIOCK.CONFIG.metaphysics.illusionLevels[this.illusionLevel].label,
-            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.illusionLevel.label",
-          }]
-          : []),
-        ...(this.insanityLevel
-          ? [{
-            label: TERIOCK.CONFIG.metaphysics.insanityLevels[this.insanityLevel].label,
-            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.insanityLevel.label",
-          }]
-          : []),
-        ...(this.transformationLevel
-          ? [{
-            label: TERIOCK.CONFIG.metaphysics.transformationLevels[this.transformationLevel].label,
-            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.transformationLevel.label",
-          }]
-          : []),
-        ...(this.visionLevel
-          ? [{
-            label: TERIOCK.CONFIG.metaphysics.visionLevels[this.visionLevel].label,
-            tooltip: "TERIOCK.SYSTEMS.Metaphysics.FIELDS.visionLevel.label",
-          }]
-          : []),
       ];
     }
 

@@ -5,20 +5,17 @@ declare global {
     export type FancyDisplayField = {
       choices?: Record<string, string>;
       dataset?: Record<string, string>;
+      disabled?: boolean;
+      fieldset?: string;
       group?: string;
+      hint?: string;
       label?: string;
       path: string;
+      placeholder?: string;
+      value?: unknown;
     };
 
     export type DisplayField = string | FancyDisplayField;
-
-    export type DisplayAddOption = {
-      group?: string;
-      id: string;
-      label: string;
-      subgroup?: string;
-      update: Record<string, unknown>;
-    };
 
     export type FancyDisplayTag = { label: string, tooltip?: string };
 

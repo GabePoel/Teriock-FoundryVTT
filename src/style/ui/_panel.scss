@@ -208,56 +208,6 @@
     }
   }
 
-  .teriock-panel-bars {
-    column-gap: 4px;
-    columns: 200px 2;
-    user-select: none;
-
-    * {
-      user-select: none;
-    }
-
-    .teriock-panel-bar {
-      align-items: start;
-      display: flex;
-      flex-direction: row;
-      gap: 4px;
-      margin-block: 3px;
-      width: 100%;
-
-      &:first-child {
-        margin-top: 0;
-      }
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      .teriock-panel-bar-icon {
-        @include mixins.centralize;
-        align-items: baseline;
-        color: var(--color-text-subtle);
-        font-size: smaller;
-        height: 1.5em;
-        min-height: 1.5em;
-        min-width: 1.5em;
-        width: 1.5em;
-
-        i {
-          line-height: normal;
-        }
-      }
-
-      .teriock-panel-bar-wrappers {
-        @include mixins.tag-container-style;
-
-        .teriock-panel-bar-wrapper {
-          @include mixins.tag-style;
-        }
-      }
-    }
-  }
-
   .teriock-panel-block {
     --teriock-block-outer-border-radius: 3px;
     --teriock-block-border-radius: 2px;
@@ -450,6 +400,52 @@
 
       .teriock-panel-association-expander {
         @include mixins.panel-subsection-toggle-expander;
+      }
+    }
+  }
+}
+
+.teriock-panel-bars {
+  --teriock-panel-bar-border: color-mix(in srgb, var(--color-text-subtle), transparent 75%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  user-select: none;
+
+  * {
+    user-select: none;
+  }
+
+  .teriock-panel-bar {
+    @include mixins.tag-style;
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    padding-inline: 0;
+
+    .teriock-panel-bar-icon {
+      @include mixins.centralize;
+      border-right: 1px solid var(--teriock-panel-bar-border);
+      font-size: smaller;
+      padding-inline: 0.4em;
+    }
+
+    .teriock-panel-bar-wrappers {
+      align-content: center;
+      display: flex;
+      flex-wrap: wrap;
+      min-width: 0;
+      padding-inline: 0.3em;
+
+      .teriock-panel-bar-wrapper:not(:last-child)::after {
+        content: "\00b7";
+        padding-inline: 0.3em;
+      }
+
+      .teriock-panel-bar-wrapper {
+        i:not(.fa-inline) {
+          vertical-align: middle;
+        }
       }
     }
   }

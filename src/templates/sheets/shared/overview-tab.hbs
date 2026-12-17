@@ -1,9 +1,10 @@
 <section
   class="
-    description
+    overview
     scrollable
     tab
     teriock
+    teriock-sheet-tab
     {{#if tab.active}}
       active
     {{/if}}
@@ -11,9 +12,14 @@
   data-group="{{ tab.group }}"
   data-tab="{{ tab.id }}"
 >
-  {{#if (exists displayFields)}}
+  {{> "teriock/ui/panel-bars"}}
+  {{#if (or (exists displayTips) (exists displayFields))}}
     <div class="teriock-sheet-main">
+      {{> "teriock/ui/tips"
+        tips=displayTips
+      }}
       {{> "teriock/sheets/shared/display-fields"}}
     </div>
   {{/if}}
+  {{> "teriock/sheets/shared/children"}}
 </section>

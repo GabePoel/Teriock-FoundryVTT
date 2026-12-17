@@ -19,6 +19,11 @@ export default function PriceSystemMixin(Base) {
       return Object.assign(super.defineSchema(), { price: new UnitField(MoneyUnitModel, { secret: true }) });
     }
 
+    /** @inheritDoc */
+    get _displayInputs() {
+      return [...super._displayInputs, { fieldset: "value", path: "system.price" }];
+    }
+
     /**
      * Price wrappers.
      * @returns {string[]}

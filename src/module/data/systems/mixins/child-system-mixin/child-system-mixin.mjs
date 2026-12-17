@@ -1,7 +1,7 @@
 import { AutomatableSystemMixin, CommonSystemMixin, HierarchySystemMixin } from "../_module.mjs";
 import { TeriockChatMessage } from "../../../../documents/_module.mjs";
 import { makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
-import { FormulaField, MultiChangeField } from "../../../fields/_module.mjs";
+import { ExtendedSetField, FormulaField, MultiChangeField } from "../../../fields/_module.mjs";
 import { ExecutableDataMixin } from "../../../mixins/_module.mjs";
 import { CommonDocumentSettingsModel } from "../../../models/settings-models/_module.mjs";
 
@@ -65,7 +65,10 @@ export default function ChildSystemMixin(Base) {
           { persisted: false },
         ),
         forceSuppressed: new fields.BooleanField({ persisted: false }),
-        ignoredSuppressions: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression })),
+        ignoredSuppressions: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.tip.suppression }), {
+          columns: 2,
+          inputType: "checkboxes",
+        }),
         kind: new fields.StringField({
           blank: false,
           choices: objectMap(this.metadata.kinds, v => v.label, { localize: true }),
@@ -109,15 +112,11 @@ export default function ChildSystemMixin(Base) {
     /** @inheritDoc */
     get _displayInputs() {
       const suppressions = this._getTipSuppressions();
-      return [...super._displayInputs, {
+      return ["system.kind", ...super._displayInputs, {
         choices: Object.fromEntries(Object.entries(TERIOCK.CONFIG.tip.suppression).filter(([k]) => k in suppressions)),
+        fieldset: "suppression",
         path: "system.ignoredSuppressions",
       }];
-    }
-
-    /** @inheritDoc */
-    get _displayTags() {
-      return [...super._displayTags, ...this._statusTags];
     }
 
     /** @inheritDoc */

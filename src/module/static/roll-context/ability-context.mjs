@@ -4,21 +4,11 @@ import metaphysicsContext from "./metaphysics-context.mjs";
 
 const abilityContext = {
   ...executableContext,
-  basic: "TERIOCK.SYSTEMS.Ability.FIELDS.basic.label",
   conjured: "TERIOCK.COMMON.Conjured",
-  es: "TERIOCK.SYSTEMS.Ability.FIELDS.elderSorcery.label",
+  es: "TERIOCK.SYSTEMS.Ability.PROVISIONS.elderSorcery",
   "grant.only": "TERIOCK.SYSTEMS.Ability.FIELDS.grantOnly.label",
   "grant.use": "TERIOCK.SYSTEMS.Ability.FIELDS.grantUse.label",
-  guildmaster: "TERIOCK.SYSTEMS.Ability.FIELDS.guildmaster.label",
-  invoked: "TERIOCK.SYSTEMS.Ability.FIELDS.invoked.label",
-  lore: "TERIOCK.SYSTEMS.Ability.FIELDS.lore.label",
   revealed: "TERIOCK.SYSTEMS.Revealable.FIELDS.revealed.label",
-  ritual: "TERIOCK.SYSTEMS.Ability.FIELDS.ritual.label",
-  rotator: "TERIOCK.SYSTEMS.Ability.FIELDS.rotator.label",
-  skill: "TERIOCK.SYSTEMS.Ability.FIELDS.skill.label",
-  spell: "TERIOCK.SYSTEMS.Ability.FIELDS.spell.label",
-  standard: "TERIOCK.SYSTEMS.Ability.FIELDS.standard.label",
-  sustained: "TERIOCK.SYSTEMS.Ability.FIELDS.sustained.label",
 
   ap: "TERIOCK.SYSTEMS.Attack.FIELDS.attackPenalty.label",
   av0: "TERIOCK.TERMS.Properties.armorVoiding",
@@ -68,6 +58,7 @@ Hooks.once("teriock.identifiersInit", () => {
     abilityContext[`feat.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.feat", { name });
     abilityContext[`expansion.feat.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.expansionFeat", { name });
   });
+  Object.assign(abilityContext, TERIOCK.CONFIG.ability.provisions);
   Object.entries(TERIOCK.CONFIG.effect.kind).forEach(([k, v]) => {
     abilityContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
   });

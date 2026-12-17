@@ -57,6 +57,25 @@ export default function EquipmentIdentificationPart(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      if (!game.user.isGM) {
+        return super._displayInputs.filter(f => this.identification.read || f !== "system.kind");
+      }
+      return [
+        ...super._displayInputs,
+        ...["identified", "read", "name"].map(k => ({
+          fieldset: "identification",
+          path: `system.identification.${k}`,
+        })),
+      ];
+    }
+
+    /** @inheritDoc */
+    get _displayInputsAttunable() {
+      return super._displayInputsAttunable.filter(f => !this.isTierSecret || f.path !== "system.tier.raw");
+    }
+
+    /** @inheritDoc */
     get _displayInputsMetaphysics() {
       return this.parent.isSecret ? [] : super._displayInputsMetaphysics;
     }

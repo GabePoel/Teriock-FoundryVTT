@@ -300,20 +300,16 @@ foundry.helpers.Hooks.once("init", function() {
   const s = applications.sheets;
   const sa = s.actor;
   const se = s.effect;
-  const si = s.item;
   const sp = s.page;
   const su = s.utility;
 
   // Active Effect
   rs(d.TeriockActiveEffect, se.AbilitySheet, "Ability", { types: ["ability"] });
   rs(d.TeriockActiveEffect, se.ApplicableEffectSheet, "ApplicableEffect", { types: ["imbuement", "insanity"] });
-  rs(d.TeriockActiveEffect, se.AttunementSheet, "Attunement", { types: ["attunement"] });
   rs(d.TeriockActiveEffect, se.ConditionSheet, "Condition", { types: ["condition"] });
   rs(d.TeriockActiveEffect, se.DependeeSheet, "Dependee", { types: ["consequence", "holiday"] });
-  rs(d.TeriockActiveEffect, se.FluencySheet, "Fluency", { types: ["fluency"] });
   rs(d.TeriockActiveEffect, se.HackSheet, "Hack", { types: ["hack"] });
-  rs(d.TeriockActiveEffect, se.PropertySheet, "Property", { types: ["property"] });
-  rs(d.TeriockActiveEffect, se.ResourceSheet, "Resource", { types: ["resource"] });
+  rs(d.TeriockActiveEffect, su.ChildSheet, "Child", { types: ["attunement", "fluency", "property", "resource"] });
   rs(d.TeriockActiveEffect, su.PanelSheet, "Panel", { makeDefault: false, types: d.TeriockActiveEffect.TYPES });
 
   // Actor
@@ -332,15 +328,8 @@ foundry.helpers.Hooks.once("init", function() {
   rs(d.TeriockCombatantGroup, s.CombatantGroupConfig, "CombatantGroup");
 
   // Item
-  rs(d.TeriockItem, si.ArmamentSheet, "Armament", { types: ["body"] });
-  rs(d.TeriockItem, si.EquipmentSheet, "Equipment", { types: ["equipment"] });
-  rs(d.TeriockItem, si.FamiliarSheet, "Familiar", { types: ["familiar"] });
-  rs(d.TeriockItem, si.MountSheet, "Mount", { types: ["mount"] });
-  rs(d.TeriockItem, si.PowerSheet, "Power", { types: ["backstory", "blessing", "pact", "power", "sorcery"] });
-  rs(d.TeriockItem, si.RankSheet, "Rank", { types: ["rank"] });
-  rs(d.TeriockItem, si.SimpleItemSheet, "SimpleItem", { types: ["curse", "scar"] });
-  rs(d.TeriockItem, si.SpeciesSheet, "Species", { types: ["species"] });
-  rs(d.TeriockItem, su.ChildSheet, "Child", { types: ["archetype"] });
+  rs(d.TeriockItem, s.EquipmentSheet, "Equipment", { types: ["equipment"] });
+  rs(d.TeriockItem, su.ChildSheet, "Child", { types: d.TeriockItem.TYPES.filter(t => t !== "equipment") });
   rs(d.TeriockItem, su.PanelSheet, "Panel", { makeDefault: false, types: d.TeriockItem.TYPES });
 
   // Journal Entry
@@ -349,7 +338,7 @@ foundry.helpers.Hooks.once("init", function() {
   // Journal Entry Page
   rs(d.TeriockJournalEntryPage, sp.RuleSheet, "Rule", { types: ["rule"] });
   rs(d.TeriockJournalEntryPage, sp.ClassSheet, "Class", { types: ["class"] });
-  rs(d.TeriockJournalEntryPage, sp.HarmSheet, "Harm", { types: ["harm"] });
+  rs(d.TeriockJournalEntryPage, sp.BasePageSheet, "Harm", { types: ["harm"] });
   rs(d.TeriockJournalEntryPage, sp.TableSheet, "Table", { types: ["table"] });
 
   // Level

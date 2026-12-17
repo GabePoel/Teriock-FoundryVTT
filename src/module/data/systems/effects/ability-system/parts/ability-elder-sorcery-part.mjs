@@ -1,5 +1,3 @@
-const { fields } = foundry.data;
-
 /**
  * Ability Elder Sorcery part.
  *
@@ -12,22 +10,14 @@ const { fields } = foundry.data;
 export default function AbilityElderSorceryPart(Base) {
   /**
    * @mixin
-   * @implements {Teriock.Models.AbilityElderSorceryPartData}
    * @property {TeriockActiveEffect<"ability">} parent
    */
-  class AbilityElderSorceryPart
-    extends /** @type {InitializedDataModel<T, Teriock.Models.AbilityElderSorceryPartData>} */ (Base)
-  {
-    /** @inheritDoc */
-    static defineSchema() {
-      return Object.assign(super.defineSchema(), { elderSorcery: new fields.BooleanField() });
-    }
-
+  class AbilityElderSorceryPart extends Base {
     /** @inheritDoc */
     get _metaphysicsTags() {
       const tags = super._metaphysicsTags;
       if (this.warded) { tags.push("TERIOCK.SYSTEMS.Attack.FIELDS.warded.label"); }
-      if (this.elderSorcery) { tags.push("TERIOCK.SYSTEMS.Ability.FIELDS.elderSorcery.label"); }
+      if (this.provisions.has("elderSorcery")) { tags.push(TERIOCK.CONFIG.ability.provisions.elderSorcery); }
       return tags;
     }
 
@@ -49,14 +39,14 @@ export default function AbilityElderSorceryPart(Base) {
       if (foundry.utils.hasProperty(this.parent._source, "flags._teriock.sup")) { return; }
       this.parent.updateSource(
         foundry.utils.mergeObject({
-          system: { effectTypes: ["magical"], elderSorcery: true, kind: "special", rotator: true, spell: true },
+          system: { effectTypes: ["magical"], kind: "special", provisions: ["elderSorcery", "rotator", "spell"] },
         }, data),
       );
     }
 
     /** @inheritDoc */
     getLocalRollData() {
-      return Object.assign(super.getLocalRollData(), { es: Number(this.elderSorcery) });
+      return Object.assign(super.getLocalRollData(), { es: Number(this.provisions.has("elderSorcery")) });
     }
   }
 

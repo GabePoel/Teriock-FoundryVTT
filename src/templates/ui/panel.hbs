@@ -33,24 +33,7 @@
   <div class="teriock-panel-content">
     <div class="teriock-panel-spacer">
       <div class="teriock-panel-body">
-        {{#if (exists bars)}}
-          <div class="teriock-panel-bars">
-            {{#each bars}}
-              <div class="teriock-panel-bar">
-                <div class="teriock-panel-bar-icon" data-tooltip="{{{ label }}}" data-tooltip-direction="LEFT">
-                  {{makeIcon icon "light"}}
-                </div>
-                <div class="teriock-panel-bar-wrappers">
-                  {{#each wrappers as |wrapper|}}
-                    <span class="teriock-panel-bar-wrapper">
-                      {{{ wrapper }}}
-                    </span>
-                  {{/each}}
-                </div>
-              </div>
-            {{/each}}
-          </div>
-        {{/if}}
+        {{> "teriock/ui/panel-bars"}}
         {{#unless message}}
           {{> "teriock/ui/tips"
             tips=tips

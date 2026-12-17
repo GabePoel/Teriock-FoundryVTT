@@ -31,6 +31,14 @@ export default class HackSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
+  get _displayInputs() {
+    return [
+      ...super._displayInputs,
+      ...["permanent", "part", "escalation"].map(k => ({ fieldset: "hack", group: "effect", path: `system.${k}` })),
+    ];
+  }
+
+  /** @inheritDoc */
   get _durationBar() {
     const bar = super._durationBar;
     if (this.permanent) { bar.wrappers.push(_loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label")); }
@@ -38,15 +46,12 @@ export default class HackSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _formPaths() {
-    return [...super._formPaths, { legend: "TERIOCK.COMMON.Hack", paths: ["permanent", "part", "escalation"] }];
-  }
-
-  /** @inheritDoc */
-  get _statusBar() {
-    const bar = super._statusBar;
-    bar.wrappers.push(TERIOCK.CONFIG.hack[this.part]?.part || "");
-    return bar;
+  get _panelBars() {
+    return [...super._panelBars, {
+      icon: TERIOCK.DISPLAY.icons.manifest.ui.hack,
+      label: _loc("TERIOCK.COMMON.Hack"),
+      wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
+    }];
   }
 
   /** @inheritDoc */

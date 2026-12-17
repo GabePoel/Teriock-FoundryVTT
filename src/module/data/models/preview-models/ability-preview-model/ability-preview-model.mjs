@@ -13,7 +13,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      basic: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.basic.label" }),
+      ...objectMap(TERIOCK.CONFIG.ability.provisions, label => new TernaryField({ label })),
       costs: new fields.SchemaField({
         components: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.components.keys, (c) =>
           new TernaryField({ label: _loc("TERIOCK.COSTS.Long.component", { key: _loc(c) }) }))),
@@ -28,20 +28,12 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
       expansion: choiceSetField(TERIOCK.CONFIG.ability.expansion, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label",
       }),
-      heightenable: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.heightenable.label" }),
       interaction: choiceSetField(TERIOCK.CONFIG.ability.interaction, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.interaction.label",
       }),
-      invoked: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.invoked.label" }),
       maneuver: choiceSetField(TERIOCK.CONFIG.ability.maneuver, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.maneuver.label",
       }),
-      ritual: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.ritual.label" }),
-      rotator: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.rotator.label" }),
-      skill: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.skill.label" }),
-      spell: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.spell.label" }),
-      standard: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.standard.label" }),
-      sustained: new TernaryField({ label: "TERIOCK.SYSTEMS.Ability.FIELDS.sustained.label" }),
       targets: choiceSetField(TERIOCK.CONFIG.ability.targets, {
         label: "TERIOCK.SYSTEMS.Ability.FIELDS.targets.label",
       }),
@@ -58,13 +50,13 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
     const filters = this.filters.costs;
     for (const key of Object.keys(filters.primary)) {
       const cost = costs?.primary?.[key];
-      const exists = FormulaField.exists(cost?.formula) || document.system.hasSection(`cost${key.capitalize()}`);
+      const exists = FormulaField.exists(cost) || document.system.hasSection(`cost${key.capitalize()}`);
       if (!this._checkTernaryFilter(filters.primary[key], exists)) {
         return false;
       }
     }
     for (const key of Object.keys(filters.components)) {
-      if (!this._checkTernaryFilter(filters.components[key], costs?.components?.[key]?.type)) { return false; }
+      if (!this._checkTernaryFilter(filters.components[key], costs?.components?.has(key))) { return false; }
     }
     for (const key of Object.keys(filters.tweaks)) {
       if (!this._checkTernaryFilter(filters.tweaks[key], costs?.tweaks?.[key])) { return false; }
@@ -88,15 +80,7 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
   get _formPathsTernary() {
     return [
       ...super._formPathsTernary,
-      "filters.basic",
-      "filters.standard",
-      "filters.spell",
-      "filters.skill",
-      "filters.ritual",
-      "filters.rotator",
-      "filters.sustained",
-      "filters.invoked",
-      "filters.heightenable",
+      ...Object.keys(TERIOCK.CONFIG.ability.provisions).map(k => `filters.${k}`),
       ...this._formPathsTernaryCosts,
     ];
   }
@@ -121,15 +105,9 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
   *filterDocuments(documents) {
     for (const document of super.filterDocuments(documents)) {
       if (
-        this._checkTernaryFilter(this.filters.basic, document.system.basic)
-        && this._checkTernaryFilter(this.filters.heightenable, document.system.heightenable)
-        && this._checkTernaryFilter(this.filters.invoked, document.system.invoked)
-        && this._checkTernaryFilter(this.filters.ritual, document.system.ritual)
-        && this._checkTernaryFilter(this.filters.rotator, document.system.rotator)
-        && this._checkTernaryFilter(this.filters.skill, document.system.skill)
-        && this._checkTernaryFilter(this.filters.spell, document.system.spell)
-        && this._checkTernaryFilter(this.filters.standard, document.system.standard)
-        && this._checkTernaryFilter(this.filters.sustained, document.system.sustained)
+        Object.keys(TERIOCK.CONFIG.ability.provisions).every(k =>
+          this._checkTernaryFilter(this.filters[k], document.system.provisions.has(k))
+        )
         && this._checkValueFilter(this.filters.delivery, document.system.delivery)
         && this._checkValueFilter(this.filters.expansion, document.system.expansion.type)
         && this._checkValueFilter(this.filters.interaction, document.system.interaction)

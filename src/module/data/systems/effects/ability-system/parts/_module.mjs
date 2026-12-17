@@ -1,9 +1,8 @@
 export { default as AbilityCostsPart } from "./ability-costs-part/ability-costs-part.mjs";
 export { default as AbilityDurationPart } from "./ability-duration-part/ability-duration-part.mjs";
-export { default as AbilityElderSorceryPart } from "./ability-elder-sorcery-part/ability-elder-sorcery-part.mjs";
+export { default as AbilityElderSorceryPart } from "./ability-elder-sorcery-part.mjs";
 export { default as AbilityEquipmentPart } from "./ability-equipment-part/ability-equipment-part.mjs";
 export { default as AbilityInfoPart } from "./ability-info-part/ability-info-part.mjs";
-export { default as AbilityOverviewPart } from "./ability-overview-part/ability-overview-part.mjs";
 export { default as AbilityPanelPart } from "./ability-panel-part.mjs";
 export { default as AbilityRankPart } from "./ability-rank-part.mjs";
 export { default as AbilityUpgradesPart } from "./ability-upgrades-part/ability-upgrades-part.mjs";

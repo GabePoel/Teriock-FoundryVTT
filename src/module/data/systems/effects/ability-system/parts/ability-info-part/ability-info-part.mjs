@@ -1,3 +1,5 @@
+import { ExtendedSetField } from "../../../../../fields/_module.mjs";
+
 const { fields } = foundry.data;
 
 /**
@@ -26,17 +28,21 @@ export default function AbilityInfoPart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        basic: new fields.BooleanField({ initial: false }),
-        guildmaster: new fields.BooleanField({ initial: false }),
-        invoked: new fields.BooleanField({ initial: false }),
-        lore: new fields.BooleanField({ initial: false }),
-        ritual: new fields.BooleanField({ initial: false }),
-        rotator: new fields.BooleanField({ initial: false }),
-        skill: new fields.BooleanField({ initial: false }),
-        spell: new fields.BooleanField({ initial: false }),
-        standard: new fields.BooleanField({ initial: false }),
-        sustained: new fields.BooleanField({ initial: false }),
+        provisions: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.ability.provisions }), {
+          columns: 3,
+          inputType: "checkboxes",
+        }),
       });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      const keys = Object.keys(TERIOCK.CONFIG.ability.provisions).filter(k => typeof source[k] === "boolean");
+      if (keys.length) {
+        source.provisions = [...new Set([...(source.provisions ?? []), ...keys.filter(k => source[k])])];
+        for (const k of keys) { delete source[k]; }
+      }
+      return super.migrateData(source, options);
     }
 
     /**
@@ -44,22 +50,20 @@ export default function AbilityInfoPart(Base) {
      * @returns {Teriock.Display.DisplayTag[]}
      */
     get _infoTags() {
+      const p = this.provisions;
+      const labels = TERIOCK.CONFIG.ability.provisions;
       const tags = [];
-      if (this.basic) { tags.push(this.getStringForProperty("basic")); }
-      if (this.sustained) { tags.push(this.getStringForProperty("sustained")); }
-      if (this.standard && !this.skill && !this.spell) { tags.push(this.getStringForProperty("standard")); }
-      if (this.standard && this.skill) { tags.push("TERIOCK.COMMON.Semblant"); }
-      if (this.skill) { tags.push(this.getStringForProperty("skill")); }
+      if (p.has("basic")) { tags.push(labels.basic); }
+      if (p.has("sustained")) { tags.push(labels.sustained); }
+      if (p.has("standard") && !p.has("skill") && !p.has("spell")) { tags.push(labels.standard); }
+      if (p.has("standard") && p.has("skill")) { tags.push("TERIOCK.COMMON.Semblant"); }
+      if (p.has("skill")) { tags.push(labels.skill); }
       if (this.conjured) { tags.push("TERIOCK.COMMON.Conjured"); }
-      if (this.spell) { tags.push(this.getStringForProperty("spell")); }
-      if (this.invoked) {
-        tags.push({ label: "TERIOCK.COSTS.Components.invoked", tooltip: "TERIOCK.SYSTEMS.Ability.FIELDS.costs.label" });
-      }
-      if (this.ritual) { tags.push(this.getStringForProperty("ritual")); }
-      if (this.rotator) { tags.push(this.getStringForProperty("rotator")); }
-      if (this.guildmaster) { tags.push(this.getStringForProperty("guildmaster")); }
-      if (this.heightenable) { tags.push(this.getStringForProperty("heightenable")); }
-      // if (this.lore) tags.push("TERIOCK.SYSTEMS.Ability.FIELDS.lore.label");
+      if (p.has("spell")) { tags.push(labels.spell); }
+      if (p.has("ritual")) { tags.push(labels.ritual); }
+      if (p.has("rotator")) { tags.push(labels.rotator); }
+      if (p.has("guildmaster")) { tags.push(labels.guildmaster); }
+      if (p.has("heightenable")) { tags.push(labels.heightenable); }
       return tags;
     }
 
@@ -72,7 +76,7 @@ export default function AbilityInfoPart(Base) {
      * @returns {boolean}
      */
     get conjured() {
-      return this.spell && (this.standard || !this.elderSorcery);
+      return this.provisions.has("spell") && (this.provisions.has("standard") || !this.provisions.has("elderSorcery"));
     }
 
     /**
@@ -80,33 +84,33 @@ export default function AbilityInfoPart(Base) {
      * @returns {boolean}
      */
     get isBasic() {
-      return this.basic && this.parent.parent?.identifier === "power:basic-abilities";
+      return this.provisions.has("basic") && this.parent.parent?.identifier === "power:basic-abilities";
     }
 
     /** @inheritDoc */
     getLocalRollData() {
       return Object.assign(super.getLocalRollData(), {
-        basic: Number(this.basic),
+        ...Object.fromEntries(
+          Object.keys(TERIOCK.CONFIG.ability.provisions).map(k => [k, Number(this.provisions.has(k))]),
+        ),
         conjured: Number(this.conjured),
-        guildmaster: Number(this.guildmaster),
-        invoked: Number(this.invoked),
-        lore: Number(this.lore),
-        ritual: Number(this.ritual),
-        rotator: Number(this.rotator),
-        skill: Number(this.skill),
-        spell: Number(this.spell),
-        standard: Number(this.standard),
-        sustained: Number(this.sustained),
         warded: Number(this.warded),
       });
     }
 
     /** @inheritDoc */
     prepareBaseData() {
-      if ((this.spell || (this.elderSorcery && this.hasSection("elderSorcery"))) && !this.elements.size) {
+      const p = this.provisions;
+      if ((p.has("spell") || (p.has("elderSorcery") && this.hasSection("elderSorcery"))) && !this.elements.size) {
         this.elements.add("celestial");
       }
       super.prepareBaseData();
+    }
+
+    /** @inheritDoc */
+    prepareDerivedData() {
+      super.prepareDerivedData();
+      if (this.hasSection("heightened")) { this.provisions.add("heightenable"); }
     }
   }
 

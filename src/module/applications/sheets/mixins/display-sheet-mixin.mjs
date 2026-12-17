@@ -1,159 +1,131 @@
-const { ImagePopout } = foundry.applications.apps;
+import { makeIconClass } from "../../../utils/_module.mjs";
 
 /**
- * @import { ApplicationConfiguration, ApplicationRenderOptions } from "@client/applications/_types.mjs";
+ * @import { ApplicationConfiguration, ApplicationTabsConfiguration } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
  * @import { BaseSheet } from "@client/applications/sheets/_module.mjs";
  */
 
 /**
- * Mixin that displays the parts of sheets configured in document systems.
+ * Mixin that displays a document on overview, details, and widgets tabs.
  * @template {MixinBase<typeof BaseSheet>} T
  * @param {T} Base
  */
 export default function DisplaySheetMixin(Base) {
   /** @mixin */
   class DisplaySheet extends Base {
-    /**
-     * Apply the selected add option.
-     * @param {PointerEvent} _event
-     * @param {HTMLElement} target
-     * @returns {Promise<void>}
-     * @this {DisplaySheet}
-     */
-    static async #onAddOption(_event, target) {
-      const option = this.#addOptions.find(o => o.id === target.previousElementSibling.value);
-      if (this.isEditable && option) { await this.document.update(option.update); }
-    }
-
-    /**
-     * Open the image for this document.
-     * @returns {Promise<void>}
-     */
-    static async #onOpenImage() {
-      await new ImagePopout({ src: this.document.img, window: { title: "TERIOCK.SYSTEMS.Child.MENU.imagePreview" } })
-        .render(true);
-    }
+    /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
+    static DEFAULT_OPTIONS = { classes: ["unpadded"], position: { height: 600, width: 580 } };
 
     /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
-    static CONTENT_PARTS = {
-      content: {
-        template: "teriock/sheets/shared/content",
-        templates: ["templates/generic/tab-navigation.hbs"],
+    static PARTS = {
+      header: { template: "teriock/sheets/shared/top", templates: ["templates/generic/tab-navigation.hbs"] },
+      overview: {
+        scrollable: [""],
+        template: "teriock/sheets/shared/overview-tab",
         teriock: { previews: ["children"] },
+      },
+      details: { scrollable: [".scrollable"], template: "teriock/sheets/shared/details-tab" },
+      widgets: { scrollable: [".scrollable"], template: "teriock/sheets/shared/widgets-tab" },
+    };
+
+    /** @type {Record<string, Partial<ApplicationTabsConfiguration>>} */
+    static TABS = {
+      ...super.TABS,
+      sheet: {
+        initial: "overview",
+        labelPrefix: "EFFECT.TABS",
+        tabs: [{ icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.description, "solid"), id: "overview" }, {
+          icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.details, "solid"),
+          id: "details",
+        }, { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget, "solid"), id: "widgets" }],
       },
     };
 
-    /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
-    static DEFAULT_OPTIONS = {
-      actions: { addOption: this.#onAddOption, openImage: this.#onOpenImage },
-      classes: ["unpadded"],
-    };
-
-    /** @type {Record<string, HandlebarsTemplatePart>} */
-    static HEADER_PARTS = { header: { template: "teriock/sheets/shared/top" } };
-
-    /** @type {Record<string, HandlebarsTemplatePart>} */
-    static MENU_PARTS = {
-      menu: { template: "teriock/sheets/shared/menu", templates: ["templates/generic/tab-navigation.hbs"] },
-    };
-
-    /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
-    static DISPLAY_PARTS = { ...this.HEADER_PARTS, ...this.MENU_PARTS, ...this.CONTENT_PARTS };
-
     /**
-     * Options for adding fields and values from the sheet menu.
-     * @type {Teriock.Display.DisplayAddOption[]}
-     */
-    #addOptions = [];
-
-    /**
-     * Prepare display tags.
-     * @param {Teriock.Display.DisplayTag[]} tags
-     * @returns {Teriock.Display.FancyDisplayTag[]}
-     */
-    #expandTags(tags) {
-      const defaultTooltip = _loc("TERIOCK.SHEETS.Child.DISPLAY.defaultTagTooltip");
-      return tags.map(t =>
-        typeof t === "string"
-          ? { label: _loc(t), tooltip: defaultTooltip }
-          : { label: _loc(t.label), tooltip: _loc(t.tooltip) }
-      );
-    }
-
-    /**
-     * Prepare menu toggles, inputs, add options, etc.
+     * Details fields grouped into sections and fieldsets.
      * @returns {object[]}
      */
-    #prepareMenuSections() {
-      const { groups, subgroups } = TERIOCK.CONFIG.display;
-      this.#addOptions = this.document.system._displayAddOptions.map(o => ({ ...o, label: _loc(o.label) }));
-      const fields = [
-        ...this._expandFields(this.document.system._displayToggles).map(f => ({ ...f, kind: "toggles" })),
-        ...this._expandFields(this.document.system._displayInputs).map(f => ({
-          ...f,
-          kind: f.schema instanceof foundry.data.fields.SetField ? "sets" : "inputs",
-        })),
-        ...this.#addOptions.map(o => ({ ...o, kind: "adds" })),
-      ];
-      const order = Object.keys(groups);
-      const sections = [...Map.groupBy(fields, f => f.group ?? "general")].sort(([a], [b]) =>
-        order.indexOf(a) - order.indexOf(b)
-      ).map(([id, group]) => {
-        group.sort((a, b) => (a.label ?? "").localeCompare(b.label ?? "", game.i18n.lang));
-        const { adds = [], inputs, sets, toggles } = Object.groupBy(group, f => f.kind);
-        return {
-          adds: adds.map(({ id, label, subgroup }) => ({ group: subgroups[subgroup ?? "overview"], label, value: id })),
-          group: "menu",
-          id,
-          inputs: [sets, inputs].filter(Boolean),
-          label: groups[id],
-          toggles,
-        };
+    #prepareDetailsSections() {
+      const toContext = f => ({
+        choices: f.choices,
+        context: this.document.system._inputContextKey,
+        dataset: f.dataset,
+        disabled: f.disabled || !this.isEditable,
+        field: f.schema,
+        generate: f.generate,
+        hint: f.hint,
+        label: f.label,
+        localize: true,
+        model: f.model,
+        name: f.path,
+        placeholder: f.placeholder,
+        value: f.value,
       });
-      const active = sections.find(s => s.id === this.tabGroups.menu) ?? sections[0];
+      const byGroup = Map.groupBy(
+        this._expandFields(this.document.system._displayInputs).filter(f => f.schema),
+        f => f.group ?? "general",
+      );
+      const toContexts = (fields, sort) => {
+        const contexts = fields.map(toContext);
+        return sort ? contexts.sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang)) : contexts;
+      };
+      const sections = Object.entries(TERIOCK.CONFIG.display.groups).filter(([id]) => byGroup.has(id)).map(
+        ([id, { icon, label, sort }]) => {
+          const { "": fields = [], ...fieldsets } = Object.groupBy(byGroup.get(id), f => f.fieldset ?? "");
+          return {
+            fields: toContexts(fields, sort),
+            fieldsets: Object.entries(TERIOCK.CONFIG.display.fieldsets).filter(([key]) => fieldsets[key]).map((
+              [key, config],
+            ) => ({ fields: toContexts(fieldsets[key], config.sort), label: config.label })),
+            group: "details",
+            icon: makeIconClass(icon, "solid"),
+            id,
+            label,
+          };
+        },
+      );
+      const active = sections.find(s => s.id === this.tabGroups.details) ?? sections[0];
       if (active) {
-        active.cssClass = "active";
-        this.tabGroups.menu = active.id;
+        Object.assign(active, { active: true, cssClass: "active" });
+        this.tabGroups.details = active.id;
       }
       return sections;
     }
 
     /** @inheritDoc */
-    _assignScrollableIds(root = this.element) {
-      super._assignScrollableIds(root);
-      // A dumb hack for when the scroll position jumps to the bottom below the menu.
-      // TODO: Do a real fix some day.
-      if (this.window?.content) { this.window.content.dataset.scrollableId ??= "window-content"; }
+    _configureRenderParts(options) {
+      const parts = super._configureRenderParts(options);
+      const tabs = this._getTabsConfig("sheet").tabs.map(t => t.id);
+      for (const { id } of this.constructor.TABS.sheet.tabs) { if (!tabs.includes(id)) { delete parts[id]; } }
+      return parts;
     }
 
-    /**
-     * @inheritDoc
-     * @param {ApplicationRenderOptions} options
-     */
-    _configureRenderOptions(options) {
-      super._configureRenderOptions(options);
-      if (this._tab !== "overview") { options.parts.findSplice(p => p === "menu"); }
+    /** @inheritDoc */
+    _getTabsConfig(group) {
+      const config = super._getTabsConfig(group);
+      if (group !== "sheet" || !foundry.utils.isEmpty(this._widgetCollections)) { return config; }
+      return { ...config, tabs: config.tabs.filter(t => t.id !== "widgets") };
     }
 
     /** @inheritDoc */
     async _prepareContext(options = {}) {
-      const context = await super._prepareContext(options);
-      await this._prepareDisplayFields(context);
-      context.displayTags = this.#expandTags(this.document.system._displayTags);
-      return context;
+      return Object.assign(await super._prepareContext(options), {
+        displayFields: await this._prepareTextFields(),
+        displayTips: this.document.system.getVisibleTips("sheets"),
+      });
     }
 
-    /**
-     * Prepare display fields.
-     * @param {object} context
-     * @returns {Promise<void>}
-     */
-    async _prepareDisplayFields(context) {
-      context.menuSections = this.#prepareMenuSections();
-      context.displayFields = await this._prepareTextFields();
-      context.displayTips = this.document.system.getVisibleTips("sheets");
-      context.bars = this._tab === "overview" ? this.constructor.BARS : [];
+    /** @inheritDoc */
+    async _preparePartContext(partId, context, options) {
+      context = await super._preparePartContext(partId, context, options);
+      context.tab = context.tabs?.[partId];
+      if (partId === "overview") {
+        const panel = await this.document.toPanel();
+        context.bars = (await panel.prepareContext({ associations: false, blocks: false })).bars;
+      }
+      if (partId === "details") { context.detailsSections = this.#prepareDetailsSections(); }
+      return context;
     }
   }
 

@@ -92,8 +92,16 @@ export default function EquipmentStoragePart(Base) {
     }
 
     /** @inheritDoc */
-    get _displayToggles() {
-      return ["system.storage.enabled", ...super._displayToggles];
+    get _displayInputs() {
+      const storage = ["system.storage.enabled"];
+      if (this._source.storage.enabled) {
+        storage.push("system.storage.count.max", "system.storage.weight.max", "system.storage.weight.multiplier");
+      }
+      return [
+        ...super._displayInputs,
+        { fieldset: "carrying", group: "load", path: "system.weight" },
+        ...storage.map(path => ({ fieldset: "storage", group: "load", path })),
+      ];
     }
 
     /**

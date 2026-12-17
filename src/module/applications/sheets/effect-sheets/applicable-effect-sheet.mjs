@@ -1,13 +1,12 @@
-import { createElement, makeIconClass, mixClasses, omit } from "../../../utils/_module.mjs";
+import { createElement, mixClasses, omit } from "../../../utils/_module.mjs";
 import { BaseDocumentSheetMixin } from "../../api/_module.mjs";
-import { TeriockDragDrop } from "../../ux/_module.mjs";
 import {
+  DisplaySheetMixin,
   DocumentCreationSheetMixin,
   DragDropSheetMixin,
   FieldsSheetMixin,
   LockingSheetMixin,
   PreviewSheetMixin,
-  SystemSettingsButtonSheetMixin,
   WidgetsSheetMixin,
 } from "../mixins/_module.mjs";
 
@@ -23,7 +22,7 @@ const { ActiveEffectConfig } = foundry.applications.sheets;
  * Imbuement and consequence sheet.
  * @extends {ActiveEffectConfig}
  * @mixes BaseDocumentSheet
- * @mixes SystemSettingsButtonSheet
+ * @mixes DisplaySheet
  * @mixes DocumentCreationSheet
  * @mixes DragDropSheet
  * @mixes FieldsSheet
@@ -36,7 +35,7 @@ export default class ApplicableEffectSheet
   extends mixClasses(
     ActiveEffectConfig,
     BaseDocumentSheetMixin,
-    SystemSettingsButtonSheetMixin,
+    DisplaySheetMixin,
     DocumentCreationSheetMixin,
     DragDropSheetMixin,
     FieldsSheetMixin,
@@ -54,43 +53,19 @@ export default class ApplicableEffectSheet
 
   /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
   static PARTS = {
-    ...omit(super.PARTS, ["changes", "footer"]),
-    header: { template: "teriock/sheets/shared/top" },
-    description: { scrollable: [""], template: "teriock/sheets/effects/consequence/description-tab" },
-    children: {
-      scrollable: [""],
-      template: "teriock/sheets/effects/consequence/children-tab",
-      teriock: { previews: ["children"] },
-    },
-    widgets: {
-      scrollable: [""],
-      template: "teriock/sheets/effects/consequence/widgets-tab",
-      templates: ["templates/generic/tab-navigation.hbs"],
-    },
+    ...omit(super.PARTS, ["widgets"]),
+    duration: { ...ActiveEffectConfig.PARTS.duration, classes: ["scrollable", "teriock-sheet-tab"], scrollable: [""] },
+    widgets: super.PARTS.widgets,
   };
 
   /** @type {Record<string, Partial<ApplicationTabsConfiguration>>} */
   static TABS = {
     ...super.TABS,
     sheet: {
-      initial: super.TABS.sheet.initial,
-      labelPrefix: super.TABS.sheet.labelPrefix,
-      tabs: [
-        ...super.TABS.sheet.tabs.filter(t => t.id !== "changes").flatMap(t =>
-          t.id === "details"
-            ? [{ ...t, icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.details, "solid") }, {
-              icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.description, "solid"),
-              id: "description",
-            }]
-            : [t]
-        ),
-        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.document, "solid"), id: "children" },
-        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.widget, "solid"), id: "widgets" },
-      ],
+      ...super.TABS.sheet,
+      tabs: super.TABS.sheet.tabs.toSpliced(2, 0, ActiveEffectConfig.TABS.sheet.tabs.find(t => t.id === "duration")),
     },
   };
-
-  #editorForms;
 
   /** @inheritDoc */
   _onConfigurePlugins(event) {
@@ -100,62 +75,26 @@ export default class ApplicableEffectSheet
   }
 
   /** @inheritDoc */
-  async _onDragOver(event) {
-    await super._onDragOver(event);
-    if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
-    if (!this._widgetCollectionFor(TeriockDragDrop.payload?.type)) { return; }
-    this._revealDragTab("widgets", "sheet");
-  }
-
-  /** @inheritDoc */
-  async _prepareContext(context = {}) {
-    if (this.document.system._formPaths.length) {
-      this.#editorForms = await this.document.system._getEditorForms({ rootId: this.id });
+  async _prepareContext(options = {}) {
+    const context = await super._prepareContext(options);
+    if (
+      !this.document.actor
+      && new Set(this.document.system.metadata.childTypes).intersection(new Set(Item.implementation.TYPES)).size
+    ) {
+      context.childrenTips = [{ level: "warning", text: "TERIOCK.SHEETS.ApplicableEffect.TIPS.noItems" }];
     }
-    return super._prepareContext(context);
-  }
-
-  /** @inheritDoc */
-  async _preparePartContext(partId, context, options) {
-    context = await super._preparePartContext(partId, context, options);
-    if (partId === "description") { context.displayFields = await this._prepareTextFields(); }
     return context;
   }
 
   /** @inheritDoc */
   _replaceHTML(result, content, options) {
-    if (this.#editorForms) { result.details?.append(this.#editorForms); }
-    result.details?.querySelector("[name='description']")?.closest(".form-group")?.remove();
-    if (!Object.values(CONFIG.Item.dataModels).some(m => m.metadata.childTypes.includes(this.document.type))) {
-      result.details?.querySelector("[name='transfer']")?.closest(".form-group")?.remove();
-    }
     super._replaceHTML(result, content, options);
-    for (const [part, tips] of Object.entries(this.getTips())) {
-      if (result[part] && tips.length) {
-        const container = createElement("ul", { className: "notification-container" });
-        for (const tip of tips) {
-          const li = createElement("li", { className: `notification ${tip.level ?? "info"}` });
-          li.append(createElement("span", { innerText: _loc(tip.message) }));
-          container.append(li);
-        }
-        result[part].prepend(container);
-      }
-    }
-  }
-
-  /**
-   * Tips that will appear on certain tabs.
-   * @returns {object[]}
-   */
-  getTips() {
-    const out = { duration: [{ message: "TERIOCK.SHEETS.ApplicableEffect.TIPS.duration" }] };
-    if (
-      !this.document.actor
-      && new Set(this.document.system.metadata.childTypes).intersection(new Set(Item.implementation.TYPES)).size
-    ) {
-      out.children = [{ level: "warning", message: "TERIOCK.SHEETS.ApplicableEffect.TIPS.noItems" }];
-    }
-    return out;
+    if (!result.duration) { return; }
+    const container = createElement("ul", { className: "notification-container" });
+    const li = createElement("li", { className: "notification info" });
+    li.append(createElement("span", { innerText: _loc("TERIOCK.SHEETS.ApplicableEffect.TIPS.duration") }));
+    container.append(li);
+    result.duration.prepend(container);
   }
 }
 

@@ -34,6 +34,23 @@ export default class FamiliarSystem extends ContractItemSystem {
   }
 
   /** @inheritDoc */
+  get _displayInputs() {
+    return [...super._displayInputs, "system.actorUuid", "system.creatureType"];
+  }
+
+  /** @inheritDoc */
+  get _panelBars() {
+    return [{
+      icon: TERIOCK.DISPLAY.icons.manifest.document.familiar,
+      label: _loc("TYPES.Item.familiar"),
+      wrappers: [
+        this.actorUuid && fromUuidSync(this.actorUuid)?.name,
+        this.creatureType && getName(`creature:${this.creatureType}`),
+      ],
+    }, ...super._panelBars];
+  }
+
+  /** @inheritDoc */
   get embedParts() {
     const parts = super.embedParts;
     if (this.creatureType) { parts.subtitle = getName(`creature:${this.creatureType}`); }

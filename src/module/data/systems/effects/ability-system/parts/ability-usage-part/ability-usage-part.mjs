@@ -1,3 +1,4 @@
+import { choicesWithNone } from "../../../../../../helpers/localization.mjs";
 import { FormulaField, UnitField } from "../../../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../../../fields/tools/builders.mjs";
 import { RangeUnitModel, SlowExecutionTimeUnitModel } from "../../../../../models/unit-models/_module.mjs";
@@ -76,21 +77,39 @@ export default function AbilityUsagePart(Base) {
       });
     }
 
-    /**
-     * Execution wrappers.
-     * @returns {string[]}
-     */
-    get _executionWrappers() {
-      let time;
-      if (this.maneuver !== "slow") {
-        time = TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime.base]?.label;
-      } else { time = this.executionTime.slow.tag; }
+    /** @inheritDoc */
+    get _displayInputs() {
+      const source = this._source;
+      const time = ["system.maneuver"];
+      if (source.maneuver === "slow") { time.push("system.executionTime.slow"); }
+      else if (source.maneuver !== "passive") {
+        time.push({
+          choices: TERIOCK.CONFIG.ability.maneuver[source.maneuver].executionTimes,
+          path: "system.executionTime.base",
+        });
+      }
+      time.push("system.duration");
+      const interaction = ["system.interaction"];
+      if (source.interaction === "feat") { interaction.push("system.featSaveAttribute"); }
+      const delivery = ["system.delivery"];
+      delivery.push("system.range");
+      const expansion = [{ choices: choicesWithNone(TERIOCK.CONFIG.ability.expansion), path: "system.expansion.type" }];
+      const expansionEntry = TERIOCK.CONFIG.ability.expansion[source.expansion.type];
+      if (expansionEntry?.needsSaveAttribute) { expansion.push("system.expansion.featSaveAttribute"); }
+      if (expansionEntry) { expansion.push("system.expansion.range", "system.expansion.cap"); }
+      const fieldsets = [
+        ["time", time],
+        ["interaction", interaction],
+        ["delivery", delivery],
+        ["targeting", ["system.targets"]],
+        ["expansion", expansion],
+        ["granting", ["system.consumeSource", "system.grantOnly", "system.grantUse"]],
+      ];
       return [
-        time || "",
-        this.piercing.label,
-        TERIOCK.CONFIG.ability.delivery[this.delivery]?.label || "",
-        this.interaction === "feat" ? TERIOCK.CONFIG.attribute[this.featSaveAttribute]?.label : "",
-        TERIOCK.CONFIG.ability.interaction[this.interaction]?.label || "",
+        ...super._displayInputs,
+        ...fieldsets.flatMap(([fieldset, inputs]) =>
+          inputs.map(f => ({ fieldset, group: "execution", ...(typeof f === "string" ? { path: f } : f) }))
+        ),
       ];
     }
 
@@ -111,18 +130,6 @@ export default function AbilityUsagePart(Base) {
             : "",
         ]
         : [];
-    }
-
-    /**
-     * Targeting wrappers.
-     * @returns {string[]}
-     */
-    get _targetingWrappers() {
-      return [
-        this.isRanged || this.range.unitType !== "zero" ? this.range.tag : "",
-        ...Array.from(this.targets, target => TERIOCK.CONFIG.ability.targets[target]?.label),
-        this.duration.tag || "",
-      ];
     }
 
     /**
@@ -188,6 +195,26 @@ export default function AbilityUsagePart(Base) {
      */
     get needsArmament() {
       return Boolean(TERIOCK.CONFIG.ability.delivery[this.delivery]?.needsArmament);
+    }
+
+    /** @inheritDoc */
+    async _preUpdate(changes, options, user) {
+      const yes = await super._preUpdate(changes, options, user);
+      if (yes === false) { return false; }
+
+      if (foundry.utils.getProperty(changes, "system.expansion.type") === "") {
+        foundry.utils.setProperty(changes, "system.expansion.type", null);
+      }
+      const maneuver = foundry.utils.getProperty(changes, "system.maneuver");
+      const executionTimes = TERIOCK.CONFIG.ability.maneuver[maneuver]?.executionTimes;
+      const base = foundry.utils.getProperty(changes, "system.executionTime.base") ?? this._source.executionTime.base;
+      if (maneuver !== "slow" && executionTimes && !executionTimes[base]) {
+        foundry.utils.setProperty(
+          changes,
+          "system.executionTime.base",
+          { active: "a1", passive: "passive", reactive: "r1" }[maneuver],
+        );
+      }
     }
 
     /** @inheritDoc */

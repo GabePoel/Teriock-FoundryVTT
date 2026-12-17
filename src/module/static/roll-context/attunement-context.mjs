@@ -14,6 +14,6 @@ export default attunementContext;
 preLocalizeObject("ROLL_CONTEXT.attunement");
 Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.attunement.kind).forEach(([k, v]) => {
-    attunementContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Attunement.kind", { name: v.label });
+    attunementContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
   });
 });

@@ -46,15 +46,9 @@ export default class AttunementSystem extends CleanedEffectSystem {
 
   /** @inheritDoc */
   get _displayInputs() {
-    return ["system.target", ...super._displayInputs];
-  }
-
-  /** @inheritDoc */
-  get _displayTags() {
-    const tags = super._displayTags;
-    const usage = this.usage;
-    if (usage) { tags.push(usage); }
-    return tags;
+    const inputs = [...super._displayInputs, "system.target", "system.inheritTier"];
+    if (!this._source.inheritTier) { inputs.push("system.tier"); }
+    return inputs;
   }
 
   /** @inheritDoc */

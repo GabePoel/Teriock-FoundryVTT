@@ -44,8 +44,8 @@ export default function SpeciesPanelPart(Base) {
             ]
             : [],
         },
-        this._taxonomyBar,
-        this._metaphysicsBar,
+        ...this._taxonomyBars,
+        ...this._metaphysicsBars,
       ]);
       return { ...(await super.getPanelParts()), bars };
     }

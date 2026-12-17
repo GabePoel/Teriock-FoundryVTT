@@ -32,6 +32,11 @@ export default function ArmorSuppressionSystemMixin(Base) {
      */
     #weakened = [];
 
+    /** @inheritDoc */
+    get _displayInputs() {
+      return [...super._displayInputs, { fieldset: "restrictions", group: "stats", path: "system.maxAv" }];
+    }
+
     /**
      * Maximum armor value panel bar.
      * @returns {Teriock.Panels.PanelBar}

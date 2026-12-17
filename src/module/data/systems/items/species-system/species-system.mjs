@@ -124,8 +124,17 @@ export default class SpeciesSystem
   }
 
   /** @inheritDoc */
-  get _displayToggles() {
-    return ["system.lifespan.enabled", "system.size.enabled", ...super._displayToggles];
+  get _displayInputs() {
+    const lifespan = ["enabled"];
+    if (this._source.lifespan.enabled) { lifespan.push("adulthood", "max"); }
+    const size = ["enabled"];
+    if (this._source.size.enabled) { size.push("value", "min", "max"); }
+    return [
+      ...super._displayInputs,
+      { group: "stats", path: "system.br" },
+      ...lifespan.map(k => ({ fieldset: "lifespan", group: "biology", path: `system.lifespan.${k}` })),
+      ...size.map(k => ({ fieldset: "size", group: "biology", path: `system.size.${k}` })),
+    ];
   }
 
   /** @inheritDoc */

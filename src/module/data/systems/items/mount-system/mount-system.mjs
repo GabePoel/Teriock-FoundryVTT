@@ -50,8 +50,8 @@ export default class MountSystem
   }
 
   /** @inheritDoc */
-  get _displayTags() {
-    return [...super._displayTags, ...this._attunableTags];
+  get _displayInputs() {
+    return ["system.mountType", ...super._displayInputs];
   }
 
   /** @inheritDoc */
@@ -75,16 +75,17 @@ export default class MountSystem
     return [
       this._statBar,
       {
-        icon: TERIOCK.DISPLAY.icons.manifest.armament.load,
-        label: _loc("TERIOCK.SYSTEMS.Mount.PANELS.load"),
-        wrappers: [
-          ...this._attunableWrappers,
-          ...this._priceWrappers,
-          this.mountType && getName(`mount:${this.mountType}`),
-        ],
+        icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
+        label: _loc("TERIOCK.SYSTEMS.Mount.FIELDS.mountType.label"),
+        wrappers: [this.mountType && getName(`mount:${this.mountType}`)],
       },
-      this._taxonomyBar,
-      this._metaphysicsBar,
+      {
+        icon: TERIOCK.DISPLAY.icons.manifest.stat.gp,
+        label: _loc("TERIOCK.SYSTEMS.Attunable.PANELS.value"),
+        wrappers: [...this._attunableWrappers, ...this._priceWrappers],
+      },
+      ...this._taxonomyBars,
+      ...this._metaphysicsBars,
     ];
   }
 

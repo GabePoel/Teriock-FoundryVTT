@@ -41,59 +41,24 @@
               "label": "Adept"
             }
           },
-          "basic": {
-            "label": "Basic"
-          },
           "consumeSource": {
+            "hint": "Whether to consume the document that provides this when this is used.",
             "label": "Consuming"
           },
           "costs": {
-            "break": {
-              "label": "Break Cost"
-            },
             "components": {
               "label": "Components"
             },
-            "default": "<p>Enter cost here.<p>",
-            "gp": {
-              "value": {
-                "variable": {
-                  "label": "Gold Cost"
-                }
-              }
-            },
-            "hp": {
-              "value": {
-                "variable": {
-                  "label": "Hit Cost"
-                }
-              }
-            },
             "label": "Costs",
-            "materialCost": {
-              "label": "Material Cost"
-            },
-            "mp": {
-              "value": {
-                "variable": {
-                  "label": "Mana Cost"
-                }
-              }
-            },
             "primary": {
               "label": "Costs"
             }
           },
           "delivery": {
-            "full": "{piercing} {delivery}",
             "label": "Delivery"
           },
           "duration": {
             "label": "Duration"
-          },
-          "elderSorcery": {
-            "elementJoin": "and",
-            "label": "Elder Sorcery"
           },
           "executionTime": {
             "base": {
@@ -130,49 +95,24 @@
             }
           },
           "grantOnly": {
+            "hint": "Whether this only applies to the document that grants it.",
             "label": "Granter Only"
           },
           "grantUse": {
+            "hint": "Whether to use this when the document that grants it is used.",
             "label": "Granter Use"
-          },
-          "guildmaster": {
-            "label": "Guildmaster"
-          },
-          "heightenable": {
-            "label": "Heightenable"
           },
           "interaction": {
             "label": "Interaction"
           },
-          "invoked": {
-            "label": "Invoked"
-          },
-          "lore": {
-            "label": "Lore"
-          },
           "maneuver": {
             "label": "Maneuver"
           },
+          "provisions": {
+            "label": "Provisions"
+          },
           "range": {
             "label": "Range"
-          },
-          "ritual": {
-            "label": "Ritual"
-          },
-          "rotator": {
-            "label": "Rotator"
-          },
-          "skill": {
-            "label": "Skill"
-          },
-          "spell": {
-            "label": "Spell"
-          },
-          "standard": {
-            "label": "Standard"
-          },
-          "sustained": {
-            "label": "Sustained"
           },
           "sustaining": {
             "label": "Sustaining"
@@ -213,7 +153,6 @@
             "noParent": "<p>This ability consumes its source when used.</p>",
             "text": "<p>This ability consumes @UUID[{uuid}] when used.</p>"
           },
-          "execution": "Execution",
           "expansionCap": "{value} expansion cap",
           "grantOnly": {
             "label": "Granter Only",
@@ -225,10 +164,23 @@
           },
           "info": "Basic Information",
           "lightedWithRespectTo": "Lighted With Respect To",
-          "metaphysics": "Metaphysics Information",
           "statusWithRespectTo": "{status} With Respect To",
-          "targeting": "Targeting",
+          "tweak": "{label} {value}",
           "variable": "Variable {cost}"
+        },
+        "PROVISIONS": {
+          "basic": "Basic",
+          "elderSorcery": "Elder Sorcery",
+          "guildmaster": "Guildmaster",
+          "heightenable": "Heightenable",
+          "invoked": "Invoked",
+          "lore": "Lore",
+          "ritual": "Ritual",
+          "rotator": "Rotator",
+          "skill": "Skill",
+          "spell": "Spell",
+          "standard": "Standard",
+          "sustained": "Sustained"
         },
         "QUERY": {
           "sustainedExpirationFail": "Could not expire sustained consequence."
@@ -287,6 +239,9 @@
           "classifications": {
             "label": "Classifications"
           },
+          "commands": {
+            "label": "Commands"
+          },
           "damage": {
             "abbreviation": "DMG",
             "all": "All Damage",
@@ -296,6 +251,9 @@
             "label": "Damage",
             "twoHanded": {
               "label": "Two-Handed Damage"
+            },
+            "types": {
+              "label": "Damage Types"
             }
           },
           "range": {
@@ -331,7 +289,6 @@
           }
         },
         "PANELS": {
-          "attack": "Attack",
           "attackPenalty": "{value} AP",
           "av": "{value} AV",
           "bv": "{value} BV",
@@ -341,6 +298,7 @@
           "hitBonus": "+{value} hit bonus",
           "load": "Load",
           "melee": "Melee",
+          "offense": "Offense",
           "ranged": "Ranged",
           "unknown": "Unknown {type}"
         }
@@ -381,7 +339,8 @@
           "deattune": "Deattune"
         },
         "PANELS": {
-          "tier": "Tier {value}"
+          "tier": "Tier {value}",
+          "value": "Value"
         },
         "USAGE": {
           "Attune": {
@@ -401,8 +360,7 @@
             "label": "Inherit Tier"
           },
           "kind": {
-            "hint": "What type of entity this attunement corresponds to.",
-            "label": "Attunement Origin"
+            "hint": "What type of entity this attunement corresponds to."
           },
           "target": {
             "hint": "The entity that this attunement corresponds to.",
@@ -713,10 +671,12 @@
       "BaseEffect": {
         "FIELDS": {
           "badge": {
+            "hint": "A short descriptive number or symbol that appears next to the name.",
             "label": "Badge",
-            "placeholder": "No Badge"
+            "placeholder": "None"
           },
           "kind": {
+            "hint": "A high-level categorization for this that determines its color.",
             "label": "Kind"
           }
         },
@@ -1035,9 +995,6 @@
               "label": "Read"
             }
           },
-          "kind": {
-            "label": "Power Level"
-          },
           "minStr": {
             "label": "Minimum STR"
           },
@@ -1167,6 +1124,12 @@
       },
       "Executed": {
         "FIELDS": {
+          "critical": {
+            "label": "Critical"
+          },
+          "heightened": {
+            "label": "Heightened"
+          },
           "sustained": {
             "label": "Sustained"
           }
@@ -1175,6 +1138,9 @@
           "suppression": {
             "unsustained": "The effect that sustains this is inactive."
           }
+        },
+        "PANELS": {
+          "execution": "Execution"
         }
       },
       "Familiar": {
@@ -1323,17 +1289,10 @@
           "suppression": {
             "unmounted": "This is unmounted."
           }
-        },
-        "PANELS": {
-          "load": "Load"
         }
       },
       "Power": {
-        "FIELDS": {
-          "kind": {
-            "label": "Power Type"
-          }
-        },
+        "FIELDS": {},
         "PANELS": {
           "maxAv": "{value} Max AV",
           "noArmor": "No Armor"
@@ -1345,12 +1304,17 @@
             "label": "Damage Type",
             "placeholder": "No Damage Type"
           },
+          "extraDamage": {
+            "label": "Extra Damage"
+          },
           "material": {
             "label": "Material"
           }
         },
         "PANELS": {
+          "damage": "Damage",
           "damaging": "Damaging",
+          "extraDamage": "+{value} DMG",
           "nonDamaging": "Non-damaging"
         }
       },
@@ -1368,9 +1332,6 @@
           "description": {
             "initial": "<p>Every adventurer is a journeyman before they join their first @Pack[teriock.classes]&#123;class&#125.</p>",
             "label": "Description"
-          },
-          "kind": {
-            "label": "Origin"
           },
           "number": {
             "hint": "Which rank this is within its class.",

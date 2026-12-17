@@ -13,7 +13,6 @@ export default {
 
       other: "TERIOCK.COSTS.Components.other",
     },
-    types: { description: "TERIOCK.COSTS.Types.description", tag: "TERIOCK.COSTS.Types.tag" },
   },
   tweaks: {
     adept: { icon: icons.manifest.form.special, label: "TERIOCK.COSTS.Tweaks.adept", multiplier: -1, primary: "mp" },
@@ -23,5 +22,4 @@ export default {
 };
 
 preLocalizeObject("CONFIG.cost.components.keys");
-preLocalizeObject("CONFIG.cost.components.types");
 preLocalizeObject("CONFIG.cost.tweaks", { key: "label", sort: true });

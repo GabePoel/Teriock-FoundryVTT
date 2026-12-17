@@ -31,7 +31,6 @@ const { fields } = foundry.data;
  * @mixes AbilityInfoPart
  * @mixes AbilityUsagePart
  * @mixes AbilityUpgradesPart
- * @mixes AbilityOverviewPart
  * @mixes AbilityPanelPart
  * @mixes AbilityRankPart
  * @mixes AbilityElderSorceryPart
@@ -54,7 +53,6 @@ export default class AbilitySystem
     parts.AbilityInfoPart,
     parts.AbilityUsagePart,
     parts.AbilityUpgradesPart,
-    parts.AbilityOverviewPart,
     parts.AbilityPanelPart,
     parts.AbilityRankPart,
     parts.AbilityElderSorceryPart,
@@ -88,54 +86,8 @@ export default class AbilitySystem
   }
 
   /** @inheritDoc */
-  get _displayAddOptions() {
-    const options = super._displayAddOptions;
-    if (!this.expansion.type) {
-      options.push({
-        id: "expansion",
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label",
-        subgroup: "activation",
-        update: { "system.expansion": "detonate" },
-      });
-    } else if (!this.expansion.cap) {
-      options.push({
-        id: "expansionCap",
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.expansion.cap.label",
-        subgroup: "activation",
-        update: { "system.expansion.cap": "1" },
-      });
-    }
-    return options;
-  }
-
-  /** @inheritDoc */
-  get _displayTags() {
-    return [...super._displayTags, ...this._infoTags, ...this._costTagsComponents];
-  }
-
-  /** @inheritDoc */
-  get _displayToggles() {
-    return [
-      ...[
-        "system.basic",
-        "system.guildmaster",
-        "system.heightenable",
-        "system.invoked",
-        "system.ritual",
-        "system.rotator",
-        "system.skill",
-        "system.spell",
-        "system.standard",
-        "system.sustained",
-        "system.warded",
-      ].map(path => ({ group: "provisions", path })),
-      "system.consumeSource",
-      "system.consumption.enabled",
-      "system.elderSorcery",
-      "system.grantOnly",
-      "system.grantUse",
-      ...super._displayToggles,
-    ];
+  get _displayInputs() {
+    return [{ fieldset: "provisions", path: "system.provisions" }, ...super._displayInputs];
   }
 
   /** @inheritDoc */
@@ -146,7 +98,7 @@ export default class AbilitySystem
         action: "toggleDisableLocked",
         icon: TERIOCK.DISPLAY.icons.manifest.ui.locked,
         tooltip: _loc("SIDEBAR.PLACEABLES.ACTIONS.Locked"),
-        visible: this.basic,
+        visible: this.provisions.has("basic"),
         onClick: () => {
           ui.notifications.error("TERIOCK.SYSTEMS.Ability.EMBED.basic", { localize: true });
         },
@@ -185,7 +137,9 @@ export default class AbilitySystem
 
   /** @inheritDoc */
   get executionLabel() {
-    if (this.spell) { return _loc("TERIOCK.SYSTEMS.Ability.USAGE.cast", { value: this.parent.name }); }
+    if (this.provisions.has("spell")) { return _loc("TERIOCK.SYSTEMS.Ability.USAGE.cast", {
+        value: this.parent.name,
+      }); }
     return super.executionLabel;
   }
 
@@ -287,7 +241,11 @@ export default class AbilitySystem
       children: this.parent.subs.map(s => s.toObject()),
       description,
       name: _loc(toggle.name, { name: this.parent.name }),
-      system: { heightened: execution.heightened, ignoredSuppressions: ["deattuned"], sustained: this.sustained },
+      system: {
+        heightened: execution.heightened,
+        ignoredSuppressions: ["deattuned"],
+        sustained: this.provisions.has("sustained"),
+      },
     });
   }
 

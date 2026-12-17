@@ -101,7 +101,7 @@ export default class CostPayer extends ResolvableDialog {
     this.state.sources = {};
     this.#costs = new Set(
       Object.entries(this.#ability.system.costs.primary).filter(([k, v]) =>
-        FormulaField.exists(v.formula) || this.#ability.system.hasSection(`cost${k.capitalize()}`)
+        FormulaField.exists(v) || this.#ability.system.hasSection(`cost${k.capitalize()}`)
       ).map(([k, _v]) => k),
     );
     if (this.#execution.canHeighten) { this.#costs.add("mp"); }
@@ -109,8 +109,8 @@ export default class CostPayer extends ResolvableDialog {
     const actor = this.#execution.actor;
     const consumptions = actor?.system.automations.getTypeSync("consumption", { active: true }) ?? [];
     for (const k of this.#costs) {
-      if (FormulaField.exists(this.#ability.system.costs.primary[k].formula)) {
-        this.state.costOptions.primary[k] = this.#ability.system.costs.primary[k].formula;
+      if (FormulaField.exists(this.#ability.system.costs.primary[k])) {
+        this.state.costOptions.primary[k] = this.#ability.system.costs.primary[k];
       }
       this.#sources[k] = actor?.previewed.filter(d =>
         consumptions.some(a => a.getNearestDocument() === d && a.canPay(this.#ability, k))
@@ -185,7 +185,7 @@ export default class CostPayer extends ResolvableDialog {
   #requiresInteraction() {
     if (this.#execution.canHeighten) { return true; }
     return Object.entries(this.#ability.system.costs.primary).some(([k, v]) =>
-      this.#ability.system.hasSection(`cost${k.capitalize()}`) && !FormulaField.exists(v.formula)
+      this.#ability.system.hasSection(`cost${k.capitalize()}`) && !FormulaField.exists(v)
       && !this.#execution.options[`no${k.capitalize()}`]
     );
   }

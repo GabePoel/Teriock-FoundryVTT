@@ -38,7 +38,7 @@ const sectionConfig = {
     group: "general",
     label: "TERIOCK.SECTIONS.elderSorcery",
     path: "system.elderSorceryIncant",
-    types: { ability: s => s.elderSorcery, ...executed },
+    types: { ability: s => s.provisions.has("elderSorcery"), ...executed },
   },
   ...Object.fromEntries(
     Object.entries(statConfig).map((
@@ -59,7 +59,7 @@ const sectionConfig = {
       label: "TERIOCK.COSTS.Long.component",
       labelData: { key: v },
       path: `system.costs.components.${k}.description`,
-      types: { ability: s => s.costs.components[k].type === "description", ...executed },
+      types: { ability: s => s.costs.components.has(k), ...executed },
     }]),
   ),
   trigger: {

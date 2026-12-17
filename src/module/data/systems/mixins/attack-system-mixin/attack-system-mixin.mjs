@@ -27,6 +27,23 @@ export default function AttackSystemMixin(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      return [...super._displayInputs, ...this._displayInputsAttack];
+    }
+
+    /**
+     * Attack display inputs.
+     * @returns {Teriock.Display.DisplayField[]}
+     */
+    get _displayInputsAttack() {
+      return ["system.hitBonus", "system.attackPenalty", "system.piercing.raw", "system.warded"].map(path => ({
+        fieldset: "attack",
+        group: "combat",
+        path,
+      }));
+    }
+
+    /** @inheritDoc */
     getLocalRollData() {
       return Object.assign(super.getLocalRollData(), {
         ap: this.attackPenalty || 0,

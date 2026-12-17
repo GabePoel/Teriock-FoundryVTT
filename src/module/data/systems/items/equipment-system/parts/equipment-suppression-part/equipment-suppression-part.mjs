@@ -33,6 +33,11 @@ export default function EquipmentSuppressionPart(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      return [...super._displayInputs, { fieldset: "equipment", path: "system.stashed" }];
+    }
+
+    /** @inheritDoc */
     get _embedIcons() {
       return [super._embedIcons.find(i => i.action?.toLowerCase().includes("attuned")), {
         action: "toggleDampenedDoc",

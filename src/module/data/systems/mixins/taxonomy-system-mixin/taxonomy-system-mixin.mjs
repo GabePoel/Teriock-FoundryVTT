@@ -29,26 +29,25 @@ export default function TaxonomySystemMixin(Base) {
       return [
         ...super._displayInputs,
         ...["system.traits", ...(this.traits.has("undead") ? ["system.undeadLevel"] : []), "system.families"].map(
-          path => ({ group: "taxonomy", path })
+          path => ({ fieldset: "taxonomy", group: "tags", path })
         ),
       ];
     }
 
-    /** @inheritDoc */
-    get _displayTags() {
-      return [...super._displayTags, ...this._taxonomyTags];
-    }
-
     /**
-     * Taxonomy panel bar.
-     * @returns {Teriock.Panels.PanelBar}
+     * Taxonomy panel bars, one for traits and one for families.
+     * @returns {Teriock.Panels.PanelBar[]}
      */
-    get _taxonomyBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.species.traits,
-        label: _loc("TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label"),
-        wrappers: Panel.simplifyTags(this._taxonomyTags),
-      };
+    get _taxonomyBars() {
+      const tags = Object.groupBy(
+        this._taxonomyTags,
+        t => t.tooltip.endsWith("families.label") ? "families" : "traits",
+      );
+      return ["traits", "families"].map(k => ({
+        icon: TERIOCK.DISPLAY.icons.manifest.species[k],
+        label: _loc(`TERIOCK.SYSTEMS.Taxonomy.FIELDS.${k}.label`),
+        wrappers: Panel.simplifyTags(tags[k] ?? []),
+      }));
     }
 
     /**

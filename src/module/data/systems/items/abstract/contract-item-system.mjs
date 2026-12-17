@@ -17,11 +17,6 @@ export default class ContractItemSystem
   }
 
   /** @inheritDoc */
-  get _displayTags() {
-    return [...super._displayTags, ...this._attunableTags];
-  }
-
-  /** @inheritDoc */
   get _panelBars() {
     const bars = super._panelBars;
     if (this._shouldShowTierWrapper) { bars.push(this._attunableBar); }

@@ -24,7 +24,7 @@ export default function PlayableActorSheetSorceryPart(Base) {
         optional: true,
       }, {
         docs: this.document.previewed.getTypeSync("ability").filter(a =>
-          a.system.spell && a.system.elderSorcery && !rotators.includes(a)
+          a.system.provisions.has("spell") && a.system.provisions.has("elderSorcery") && !rotators.includes(a)
         ),
         empty: _loc("TERIOCK.SHEETS.Actor.Sorcery.spells").toLocaleLowerCase(game.i18n.lang),
         optional: true,

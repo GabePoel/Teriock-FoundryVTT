@@ -25,7 +25,7 @@ export default class ResourceSystem
 
   /** @inheritDoc */
   get _panelBars() {
-    return [this._metaphysicsBar, this._consumableBar];
+    return [...this._metaphysicsBars, this._consumableBar];
   }
 
   /** @inheritDoc */

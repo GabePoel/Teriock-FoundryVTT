@@ -1,16 +1,10 @@
 import { mixClasses } from "../../../utils/_module.mjs";
 import { TeriockDocumentSheet } from "../../api/_module.mjs";
-import {
-  CommonSheetMixin,
-  DisplaySheetMixin,
-  StatDiceSheetMixin,
-  WidgetsSheetMixin,
-  WidgetsTabsSheetMixin,
-} from "../mixins/_module.mjs";
+import { CommonSheetMixin, DisplaySheetMixin, StatDiceSheetMixin, WidgetsSheetMixin } from "../mixins/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
- * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
+ * @import * as hookEvents from "@client/hooks.mjs";
  */
 
 /**
@@ -19,18 +13,10 @@ import {
  * @mixes DisplaySheet
  * @mixes CommonSheet
  * @mixes WidgetsSheet
- * @mixes WidgetsTabsSheet
  * @mixes StatDiceSheet
  */
 export default class ChildSheet
-  extends mixClasses(
-    TeriockDocumentSheet,
-    DisplaySheetMixin,
-    CommonSheetMixin,
-    WidgetsSheetMixin,
-    WidgetsTabsSheetMixin,
-    StatDiceSheetMixin,
-  )
+  extends mixClasses(TeriockDocumentSheet, DisplaySheetMixin, CommonSheetMixin, WidgetsSheetMixin, StatDiceSheetMixin)
 {
   /**
    * Open this document's elder if it exists.
@@ -40,12 +26,26 @@ export default class ChildSheet
     await this.document.master?.sheet.render(true);
   }
 
-  /** @type {string[]} */
-  static BARS = ["teriock/sheets/shared/bars/status-bar"];
-
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
   static DEFAULT_OPTIONS = { actions: { openSource: this.#onOpenSource } };
 
-  /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
-  static PARTS = { ...this.DISPLAY_PARTS };
+  /** @inheritDoc */
+  _initializeApplicationOptions(options) {
+    const applicationOptions = super._initializeApplicationOptions(options);
+    applicationOptions.classes.push(`${applicationOptions.document.type}-sheet`);
+    return applicationOptions;
+  }
 }
+
+/**
+ * Re-render sheets to show updated imbuement durations.
+ * @see {@link hookEvents.updateWorldTime}
+ */
+async function refreshImbuementDurations() {
+  await teriock.utils.renderApplications(
+    ChildSheet,
+    { parts: ["overview"] },
+    (a) => a.document.previewedTypes?.imbuement?.some(i => i.isTemporary),
+  );
+}
+Hooks.on("updateWorldTime", refreshImbuementDurations);

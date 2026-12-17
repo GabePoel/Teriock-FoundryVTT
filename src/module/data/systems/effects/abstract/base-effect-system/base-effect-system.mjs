@@ -31,8 +31,9 @@ export default class BaseEffectSystem
   });
 
   /** @inheritDoc */
-  get _displayToggles() {
-    return [...super._displayToggles, {
+  get _displayInputs() {
+    return [...super._displayInputs, {
+      fieldset: "status",
       label: _loc("TERIOCK.SYSTEMS.BaseItem.FIELDS.disabled.label"),
       path: "disabled",
     }];

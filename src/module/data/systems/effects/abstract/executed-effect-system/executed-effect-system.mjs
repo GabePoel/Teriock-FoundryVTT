@@ -21,8 +21,15 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _formPaths() {
-    return ["sustained", ...super._formPaths];
+  get _displayInputs() {
+    return [
+      ...super._displayInputs,
+      ...["critical", "heightened", "sustained"].map(k => ({
+        fieldset: "execution",
+        group: "effect",
+        path: `system.${k}`,
+      })),
+    ];
   }
 
   /** @inheritDoc */
@@ -40,17 +47,19 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _statusBar() {
-    const bar = super._statusBar;
-    bar.wrappers.push(
-      this.critical ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical") : "",
-      this.heightened
-        ? this.heightened === 1
-          ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")
-          : _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })
-        : "",
-    );
-    return bar;
+  get _panelBars() {
+    return [...super._panelBars, {
+      icon: TERIOCK.DISPLAY.icons.manifest.ability.execution,
+      label: _loc("TERIOCK.SYSTEMS.Executed.PANELS.execution"),
+      wrappers: [
+        this.critical ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical") : "",
+        this.heightened
+          ? this.heightened === 1
+            ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")
+            : _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })
+          : "",
+      ],
+    }];
   }
 
   /**

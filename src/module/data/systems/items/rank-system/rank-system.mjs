@@ -169,6 +169,25 @@ export default class RankSystem
   }
 
   /** @inheritDoc */
+  get _displayInputs() {
+    const kind = this.parent.sup?.type === "species"
+      ? {
+        disabled: true,
+        hint: _loc("TERIOCK.SYSTEMS.Rank.DIALOG.speciesInnate"),
+        path: "system.kind",
+        value: this.kind,
+      }
+      : "system.kind";
+    const classes = Object.entries(TERIOCK.CONFIG.class.classes).filter(([, c]) =>
+      c.archetype === this._source.archetype
+    );
+    return [...super._displayInputs.map(f => f === "system.kind" ? kind : f), "system.archetype", {
+      choices: Object.fromEntries(classes),
+      path: "system.class",
+    }, "system.number"];
+  }
+
+  /** @inheritDoc */
   get _maxAvBar() {
     return { ...super._maxAvBar, label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.details") };
   }
@@ -240,6 +259,23 @@ export default class RankSystem
     if (this.parent.checkEditor(userId) && this.actor && archetypeChanged) {
       this.#stageArchetypeCreation();
       this.#stageArchetypeDeletion();
+    }
+  }
+
+  /** @inheritDoc */
+  async _preUpdate(changes, options, user) {
+    const yes = await super._preUpdate(changes, options, user);
+    if (yes === false) { return false; }
+
+    const archetype = foundry.utils.getProperty(changes, "system.archetype");
+    const classes = TERIOCK.CONFIG.class.classes;
+    const cls = foundry.utils.getProperty(changes, "system.class") ?? this._source.class;
+    if (archetype && classes[cls]?.archetype !== archetype) {
+      foundry.utils.setProperty(
+        changes,
+        "system.class",
+        Object.keys(classes).find(k => classes[k].archetype === archetype),
+      );
     }
   }
 

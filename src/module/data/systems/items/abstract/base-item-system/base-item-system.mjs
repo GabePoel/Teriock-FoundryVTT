@@ -62,8 +62,11 @@ export default class BaseItemSystem
   }
 
   /** @inheritDoc */
-  get _displayToggles() {
-    return [...super._displayToggles, "system.disabled", "system.rotators"];
+  get _displayInputs() {
+    return [...super._displayInputs, { fieldset: "suppression", path: "system.rotators" }, {
+      fieldset: "status",
+      path: "system.disabled",
+    }];
   }
 
   /** @inheritDoc */

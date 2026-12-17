@@ -32,21 +32,13 @@ export default function AdjustableSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get _displayAddOptions() {
-      const options = super._displayAddOptions;
-      if (!this.badge) {
-        options.push({
-          id: "badge",
-          label: "TERIOCK.SYSTEMS.BaseEffect.FIELDS.badge.label",
-          update: { "system.badge": "x" },
-        });
-      }
-      return options;
+    get _displayFields() {
+      return [...super._displayFields, { path: "system.improvement" }, { path: "system.limitation" }];
     }
 
     /** @inheritDoc */
-    get _displayFields() {
-      return [...super._displayFields, { path: "system.improvement" }, { path: "system.limitation" }];
+    get _displayInputs() {
+      return ["system.badge", ...super._displayInputs];
     }
 
     /** @inheritDoc */

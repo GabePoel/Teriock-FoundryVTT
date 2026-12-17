@@ -47,12 +47,34 @@ export default function ConsumableSystemMixin(Base) {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.ui.quantity,
         label: _loc("TERIOCK.SYSTEMS.Consumable.FIELDS.quantity.value.label"),
-        wrappers: [
-          _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remaining", { value: this.quantity.value }),
-          _loc("TERIOCK.SYSTEMS.Consumable.PANELS.max", { value: asInf(this.quantity.max) }),
-          _loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.consumption.amount }),
-        ],
+        wrappers: this.consumption.enabled
+          ? [
+            _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remaining", { value: this.quantity.value }),
+            _loc("TERIOCK.SYSTEMS.Consumable.PANELS.max", { value: asInf(this.quantity.max) }),
+            _loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.consumption.amount }),
+          ]
+          : [],
       };
+    }
+
+    /** @inheritDoc */
+    get _displayInputs() {
+      return [...super._displayInputs, ...this._displayInputsConsumable];
+    }
+
+    /**
+     * Consumable display inputs.
+     * @returns {Teriock.Display.DisplayField[]}
+     */
+    get _displayInputsConsumable() {
+      const inputs = [{ path: "system.consumption.enabled" }];
+      if (this._source.consumption.enabled) {
+        inputs.push({ path: "system.quantity.value" }, {
+          path: "system.quantity.maxFormula",
+          placeholder: _loc("TERIOCK.SYSTEMS.Consumable.PANELS.noMax"),
+        }, { path: "system.consumption.amount" });
+      }
+      return inputs.map(f => ({ fieldset: "quantity", group: "consumption", ...f }));
     }
 
     /** @inheritDoc */

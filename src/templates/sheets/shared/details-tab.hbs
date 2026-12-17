@@ -1,0 +1,48 @@
+<section
+  class="
+    details
+    tab
+    teriock
+    teriock-sheet-tab
+    {{#if tab.active}}
+      active
+    {{/if}}
+  "
+  data-group="{{ tab.group }}"
+  data-tab="{{ tab.id }}"
+>
+  <div class="teriock-sub-tabs">
+    {{#if detailsSections.[1]}}
+      {{> "templates/generic/tab-navigation.hbs"
+        tabs=detailsSections
+      }}
+    {{/if}}
+    {{#each detailsSections as |section|}}
+      <section
+        class="
+          scrollable
+          standard-form
+          tab
+          teriock-form-container
+          {{#if section.active}}
+            active
+          {{/if}}
+        "
+        data-group="{{ section.group }}"
+        data-tab="{{ section.id }}"
+      >
+        {{> "teriock/shared/field-list"
+          section.fields
+        }}
+        {{#each section.fieldsets as |fieldset|}}
+          <fieldset class="teriock-full-width teriock-form-container">
+            <legend>{{ fieldset.label }}</legend>
+            {{> "teriock/shared/field-list"
+              fieldset.fields
+            }}
+          </fieldset>
+        {{/each}}
+      </section>
+    {{/each}}
+  </div>
+</section>

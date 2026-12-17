@@ -62,8 +62,17 @@ export default class HarmSystem
   }
 
   /** @inheritDoc */
+  get _displayInputs() {
+    return [...super._displayInputs, { fieldset: "time", group: "execution", path: "system.duration" }];
+  }
+
+  /** @inheritDoc */
   get _panelBars() {
-    return [this._metaphysicsBar];
+    return [{
+      icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
+      label: _loc("TERIOCK.SYSTEMS.Harm.FIELDS.duration.label"),
+      wrappers: [this.duration.tag],
+    }, ...this._metaphysicsBars];
   }
 
   /** @inheritDoc */

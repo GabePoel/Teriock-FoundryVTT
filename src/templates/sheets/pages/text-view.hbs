@@ -23,20 +23,6 @@
       {{/if}}
       {{{concat "<h" title.level ">" name "</h" title.level ">"}}}
     </header>
-    {{#if (exists displayTags)}}
-      <div class="teriock-page-tags">
-        {{#each displayTags as |tag|}}
-          <span
-            class="page-tag"
-            {{#if (exists tag.tooltip)}}
-            data-tooltip="{{ tag.tooltip }}"
-            {{/if}}
-          >
-            {{tag.label}}
-          </span>
-        {{/each}}
-      </div>
-    {{/if}}
   {{/if}}
   <section class="journal-page-content">
     {{#each displayFields}}
