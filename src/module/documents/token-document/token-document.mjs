@@ -61,6 +61,17 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
     return combat.removeCombatants(combat.combatants.filter(c => tokenIds.has(c.tokenId)));
   }
 
+  /** @inheritDoc */
+  static getTrackedAttributeChoices(attributes) {
+    const models = Object.values(CONFIG.Actor.dataModels);
+    const barGroup = _loc("TOKEN.BarAttributes");
+    const choices = super.getTrackedAttributeChoices(attributes);
+    for (const choice of choices.filter(c => c.group === barGroup)) {
+      choice.label = models.map(m => m.schema.getField(choice.value)?.label).find(Boolean) ?? choice.value;
+    }
+    return choices;
+  }
+
   /**
    * The color that represents this token's disposition.
    * @version 371

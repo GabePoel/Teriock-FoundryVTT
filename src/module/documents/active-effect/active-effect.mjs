@@ -125,7 +125,8 @@ export default class TeriockActiveEffect
       );
       const base = source.system.overview?.base;
       if (base !== undefined || Object.values(texts).some(t => t !== undefined)) {
-        const body = source.description || base || "";
+        const current = source.description ?? "";
+        const body = base && !current.includes(base) ? current + base : current;
         source.description = sections.reduce((description, [key]) => {
           if (!texts[key] || body.includes(`data-section="${key}"`)) { return description; }
           return TeriockTextEditor.addSection(description, key, texts[key]);

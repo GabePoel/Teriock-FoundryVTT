@@ -7,7 +7,7 @@ declare global {
     export interface ActorStatsPartData {
       /** <schema> Hit points (damage) */
       hp: CoreStat;
-      /** <schema> Lifespan points (wither) */
+      /** <schema> Lifespan percent (wither) */
       lp: Teriock.Fields.BarField;
       /** <schema> Mana points (drain) */
       mp: CoreStat;

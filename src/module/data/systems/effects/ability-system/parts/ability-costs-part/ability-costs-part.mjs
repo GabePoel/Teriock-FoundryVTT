@@ -47,8 +47,10 @@ export default function AbilityCostsPart(Base) {
       for (const [k, v] of Object.entries(costs?.primary ?? {})) {
         if (v && typeof v === "object") { costs.primary[k] = v.formula ?? ""; }
       }
-      if (costs?.components && !Array.isArray(costs.components)) {
-        costs.components = Object.entries(costs.components).filter(([, v]) => v?.type).map(([k]) => k);
+      if (foundry.utils.getType(costs?.components) === "Object") {
+        const keys = Object.keys(costs.components).filter(k => costs.components[k]?.type);
+        if (source.invoked || source.provisions?.includes("invoked")) { keys.push("somatic", "verbal"); }
+        costs.components = [...new Set(keys)];
       }
       return super.migrateData(source, options);
     }
