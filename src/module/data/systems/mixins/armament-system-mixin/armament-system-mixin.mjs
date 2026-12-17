@@ -109,9 +109,9 @@ export default function ArmamentSystemMixin(Base) {
       return parsed;
     }
 
-    /** @returns {Teriock.Panels.PanelBar[]} */
-    get _classificationBars() {
-      return Panel.toBars(
+    /** @returns {Teriock.Panels.PanelChip[]} */
+    get _classificationChips() {
+      return Panel.toChips(
         TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
         "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
         this._classificationTags,
@@ -131,10 +131,10 @@ export default function ArmamentSystemMixin(Base) {
       });
     }
 
-    /** @returns {Teriock.Panels.PanelBar[]} */
-    get _defenseBars() {
+    /** @returns {Teriock.Panels.PanelChip[]} */
+    get _defenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      return Panel.toBars(icons.interaction.block, "TERIOCK.SYSTEMS.Armament.PANELS.defense", [
+      return Panel.toChips(icons.interaction.block, "TERIOCK.SYSTEMS.Armament.PANELS.defense", [
         this.av.value
         && { icon: icons.armament.av, label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.av", { value: this.av.value }) },
         this.bv.value && { icon: icons.armament.bv, label: this.summarizedBlock },
@@ -182,10 +182,10 @@ export default function ArmamentSystemMixin(Base) {
       ].map(f => ({ group: "combat", ...f }));
     }
 
-    /** @returns {Teriock.Panels.PanelBar[]} */
-    get _offenseBars() {
+    /** @returns {Teriock.Panels.PanelChip[]} */
+    get _offenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      return Panel.toBars(icons.interaction.attack, "TERIOCK.SYSTEMS.Armament.PANELS.offense", [
+      return Panel.toChips(icons.interaction.attack, "TERIOCK.SYSTEMS.Armament.PANELS.offense", [
         { icon: this.piercing.icon, label: this.piercing.label },
         { icon: icons.ui.damage, label: this.damageTag },
         FormulaField.exists(this.hitBonus)
@@ -202,12 +202,13 @@ export default function ArmamentSystemMixin(Base) {
       ]);
     }
 
-    /** @returns {Teriock.Panels.PanelBar[]} */
-    get _rangeBars() {
-      return Panel.toBars(TERIOCK.DISPLAY.icons.manifest.ability.range, "TERIOCK.SYSTEMS.Armament.FIELDS.range.label", [
-        { icon: TERIOCK.DISPLAY.icons.manifest.armament.reach, label: this.meleeTag },
-        this.rangedTag,
-      ]);
+    /** @returns {Teriock.Panels.PanelChip[]} */
+    get _rangeChips() {
+      return Panel.toChips(
+        TERIOCK.DISPLAY.icons.manifest.ability.range,
+        "TERIOCK.SYSTEMS.Armament.FIELDS.range.label",
+        [{ icon: TERIOCK.DISPLAY.icons.manifest.armament.reach, label: this.meleeTag }, this.rangedTag],
+      );
     }
 
     /**
@@ -227,7 +228,7 @@ export default function ArmamentSystemMixin(Base) {
     get embedParts() {
       const parts = super.embedParts;
       return Object.assign(parts, {
-        text: dotJoin([this.damageTag, ...this._defenseBars.flatMap(b => b.wrappers), parts.text]),
+        text: dotJoin([this.damageTag, ...this._defenseChips.flatMap(b => b.wrappers), parts.text]),
       });
     }
 
@@ -328,7 +329,7 @@ export default function ArmamentSystemMixin(Base) {
      * @returns {string}
      */
     get summarizedAttack() {
-      return dotJoin(this._offenseBars.flatMap(b => b.wrappers));
+      return dotJoin(this._offenseChips.flatMap(b => b.wrappers));
     }
 
     /**

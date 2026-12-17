@@ -40,15 +40,15 @@ export default class FamiliarSystem extends ContractItemSystem {
   }
 
   /** @inheritDoc */
-  get _panelBars() {
+  get _panelChips() {
     return [
-      ...Panel.toBars(TERIOCK.DISPLAY.icons.manifest.document.familiar, "TYPES.Item.familiar", [
+      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.document.familiar, "TYPES.Item.familiar", [
         this.actorUuid
         && { icon: TERIOCK.DISPLAY.icons.manifest.familiar.actor, label: fromUuidSync(this.actorUuid)?.name },
         this.creatureType
         && { icon: TERIOCK.DISPLAY.icons.manifest.document.creature, label: getName(`creature:${this.creatureType}`) },
       ]),
-      ...super._panelBars,
+      ...super._panelChips,
     ];
   }
 

@@ -157,7 +157,7 @@ export default class FluencySystem
   async getPanelParts() {
     return {
       ...(await super.getPanelParts()),
-      bars: this._withKindBar([{
+      chips: this._withKindChip([{
         icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
         label: _loc("TERIOCK.SYSTEMS.Fluency.FIELDS.field.label"),
         wrappers: [TERIOCK.CONFIG.tradecraft.fields[this.field].label],

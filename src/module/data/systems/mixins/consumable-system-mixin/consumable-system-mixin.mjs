@@ -42,8 +42,8 @@ export default function ConsumableSystemMixin(Base) {
       });
     }
 
-    /** @returns {Teriock.Panels.PanelBar[]} */
-    get _consumableBars() {
+    /** @returns {Teriock.Panels.PanelChip[]} */
+    get _consumableChips() {
       if (!this.consumption.enabled) { return []; }
       const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
       const label = _loc("TERIOCK.SYSTEMS.Consumable.FIELDS.quantity.value.label");

@@ -22,11 +22,11 @@ export default function AffiliationSystemMixin(Base) {
     }
 
     /**
-     * Affiliation panel bars, one per faction.
-     * @returns {Teriock.Panels.PanelBar[]}
+     * Affiliation panel chips, one per faction.
+     * @returns {Teriock.Panels.PanelChip[]}
      */
-    get _affiliationBars() {
-      return Panel.toBars(
+    get _affiliationChips() {
+      return Panel.toChips(
         TERIOCK.DISPLAY.icons.manifest.document.faction,
         "TERIOCK.SCHEMA.Factions.label",
         this._affiliationTags,
@@ -50,8 +50,8 @@ export default function AffiliationSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get _panelBars() {
-      return [...super._panelBars, ...this._affiliationBars];
+    get _panelChips() {
+      return [...super._panelChips, ...this._affiliationChips];
     }
 
     /**

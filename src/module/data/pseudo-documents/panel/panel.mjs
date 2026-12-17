@@ -1,6 +1,6 @@
 import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
 import { createElement, makeIcon, mergeMetadata, toClass, toId } from "../../../utils/_module.mjs";
-import { associationsField, blocksField, nullStringField } from "../../fields/tools/builders.mjs";
+import { associationsField, nullStringField } from "../../fields/tools/builders.mjs";
 import { BasePseudoDocument } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -61,7 +61,16 @@ export default class Panel extends BasePseudoDocument {
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       associations: associationsField(),
-      bars: new fields.ArrayField(
+      blocks: new fields.ArrayField(
+        new fields.SchemaField({
+          classes: new fields.SetField(new fields.StringField(), { initial: () => [] }),
+          gm: new fields.BooleanField(),
+          text: new fields.HTMLField({ blank: true, nullable: true }),
+          title: new fields.StringField(),
+        }),
+        { required: false, initial: () => [] },
+      ),
+      chips: new fields.ArrayField(
         new fields.SchemaField({
           icon: new fields.StringField({ initial: "", required: false }),
           label: new fields.StringField({ blank: true, nullable: true, required: false }),
@@ -72,7 +81,6 @@ export default class Panel extends BasePseudoDocument {
         }),
         { required: false, initial: () => [] },
       ),
-      blocks: blocksField(),
       classes: new fields.SetField(new fields.StringField(), { initial: () => [] }),
       collapsed: new fields.BooleanField({ blank: true }),
       color: new fields.ColorField({ blank: true, initial: null, nullable: true, required: false }),
@@ -91,8 +99,14 @@ export default class Panel extends BasePseudoDocument {
     });
   }
 
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.bars && !source.chips) { source.chips = source.bars; }
+    return super.migrateData(source, options);
+  }
+
   /**
-   * Simplify display tags into the plain strings that panel bars use.
+   * Simplify display tags into the plain strings that panel chips use.
    * @param {Teriock.Display.DisplayTag[]} tags
    * @returns {string[]}
    */
@@ -139,13 +153,13 @@ export default class Panel extends BasePseudoDocument {
   }
 
   /**
-   * Make a separate panel bar for each display tag.
+   * Make a separate panel chip for each display tag.
    * @param {string} icon
    * @param {string} label
    * @param {Teriock.Display.DisplayTag[]} tags
-   * @returns {Teriock.Panels.PanelBar[]}
+   * @returns {Teriock.Panels.PanelChip[]}
    */
-  static toBars(icon, label, tags) {
+  static toChips(icon, label, tags) {
     return tags.filter(Boolean).map(tag => ({
       icon: tag.icon ?? icon,
       label: _loc(label),
@@ -166,13 +180,13 @@ export default class Panel extends BasePseudoDocument {
     });
     const { collapseTables = true, keepId = true, usePanelRelativeTo = true } = options;
     if (options.associations === false) { context.associations = []; }
-    if (options.bars === false) { context.bars = []; }
+    if (options.chips === false) { context.chips = []; }
     if (options.blocks === false) { context.blocks = []; }
-    const bars = [];
-    for (const bar of context.bars) {
-      const wrappers = (bar?.wrappers || []).filter(Boolean);
+    const chips = [];
+    for (const chip of context.chips) {
+      const wrappers = (chip?.wrappers || []).filter(Boolean);
       if (!wrappers.length) { continue; }
-      bars.push({ icon: bar?.icon, label: bar?.label, wrappers });
+      chips.push({ icon: chip?.icon, label: chip?.label, wrappers });
     }
     await Promise.all(
       context.associations.flatMap(association =>
@@ -188,7 +202,7 @@ export default class Panel extends BasePseudoDocument {
         })
       ),
     );
-    context.bars = bars;
+    context.chips = chips;
     if (!context._id || !keepId) {
       context._id = toId(`${this.documentUuid}-${this.name}-${this.img}-${this.icon}`, { hash: true });
     }

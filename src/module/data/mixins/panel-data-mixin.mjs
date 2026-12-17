@@ -36,8 +36,8 @@ export default function PanelDataMixin(Base) {
       return panel.renderElement({
         ...options,
         associations: config.associations ?? true,
-        bars: config.bars ?? true,
         blocks: config.blocks ?? true,
+        chips: config.chips ?? true,
         collapsed: config.collapsed ?? config.values.includes("collapsed"),
         documents: config.documents ?? options.documents,
         embeds: config.embeds ?? options.embeds,
@@ -55,8 +55,8 @@ export default function PanelDataMixin(Base) {
     async getPanelParts() {
       return Object.assign({
         _id: foundry.utils.randomID(),
-        bars: [],
         blocks: [],
+        chips: [],
         documentUuid: this.uuid,
         icon: this.typeIcon ?? TERIOCK.DISPLAY.icons.manifest.ui.document,
         img: this.img ?? TERIOCK.DISPLAY.thumbnails.common.unknown,

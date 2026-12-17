@@ -35,16 +35,16 @@ export default function TaxonomySystemMixin(Base) {
     }
 
     /**
-     * Taxonomy panel bars, one per tag.
-     * @returns {Teriock.Panels.PanelBar[]}
+     * Taxonomy panel chips, one per tag.
+     * @returns {Teriock.Panels.PanelChip[]}
      */
-    get _taxonomyBars() {
+    get _taxonomyChips() {
       const tags = Object.groupBy(
         this._taxonomyTags,
         t => t.tooltip.endsWith("families.label") ? "families" : "traits",
       );
       return ["traits", "families"].flatMap(k =>
-        Panel.toBars(
+        Panel.toChips(
           TERIOCK.DISPLAY.icons.manifest.species[k],
           `TERIOCK.SYSTEMS.Taxonomy.FIELDS.${k}.label`,
           tags[k] ?? [],

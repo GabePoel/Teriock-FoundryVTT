@@ -40,10 +40,10 @@ export default function AttunableSystemMixin(Base) {
     }
 
     /**
-     * Attunable panel bar.
-     * @returns {Teriock.Panels.PanelBar}
+     * Attunable panel chip.
+     * @returns {Teriock.Panels.PanelChip}
      */
-    get _attunableBar() {
+    get _attunableChip() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
         label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),

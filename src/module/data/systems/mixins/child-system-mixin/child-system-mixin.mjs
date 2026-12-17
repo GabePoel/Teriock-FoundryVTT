@@ -141,10 +141,10 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Panel bar that shows only this document's kind.
-     * @returns {Teriock.Panels.PanelBar}
+     * Panel chip that shows only this document's kind.
+     * @returns {Teriock.Panels.PanelChip}
      */
-    get _kindBar() {
+    get _kindChip() {
       return {
         icon: this._kindEntry.icon,
         label: this.schema.fields.kind.label,
@@ -274,13 +274,13 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Ensure {@link ChildSystem._kindBar} is the first panel bar.
-     * @param {Teriock.Panels.PanelBar[]} [bars]
-     * @returns {Teriock.Panels.PanelBar[]}
+     * Ensure {@link ChildSystem._kindChip} is the first panel chip.
+     * @param {Teriock.Panels.PanelChip[]} [chips]
+     * @returns {Teriock.Panels.PanelChip[]}
      * @todo This is clunky and I should do better. The homies deserve better.
      */
-    _withKindBar(bars = []) {
-      return [this._kindBar, ...bars];
+    _withKindChip(chips = []) {
+      return [this._kindChip, ...chips];
     }
 
     /** @inheritDoc */
@@ -360,7 +360,7 @@ export default function ChildSystemMixin(Base) {
     /** @inheritDoc */
     async getPanelParts() {
       const parts = await super.getPanelParts();
-      parts.bars = this._withKindBar(parts.bars);
+      parts.chips = this._withKindChip(parts.chips);
       return parts;
     }
   }

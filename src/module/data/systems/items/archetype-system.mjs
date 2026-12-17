@@ -30,8 +30,8 @@ export default class ArchetypeSystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
-    return Panel.toBars(
+  get _panelChips() {
+    return Panel.toChips(
       teriock.data.systems.items.RankSystem.metadata.icon,
       "TERIOCK.DOCUMENTS.Item.rank.plural",
       this.classNames,

@@ -120,10 +120,10 @@ export default function AbilityUsagePart(Base) {
     }
 
     /**
-     * Expansion panel bars.
-     * @returns {Teriock.Panels.PanelBar[]}
+     * Expansion panel chips.
+     * @returns {Teriock.Panels.PanelChip[]}
      */
-    get _expansionBars() {
+    get _expansionChips() {
       const expansion = TERIOCK.CONFIG.ability.expansion[this.expansion.type];
       if (!expansion) { return []; }
       const icons = TERIOCK.DISPLAY.icons.manifest;

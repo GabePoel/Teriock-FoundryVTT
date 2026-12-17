@@ -98,30 +98,30 @@ export default class StatPoolModel extends BaseDataModel {
    */
   get panels() {
     const panels = [{
-      bars: [],
       blocks: [{ text: _loc(this.#config.pool.panel.text), title: _loc("TERIOCK.MODELS.BaseStatPool.PANELS.title") }],
+      chips: [],
       icon: this.#config.icon,
       img: this.#config.pool.img,
       name: this.dieName,
     }];
     if (this.stat === "hp" && this.actor?.statuses.has("critically-wounded")) {
       panels.push({
-        bars: [],
         blocks: [{
           text: TERIOCK.STATUSES.conditions["critically-wounded"].description,
           title: _loc("TERIOCK.MODELS.BaseStatPool.PANELS.title"),
         }],
+        chips: [],
         icon: teriock.data.systems.effects.ConditionSystem.metadata.icon,
         img: TERIOCK.STATUSES.conditions["critically-wounded"].img,
         name: TERIOCK.STATUSES.conditions["critically-wounded"].name,
       });
     } else if (this.stat === "hp" && this.actor?.statuses.has("unconscious")) {
       panels.push({
-        bars: [],
         blocks: [{
           text: "@Embed[keyword:awaken description inline]",
           title: _loc("TERIOCK.MODELS.BaseStatPool.PANELS.title"),
         }],
+        chips: [],
         icon: TERIOCK.DISPLAY.icons.manifest.effect.awaken,
         img: TERIOCK.DISPLAY.thumbnails.manifest.effect.awakening,
         name: _loc("TERIOCK.EFFECTS.Common.awaken"),

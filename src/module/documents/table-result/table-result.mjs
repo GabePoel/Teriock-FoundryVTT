@@ -90,7 +90,7 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
     parts.label = _loc("TERIOCK.SYSTEMS.TableResult.PANELS.tableResult");
     parts.img = this.icon;
     parts.blocks.push({ text: this.description, title: _loc("TERIOCK.SYSTEMS.Child.FIELDS.description.label") });
-    parts.bars.push({
+    parts.chips.push({
       icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
       label: _loc("TERIOCK.SYSTEMS.TableResult.PANELS.resultType"),
       wrappers: [this.type],

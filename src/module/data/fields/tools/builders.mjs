@@ -10,7 +10,6 @@ const {
   DocumentIdField,
   DocumentUUIDField,
   FilePathField,
-  HTMLField,
   JSONField,
   NumberField,
   SchemaField,
@@ -63,6 +62,7 @@ function getClassChoices() {
 
 /**
  * Field that represents panel associations.
+ * @todo Find a better way to handle this and do group effect tracking at some point.
  * @param {ArrayFieldOptions} [options]
  * @returns {ArrayField}
  */
@@ -89,23 +89,6 @@ export function associationsField(options = {}) {
       ),
       icon: new StringField({ initial: null, nullable: true, required: false }),
       title: new StringField({ initial: "Associations", required: false }),
-    }),
-    { required: false, initial: () => [], ...options },
-  );
-}
-
-/**
- * Field that represents panel blocks.
- * @param {ArrayFieldOptions} [options]
- * @returns {ArrayField}
- */
-export function blocksField(options) {
-  return new ArrayField(
-    new SchemaField({
-      classes: new SetField(new StringField(), { initial: () => [] }),
-      gm: new BooleanField(),
-      text: new HTMLField({ blank: true, nullable: true }),
-      title: new StringField(),
     }),
     { required: false, initial: () => [], ...options },
   );

@@ -45,12 +45,12 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
   async getPanelParts() {
     return {
       ...(await super.getPanelParts()),
-      bars: this._withKindBar([
-        ...this._offenseBars,
-        ...this._defenseBars,
-        ...this._rangeBars,
-        ...this._classificationBars,
-        ...this._metaphysicsBars,
+      chips: this._withKindChip([
+        ...this._offenseChips,
+        ...this._defenseChips,
+        ...this._rangeChips,
+        ...this._classificationChips,
+        ...this._metaphysicsChips,
       ]),
     };
   }

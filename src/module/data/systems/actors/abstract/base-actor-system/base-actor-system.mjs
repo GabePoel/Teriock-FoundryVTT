@@ -170,18 +170,18 @@ export default class BaseActorSystem
   /** @inheritDoc */
   async getPanelParts() {
     return Object.assign(await super.getPanelParts(), {
-      bars: [
-        ...Panel.toBars(
+      chips: [
+        ...Panel.toChips(
           TERIOCK.DISPLAY.icons.manifest.ui.info,
           "TERIOCK.SYSTEMS.Ability.PANELS.info",
           this._scalingTags,
         ),
-        ...Panel.toBars(
+        ...Panel.toChips(
           TERIOCK.DISPLAY.icons.manifest.interaction.feat,
           "TERIOCK.COMMON.Attributes",
           this._attributeTags,
         ),
-        ...this._affiliationBars,
+        ...this._affiliationChips,
       ],
     });
   }

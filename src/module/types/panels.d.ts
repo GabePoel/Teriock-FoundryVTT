@@ -2,13 +2,13 @@ import { Color } from "@common/utils/_module.mjs";
 
 declare global {
   namespace Teriock.Panels {
-    /** Pieces of a bar within a panel. */
-    export type PanelBar = {
-      /** Name of FontAwesome icon to display in the message bar. */
+    /** Pieces of a chip within a panel. */
+    export type PanelChip = {
+      /** Name of FontAwesome icon to display in the chip. */
       icon: string;
-      /** The label of the message bar. */
+      /** The label of the chip. */
       label: string;
-      /** Strings to wrap within the message bar. */
+      /** Strings to wrap within the chip. */
       wrappers: string[];
     };
 
@@ -50,10 +50,10 @@ declare global {
     export type PanelParts = {
       /** Panel associations */
       associations?: Teriock.Panels.PanelAssociation[];
-      /** Panel bars */
-      bars?: Teriock.Panels.PanelBar[];
       /** Panel blocks */
       blocks?: Teriock.Panels.PanelBlock[];
+      /** Panel chips */
+      chips?: Teriock.Panels.PanelChip[];
       /** Additional CSS classes to add */
       classes?: string[];
       /** Automatically collapse this */
@@ -74,8 +74,8 @@ declare global {
 
     export type EnrichmentOptions = {
       associations?: boolean;
-      bars?: boolean;
       blocks?: boolean;
+      chips?: boolean;
       collapsed?: boolean;
       collapseTables?: boolean;
       keepId?: boolean;

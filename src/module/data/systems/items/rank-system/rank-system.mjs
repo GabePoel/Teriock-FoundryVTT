@@ -191,12 +191,12 @@ export default class RankSystem
   }
 
   /** @inheritDoc */
-  get _maxAvBar() {
-    return { ...super._maxAvBar, label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.details") };
+  get _maxAvChip() {
+    return { ...super._maxAvChip, label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.details") };
   }
 
   /** @inheritDoc */
-  get _panelBars() {
+  get _panelChips() {
     return [
       {
         icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
@@ -208,8 +208,8 @@ export default class RankSystem
         label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.class"),
         wrappers: [getName(`class:${this.class}`), _loc("TERIOCK.SYSTEMS.Rank.PANELS.rank", { value: this.number })],
       },
-      ...this._statBars,
-      ...super._panelBars,
+      ...this._statChips,
+      ...super._panelChips,
     ];
   }
 

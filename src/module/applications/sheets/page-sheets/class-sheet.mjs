@@ -12,7 +12,7 @@ export default class ClassSheet extends BasePageSheet {
     if (archetype) {
       const archetypePanel = await archetype?.toPanel();
       context.archetypePanel = await archetypePanel.prepareContext({
-        bars: false,
+        chips: false,
         keepId: false,
         relativeTo: this.document,
         secrets: this.document.isOwner ?? game.user.isGM,

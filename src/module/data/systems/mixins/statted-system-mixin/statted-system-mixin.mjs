@@ -81,8 +81,8 @@ export default function StattedSystemMixin(Base) {
       ];
     }
 
-    /** @returns {Teriock.Panels.PanelBar[]} */
-    get _statBars() {
+    /** @returns {Teriock.Panels.PanelChip[]} */
+    get _statChips() {
       return POOL_STATS.filter(k => this.statDice[k].hasDice).map(k => ({
         icon: TERIOCK.CONFIG.stat[k].icon,
         label: _loc("TERIOCK.SYSTEMS.Statted.PANELS.statDice"),

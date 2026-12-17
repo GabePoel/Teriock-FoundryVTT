@@ -17,10 +17,10 @@ export default class ContractItemSystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
-    const bars = super._panelBars;
-    if (this._shouldShowTierWrapper) { bars.push(this._attunableBar); }
-    return bars;
+  get _panelChips() {
+    const chips = super._panelChips;
+    if (this._shouldShowTierWrapper) { chips.push(this._attunableChip); }
+    return chips;
   }
 
   /** @inheritDoc */

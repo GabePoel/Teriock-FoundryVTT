@@ -68,7 +68,7 @@ export default class PropertySystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
+  get _panelChips() {
     return [
       {
         icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
@@ -80,8 +80,8 @@ export default class PropertySystem
             : "",
         ],
       },
-      ...this._consumableBars,
-      ...this._metaphysicsBars,
+      ...this._consumableChips,
+      ...this._metaphysicsChips,
     ];
   }
 

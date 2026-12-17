@@ -70,10 +70,10 @@ export default class ApplicableEffectSystem
   }
 
   /**
-   * A message bar with duration information.
-   * @returns {Teriock.Panels.PanelBar}
+   * A panel chip with duration information.
+   * @returns {Teriock.Panels.PanelChip}
    */
-  get _durationBar() {
+  get _durationChip() {
     return {
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
       label: _loc("TERIOCK.SYSTEMS.Applicable.PANELS.duration"),
@@ -82,16 +82,16 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
-    return [this._durationBar, ...this._metaphysicsBars, ...this._statusBars];
+  get _panelChips() {
+    return [this._durationChip, ...this._metaphysicsChips, ...this._statusChips];
   }
 
   /**
-   * Message bars with status information.
-   * @returns {Teriock.Panels.PanelBar[]}
+   * Panel chips with status information.
+   * @returns {Teriock.Panels.PanelChip[]}
    */
-  get _statusBars() {
-    return Panel.toBars(
+  get _statusChips() {
+    return Panel.toChips(
       teriock.data.systems.effects.ConditionSystem.metadata.icon,
       "TERIOCK.SYSTEMS.Applicable.PANELS.conditions",
       Array.from(this.parent.statuses, status => CONFIG.statusEffects[status]?.name ?? status),

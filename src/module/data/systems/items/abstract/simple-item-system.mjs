@@ -21,8 +21,8 @@ export default class SimpleItemSystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
-    return [...this._statBars, ...this._metaphysicsBars];
+  get _panelChips() {
+    return [...this._statChips, ...this._metaphysicsChips];
   }
 
   /** @inheritDoc */

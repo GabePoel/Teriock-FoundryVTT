@@ -100,16 +100,16 @@ export default class DeathBagExecution extends DocumentExecution {
     }
     /** @type {Teriock.Panels.PanelParts} */
     const resultPanel = {
-      bars: Panel.toBars(
-        teriock.data.systems.cards.StoneSystem.metadata.icon,
-        "TERIOCK.DIALOGS.DeathBag.PANEL.initialStonesInBag",
-        this.wrappers,
-      ),
       blocks: [{
         italic: true,
         text: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.descriptionText"),
         title: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.description"),
       }, { text: outcome, title: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.outcome") }],
+      chips: Panel.toChips(
+        teriock.data.systems.cards.StoneSystem.metadata.icon,
+        "TERIOCK.DIALOGS.DeathBag.PANEL.initialStonesInBag",
+        this.wrappers,
+      ),
       icon: TERIOCK.DISPLAY.icons.manifest.execution.deathBag,
       img: TERIOCK.DISPLAY.thumbnails.manifest.misc.deathBag,
       name: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.name"),

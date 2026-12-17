@@ -298,7 +298,7 @@ export default class BaseAffinity
   async getPanelParts() {
     const page = await teriock.fromIdentifier(this.identifier);
     return Object.assign(await page?.getPanelParts?.() ?? {}, {
-      bars: [{
+      chips: [{
         icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
         label: this.name,
         wrappers: [this.typeLabel, this.categoryLabel, this.name].filter(Boolean),

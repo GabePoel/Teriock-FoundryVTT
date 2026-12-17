@@ -54,21 +54,21 @@ export default function MetaphysicsSystemMixin(Base) {
     }
 
     /**
-     * Metaphysics panel bars, one per tag.
-     * @returns {Teriock.Panels.PanelBar[]}
+     * Metaphysics panel chips, one per tag.
+     * @returns {Teriock.Panels.PanelChip[]}
      */
-    get _metaphysicsBars() {
+    get _metaphysicsChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const bars = [["powerSources", icons.document.source], ["domains", icons.document.domain], [
+      const chips = [["powerSources", icons.document.source], ["domains", icons.document.domain], [
         "elements",
         icons.document.element,
       ], ["effectTypes", icons.ability.effectType]];
       const tags = Object.groupBy(this._metaphysicsTags, t => {
         const key = t.tooltip?.split(".").at(-2);
-        return bars.some(([k]) => k === key) ? key : "effectTypes";
+        return chips.some(([k]) => k === key) ? key : "effectTypes";
       });
-      return bars.flatMap(([k, icon]) =>
-        Panel.toBars(icon, `TERIOCK.SYSTEMS.Metaphysics.FIELDS.${k}.label`, tags[k] ?? [])
+      return chips.flatMap(([k, icon]) =>
+        Panel.toChips(icon, `TERIOCK.SYSTEMS.Metaphysics.FIELDS.${k}.label`, tags[k] ?? [])
       );
     }
 

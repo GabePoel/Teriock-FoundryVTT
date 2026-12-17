@@ -150,14 +150,6 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Bars to show in a panel.
-     * @returns {Teriock.Panels.PanelBar[]}
-     */
-    get _panelBars() {
-      return [];
-    }
-
-    /**
      * Blocks to show in a panel.
      * @returns {Teriock.Panels.PanelBlock[]}
      */
@@ -171,6 +163,14 @@ export default function BaseSystemMixin(Base) {
         const gm = Boolean(schema?.options.gm || (schema?.options.secret && this.hasSecrets));
         return { gm, text, title: f.label || schema?.label };
       }).filter(Boolean);
+    }
+
+    /**
+     * Chips to show in a panel.
+     * @returns {Teriock.Panels.PanelChip[]}
+     */
+    get _panelChips() {
+      return [];
     }
 
     /**
@@ -318,8 +318,8 @@ export default function BaseSystemMixin(Base) {
     async getPanelParts() {
       return {
         associations: /** @type {Teriock.Panels.PanelAssociation[]} */ [],
-        bars: this._panelBars,
         blocks: this._panelBlocks,
+        chips: this._panelChips,
       };
     }
 

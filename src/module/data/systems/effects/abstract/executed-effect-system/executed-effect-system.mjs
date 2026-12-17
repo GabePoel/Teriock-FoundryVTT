@@ -48,10 +48,10 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _panelBars() {
+  get _panelChips() {
     return [
-      ...super._panelBars,
-      ...Panel.toBars(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.SYSTEMS.Executed.PANELS.execution", [
+      ...super._panelChips,
+      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.SYSTEMS.Executed.PANELS.execution", [
         this.critical ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical") : "",
         this.heightened
           ? this.heightened === 1

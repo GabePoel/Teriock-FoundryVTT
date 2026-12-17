@@ -111,7 +111,7 @@ export default function DisplaySheetMixin(Base) {
     async _prepareContext(options = {}) {
       const panel = await this.document.toPanel();
       return Object.assign(await super._prepareContext(options), {
-        bars: (await panel.prepareContext({ associations: false, blocks: false })).bars,
+        chips: (await panel.prepareContext({ associations: false, blocks: false })).chips,
         displayFields: await this._prepareTextFields(),
         displayTips: this.document.system.getVisibleTips("sheets"),
       });

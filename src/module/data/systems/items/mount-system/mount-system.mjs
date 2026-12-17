@@ -72,18 +72,18 @@ export default class MountSystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
+  get _panelChips() {
     return [
-      ...this._statBars,
+      ...this._statChips,
       {
         icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
         label: _loc("TERIOCK.SYSTEMS.Mount.FIELDS.mountType.label"),
         wrappers: [this.mountType && getName(`mount:${this.mountType}`)],
       },
-      this._attunableBar,
-      this._priceBar,
-      ...this._taxonomyBars,
-      ...this._metaphysicsBars,
+      this._attunableChip,
+      this._priceChip,
+      ...this._taxonomyChips,
+      ...this._metaphysicsChips,
     ];
   }
 

@@ -14,14 +14,14 @@ export default function SpeciesPanelPart(Base) {
     /** @inheritDoc */
     async getPanelParts() {
       const icons = TERIOCK.DISPLAY.icons.manifest.species;
-      const bars = this._withKindBar([
-        ...this._statBars,
+      const chips = this._withKindChip([
+        ...this._statChips,
         {
           icon: icons.br,
           label: this.schema.fields.br.label,
           wrappers: [_loc("TERIOCK.SYSTEMS.Species.PANELS.br", { value: this.br })],
         },
-        ...Panel.toBars(
+        ...Panel.toChips(
           icons.lifespan,
           "TERIOCK.SYSTEMS.Species.FIELDS.lifespan.enabled.label",
           this.lifespan.enabled
@@ -38,7 +38,7 @@ export default function SpeciesPanelPart(Base) {
             ]
             : [],
         ),
-        ...Panel.toBars(
+        ...Panel.toChips(
           icons.size,
           "TERIOCK.SYSTEMS.Species.FIELDS.size.enabled.label",
           this.size.enabled
@@ -59,10 +59,10 @@ export default function SpeciesPanelPart(Base) {
             ]
             : [],
         ),
-        ...this._taxonomyBars,
-        ...this._metaphysicsBars,
+        ...this._taxonomyChips,
+        ...this._metaphysicsChips,
       ]);
-      return { ...(await super.getPanelParts()), bars };
+      return { ...(await super.getPanelParts()), chips };
     }
   }
 

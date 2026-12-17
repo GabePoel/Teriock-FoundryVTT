@@ -69,12 +69,12 @@ export default class HarmSystem
   }
 
   /** @inheritDoc */
-  get _panelBars() {
+  get _panelChips() {
     return [{
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
       label: _loc("TERIOCK.SYSTEMS.Harm.FIELDS.duration.label"),
       wrappers: [this.duration.tag],
-    }, ...this._metaphysicsBars];
+    }, ...this._metaphysicsChips];
   }
 
   /** @inheritDoc */

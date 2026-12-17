@@ -38,10 +38,10 @@ export default function ArmorSuppressionSystemMixin(Base) {
     }
 
     /**
-     * Maximum armor value panel bar.
-     * @returns {Teriock.Panels.PanelBar}
+     * Maximum armor value panel chip.
+     * @returns {Teriock.Panels.PanelChip}
      */
-    get _maxAvBar() {
+    get _maxAvChip() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.armament.av,
         label: _loc("TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label"),
@@ -54,8 +54,8 @@ export default function ArmorSuppressionSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get _panelBars() {
-      return [...super._panelBars, this._maxAvBar];
+    get _panelChips() {
+      return [...super._panelChips, this._maxAvChip];
     }
 
     /**

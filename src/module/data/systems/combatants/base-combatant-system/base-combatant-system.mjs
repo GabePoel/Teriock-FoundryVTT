@@ -88,9 +88,9 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
     const { pluralRules } = game.i18n;
     return Object.assign(await super.getPanelParts(), {
       associations: actor?.isViewer ? [Panel.toAssociation([actor], "DOCUMENT.Actor", actor.typeIcon)] : [],
-      bars: [
+      chips: [
         { icon: icons.ui.info, label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"), wrappers: [this.parent.typeLabel] },
-        ...Panel.toBars(icons.interaction.attack, "TERIOCK.COMBAT.Event.combat", [
+        ...Panel.toChips(icons.interaction.attack, "TERIOCK.COMBAT.Event.combat", [
           {
             icon: icons.maneuver.active,
             label: _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.actions.${pluralRules.select(this.actions)}`, {

@@ -50,10 +50,10 @@ export default function AbilityInfoPart(Base) {
     }
 
     /**
-     * A bar for each provision.
-     * @returns {Teriock.Panels.PanelBar[]}
+     * A chip for each provision.
+     * @returns {Teriock.Panels.PanelChip[]}
      */
-    get _provisionBars() {
+    get _provisionChips() {
       const p = this.provisions;
       const labels = { ...TERIOCK.CONFIG.ability.provisions, conjured: "TERIOCK.COMMON.Conjured" };
       // no sort

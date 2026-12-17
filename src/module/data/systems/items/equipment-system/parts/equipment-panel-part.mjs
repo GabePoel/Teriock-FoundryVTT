@@ -20,15 +20,15 @@ export default function EquipmentPanelPart(Base) {
     /** @inheritDoc */
     async getPanelParts() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const bars = this._withKindBar([
+      const chips = this._withKindChip([
         {
           icon: icons.equipment.equipmentType,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentType.label"),
           wrappers: [this.equipmentType && getName(`equipment:${this.equipmentType}`)],
         },
-        ...this._offenseBars,
-        ...this._defenseBars,
-        ...this._rangeBars,
+        ...this._offenseChips,
+        ...this._defenseChips,
+        ...this._rangeChips,
         {
           icon: icons.equipment.ammunition,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.ammunition.type.label"),
@@ -39,24 +39,24 @@ export default function EquipmentPanelPart(Base) {
             ]
             : [],
         },
-        ...this._consumableBars,
-        ...this._classificationBars,
-        ...this._metaphysicsBars,
-        ...Panel.toBars(icons.armament.load, "TERIOCK.SYSTEMS.Armament.PANELS.load", [{
+        ...this._consumableChips,
+        ...this._classificationChips,
+        ...this._metaphysicsChips,
+        ...Panel.toChips(icons.armament.load, "TERIOCK.SYSTEMS.Armament.PANELS.load", [{
           icon: icons.equipment.weight,
           label: this.weight.tag,
         }, {
           icon: icons.equipment.minStr,
           label: _loc("TERIOCK.SYSTEMS.Equipment.PANELS.minStr", { value: this.minStr }),
         }]),
-        this._attunableBar,
-        { ...this._priceBar, wrappers: [!this.hasSecrets && this.price.unitType === "finite" ? this.price.tag : ""] },
-        ...Panel.toBars(
+        this._attunableChip,
+        { ...this._priceChip, wrappers: [!this.hasSecrets && this.price.unitType === "finite" ? this.price.tag : ""] },
+        ...Panel.toChips(
           icons.equipment.identify,
           "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label",
           this._identificationTags,
         ),
-        ...Panel.toBars(
+        ...Panel.toChips(
           icons.equipment.storage,
           "TERIOCK.SYSTEMS.Equipment.FIELDS.storage.enabled.label",
           this.storage.enabled
@@ -88,7 +88,7 @@ export default function EquipmentPanelPart(Base) {
             : [],
         ),
       ]);
-      return { ...(await super.getPanelParts()), bars };
+      return { ...(await super.getPanelParts()), chips };
     }
   }
 

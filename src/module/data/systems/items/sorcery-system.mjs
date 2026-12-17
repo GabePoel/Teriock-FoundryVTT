@@ -29,8 +29,8 @@ export default class SorcerySystem
   });
 
   /** @inheritDoc */
-  get _panelBars() {
-    return [...this._metaphysicsBars];
+  get _panelChips() {
+    return [...this._metaphysicsChips];
   }
 
   /** @inheritDoc */

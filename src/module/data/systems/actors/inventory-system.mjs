@@ -78,7 +78,7 @@ export default class InventorySystem extends BaseActorSystem {
   /** @inheritDoc */
   async getPanelParts() {
     return Object.assign(await super.getPanelParts(), {
-      bars: [{
+      chips: [{
         icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
         label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
         wrappers: [this.containing],

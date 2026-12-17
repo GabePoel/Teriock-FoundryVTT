@@ -29,8 +29,8 @@ export default function PriceSystemMixin(Base) {
       return [...super._displayInputs, { fieldset: "value", path: "system.price" }];
     }
 
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _priceBar() {
+    /** @returns {Teriock.Panels.PanelChip} */
+    get _priceChip() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.stat.gp,
         label: this.schema.fields.price.label,
