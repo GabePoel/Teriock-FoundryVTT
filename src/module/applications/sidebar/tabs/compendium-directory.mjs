@@ -23,8 +23,8 @@ export default class TeriockCompendiumDirectory extends CompendiumDirectory {
   /** @inheritDoc */
   _matchSearchDocuments(query, documents) {
     super._matchSearchDocuments(query, documents);
-    if (game.settings.get("teriock", "developerMode")) { return; }
-    // Developer packs shouldn't have results show up unless in developer mode.
+    if (game.user.isGM && game.settings.get("teriock", "searchDeveloperPacks")) { return; }
+    // Developer packs shouldn't have results show up unless searching them is enabled.
     for (const entry of documents) {
       if (game.packs.get(entry.pack)?.metadata.flags?.teriock?.developer) { documents.delete(entry); }
     }

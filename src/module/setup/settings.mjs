@@ -286,11 +286,11 @@ function getMenuSettings() {
     documentBehavior: {
       groups: Object.fromEntries(
         Object.entries(TERIOCK.CONFIG.documentBehavior.categories).map((
-          [category, { icon, settings }],
+          [category, { icon, scope, settings }],
         ) => [category, {
           icon,
           settings: {
-            [category]: { default: settings, requiresReload: true, scope: "user", type: userSettingsModels[category] },
+            [category]: { default: settings, requiresReload: true, scope, type: userSettingsModels[category] },
           },
         }]),
       ),
@@ -376,6 +376,7 @@ function getMenuSettings() {
               },
             },
             dontDropUuidsInTables: { default: false, scope: "world", type: Boolean },
+            searchDeveloperPacks: { default: false, scope: "client", type: Boolean },
             showHiddenSubpages: {
               default: false,
               scope: "client",
@@ -386,6 +387,7 @@ function getMenuSettings() {
         },
       },
       icon: TERIOCK.DISPLAY.icons.manifest.settings.gameMasterControls,
+      restricted: true,
     },
     tips: {
       groups: {

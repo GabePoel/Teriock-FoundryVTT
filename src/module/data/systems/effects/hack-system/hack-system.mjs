@@ -1,5 +1,6 @@
 import { ApplicableEffectSystem } from "../_module.mjs";
 import { dotJoin, mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
+import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -39,19 +40,18 @@ export default class HackSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _durationBar() {
-    const bar = super._durationBar;
-    if (this.permanent) { bar.wrappers.push(_loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label")); }
-    return bar;
-  }
-
-  /** @inheritDoc */
   get _panelBars() {
-    return [...super._panelBars, {
-      icon: TERIOCK.CONFIG.hack[this.part]?.icon,
-      label: _loc("TERIOCK.COMMON.Hack"),
-      wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
-    }];
+    return [
+      ...super._panelBars,
+      {
+        icon: TERIOCK.CONFIG.hack[this.part]?.icon,
+        label: _loc("TERIOCK.COMMON.Hack"),
+        wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
+      },
+      ...Panel.toBars(TERIOCK.DISPLAY.icons.manifest.effect.morganti, "TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label", [
+        this.permanent ? _loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label") : "",
+      ]),
+    ];
   }
 
   /** @inheritDoc */

@@ -34,9 +34,10 @@ function isPlainObject(value) {
 
 /**
  * Recursively merge any number of plain objects.
- * @param {object} target
- * @param {...object} sources
- * @returns {object}
+ * @template {object} T
+ * @param {T} target
+ * @param {...T} sources
+ * @returns {T}
  */
 export function mergeObjects(target, ...sources) {
   const result = isPlainObject(target) ? { ...target } : {};

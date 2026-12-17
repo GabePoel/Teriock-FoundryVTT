@@ -63,7 +63,7 @@ export default class TeriockJournalEntryPage
    * @returns {boolean}
    */
   get isHidden() {
-    return !this.revealedSubpage && !game.settings.get("teriock", "showHiddenSubpages")
+    return !this.revealedSubpage && !(game.user.isGM && game.settings.get("teriock", "showHiddenSubpages"))
       && this.getFlag("teriock", "hiddenSubpage");
   }
 
