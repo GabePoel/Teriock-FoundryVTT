@@ -19,17 +19,18 @@ export default function EquipmentPanelPart(Base) {
 
     /** @inheritDoc */
     async getPanelParts() {
+      const icons = TERIOCK.DISPLAY.icons.manifest;
       const bars = this._withKindBar([
         {
-          icon: TERIOCK.DISPLAY.icons.manifest.equipment.equipmentType,
+          icon: icons.equipment.equipmentType,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentType.label"),
           wrappers: [this.equipmentType && getName(`equipment:${this.equipmentType}`)],
         },
-        this._offenseBar,
-        this._defenseBar,
-        this._rangeBar,
+        ...this._offenseBars,
+        ...this._defenseBars,
+        ...this._rangeBars,
         {
-          icon: TERIOCK.DISPLAY.icons.manifest.equipment.ammunition,
+          icon: icons.equipment.ammunition,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.ammunition.type.label"),
           wrappers: this.ammunition.enabled
             ? [
@@ -38,31 +39,30 @@ export default function EquipmentPanelPart(Base) {
             ]
             : [],
         },
-        this._consumableBar,
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
-          label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label"),
-          wrappers: [...Panel.simplifyTags(this._classificationTags)],
-        },
+        ...this._consumableBars,
+        ...this._classificationBars,
         ...this._metaphysicsBars,
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.armament.load,
-          label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.load"),
-          wrappers: [this.weight.tag, _loc("TERIOCK.SYSTEMS.Equipment.PANELS.minStr", { value: this.minStr })],
-        },
+        ...Panel.toBars(icons.armament.load, "TERIOCK.SYSTEMS.Armament.PANELS.load", [{
+          icon: icons.equipment.weight,
+          label: this.weight.tag,
+        }, {
+          icon: icons.equipment.minStr,
+          label: _loc("TERIOCK.SYSTEMS.Equipment.PANELS.minStr", { value: this.minStr }),
+        }]),
         this._attunableBar,
-        { ...this._priceBar, wrappers: [!this.hasSecrets && this.price.unitType === "finite" && this.price.tag] },
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.equipment.identify,
-          label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label"),
-          wrappers: Panel.simplifyTags(this._identificationTags),
-        },
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.equipment.storage,
-          label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.storage.enabled.label"),
-          wrappers: this.storage.enabled
-            ? [
-              _loc(
+        { ...this._priceBar, wrappers: [!this.hasSecrets && this.price.unitType === "finite" ? this.price.tag : ""] },
+        ...Panel.toBars(
+          icons.equipment.identify,
+          "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label",
+          this._identificationTags,
+        ),
+        ...Panel.toBars(
+          icons.equipment.storage,
+          "TERIOCK.SYSTEMS.Equipment.FIELDS.storage.enabled.label",
+          this.storage.enabled
+            ? [{
+              icon: icons.equipment.maxCount,
+              label: _loc(
                 `TERIOCK.SYSTEMS.Equipment.PANELS.carriedCount${this.storage.count.max === Infinity ? "NoMax" : ""}${
                   this.storage.count.value === 1 ? "Singular" : ""
                 }`,
@@ -71,16 +71,22 @@ export default function EquipmentPanelPart(Base) {
                   value: this.storage.count.value,
                 },
               ),
-              this.storage.weight.max.unitType !== "finite"
+            }, {
+              icon: icons.equipment.maxWeight,
+              label: this.storage.weight.max.unitType !== "finite"
                 ? _loc("TERIOCK.SYSTEMS.Equipment.PANELS.carriedWeightNoMax", { value: this.storage.weight.value })
                 : _loc("TERIOCK.SYSTEMS.Equipment.PANELS.carriedWeight", {
                   max: this.storage.weight.max.value.toString(),
                   value: this.storage.weight.value,
                 }),
-              _loc("TERIOCK.SYSTEMS.Equipment.PANELS.weightMultiplier", { value: this.storage.weight.multiplier }),
-            ]
+            }, {
+              icon: icons.equipment.weightMultiplier,
+              label: _loc("TERIOCK.SYSTEMS.Equipment.PANELS.weightMultiplier", {
+                value: this.storage.weight.multiplier,
+              }),
+            }]
             : [],
-        },
+        ),
       ]);
       return { ...(await super.getPanelParts()), bars };
     }

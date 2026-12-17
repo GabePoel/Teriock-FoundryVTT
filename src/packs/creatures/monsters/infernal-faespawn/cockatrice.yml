@@ -12,6 +12,10 @@ items:
         _key: "!actors.items.effects!31ae69b6c87992f5.31ae69b6c87992f5.4357qcXY1lZHIORs"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
+          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -24,21 +28,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-              class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-              @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Beastly Strength
-          skill: true
           slug: beastly-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -114,6 +114,20 @@ items:
         _key: "!actors.items.effects!31ae69b6c87992f5.31ae69b6c87992f5.KsEv4zB5lfNUqi6Y"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.47728b72f6c25e3b
+        description: >-
+          <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
+          @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and
+          begin @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then
+          they are considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to
+          have "lost" it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
+          @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
+          style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p><section
+          class="teriock-section" data-section="requirements"><p>You are not @Identifier[condition:dueling]{dueling} and
+          can only use this on an opponent.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may also @Identifier[ability:move]{Move} or make a
+          @Identifier[maneuver:active]{single action} @Wiki[Category:Duelist class abilities]{Duelist ability} as a
+          @Identifier[maneuver:reactive]{free reaction} to the @Identifier[core:targets]{target's} decision and
+          subsequent movement.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/duel.webp
         name: Duel
         system:
@@ -138,36 +152,26 @@ items:
           effectTypes:
             - duel-modifying
           interaction: manifest
-          overview:
-            base: >-
-              <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
-              @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and
-              begin @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then
-              they are considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered
-              to have "lost" it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
-              @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
-              style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p>
-            proficient: >-
-              <p>You may also @Identifier[ability:move]{Move} or make a @Identifier[maneuver:active]{single action}
-              @Wiki[Category:Duelist class abilities]{Duelist ability} as a @Identifier[maneuver:reactive]{free
-              reaction} to the @Identifier[core:targets]{target's} decision and subsequent movement.</p>
           powerSources:
             - spiritual
+          provisions:
+            - skill
+            - standard
           range:
             raw: "30"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Duel
-          requirements: <p>You are not @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p>
-          skill: true
           slug: duel
-          standard: true
         type: ability
       - _id: Pw893HLnBwgHk24r
         _key: "!actors.items.effects!31ae69b6c87992f5.31ae69b6c87992f5.Pw893HLnBwgHk24r"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0f5fe78fc7536055
+        description: >-
+          <p>You vertically leap at @Identifier[core:movement-speed]{full speed} and horizontally leap at
+          @Identifier[core:movement-speed]{double speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/enhanced-leaping.webp
         name: Enhanced Leaping
         system:
@@ -206,10 +210,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You vertically leap at @Identifier[core:movement-speed]{full speed} and horizontally leap at
-              @Identifier[core:movement-speed]{double speed}.</p>
           powerSources:
             - martial
           range:
@@ -285,6 +285,15 @@ items:
         _key: "!actors.items.effects!31ae69b6c87992f5.31ae69b6c87992f5.g2uunYt4iNv3M7di"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0cc43ffe9a249c7
+        description: >-
+          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
+          @Identifier[core:healing]{heal} and regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This
+          does <i>not</i> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. If you were
+          @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings
+          you @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
+          @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
+          successfully regenerating @Identifier[core:hit-points-and-mana-points]{HP}. You may do this <i>even if you are
+          @Identifier[condition:burned]{burned}</i>.</p>
         img: systems/teriock/src/assets/thumbnails/ability/outsider-regenerating.webp
         name: Outsider Regenerating
         system:
@@ -315,16 +324,6 @@ items:
           kind: special
           limitation: <p>In sunlight only.</p>
           maneuver: passive
-          overview:
-            base: >-
-              <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
-              @Identifier[core:healing]{heal} and regain that many @Identifier[core:hit-points-and-mana-points]{HP}.
-              This does <i>not</i> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. If you were
-              @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{HP} loss, this
-              brings you @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
-              @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn}
-              without successfully regenerating @Identifier[core:hit-points-and-mana-points]{HP}. You may do this
-              <i>even if you are @Identifier[condition:burned]{burned}</i>.</p>
           powerSources:
             - magical
           preservedPaths:
@@ -342,6 +341,16 @@ items:
         _key: "!actors.items.effects!31ae69b6c87992f5.31ae69b6c87992f5.a56CFToD962rb5OB"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1a046cd851f312b9
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:poisoned]{poisoned}. The @Identifier[condition:poisoned]{poison} deals [[/damage
+          1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage
+          1d8[toxic]]]{1d8 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage
+          1d10[toxic]]]{1d10 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>@Identifier[core:targets]{Target}
+          @Identifier[condition:dead]{dies}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/poison-strike.webp
         name: Poison Strike
         system:
@@ -389,37 +398,25 @@ items:
             unit: hour
           effectTypes:
             - poison
-          endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
-          overview:
-            fluent: >-
-              <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-              @Identifier[core:damage]{damage}.</p>
-            proficient: >-
-              <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-              @Identifier[core:damage]{damage}.</p>
           powerSources:
             - alchemical
+          provisions:
+            - skill
           reference:
             license: teriock-tabletop
             wiki: Ability:Poison Strike
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-              @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-              @Identifier[core:damage]{damage}.</p>
-          skill: true
           slug: poison-strike
         type: ability
     folder: 481b13774ffecbdd
     img: systems/teriock/src/assets/thumbnails/creature/cockatrice.webp
     name: Cockatrice
     system:
-      appearance: <p>Brightly raptors with a resemblance to chickens.</p>
       br: 12
       description: >-
         <p>These creatures are believed to been created by
         @UUID[Compendium.teriock.tables.RollTable.c602ce7a824494c1]{demon}-@UUID[Compendium.teriock.tables.RollTable.f2c29b199c990ab7]{fae}
-        crossbreeds.</p>
+        crossbreeds.</p><section class="teriock-section" data-section="appearance"><p>Brightly raptors with a
+        resemblance to chickens.</p></section>
       families:
         - bird
         - infernal-faespawn

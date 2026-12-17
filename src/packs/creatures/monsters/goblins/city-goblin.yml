@@ -12,6 +12,9 @@ items:
         _key: "!actors.items.effects!502baa2fc007f5f5.502baa2fc007f5f5.LrzS85gwnYquEaWN"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.fbb5ba981c82f081
+        description: >-
+          <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:urban]{urban terrain}
+          at @Identifier[core:movement-speed]{normal speed}.</p>
         img: icons/environment/settlement/watchtower-city.webp
         name: City Native
         showIcon: 0
@@ -25,10 +28,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:urban]{urban
-              terrain} at @Identifier[core:movement-speed]{normal speed}.</p>
           powerSources:
             - martial
           range:
@@ -44,6 +43,7 @@ items:
         _key: "!actors.items.effects!502baa2fc007f5f5.502baa2fc007f5f5.3QHWOv3OO8VW7syw"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+        description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/digging.webp
         name: Digging
         system:
@@ -73,8 +73,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
           powerSources:
             - martial
           range:
@@ -244,6 +242,19 @@ items:
         _key: "!actors.items.effects!502baa2fc007f5f5.502baa2fc007f5f5.2HvYZ4VFlgpIWYa1"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.7060a27da46df3f2
+        description: >-
+          <p>A hypnotizing shimmer spreads through the air around you. Roll [[/sleep 1d8]]{1d8} to determine the
+          strength of this effect.</p><section class="teriock-section" data-section="fail"><p>Any creatures who have
+          fewer @Identifier[core:hit-points-and-mana-points]{HP} than the result of the die roll are rendered
+          @Identifier[condition:asleep]{asleep} until this effect ends.</p></section><section class="teriock-section"
+          data-section="proficient"><p>Instead roll [[/sleep 1d8 + (@p)d8]]{1d8 + Pd8}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>Instead roll [[/sleep 1d8 + (@f)d8]]{1d8 +
+          Fd8}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/sleep 1d8]]{1d8}.
+          @Identifier[core:targets]{Target} is also @Identifier[keyword:resistance]{resistant} to being
+          @Identifier[keyword:awaken]{awakened}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>The break of dawn. This also ends if the @Identifier[core:targets]{target} is
+          successfully @Identifier[keyword:awaken]{awakened}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/swift-sleep-aura.webp
         name: Swift Sleep Aura
         system:
@@ -292,63 +303,51 @@ items:
               type: target
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: aura
           duration:
             raw: "24"
             unit: hour
           elements:
             - life
-          endCondition: >-
-            <p>The break of dawn. This also ends if the @Identifier[core:targets]{target} is successfully
-            @Identifier[keyword:awaken]{awakened}.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
               triggers:
                 - dawn
               type: trigger
           featSaveAttribute: per
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/sleep
-            1d8]]{1d8}. @Identifier[core:targets]{Target} is also @Identifier[keyword:resistance]{resistant} to being
-            @Identifier[keyword:awaken]{awakened}.</p>
           interaction: feat
-          invoked: true
           kind: special
-          overview:
-            base: >-
-              <p>A hypnotizing shimmer spreads through the air around you. Roll [[/sleep 1d8]]{1d8} to determine the
-              strength of this effect.</p>
-            fluent: <p>Instead roll [[/sleep 1d8 + (@f)d8]]{1d8 + Fd8}.</p>
-            proficient: <p>Instead roll [[/sleep 1d8 + (@p)d8]]{1d8 + Pd8}.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - invoked
+            - rotator
+            - spell
+            - standard
           range:
             raw: "10"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Swift Sleep Aura
-          results:
-            fail: >-
-              <p>Any creatures who have fewer @Identifier[core:hit-points-and-mana-points]{HP} than the result of the
-              die roll are rendered @Identifier[condition:asleep]{asleep} until this effect ends.</p>
-          rotator: true
           slug: swift-sleep-aura
-          spell: true
-          standard: true
         type: ability
       - _id: SJ27l64cqqszowq2
         _key: "!actors.items.effects!502baa2fc007f5f5.502baa2fc007f5f5.SJ27l64cqqszowq2"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaa59cf7fb2b88ab
+        description: >-
+          <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take
+          it.</p><section class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] does not cost any
+          @Identifier[core:hit-points-and-mana-points]{MP} when used on @Identifier[property:searchable]{searchable
+          equipment}. Otherwise, it costs 1 @Identifier[core:hit-points-and-mana-points]{MP}.</p></section><section
+          class="teriock-section" data-section="requirements"><p>Target's bearer is @Identifier[condition:down]{down} or
+          target it @Identifier[property:searchable]{searchable}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/unglue.webp
         name: Unglue
         system:
@@ -359,30 +358,19 @@ items:
               type: common
           competence:
             raw: 1
-          costs:
-            primary:
-              mp:
-                description: >-
-                  <p>[[lookup @this.doc.name]] does not cost any @Identifier[core:hit-points-and-mana-points]{MP} when
-                  used on @Identifier[property:searchable]{searchable equipment}. Otherwise, it costs 1
-                  @Identifier[core:hit-points-and-mana-points]{MP}.</p>
           delivery: hand
           effectTypes:
             - stealing
           interaction: manifest
-          overview:
-            base: <p>@Identifier[core:targets]{Target} is no longer @Identifier[property:glued]{glued} and you take it.</p>
           powerSources:
             - spiritual
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Unglue
-          requirements: >-
-            <p>Target's bearer is @Identifier[condition:down]{down} or target it
-            @Identifier[property:searchable]{searchable}.</p>
-          skill: true
           slug: unglue
-          standard: true
           targets:
             - armament
         type: ability
@@ -390,11 +378,11 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/city-goblin.webp
     name: City Goblin
     system:
-      appearance: <p>Green skinned, with a slight build, wide eyes, and sharp features.</p>
       br: 2
       description: >-
         <p>@UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{Goblins} have only a loose grasp on reality and
-        are easily fooled. In combat, they prefer to attack in large numbers.</p>
+        are easily fooled. In combat, they prefer to attack in large numbers.</p><section class="teriock-section"
+        data-section="appearance"><p>Green skinned, with a slight build, wide eyes, and sharp features.</p></section>
       families:
         - goblin
       lifespan:
@@ -451,8 +439,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -536,8 +525,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -559,8 +548,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -644,8 +634,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

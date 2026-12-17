@@ -44,6 +44,12 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.GoKYH3JYvIjqMPQ3"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b61db587d3e3f26
+        description: >-
+          <p>You move on a distance up to your @Identifier[core:movement-speed]{movement speed} on the ground. If you
+          have a @Identifier[core:movement-speed]{fly speed} or @Identifier[core:movement-speed]{swim speed} then you
+          may move in the air or in water accordingly. This movement doesn't trigger
+          @Identifier[maneuver:reactive]{reactive abilities}.</p><section class="teriock-section"
+          data-section="trigger"><p>You @Identifier[interaction:attack]{attack} another creature.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/escape.webp
         name: Escape
         system:
@@ -54,25 +60,19 @@ items:
             base: r1
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You move on a distance up to your @Identifier[core:movement-speed]{movement speed} on the ground. If
-              you have a @Identifier[core:movement-speed]{fly speed} or @Identifier[core:movement-speed]{swim speed}
-              then you may move in the air or in water accordingly. This movement doesn't trigger
-              @Identifier[maneuver:reactive]{reactive abilities}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Escape
-          skill: true
           slug: escape
-          standard: true
           targets:
             - self
-          trigger: <p>You @Identifier[interaction:attack]{attack} another creature.</p>
           upgrades:
             competence:
               attribute: mov
@@ -82,6 +82,16 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.yC0cND1AEzXC1mA9"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+        description: >-
+          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in
+          a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which
+          the @Identifier[core:game-master]{GM} determines is appropriate for being
+          @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
+          @Identifier[condition:hidden]{hidden}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hide.webp
         name: Hide
         system:
@@ -98,28 +108,17 @@ items:
           delivery: self
           featSaveAttribute: snk
           interaction: feat
-          overview:
-            base: >-
-              <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-              @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-              @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Hide
-          requirements: >-
-            <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some
-            other feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-            @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-            @Identifier[condition:hidden]{hidden}.</p>
-          skill: true
           slug: hide
-          standard: true
           targets:
             - self
           upgrades:
@@ -133,6 +132,11 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.4nBiCwLZfNosk6W3"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+        description: >-
+          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+          @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and
+          horizontally leap at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
         name: Leaping
         system:
@@ -193,23 +197,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-              @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: >-
-              <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-              @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Leaping
-          skill: true
           slug: leaping
-          standard: true
           targets:
             - self
         type: ability
@@ -217,6 +215,7 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.zSu1IdhdGKTQljUD"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -230,8 +229,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -369,6 +366,9 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.WVIoa31AQPK1B9VD"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.19925cf09e2d82c7
+        description: >-
+          <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but have
+          @Identifier[core:movement-speed]{no walk speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/water-home.webp
         name: Water Home
         system:
@@ -393,10 +393,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but have
-              @Identifier[core:movement-speed]{no walk speed}.</p>
           powerSources:
             - martial
           range:
@@ -412,6 +408,14 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.6J3TY1SE1hTBSGuY"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+        description: >-
+          <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls}
+          into water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into
+          water is @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P}
+          times.</p></section><section class="teriock-section" data-section="fluent"><p>The
+          @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
+          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/diving.webp
         name: Diving
         system:
@@ -437,25 +441,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-            fluent: >-
-              <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-            proficient: >-
-              <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-              @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Diving
-          skill: true
           slug: diving
-          standard: true
           targets:
             - self
         type: ability
@@ -463,6 +459,9 @@ items:
         _key: "!actors.items.effects!d1a31784ee6f7d83.d1a31784ee6f7d83.ppBZ50EW4ula9CYV"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -499,20 +498,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -520,11 +516,6 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/fish.webp
     name: Fish
     system:
-      attributeIncrease: >-
-        <p>@Identifier[ability:low-strength]{Low Strength} if at least @Identifier[core:size]{size} 1.
-        @Identifier[ability:normal-strength]{Normal Strength} if at least @Identifier[core:size]{size} 2.
-        @Identifier[ability:beastly-strength]{Beastly Strength} if at least @Identifier[core:size]{size} 4.
-        @Identifier[ability:improved-strength]{Improved Strength} if at least @Identifier[core:size]{size} 5.</p>
       automations:
         - _id: e052984bed228186
           add:
@@ -576,7 +567,14 @@ items:
             - ability:normal-strength
             - ability:tiny-strength
           type: toggleChildren
-      hpIncrease: <p>Gain another hit die for every 1 additional size above 1.</p>
+      description: >-
+        <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional size
+        above 1.</p></section><section class="teriock-section"
+        data-section="attributeIncrease"><p>@Identifier[ability:low-strength]{Low Strength} if at least
+        @Identifier[core:size]{size} 1. @Identifier[ability:normal-strength]{Normal Strength} if at least
+        @Identifier[core:size]{size} 2. @Identifier[ability:beastly-strength]{Beastly Strength} if at least
+        @Identifier[core:size]{size} 4. @Identifier[ability:improved-strength]{Improved Strength} if at least
+        @Identifier[core:size]{size} 5.</p></section>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/fish.webp
         ring: true

@@ -12,6 +12,7 @@ items:
         _key: "!actors.items.effects!4bfca8305e63c9b8.4bfca8305e63c9b8.S3rc6FpWE2s6Lwun"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f1ec4acb8d744ed9
+        description: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/alert.webp
         name: Alert
         system:
@@ -32,8 +33,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}.</p>
           powerSources:
             - martial
           range:
@@ -84,6 +83,7 @@ items:
         _key: "!actors.items.effects!4bfca8305e63c9b8.4bfca8305e63c9b8.lN8MvTiUX5AzdShY"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.92112b64b67bbd8a
+        description: <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/fearless.webp
         name: Fearless
         system:
@@ -103,10 +103,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to being
-              @Identifier[condition:frightened]{frightened}.</p>
           powerSources:
             - martial
           range:
@@ -122,6 +118,9 @@ items:
         _key: "!actors.items.effects!4bfca8305e63c9b8.4bfca8305e63c9b8.jHlikAYQKX7YW6R2"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -166,19 +165,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -218,6 +215,7 @@ items:
         _key: "!actors.items.effects!4bfca8305e63c9b8.4bfca8305e63c9b8.NyM7AJD4MfiRUEJU"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -231,8 +229,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -338,6 +334,9 @@ items:
         _key: "!actors.items.effects!4bfca8305e63c9b8.4bfca8305e63c9b8.fIYEKIsCvjWW939M"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -373,20 +372,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -394,6 +390,11 @@ items:
         _key: "!actors.items.effects!4bfca8305e63c9b8.4bfca8305e63c9b8.epMB3TmYvD0Le4bR"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+          damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -417,15 +418,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Vitals Hack
-          results:
-            critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-          skill: true
           slug: vitals-hack
-          standard: true
           targets:
             - vitals
         type: ability

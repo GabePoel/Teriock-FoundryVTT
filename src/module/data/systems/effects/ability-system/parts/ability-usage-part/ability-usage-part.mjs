@@ -120,22 +120,36 @@ export default function AbilityUsagePart(Base) {
     }
 
     /**
-     * Expansion wrappers.
-     * @returns {string[]}
+     * Expansion panel bars.
+     * @returns {Teriock.Panels.PanelBar[]}
      */
-    get _expansionWrappers() {
-      return this.expansion.type
-        ? [
-          ["detonate", "ripple"].includes(this.expansion.type)
-            ? TERIOCK.CONFIG.attribute[this.expansion.featSaveAttribute]?.label
-            : "",
-          TERIOCK.CONFIG.ability.expansion[this.expansion.type]?.label || "",
-          this.expansion.range.tag,
-          FormulaField.exists(this.expansion.cap)
-            ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.expansionCap", { value: this.expansion.cap })
-            : "",
-        ]
-        : [];
+    get _expansionBars() {
+      const expansion = TERIOCK.CONFIG.ability.expansion[this.expansion.type];
+      if (!expansion) { return []; }
+      const icons = TERIOCK.DISPLAY.icons.manifest;
+      const label = _loc("TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label");
+      return [
+        {
+          icon: icons.expansionDelivery[this.expansion.type] ?? icons.ability.expansion,
+          label,
+          wrappers: [
+            expansion.label,
+            expansion.needsSaveAttribute
+              ? TERIOCK.CONFIG.attribute[this.expansion.featSaveAttribute]?.abbreviation
+              : "",
+          ],
+        },
+        { icon: icons.ability.expansionRange, label, wrappers: [this.expansion.range.tag] },
+        {
+          icon: icons.ability.expansionCap,
+          label,
+          wrappers: [
+            FormulaField.exists(this.expansion.cap)
+              ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.expansionCap", { value: this.expansion.cap })
+              : "",
+          ],
+        },
+      ];
     }
 
     /**

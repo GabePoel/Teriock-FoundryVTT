@@ -12,6 +12,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.BvKFMlOKwMf9JcI5"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.13b3d010d6b4a76d
+        description: >-
+          <p>You gain @Identifier[ability:battle-roar-aura]{Battle Roar Aura} and
+          @Identifier[keyword:improved]{Improved} @Identifier[ability:battle-cry]{Battle Cry}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/battle-roar.webp
         name: Battle Roar
         system:
@@ -28,10 +31,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:battle-roar-aura]{Battle Roar Aura} and
-              @Identifier[keyword:improved]{Improved} @Identifier[ability:battle-cry]{Battle Cry}.</p>
           powerSources:
             - martial
           range:
@@ -47,6 +46,20 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.dRR2QeePt2PSyvo6"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9e03052c5178aca2
+        description: >-
+          <section class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:frozen]{frozen}.</p></section><section class="teriock-section"
+          data-section="save"><p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}. At the end
+          of each of the @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If either of these
+          dice roll a 4, this effect ends. Target takes half as much @Identifier[core:damage]{damage} from this as they
+          would otherwise. This is calculated after any @Identifier[keyword:boosted]{boosts} or
+          @Identifier[keyword:deboosted]{deboosts}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 2d10[magic ice]]]{2d10 ice magic} @Identifier[core:damage]{damage}. Additionally, the
+          @Identifier[core:range]{range} of this increases by 5 feet.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+          @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+          ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/blue-dragon-breath.webp
         name: Blue Dragon Breath
         system:
@@ -75,8 +88,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: cone
           duration:
             raw: "10"
@@ -85,9 +97,6 @@ items:
             - temporal
           elements:
             - storm
-          endCondition: >-
-            <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               disabledToggles:
@@ -96,35 +105,41 @@ items:
               method: roll
               timing: end
               type: combat
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            2d10[magic ice]]]{2d10 ice magic} @Identifier[core:damage]{damage}. Additionally, the
-            @Identifier[core:range]{range} of this increases by 5 feet.</p>
           interaction: feat
           kind: special
           powerSources:
             - magical
+          provisions:
+            - heightenable
           range:
             raw: "30"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Blue Dragon Breath
-          results:
-            fail: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}.</p>
-            save: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}. At the end of each of the
-              @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a
-              4, this effect ends. Target takes half as much @Identifier[core:damage]{damage} from this as they would
-              otherwise. This is calculated after any @Identifier[keyword:boosted]{boosts} or
-              @Identifier[keyword:deboosted]{deboosts}.</p>
           slug: blue-dragon-breath
         type: ability
       - _id: PdOJumrJeIpDculA
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.PdOJumrJeIpDculA"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0a178e985ba3329b
+        description: >-
+          <p>You gain @Identifier[ability:innate-elder-sorcery]{Innate Elder Sorcery},
+          @Identifier[ability:elder-sorcery-adept]{Elder Sorcery Adept}, and @Identifier[ability:dragon-snapcast]{Dragon
+          Snapcast}. You are @Identifier[core:fluency-bonus]{fluent} in all of these. In addition, you automatically get
+          a +50 metaphysics bonus (a positive metaphysics penalty) to your @Identifier[core:elder-sorcery]{Elder
+          Sorcery} creation. Beyond this, you have an innate mastery of @Identifier[core:elder-sorcery]{Elder Sorcery}
+          akin to a native language that manifests in various ways. For one, you know words far beyond the ones listed
+          on the formal @Identifier[table:common-elder-sorcery-words]{charts}. When creating, casting, and learning
+          @Identifier[core:elder-sorcery]{Elder Sorcery}, you may assume to know all words (whether they are on the
+          @Identifier[table:common-elder-sorcery-words]{charts} or not) so long as they are of an OP that you would know
+          from @Identifier[ability:innate-elder-sorcery]{Innate Elder Sorcery}. It is up to the
+          @Identifier[core:game-master]{GM} to determine what the OP of a "nonstandard" word would be. You also always
+          have a universal +5 to your wording @Identifier[core:elder-sorcery]{Elder Sorcery} creation score and a +3 to
+          all others. You may also speak freely in @Identifier[core:elder-sorcery]{Elder Sorcery} without creating or
+          casting it. This freeform speech can be understood by anyone listening regardless of whether or not they know
+          @Identifier[core:elder-sorcery]{Elder Sorcery}. However, it <i>must</i> be true. Otherwise, you fumble as
+          though you had cast @Identifier[core:elder-sorcery]{Elder Sorcery}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/dragon-elder-sorcery.webp
         name: Dragon Elder Sorcery
         system:
@@ -192,25 +207,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:innate-elder-sorcery]{Innate Elder Sorcery},
-              @Identifier[ability:elder-sorcery-adept]{Elder Sorcery Adept}, and
-              @Identifier[ability:dragon-snapcast]{Dragon Snapcast}. You are @Identifier[core:fluency-bonus]{fluent} in
-              all of these. In addition, you automatically get a +50 metaphysics bonus (a positive metaphysics penalty)
-              to your @Identifier[core:elder-sorcery]{Elder Sorcery} creation. Beyond this, you have an innate mastery
-              of @Identifier[core:elder-sorcery]{Elder Sorcery} akin to a native language that manifests in various
-              ways. For one, you know words far beyond the ones listed on the formal
-              @Identifier[table:common-elder-sorcery-words]{charts}. When creating, casting, and learning
-              @Identifier[core:elder-sorcery]{Elder Sorcery}, you may assume to know all words (whether they are on the
-              @Identifier[table:common-elder-sorcery-words]{charts} or not) so long as they are of an OP that you would
-              know from @Identifier[ability:innate-elder-sorcery]{Innate Elder Sorcery}. It is up to the
-              @Identifier[core:game-master]{GM} to determine what the OP of a "nonstandard" word would be. You also
-              always have a universal +5 to your wording @Identifier[core:elder-sorcery]{Elder Sorcery} creation score
-              and a +3 to all others. You may also speak freely in @Identifier[core:elder-sorcery]{Elder Sorcery}
-              without creating or casting it. This freeform speech can be understood by anyone listening regardless of
-              whether or not they know @Identifier[core:elder-sorcery]{Elder Sorcery}. However, it <i>must</i> be true.
-              Otherwise, you fumble as though you had cast @Identifier[core:elder-sorcery]{Elder Sorcery}.</p>
           powerSources:
             - magical
           range:
@@ -226,6 +222,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.qoKB2dBqwgiFpIEC"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f0038b1115f1662f
+        description: >-
+          <p>You gain @Identifier[ability:instant-identify-sight]{Instant Identify Sight} and
+          @Identifier[ability:true-sight]{True Sight}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/dragon-sight.webp
         name: Dragon Sight
         system:
@@ -241,10 +240,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:instant-identify-sight]{Instant Identify Sight} and
-              @Identifier[ability:true-sight]{True Sight}.</p>
           powerSources:
             - magical
           range:
@@ -296,6 +291,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.amGziUsiNBpCYAyD"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -340,19 +338,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -360,6 +356,12 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.2hmzeN8Vs5TYtjmJ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.2ec8c915bc58079a
+        description: >-
+          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
+          that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
+          @Identifier[core:hit-points-and-mana-points]{hit die}. If you take @Identifier[damage:fire]{fire damage}, this
+          effect doesn't apply on your next @Identifier[core:turns]{turn}.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:alive]{alive}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/improved-healing-factor.webp
         name: Improved Healing Factor
         system:
@@ -384,12 +386,6 @@ items:
           kind: special
           limitation: <p>Only in vicinity of lair.</p>
           maneuver: passive
-          overview:
-            base: >-
-              <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and
-              regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
-              @Identifier[core:hit-points-and-mana-points]{hit die}. If you take @Identifier[damage:fire]{fire damage},
-              this effect doesn't apply on your next @Identifier[core:turns]{turn}.</p>
           powerSources:
             - primal
           preservedPaths:
@@ -399,7 +395,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Healing Factor
-          requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
           slug: improved-healing-factor
           targets:
             - self
@@ -408,6 +403,11 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.D42UQ0dfI2mzeOMg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.869a140ee9b11910
+        description: >-
+          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:revitalizing]{revitalize}
+          and regain that many @Identifier[core:hit-points-and-mana-points]{MP}. This does <i>not</i> consume your
+          @Identifier[core:hit-points-and-mana-points]{mana die}.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:alive]{alive}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/improved-revitalizing-factor.webp
         name: Improved Revitalizing Factor
         system:
@@ -432,12 +432,6 @@ items:
           kind: special
           limitation: <p>Only in vicinity of lair.</p>
           maneuver: passive
-          overview:
-            base: >-
-              <p>At the start of each of your @Identifier[core:turns]{turns}, you
-              @Identifier[core:revitalizing]{revitalize} and regain that many
-              @Identifier[core:hit-points-and-mana-points]{MP}. This does <i>not</i> consume your
-              @Identifier[core:hit-points-and-mana-points]{mana die}.</p>
           powerSources:
             - primal
           preservedPaths:
@@ -447,7 +441,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Revitalizing Factor
-          requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
           slug: improved-revitalizing-factor
           targets:
             - self
@@ -488,6 +481,11 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.0Mj64XuKzsFzlcSP"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.eabb35503034070a
+        description: >-
+          <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
+          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
         img: systems/teriock/src/assets/thumbnails/ability/monstrous-strength.webp
         name: Monstrous Strength
         system:
@@ -522,12 +520,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-              @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
-              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
-              @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -547,6 +539,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.UD3MhJLBGCHcC4p8"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+        description: >-
+          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+          light.</p>
         img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
         name: Night Vision
         system:
@@ -573,10 +568,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is
-              dim light.</p>
           powerSources:
             - martial
           range:
@@ -592,6 +583,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.6FGzCZJ3RuGau4i9"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f011ddb94a535975
+        description: >-
+          <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
+          @Identifier[core:armor-class]{AV} for the purpose of [[lookup @this.doc.name]].</p><section
+          class="teriock-section" data-section="fail"><p>The @Identifier[core:interactions]{attack's} effect
+          applies.</p></section><section class="teriock-section"
+          data-section="save"><p>@Pack[teriock.equipment]{Equipment} that delivers
+          @Identifier[interaction:attack]{attack} you @Identifier[interaction:block]{block} becomes
+          @Identifier[property:shattered]{shattered}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/shattering-armor.webp
         name: Shattering Armor
         system:
@@ -612,20 +611,11 @@ items:
             base: r1
           interaction: block
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
-              @Identifier[core:armor-class]{AV} for the purpose of [[lookup @this.doc.name]].</p>
           powerSources:
             - magical
           reference:
             license: teriock-tabletop
             wiki: Ability:Shattering Armor
-          results:
-            fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-            save: >-
-              <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[interaction:attack]{attack} you
-              @Identifier[interaction:block]{block} becomes @Identifier[property:shattered]{shattered}.</p>
           slug: shattering-armor
           targets:
             - armament
@@ -665,6 +655,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.LDpHxRmD0RYuwJcF"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8c5210488cd87198
+        description: >-
+          <p>You are @Identifier[keyword:adept]{adept} at @Wiki[Category:Storm Mage class abilities]{abilities} you get
+          from ranks in @Identifier[class:storm-mage]{Storm Mage}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/storm-mage-adept.webp
         name: Storm Mage Adept
         system:
@@ -683,10 +676,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:adept]{adept} at @Wiki[Category:Storm Mage class abilities]{abilities} you
-              get from ranks in @Identifier[class:storm-mage]{Storm Mage}.</p>
           powerSources:
             - martial
           range:
@@ -702,6 +691,13 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.T8j14MLwkezc4b2E"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.868cdb05c34a7654
+        description: >-
+          <p>You know celestial OP 1 @Identifier[table:common-elder-sorcery-words]{Elder Sorcery words} and those of
+          every element.</p><p>@Embed[table:common-elder-sorcery-words ops=1 caption=false]</p><section
+          class="teriock-section" data-section="proficient"><p>The OP of words you know is 1 + (3 ×
+          @Identifier[core:proficiency-bonus]{P}).</p></section><section class="teriock-section"
+          data-section="fluent"><p>The OP of words you know is 1 + (3 ×
+          @Identifier[core:fluency-bonus]{F}).</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/all-elder-sorcery-words.webp
         name: All Elder Sorcery Words
         system:
@@ -736,7 +732,6 @@ items:
           delivery: self
           duration:
             unit: passive
-          elderSorcery: true
           elements:
             - flame
             - life
@@ -748,14 +743,10 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You know celestial OP 1 @Identifier[table:common-elder-sorcery-words]{Elder Sorcery words} and those of
-              every element.</p><p>@Embed[table:common-elder-sorcery-words ops=1 caption=false]</p>
-            fluent: <p>The OP of words you know is 1 + (3 × @Identifier[core:fluency-bonus]{F}).</p>
-            proficient: <p>The OP of words you know is 1 + (3 × @Identifier[core:proficiency-bonus]{P}).</p>
           powerSources:
             - magical
+          provisions:
+            - elderSorcery
           range:
             unit: self
           reference:
@@ -769,6 +760,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.UUUKXwAjzgj2REoa"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1DpSwqGbKUAvbn3q
+        description: >-
+          <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
+          @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
         name: Battle Cry
         system:
@@ -783,22 +777,19 @@ items:
           improvement: <p>You are @Identifier[keyword:adept]{adept} at @Identifier[ability:battle-cry-aura]{Battle Cry Aura}.</p>
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
-              @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.improvement
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry
-          skill: true
           slug: battle-cry
-          standard: true
           targets:
             - self
         type: ability
@@ -806,6 +797,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.uJ31MZwSOzzH6noP"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf8b295f6088182
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+          @Identifier[condition:deaf]{deaf}.</p></section><section class="teriock-section"
+          data-section="fail"><p>@Identifier[core:targets]{Targets} become
+          @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{targets'}
+          @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+          ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-aura.webp
         name: Battle Cry Aura
         system:
@@ -824,20 +823,15 @@ items:
             raw: 1
           costs:
             components:
-              verbal:
-                type: tag
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: aura
           duration:
             raw: "1"
             unit: minute
           effectTypes:
             - loud
-          endCondition: >-
-            <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
@@ -846,23 +840,25 @@ items:
           interaction: feat
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             raw: "10"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry Aura
-          requirements: <p>@Identifier[core:targets]{Target} is not @Identifier[condition:deaf]{deaf}.</p>
-          results:
-            fail: <p>@Identifier[core:targets]{Targets} become @Identifier[condition:frightened]{frightened}.</p>
-          skill: true
           slug: battle-cry-aura
-          standard: true
         type: ability
       - _id: HRbwHnfVODnlGoZ8
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.HRbwHnfVODnlGoZ8"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
+        description: >-
+          <p>You @Identifier[keyword:resistance]{resist} being
+          @Identifier[condition:frightened]{frightened}.</p><section class="teriock-section"
+          data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
         name: Battle Cry Resistance
         system:
@@ -880,22 +876,20 @@ items:
             unit: minute
           effectTypes:
             - resistance
-          endCondition: <p>You die or 1 minute passes without combat.</p>
           executionTime:
             base: a0
           interaction: manifest
-          overview:
-            base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry Resistance
-          skill: true
           slug: battle-cry-resistance
-          standard: true
           targets:
             - self
         type: ability
@@ -903,6 +897,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.LzDV9X5SWi9hk7cX"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.15d5f45cbc367c6c
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+          @Identifier[condition:deaf]{deaf}.</p></section><section class="teriock-section"
+          data-section="fail"><p>@Identifier[core:targets]{Targets} become
+          @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{targets'}
+          @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+          ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-roar-aura.webp
         name: Battle Roar Aura
         system:
@@ -922,20 +924,15 @@ items:
             raw: 1
           costs:
             components:
-              verbal:
-                type: tag
+              - verbal
             primary:
-              mp:
-                formula: "2"
+              mp: "2"
           delivery: aura
           duration:
             raw: "1"
             unit: minute
           effectTypes:
             - loud
-          endCondition: >-
-            <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
@@ -950,15 +947,16 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Roar Aura
-          requirements: <p>@Identifier[core:targets]{Target} is not @Identifier[condition:deaf]{deaf}.</p>
-          results:
-            fail: <p>@Identifier[core:targets]{Targets} become @Identifier[condition:frightened]{frightened}.</p>
           slug: battle-roar-aura
         type: ability
       - _id: QIyE39yR6FSUgbC0
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.QIyE39yR6FSUgbC0"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
+          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -972,21 +970,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-              class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-              @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Beastly Strength
-          skill: true
           slug: beastly-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -998,6 +992,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.C7TAcB0bFAW3C8lW"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.7f2c07ecd19cff4a
+        description: >-
+          <p>You are @Identifier[keyword:adept]{adept} at creating, casting, and learning
+          @Identifier[core:elder-sorcery]{Elder Sorcery}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/elder-sorcery-adept.webp
         name: Elder Sorcery Adept
         system:
@@ -1018,10 +1015,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:adept]{adept} at creating, casting, and learning
-              @Identifier[core:elder-sorcery]{Elder Sorcery}.</p>
           powerSources:
             - martial
           range:
@@ -1037,6 +1030,29 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.srbuD8ELqLUO3s8y"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0q5khIx32nw3ihVe
+        description: >-
+          <p>You may create 1 custom "rotator" @Identifier[keyword:spell]{spell} using
+          @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
+          @Identifier[core:elder-sorcery]{Elder Sorcery} creation rules are dictated to you by your
+          @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this spell is
+          not always available to you. You have to "rotate" into having it prepared. This spell may have a maximum
+          number of @Identifier[table:common-elder-sorcery-words]{words} equal to your
+          @Identifier[core:leveling-up]{level}. Your @Identifier[core:game-master]{GM} may allow you to "improvise"
+          @Identifier[keyword:spell]{spells} as well, using whatever rules they wish.</p><section
+          class="teriock-section" data-section="costHp"><p>Creation cost is at least 3 ×
+          @Identifier[core:hit-points-and-mana-points]{HP} of the spell itself.</p></section><section
+          class="teriock-section" data-section="costMp"><p>Creation cost is at least 1
+          @Identifier[core:hit-points-and-mana-points]{MP} per @Identifier[core:elder-sorcery]{OP} of <i>each</i>
+          @Identifier[table:common-elder-sorcery-words]{word} in the spell plus 3 ×
+          @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p></section><section
+          class="teriock-section" data-section="componentMaterial"><p>Creation cost is at least 3 × the material
+          components of the spell itself.</p></section><section class="teriock-section" data-section="proficient"><p>You
+          may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom "rotator" @Identifier[keyword:spell]{spells}
+          where @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
+          @Identifier[archetype:mage]{mage classes}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>In addition to the spells that you create, you can learn
+          @Identifier[core:proficiency-bonus]{P} additional spells from other @Identifier[core:elder-sorcery]{Elder
+          Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for more information.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/elder-sorcery-creation.webp
         name: Elder Sorcery Creation
         system:
@@ -1071,21 +1087,8 @@ items:
             raw: 1
           costs:
             components:
-              material:
-                description: <p>Creation cost is at least 3 × the material components of the spell itself.</p>
-                type: description
-            primary:
-              hp:
-                description: >-
-                  <p>Creation cost is at least 3 × @Identifier[core:hit-points-and-mana-points]{HP} of the spell
-                  itself.</p>
-              mp:
-                description: >-
-                  <p>Creation cost is at least 1 @Identifier[core:hit-points-and-mana-points]{MP} per
-                  @Identifier[core:elder-sorcery]{OP} of <i>each</i> @Identifier[table:common-elder-sorcery-words]{word}
-                  in the spell plus 3 × @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p>
+              - material
           delivery: sight
-          elderSorcery: true
           executionTime:
             base: Long Rest
             slow:
@@ -1093,31 +1096,15 @@ items:
           interaction: manifest
           kind: special
           maneuver: slow
-          overview:
-            base: >-
-              <p>You may create 1 custom "rotator" @Identifier[keyword:spell]{spell} using
-              @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
-              @Identifier[core:elder-sorcery]{Elder Sorcery} creation rules are dictated to you by your
-              @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this spell
-              is not always available to you. You have to "rotate" into having it prepared. This spell may have a
-              maximum number of @Identifier[table:common-elder-sorcery-words]{words} equal to your
-              @Identifier[core:leveling-up]{level}. Your @Identifier[core:game-master]{GM} may allow you to "improvise"
-              @Identifier[keyword:spell]{spells} as well, using whatever rules they wish.</p>
-            fluent: >-
-              <p>In addition to the spells that you create, you can learn @Identifier[core:proficiency-bonus]{P}
-              additional spells from other @Identifier[core:elder-sorcery]{Elder Sorcery} users. See
-              @Identifier[core:elder-sorcery]{Elder Sorcery} for more information.</p>
-            proficient: >-
-              <p>You may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom "rotator"
-              @Identifier[keyword:spell]{spells} where @Identifier[archetype:mage]{MR} is the number of
-              @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}.</p>
           powerSources:
             - magical
+          provisions:
+            - elderSorcery
+            - ritual
+            - skill
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation
-          ritual: true
-          skill: true
           slug: elder-sorcery-creation
           targets:
             - self
@@ -1126,6 +1113,7 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.UqPGJudLsb77kpSH"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
+        description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
         img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
         name: Ethereal Senses
         system:
@@ -1155,10 +1143,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
-              feet.</p>
           powerSources:
             - magical
             - primal
@@ -1176,6 +1160,10 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.kTYioKzXLRXfMUZ6"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+        description: >-
+          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
         name: Giant Strength
         system:
@@ -1195,21 +1183,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Giant Strength
-          skill: true
           slug: giant-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -1221,6 +1205,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.N3gpFQOHF92x5dO0"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+        description: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -1234,20 +1221,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-              piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Armor Piercing
-          skill: true
           slug: improved-armor-piercing
-          standard: true
           targets:
             - self
         type: ability
@@ -1255,6 +1239,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.ALV4G9pwQeaEo7ih"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+        description: >-
+          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
         name: Improved Strength
         system:
@@ -1268,20 +1255,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-              @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Strength
-          skill: true
           slug: improved-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -1293,6 +1277,22 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.Fd2kOZ1CEYqnQhqc"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.27zO2KeT0yhBfCL3
+        description: >-
+          <p>You gain @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation} and
+          @Identifier[ability:all-elder-sorcery-words]{All Elder Sorcery Words}. In addition, you can create
+          @Identifier[core:elder-sorcery]{Elder Sorcery} spells on a @Identifier[core:short-rest]{short rest} instead of
+          a @Identifier[core:long-rest]{long rest}. Creating @Identifier[core:elder-sorcery]{Elder Sorcery} spells in
+          combat has the same consequences and penalties as typical casters would have with creating them during a
+          @Identifier[core:short-rest]{short rest}. You can create, cast, and learn spells with any
+          "grammar".</p><section class="teriock-section" data-section="proficient"><p>You are
+          @Identifier[core:proficiency-bonus]{proficient} at @Identifier[ability:elder-sorcery-creation]{Elder Sorcery
+          Creation} and @Identifier[ability:all-elder-sorcery-words]{All Elder Sorcery Words} and also always gain a
+          +(10 * @Identifier[core:proficiency-bonus]{P}) experience bonus during @Identifier[core:elder-sorcery]{Elder
+          Sorcery} spell creation.</p></section><section class="teriock-section" data-section="fluent"><p>You are
+          @Identifier[core:fluency-bonus]{fluent} at @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation}
+          and @Identifier[ability:all-elder-sorcery-words]{All Elder Sorcery Words} and also always gain a +(10 *
+          @Identifier[core:fluency-bonus]{F}) experience bonus during @Identifier[core:elder-sorcery]{Elder Sorcery}
+          spell creation.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/innate-elder-sorcery.webp
         name: Innate Elder Sorcery
         system:
@@ -1378,26 +1378,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation} and
-              @Identifier[ability:all-elder-sorcery-words]{All Elder Sorcery Words}. In addition, you can create
-              @Identifier[core:elder-sorcery]{Elder Sorcery} spells on a @Identifier[core:short-rest]{short rest}
-              instead of a @Identifier[core:long-rest]{long rest}. Creating @Identifier[core:elder-sorcery]{Elder
-              Sorcery} spells in combat has the same consequences and penalties as typical casters would have with
-              creating them during a @Identifier[core:short-rest]{short rest}. You can create, cast, and learn spells
-              with any "grammar".</p>
-            fluent: >-
-              <p>You are @Identifier[core:fluency-bonus]{fluent} at @Identifier[ability:elder-sorcery-creation]{Elder
-              Sorcery Creation} and @Identifier[ability:all-elder-sorcery-words]{All Elder Sorcery Words} and also
-              always gain a +(10 * @Identifier[core:fluency-bonus]{F}) experience bonus during
-              @Identifier[core:elder-sorcery]{Elder Sorcery} spell creation.</p>
-            proficient: >-
-              <p>You are @Identifier[core:proficiency-bonus]{proficient} at
-              @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation} and
-              @Identifier[ability:all-elder-sorcery-words]{All Elder Sorcery Words} and also always gain a +(10 *
-              @Identifier[core:proficiency-bonus]{P}) experience bonus during @Identifier[core:elder-sorcery]{Elder
-              Sorcery} spell creation.</p>
           powerSources:
             - martial
           range:
@@ -1413,6 +1393,12 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.ICp5jqsEH5bupT5h"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4qlym1B7834oXLoB
+        description: >-
+          <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
+          @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
+          @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament. You
+          also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a creature, you
+          learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting it.</p>
         img: systems/teriock/src/assets/thumbnails/ability/instant-identify-sight.webp
         name: Instant Identify Sight
         system:
@@ -1432,14 +1418,6 @@ items:
             - storm
           interaction: manifest
           kind: special
-          overview:
-            base: >-
-              <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
-              @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
-              @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament.
-              You also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a
-              creature, you learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting
-              it.</p>
           powerSources:
             - magical
           range:
@@ -1457,6 +1435,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.uAwKag1IKNhZXc0V"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+        description: >-
+          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+          triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+          @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -1470,29 +1456,23 @@ items:
             base: r0
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-              triggering @Identifier[core:damage]{damage}.</p>
-            proficient: >-
-              <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-              @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Mêlée Damage Boost
-          skill: true
           slug: melee-damage-boost
-          standard: true
-          trigger: >-
-            <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-            @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: OD0zBI2bd8xdKz2l
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.OD0zBI2bd8xdKz2l"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3RmQZ2V83ob5T8p7
+        description: >-
+          <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
+          @Identifier[ability:perceive]{Perceive}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/scouting.webp
         name: Scouting
         system:
@@ -1508,20 +1488,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You have a @Identifier[core:boons-and-banes]{boon} on checks made with
-              @Identifier[ability:perceive]{Perceive}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Scouting
-          skill: true
           slug: scouting
-          standard: true
           targets:
             - self
           upgrades:
@@ -1535,6 +1512,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.26uSDL4bvWsDdjmL"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.DYr6GrWagYhH1EZW
+        description: >-
+          <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p><section
+          class="teriock-section" data-section="requirements"><p>You are holding the target.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/shattering-grip.webp
         name: Shattering Grip
         system:
@@ -1548,22 +1528,18 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: hand
           effectTypes:
             - destruction
           executionTime:
             base: a2
           interaction: manifest
-          overview:
-            base: <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p>
           powerSources:
             - martial
           reference:
             license: teriock-tabletop
             wiki: Ability:Shattering Grip
-          requirements: <p>You are holding the target.</p>
           slug: shattering-grip
           targets:
             - armament
@@ -1572,6 +1548,12 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.OnaLvuA5Y8KqBEil"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ItRjMpo3XSZAYYQQ
+        description: >-
+          <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
+          @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
+          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/supernatural-strength.webp
         name: Supernatural Strength
         system:
@@ -1586,13 +1568,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
-              @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-              @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
-              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
-              @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -1612,6 +1587,11 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.fdd81e815b614df0.P8UqjiL0D8Da7IjS"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f13e7972af002054
+        description: >-
+          <p>You gain @Identifier[ability:scouting]{Scouting} and @Identifier[ability:ethereal-senses]{Ethereal Senses}
+          and can see @Identifier[condition:invisible]{invisible} things within 120 feet. You can also see through
+          @Identifier[keyword:illusionary]{illusions} and @Identifier[keyword:transformed]{transformations} within 120
+          feet. You may be able to through other effects as well at @Identifier[core:game-master]{GM} discretion.</p>
         img: systems/teriock/src/assets/thumbnails/ability/true-sight.webp
         name: True Sight
         system:
@@ -1656,13 +1636,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:scouting]{Scouting} and @Identifier[ability:ethereal-senses]{Ethereal
-              Senses} and can see @Identifier[condition:invisible]{invisible} things within 120 feet. You can also see
-              through @Identifier[keyword:illusionary]{illusions} and @Identifier[keyword:transformed]{transformations}
-              within 120 feet. You may be able to through other effects as well at @Identifier[core:game-master]{GM}
-              discretion.</p>
           powerSources:
             - magical
           range:
@@ -1682,20 +1655,22 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/blue-dragon.webp
     name: Blue Dragon
     system:
-      appearance: <p>Massive reptilians with wings.</p>
       br: 60
       description: >-
         <p>@UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} are extremely intelligent and natively
-        speak the @Identifier[core:elder-sorcery]{language of creation}. They may have other abilities not listed.</p>
+        speak the @Identifier[core:elder-sorcery]{language of creation}. They may have other abilities not
+        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1
+        additional size.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain another mana
+        die for every 1 additional size.</p></section><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 5 @Identifier[class:storm-mage]{Storm
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Massive reptilians with
+        wings.</p></section>
       families:
         - dragon
-      hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
-      innateRanks: <p>Innately @Pack[teriock.classes]{rank} 5 @Identifier[class:storm-mage]{Storm Mage}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/blue-dragon.webp
         ring: true
         ringImg: systems/teriock/src/assets/thumbnails/token/blue-dragon.webp
-      mpIncrease: <p>Gain another mana die for every 1 additional size.</p>
       powerSources:
         - magical
       reference:
@@ -1724,6 +1699,13 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.4a095aaed0254ec3.NGCuRUaVtXnxAbRe"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ac35fb736d8bd407
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic]]]{1d4 magic}
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/arcane-ray.webp
         name: Arcane Ray
         system:
@@ -1739,33 +1721,39 @@ items:
             - damaging
           elements:
             - celestial
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Arcane Ray
-          results:
-            critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target}.</p>
           slug: arcane-ray
-          spell: true
-          standard: true
         type: ability
       - _id: aCWLNsvSFjEuLTyl
         _key: "!actors.items.effects!fdd81e815b614df0.4a095aaed0254ec3.aCWLNsvSFjEuLTyl"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.30358f2e8d9b3a0a
+        description: >-
+          <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+          they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+          @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient} nor
+          @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
+          @Identifier[property:magelore]{magelore} armaments.</p><section class="teriock-section"
+          data-section="proficient"><p>If you are @Identifier[core:proficiency-bonus]{proficient} with an
+          @Pack[teriock.abilities]{ability} you use through your @Identifier[property:magelore]{magelore} armaments, you
+          regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
+          @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="fluent"><p>If
+          you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use through your
+          @Identifier[property:magelore]{magelore} armaments, you regain the @Identifier[core:fluency-bonus]{fluency
+          bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/staff-touch.webp
         name: Staff Touch
         system:
@@ -1778,31 +1766,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
-              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
-              @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
-              nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} armaments.</p>
-            fluent: >-
-              <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} armaments, you regain the
-              @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
-            proficient: >-
-              <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
-              @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Staff Touch
-          skill: true
           slug: staff-touch
-          standard: true
           targets:
             - self
         type: ability
@@ -1850,7 +1824,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.7de0d6d87ef04c0b
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is always
+          <p>An <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is always
           @Identifier[keyword:unblockable]{UB}.</p>
         img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
         name: Unblockable
@@ -1949,8 +1923,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -2012,8 +1987,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -2035,7 +2010,7 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.7de0d6d87ef04c0b
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is always
+          <p>An <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is always
           @Identifier[keyword:unblockable]{UB}.</p>
         img: systems/teriock/src/assets/thumbnails/property/unblockable.webp
         name: Unblockable
@@ -2111,6 +2086,15 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.iW8fPoNXQ9X2U6nu.UTE4vX4qQBQ5SaJA"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.bfc814239c917d05
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:frozen]{frozen}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>The @Identifier[core:targets]{target} automatically fails the first [[/roll
+          2d4]]{2d4} roll.</p></section><section class="teriock-section" data-section="heightened"><p>For each
+          additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
+          ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{target's} actions, they
+          roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/ice-ball.webp
         name: Ice Ball
         system:
@@ -2136,9 +2120,6 @@ items:
             - temporal
           elements:
             - storm
-          endCondition: >-
-            <p>At the start of each of the @Identifier[core:targets]{target's} actions, they roll [[/roll 2d4]]{2d4}. If
-            either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               disabledToggles:
@@ -2157,31 +2138,35 @@ items:
               method: roll
               skip: 1
               type: combat
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d4[magic ice]]]{1d4 ice magic} @Identifier[core:damage]{damage} as well.</p>
           piercing:
             raw: 2
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "30"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Ice Ball
-          results:
-            critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-            hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:frozen]{frozen}.</p>
           slug: ice-ball
-          spell: true
-          standard: true
         type: ability
       - _id: mF8W0tXnFIwY7ClK
         _key: "!actors.items.effects!fdd81e815b614df0.iW8fPoNXQ9X2U6nu.mF8W0tXnFIwY7ClK"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.95134173d346c11d
+        description: >-
+          <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
+          @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
+          @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament. You
+          also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a creature, you
+          learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting it.</p><section
+          class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
+          @Identifier[core:targets]{target}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/identify.webp
         name: Identify
         system:
@@ -2202,32 +2187,22 @@ items:
             slow:
               raw: "10"
               unit: minute
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
-            @Identifier[core:targets]{target}.</p>
           interaction: manifest
           maneuver: slow
-          overview:
-            base: >-
-              <p>If the @Identifier[core:targets]{target} is an @Pack[teriock.equipment]{armament}, you know if it is
-              @Identifier[property:magic]{magical} and what its @Pack[teriock.properties]{properties} or
-              @Pack[teriock.abilities]{abilities} are, as well as any ongoing spells that are affecting the armament.
-              You also learn the name of the object, if it has one. If the @Identifier[core:targets]{target} is a
-              creature, you learn what ongoing or @Identifier[core:sustained]{sustained spells}, if any, are affecting
-              it.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - ritual
+            - spell
+            - standard
           range:
             raw: "5"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Identify
-          ritual: true
           slug: identify
-          spell: true
-          standard: true
           targets:
             - armament
             - creature
@@ -2236,6 +2211,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.iW8fPoNXQ9X2U6nu.XGWcDOE95PgdyWli"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.be58f3fa3692eede
+        description: >-
+          <p>You gain @Identifier[ability:simple-illusion-creation]{Simple Illusion Creation} and
+          @Identifier[ability:detect-illusion]{Detect Illusion}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/illusionary-arts.webp
         name: Illusionary Arts
         system:
@@ -2248,20 +2226,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:simple-illusion-creation]{Simple Illusion Creation} and
-              @Identifier[ability:detect-illusion]{Detect Illusion}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Illusionary Arts
-          skill: true
           slug: illusionary-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -2269,6 +2244,13 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.iW8fPoNXQ9X2U6nu.tJclZapWI7l0kdLc"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.fe210e6f35d67501
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d6[magic]]]{1d6 magic}
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/lightning-ray.webp
         name: Lightning Ray
         system:
@@ -2285,33 +2267,33 @@ items:
             - lightning
           elements:
             - storm
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Lightning Ray
-          results:
-            critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target}.</p>
           slug: lightning-ray
-          spell: true
-          standard: true
         type: ability
       - _id: QPMcUebc8QxWHnWQ
         _key: "!actors.items.effects!fdd81e815b614df0.iW8fPoNXQ9X2U6nu.QPMcUebc8QxWHnWQ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.16e6d790f80ca4e1
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>You know if the @Identifier[core:targets]{target} is
+          @Identifier[keyword:illusionary]{illusionary}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You also know what <i>type</i> of @Identifier[keyword:illusionary]{illusion} it
+          is (Minor, Full, or Greater) as well as the @Identifier[core:difficulty-class]{DC} needed to
+          @Identifier[ability:disbelieve]{Disbelieve} it. This does not count as "disbelieving" the
+          illusion.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/detect-illusion.webp
         name: Detect Illusion
         system:
@@ -2323,24 +2305,18 @@ items:
             - mental
           elements:
             - storm
-          heightenable: true
-          overview:
-            proficient: >-
-              <p>You also know what <i>type</i> of @Identifier[keyword:illusionary]{illusion} it is (Minor, Full, or
-              Greater) as well as the @Identifier[core:difficulty-class]{DC} needed to
-              @Identifier[ability:disbelieve]{Disbelieve} it. This does not count as "disbelieving" the illusion.</p>
           piercing:
             raw: 2
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Detect Illusion
-          results:
-            hit: <p>You know if the @Identifier[core:targets]{target} is @Identifier[keyword:illusionary]{illusionary}.</p>
           slug: detect-illusion
-          spell: true
-          standard: true
           targets:
             - area
             - armament
@@ -2350,6 +2326,11 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.iW8fPoNXQ9X2U6nu.dnVCuxZHlu36Wy3l"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6d663fd2b1fa3a13
+        description: >-
+          <p>You create a @Identifier[keyword:illusionary]{minor illusion} of a simple object or effect that fits within
+          your hand. As soon as it leaves your hand, the illusion fades.</p><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+          @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/simple-illusion-creation.webp
         name: Simple Illusion Creation
         system:
@@ -2374,26 +2355,20 @@ items:
             - illusion
           elements:
             - storm
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-            @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
           illusionLevel: 1
           interaction: manifest
-          overview:
-            base: >-
-              <p>You create a @Identifier[keyword:illusionary]{minor illusion} of a simple object or effect that fits
-              within your hand. As soon as it leaves your hand, the illusion fades.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Simple Illusion Creation
           slug: simple-illusion-creation
-          spell: true
-          standard: true
           targets:
             - self
         type: ability
@@ -2426,6 +2401,10 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.sMsWGrGzjxmEFclJ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3f227e1c3fb85be3
+        description: >-
+          <p>You gain @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation},
+          @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
+          @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/storm-elder-sorcery.webp
         name: Storm Elder Sorcery
         system:
@@ -2438,19 +2417,15 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation},
-              @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
-              @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Elder Sorcery
-          skill: true
           slug: storm-elder-sorcery
           targets:
             - self
@@ -2459,6 +2434,25 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.1klgEP0n84zFa2hg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.44482ab7d5675a40
+        description: >-
+          <p>Having mastered the basic techniques in this field of magic, you are able to cast more advanced
+          @Identifier[keyword:spell]{spells}. If you create any @Identifier[core:elder-sorcery]{Elder Sorcery}
+          @Identifier[keyword:spell]{spells} of your own, they get added to this list. However, just because you "know"
+          how to cast these spells, doesn't mean you are always prepared to. Although all
+          @Identifier[archetype:mage]{mage classes} grant their own @Identifier[core:elder-sorcery]{Elder Sorcery} and
+          @Wiki[Category:Rotator abilities]{rotator spells}, you may only have a maximum of
+          @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any given time across
+          <i>all</i> classes. @Identifier[archetype:mage]{MR} refers to the number of
+          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}. During a
+          @Identifier[core:long-rest]{long rest}, you can "rotate" which spells you have prepared. The
+          @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you are
+          @Identifier[ability:crown-of-ice]{Crown of Ice}, @Identifier[ability:dispel-magic]{Dispel Magic},
+          @Identifier[ability:displace]{Displace}, @Identifier[ability:resist-effects]{Resist Effects}, and
+          @Identifier[ability:spell-trigger]{Spell Trigger}.</p><section class="teriock-section"
+          data-section="proficient"><p>You may instead prepare 2 × (MR - 1) of these
+          @Identifier[keyword:spell]{spells}.</p></section><section class="teriock-section" data-section="fluent"><p>You
+          may instead prepare 2 × (MR - 1) + @Identifier[core:proficiency-bonus]{P} of these
+          @Identifier[keyword:spell]{spells}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/storm-rotators.webp
         name: Storm Rotators
         system:
@@ -2520,34 +2514,15 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Having mastered the basic techniques in this field of magic, you are able to cast more advanced
-              @Identifier[keyword:spell]{spells}. If you create any @Identifier[core:elder-sorcery]{Elder Sorcery}
-              @Identifier[keyword:spell]{spells} of your own, they get added to this list. However, just because you
-              "know" how to cast these spells, doesn't mean you are always prepared to. Although all
-              @Identifier[archetype:mage]{mage classes} grant their own @Identifier[core:elder-sorcery]{Elder Sorcery}
-              and @Wiki[Category:Rotator abilities]{rotator spells}, you may only have a maximum of
-              @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any given time across
-              <i>all</i> classes. @Identifier[archetype:mage]{MR} refers to the number of
-              @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}. During a
-              @Identifier[core:long-rest]{long rest}, you can "rotate" which spells you have prepared. The
-              @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you are
-              @Identifier[ability:crown-of-ice]{Crown of Ice}, @Identifier[ability:dispel-magic]{Dispel Magic},
-              @Identifier[ability:displace]{Displace}, @Identifier[ability:resist-effects]{Resist Effects}, and
-              @Identifier[ability:spell-trigger]{Spell Trigger}.</p>
-            fluent: >-
-              <p>You may instead prepare 2 × (MR - 1) + @Identifier[core:proficiency-bonus]{P} of these
-              @Identifier[keyword:spell]{spells}.</p>
-            proficient: <p>You may instead prepare 2 × (MR - 1) of these @Identifier[keyword:spell]{spells}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Rotators
-          skill: true
           slug: storm-rotators
           targets:
             - self
@@ -2556,6 +2531,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.sGXEXr4XcQADOexp"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.41ba9670a628fc21
+        description: >-
+          <p>You know @Identifier[core:elder-sorcery]{OP} 1 @Identifier[table:common-elder-sorcery-words]{Celestial
+          Elder Sorcery words}.</p><p>@Embed[table:common-elder-sorcery-words elements=celestial ops=1
+          caption=false]</p><section class="teriock-section" data-section="proficient"><p>The
+          @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
+          @Identifier[core:proficiency-bonus]{P}).</p></section><section class="teriock-section"
+          data-section="fluent"><p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
+          @Identifier[core:fluency-bonus]{F}).</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/celestial-elder-sorcery-words.webp
         name: Celestial Elder Sorcery Words
         system:
@@ -2596,7 +2579,6 @@ items:
           delivery: self
           duration:
             unit: passive
-          elderSorcery: true
           elements:
             - celestial
           executionTime:
@@ -2604,25 +2586,16 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You know @Identifier[core:elder-sorcery]{OP} 1 @Identifier[table:common-elder-sorcery-words]{Celestial
-              Elder Sorcery words}.</p><p>@Embed[table:common-elder-sorcery-words elements=celestial ops=1
-              caption=false]</p>
-            fluent: >-
-              <p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
-              @Identifier[core:fluency-bonus]{F}).</p>
-            proficient: >-
-              <p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
-              @Identifier[core:proficiency-bonus]{P}).</p>
           powerSources:
             - magical
+          provisions:
+            - elderSorcery
+            - skill
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Celestial Elder Sorcery Words
-          skill: true
           slug: celestial-elder-sorcery-words
           targets:
             - self
@@ -2631,6 +2604,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.6TBceFZM0U3ywwaR"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1wvgcniJekPcqDML
+        description: >-
+          <p>A small circle of glowing frost circles above your head. You gain @Identifier[ability:shock-touch]{Shock
+          Touch} and @Identifier[ability:blizzard-aura]{Blizzard Aura}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/crown-of-ice.webp
         name: Crown of Ice
         system:
@@ -2658,13 +2634,10 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: self
           duration:
             raw: "8"
@@ -2672,24 +2645,21 @@ items:
           elements:
             - storm
           interaction: manifest
-          invoked: true
           kind: special
-          overview:
-            base: >-
-              <p>A small circle of glowing frost circles above your head. You gain
-              @Identifier[ability:shock-touch]{Shock Touch} and @Identifier[ability:blizzard-aura]{Blizzard Aura}.</p>
           powerSources:
             - magical
+          provisions:
+            - invoked
+            - rotator
+            - spell
+            - standard
+            - sustained
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Crown of Ice
-          rotator: true
           slug: crown-of-ice
-          spell: true
-          standard: true
-          sustained: true
           targets:
             - self
         type: ability
@@ -2697,6 +2667,21 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.06vxk8u74h60VCqd"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.2mJqBVXyACqBNics
+        description: >-
+          <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} has no effect within
+          range.</p><section class="teriock-section" data-section="trigger"><p>A @Identifier[keyword:conjured]{conjured
+          spell} would have some effect within range.</p></section><section class="teriock-section"
+          data-section="requirements"><p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured
+          spell}.</p></section><section class="teriock-section" data-section="proficient"><p>You may now use [[lookup
+          @this.doc.name]] @Identifier[core:proficiency-bonus]{P} additional times as a
+          @Identifier[maneuver:reactive]{free reaction} before the start of your next turn. These additional uses do not
+          in turn allow for additional uses.</p></section><section class="teriock-section" data-section="fluent"><p>You
+          may now use [[lookup @this.doc.name]] @Identifier[core:fluency-bonus]{F} additional times as a
+          @Identifier[maneuver:reactive]{free reaction} before the start of your next turn. These additional uses do not
+          in turn allow for additional uses.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+          @Identifier[core:range]{range} of this increases by 10 feet.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>The start of your next turn.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/dispel-magic.webp
         name: Dispel Magic
         system:
@@ -2711,55 +2696,48 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
           delivery: aura
           elements:
             - storm
-          endCondition: <p>The start of your next turn.</p>
           executionTime:
             base: r1
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-            @Identifier[core:range]{range} of this increases by 10 feet.</p>
           interaction: manifest
-          invoked: true
           kind: special
           maneuver: reactive
-          overview:
-            base: <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} has no effect within range.</p>
-            fluent: >-
-              <p>You may now use [[lookup @this.doc.name]] @Identifier[core:fluency-bonus]{F} additional times as a
-              @Identifier[maneuver:reactive]{free reaction} before the start of your next turn. These additional uses do
-              not in turn allow for additional uses.</p>
-            proficient: >-
-              <p>You may now use [[lookup @this.doc.name]] @Identifier[core:proficiency-bonus]{P} additional times as a
-              @Identifier[maneuver:reactive]{free reaction} before the start of your next turn. These additional uses do
-              not in turn allow for additional uses.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - invoked
+            - rotator
+            - spell
+            - standard
           range:
             raw: "30"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Dispel Magic
-          requirements: <p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured spell}.</p>
-          rotator: true
           slug: dispel-magic
-          spell: true
-          standard: true
           targets:
             - spell
-          trigger: <p>A @Identifier[keyword:conjured]{conjured spell} would have some effect within range.</p>
         type: ability
       - _id: WDtIKS8dYb2ZWtCs
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.WDtIKS8dYb2ZWtCs"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.096e4fe03c38ec16
+        description: >-
+          <p>You are instantly transported to a location you can see within @Identifier[core:range]{range}.</p><section
+          class="teriock-section" data-section="trigger"><p>You cast a @Identifier[delivery:missile]{missile} or
+          @Identifier[delivery:weapon]{weapon delivery spell}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>The @Identifier[core:range]{range} becomes 10 × (1 +
+          @Identifier[core:proficiency-bonus]{P}) feet.</p></section><section class="teriock-section"
+          data-section="fluent"><p>The @Identifier[core:range]{range} becomes 10 × (1 +
+          @Identifier[core:fluency-bonus]{F}) feet.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+          @Identifier[core:range]{range} increases by 10 feet.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/displace.webp
         name: Displace
         system:
@@ -2805,39 +2783,53 @@ items:
             - storm
           executionTime:
             base: r0
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-            @Identifier[core:range]{range} increases by 10 feet.</p>
           interaction: manifest
           kind: special
           maneuver: reactive
-          overview:
-            base: <p>You are instantly transported to a location you can see within @Identifier[core:range]{range}.</p>
-            fluent: <p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:fluency-bonus]{F}) feet.</p>
-            proficient: <p>The @Identifier[core:range]{range} becomes 10 × (1 + @Identifier[core:proficiency-bonus]{P}) feet.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - rotator
+            - spell
+            - standard
           range:
             raw: "10"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Displace
-          rotator: true
           slug: displace
-          spell: true
-          standard: true
           targets:
             - area
-          trigger: >-
-            <p>You cast a @Identifier[delivery:missile]{missile} or @Identifier[delivery:weapon]{weapon delivery
-            spell}.</p>
         type: ability
       - _id: zwhJhWrFOsybEMgT
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.zwhJhWrFOsybEMgT"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0q5khIx32nw3ihVe
+        description: >-
+          <p>You may create 1 custom "rotator" @Identifier[keyword:spell]{spell} using
+          @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
+          @Identifier[core:elder-sorcery]{Elder Sorcery} creation rules are dictated to you by your
+          @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this spell is
+          not always available to you. You have to "rotate" into having it prepared. This spell may have a maximum
+          number of @Identifier[table:common-elder-sorcery-words]{words} equal to your
+          @Identifier[core:leveling-up]{level}. Your @Identifier[core:game-master]{GM} may allow you to "improvise"
+          @Identifier[keyword:spell]{spells} as well, using whatever rules they wish.</p><section
+          class="teriock-section" data-section="costHp"><p>Creation cost is at least 3 ×
+          @Identifier[core:hit-points-and-mana-points]{HP} of the spell itself.</p></section><section
+          class="teriock-section" data-section="costMp"><p>Creation cost is at least 1
+          @Identifier[core:hit-points-and-mana-points]{MP} per @Identifier[core:elder-sorcery]{OP} of <i>each</i>
+          @Identifier[table:common-elder-sorcery-words]{word} in the spell plus 3 ×
+          @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p></section><section
+          class="teriock-section" data-section="componentMaterial"><p>Creation cost is at least 3 × the material
+          components of the spell itself.</p></section><section class="teriock-section" data-section="proficient"><p>You
+          may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom "rotator" @Identifier[keyword:spell]{spells}
+          where @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
+          @Identifier[archetype:mage]{mage classes}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>In addition to the spells that you create, you can learn
+          @Identifier[core:proficiency-bonus]{P} additional spells from other @Identifier[core:elder-sorcery]{Elder
+          Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for more information.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/elder-sorcery-creation.webp
         name: Elder Sorcery Creation
         system:
@@ -2872,21 +2864,8 @@ items:
             raw: 1
           costs:
             components:
-              material:
-                description: <p>Creation cost is at least 3 × the material components of the spell itself.</p>
-                type: description
-            primary:
-              hp:
-                description: >-
-                  <p>Creation cost is at least 3 × @Identifier[core:hit-points-and-mana-points]{HP} of the spell
-                  itself.</p>
-              mp:
-                description: >-
-                  <p>Creation cost is at least 1 @Identifier[core:hit-points-and-mana-points]{MP} per
-                  @Identifier[core:elder-sorcery]{OP} of <i>each</i> @Identifier[table:common-elder-sorcery-words]{word}
-                  in the spell plus 3 × @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p>
+              - material
           delivery: sight
-          elderSorcery: true
           executionTime:
             base: Long Rest
             slow:
@@ -2894,31 +2873,15 @@ items:
           interaction: manifest
           kind: special
           maneuver: slow
-          overview:
-            base: >-
-              <p>You may create 1 custom "rotator" @Identifier[keyword:spell]{spell} using
-              @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
-              @Identifier[core:elder-sorcery]{Elder Sorcery} creation rules are dictated to you by your
-              @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this spell
-              is not always available to you. You have to "rotate" into having it prepared. This spell may have a
-              maximum number of @Identifier[table:common-elder-sorcery-words]{words} equal to your
-              @Identifier[core:leveling-up]{level}. Your @Identifier[core:game-master]{GM} may allow you to "improvise"
-              @Identifier[keyword:spell]{spells} as well, using whatever rules they wish.</p>
-            fluent: >-
-              <p>In addition to the spells that you create, you can learn @Identifier[core:proficiency-bonus]{P}
-              additional spells from other @Identifier[core:elder-sorcery]{Elder Sorcery} users. See
-              @Identifier[core:elder-sorcery]{Elder Sorcery} for more information.</p>
-            proficient: >-
-              <p>You may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom "rotator"
-              @Identifier[keyword:spell]{spells} where @Identifier[archetype:mage]{MR} is the number of
-              @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}.</p>
           powerSources:
             - magical
+          provisions:
+            - elderSorcery
+            - ritual
+            - skill
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation
-          ritual: true
-          skill: true
           slug: elder-sorcery-creation
           targets:
             - self
@@ -2927,6 +2890,28 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.F1UKCtpMwBhNI7pG"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.2e92597058dd0b95
+        description: >-
+          <p>Pick one of the following @Identifier[core:effects]{effect types}. You
+          @Identifier[keyword:resistance]{resist} @Identifier[core:effects]{effects} of that
+          type.</p><div><ol><li>@Identifier[effect:awakening]{Awakening
+          effects}</li><li>@Identifier[effect:control]{Control
+          effects}</li><li>@Identifier[effect:displacement]{Displacement
+          effects}</li><li>@Identifier[effect:duel-modifying]{Duel modifying
+          effects}</li><li>@Identifier[effect:financial]{Financial effects}</li><li>@Identifier[effect:healing]{Healing
+          effects}</li><li>@Identifier[effect:killing]{Killing effects}</li><li>@Identifier[effect:knockout]{Knockout
+          effects}</li><li>@Identifier[effect:loud]{Loud effects}</li><li>@Identifier[effect:mental]{Mental
+          effects}</li><li>@Identifier[effect:poison]{Poison
+          effects}</li><li>@Identifier[effect:reanimation]{Reanimation
+          effects}</li><li>@Identifier[effect:regeneration]{Regeneration
+          effects}</li><li>@Identifier[effect:revitalization]{Revitalization
+          effects}</li><li>@Identifier[effect:revival]{Revival effects}</li><li>@Identifier[effect:stealing]{Stealing
+          effects}</li><li>@Identifier[effect:summoning]{Summoning
+          effects}</li><li>@Identifier[effect:temporal]{Temporal
+          effects}</li><li>@Identifier[effect:transformation]{Transformation
+          effects}</li><li>@Identifier[effect:truth-detecting]{Truth detecting effects}</li></ol></div><section
+          class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, you may pick one additional
+          @Identifier[core:effects]{effect type} to @Identifier[keyword:resistance]{resist}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/resist-effects.webp
         name: Resist Effects
         system:
@@ -2968,8 +2953,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: self
           duration:
             raw: "1"
@@ -2978,45 +2962,22 @@ items:
             - resistance
           elements:
             - storm
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may pick one additional
-            @Identifier[core:effects]{effect type} to @Identifier[keyword:resistance]{resist}.</p>
           interaction: manifest
           kind: special
-          overview:
-            base: >-
-              <p>Pick one of the following @Identifier[core:effects]{effect types}. You
-              @Identifier[keyword:resistance]{resist} @Identifier[core:effects]{effects} of that
-              type.</p><div><ol><li>@Identifier[effect:awakening]{Awakening
-              effects}</li><li>@Identifier[effect:control]{Control
-              effects}</li><li>@Identifier[effect:displacement]{Displacement
-              effects}</li><li>@Identifier[effect:duel-modifying]{Duel modifying
-              effects}</li><li>@Identifier[effect:financial]{Financial
-              effects}</li><li>@Identifier[effect:healing]{Healing effects}</li><li>@Identifier[effect:killing]{Killing
-              effects}</li><li>@Identifier[effect:knockout]{Knockout effects}</li><li>@Identifier[effect:loud]{Loud
-              effects}</li><li>@Identifier[effect:mental]{Mental effects}</li><li>@Identifier[effect:poison]{Poison
-              effects}</li><li>@Identifier[effect:reanimation]{Reanimation
-              effects}</li><li>@Identifier[effect:regeneration]{Regeneration
-              effects}</li><li>@Identifier[effect:revitalization]{Revitalization
-              effects}</li><li>@Identifier[effect:revival]{Revival
-              effects}</li><li>@Identifier[effect:stealing]{Stealing
-              effects}</li><li>@Identifier[effect:summoning]{Summoning
-              effects}</li><li>@Identifier[effect:temporal]{Temporal
-              effects}</li><li>@Identifier[effect:transformation]{Transformation
-              effects}</li><li>@Identifier[effect:truth-detecting]{Truth detecting effects}</li></ol></div>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - rotator
+            - spell
+            - standard
+            - sustained
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Resist Effects
-          rotator: true
           slug: resist-effects
-          spell: true
-          standard: true
-          sustained: true
           targets:
             - self
         type: ability
@@ -3024,6 +2985,10 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.wAXXWH1CXQh6RbbI"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3rFaHX2do5rIuHoT
+        description: >-
+          <p>You cast one @Identifier[maneuver:active]{single action spell} you have that is not
+          @Identifier[delivery:armament]{delivered by an armament}.</p><section class="teriock-section"
+          data-section="trigger"><p>You @Identifier[condition:down]{drop}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/spell-trigger.webp
         name: Spell Trigger
         system:
@@ -3038,42 +3003,43 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
           delivery: self
           elements:
             - storm
           executionTime:
             base: r1
           interaction: manifest
-          invoked: true
           kind: special
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You cast one @Identifier[maneuver:active]{single action spell} you have that is not
-              @Identifier[delivery:armament]{delivered by an armament}.</p>
           powerSources:
             - magical
+          provisions:
+            - invoked
+            - rotator
+            - spell
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Spell Trigger
-          rotator: true
           slug: spell-trigger
-          spell: true
-          standard: true
           targets:
             - self
-          trigger: <p>You @Identifier[condition:down]{drop}.</p>
         type: ability
       - _id: iDTl9oiWt4dKZSCT
         _key: "!actors.items.effects!fdd81e815b614df0.WRIbdVgZNiaPh542.iDTl9oiWt4dKZSCT"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.LcOc67p1QMMhUiPb
+        description: >-
+          <p>You know @Identifier[core:elder-sorcery]{OP} 1 @Identifier[table:common-elder-sorcery-words]{Storm Elder
+          Sorcery words}.</p><p>@Embed[table:common-elder-sorcery-words elements=storm ops=1 caption=false]</p><section
+          class="teriock-section" data-section="proficient"><p>The @Identifier[core:elder-sorcery]{OP} of words you know
+          is 1 + (3 × @Identifier[core:proficiency-bonus]{P}).</p></section><section class="teriock-section"
+          data-section="fluent"><p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
+          @Identifier[core:fluency-bonus]{F}).</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/storm-elder-sorcery-words.webp
         name: Storm Elder Sorcery Words
         system:
@@ -3114,7 +3080,6 @@ items:
           delivery: self
           duration:
             unit: passive
-          elderSorcery: true
           elements:
             - storm
           executionTime:
@@ -3122,25 +3087,16 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You know @Identifier[core:elder-sorcery]{OP} 1 @Identifier[table:common-elder-sorcery-words]{Storm
-              Elder Sorcery words}.</p><p>@Embed[table:common-elder-sorcery-words elements=storm ops=1
-              caption=false]</p>
-            fluent: >-
-              <p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
-              @Identifier[core:fluency-bonus]{F}).</p>
-            proficient: >-
-              <p>The @Identifier[core:elder-sorcery]{OP} of words you know is 1 + (3 ×
-              @Identifier[core:proficiency-bonus]{P}).</p>
           powerSources:
             - magical
+          provisions:
+            - elderSorcery
+            - skill
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Elder Sorcery Words
-          skill: true
           slug: storm-elder-sorcery-words
           targets:
             - self
@@ -3174,6 +3130,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.7J1TfIWBJBOpqWks.BVSGkZaYwHz2UPKP"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6ae94df41a06b229
+        description: >-
+          <p>Add @Identifier[ability:reflect-magic]{Reflect Magic} and @Identifier[ability:teleport]{Teleport} to your
+          list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
         flags:
           teriock:
             category: combat
@@ -3190,18 +3149,15 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Add @Identifier[ability:reflect-magic]{Reflect Magic} and @Identifier[ability:teleport]{Teleport} to
-              your list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Additional Storm Rotators
-          skill: true
           slug: additional-storm-rotators
           targets:
             - self
@@ -3210,6 +3166,27 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.7J1TfIWBJBOpqWks.zxnrJAzQWxbgpBqf"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.388e8e4ac752e0d8
+        description: >-
+          <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator
+          abilities]{spells} created by others. When you come across a fully created spell using only words you are
+          @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
+          @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat
+          save} to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed, you
+          can add it to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable} of
+          attempting to learn that spell again. The @Identifier[core:game-master]{GM} may modify the
+          @Identifier[core:difficulty-class]{DC} based on the spell's complexity, your knowledge of the spell, any
+          special training you receive, if the spell's creator is there to assist you, or for any other factors they see
+          fit. You may also attempt to learn words that you come across as long as they are of elements you are
+          @Identifier[core:fluency-bonus]{fluent} in. The @Identifier[core:game-master]{GM} may adjust the
+          @Identifier[core:difficulty-class]{DC} for these as they see fit as well, but the default is
+          @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
+          @Identifier[interaction:feat]{feat save}.</p><section class="teriock-section" data-section="fail"><p>You are
+          @Identifier[keyword:incapable]{incapable} of attempting to learn that spell or word
+          again.</p></section><section class="teriock-section" data-section="save"><p>You learn the spell or
+          word.</p></section><section class="teriock-section" data-section="proficient"><p>You are
+          @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:elder-sorcery-creation]{Elder Sorcery
+          Creation}, @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
+          @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p></section>
         flags:
           teriock:
             category: support
@@ -3271,7 +3248,6 @@ items:
           delivery: self
           duration:
             unit: passive
-          elderSorcery: true
           elements:
             - storm
           executionTime:
@@ -3280,39 +3256,18 @@ items:
           interaction: feat
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>In addition to the custom rotator spells you create, you can learn @Wiki[Category:Rotator
-              abilities]{spells} created by others. When you come across a fully created spell using only words you are
-              @Identifier[core:fluency-bonus]{fluent} in, can make a @Identifier[core:difficulty-class]{DC} 12 +
-              @Identifier[core:elder-sorcery]{OP} @Identifier[core:intelligence]{INT} @Identifier[interaction:feat]{feat
-              save} to attempt to learn it over the course of a @Identifier[core:long-rest]{long rest}. If you succeed,
-              you can add it to your rotator spell list. If you fail, you are @Identifier[keyword:incapable]{incapable}
-              of attempting to learn that spell again. The @Identifier[core:game-master]{GM} may modify the
-              @Identifier[core:difficulty-class]{DC} based on the spell's complexity, your knowledge of the spell, any
-              special training you receive, if the spell's creator is there to assist you, or for any other factors they
-              see fit. You may also attempt to learn words that you come across as long as they are of elements you are
-              @Identifier[core:fluency-bonus]{fluent} in. The @Identifier[core:game-master]{GM} may adjust the
-              @Identifier[core:difficulty-class]{DC} for these as they see fit as well, but the default is
-              @Identifier[core:difficulty-class]{DC} 15 + OP @Identifier[core:intelligence]{INT}
-              @Identifier[interaction:feat]{feat save}.</p>
-            proficient: >-
-              <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:elder-sorcery-creation]{Elder
-              Sorcery Creation}, @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
-              @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p>
           powerSources:
             - magical
+          provisions:
+            - elderSorcery
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Expanded Storm Elder Sorcery
-          results:
-            fail: <p>You are @Identifier[keyword:incapable]{incapable} of attempting to learn that spell or word again.</p>
-            save: <p>You learn the spell or word.</p>
-          skill: true
           slug: expanded-storm-elder-sorcery
-          standard: true
           targets:
             - self
         type: ability
@@ -3320,6 +3275,15 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.7J1TfIWBJBOpqWks.RGGdG6RlGgd2obBK"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.45d262c72421007d
+        description: >-
+          <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} and any others cast simultaneously
+          have no effect within range. Their casters take the @Identifier[keyword:conjured]{spells'} effects
+          instead.</p><section class="teriock-section" data-section="trigger"><p>A
+          @Identifier[keyword:conjured]{conjured spell} would have some effect within range.</p></section><section
+          class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is a
+          @Identifier[keyword:conjured]{conjured spell}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+          @Identifier[core:range]{range} of this increases by 15 feet.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/reflect-magic.webp
         name: Reflect Magic
         system:
@@ -3334,52 +3298,55 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: aura
           elements:
             - storm
           executionTime:
             base: r1
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-            @Identifier[core:range]{range} of this increases by 15 feet.</p>
           interaction: manifest
-          invoked: true
           kind: special
           maneuver: reactive
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} @Identifier[keyword:conjured]{spell} and any others cast
-              simultaneously have no effect within range. Their casters take the @Identifier[keyword:conjured]{spells'}
-              effects instead.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - invoked
+            - rotator
+            - spell
+            - standard
           range:
             raw: "10"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Reflect Magic
-          requirements: <p>@Identifier[core:targets]{Target} is a @Identifier[keyword:conjured]{conjured spell}.</p>
-          rotator: true
           slug: reflect-magic
-          spell: true
-          standard: true
           targets:
             - spell
-          trigger: <p>A @Identifier[keyword:conjured]{conjured spell} would have some effect within range.</p>
         type: ability
       - _id: IvoUe4vRga2emNkX
         _key: "!actors.items.effects!fdd81e815b614df0.7J1TfIWBJBOpqWks.IvoUe4vRga2emNkX"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5fcca28d2423539e
+        description: >-
+          <p>@Identifier[core:targets]{Target} creature is moved to a location you have studied within your
+          @Identifier[core:leveling-up]{level} in miles. You can study locations by performing this ritual on an area
+          you are in over the course of a @Identifier[core:long-rest]{long rest}. This location must be a static part of
+          the environment, not a moving location like a wagon or ship. If the location substantially changes beyond
+          recognition, your ritual will fail to transport creatures there. You can only have 2 location studied at a
+          time.</p><section class="teriock-section" data-section="proficient"><p>You may now have 2 ×
+          @Identifier[core:proficiency-bonus]{P} locations studied and can [[lookup @this.doc.name style=lower]] a
+          distance of up to @Identifier[core:proficiency-bonus]{P} × your @Identifier[core:leveling-up]{level} in
+          miles.</p></section><section class="teriock-section" data-section="fluent"><p>You may now have 2 ×
+          @Identifier[core:fluency-bonus]{F} locations studied and can [[lookup @this.doc.name style=lower]] a distance
+          of up to @Identifier[core:fluency-bonus]{F} × your @Identifier[core:leveling-up]{level} in
+          miles.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, your maximum [[lookup @this.doc.name style=lower]]
+          distance increases by your @Identifier[core:leveling-up]{level} in miles.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/teleport.webp
         name: Teleport
         system:
@@ -3388,13 +3355,10 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: sight
           effectTypes:
             - displacement
@@ -3406,43 +3370,25 @@ items:
             slow:
               raw: "10"
               unit: minute
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, your maximum [[lookup
-            @this.doc.name style=lower]] distance increases by your @Identifier[core:leveling-up]{level} in miles.</p>
           interaction: manifest
-          invoked: true
           kind: special
           maneuver: slow
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} creature is moved to a location you have studied within your
-              @Identifier[core:leveling-up]{level} in miles. You can study locations by performing this ritual on an
-              area you are in over the course of a @Identifier[core:long-rest]{long rest}. This location must be a
-              static part of the environment, not a moving location like a wagon or ship. If the location substantially
-              changes beyond recognition, your ritual will fail to transport creatures there. You can only have 2
-              location studied at a time.</p>
-            fluent: >-
-              <p>You may now have 2 × @Identifier[core:fluency-bonus]{F} locations studied and can [[lookup
-              @this.doc.name style=lower]] a distance of up to @Identifier[core:fluency-bonus]{F} × your
-              @Identifier[core:leveling-up]{level} in miles.</p>
-            proficient: >-
-              <p>You may now have 2 × @Identifier[core:proficiency-bonus]{P} locations studied and can [[lookup
-              @this.doc.name style=lower]] a distance of up to @Identifier[core:proficiency-bonus]{P} × your
-              @Identifier[core:leveling-up]{level} in miles.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - invoked
+            - ritual
+            - rotator
+            - spell
+            - standard
           range:
             raw: "5"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Teleport
-          ritual: true
-          rotator: true
           slug: teleport
-          spell: true
-          standard: true
           targets:
             - area
             - creature
@@ -3478,6 +3424,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.5hV9tNhnJfnmb9Yc.j4OqsC7vHMFL273K"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.e5d1e2700eada085
+        description: >-
+          <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:lightning-ray]{Lightning Ray} or
+          @Identifier[ability:ice-ball]{Ice Ball}, you may @Identifier[core:targets]{target} an additional creature or
+          the same creature twice. Any costs you pay must be paid twice and be the same for both
+          @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
+          though they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
+          data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
+          repeated targets.</p></section>
         flags:
           teriock:
             category: combat
@@ -3494,24 +3448,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:lightning-ray]{Lightning Ray}
-              or @Identifier[ability:ice-ball]{Ice Ball}, you may @Identifier[core:targets]{target} an additional
-              creature or the same creature twice. Any costs you pay must be paid twice and be the same for both
-              @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
-              though they were two separate @Identifier[interaction:attack]{attacks}.</p>
-            fluent: <p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Amplify Storm Spells
-          skill: true
           slug: amplify-storm-spells
-          standard: true
           targets:
             - self
         type: ability
@@ -3519,6 +3466,16 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.5hV9tNhnJfnmb9Yc.lSbfgwMpnXDshoGX"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.64d640170188e34d
+        description: >-
+          <p>Once per @Identifier[core:short-rest]{short rest}, you may cast a @Wiki[Category:Ritual abilities]{ritual}
+          @Identifier[element:storm]{storm spell} in half the time it would normally take. Additionally, once per long
+          rest, you may cast a @Identifier[element:storm]{storm spell} as though you were
+          @Identifier[keyword:adept]{adept} at it. You also gain the @Identifier[ability:bouncy-casting]{Bouncy} and
+          @Identifier[ability:illusive-casting]{Illusive} casting styles.</p><section class="teriock-section"
+          data-section="proficient"><p>You may now use the benefits from [[lookup @this.doc.name]]
+          @Identifier[core:proficiency-bonus]{P} times per @Identifier[core:long-rest]{long rest}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>You may now use the benefits from [[lookup @this.doc.name]]
+          @Identifier[core:fluency-bonus]{F} times per @Identifier[core:short-rest]{short rest}.</p></section>
         flags:
           teriock:
             category: support
@@ -3535,30 +3492,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Once per @Identifier[core:short-rest]{short rest}, you may cast a @Wiki[Category:Ritual
-              abilities]{ritual} @Identifier[element:storm]{storm spell} in half the time it would normally take.
-              Additionally, once per long rest, you may cast a @Identifier[element:storm]{storm spell} as though you
-              were @Identifier[keyword:adept]{adept} at it. You also gain the
-              @Identifier[ability:bouncy-casting]{Bouncy} and @Identifier[ability:illusive-casting]{Illusive} casting
-              styles.</p>
-            fluent: >-
-              <p>You may now use the benefits from [[lookup @this.doc.name]] @Identifier[core:fluency-bonus]{F} times
-              per @Identifier[core:short-rest]{short rest}.</p>
-            proficient: >-
-              <p>You may now use the benefits from [[lookup @this.doc.name]] @Identifier[core:proficiency-bonus]{P}
-              times per @Identifier[core:long-rest]{long rest}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Disciplines
-          skill: true
           slug: storm-disciplines
-          standard: true
           targets:
             - self
           upgrades:
@@ -3604,6 +3548,17 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.5hV9tNhnJfnmb9Yc.34GqfOTtE2UDpX0U"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.05be51aae1ccc8d4
+        description: >-
+          <p>You may choose a new @Identifier[core:targets]{target} for the @Identifier[keyword:spell]{spell}. All
+          @Identifier[interaction:attack]{attack rolls}, @Identifier[interaction:feat]{feat saves}, and other dice rolls
+          or effects are re-rolled or re-calculated as if the @Identifier[keyword:spell]{spell} was cast on the new
+          target. The @Identifier[core:range]{range} of the @Identifier[keyword:spell]{spell} remains unchanged, but is
+          calculated from the new @Identifier[core:targets]{target} instead of from you.</p><aside class="notification
+          info"><p>If the @Identifier[keyword:spell]{spell} was @Identifier[core:heightening]{heightened}, or you spent
+          any other @Identifier[core:costs]{costs} on the @Identifier[keyword:spell]{spell}, those remain unchanged and
+          do not need to be re-spent.</p></aside><section class="teriock-section" data-section="trigger"><p>The
+          @Identifier[core:targets]{target} of a @Identifier[keyword:spell]{spell} does not get affected by your
+          @Identifier[keyword:spell]{spell}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/bouncy-casting.webp
         name: Bouncy Casting
         system:
@@ -3612,8 +3567,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: self
           effectTypes:
             - displacement
@@ -3623,31 +3577,19 @@ items:
             base: r0
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may choose a new @Identifier[core:targets]{target} for the @Identifier[keyword:spell]{spell}. All
-              @Identifier[interaction:attack]{attack rolls}, @Identifier[interaction:feat]{feat saves}, and other dice
-              rolls or effects are re-rolled or re-calculated as if the @Identifier[keyword:spell]{spell} was cast on
-              the new target. The @Identifier[core:range]{range} of the @Identifier[keyword:spell]{spell} remains
-              unchanged, but is calculated from the new @Identifier[core:targets]{target} instead of from you.</p><aside
-              class="notification info"><p>If the @Identifier[keyword:spell]{spell} was
-              @Identifier[core:heightening]{heightened}, or you spent any other @Identifier[core:costs]{costs} on the
-              @Identifier[keyword:spell]{spell}, those remain unchanged and do not need to be re-spent.</p></aside>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Bouncy Casting
-          skill: true
           slug: bouncy-casting
-          standard: true
           targets:
             - spell
-          trigger: >-
-            <p>The @Identifier[core:targets]{target} of a @Identifier[keyword:spell]{spell} does not get affected by
-            your @Identifier[keyword:spell]{spell}.</p>
         type: ability
       - _id: iccoLvxMhEAjNkSA
         _key: "!actors.items.effects!fdd81e815b614df0.5hV9tNhnJfnmb9Yc.iccoLvxMhEAjNkSA"
@@ -3688,6 +3630,13 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.5hV9tNhnJfnmb9Yc.zpCj2oXHhVXjbWAE"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1QM3oXhyj81ZXmp3
+        description: >-
+          <p>The triggering @Identifier[keyword:spell]{spell} appears to be a different
+          @Pack[teriock.abilities]{ability} of the same @Wiki[Category:Abilities by delivery]{delivery}. This is a
+          @Identifier[keyword:illusionary]{minor illusion}.</p><section class="teriock-section"
+          data-section="trigger"><p>You are casting a @Identifier[keyword:spell]{spell}.</p></section><section
+          class="teriock-section" data-section="endCondition"><p>You are no longer casting the triggering
+          @Identifier[keyword:spell]{spell}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/illusive-casting.webp
         name: Illusive Casting
         system:
@@ -3696,8 +3645,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: self
           duration:
             raw: "24"
@@ -3707,30 +3655,24 @@ items:
             - mental
           elements:
             - storm
-          endCondition: <p>You are no longer casting the triggering @Identifier[keyword:spell]{spell}.</p>
           executionTime:
             base: r0
           illusionLevel: 1
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>The triggering @Identifier[keyword:spell]{spell} appears to be a different
-              @Pack[teriock.abilities]{ability} of the same @Wiki[Category:Abilities by delivery]{delivery}. This is a
-              @Identifier[keyword:illusionary]{minor illusion}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Illusive Casting
-          skill: true
           slug: illusive-casting
-          standard: true
           targets:
             - spell
-          trigger: <p>You are casting a @Identifier[keyword:spell]{spell}.</p>
         type: ability
     folder: 997cd433ccad17d7
     img: systems/teriock/src/assets/thumbnails/rank/rank-4-storm-mage.webp
@@ -3763,6 +3705,13 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.ZGpoJWCD4UfWiHR9.eNyO14VyiXUtWM5L"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.e7535d6612f7bddd
+        description: >-
+          <p>You may rotate between @Identifier[element:storm]{storm} rotator @Identifier[keyword:spell]{spells} during
+          a @Identifier[core:short-rest]{short rest} instead of a @Identifier[core:long-rest]{long rest}.</p><section
+          class="teriock-section" data-section="proficient"><p>You are @Identifier[core:fluency-bonus]{fluent} in
+          @Identifier[ability:storm-rotators]{Storm Rotators}.</p><aside class="notification info"><p>This does not make
+          you @Identifier[core:fluency-bonus]{fluent} in the @Identifier[keyword:spell]{spells}
+          themselves.</p></aside></section>
         flags:
           teriock:
             category: combat
@@ -3789,24 +3738,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You may rotate between @Identifier[element:storm]{storm} rotator @Identifier[keyword:spell]{spells}
-              during a @Identifier[core:short-rest]{short rest} instead of a @Identifier[core:long-rest]{long rest}.</p>
-            proficient: >-
-              <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:storm-rotators]{Storm
-              Rotators}.</p><aside class="notification info"><p>This does not make you
-              @Identifier[core:fluency-bonus]{fluent} in the @Identifier[keyword:spell]{spells} themselves.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Rotator Fluency
-          skill: true
           slug: storm-rotator-fluency
-          standard: true
           targets:
             - self
         type: ability
@@ -3814,6 +3756,9 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.ZGpoJWCD4UfWiHR9.0I3QIXHQZOPnIqJv"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.21bdfdd1792ee097
+        description: >-
+          <p>You gain @Identifier[keyword:limited]{Limited} @Identifier[ability:spell-strike]{Spell Strike} with
+          @Identifier[ability:lightning-ray]{Lightning Ray} and @Identifier[ability:ice-ball]{Ice Ball} only.</p>
         flags:
           teriock:
             category: support
@@ -3843,20 +3788,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[keyword:limited]{Limited} @Identifier[ability:spell-strike]{Spell Strike} with
-              @Identifier[ability:lightning-ray]{Lightning Ray} and @Identifier[ability:ice-ball]{Ice Ball} only.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Storm Spell Strikes
-          skill: true
           slug: storm-spell-strikes
-          standard: true
           targets:
             - self
         type: ability
@@ -3864,6 +3806,14 @@ items:
         _key: "!actors.items.effects!fdd81e815b614df0.ZGpoJWCD4UfWiHR9.Z0e4Q1fYx946mpXf"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.HXidffXqZoxo8wog
+        description: >-
+          <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile
+          spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical
+          hit, then the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p><section
+          class="teriock-section" data-section="trigger"><p>You have just landed a hit with a
+          @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite}
+          @Identifier[interaction:attack]{attack} on another creature, the effect has successfully applied, and you have
+          not used any other @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/spell-strike.webp
         name: Spell Strike
         system:
@@ -3883,8 +3833,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           executionTime:
             base: r0
           interaction: manifest
@@ -3892,26 +3841,17 @@ items:
             <p>Only usable with @Identifier[ability:lightning-ray]{Lightning Ray} and @Identifier[ability:ice-ball]{Ice
             Ball}.</p>
           maneuver: reactive
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile
-              spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a
-              critical hit, then the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p>
           powerSources:
             - magical
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Spell Strike
-          skill: true
           slug: spell-strike
-          standard: true
-          trigger: >-
-            <p>You have just landed a hit with a @Identifier[delivery:weapon]{weapon} or
-            @Identifier[delivery:bite]{bite} @Identifier[interaction:attack]{attack} on another creature, the effect has
-            successfully applied, and you have not used any other @Identifier[maneuver:reactive]{reactive abilities}
-            from this trigger.</p>
         type: ability
     folder: 997cd433ccad17d7
     img: systems/teriock/src/assets/thumbnails/rank/rank-5-storm-mage.webp

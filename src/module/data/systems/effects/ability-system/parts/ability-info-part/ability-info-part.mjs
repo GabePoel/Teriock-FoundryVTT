@@ -46,25 +46,36 @@ export default function AbilityInfoPart(Base) {
     }
 
     /**
-     * Information tags.
-     * @returns {Teriock.Display.DisplayTag[]}
+     * A bar for each provision.
+     * @returns {Teriock.Panels.PanelBar[]}
      */
-    get _infoTags() {
+    get _provisionBars() {
       const p = this.provisions;
-      const labels = TERIOCK.CONFIG.ability.provisions;
-      const tags = [];
-      if (p.has("basic")) { tags.push(labels.basic); }
-      if (p.has("sustained")) { tags.push(labels.sustained); }
-      if (p.has("standard") && !p.has("skill") && !p.has("spell")) { tags.push(labels.standard); }
-      if (p.has("standard") && p.has("skill")) { tags.push("TERIOCK.COMMON.Semblant"); }
-      if (p.has("skill")) { tags.push(labels.skill); }
-      if (this.conjured) { tags.push("TERIOCK.COMMON.Conjured"); }
-      if (p.has("spell")) { tags.push(labels.spell); }
-      if (p.has("ritual")) { tags.push(labels.ritual); }
-      if (p.has("rotator")) { tags.push(labels.rotator); }
-      if (p.has("guildmaster")) { tags.push(labels.guildmaster); }
-      if (p.has("heightenable")) { tags.push(labels.heightenable); }
-      return tags;
+      const labels = {
+        ...TERIOCK.CONFIG.ability.provisions,
+        conjured: "TERIOCK.COMMON.Conjured",
+        semblant: "TERIOCK.COMMON.Semblant",
+      };
+      // no sort
+      const shown = {
+        basic: p.has("basic"),
+        sustained: p.has("sustained"),
+        standard: p.has("standard") && !p.has("skill") && !p.has("spell"),
+        semblant: p.has("standard") && p.has("skill"),
+        skill: p.has("skill"),
+        conjured: this.conjured,
+        spell: p.has("spell"),
+        invoked: p.has("invoked"),
+        ritual: p.has("ritual"),
+        rotator: p.has("rotator"),
+        guildmaster: p.has("guildmaster"),
+        heightenable: p.has("heightenable"),
+      };
+      return Object.keys(shown).filter(k => shown[k]).map(k => ({
+        icon: TERIOCK.DISPLAY.icons.manifest.provision[k],
+        label: _loc("TERIOCK.COMMON.Provisions"),
+        wrappers: [_loc(labels[k])],
+      }));
     }
 
     /**

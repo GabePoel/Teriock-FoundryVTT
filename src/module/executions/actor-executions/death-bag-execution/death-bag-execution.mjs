@@ -1,5 +1,6 @@
 import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
 import { deathBagSchema } from "../../../data/fields/tools/builders.mjs";
+import { Panel } from "../../../data/pseudo-documents/_module.mjs";
 import { BaseRoll } from "../../../dice/rolls/_module.mjs";
 import { DocumentExecution } from "../../abstract/_module.mjs";
 
@@ -99,11 +100,11 @@ export default class DeathBagExecution extends DocumentExecution {
     }
     /** @type {Teriock.Panels.PanelParts} */
     const resultPanel = {
-      bars: [{
-        icon: teriock.data.systems.cards.StoneSystem.metadata.icon,
-        label: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.initialStonesInBag"),
-        wrappers: this.wrappers,
-      }],
+      bars: Panel.toBars(
+        teriock.data.systems.cards.StoneSystem.metadata.icon,
+        "TERIOCK.DIALOGS.DeathBag.PANEL.initialStonesInBag",
+        this.wrappers,
+      ),
       blocks: [{
         italic: true,
         text: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.descriptionText"),

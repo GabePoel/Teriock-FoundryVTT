@@ -48,7 +48,7 @@ export default class HackSystem extends ApplicableEffectSystem {
   /** @inheritDoc */
   get _panelBars() {
     return [...super._panelBars, {
-      icon: TERIOCK.DISPLAY.icons.manifest.ui.hack,
+      icon: TERIOCK.CONFIG.hack[this.part]?.icon,
       label: _loc("TERIOCK.COMMON.Hack"),
       wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
     }];

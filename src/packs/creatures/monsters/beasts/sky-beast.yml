@@ -44,6 +44,12 @@ items:
         _key: "!actors.items.effects!0b6f4e18632863ad.0b6f4e18632863ad.nJsxLSqhrcvAClSo"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/devour.webp
         name: Devour
         system:
@@ -57,18 +63,15 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Devour
-          requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-              @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-              @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
           slug: devour
         type: ability
       - _id: TTxdBUFSleKADdws
         _key: "!actors.items.effects!0b6f4e18632863ad.0b6f4e18632863ad.TTxdBUFSleKADdws"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -113,19 +116,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -133,6 +134,9 @@ items:
         _key: "!actors.items.effects!0b6f4e18632863ad.0b6f4e18632863ad.Fn4oN2zv3WhP2isG"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+        description: >-
+          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+          light.</p>
         img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
         name: Night Vision
         system:
@@ -159,10 +163,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is
-              dim light.</p>
           powerSources:
             - martial
           range:
@@ -298,6 +298,9 @@ items:
         _key: "!actors.items.effects!0b6f4e18632863ad.0b6f4e18632863ad.5tqObdG0T3ir6vfD"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.47774661e781e960
+        description: >-
+          <p>You do not have real opposable thumbs. All @Pack[teriock.equipment]{armaments} are
+          @Identifier[property:two-handed]{two-handed} for you.</p>
         img: systems/teriock/src/assets/thumbnails/ability/partial-hands.webp
         name: Partial Hands
         system:
@@ -311,10 +314,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: >-
-              <p>You do not have real opposable thumbs. All @Pack[teriock.equipment]{armaments} are
-              @Identifier[property:two-handed]{two-handed} for you.</p>
           powerSources:
             - martial
           range:
@@ -330,8 +329,8 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/sky-beast.webp
     name: Sky Beast
     system:
-      appearance: <p>Usually winged monkeys.</p>
       br: 2
+      description: <section class="teriock-section" data-section="appearance"><p>Usually winged monkeys.</p></section>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/sky-beast.webp
         ring: true
@@ -452,8 +451,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -515,8 +515,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:

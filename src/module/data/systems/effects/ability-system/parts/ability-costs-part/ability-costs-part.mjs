@@ -58,12 +58,9 @@ export default function AbilityCostsPart(Base) {
      * @returns {Teriock.Display.DisplayTag[]}
      */
     get _costTagsComponents() {
-      return [
-        ...(this.provisions.has("invoked") ? ["TERIOCK.COSTS.Components.invoked"] : []),
-        ...Object.entries(TERIOCK.CONFIG.cost.components.keys).filter(([k]) => this.costs.components.has(k)).map((
-          [, v],
-        ) => ({ label: v, tooltip: _loc("TERIOCK.COMMON.Components") })),
-      ];
+      return Object.entries(TERIOCK.CONFIG.cost.components.keys).filter(([k]) => this.costs.components.has(k)).map((
+        [, v],
+      ) => ({ label: v, tooltip: _loc("TERIOCK.COMMON.Components") }));
     }
 
     /**
@@ -72,13 +69,15 @@ export default function AbilityCostsPart(Base) {
      */
     get _costTagsPrimary() {
       return [
-        ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) =>
-          FormulaField.exists(this.costs.primary[k])
+        ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) => ({
+          icon: TERIOCK.CONFIG.command[v.command].icon,
+          label: FormulaField.exists(this.costs.primary[k])
             ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.constant", { cost: v.abbreviation, value: this.costs.primary[k] })
             : this.hasSection(`cost${k.capitalize()}`)
             ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.variable", { cost: v.abbreviation })
-            : ""
-        ).filter(Boolean).map(w => ({ label: w, tooltip: _loc("TERIOCK.COMMON.Costs") })),
+            : "",
+          tooltip: _loc("TERIOCK.COMMON.Costs"),
+        })).filter(t => t.label),
       ];
     }
 
@@ -122,16 +121,6 @@ export default function AbilityCostsPart(Base) {
           ) => [`cost.${k}`, FormulaField.exists(v) ? v : Number(this.hasSection(`cost${k.capitalize()}`))]),
         ),
       });
-    }
-
-    /** @inheritDoc */
-    prepareDerivedData() {
-      super.prepareDerivedData();
-
-      // Enforce invoked costs
-      if (this.provisions.has("invoked")) {
-        this.costs.components.add("somatic").add("verbal");
-      }
     }
   }
 

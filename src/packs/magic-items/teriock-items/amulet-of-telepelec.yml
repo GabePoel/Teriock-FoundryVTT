@@ -143,8 +143,8 @@ effects:
       armament stores a maximum of N × 4 @Identifier[core:hit-points-and-mana-points]{MP}. At dawn, if
       @Identifier[ability:attune]{attuned} to the [[lookup @this.doc.name style=lower]] armament, roll [[/roll
       1d4]]{Nd4}. The armament regains up to this much spent @Identifier[core:hit-points-and-mana-points]{MP}. If dawn
-      comes and nobody is @Identifier[ability:attune]{attuned} to a [[lookup @this.doc.name]] armament, it releases all
-      @Identifier[core:hit-points-and-mana-points]{MP} it had stored.</p>
+      comes and nobody is @Identifier[ability:attune]{attuned} to a [[lookup @this.doc.name style=lower]] armament, it
+      releases all @Identifier[core:hit-points-and-mana-points]{MP} it had stored.</p>
     img: systems/teriock/src/assets/thumbnails/property/mana-storing.webp
     name: Mana Storing
     system:
@@ -204,8 +204,8 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
     description: >-
-      <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the same
-      hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+      <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and can
+      often be used in the same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
     img: systems/teriock/src/assets/thumbnails/property/small.webp
     name: Small
     system:
@@ -248,10 +248,8 @@ effects:
           type: duration
       costs:
         components:
-          somatic:
-            type: tag
-          verbal:
-            type: tag
+          - somatic
+          - verbal
       delivery: hand
       duration:
         raw: "1"

@@ -1,5 +1,6 @@
 import { dotJoin, mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { documentSettingsModels } from "../../../../models/settings-models/_module.mjs";
+import { Panel } from "../../../../pseudo-documents/_module.mjs";
 import { AffiliationSystemMixin, GmNotesSystemMixin, TaxonomySystemMixin } from "../../../mixins/_module.mjs";
 import AbstractActorSystem from "./abstract-actor-system.mjs";
 import * as parts from "./parts/_module.mjs";
@@ -125,22 +126,31 @@ export default class BaseActorSystem
 
   /**
    * Labeled tags that represent this actor's attributes.
-   * @returns {string[]}
+   * @returns {Teriock.Display.DisplayTag[]}
    */
   get _attributeTags() {
-    return Object.entries(TERIOCK.CONFIG.attribute).map(([k, v]) => `${this.attributes[k].score} ${v.abbreviation}`);
+    return Object.entries(TERIOCK.CONFIG.attribute).map(([k, v]) => ({
+      icon: v.icon,
+      label: `${this.attributes[k].score} ${v.abbreviation}`,
+    }));
   }
 
   /**
    * Labeled tags that represent how this scales.
-   * @returns {string[]}
+   * @returns {Teriock.Display.DisplayTag[]}
    */
   get _scalingTags() {
-    return [
-      _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.lvl", { number: this.scaling.lvl }),
-      _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.br", { number: this.scaling.br }),
-      _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.size", { number: this.size.value }),
-    ];
+    const icons = TERIOCK.DISPLAY.icons.manifest;
+    return [{
+      icon: icons.ui.level,
+      label: _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.lvl", { number: this.scaling.lvl }),
+    }, {
+      icon: icons.species.br,
+      label: _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.br", { number: this.scaling.br }),
+    }, {
+      icon: icons.species.size,
+      label: _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.size", { number: this.size.value }),
+    }];
   }
 
   /** @inheritDoc */
@@ -148,7 +158,7 @@ export default class BaseActorSystem
     return Object.assign(super.embedParts, {
       makeTooltip: this.parent.isViewer,
       subtitle: this.parent.typeLabel,
-      text: dotJoin(this._scalingTags),
+      text: dotJoin(Panel.simplifyTags(this._scalingTags)),
     });
   }
 
@@ -160,15 +170,19 @@ export default class BaseActorSystem
   /** @inheritDoc */
   async getPanelParts() {
     return Object.assign(await super.getPanelParts(), {
-      bars: [{
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-        label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
-        wrappers: this._scalingTags,
-      }, {
-        icon: TERIOCK.DISPLAY.icons.manifest.interaction.feat,
-        label: _loc("TERIOCK.COMMON.Attributes"),
-        wrappers: this._attributeTags,
-      }, this._affiliationBar].filter(bar => bar.wrappers.length),
+      bars: [
+        ...Panel.toBars(
+          TERIOCK.DISPLAY.icons.manifest.ui.info,
+          "TERIOCK.SYSTEMS.Ability.PANELS.info",
+          this._scalingTags,
+        ),
+        ...Panel.toBars(
+          TERIOCK.DISPLAY.icons.manifest.interaction.feat,
+          "TERIOCK.COMMON.Attributes",
+          this._attributeTags,
+        ),
+        ...this._affiliationBars,
+      ],
     });
   }
 

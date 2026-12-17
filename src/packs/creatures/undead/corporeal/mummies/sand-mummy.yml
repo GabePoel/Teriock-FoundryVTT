@@ -12,6 +12,13 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.4a095aaed0254ec3.NGCuRUaVtXnxAbRe"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ac35fb736d8bd407
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic]]]{1d4 magic}
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/arcane-ray.webp
         name: Arcane Ray
         system:
@@ -27,33 +34,39 @@ items:
             - damaging
           elements:
             - celestial
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Arcane Ray
-          results:
-            critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target}.</p>
           slug: arcane-ray
-          spell: true
-          standard: true
         type: ability
       - _id: aCWLNsvSFjEuLTyl
         _key: "!actors.items.effects!266273a260f3effc.4a095aaed0254ec3.aCWLNsvSFjEuLTyl"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.30358f2e8d9b3a0a
+        description: >-
+          <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+          they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+          @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient} nor
+          @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
+          @Identifier[property:magelore]{magelore} armaments.</p><section class="teriock-section"
+          data-section="proficient"><p>If you are @Identifier[core:proficiency-bonus]{proficient} with an
+          @Pack[teriock.abilities]{ability} you use through your @Identifier[property:magelore]{magelore} armaments, you
+          regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
+          @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="fluent"><p>If
+          you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use through your
+          @Identifier[property:magelore]{magelore} armaments, you regain the @Identifier[core:fluency-bonus]{fluency
+          bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/staff-touch.webp
         name: Staff Touch
         system:
@@ -66,31 +79,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
-              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
-              @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
-              nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} armaments.</p>
-            fluent: >-
-              <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} armaments, you regain the
-              @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
-            proficient: >-
-              <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
-              @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Staff Touch
-          skill: true
           slug: staff-touch
-          standard: true
           targets:
             - self
         type: ability
@@ -114,6 +113,9 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.49KZNlOv5NZD7czH"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1DpSwqGbKUAvbn3q
+        description: >-
+          <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
+          @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
         name: Battle Cry
         system:
@@ -126,20 +128,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
-              @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry
-          skill: true
           slug: battle-cry
-          standard: true
           targets:
             - self
         type: ability
@@ -147,6 +146,10 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.RHTiM6aSp0rAyKai"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
+          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -159,21 +162,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-              class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-              @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Beastly Strength
-          skill: true
           slug: beastly-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -185,6 +184,13 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.X1a2OLRg0YpyDPH5"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.a8e167d299055705
+        description: >-
+          <p>When you are @Identifier[condition:dead]{killed}, any @Identifier[keyword:blessing]{blessings} on you
+          "invert" and become @Identifier[keyword:curse]{curses} on the creature that
+          @Identifier[condition:dead]{killed} you. For instance, if you have a @Identifier[keyword:blessing]{blessing}
+          of @Identifier[ability:flying]{Flying}, the creature that @Identifier[condition:dead]{killed} you may be
+          cursed to be eternally @Identifier[condition:grounded]{grounded}. The nature and strength of this inversion is
+          determined by the @Identifier[core:game-master]{GM}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/cursed-blessings.webp
         name: Cursed Blessings
         system:
@@ -200,15 +206,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>When you are @Identifier[condition:dead]{killed}, any @Identifier[keyword:blessing]{blessings} on you
-              "invert" and become @Identifier[keyword:curse]{curses} on the creature that
-              @Identifier[condition:dead]{killed} you. For instance, if you have a
-              @Identifier[keyword:blessing]{blessing} of @Identifier[ability:flying]{Flying}, the creature that
-              @Identifier[condition:dead]{killed} you may be cursed to be eternally
-              @Identifier[condition:grounded]{grounded}. The nature and strength of this inversion is determined by the
-              @Identifier[core:game-master]{GM}.</p>
           powerSources:
             - divine
             - magical
@@ -223,6 +220,14 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.zfZwNPPEbqUXuefS"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.a609aa9a4e997d71
+        description: >-
+          <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
+          @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
+          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal
+          Senses}, @Identifier[ability:healing-sensitivity]{Healing Sensitivity},
+          @Identifier[ability:impure-durability]{Impure Durability}, @Identifier[ability:mana-drain-grasp]{Mana Drain
+          Grasp}, @Identifier[ability:undead-mind]{Undead Mind}, and @Identifier[ability:undying-durability]{Undying
+          Durability}.</p><div class="expandable-table"></div>
         img: systems/teriock/src/assets/thumbnails/ability/full-undead.webp
         name: Full Undead
         system:
@@ -256,16 +261,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
-              @Pack[teriock.abilities]{abilities},
-              @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage}, and other
-              @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal Senses},
-              @Identifier[ability:healing-sensitivity]{Healing Sensitivity},
-              @Identifier[ability:impure-durability]{Impure Durability}, @Identifier[ability:mana-drain-grasp]{Mana
-              Drain Grasp}, @Identifier[ability:undead-mind]{Undead Mind}, and
-              @Identifier[ability:undying-durability]{Undying Durability}.</p><div class="expandable-table"></div>
           powerSources:
             - magical
           range:
@@ -312,6 +307,14 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.k3dilvmTNn8I1iR6"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c2620c6ebb7e826f
+        description: >-
+          <p>You immediately catch ablaze! While on fire, your @Identifier[core:standard-and-critical-damage]{standard
+          damage} increases by [[/damage 1d4[fire]]]{1d4 fire} @Identifier[core:damage]{damage} and you take [[/damage
+          1d4[fire]]]{1d4 fire} @Identifier[core:damage]{damage} at the start of each of your
+          @Identifier[core:turns]{turns}. You also count as @Identifier[condition:burned]{burned} regardless of whether
+          you're @Identifier[keyword:up]{up} or @Identifier[condition:down]{down}.</p><section class="teriock-section"
+          data-section="trigger"><p>You take @Identifier[damage:fire]{fire damage}. This triggers automatically. You
+          cannot choose to not use it if you are able to.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/ignite-self.webp
         name: Ignite Self
         system:
@@ -347,14 +350,6 @@ items:
             base: r0
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You immediately catch ablaze! While on fire, your
-              @Identifier[core:standard-and-critical-damage]{standard damage} increases by [[/damage 1d4[fire]]]{1d4
-              fire} @Identifier[core:damage]{damage} and you take [[/damage 1d4[fire]]]{1d4 fire}
-              @Identifier[core:damage]{damage} at the start of each of your @Identifier[core:turns]{turns}. You also
-              count as @Identifier[condition:burned]{burned} regardless of whether you're @Identifier[keyword:up]{up} or
-              @Identifier[condition:down]{down}.</p>
           powerSources:
             - alchemical
           range:
@@ -365,14 +360,14 @@ items:
           slug: ignite-self
           targets:
             - self
-          trigger: >-
-            <p>You take @Identifier[damage:fire]{fire damage}. This triggers automatically. You cannot choose to not use
-            it if you are able to.</p>
         type: ability
       - _id: SYUpAq9Zso4bh5zl
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.SYUpAq9Zso4bh5zl"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.e4f10469b5a423c1
+        description: >-
+          <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
+          @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/martial-arts.webp
         name: Martial Arts
         system:
@@ -385,20 +380,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
-              @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Martial Arts
-          skill: true
           slug: martial-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -496,6 +488,9 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.NzWiOY5OU6oupHHw"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54ccd7fb2b5ff7ee
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Item is
+          @Identifier[property:shattered]{shattered}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/shatter.webp
         name: Shatter
         system:
@@ -508,22 +503,20 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           effectTypes:
             - destruction
           piercing:
             raw: 1
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Shatter
-          results:
-            hit: <p>Item is @Identifier[property:shattered]{shattered}.</p>
-          skill: true
           slug: shatter
-          standard: true
           targets:
             - armament
         type: ability
@@ -531,6 +524,9 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.MxavnSrALcSPuqDQ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.860a118da5bb5b3c
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:control]{control effects} and being
+          @Identifier[keyword:bound]{bound}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/unbound-immunity.webp
         name: Unbound Immunity
         system:
@@ -555,10 +551,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:control]{control effects} and being
-              @Identifier[keyword:bound]{bound}.</p>
           powerSources:
             - magical
           range:
@@ -574,6 +566,14 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.mGtvwpebkCU88OHY"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf8b295f6088182
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+          @Identifier[condition:deaf]{deaf}.</p></section><section class="teriock-section"
+          data-section="fail"><p>@Identifier[core:targets]{Targets} become
+          @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{targets'}
+          @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+          ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-aura.webp
         name: Battle Cry Aura
         system:
@@ -592,20 +592,15 @@ items:
             raw: 1
           costs:
             components:
-              verbal:
-                type: tag
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: aura
           duration:
             raw: "1"
             unit: minute
           effectTypes:
             - loud
-          endCondition: >-
-            <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
@@ -614,23 +609,25 @@ items:
           interaction: feat
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             raw: "10"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry Aura
-          requirements: <p>@Identifier[core:targets]{Target} is not @Identifier[condition:deaf]{deaf}.</p>
-          results:
-            fail: <p>@Identifier[core:targets]{Targets} become @Identifier[condition:frightened]{frightened}.</p>
-          skill: true
           slug: battle-cry-aura
-          standard: true
         type: ability
       - _id: jloY68lCxnYmoqSU
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.jloY68lCxnYmoqSU"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
+        description: >-
+          <p>You @Identifier[keyword:resistance]{resist} being
+          @Identifier[condition:frightened]{frightened}.</p><section class="teriock-section"
+          data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
         name: Battle Cry Resistance
         system:
@@ -648,22 +645,20 @@ items:
             unit: minute
           effectTypes:
             - resistance
-          endCondition: <p>You die or 1 minute passes without combat.</p>
           executionTime:
             base: a0
           interaction: manifest
-          overview:
-            base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry Resistance
-          skill: true
           slug: battle-cry-resistance
-          standard: true
           targets:
             - self
         type: ability
@@ -671,6 +666,15 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.xIMA2UPNHDMv5JcG"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8axMH45Og1OFpGIu
+        description: >-
+          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
+          target abilities]{abilities that target them} (although they cannot be
+          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+          @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is
+          +1.</p><section class="teriock-section" data-section="proficient"><p>The @Identifier[interaction:block]{BV} is
+          now +2.</p></section><section class="teriock-section" data-section="fluent"><p>The
+          @Identifier[interaction:block]{BV} is now +3.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/defensive-martial-arts.webp
         name: Defensive Martial Arts
         system:
@@ -730,25 +734,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
-              @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of
-              @Wiki[Category:Weapon target abilities]{abilities that target them} (although they cannot be
-              @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-              @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is +1.</p>
-            fluent: <p>The @Identifier[interaction:block]{BV} is now +3.</p>
-            proficient: <p>The @Identifier[interaction:block]{BV} is now +2.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Defensive Martial Arts
-          skill: true
           slug: defensive-martial-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -756,6 +752,7 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.v0YMpaiw1GaQOh3T"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
+        description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
         img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
         name: Ethereal Senses
         system:
@@ -785,10 +782,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
-              feet.</p>
           powerSources:
             - magical
             - primal
@@ -806,6 +799,13 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.lCNcJNjCg2Nb2qZO"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
+        description: >-
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
+          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
+          your <i>largest</i> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
+          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
+          @Identifier[core:healing]{healing} effect. This does not consume any of your
+          @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
         name: Healing Sensitivity
         system:
@@ -822,14 +822,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: >-
-              <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-              providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you
-              roll your <i>largest</i> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-              @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-              @Identifier[core:healing]{healing} effect. This does not consume any of your
-              @Identifier[core:hit-points-and-mana-points]{hit dice}.</p>
           powerSources:
             - magical
           range:
@@ -845,6 +837,9 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.z4oQOixSmjjFSv4C"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.97218864bf0987c8
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to non-@Identifier[damage:magic]{magic}
+          non-@Identifier[damage:silver]{silver} @Identifier[core:damage]{damage}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/impure-durability.webp
         name: Impure Durability
         system:
@@ -866,10 +861,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to non-@Identifier[damage:magic]{magic}
-              non-@Identifier[damage:silver]{silver} @Identifier[core:damage]{damage}.</p>
           powerSources:
             - magical
           range:
@@ -885,6 +876,16 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.9ujMdZkOlbJS9YKU"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.778a406e64cdfa53
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
+          @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
+          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
+          @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
+          @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
+          this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
+          only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/mana-drain-grasp.webp
         name: Mana Drain Grasp
         system:
@@ -910,23 +911,21 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Mana Drain Grasp
-          results:
-            critHit: >-
-              <p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If this
-              @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-              @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is
-              the only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
-            hit: >-
-              <p>Deal [[/drain 1d8[mana]]]{1d8 mana} @Identifier[core:drain]{drain} to the target. If this
-              @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-              @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the
-              only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
           slug: mana-drain-grasp
         type: ability
       - _id: ZYJeAjQ3psK1rHXK
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.ZYJeAjQ3psK1rHXK"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.RyFFAAlAAYdNnAGF
+        description: >-
+          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
+          @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities
+          that target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
+          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+          @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage
+          1d4]]{1d4}.</p><section class="teriock-section" data-section="proficient"><p>The damage die is instead
+          [[/damage 1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is
+          instead [[/damage 1d8]]{1d8}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
         name: Offensive Martial Arts
         system:
@@ -1010,26 +1009,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
-              @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target
-              abilities]{abilities that target} or are @Identifier[delivery:weapon]{delivered by} them (although they
-              cannot be @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You
-              may @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage
-              1d4]]{1d4}.</p>
-            fluent: <p>The damage die is instead [[/damage 1d8]]{1d8}.</p>
-            proficient: <p>The damage die is instead [[/damage 1d6]]{1d6}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Offensive Martial Arts
-          skill: true
           slug: offensive-martial-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -1037,6 +1027,10 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.qmelSCp5AyQyiPXM"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
+          @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
+          @Identifier[keyword:transformed]{transformed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
         name: Undead Mind
         system:
@@ -1064,11 +1058,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened}
-              and @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even
-              if @Identifier[keyword:transformed]{transformed}.</p>
           powerSources:
             - magical
           range:
@@ -1084,6 +1073,13 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.266273a260f3effc.q3pMm2AVJFvh3q6P"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3a19d7ff7a1f3b26
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[condition:unconscious]{unconsciousness},
+          @Identifier[condition:suffocating]{suffocating}, and being @Identifier[condition:poisoned]{poisoned}. You do
+          not @Identifier[condition:down]{drop} due to being at negative
+          @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you reach
+          half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero. You also do not have to
+          @Identifier[core:drowning]{breathe}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/undying-durability.webp
         name: Undying Durability
         system:
@@ -1115,14 +1111,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[condition:unconscious]{unconsciousness},
-              @Identifier[condition:suffocating]{suffocating}, and being @Identifier[condition:poisoned]{poisoned}. You
-              do not @Identifier[condition:down]{drop} due to being at negative
-              @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you
-              reach half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero. You also do not have
-              to @Identifier[core:drowning]{breathe}.</p>
           powerSources:
             - magical
           range:
@@ -1138,14 +1126,15 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/sand-mummy.webp
     name: Sand Mummy
     system:
-      appearance: <p>Bodies wrapped in cloth ceremonially for burial.</p>
       br: 14
       description: >-
         <p>Mummies are often guardians of sanctified areas and may have additional
-        @Identifier[keyword:blessing]{blessings} on them.</p>
+        @Identifier[keyword:blessing]{blessings} on them.</p><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:flame-mage]{Flame
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Bodies wrapped in cloth
+        ceremonially for burial.</p></section>
       families:
         - mummy
-      innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:flame-mage]{Flame Mage}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/sand-mummy.webp
         ring: true
@@ -1198,8 +1187,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -1283,8 +1273,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -1306,8 +1296,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -1391,8 +1382,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -1432,6 +1424,13 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.ldIICUjMXYf04n6t.wKxfL6pzdYHJceL0"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.59fbc7ba847855be
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic}
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/fire-ball.webp
         name: Fire Ball
         system:
@@ -1447,33 +1446,33 @@ items:
             - damaging
           elements:
             - flame
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 2
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "30"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Fire Ball
-          results:
-            critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target}.</p>
           slug: fire-ball
-          spell: true
-          standard: true
         type: ability
       - _id: jNVwWGftQrYicpwi
         _key: "!actors.items.effects!266273a260f3effc.ldIICUjMXYf04n6t.jNVwWGftQrYicpwi"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ae9bbe52072963a4
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d8[magic fire]]]{1d8 fire magic}
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d8[fire magic]]]{1d8 fire magic} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flame-ray.webp
         name: Flame Ray
         system:
@@ -1489,33 +1488,27 @@ items:
             - damaging
           elements:
             - flame
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d8[fire magic]]]{1d8 fire magic} @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Flame Ray
-          results:
-            critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d8[magic fire]]]{1d8 fire magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target}.</p>
           slug: flame-ray
-          spell: true
-          standard: true
         type: ability
       - _id: LbLjjWiopqGfltmW
         _key: "!actors.items.effects!266273a260f3effc.ldIICUjMXYf04n6t.LbLjjWiopqGfltmW"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.27733508134aba43
+        description: <p>You gain @Identifier[ability:light]{Light} and @Identifier[ability:ignite]{Ignite}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/mage-light.webp
         name: Mage Light
         system:
@@ -1528,18 +1521,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You gain @Identifier[ability:light]{Light} and @Identifier[ability:ignite]{Ignite}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Mage Light
-          skill: true
           slug: mage-light
-          standard: true
           targets:
             - self
         type: ability
@@ -1547,6 +1539,24 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.ldIICUjMXYf04n6t.yHA67BqutokLx7uo"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6de6fc2f99a96881
+        description: >-
+          <p>The next @Identifier[keyword:conjured]{conjured} @Identifier[delivery:missile]{missile spell} cast on the
+          target @Identifier[expansion:detonate]{detonates} (emanates in a 10 foot radius
+          @Identifier[delivery:aura]{aura} from the target). This is a @Identifier[core:movement]{MOV}
+          @Identifier[interaction:feat]{feat save} using <i>your</i> @Identifier[core:difficulty-class]{DC}. Do not add
+          your @Identifier[core:proficiency-bonus]{proficiency bonus} to the @Identifier[core:difficulty-class]{DC}.
+          This @Identifier[expansion:detonate]{detonating} @Identifier[delivery:aura]{aura} is
+          @Identifier[effect:loud]{loud}.</p><section class="teriock-section" data-section="requirements"><p>Unless
+          @Identifier[core:proficiency-bonus]{proficient}, you may only @Identifier[core:targets]{target}
+          yourself.</p></section><section class="teriock-section" data-section="proficient"><p>Your
+          @Identifier[core:proficiency-bonus]{proficiency bonus} is now included in the
+          @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC} and you may
+          @Identifier[core:targets]{target} creatures other than yourself.</p></section><section class="teriock-section"
+          data-section="fluent"><p>Your @Identifier[core:fluency-bonus]{fluency bonus} is now included in the
+          @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}.</p></section><section
+          class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
+          @Identifier[core:targets]{target}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/self-detonate.webp
         name: Self Detonate
         system:
@@ -1562,13 +1572,10 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: sight
           duration:
             raw: "8"
@@ -1580,49 +1587,39 @@ items:
             slow:
               raw: "10"
               unit: minute
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you may choose an additional
-            @Identifier[core:targets]{target}.</p>
           interaction: manifest
           maneuver: slow
-          overview:
-            base: >-
-              <p>The next @Identifier[keyword:conjured]{conjured} @Identifier[delivery:missile]{missile spell} cast on
-              the target @Identifier[expansion:detonate]{detonates} (emanates in a 10 foot radius
-              @Identifier[delivery:aura]{aura} from the target). This is a @Identifier[core:movement]{MOV}
-              @Identifier[interaction:feat]{feat save} using <i>your</i> @Identifier[core:difficulty-class]{DC}. Do not
-              add your @Identifier[core:proficiency-bonus]{proficiency bonus} to the
-              @Identifier[core:difficulty-class]{DC}. This @Identifier[expansion:detonate]{detonating}
-              @Identifier[delivery:aura]{aura} is @Identifier[effect:loud]{loud}.</p>
-            fluent: >-
-              <p>Your @Identifier[core:fluency-bonus]{fluency bonus} is now included in the
-              @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}.</p>
-            proficient: >-
-              <p>Your @Identifier[core:proficiency-bonus]{proficiency bonus} is now included in the
-              @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC} and you may
-              @Identifier[core:targets]{target} creatures other than yourself.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - ritual
+            - spell
+            - standard
+            - sustained
           range:
             raw: "5"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Self Detonate
-          requirements: >-
-            <p>Unless @Identifier[core:proficiency-bonus]{proficient}, you may only @Identifier[core:targets]{target}
-            yourself.</p>
-          ritual: true
           slug: self-detonate
-          spell: true
-          standard: true
-          sustained: true
         type: ability
       - _id: pbRlGMoUhjbPf1Cg
         _key: "!actors.items.effects!266273a260f3effc.ldIICUjMXYf04n6t.pbRlGMoUhjbPf1Cg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9fca66d84679dd1f
+        description: >-
+          <p>@Identifier[core:targets]{Target} is set on fire or is put out. If the @Identifier[core:targets]{target} is
+          on fire, it is considered to be @Identifier[property:flaming]{flaming}. Your
+          @Identifier[property:handy]{handy} armaments count as a @Identifier[equipment:torch]{torch} for the purpose of
+          [[lookup @this.doc.name]]. The fire produced by [[lookup @this.doc.name]] does not harm you while it is
+          burning.</p><section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target}
+          must be a @Identifier[equipment:torch]{torch}, @Identifier[equipment:candle]{candle}, or some other
+          @Pack[teriock.equipment]{armament} that designed to be lit on fire.</p></section><section
+          class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this
+          effect increases by 1 hour.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/ignite.webp
         name: Ignite
         system:
@@ -1654,31 +1651,18 @@ items:
             - flame
           executionTime:
             base: a0
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
-            @Identifier[core:duration]{duration} of this effect increases by 1 hour.</p>
           interaction: manifest
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} is set on fire or is put out. If the
-              @Identifier[core:targets]{target} is on fire, it is considered to be
-              @Identifier[property:flaming]{flaming}. Your @Identifier[property:handy]{handy} armaments count as a
-              @Identifier[equipment:torch]{torch} for the purpose of [[lookup @this.doc.name]]. The fire produced by
-              [[lookup @this.doc.name]] does not harm you while it is burning.</p>
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
+            - sustained
           reference:
             license: teriock-tabletop
             wiki: Ability:Ignite
-          requirements: >-
-            <p>@Identifier[core:targets]{Target} must be a @Identifier[equipment:torch]{torch},
-            @Identifier[equipment:candle]{candle}, or some other @Pack[teriock.equipment]{armament} that designed to be
-            lit on fire.</p>
           slug: ignite
-          spell: true
-          standard: true
-          sustained: true
           targets:
             - armament
         type: ability
@@ -1686,6 +1670,9 @@ items:
         _key: "!actors.items.effects!266273a260f3effc.ldIICUjMXYf04n6t.PZWa8bRLyMhgVRuA"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3b0ab4b52326316f
+        description: >-
+          <p>The area is illuminated. This [[lookup @this.doc.name style=lower]] emanates from your hand and moves with
+          you. You may change its direction at will.</p>
         img: systems/teriock/src/assets/thumbnails/ability/light.webp
         name: Light
         system:
@@ -1712,12 +1699,12 @@ items:
           elements:
             - flame
           interaction: manifest
-          overview:
-            base: >-
-              <p>The area is illuminated. This [[lookup @this.doc.name style=lower]] emanates from your hand and moves
-              with you. You may change its direction at will.</p>
           powerSources:
             - magical
+          provisions:
+            - spell
+            - standard
+            - sustained
           range:
             raw: "100"
             unit: ft
@@ -1725,9 +1712,6 @@ items:
             license: teriock-tabletop
             wiki: Ability:Light
           slug: light
-          spell: true
-          standard: true
-          sustained: true
           targets:
             - area
             - self

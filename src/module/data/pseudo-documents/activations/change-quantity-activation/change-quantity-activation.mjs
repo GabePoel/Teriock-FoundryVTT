@@ -45,11 +45,11 @@ export default class ChangeQuantityActivation extends BaseActivation {
     const wrappers = [_loc("DOCUMENT.Automation")];
     if (this.triggerLabel) { wrappers.push(this.triggerLabel); }
     const panelData = {
-      bars: [{
+      bars: wrappers.map(w => ({
         icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.automation,
         label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
-        wrappers,
-      }],
+        wrappers: [w],
+      })),
       blocks: [{
         text: _loc("TERIOCK.AUTOMATIONS.ChangeQuantity.USAGE.description", {
           amount: roll.total.toString(),

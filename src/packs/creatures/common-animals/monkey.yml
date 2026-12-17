@@ -12,6 +12,16 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.NY0a2cdcAl3Z2B7i"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0e75f7075511721e
+        description: >-
+          <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p><section
+          class="teriock-section" data-section="proficient"><p>You are also skilled at landing from difficult
+          @Identifier[core:falling]{falls} onto land. The @Identifier[core:damage]{damage} you would take from
+          @Identifier[core:falling]{falling} onto land is @Identifier[keyword:deboosted]{deboosted}
+          @Identifier[core:proficiency-bonus]{P} times and you are not rendered @Identifier[condition:prone]{prone} if
+          you take no @Identifier[core:damage]{damage} from the @Identifier[core:falling]{fall}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+          @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+          @Identifier[core:fluency-bonus]{F} times.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/acrobatics.webp
         name: Acrobatics
         system:
@@ -26,27 +36,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p>
-            fluent: >-
-              <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-            proficient: >-
-              <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} onto land. The
-              @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} onto land is
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times and you are not
-              rendered @Identifier[condition:prone]{prone} if you take no @Identifier[core:damage]{damage} from the
-              @Identifier[core:falling]{fall}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Acrobatics
-          skill: true
           slug: acrobatics
-          standard: true
           targets:
             - self
           upgrades:
@@ -57,6 +57,9 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.7gTpphijPgpie7kz"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.e78ddfb77227fa9b
+        description: >-
+          <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:forest]{forest terrain}
+          at @Identifier[core:movement-speed]{normal speed}.</p>
         img: icons/environment/wilderness/tree-spruce.webp
         name: Forest Native
         system:
@@ -69,10 +72,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:forest]{forest
-              terrain} at @Identifier[core:movement-speed]{normal speed}.</p>
           powerSources:
             - martial
           range:
@@ -88,6 +87,13 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.HY2p3kxsg1l2Tw4C"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+        description: >-
+          <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
+          accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target}
+          takes 1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+          chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+          @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
+          depending on what you chose.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hack.webp
         name: Hack
         system:
@@ -100,27 +106,17 @@ items:
           competence:
             raw: 1
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
-          overview:
-            base: >-
-              <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
-              accordingly.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Hack
-          results:
-            critHit: >-
-              <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or
-              legs, depending on what you chose.</p>
-            hit: >-
-              <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-              leg, depending on what you chose.</p>
-          skill: true
           slug: hack
-          standard: true
           targets:
             - arm
             - leg
@@ -129,6 +125,11 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.XlBgUr1H8ULvfxbQ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, @Identifier[core:targets]{target} takes
+          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/impale.webp
         name: Impale
         system:
@@ -148,17 +149,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Impale
-          results:
-            critHit: >-
-              <p>If you want, @Identifier[core:targets]{target} takes
-              @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-          skill: true
           slug: impale
-          standard: true
           targets:
             - vitals
         type: ability
@@ -230,6 +227,7 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.TzoXHeKbSzmVrECv"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -243,8 +241,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -350,6 +346,11 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.8qnIql4BVOUoR6OX"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+          damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -373,15 +374,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Vitals Hack
-          results:
-            critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-          skill: true
           slug: vitals-hack
-          standard: true
           targets:
             - vitals
         type: ability
@@ -389,6 +388,10 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.BLHc4ZuV8cqqxOER"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+        description: >-
+          <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal
+          speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
         name: Climbing
         system:
@@ -434,9 +437,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
           powerSources:
             - martial
           range:
@@ -452,6 +452,11 @@ items:
         _key: "!actors.items.effects!1548379a69d00e28.1548379a69d00e28.c4QMtfv2TGQYdMNh"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+        description: >-
+          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+          @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and
+          horizontally leap at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
         name: Leaping
         system:
@@ -513,23 +518,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-              @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: >-
-              <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-              @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Leaping
-          skill: true
           slug: leaping
-          standard: true
           targets:
             - self
         type: ability
@@ -537,9 +536,6 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/monkey.webp
     name: Monkey
     system:
-      attributeIncrease: >-
-        <p>@Identifier[ability:normal-strength]{Normal Strength} if at least @Identifier[core:size]{size} 2.
-        @Identifier[ability:beastly-strength]{Beastly Strength} if at least @Identifier[core:size]{size} 3.</p>
       automations:
         - _id: 554a612832c648e9
           add:
@@ -566,9 +562,14 @@ items:
             - ability:normal-strength
           type: toggleChildren
       br: 6
+      description: >-
+        <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
+        size.</p></section><section class="teriock-section"
+        data-section="attributeIncrease"><p>@Identifier[ability:normal-strength]{Normal Strength} if at least
+        @Identifier[core:size]{size} 2. @Identifier[ability:beastly-strength]{Beastly Strength} if at least
+        @Identifier[core:size]{size} 3.</p></section>
       families:
         - primate
-      hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/monkey.webp
         ring: true
@@ -621,8 +622,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -706,8 +708,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -729,8 +731,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -879,8 +882,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -902,8 +905,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

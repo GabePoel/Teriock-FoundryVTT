@@ -12,6 +12,9 @@ items:
         _key: "!actors.items.effects!aa969b8caf371924.aa969b8caf371924.ygGpEAI3pTAjyovs"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.fdbee918540dff8c
+        description: >-
+          <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:coastal]{coastal
+          terrain} at @Identifier[core:movement-speed]{normal speed}.</p>
         img: icons/environment/wilderness/cave-entrance-island.webp
         name: Coast Native
         showIcon: 0
@@ -25,10 +28,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You move through @Identifier[core:difficult-terrain]{difficult} @Identifier[terrain:coastal]{coastal
-              terrain} at @Identifier[core:movement-speed]{normal speed}.</p>
           powerSources:
             - martial
           range:
@@ -76,6 +75,11 @@ items:
         _key: "!actors.items.effects!aa969b8caf371924.aa969b8caf371924.jVAcX9O1CPyPwv2o"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.7a53dfbb3ef5fb41
+        description: >-
+          <p>You may immediately make one @Identifier[maneuver:active]{single action}
+          @Identifier[interaction:attack]{attack} as a @Identifier[maneuver:active]{free action}. It is
+          @Identifier[keyword:unblockable]{UB}.</p><section class="teriock-section" data-section="trigger"><p>You
+          descend at least 15 feet to the ground.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/dive-bomb.webp
         name: Dive Bomb
         system:
@@ -86,11 +90,6 @@ items:
             base: r1
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may immediately make one @Identifier[maneuver:active]{single action}
-              @Identifier[interaction:attack]{attack} as a @Identifier[maneuver:active]{free action}. It is
-              @Identifier[keyword:unblockable]{UB}.</p>
           powerSources:
             - martial
           range:
@@ -99,12 +98,14 @@ items:
             license: teriock-tabletop
             wiki: Ability:Dive Bomb
           slug: dive-bomb
-          trigger: <p>You descend at least 15 feet to the ground.</p>
         type: ability
       - _id: mo0nfg8pTSO1smlL
         _key: "!actors.items.effects!aa969b8caf371924.aa969b8caf371924.mo0nfg8pTSO1smlL"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -149,19 +150,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -169,6 +168,7 @@ items:
         _key: "!actors.items.effects!aa969b8caf371924.aa969b8caf371924.1S0fLnxNJweWSfIR"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -182,8 +182,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -289,6 +287,9 @@ items:
         _key: "!actors.items.effects!aa969b8caf371924.aa969b8caf371924.cvY3EKaWJGP6p9Zt"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -324,20 +325,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -377,6 +375,11 @@ items:
         _key: "!actors.items.effects!aa969b8caf371924.aa969b8caf371924.RhPye35gzQdQjs6m"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+          damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -400,15 +403,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Vitals Hack
-          results:
-            critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-          skill: true
           slug: vitals-hack
-          standard: true
           targets:
             - vitals
         type: ability

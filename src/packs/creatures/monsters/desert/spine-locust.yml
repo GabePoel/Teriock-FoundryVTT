@@ -12,6 +12,9 @@ items:
         _key: "!actors.items.effects!e6d327771ed17d4a.e6d327771ed17d4a.L9AMKbPUokSjgOJM"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -56,19 +59,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -230,6 +231,12 @@ items:
         _key: "!actors.items.effects!e6d327771ed17d4a.e6d327771ed17d4a.et3ysRT4hlNSRAPK"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.b69f1041bea5338b
+        description: >-
+          <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
+          @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
+          @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="endCondition"><p>At the
+          end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll
+          2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/venomous-spit.webp
         name: Venomous Spit
         system:
@@ -246,19 +253,11 @@ items:
           delivery: missile
           duration:
             unit: unlimited
-          endCondition: >-
-            <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
               timing: end
               type: combat
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-              @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-              @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 1
           powerSources:
@@ -277,14 +276,13 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/spine-locust.webp
     name: Spine Locust
     system:
-      appearance: >-
-        <p>From a distance, [[lookup @this.doc.name style=lower]]s normally look like large cloud-like swarms. But, they
-        look like spiney locusts up close.</p>
       br: 3
       description: >-
         <p>Spine locusts are frequently found attacking the grain stores of Teriock and are usually seen in large
         groups. They will shoot their poison spines when threatened. Immature specimens are immobile and use their
-        @Identifier[ability:venomous-spit]{Venomous Spit} on any victims that touch them.</p>
+        @Identifier[ability:venomous-spit]{Venomous Spit} on any victims that touch them.</p><section
+        class="teriock-section" data-section="appearance"><p>From a distance, [[lookup @this.doc.name style=lower]]s
+        normally look like large cloud-like swarms. But, they look like spiney locusts up close.</p></section>
       families:
         - insect
       morph:

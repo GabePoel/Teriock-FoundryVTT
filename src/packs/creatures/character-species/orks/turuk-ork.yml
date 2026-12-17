@@ -12,6 +12,16 @@ items:
         _key: "!actors.items.effects!96e4fedc7578a0e6.96e4fedc7578a0e6.keURz4T0kdQg3Z36"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5c693a8ba90502ed
+        description: >-
+          <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
+          @Identifier[condition:frenzied]{frenzied}.</p><section class="teriock-section"
+          data-section="proficient"><p>You gain an additional 5 × @Identifier[core:proficiency-bonus]{P}
+          @Identifier[core:temporary-hit-points]{temporary HP} and gain
+          @Identifier[ability:fast]{Fast}.</p></section><section class="teriock-section" data-section="fluent"><p>You
+          instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
+          @Identifier[core:temporary-hit-points]{temporary HP} and gain
+          @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
         name: Berserk
         system:
@@ -53,7 +63,6 @@ items:
           duration:
             raw: "5"
             unit: minute
-          endCondition: <p>You die or 1 minute passes without combat.</p>
           expirations:
             - _id: b50b3ee67eddc9f9
               statuses:
@@ -61,26 +70,17 @@ items:
                   - dead
               type: status
           interaction: manifest
-          overview:
-            base: >-
-              <p>You gain 15 @Identifier[core:temporary-hit-points]{temporary HP} and become
-              @Identifier[condition:frenzied]{frenzied}.</p>
-            fluent: >-
-              <p>You instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
-              @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:swift]{Swift}.</p>
-            proficient: >-
-              <p>You gain an additional 5 × @Identifier[core:proficiency-bonus]{P}
-              @Identifier[core:temporary-hit-points]{temporary HP} and gain @Identifier[ability:fast]{Fast}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Berserk
-          skill: true
           slug: berserk
-          standard: true
           targets:
             - self
         type: ability
@@ -88,6 +88,7 @@ items:
         _key: "!actors.items.effects!96e4fedc7578a0e6.96e4fedc7578a0e6.ecFq9REmh0TlfjfH"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.92112b64b67bbd8a
+        description: <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/fearless.webp
         name: Fearless
         system:
@@ -107,10 +108,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to being
-              @Identifier[condition:frightened]{frightened}.</p>
           powerSources:
             - martial
           range:
@@ -158,6 +155,9 @@ items:
         _key: "!actors.items.effects!96e4fedc7578a0e6.96e4fedc7578a0e6.y2EbVCO2myB4Sze6"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+        description: >-
+          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+          light.</p>
         img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
         name: Night Vision
         system:
@@ -184,10 +184,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is
-              dim light.</p>
           powerSources:
             - martial
           range:
@@ -323,7 +319,6 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/turuk-ork.webp
     name: Turuk Ork
     system:
-      appearance: <p>Tall, heavily muscular @UUID[Compendium.teriock.tables.RollTable.10c541c05a2efaea]{orks}.</p>
       br: 4
       description: >-
         <p>Tougher, battle-hardened @UUID[Compendium.teriock.tables.RollTable.10c541c05a2efaea]{orks} chesn young for
@@ -333,7 +328,8 @@ items:
         They have evolved to be tougher and more resilient than many other species, but due to the harsh climate and
         demands of their region, their culture is similarly rough and brutal. They are not evil, but more survival
         driven, making them prone to control by evil forces who tend to use them as troops for their strength and
-        resilience.</p>
+        resilience.</p><section class="teriock-section" data-section="appearance"><p>Tall, heavily muscular
+        @UUID[Compendium.teriock.tables.RollTable.10c541c05a2efaea]{orks}.</p></section>
       families:
         - ork
       morph:
@@ -379,8 +375,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -464,8 +461,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -487,8 +484,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -596,8 +594,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

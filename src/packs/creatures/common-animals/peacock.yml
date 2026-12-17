@@ -12,6 +12,7 @@ items:
         _key: "!actors.items.effects!e83558f371e19d4d.e83558f371e19d4d.g4KVBBSXKIItWBtv"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f1ec4acb8d744ed9
+        description: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/alert.webp
         name: Alert
         system:
@@ -32,8 +33,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[core:surprise-rounds]{surprised}.</p>
           powerSources:
             - martial
           range:
@@ -84,6 +83,9 @@ items:
         _key: "!actors.items.effects!e83558f371e19d4d.e83558f371e19d4d.q7PG4UtaKXKoLvQq"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -128,19 +130,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -180,6 +180,7 @@ items:
         _key: "!actors.items.effects!e83558f371e19d4d.e83558f371e19d4d.bM0KNEUvQRITKDXj"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -193,8 +194,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -300,6 +299,7 @@ items:
         _key: "!actors.items.effects!e83558f371e19d4d.e83558f371e19d4d.eQAzdW3bIrMPbnwI"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5564a55f109e75bf
+        description: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:courtier]{courtier}.</p>
         img: icons/skills/social/diplomacy-handshake-blue.webp
         name: Talented Courtier
         system:
@@ -324,8 +324,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You are a @Identifier[keyword:talented]{talented} @Identifier[tradecraft:courtier]{courtier}.</p>
           powerSources:
             - martial
           range:
@@ -341,6 +339,11 @@ items:
         _key: "!actors.items.effects!e83558f371e19d4d.e83558f371e19d4d.Yqr0gnOyKkoAs2GG"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+          damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -364,15 +367,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Vitals Hack
-          results:
-            critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-          skill: true
           slug: vitals-hack
-          standard: true
           targets:
             - vitals
         type: ability

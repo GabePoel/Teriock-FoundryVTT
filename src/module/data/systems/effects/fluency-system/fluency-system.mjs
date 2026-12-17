@@ -158,9 +158,13 @@ export default class FluencySystem
     return {
       ...(await super.getPanelParts()),
       bars: this._withKindBar([{
+        icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
+        label: _loc("TERIOCK.SYSTEMS.Fluency.FIELDS.field.label"),
+        wrappers: [TERIOCK.CONFIG.tradecraft.fields[this.field].label],
+      }, {
         icon: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].icon,
         label: _loc("TERIOCK.COMMON.Tradecraft"),
-        wrappers: [TERIOCK.CONFIG.tradecraft.fields[this.field].label, getName(`tradecraft:${this.tradecraft}`)],
+        wrappers: [getName(`tradecraft:${this.tradecraft}`)],
       }]),
     };
   }

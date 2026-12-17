@@ -1,5 +1,4 @@
 import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { Panel } from "../../pseudo-documents/_module.mjs";
 import { ArmamentSystemMixin } from "../mixins/_module.mjs";
 import { BaseItemSystem } from "./abstract/_module.mjs";
 
@@ -33,11 +32,13 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
   async getPanelParts() {
     return {
       ...(await super.getPanelParts()),
-      bars: this._withKindBar([this._offenseBar, this._defenseBar, this._rangeBar, {
-        icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
-        label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label"),
-        wrappers: Panel.simplifyTags(this._classificationTags),
-      }, ...this._metaphysicsBars]),
+      bars: this._withKindBar([
+        ...this._offenseBars,
+        ...this._defenseBars,
+        ...this._rangeBars,
+        ...this._classificationBars,
+        ...this._metaphysicsBars,
+      ]),
     };
   }
 

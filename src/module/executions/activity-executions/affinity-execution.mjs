@@ -50,7 +50,15 @@ export default class AffinityExecution extends BaseExecution {
   async _buildPanels() {
     this.panels.push({
       _id: foundry.utils.randomID(),
-      bars: [{ icon: this.icon, label: this.name, wrappers: this.wrappers }],
+      bars: [{ icon: this.icon, label: this.name, wrappers: this.wrappers }, {
+        icon: this.icon,
+        label: this.name,
+        wrappers: [
+          TERIOCK.CONFIG.affinity.types[this.type]?.hex
+            ? _loc("TERIOCK.COMMON.Chosen")
+            : _loc("TERIOCK.COMMON.Automatic"),
+        ],
+      }],
       blocks: [{ text: this.journalEntryPage?.text?.content, title: this.name }],
       collapsed: true,
       color: this.source?.color ?? foundry.utils.Color.from(TERIOCK.CONFIG.affinity.types[this.type]?.color),
@@ -71,9 +79,6 @@ export default class AffinityExecution extends BaseExecution {
     this.type = options.type ?? this.source.type ?? "immunity";
     this.wrappers = options.wrappers
       ?? [this.source?.typeLabel, this.source?.categoryLabel, this.source?.name].filter(Boolean);
-    this.wrappers.push(
-      TERIOCK.CONFIG.affinity.types[this.type]?.hex ? _loc("TERIOCK.COMMON.Chosen") : _loc("TERIOCK.COMMON.Automatic"),
-    );
   }
 
   /** @inheritDoc */

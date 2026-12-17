@@ -12,6 +12,12 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.M1UtQCq0ce6Npacx"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/devour.webp
         name: Devour
         system:
@@ -25,18 +31,16 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Devour
-          requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-              @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-              @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
           slug: devour
         type: ability
       - _id: 8NIBGWA9zj8Q82IQ
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.8NIBGWA9zj8Q82IQ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+        description: >-
+          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
         name: Giant Strength
         system:
@@ -55,21 +59,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Giant Strength
-          skill: true
           slug: giant-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -203,6 +203,14 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.LqpcXyAfhL2Z0vX0"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f011ddb94a535975
+        description: >-
+          <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
+          @Identifier[core:armor-class]{AV} for the purpose of [[lookup @this.doc.name]].</p><section
+          class="teriock-section" data-section="fail"><p>The @Identifier[core:interactions]{attack's} effect
+          applies.</p></section><section class="teriock-section"
+          data-section="save"><p>@Pack[teriock.equipment]{Equipment} that delivers
+          @Identifier[interaction:attack]{attack} you @Identifier[interaction:block]{block} becomes
+          @Identifier[property:shattered]{shattered}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/shattering-armor.webp
         name: Shattering Armor
         system:
@@ -223,20 +231,11 @@ items:
             base: r1
           interaction: block
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may @Identifier[interaction:block]{block} with a @Identifier[interaction:block]{BV} equal to your
-              @Identifier[core:armor-class]{AV} for the purpose of [[lookup @this.doc.name]].</p>
           powerSources:
             - magical
           reference:
             license: teriock-tabletop
             wiki: Ability:Shattering Armor
-          results:
-            fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-            save: >-
-              <p>@Pack[teriock.equipment]{Equipment} that delivers @Identifier[interaction:attack]{attack} you
-              @Identifier[interaction:block]{block} becomes @Identifier[property:shattered]{shattered}.</p>
           slug: shattering-armor
           targets:
             - armament
@@ -245,6 +244,11 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.qDPqJTLNQatiA0fC"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5b812ca38efec9de
+        description: >-
+          <section class="teriock-section" data-section="fail"><p>The target gets covered with a pitch black ink.
+          Creatures and @Pack[teriock.equipment]{armaments} take [[/damage 2d10[terror]]]{2d10 terror}
+          @Identifier[core:damage]{damage} and become @Identifier[condition:hidden]{hidden} with a hidden
+          @Identifier[core:difficulty-class]{DC} of 15 while in affected areas until this is cleaned off.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/terror-ink-spray.webp
         name: Terror Ink Spray
         system:
@@ -272,8 +276,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: cone
           duration:
             unit: unlimited
@@ -289,12 +292,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Terror Ink Spray
-          results:
-            fail: >-
-              <p>The target gets covered with a pitch black ink. Creatures and @Pack[teriock.equipment]{armaments} take
-              [[/damage 2d10[terror]]]{2d10 terror} @Identifier[core:damage]{damage} and become
-              @Identifier[condition:hidden]{hidden} with a hidden @Identifier[core:difficulty-class]{DC} of 15 while in
-              affected areas until this is cleaned off.</p>
           slug: terror-ink-spray
           targets:
             - area
@@ -305,6 +302,9 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.rpIeYIP559sk2edr"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.d95453884a713aab
+        description: >-
+          <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but are
+          @Identifier[condition:slowed]{slow} on land.</p>
         img: systems/teriock/src/assets/thumbnails/ability/water-native.webp
         name: Water Native
         system:
@@ -317,10 +317,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You have @Identifier[ability:swimming]{Swimming} and @Identifier[ability:diving]{Diving} but are
-              @Identifier[condition:slowed]{slow} on land.</p>
           powerSources:
             - martial
           range:
@@ -336,6 +332,10 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.L2bSvf2iczxAuPQF"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
+          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -349,21 +349,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-              class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-              @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Beastly Strength
-          skill: true
           slug: beastly-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -375,6 +371,14 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.mY3VfAAGgqkQkkJJ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.103a1d356ae8fc20
+        description: >-
+          <p>You dive at @Identifier[core:movement-speed]{full speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You are also skilled at landing from difficult @Identifier[core:falling]{falls}
+          into water. The @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into
+          water is @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P}
+          times.</p></section><section class="teriock-section" data-section="fluent"><p>The
+          @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
+          @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/diving.webp
         name: Diving
         system:
@@ -400,25 +404,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You dive at @Identifier[core:movement-speed]{full speed}.</p>
-            fluent: >-
-              <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-            proficient: >-
-              <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} into water. The
-              @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} into water is
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Diving
-          skill: true
           slug: diving
-          standard: true
           targets:
             - self
         type: ability
@@ -426,6 +422,9 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.jvqKx7bHfnwURjy2"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+        description: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -439,20 +438,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-              piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Armor Piercing
-          skill: true
           slug: improved-armor-piercing
-          standard: true
           targets:
             - self
         type: ability
@@ -460,6 +456,9 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.rTfl6u2C0FFyKoXO"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+        description: >-
+          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
         name: Improved Strength
         system:
@@ -473,20 +472,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-              @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Strength
-          skill: true
           slug: improved-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -498,6 +494,14 @@ items:
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.HYOL5MnjdNszPhaF"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+        description: >-
+          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+          triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+          @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -511,29 +515,23 @@ items:
             base: r0
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-              triggering @Identifier[core:damage]{damage}.</p>
-            proficient: >-
-              <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-              @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Mêlée Damage Boost
-          skill: true
           slug: melee-damage-boost
-          standard: true
-          trigger: >-
-            <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-            @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: fbKZ7TGMaYV5vhTz
         _key: "!actors.items.effects!a18e78eca7400312.a18e78eca7400312.fbKZ7TGMaYV5vhTz"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -570,20 +568,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -591,7 +586,6 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/octokraken-head.webp
     name: Octokraken Head
     system:
-      appearance: <p>An enormous @Identifier[creature:octopus]{octopus} covered in scaly armor.</p>
       br: 18
       description: >-
         <p>A single octokraken is represented by multiple different creatures at once. There is one [[lookup
@@ -602,11 +596,13 @@ items:
         @UUID[Compendium.teriock.rules.JournalEntry.condition0000000]{conditions} other than
         @Identifier[condition:dead]{death} are shared. However, each @Identifier[creature:octokraken-arm]{octokraken
         arm} cannot go more than the [[lookup @this.doc.name style=lower]]'s @Identifier[core:size]{size} × 5 feet away
-        from the [[lookup @this.doc.name style=lower]].</p>
+        from the [[lookup @this.doc.name style=lower]].</p><section class="teriock-section"
+        data-section="hpIncrease"><p>Gain another hit die for every 1 additional size.</p></section><section
+        class="teriock-section" data-section="appearance"><p>An enormous @Identifier[creature:octopus]{octopus} covered
+        in scaly armor.</p></section>
       families:
         - cephalopod
         - kraken
-      hpIncrease: <p>Gain another hit die for every 1 additional size.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/octokraken-head.webp
         ring: true

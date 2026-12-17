@@ -12,6 +12,11 @@ items:
         _key: "!actors.items.effects!a4937dcf10b103b1.a4937dcf10b103b1.tH9XK6BlZrnbJDsg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.7f9e17153212f5a6
+        description: >-
+          <p>You @Identifier[keyword:resistance]{resist} @Identifier[condition:unconscious]{unconsciousness} and
+          @Identifier[condition:down]{dropping} due to being at negative
+          @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you reach
+          half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero.</p>
         img: systems/teriock/src/assets/thumbnails/ability/adrenaline.webp
         name: Adrenaline
         system:
@@ -43,12 +48,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You @Identifier[keyword:resistance]{resist} @Identifier[condition:unconscious]{unconsciousness} and
-              @Identifier[condition:down]{dropping} due to being at negative
-              @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you
-              reach half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero.</p>
           powerSources:
             - martial
           range:
@@ -184,6 +183,20 @@ items:
         _key: "!actors.items.effects!a4937dcf10b103b1.a4937dcf10b103b1.fbHYJaZPtaBWifxo"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.055b03ea8025d30b
+        description: >-
+          <p>Whenever you are hit by an @Identifier[interaction:attack]{attack} that would
+          @Identifier[core:damage]{damage} you, you take that @Identifier[core:damage]{damage} as a
+          @Identifier[damage:hack]{limb hack} instead. All
+          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
+          critical, you instead take it as <i>two</i> @Identifier[damage:hack]{limb hacks}. If you attempted to
+          @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
+          @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
+          @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
+          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
+          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
+          take the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section"
+          data-section="trigger"><p>This triggers automatically. You cannot choose to not use it if you are able
+          to.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/passive-endure.webp
         name: Passive Endure
         system:
@@ -197,8 +210,7 @@ items:
             raw: 1
           costs:
             components:
-              hack:
-                type: tag
+              - hack
           delivery: self
           duration:
             unit: passive
@@ -209,19 +221,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Whenever you are hit by an @Identifier[interaction:attack]{attack} that would
-              @Identifier[core:damage]{damage} you, you take that @Identifier[core:damage]{damage} as a
-              @Identifier[damage:hack]{limb hack} instead. All
-              @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} still apply. If the hit was
-              critical, you instead take it as <i>two</i> @Identifier[damage:hack]{limb hacks}. If you attempted to
-              @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb
-              that @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
-              @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}.
-              Otherwise, if the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is
-              affected. If not, it is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If
-              that's not possible, you take the @Identifier[core:damage]{damage} normally.</p>
           powerSources:
             - martial
           range:
@@ -232,20 +231,19 @@ items:
           slug: passive-endure
           targets:
             - self
-          trigger: <p>This triggers automatically. You cannot choose to not use it if you are able to.</p>
         type: ability
     folder: 13ef6e80a087d7cf
     img: systems/teriock/src/assets/thumbnails/creature/brittleman.webp
     name: Brittleman
     system:
-      appearance: >-
-        <p>Strangely elongated and carnivorous @UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{goblins} that
-        almost appear to be on stilts.</p>
       br: 5
       description: >-
         <p>The origin of brittlemen is unknown. They are often said to be some sort of drakespawn or some sort of failed
         species creation attempt. Brittlemen tend to attack in hordes, eating whatever they can find. They use
-        @Identifier[property:weapon]{weapons} if they can find them.</p>
+        @Identifier[property:weapon]{weapons} if they can find them.</p><section class="teriock-section"
+        data-section="appearance"><p>Strangely elongated and carnivorous
+        @UUID[Compendium.teriock.tables.RollTable.9742924ba797ce77]{goblins} that almost appear to be on
+        stilts.</p></section>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/brittleman.webp
         ring: true
@@ -363,8 +361,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -426,8 +425,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:

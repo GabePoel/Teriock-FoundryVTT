@@ -118,24 +118,23 @@ export default class BaseGroupSystem extends mixClasses(TypeDataModel, BaseSyste
         icon: TERIOCK.DISPLAY.icons.manifest.document.combatant,
         title: _loc("TERIOCK.COMBAT.Group.members"),
       }],
-      bars: [{
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-        label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
-        wrappers: [
+      bars: [
+        ...Panel.toBars(TERIOCK.DISPLAY.icons.manifest.ui.info, "TERIOCK.SYSTEMS.Ability.PANELS.info", [
           this.parent.typeLabel,
           _loc(`TERIOCK.SYSTEMS.CombatantGroup.PANELS.members.${game.i18n.pluralRules.select(members.length)}`, {
             value: members.length,
           }),
-        ],
-      }, {
-        icon: TERIOCK.DISPLAY.icons.manifest.interaction.attack,
-        label: _loc("TERIOCK.COMBAT.Event.combat"),
-        wrappers: [
-          Number.isFinite(this.parent.initiative)
-            ? _loc("TERIOCK.SYSTEMS.Combatant.PANELS.initiative", { value: this.parent.initiative })
-            : "",
-        ],
-      }],
+        ]),
+        {
+          icon: TERIOCK.DISPLAY.icons.manifest.roll.initiative,
+          label: _loc("TERIOCK.COMBAT.Event.combat"),
+          wrappers: [
+            Number.isFinite(this.parent.initiative)
+              ? _loc("TERIOCK.SYSTEMS.Combatant.PANELS.initiative", { value: this.parent.initiative })
+              : "",
+          ],
+        },
+      ],
       color: this.color,
     });
   }

@@ -44,6 +44,10 @@ items:
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.vbU4LxwXkqniJd4Z"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+        description: >-
+          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
         name: Giant Strength
         system:
@@ -62,21 +66,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Giant Strength
-          skill: true
           slug: giant-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -180,6 +180,10 @@ items:
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.MTgPGlSC0g38NhRf"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.783d9211b5e431e3
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:poisoned]{poisoned}. The @Identifier[condition:poisoned]{poison} causes the
+          @Identifier[core:targets]{target} to become @Identifier[condition:paralyzed]{paralyzed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/paralysis-poison-strike.webp
         name: Paralysis Poison Strike
         system:
@@ -209,17 +213,19 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Paralysis Poison Strike
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-              @Identifier[condition:poisoned]{poison} causes the @Identifier[core:targets]{target} to become
-              @Identifier[condition:paralyzed]{paralyzed}.</p>
           slug: paralysis-poison-strike
         type: ability
       - _id: dKn9OIJs6hTfrx3N
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.dKn9OIJs6hTfrx3N"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>The @Identifier[core:targets]{target} automatically fails the first [[/roll
+          2d4]]{2d4} roll.</p></section><section class="teriock-section" data-section="endCondition"><p>At the end of
+          each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}.
+          If either of these dice roll a 4, this effect ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/snare.webp
         name: Snare
         system:
@@ -231,9 +237,6 @@ items:
             raw: 1
           duration:
             unit: unlimited
-          endCondition: >-
-            <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               disabledToggles:
@@ -257,15 +260,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Snare
-          results:
-            critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-            hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-          skill: true
           slug: snare
-          standard: true
           targets:
             - leg
         type: ability
@@ -273,6 +274,10 @@ items:
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.G9cWziriVM6jfkq6"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
+          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -286,21 +291,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-              class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-              @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Beastly Strength
-          skill: true
           slug: beastly-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -312,6 +313,9 @@ items:
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.wqGZ4LcD7MLdsIMy"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+        description: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -325,20 +329,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-              piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Armor Piercing
-          skill: true
           slug: improved-armor-piercing
-          standard: true
           targets:
             - self
         type: ability
@@ -346,6 +347,9 @@ items:
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.uWiZIoGJoaE5J2rW"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+        description: >-
+          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
         name: Improved Strength
         system:
@@ -359,20 +363,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-              @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Strength
-          skill: true
           slug: improved-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -384,6 +385,14 @@ items:
         _key: "!actors.items.effects!b40d7cb1055c8351.b40d7cb1055c8351.HYOL5MnjdNszPhaF"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+        description: >-
+          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+          triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+          @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -397,32 +406,25 @@ items:
             base: r0
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-              triggering @Identifier[core:damage]{damage}.</p>
-            proficient: >-
-              <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-              @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Mêlée Damage Boost
-          skill: true
           slug: melee-damage-boost
-          standard: true
-          trigger: >-
-            <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-            @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
     folder: 8185a98b7551093c
     img: systems/teriock/src/assets/thumbnails/creature/cave-scorpion.webp
     name: Cave Scorpion
     system:
-      appearance: <p>Giant brown and grey @Identifier[creature:scorpion]{scorpions} with dark speckled backs.</p>
       br: 16
-      description: <p>These are found in the caves of Teriock and the Southern Isles and are never seen in sunlight.</p>
+      description: >-
+        <p>These are found in the caves of Teriock and the Southern Isles and are never seen in sunlight.</p><section
+        class="teriock-section" data-section="appearance"><p>Giant brown and grey
+        @Identifier[creature:scorpion]{scorpions} with dark speckled backs.</p></section>
       families:
         - scorpion
       morph:

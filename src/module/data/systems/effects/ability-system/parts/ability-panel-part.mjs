@@ -23,36 +23,41 @@ export default function AbilityPanelPart(Base) {
         ? this.executionTime.slow.tag
         : TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime.base]?.label;
       const bars = this._withKindBar([
-        { icon: icons.ability.execution, label: _loc("TERIOCK.COMMON.ExecutionTime"), wrappers: [time] },
-        fieldBar("delivery", icons.ability.delivery, [
-          this.piercing.label,
-          TERIOCK.CONFIG.ability.delivery[this.delivery]?.label,
-        ]),
-        fieldBar("interaction", icons.ability.interaction, [
-          this.interaction === "feat" ? TERIOCK.CONFIG.attribute[this.featSaveAttribute]?.label : "",
+        {
+          icon: icons.executionTime[this.executionTime.base]
+            ?? icons.execution[this.executionTime.base]
+            ?? icons.maneuver[this.maneuver],
+          label: _loc("TERIOCK.COMMON.ExecutionTime"),
+          wrappers: [time],
+        },
+        fieldBar("delivery", icons.ability.delivery, [TERIOCK.CONFIG.ability.delivery[this.delivery]?.label]),
+        {
+          icon: this.piercing.icon,
+          label: _loc("TERIOCK.MODELS.Piercing.FIELDS.raw.label"),
+          wrappers: [this.piercing.label],
+        },
+        fieldBar("interaction", icons.interaction[this.interaction] ?? icons.ability.interaction, [
           TERIOCK.CONFIG.ability.interaction[this.interaction]?.label,
+          this.interaction === "feat" ? TERIOCK.CONFIG.attribute[this.featSaveAttribute]?.abbreviation : "",
         ]),
         fieldBar("range", icons.ability.range, [this.isRanged || this.range.unitType !== "zero" ? this.range.tag : ""]),
-        fieldBar(
-          "targets",
+        ...Panel.toBars(
           icons.ability.target,
+          "TERIOCK.SYSTEMS.Ability.FIELDS.targets.label",
           Array.from(this.targets, t => TERIOCK.CONFIG.ability.targets[t]?.label),
         ),
         fieldBar("duration", icons.ability.duration, [this.duration.tag]),
-        fieldBar("expansion", icons.ability.expansion, this._expansionWrappers),
-        fieldBar("costs", icons.ability.cost, [
-          ...Panel.simplifyTags(this._costTagsPrimary),
-          ...Object.entries(TERIOCK.CONFIG.cost.tweaks).filter(([k]) => this.costs.tweaks[k] > 0).map(([k, v]) =>
-            _loc("TERIOCK.SYSTEMS.Ability.PANELS.tweak", { label: v.label, value: this.costs.tweaks[k] })
-          ),
+        ...this._expansionBars,
+        ...Panel.toBars(icons.ability.cost, "TERIOCK.SYSTEMS.Ability.FIELDS.costs.label", [
+          ...this._costTagsPrimary,
+          ...Object.entries(TERIOCK.CONFIG.cost.tweaks).filter(([k]) => this.costs.tweaks[k] > 0).map(([k, v]) => ({
+            icon: v.icon,
+            label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.tweak", { label: v.label, value: this.costs.tweaks[k] }),
+          })),
         ]),
-        {
-          icon: icons.ability.components,
-          label: _loc("TERIOCK.COMMON.Components"),
-          wrappers: Panel.simplifyTags(this._costTagsComponents),
-        },
-        this._consumableBar,
-        { icon: icons.ui.info, label: _loc("TERIOCK.COMMON.Provisions"), wrappers: Panel.simplifyTags(this._infoTags) },
+        ...Panel.toBars(icons.ability.components, "TERIOCK.COMMON.Components", this._costTagsComponents),
+        ...this._consumableBars,
+        ...this._provisionBars,
         ...this._metaphysicsBars,
       ]);
       return {

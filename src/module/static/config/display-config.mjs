@@ -29,7 +29,6 @@ export default {
     lifespan: { label: "TERIOCK.SHEETS.Common.FIELDSETS.lifespan" },
     size: { label: "TERIOCK.SHEETS.Common.FIELDSETS.size" },
     upgrades: { label: "TERIOCK.SHEETS.Common.FIELDSETS.upgrades" },
-    provisions: { label: "TERIOCK.SHEETS.Common.FIELDSETS.provisions" },
     suppression: { label: "TERIOCK.SHEETS.Common.FIELDSETS.suppression", sort: true },
     affiliation: { label: "TERIOCK.SHEETS.Common.FIELDSETS.affiliation" },
     classification: { label: "TERIOCK.SHEETS.Common.FIELDSETS.classification" },

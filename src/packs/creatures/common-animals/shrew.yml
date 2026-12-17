@@ -44,6 +44,7 @@ items:
         _key: "!actors.items.effects!8ac76caf50dcfbac.8ac76caf50dcfbac.FtM4ftNk1P6HSEup"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+        description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/digging.webp
         name: Digging
         system:
@@ -73,8 +74,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
           powerSources:
             - martial
           range:
@@ -90,6 +89,16 @@ items:
         _key: "!actors.items.effects!8ac76caf50dcfbac.8ac76caf50dcfbac.8Vz6vBpfjAw4yb2k"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+        description: >-
+          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in
+          a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which
+          the @Identifier[core:game-master]{GM} determines is appropriate for being
+          @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
+          @Identifier[condition:hidden]{hidden}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hide.webp
         name: Hide
         system:
@@ -106,28 +115,17 @@ items:
           delivery: self
           featSaveAttribute: snk
           interaction: feat
-          overview:
-            base: >-
-              <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-              @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-              @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Hide
-          requirements: >-
-            <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some
-            other feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-            @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-            @Identifier[condition:hidden]{hidden}.</p>
-          skill: true
           slug: hide
-          standard: true
           targets:
             - self
           upgrades:
@@ -141,6 +139,7 @@ items:
         _key: "!actors.items.effects!8ac76caf50dcfbac.8ac76caf50dcfbac.lKzZDazYh5EKy0t9"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -154,8 +153,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -201,6 +198,16 @@ items:
         _key: "!actors.items.effects!8ac76caf50dcfbac.8ac76caf50dcfbac.O8Enyd9wwjqtoTSw"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1a046cd851f312b9
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:poisoned]{poisoned}. The @Identifier[condition:poisoned]{poison} deals [[/damage
+          1d6[toxic]]]{1d6 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage
+          1d8[toxic]]]{1d8 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage
+          1d10[toxic]]]{1d10 toxic} @Identifier[core:damage]{damage}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>@Identifier[core:targets]{Target}
+          @Identifier[condition:dead]{dies}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/poison-strike.webp
         name: Poison Strike
         system:
@@ -248,34 +255,26 @@ items:
             unit: hour
           effectTypes:
             - poison
-          endCondition: <p>@Identifier[core:targets]{Target} @Identifier[condition:dead]{dies}.</p>
           limitation: <p>@Identifier[property:biting]{Biting property armaments} only.</p>
-          overview:
-            fluent: >-
-              <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d10[toxic]]]{1d10 toxic}
-              @Identifier[core:damage]{damage}.</p>
-            proficient: >-
-              <p>The @Identifier[condition:poisoned]{poison} instead deals [[/damage 1d8[toxic]]]{1d8 toxic}
-              @Identifier[core:damage]{damage}.</p>
           powerSources:
             - alchemical
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
           reference:
             license: teriock-tabletop
             wiki: Ability:Poison Strike
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:poisoned]{poisoned}. The
-              @Identifier[condition:poisoned]{poison} deals [[/damage 1d6[toxic]]]{1d6 toxic}
-              @Identifier[core:damage]{damage}.</p>
-          skill: true
           slug: poison-strike
         type: ability
       - _id: tpMFGA8mg0yrxinJ
         _key: "!actors.items.effects!8ac76caf50dcfbac.8ac76caf50dcfbac.tpMFGA8mg0yrxinJ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ecc375c77aeb2c94
+        description: >-
+          <p>You know the location of any creatures within 100 feet, even in the absence of light.</p><section
+          class="teriock-section" data-section="requirements"><p>You are not
+          @Identifier[condition:deaf]{deaf}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/sonar.webp
         name: Sonar
         system:
@@ -290,8 +289,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You know the location of any creatures within 100 feet, even in the absence of light.</p>
           powerSources:
             - martial
           range:
@@ -299,7 +296,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Sonar
-          requirements: <p>You are not @Identifier[condition:deaf]{deaf}.</p>
           slug: sonar
           targets:
             - self
@@ -420,8 +416,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

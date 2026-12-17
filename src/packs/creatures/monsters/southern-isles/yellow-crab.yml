@@ -12,6 +12,9 @@ items:
         _key: "!actors.items.effects!4edd0e2ce6176b7d.4edd0e2ce6176b7d.xYzpkG7OSzF7BELi"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c71fdb57374ade38
+        description: >-
+          <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
+          have @Identifier[property:prehensile]{prehensile body parts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/carrying.webp
         name: Carrying
         system:
@@ -24,10 +27,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
-              have @Identifier[property:prehensile]{prehensile body parts}.</p>
           powerSources:
             - martial
           range:
@@ -75,6 +74,12 @@ items:
         _key: "!actors.items.effects!4edd0e2ce6176b7d.4edd0e2ce6176b7d.837N7PIYPF8hwiqv"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/devour.webp
         name: Devour
         system:
@@ -88,12 +93,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Devour
-          requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-              @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-              @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
           slug: devour
         type: ability
       - _id: wR8t04YvImjVeWdq
@@ -220,6 +219,12 @@ items:
         _key: "!actors.items.effects!4edd0e2ce6176b7d.4edd0e2ce6176b7d.MXIv0rDWpyFBXsZt"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.d2e17acc87d63790
+        description: >-
+          <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The damage gets dealt accordingly.</p><section
+          class="teriock-section" data-section="hit"><p>The target takes 1 @Identifier[damage:hack]{hack damage} on
+          either an arm or leg, depending on what you chose.</p></section><section class="teriock-section"
+          data-section="critHit"><p>The target takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
+          depending on what you chose.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/pince.webp
         name: Pince
         system:
@@ -231,8 +236,6 @@ items:
               type: hacks
           competence:
             raw: 1
-          overview:
-            base: <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The damage gets dealt accordingly.</p>
           piercing:
             raw: 1
           powerSources:
@@ -240,13 +243,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Pince
-          results:
-            critHit: >-
-              <p>The target takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs, depending on what you
-              chose.</p>
-            hit: >-
-              <p>The target takes 1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
-              chose.</p>
           slug: pince
           targets:
             - arm
@@ -256,6 +252,9 @@ items:
         _key: "!actors.items.effects!4edd0e2ce6176b7d.4edd0e2ce6176b7d.0Ij8yg7JCzlGaVBZ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -291,20 +290,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -312,11 +308,11 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/yellow-crab.webp
     name: Yellow Crab
     system:
-      appearance: <p>Huge [[lookup @this.doc.name style=lower]]s with razor sharp claws.</p>
       br: 4
       description: >-
         <p>These scavenge on the beaches and rock shores of Teriock making the creepy sounds like "didachum datachum".
-        They will only eat their food once claim over it is not challenged.</p>
+        They will only eat their food once claim over it is not challenged.</p><section class="teriock-section"
+        data-section="appearance"><p>Huge [[lookup @this.doc.name style=lower]]s with razor sharp claws.</p></section>
       families:
         - crab
       morph:
@@ -389,8 +385,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -474,8 +471,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

@@ -139,6 +139,21 @@ export default class Panel extends BasePseudoDocument {
   }
 
   /**
+   * Make a separate panel bar for each display tag.
+   * @param {string} icon
+   * @param {string} label
+   * @param {Teriock.Display.DisplayTag[]} tags
+   * @returns {Teriock.Panels.PanelBar[]}
+   */
+  static toBars(icon, label, tags) {
+    return tags.filter(Boolean).map(tag => ({
+      icon: tag.icon ?? icon,
+      label: _loc(label),
+      wrappers: this.simplifyTags([tag]),
+    }));
+  }
+
+  /**
    * Enriched panel context.
    * @param {Teriock.Panels.EnrichmentOptions & EnrichmentOptions} [options]
    * @returns {Promise<Teriock.Panels.PanelParts>}

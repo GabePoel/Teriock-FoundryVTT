@@ -12,6 +12,11 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.agKpP566qqPTxSZX"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4b64f37f4f6bc9e7
+        description: >-
+          <p>You can hear all moving creatures within 30 feet. If the creature is breathing, you can hear it even if it
+          is not moving. You can not detect @Identifier[condition:silent]{silent} creatures in this way. The ranges for
+          all @Identifier[core:sounds]{sounds} are doubled.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/advanced-hearing.webp
         name: Advanced Hearing
         system:
@@ -39,11 +44,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can hear all moving creatures within 30 feet. If the creature is breathing, you can hear it even if
-              it is not moving. You can not detect @Identifier[condition:silent]{silent} creatures in this way. The
-              ranges for all @Identifier[core:sounds]{sounds} are doubled.</p>
           powerSources:
             - martial
           range:
@@ -51,7 +51,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Advanced Hearing
-          requirements: <p>You are @Identifier[keyword:up]{up}.</p>
           slug: advanced-hearing
           targets:
             - self
@@ -64,6 +63,12 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.BRV3YsAOUJeVFkSz"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
+        description: >-
+          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
+          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+          @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
+          creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
+          @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
         name: Advanced Smell
         system:
@@ -78,23 +83,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and
-              undead creatures as well, but you cannot distinguish within or between them. They all smell like death.
-              You also gain @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect
-              @Identifier[condition:odorless]{odorless} creatures in this way.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Advanced Smell
-          requirements: <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p>
-          skill: true
           slug: advanced-smell
-          standard: true
           targets:
             - self
           upgrades:
@@ -106,6 +105,9 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.ZhZXJHYOfLhrFner"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1DpSwqGbKUAvbn3q
+        description: >-
+          <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
+          @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
         name: Battle Cry
         system:
@@ -118,20 +120,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
-              @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry
-          skill: true
           slug: battle-cry
-          standard: true
           targets:
             - self
         type: ability
@@ -171,6 +170,13 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.aen8sh4ohnL0UdRn"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+        description: >-
+          <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
+          accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target}
+          takes 1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+          chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+          @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
+          depending on what you chose.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hack.webp
         name: Hack
         system:
@@ -183,27 +189,17 @@ items:
           competence:
             raw: 1
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
-          overview:
-            base: >-
-              <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
-              accordingly.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Hack
-          results:
-            critHit: >-
-              <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or
-              legs, depending on what you chose.</p>
-            hit: >-
-              <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-              leg, depending on what you chose.</p>
-          skill: true
           slug: hack
-          standard: true
           targets:
             - arm
             - leg
@@ -212,6 +208,16 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.xWHfU0gDAtzf3JGc"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4a062a304b141fc0
+        description: >-
+          <p>Pick 1 species you're familiar with. Your allies have @Identifier[keyword:gifted]{Gifted}
+          @Identifier[ability:snare]{Snare} against creatures of that species. You also have
+          @Identifier[keyword:limited]{Limited} @Identifier[ability:flanking]{Flanking} against creatures of that
+          species.</p><section class="teriock-section" data-section="requirements"><p>You are not
+          @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p></section><section
+          class="teriock-section" data-section="proficient"><p>You may instead pick up to
+          @Identifier[core:proficiency-bonus]{P} species you're familiar with.</p></section><section
+          class="teriock-section" data-section="fluent"><p>You may instead pick up to @Identifier[core:fluency-bonus]{F}
+          species you're familiar with.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hunting-party.webp
         name: Hunting Party
         system:
@@ -248,26 +254,18 @@ items:
               unit: shortRest
           interaction: manifest
           maneuver: slow
-          overview:
-            base: >-
-              <p>Pick 1 species you're familiar with. Your allies have @Identifier[keyword:gifted]{Gifted}
-              @Identifier[ability:snare]{Snare} against creatures of that species. You also have
-              @Identifier[keyword:limited]{Limited} @Identifier[ability:flanking]{Flanking} against creatures of that
-              species.</p>
-            fluent: <p>You may instead pick up to @Identifier[core:fluency-bonus]{F} species you're familiar with.</p>
-            proficient: <p>You may instead pick up to @Identifier[core:proficiency-bonus]{P} species you're familiar with.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
+            - sustained
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Hunting Party
-          requirements: <p>You are not @Identifier[core:sustained]{sustaining} [[lookup @this.doc.name]].</p>
-          skill: true
           slug: hunting-party
-          standard: true
-          sustained: true
           targets:
             - other
         type: ability
@@ -275,6 +273,11 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.TyCwCGulqJHMLfrW"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, @Identifier[core:targets]{target} takes
+          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/impale.webp
         name: Impale
         system:
@@ -294,17 +297,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Impale
-          results:
-            critHit: >-
-              <p>If you want, @Identifier[core:targets]{target} takes
-              @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-          skill: true
           slug: impale
-          standard: true
           targets:
             - vitals
         type: ability
@@ -312,6 +311,7 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.y2x5vABlA4GNh6ba"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -325,8 +325,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -432,6 +430,14 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.3k8VNdMINCtELzOJ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.91b30624f59c08d8
+        description: >-
+          <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
+          @Identifier[core:damage]{damage}. This also has all
+          @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
+          @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
+          critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
+          data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that
+          dealt them @Identifier[core:damage]{damage} from it.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/slay.webp
         name: Slay
         system:
@@ -452,8 +458,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           effectTypes:
             - damaging
             - killing
@@ -462,31 +467,25 @@ items:
           interaction: manifest
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
           maneuver: reactive
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} takes an additional [[/damage 5[lethal]]]{5 lethal}
-              @Identifier[core:damage]{damage}. This also has all
-              @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
-              @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
-              critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Slay
-          skill: true
           slug: slay
-          standard: true
-          trigger: >-
-            <p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt them
-            @Identifier[core:damage]{damage} from it.</p>
         type: ability
       - _id: fG33tukDbYt0Xq6H
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.fG33tukDbYt0Xq6H"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9e85800d3700e31c
+        description: >-
+          <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:tracker]{tracker}. In addition,
+          you gain @Identifier[ability:agile]{Agile} outside @Identifier[terrain:urban]{urban areas}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/track.webp
         name: Track
         system:
@@ -513,20 +512,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:tracker]{tracker}. In
-              addition, you gain @Identifier[ability:agile]{Agile} outside @Identifier[terrain:urban]{urban areas}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Track
-          skill: true
           slug: track
-          standard: true
           targets:
             - self
           upgrades:
@@ -538,6 +534,11 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.9vx6fG2WGD5O5Ziw"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+          damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -561,15 +562,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Vitals Hack
-          results:
-            critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-          skill: true
           slug: vitals-hack
-          standard: true
           targets:
             - vitals
         type: ability
@@ -577,6 +576,9 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.DbbGovJxI3VMDNwk"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0S4l1JqVpE7OUDZL
+        description: >-
+          <p>You move through @Identifier[core:difficult-terrain]{difficult terrain} at
+          @Identifier[core:movement-speed]{normal speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/agile.webp
         name: Agile
         system:
@@ -604,10 +606,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You move through @Identifier[core:difficult-terrain]{difficult terrain} at
-              @Identifier[core:movement-speed]{normal speed}.</p>
           powerSources:
             - martial
           range:
@@ -623,6 +621,14 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.fGof4zGmhF3FYApg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf8b295f6088182
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is not
+          @Identifier[condition:deaf]{deaf}.</p></section><section class="teriock-section"
+          data-section="fail"><p>@Identifier[core:targets]{Targets} become
+          @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{targets'}
+          @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+          ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-aura.webp
         name: Battle Cry Aura
         system:
@@ -641,20 +647,15 @@ items:
             raw: 1
           costs:
             components:
-              verbal:
-                type: tag
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: aura
           duration:
             raw: "1"
             unit: minute
           effectTypes:
             - loud
-          endCondition: >-
-            <p>At the start of each of the @Identifier[core:targets]{targets'} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               method: roll
@@ -663,23 +664,25 @@ items:
           interaction: feat
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             raw: "10"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry Aura
-          requirements: <p>@Identifier[core:targets]{Target} is not @Identifier[condition:deaf]{deaf}.</p>
-          results:
-            fail: <p>@Identifier[core:targets]{Targets} become @Identifier[condition:frightened]{frightened}.</p>
-          skill: true
           slug: battle-cry-aura
-          standard: true
         type: ability
       - _id: 1DAftJnL2Dxan3ma
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.1DAftJnL2Dxan3ma"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
+        description: >-
+          <p>You @Identifier[keyword:resistance]{resist} being
+          @Identifier[condition:frightened]{frightened}.</p><section class="teriock-section"
+          data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
         name: Battle Cry Resistance
         system:
@@ -697,22 +700,20 @@ items:
             unit: minute
           effectTypes:
             - resistance
-          endCondition: <p>You die or 1 minute passes without combat.</p>
           executionTime:
             base: a0
           interaction: manifest
-          overview:
-            base: <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Cry Resistance
-          skill: true
           slug: battle-cry-resistance
-          standard: true
           targets:
             - self
         type: ability
@@ -720,6 +721,12 @@ items:
         _key: "!actors.items.effects!9b160c0238003ba9.9b160c0238003ba9.TBqU6LwaC6jYmhoM"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c43c5ea09e100d5
+        description: >-
+          <p>You have a powerful sense of smell that lets you know the location of all
+          @Identifier[core:targets]{targets} within 10 feet.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:up]{up}. You are not
+          @Identifier[condition:anosmatic]{anosmatic} and the @Identifier[core:targets]{target} is not
+          @Identifier[condition:odorless]{odorless}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/scent-seeing.webp
         name: Scent Seeing
         system:
@@ -748,23 +755,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You have a powerful sense of smell that lets you know the location of all
-              @Identifier[core:targets]{targets} within 10 feet.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Scent Seeing
-          requirements: >-
-            <p>You are @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic} and the
-            @Identifier[core:targets]{target} is not @Identifier[condition:odorless]{odorless}.</p>
-          skill: true
           slug: scent-seeing
-          standard: true
           targets:
             - self
         type: ability
@@ -953,8 +954,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

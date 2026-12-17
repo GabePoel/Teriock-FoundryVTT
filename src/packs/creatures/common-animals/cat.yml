@@ -12,6 +12,16 @@ items:
         _key: "!actors.items.effects!0bec2719aa9daf87.0bec2719aa9daf87.De7GQN6aa3rgGqk8"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0e75f7075511721e
+        description: >-
+          <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p><section
+          class="teriock-section" data-section="proficient"><p>You are also skilled at landing from difficult
+          @Identifier[core:falling]{falls} onto land. The @Identifier[core:damage]{damage} you would take from
+          @Identifier[core:falling]{falling} onto land is @Identifier[keyword:deboosted]{deboosted}
+          @Identifier[core:proficiency-bonus]{P} times and you are not rendered @Identifier[condition:prone]{prone} if
+          you take no @Identifier[core:damage]{damage} from the @Identifier[core:falling]{fall}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
+          @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
+          @Identifier[core:fluency-bonus]{F} times.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/acrobatics.webp
         name: Acrobatics
         system:
@@ -26,27 +36,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You gain @Identifier[ability:climbing]{Climbing} and @Identifier[ability:leaping]{Leaping}.</p>
-            fluent: >-
-              <p>The @Identifier[core:damage]{damage} you take from @Identifier[core:falling]{falling} is instead
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:fluency-bonus]{F} times.</p>
-            proficient: >-
-              <p>You are also skilled at landing from difficult @Identifier[core:falling]{falls} onto land. The
-              @Identifier[core:damage]{damage} you would take from @Identifier[core:falling]{falling} onto land is
-              @Identifier[keyword:deboosted]{deboosted} @Identifier[core:proficiency-bonus]{P} times and you are not
-              rendered @Identifier[condition:prone]{prone} if you take no @Identifier[core:damage]{damage} from the
-              @Identifier[core:falling]{fall}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Acrobatics
-          skill: true
           slug: acrobatics
-          standard: true
           targets:
             - self
           upgrades:
@@ -57,6 +57,9 @@ items:
         _key: "!actors.items.effects!0bec2719aa9daf87.0bec2719aa9daf87.88LJan2ZyplAIxTg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.fda17c958a217559
+        description: >-
+          <p>You can see @Identifier[condition:ethereal]{Ethereal} creatures within 60 feet and have a
+          @Identifier[core:boons-and-banes]{boon} on checks made with @Identifier[ability:perceive]{Perceive}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/cat-sense.webp
         name: Cat Sense
         system:
@@ -83,10 +86,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see @Identifier[condition:ethereal]{Ethereal} creatures within 60 feet and have a
-              @Identifier[core:boons-and-banes]{boon} on checks made with @Identifier[ability:perceive]{Perceive}.</p>
           powerSources:
             - spiritual
           range:
@@ -138,6 +137,7 @@ items:
         _key: "!actors.items.effects!0bec2719aa9daf87.0bec2719aa9daf87.qP85nvrn4aFngwYi"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -151,8 +151,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -228,6 +226,13 @@ items:
         _key: "!actors.items.effects!0bec2719aa9daf87.0bec2719aa9daf87.fxbpHFuQ6qKQZYMp"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f1e35c05a5589d6
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:snared]{snared}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>The @Identifier[core:targets]{target} automatically fails the first [[/roll
+          2d4]]{2d4} roll.</p></section><section class="teriock-section" data-section="endCondition"><p>At the end of
+          each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}.
+          If either of these dice roll a 4, this effect ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/snare.webp
         name: Snare
         system:
@@ -239,9 +244,6 @@ items:
             raw: 1
           duration:
             unit: unlimited
-          endCondition: >-
-            <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           expirations:
             - _id: 66672059c7a29a30
               disabledToggles:
@@ -265,15 +267,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Snare
-          results:
-            critHit: <p>The @Identifier[core:targets]{target} automatically fails the first [[/roll 2d4]]{2d4} roll.</p>
-            hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:snared]{snared}.</p>
-          skill: true
           slug: snare
-          standard: true
           targets:
             - leg
         type: ability
@@ -312,6 +312,10 @@ items:
         _key: "!actors.items.effects!0bec2719aa9daf87.0bec2719aa9daf87.JNNQE70jgCIsUe2t"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9a907b978a24ebd6
+        description: >-
+          <p>You climb at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead climb at @Identifier[core:movement-speed]{normal
+          speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/climbing.webp
         name: Climbing
         system:
@@ -357,9 +361,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You climb at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead climb at @Identifier[core:movement-speed]{normal speed}.</p>
           powerSources:
             - martial
           range:
@@ -375,6 +376,11 @@ items:
         _key: "!actors.items.effects!0bec2719aa9daf87.0bec2719aa9daf87.bpFbLyI0g5jMQoVt"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3TtZLD3ppn1UO5vG
+        description: >-
+          <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
+          @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and
+          horizontally leap at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/leaping.webp
         name: Leaping
         system:
@@ -436,23 +442,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You vertically leap at @Identifier[core:movement-speed]{quarter speed} and horizontally leap at
-              @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: >-
-              <p>You instead vertically leap at @Identifier[core:movement-speed]{half speed} and horizontally leap at
-              @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Leaping
-          skill: true
           slug: leaping
-          standard: true
           targets:
             - self
         type: ability

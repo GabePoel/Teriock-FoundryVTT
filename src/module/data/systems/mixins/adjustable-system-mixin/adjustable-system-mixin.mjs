@@ -38,7 +38,7 @@ export default function AdjustableSystemMixin(Base) {
 
     /** @inheritDoc */
     get _displayInputs() {
-      return ["system.badge", ...super._displayInputs];
+      return [...super._displayInputs, "system.badge"];
     }
 
     /** @inheritDoc */

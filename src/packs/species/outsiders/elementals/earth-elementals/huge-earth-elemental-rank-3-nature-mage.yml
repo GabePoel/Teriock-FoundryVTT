@@ -166,10 +166,8 @@ effects:
         raw: 1
       costs:
         components:
-          somatic:
-            type: tag
-          verbal:
-            type: tag
+          - somatic
+          - verbal
         primary:
           mp:
             formula: "1"
@@ -208,6 +206,20 @@ effects:
     _key: "!items.effects!1DPTwdszhbDDSsOz.2WxSXqL5IFTza38i"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.11a9a31c8fe1cb60
+    description: >-
+      <p>The triggering @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} is "transformed" into a
+      @Identifier[damage:hack]{hack} instead of its normal effect. The type of the @Identifier[damage:hack]{hack} is
+      determined by the target of the triggering ability.</p><dl><dt>@Identifier[target:creature]{Creature target
+      abilities}</dt><dd>Transformed into a body hack.</dd><dt>@Identifier[target:vitals]{Vitals target
+      abilities}</dt><dd>Transformed into a vitals hack of your choice.</dd><dt>@Identifier[target:limb]{Arm target
+      abilities}</dt><dd>Transformed into an arm hack.</dd><dt>@Identifier[target:limb]{Leg target
+      abilities}</dt><dd>Transformed into a leg hack.</dd><dt>@Identifier[target:limb]{Limb target abilities}</dt><dd>If
+      no limb is specified in either the target or the effect, it is transformed into a limb hack of your
+      choice.</dd></dl><p>If the triggering @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} was
+      @Identifier[keyword:unblockable]{UB}, but you otherwise would have been able to
+      @Identifier[ability:basic-block]{Block} it, you may treat it as though it @Identifier[core:targets]{targeted} your
+      arm.</p><section class="teriock-section" data-section="trigger"><p>You would take a
+      @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{standard ability}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/transmute.webp
     name: Transmute
     system:
@@ -227,8 +239,7 @@ effects:
         raw: 1
       costs:
         components:
-          hack:
-            type: tag
+          - hack
         primary:
           mp:
             formula: "1"

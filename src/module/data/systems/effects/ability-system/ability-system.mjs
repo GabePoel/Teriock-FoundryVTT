@@ -87,7 +87,7 @@ export default class AbilitySystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    return [{ fieldset: "provisions", path: "system.provisions" }, ...super._displayInputs];
+    return [...super._displayInputs, "system.provisions"];
   }
 
   /** @inheritDoc */

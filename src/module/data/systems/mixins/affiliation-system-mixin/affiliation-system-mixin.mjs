@@ -22,15 +22,15 @@ export default function AffiliationSystemMixin(Base) {
     }
 
     /**
-     * Affiliation panel bar.
-     * @returns {Teriock.Panels.PanelBar}
+     * Affiliation panel bars, one per faction.
+     * @returns {Teriock.Panels.PanelBar[]}
      */
-    get _affiliationBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.document.faction,
-        label: _loc("TERIOCK.SCHEMA.Factions.label"),
-        wrappers: Panel.simplifyTags(this._affiliationTags),
-      };
+    get _affiliationBars() {
+      return Panel.toBars(
+        TERIOCK.DISPLAY.icons.manifest.document.faction,
+        "TERIOCK.SCHEMA.Factions.label",
+        this._affiliationTags,
+      );
     }
 
     /**
@@ -51,7 +51,7 @@ export default function AffiliationSystemMixin(Base) {
 
     /** @inheritDoc */
     get _panelBars() {
-      return [...super._panelBars, this._affiliationBar];
+      return [...super._panelBars, ...this._affiliationBars];
     }
 
     /**

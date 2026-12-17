@@ -1,3 +1,4 @@
+import { Panel } from "../../../../pseudo-documents/_module.mjs";
 import ApplicableEffectSystem from "../applicable-effect-system.mjs";
 
 const { fields } = foundry.data;
@@ -48,18 +49,17 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
 
   /** @inheritDoc */
   get _panelBars() {
-    return [...super._panelBars, {
-      icon: TERIOCK.DISPLAY.icons.manifest.ability.execution,
-      label: _loc("TERIOCK.SYSTEMS.Executed.PANELS.execution"),
-      wrappers: [
+    return [
+      ...super._panelBars,
+      ...Panel.toBars(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.SYSTEMS.Executed.PANELS.execution", [
         this.critical ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical") : "",
         this.heightened
           ? this.heightened === 1
             ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")
             : _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })
           : "",
-      ],
-    }];
+      ]),
+    ];
   }
 
   /**

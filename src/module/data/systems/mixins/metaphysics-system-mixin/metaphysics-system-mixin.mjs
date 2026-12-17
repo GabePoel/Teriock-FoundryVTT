@@ -54,7 +54,7 @@ export default function MetaphysicsSystemMixin(Base) {
     }
 
     /**
-     * Metaphysics panel bars, one per kind of tag.
+     * Metaphysics panel bars, one per tag.
      * @returns {Teriock.Panels.PanelBar[]}
      */
     get _metaphysicsBars() {
@@ -67,11 +67,9 @@ export default function MetaphysicsSystemMixin(Base) {
         const key = t.tooltip?.split(".").at(-2);
         return bars.some(([k]) => k === key) ? key : "effectTypes";
       });
-      return bars.map(([k, icon]) => ({
-        icon,
-        label: _loc(`TERIOCK.SYSTEMS.Metaphysics.FIELDS.${k}.label`),
-        wrappers: Panel.simplifyTags(tags[k] ?? []),
-      }));
+      return bars.flatMap(([k, icon]) =>
+        Panel.toBars(icon, `TERIOCK.SYSTEMS.Metaphysics.FIELDS.${k}.label`, tags[k] ?? [])
+      );
     }
 
     /**

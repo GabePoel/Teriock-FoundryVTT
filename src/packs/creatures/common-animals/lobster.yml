@@ -44,6 +44,12 @@ items:
         _key: "!actors.items.effects!b11260e23d826f4e.b11260e23d826f4e.Lu8O0e2aQ87cPK3J"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b61db587d3e3f26
+        description: >-
+          <p>You move on a distance up to your @Identifier[core:movement-speed]{movement speed} on the ground. If you
+          have a @Identifier[core:movement-speed]{fly speed} or @Identifier[core:movement-speed]{swim speed} then you
+          may move in the air or in water accordingly. This movement doesn't trigger
+          @Identifier[maneuver:reactive]{reactive abilities}.</p><section class="teriock-section"
+          data-section="trigger"><p>You @Identifier[interaction:attack]{attack} another creature.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/escape.webp
         name: Escape
         system:
@@ -55,27 +61,21 @@ items:
           interaction: manifest
           limitation: <p>In water only.</p>
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You move on a distance up to your @Identifier[core:movement-speed]{movement speed} on the ground. If
-              you have a @Identifier[core:movement-speed]{fly speed} or @Identifier[core:movement-speed]{swim speed}
-              then you may move in the air or in water accordingly. This movement doesn't trigger
-              @Identifier[maneuver:reactive]{reactive abilities}.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Escape
-          skill: true
           slug: escape
-          standard: true
           targets:
             - self
-          trigger: <p>You @Identifier[interaction:attack]{attack} another creature.</p>
           upgrades:
             competence:
               attribute: mov
@@ -85,6 +85,7 @@ items:
         _key: "!actors.items.effects!b11260e23d826f4e.b11260e23d826f4e.b8E8w1MDzzxsnLz4"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -98,8 +99,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -207,6 +206,9 @@ items:
         _key: "!actors.items.effects!b11260e23d826f4e.b11260e23d826f4e.YkKjttFXLryI9XPI"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -242,20 +244,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -395,8 +394,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:

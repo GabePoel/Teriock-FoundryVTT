@@ -13,10 +13,8 @@ effects:
         raw: 1
       costs:
         components:
-          somatic:
-            type: tag
-          verbal:
-            type: tag
+          - somatic
+          - verbal
       delivery: armament
       executionTime:
         base: r0
@@ -69,7 +67,7 @@ effects:
       powerSources:
         - martial
       range:
-        unit: self
+        unit: unlimited
       reference:
         license: teriock-tabletop
         wiki: Ability:Aid
@@ -424,6 +422,17 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.EAqmfpgAUGCoYLHN"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.747e6b8e50ae3cad
+    description: >-
+      <section class="teriock-section" data-section="componentBreak"><p>When [[lookup @this.doc.name]] is used, the item
+      that delivers it becomes @Identifier[property:shattered]{shattered}.</p></section><section class="teriock-section"
+      data-section="trigger"><p>A @Identifier[delivery:cone]{cone} would @Identifier[core:targets]{target}
+      you.</p></section><section class="teriock-section" data-section="requirements"><p>The
+      @Pack[teriock.equipment]{armament} you're @Identifier[core:deliveries]{delivering} this with has the
+      @Identifier[property:blocking]{blocking property}. The @Pack[teriock.abilities]{ability}
+      @Identifier[core:targets]{targeting} you is a @Identifier[delivery:cone]{cone}.</p></section><section
+      class="teriock-section" data-section="fail"><p>The @Identifier[delivery:cone]{cone's} effect applies to
+      you.</p></section><section class="teriock-section" data-section="save"><p>The @Identifier[delivery:cone]{cone's}
+      effect @Identifier[core:fizzles]{fizzles} against you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/block-cone.webp
     name: Block Cone
     system:
@@ -437,11 +446,7 @@ effects:
         raw: 1
       costs:
         components:
-          break:
-            description: >-
-              <p>When [[lookup @this.doc.name]] is used, the item that delivers it becomes
-              @Identifier[property:shattered]{shattered}.</p>
-            type: description
+          - break
       delivery: shield
       executionTime:
         base: r1
@@ -1181,8 +1186,7 @@ effects:
         raw: 1
       costs:
         components:
-          material:
-            type: tag
+          - material
         primary:
           gp:
             description: <p>An amount of [[gp]] of your choosing.</p>
@@ -1688,6 +1692,13 @@ effects:
     _key: "!items.effects!fb31c853fddd91bb.yLdEhoj9xd6Gicos"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.303d316df08a928a
+    description: >-
+      <p>Either start or continue some @Identifier[maneuver:slow]{slow ability} that has an execution time that's well
+      defined in one of the following
+      units.</p><ul><li>Seconds</li><li>Minutes</li><li>Hours</li><li>Days</li><li>Weeks</li><li>Months</li><li>Years</li></ul><aside
+      class="notification info"><p>If you do not use [[lookup @this.doc.name]] at least once per turn, then the
+      @Identifier[maneuver:slow]{slow ability} @Identifier[core:fizzles]{fizzles}. You will have to restart
+      it.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/sustain.webp
     name: Sustain
     system:

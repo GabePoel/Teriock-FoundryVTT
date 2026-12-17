@@ -84,25 +84,36 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
   /** @inheritDoc */
   async getPanelParts() {
     const { actor, initiative } = this.parent;
+    const icons = TERIOCK.DISPLAY.icons.manifest;
     const { pluralRules } = game.i18n;
     return Object.assign(await super.getPanelParts(), {
       associations: actor?.isViewer ? [Panel.toAssociation([actor], "DOCUMENT.Actor", actor.typeIcon)] : [],
-      bars: [{
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-        label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
-        wrappers: [this.parent.typeLabel],
-      }, {
-        icon: TERIOCK.DISPLAY.icons.manifest.interaction.attack,
-        label: _loc("TERIOCK.COMBAT.Event.combat"),
-        wrappers: [
-          _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.actions.${pluralRules.select(this.actions)}`, { value: this.actions }),
-          _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.reactions.${pluralRules.select(this.reactions)}`, {
-            value: this.reactions,
-          }),
-          _loc("TERIOCK.SYSTEMS.Combatant.PANELS.attackPenalty", { value: this.attackPenalty }),
-          Number.isFinite(initiative) ? _loc("TERIOCK.SYSTEMS.Combatant.PANELS.initiative", { value: initiative }) : "",
-        ],
-      }],
+      bars: [
+        { icon: icons.ui.info, label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"), wrappers: [this.parent.typeLabel] },
+        ...Panel.toBars(icons.interaction.attack, "TERIOCK.COMBAT.Event.combat", [
+          {
+            icon: icons.maneuver.active,
+            label: _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.actions.${pluralRules.select(this.actions)}`, {
+              value: this.actions,
+            }),
+          },
+          {
+            icon: icons.maneuver.reactive,
+            label: _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.reactions.${pluralRules.select(this.reactions)}`, {
+              value: this.reactions,
+            }),
+          },
+          {
+            icon: icons.armament.ap,
+            label: _loc("TERIOCK.SYSTEMS.Combatant.PANELS.attackPenalty", { value: this.attackPenalty }),
+          },
+          Number.isFinite(initiative)
+          && {
+            icon: icons.roll.initiative,
+            label: _loc("TERIOCK.SYSTEMS.Combatant.PANELS.initiative", { value: initiative }),
+          },
+        ]),
+      ],
       color: this.color,
     });
   }

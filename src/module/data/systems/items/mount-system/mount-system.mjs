@@ -52,7 +52,7 @@ export default class MountSystem
   /** @inheritDoc */
   get _displayInputs() {
     const type = this._source.mountType;
-    return [{ info: type && `mount:${type}`, path: "system.mountType" }, ...super._displayInputs];
+    return [...super._displayInputs, { info: type && `mount:${type}`, path: "system.mountType" }];
   }
 
   /** @inheritDoc */
@@ -74,7 +74,7 @@ export default class MountSystem
   /** @inheritDoc */
   get _panelBars() {
     return [
-      this._statBar,
+      ...this._statBars,
       {
         icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
         label: _loc("TERIOCK.SYSTEMS.Mount.FIELDS.mountType.label"),

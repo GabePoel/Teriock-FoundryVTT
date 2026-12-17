@@ -12,6 +12,16 @@ items:
         _key: "!actors.items.effects!dcac008bde07c301.dcac008bde07c301.3aZn4MrRTK9HbPI0"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.b231c43502dd9d39
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is neither
+          @Identifier[condition:dead]{dead} nor
+          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section
+          class="teriock-section" data-section="hit"><p>Roll [[/kill 2d6]]{2d6} if this is greater than or equal to the
+          number of @Identifier[core:hit-points-and-mana-points]{HP} the @Identifier[core:targets]{target} has, they
+          @Identifier[condition:dead]{die}. This does not deal @Identifier[core:damage]{damage}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the number of dice rolled.</p></section><section
+          class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/kill 1d6]]{1d6}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/death-ray.webp
         name: Death Ray
         system:
@@ -27,37 +37,44 @@ items:
             - killing
           elements:
             - necromancy
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, roll an additional [[/kill
-            1d6]]{1d6}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Death Ray
-          requirements: >-
-            <p>@Identifier[core:targets]{Target} is neither @Identifier[condition:dead]{dead} nor
-            @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p>
-          results:
-            critHit: <p>Double the number of dice rolled.</p>
-            hit: >-
-              <p>Roll [[/kill 2d6]]{2d6} if this is greater than or equal to the number of
-              @Identifier[core:hit-points-and-mana-points]{HP} the @Identifier[core:targets]{target} has, they
-              @Identifier[condition:dead]{die}. This does not deal @Identifier[core:damage]{damage}.</p>
           slug: death-ray
-          spell: true
-          standard: true
         type: ability
       - _id: S7EhnA31Kvd6oCzp
         _key: "!actors.items.effects!dcac008bde07c301.dcac008bde07c301.S7EhnA31Kvd6oCzp"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0bcfcca93a41eab
+        description: >-
+          <section class="teriock-section" data-section="costMp"><p>This costs 0
+          @Identifier[core:hit-points-and-mana-points]{MP} if the triggering @Pack[teriock.abilities]{ability} was used
+          on you or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear}. It costs 1
+          @Identifier[core:hit-points-and-mana-points]{MP} otherwise.</p></section><section class="teriock-section"
+          data-section="trigger"><p>Another creature uses a non-@Identifier[power:basic-abilities]{basic}
+          @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
+          @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment}
+          that different creature @Identifier[keyword:bearing]{bares}.</p></section><section class="teriock-section"
+          data-section="requirements"><p>You may only @Identifier[core:targets]{target} the triggering
+          creature.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of
+          the @Pack[teriock.abilities]{ability} they were using.</p></section><section class="teriock-section"
+          data-section="proficient"><p>This also makes the effect of that @Pack[teriock.abilities]{ability}
+          @Identifier[core:fizzles]{fizzle}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
+          @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
+          ends.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/disable-ray.webp
         name: Disable Ray
         system:
@@ -68,21 +85,10 @@ items:
               type: incapability
           competence:
             raw: 1
-          costs:
-            primary:
-              mp:
-                description: >-
-                  <p>This costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the triggering
-                  @Pack[teriock.abilities]{ability} was used on you or some @Pack[teriock.equipment]{equipment} you
-                  @Identifier[keyword:bearing]{bear}. It costs 1 @Identifier[core:hit-points-and-mana-points]{MP}
-                  otherwise.</p>
           delivery: missile
           duration:
             raw: "1"
             unit: minute
-          endCondition: >-
-            <p>At the end of each of the @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll
-            [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p>
           executionTime:
             base: r1
           expirations:
@@ -91,38 +97,28 @@ items:
               timing: end
               type: combat
           maneuver: reactive
-          overview:
-            proficient: >-
-              <p>This also makes the effect of that @Pack[teriock.abilities]{ability}
-              @Identifier[core:fizzles]{fizzle}.</p>
           piercing:
             raw: 1
           powerSources:
             - spiritual
+          provisions:
+            - skill
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Disable Ray
-          requirements: <p>You may only @Identifier[core:targets]{target} the triggering creature.</p>
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of the
-              @Pack[teriock.abilities]{ability} they were using.</p>
-          skill: true
           slug: disable-ray
-          standard: true
-          trigger: >-
-            <p>Another creature uses a non-@Identifier[power:basic-abilities]{basic}
-            @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
-            @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment}
-            that different creature @Identifier[keyword:bearing]{bares}.</p>
         type: ability
       - _id: WiEqVGizGf5EU5Kq
         _key: "!actors.items.effects!dcac008bde07c301.dcac008bde07c301.WiEqVGizGf5EU5Kq"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -168,21 +164,19 @@ items:
           interaction: manifest
           limitation: <p>Cannot go more than 5 feet above the ground.</p>
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -314,6 +308,17 @@ items:
         _key: "!actors.items.effects!dcac008bde07c301.dcac008bde07c301.kcblUG4PmZ9ozchl"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3e7a44f9aac95194
+        description: >-
+          <p>@Identifier[keyword:conjured]{Conjured} @Identifier[delivery:missile]{missile spells} cast on you
+          @Identifier[expansion:detonate]{detonate} (emanate in a 10 foot radius @Identifier[delivery:aura]{aura} from
+          you). This is a @Identifier[core:movement]{MOV} @Identifier[interaction:feat]{feat save} using <i>your</i>
+          @Identifier[core:difficulty-class]{DC}. Do not add your @Identifier[core:proficiency-bonus]{proficiency bonus}
+          to the @Identifier[core:difficulty-class]{DC}. This detonating @Identifier[delivery:aura]{aura delivery} is
+          @Identifier[effect:loud]{loud}.</p><section class="teriock-section" data-section="proficient"><p>Your
+          @Identifier[core:proficiency-bonus]{proficiency bonus} is now included in the
+          @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>Your @Identifier[core:fluency-bonus]{fluency bonus} is now
+          included in the @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/passive-self-detonate.webp
         name: Passive Self Detonate
         system:
@@ -336,20 +341,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>@Identifier[keyword:conjured]{Conjured} @Identifier[delivery:missile]{missile spells} cast on you
-              @Identifier[expansion:detonate]{detonate} (emanate in a 10 foot radius @Identifier[delivery:aura]{aura}
-              from you). This is a @Identifier[core:movement]{MOV} @Identifier[interaction:feat]{feat save} using
-              <i>your</i> @Identifier[core:difficulty-class]{DC}. Do not add your
-              @Identifier[core:proficiency-bonus]{proficiency bonus} to the @Identifier[core:difficulty-class]{DC}. This
-              detonating @Identifier[delivery:aura]{aura delivery} is @Identifier[effect:loud]{loud}.</p>
-            fluent: >-
-              <p>Your @Identifier[core:fluency-bonus]{fluency bonus} is now included in the
-              @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}.</p>
-            proficient: >-
-              <p>Your @Identifier[core:proficiency-bonus]{proficiency bonus} is now included in the
-              @Identifier[interaction:feat]{feat save} @Identifier[core:difficulty-class]{DC}.</p>
           powerSources:
             - magical
           range:
@@ -396,12 +387,12 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/charcalamari.webp
     name: Charcalamari
     system:
-      appearance: <p>Flying greyscale squid that swim through the air.</p>
       br: 3
       description: >-
         <p>These creatures tend to travel alone but often skirmish in small groups of four or five. These cephalopods
         are strategic and competitive, throwing spells at each other to activate their detonation, thus taking out
-        competition and prey simultaneously.</p>
+        competition and prey simultaneously.</p><section class="teriock-section" data-section="appearance"><p>Flying
+        greyscale squid that swim through the air.</p></section>
       families:
         - cephalopod
       morph:

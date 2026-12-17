@@ -12,6 +12,17 @@ items:
         _key: "!actors.items.effects!ebf5e0ba9af62699.ebf5e0ba9af62699.lbbvp5hLNkA2RMvg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf50ff94a38d2e1
+        description: >-
+          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
+          @this.doc.name]] can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity
+          Attack}.</p></aside><aside class="notification info"><p>This ability can trigger in the middle of
+          @Identifier[ability:move]{moving}. You could approach an enemy, trigger this ability, take an
+          @Identifier[ability:opportunity-attack]{Opportunity Attack} against them, keep moving towards them, and
+          trigger this ability again.</p></aside><section class="teriock-section" data-section="trigger"><p>Moving at
+          least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming adjacent to
+          them.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+          moves 10 feet away from you.</p></section><section class="teriock-section"
+          data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-charge.webp
         name: Battle Charge
         system:
@@ -20,35 +31,28 @@ items:
           executionTime:
             base: r0
           maneuver: reactive
-          overview:
-            base: >-
-              <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
-              @this.doc.name]] can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity
-              Attack}.</p></aside><aside class="notification info"><p>This ability can trigger in the middle of
-              @Identifier[ability:move]{moving}. You could approach an enemy, trigger this ability, take an
-              @Identifier[ability:opportunity-attack]{Opportunity Attack} against them, keep moving towards them, and
-              trigger this ability again.</p></aside>
           piercing:
             raw: 2
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Battle Charge
-          results:
-            critHit: <p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p>
-            hit: <p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p>
-          skill: true
           slug: battle-charge
-          standard: true
-          trigger: >-
-            <p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming
-            adjacent to them.</p>
         type: ability
       - _id: e4SaDTxHPY9wICPr
         _key: "!actors.items.effects!ebf5e0ba9af62699.ebf5e0ba9af62699.e4SaDTxHPY9wICPr"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f927c5a43cc3b312
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
+          @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
+          @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/devour.webp
         name: Devour
         system:
@@ -62,18 +66,15 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Devour
-          requirements: <p>@Identifier[core:targets]{Target} is @Identifier[condition:down]{down}.</p>
-          results:
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead},
-              @Identifier[condition:ruined]{ruined}, and their @Identifier[core:size]{size} is reduced by 1. If their
-              @Identifier[core:size]{size} was already less than 1, it is reduced to 0.</p>
           slug: devour
         type: ability
       - _id: ryKBTKBxM3uqOTJc
         _key: "!actors.items.effects!ebf5e0ba9af62699.ebf5e0ba9af62699.ryKBTKBxM3uqOTJc"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.aaaa08a40cf32777
+        description: >-
+          <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is dim
+          light.</p>
         img: systems/teriock/src/assets/thumbnails/ability/night-vision.webp
         name: Night Vision
         system:
@@ -100,10 +101,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can see in the dark up to 60 feet as though it is bright light and up to 120 feet as though it is
-              dim light.</p>
           powerSources:
             - martial
           range:
@@ -239,6 +236,15 @@ items:
         _key: "!actors.items.effects!ebf5e0ba9af62699.ebf5e0ba9af62699.eHhdiHLb7HPBSjAG"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.091ad414d8b0e678
+        description: >-
+          <p>If you use [[lookup @this.doc.name]] on a @Pack[teriock.creatures]{creature} at least one
+          @Identifier[core:size]{size category} smaller than you, add [[/damage 1d6]]{1d6}
+          @Identifier[core:damage]{damage} to its @Identifier[core:standard-and-critical-damage]{standard
+          damage}.</p><section class="teriock-section" data-section="trigger"><p>Moving at least 10 feet in a straight
+          line towards the @Identifier[core:targets]{target} and becoming adjacent to them.</p></section><section
+          class="teriock-section" data-section="hit"><p>Deal @Identifier[core:standard-and-critical-damage]{standard
+          damage}.</p></section><section class="teriock-section" data-section="critHit"><p>Deal
+          @Identifier[core:standard-and-critical-damage]{critical damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/trample.webp
         name: Trample
         system:
@@ -256,12 +262,6 @@ items:
           executionTime:
             base: r0
           maneuver: reactive
-          overview:
-            base: >-
-              <p>If you use [[lookup @this.doc.name]] on a @Pack[teriock.creatures]{creature} at least one
-              @Identifier[core:size]{size category} smaller than you, add [[/damage 1d6]]{1d6}
-              @Identifier[core:damage]{damage} to its @Identifier[core:standard-and-critical-damage]{standard
-              damage}.</p>
           piercing:
             raw: 2
           powerSources:
@@ -269,20 +269,16 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Trample
-          results:
-            critHit: <p>Deal @Identifier[core:standard-and-critical-damage]{critical damage}.</p>
-            hit: <p>Deal @Identifier[core:standard-and-critical-damage]{standard damage}.</p>
           slug: trample
-          trigger: >-
-            <p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming
-            adjacent to them.</p>
         type: ability
     folder: f58e0946f732c09d
     img: systems/teriock/src/assets/thumbnails/creature/mountain-beast.webp
     name: Mountain Beast
     system:
-      appearance: <p>Usually muscular and covered in shaggy fur. Ram-like horns.</p>
       br: 8
+      description: >-
+        <section class="teriock-section" data-section="appearance"><p>Usually muscular and covered in shaggy fur.
+        Ram-like horns.</p></section>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/mountain-beast.webp
         ring: true

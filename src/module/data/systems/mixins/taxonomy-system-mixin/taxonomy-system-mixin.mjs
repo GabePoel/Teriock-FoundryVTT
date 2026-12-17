@@ -35,7 +35,7 @@ export default function TaxonomySystemMixin(Base) {
     }
 
     /**
-     * Taxonomy panel bars, one for traits and one for families.
+     * Taxonomy panel bars, one per tag.
      * @returns {Teriock.Panels.PanelBar[]}
      */
     get _taxonomyBars() {
@@ -43,11 +43,13 @@ export default function TaxonomySystemMixin(Base) {
         this._taxonomyTags,
         t => t.tooltip.endsWith("families.label") ? "families" : "traits",
       );
-      return ["traits", "families"].map(k => ({
-        icon: TERIOCK.DISPLAY.icons.manifest.species[k],
-        label: _loc(`TERIOCK.SYSTEMS.Taxonomy.FIELDS.${k}.label`),
-        wrappers: Panel.simplifyTags(tags[k] ?? []),
-      }));
+      return ["traits", "families"].flatMap(k =>
+        Panel.toBars(
+          TERIOCK.DISPLAY.icons.manifest.species[k],
+          `TERIOCK.SYSTEMS.Taxonomy.FIELDS.${k}.label`,
+          tags[k] ?? [],
+        )
+      );
     }
 
     /**

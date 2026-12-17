@@ -44,6 +44,11 @@ items:
         _key: "!actors.items.effects!eb89233773003f9f.eb89233773003f9f.bMXIBBn43NnUumcp"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.7a53dfbb3ef5fb41
+        description: >-
+          <p>You may immediately make one @Identifier[maneuver:active]{single action}
+          @Identifier[interaction:attack]{attack} as a @Identifier[maneuver:active]{free action}. It is
+          @Identifier[keyword:unblockable]{UB}.</p><section class="teriock-section" data-section="trigger"><p>You
+          descend at least 15 feet to the ground.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/dive-bomb.webp
         name: Dive Bomb
         system:
@@ -54,11 +59,6 @@ items:
             base: r1
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may immediately make one @Identifier[maneuver:active]{single action}
-              @Identifier[interaction:attack]{attack} as a @Identifier[maneuver:active]{free action}. It is
-              @Identifier[keyword:unblockable]{UB}.</p>
           powerSources:
             - martial
           range:
@@ -67,12 +67,14 @@ items:
             license: teriock-tabletop
             wiki: Ability:Dive Bomb
           slug: dive-bomb
-          trigger: <p>You descend at least 15 feet to the ground.</p>
         type: ability
       - _id: ibbk3Sfh1i7Un01B
         _key: "!actors.items.effects!eb89233773003f9f.eb89233773003f9f.ibbk3Sfh1i7Un01B"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.a5fa7588ce86d077
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to taking @Identifier[core:damage]{damage} from
+          @Identifier[core:falling]{falling}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/fall-durability.webp
         name: Fall Durability
         system:
@@ -92,10 +94,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You are @Identifier[keyword:immunity]{immune} to taking @Identifier[core:damage]{damage} from
-              @Identifier[core:falling]{falling}.</p>
           powerSources:
             - martial
           range:
@@ -111,6 +109,9 @@ items:
         _key: "!actors.items.effects!eb89233773003f9f.eb89233773003f9f.gV7zjOZp1RsdEbsy"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -155,19 +156,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -295,9 +294,11 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/armadillo-bird.webp
     name: Armadillo Bird
     system:
-      appearance: <p>Macaws with plated armadillo armor on their backs.</p>
       br: 5
-      description: <p>These creatures roll into a ball from large heights to crack nuts and defend their territory.</p>
+      description: >-
+        <p>These creatures roll into a ball from large heights to crack nuts and defend their territory.</p><section
+        class="teriock-section" data-section="appearance"><p>Macaws with plated armadillo armor on their
+        backs.</p></section>
       families:
         - bird
       morph:
@@ -345,8 +346,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -430,8 +432,8 @@ items:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.b6ffb4400d043753
         description: >-
           <p>Any type of @Pack[teriock.equipment]{equipment} can be @Identifier[keyword:bearing]{bared} in an arm that's
-          @Identifier[keyword:using]{using} a @Identifier[property:large-shielding]{large shielding armament}. But only
-          @Identifier[property:small]{small equipment} can be @Identifier[keyword:using]{used} to
+          @Identifier[keyword:using]{using} a <b>@Identifier[property:large-shielding]{large shielding armament}</b>.
+          But only @Identifier[property:small]{small equipment} can be @Identifier[keyword:using]{used} to
           @Identifier[interaction:attack]{attack} or @Identifier[interaction:block]{block}.</p>
         img: systems/teriock/src/assets/thumbnails/property/large-shielding.webp
         name: Large Shielding

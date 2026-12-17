@@ -81,17 +81,13 @@ export default function StattedSystemMixin(Base) {
       ];
     }
 
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _statBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.dice,
+    /** @returns {Teriock.Panels.PanelBar[]} */
+    get _statBars() {
+      return POOL_STATS.filter(k => this.statDice[k].hasDice).map(k => ({
+        icon: TERIOCK.CONFIG.stat[k].icon,
         label: _loc("TERIOCK.SYSTEMS.Statted.PANELS.statDice"),
-        wrappers: POOL_STATS.map(k =>
-          this.statDice[k].hasDice
-            ? _loc(`TERIOCK.SYSTEMS.Statted.PANELS.${k}`, { value: this.statDice[k].formula })
-            : ""
-        ).filter(Boolean),
-      };
+        wrappers: [_loc(`TERIOCK.SYSTEMS.Statted.PANELS.${k}`, { value: this.statDice[k].formula })],
+      }));
     }
 
     /**

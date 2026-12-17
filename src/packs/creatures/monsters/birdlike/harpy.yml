@@ -43,6 +43,9 @@ items:
         _key: "!actors.items.effects!623efbcfb470d91b.623efbcfb470d91b.ebDjOBgLWr3GXb7s"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -87,19 +90,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -107,6 +108,12 @@ items:
         _key: "!actors.items.effects!623efbcfb470d91b.623efbcfb470d91b.i3525cBwNxwf67QE"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.2ec8c915bc58079a
+        description: >-
+          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
+          that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
+          @Identifier[core:hit-points-and-mana-points]{hit die}. If you take @Identifier[damage:fire]{fire damage}, this
+          effect doesn't apply on your next @Identifier[core:turns]{turn}.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:alive]{alive}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/improved-healing-factor.webp
         name: Improved Healing Factor
         system:
@@ -130,12 +137,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and
-              regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
-              @Identifier[core:hit-points-and-mana-points]{hit die}. If you take @Identifier[damage:fire]{fire damage},
-              this effect doesn't apply on your next @Identifier[core:turns]{turn}.</p>
           powerSources:
             - primal
           range:
@@ -143,7 +144,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Healing Factor
-          requirements: <p>You are @Identifier[keyword:alive]{alive}.</p>
           slug: improved-healing-factor
           targets:
             - self
@@ -274,6 +274,9 @@ items:
         _key: "!actors.items.effects!623efbcfb470d91b.623efbcfb470d91b.VpQOa24Zok4FmQzf"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.47774661e781e960
+        description: >-
+          <p>You do not have real opposable thumbs. All @Pack[teriock.equipment]{armaments} are
+          @Identifier[property:two-handed]{two-handed} for you.</p>
         img: systems/teriock/src/assets/thumbnails/ability/partial-hands.webp
         name: Partial Hands
         system:
@@ -287,10 +290,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: >-
-              <p>You do not have real opposable thumbs. All @Pack[teriock.equipment]{armaments} are
-              @Identifier[property:two-handed]{two-handed} for you.</p>
           powerSources:
             - martial
           range:
@@ -306,6 +305,9 @@ items:
         _key: "!actors.items.effects!623efbcfb470d91b.623efbcfb470d91b.g9jqy1usaOIskhMf"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -341,20 +343,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -362,9 +361,11 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/harpy.webp
     name: Harpy
     system:
-      appearance: <p>Bird-like, but with @Identifier[creature:human]{human} features.</p>
       br: 9
-      description: <p>Harpies are generally cruel and prefer to attack in bands from the air. They usually live near the coast.</p>
+      description: >-
+        <p>Harpies are generally cruel and prefer to attack in bands from the air. They usually live near the
+        coast.</p><section class="teriock-section" data-section="appearance"><p>Bird-like, but with
+        @Identifier[creature:human]{human} features.</p></section>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/harpy.webp
         ring: true
@@ -414,8 +415,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -499,8 +501,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -522,8 +524,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -585,8 +588,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:

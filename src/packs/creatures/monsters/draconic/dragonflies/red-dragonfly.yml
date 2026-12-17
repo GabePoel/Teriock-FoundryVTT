@@ -12,6 +12,11 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.nXRiRwtKbOwpE99l"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.66f276dcbe210dd0
+        description: >-
+          <section class="teriock-section" data-section="requirements"><p>A creature may only have up to
+          @Identifier[core:presence]{PRES} creatures @Identifier[condition:charmed]{charmed} at a
+          time.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:charmed]{charmed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/charm.webp
         name: Charm
         system:
@@ -23,8 +28,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: hand
           duration:
             raw: "1"
@@ -42,11 +46,6 @@ items:
           reference:
             license: teriock-tabletop
             wiki: Ability:Charm
-          requirements: >-
-            <p>A creature may only have up to @Identifier[core:presence]{PRES} creatures
-            @Identifier[condition:charmed]{charmed} at a time.</p>
-          results:
-            hit: <p>@Identifier[core:targets]{Target} is @Identifier[condition:charmed]{charmed}.</p>
           slug: charm
         type: ability
       - _id: sIYXZF89LF9OwCdW
@@ -84,6 +83,9 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.eg9izAOFa7aKUXWI"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.184f6f0ddbd9247e
+        description: >-
+          <p>You fly at @Identifier[core:movement-speed]{half speed}.</p><section class="teriock-section"
+          data-section="proficient"><p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/flying.webp
         name: Flying
         system:
@@ -128,19 +130,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You fly at @Identifier[core:movement-speed]{half speed}.</p>
-            proficient: <p>You instead fly at @Identifier[core:movement-speed]{full speed}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Flying
-          skill: true
           slug: flying
-          standard: true
           targets:
             - self
         type: ability
@@ -148,6 +148,16 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.IQMosL4tCz7A5iVK"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+        description: >-
+          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in
+          a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which
+          the @Identifier[core:game-master]{GM} determines is appropriate for being
+          @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
+          @Identifier[condition:hidden]{hidden}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hide.webp
         name: Hide
         system:
@@ -165,30 +175,19 @@ items:
           featSaveAttribute: snk
           interaction: feat
           limitation: <p>In or above water.</p>
-          overview:
-            base: >-
-              <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-              @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-              @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak}.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Hide
-          requirements: >-
-            <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some
-            other feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-            @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-            @Identifier[condition:hidden]{hidden}.</p>
-          skill: true
           slug: hide
-          standard: true
           targets:
             - self
           upgrades:
@@ -264,6 +263,9 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.81ALxFs2S6Iry9zL"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.e4f10469b5a423c1
+        description: >-
+          <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
+          @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/martial-arts.webp
         name: Martial Arts
         system:
@@ -276,20 +278,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:offensive-martial-arts]{Offensive Martial Arts} and
-              @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Martial Arts
-          skill: true
           slug: martial-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -357,6 +356,17 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.512CYh6lmao4h3NM"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.2f6d6a0509902573
+        description: >-
+          <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{fully transformed} into a
+          @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{common animal}. The maximum
+          @Identifier[core:battle-rating]{BR} of @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{animals}
+          you can choose is 3.</p><section class="teriock-section" data-section="proficient"><p>The maximum
+          @Identifier[core:battle-rating]{BR} available to you is now 3 ×
+          @Identifier[core:proficiency-bonus]{P}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>The maximum @Identifier[core:battle-rating]{BR} available to you is now 3 ×
+          @Identifier[core:fluency-bonus]{F}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+          maximum @Identifier[core:battle-rating]{BR} available to you increases by 3.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/polymorph.webp
         name: Polymorph
         system:
@@ -394,13 +404,10 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: sight
           duration:
             raw: "1"
@@ -414,48 +421,43 @@ items:
             slow:
               raw: "10"
               unit: minute
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the maximum
-            @Identifier[core:battle-rating]{BR} available to you increases by 3.</p>
           interaction: manifest
-          invoked: true
           kind: special
           limitation: <p>Dragonfly @Identifier[creature:insect]{insect} only.</p>
           maneuver: slow
-          overview:
-            base: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{fully transformed} into a
-              @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{common animal}. The maximum
-              @Identifier[core:battle-rating]{BR} of
-              @UUID[Compendium.teriock.tables.RollTable.77cfb7b27d7836e5]{animals} you can choose is 3.</p>
-            fluent: >-
-              <p>The maximum @Identifier[core:battle-rating]{BR} available to you is now 3 ×
-              @Identifier[core:fluency-bonus]{F}.</p>
-            proficient: >-
-              <p>The maximum @Identifier[core:battle-rating]{BR} available to you is now 3 ×
-              @Identifier[core:proficiency-bonus]{P}.</p>
           powerSources:
             - magical
           preservedPaths:
             - system.limitation
+          provisions:
+            - heightenable
+            - invoked
+            - ritual
+            - rotator
+            - spell
+            - standard
           range:
             raw: "5"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Polymorph
-          ritual: true
-          rotator: true
           slug: polymorph
-          spell: true
-          standard: true
           transformationLevel: 2
         type: ability
       - _id: 8QpyotkOybDo8PFg
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.8QpyotkOybDo8PFg"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.01058a6243ef6d5e
+        description: >-
+          <section class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} takes [[/damage
+          4d10[magic fire]]]{4d10 fire magic} @Identifier[core:damage]{damage}.</p></section><section
+          class="teriock-section" data-section="save"><p>Target takes half as much @Identifier[core:damage]{damage} from
+          this as they would otherwise. This is calculated after any @Identifier[keyword:boosted]{boosts} or
+          @Identifier[keyword:deboosted]{deboosts}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 2d10[magic fire]]]{2d10 fire magic} @Identifier[core:damage]{damage}. Additionally,
+          the @Identifier[core:range]{range} of this increases by 5 feet.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/red-dragonfly-breath.webp
         name: Red Dragonfly Breath
         system:
@@ -477,41 +479,39 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: cone
           effectTypes:
             - damaging
           elements:
             - flame
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            2d10[magic fire]]]{2d10 fire magic} @Identifier[core:damage]{damage}. Additionally, the
-            @Identifier[core:range]{range} of this increases by 5 feet.</p>
           interaction: feat
           kind: special
           powerSources:
             - magical
+          provisions:
+            - heightenable
           range:
             raw: "15"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Red Dragonfly Breath
-          results:
-            fail: >-
-              <p>@Identifier[core:targets]{Target} takes [[/damage 4d10[magic fire]]]{4d10 fire magic}
-              @Identifier[core:damage]{damage}.</p>
-            save: >-
-              <p>Target takes half as much @Identifier[core:damage]{damage} from this as they would otherwise. This is
-              calculated after any @Identifier[keyword:boosted]{boosts} or @Identifier[keyword:deboosted]{deboosts}.</p>
           slug: red-dragonfly-breath
         type: ability
       - _id: ObI81TKfZMe1c8jI
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.ObI81TKfZMe1c8jI"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.873114c38f087ff8
+        description: >-
+          <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
+          that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
+          @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due to
+          @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to
+          life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
+          @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
+          @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
+          successfully [[lookup @this.doc.name style=lower]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/regenerating.webp
         name: Regenerating
         system:
@@ -542,17 +542,6 @@ items:
           kind: special
           limitation: <p>In lair only.</p>
           maneuver: passive
-          overview:
-            base: >-
-              <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and
-              regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <i>not</i> consume your
-              @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due
-              to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back
-              to life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
-              @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
-              @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn}
-              without successfully [[lookup @this.doc.name style=lower]]
-              @Identifier[core:hit-points-and-mana-points]{HP}.</p>
           powerSources:
             - primal
           preservedPaths:
@@ -601,6 +590,15 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.S9NCHRvHrhDzyh3b"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8axMH45Og1OFpGIu
+        description: >-
+          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
+          target abilities]{abilities that target them} (although they cannot be
+          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+          @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is
+          +1.</p><section class="teriock-section" data-section="proficient"><p>The @Identifier[interaction:block]{BV} is
+          now +2.</p></section><section class="teriock-section" data-section="fluent"><p>The
+          @Identifier[interaction:block]{BV} is now +3.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/defensive-martial-arts.webp
         name: Defensive Martial Arts
         system:
@@ -660,25 +658,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
-              @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of
-              @Wiki[Category:Weapon target abilities]{abilities that target them} (although they cannot be
-              @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-              @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is +1.</p>
-            fluent: <p>The @Identifier[interaction:block]{BV} is now +3.</p>
-            proficient: <p>The @Identifier[interaction:block]{BV} is now +2.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Defensive Martial Arts
-          skill: true
           slug: defensive-martial-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -686,6 +676,15 @@ items:
         _key: "!actors.items.effects!57a6be39132aa9a4.57a6be39132aa9a4.HzMLCkppRCVmZU7h"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.RyFFAAlAAYdNnAGF
+        description: >-
+          <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
+          @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities
+          that target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
+          @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
+          @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage
+          1d4]]{1d4}.</p><section class="teriock-section" data-section="proficient"><p>The damage die is instead
+          [[/damage 1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is
+          instead [[/damage 1d8]]{1d8}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
         name: Offensive Martial Arts
         system:
@@ -769,26 +768,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy armaments} count as
-              @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target
-              abilities]{abilities that target} or are @Identifier[delivery:weapon]{delivered by} them (although they
-              cannot be @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You
-              may @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage
-              1d4]]{1d4}.</p>
-            fluent: <p>The damage die is instead [[/damage 1d8]]{1d8}.</p>
-            proficient: <p>The damage die is instead [[/damage 1d6]]{1d6}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Offensive Martial Arts
-          skill: true
           slug: offensive-martial-arts
-          standard: true
           targets:
             - self
         type: ability
@@ -796,15 +786,14 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/red-dragonfly.webp
     name: Red Dragonfly
     system:
-      appearance: >-
-        <p>Large hybrids of @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons} and mundane
-        dragonflies. They appear as small @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons} with
-        dragonfly wings.</p>
       br: 21
       description: >-
         <p>Dragonflies are usually found in the Oni Isles, although some have left their native grounds. These creatures
         are highly intelligent and are often @Identifier[archetype:mage]{mages} of one or more types. Every dragonfly
-        has their own pond, swamp, or small body of water that it treats as its lair.</p>
+        has their own pond, swamp, or small body of water that it treats as its lair.</p><section
+        class="teriock-section" data-section="appearance"><p>Large hybrids of
+        @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons} and mundane dragonflies. They appear as
+        small @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons} with dragonfly wings.</p></section>
       families:
         - dragonfly
         - insect

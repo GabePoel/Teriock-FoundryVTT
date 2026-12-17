@@ -12,6 +12,13 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.4a095aaed0254ec3.NGCuRUaVtXnxAbRe"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ac35fb736d8bd407
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[magic]]]{1d4 magic}
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/arcane-ray.webp
         name: Arcane Ray
         system:
@@ -27,33 +34,39 @@ items:
             - damaging
           elements:
             - celestial
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Arcane Ray
-          results:
-            critHit: <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d4[magic]]]{1d4 magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target}.</p>
           slug: arcane-ray
-          spell: true
-          standard: true
         type: ability
       - _id: aCWLNsvSFjEuLTyl
         _key: "!actors.items.effects!6f09b9ab4b5512cf.4a095aaed0254ec3.aCWLNsvSFjEuLTyl"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.30358f2e8d9b3a0a
+        description: >-
+          <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
+          they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
+          @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient} nor
+          @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
+          @Identifier[property:magelore]{magelore} armaments.</p><section class="teriock-section"
+          data-section="proficient"><p>If you are @Identifier[core:proficiency-bonus]{proficient} with an
+          @Pack[teriock.abilities]{ability} you use through your @Identifier[property:magelore]{magelore} armaments, you
+          regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
+          @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="fluent"><p>If
+          you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use through your
+          @Identifier[property:magelore]{magelore} armaments, you regain the @Identifier[core:fluency-bonus]{fluency
+          bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/staff-touch.webp
         name: Staff Touch
         system:
@@ -66,31 +79,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You may use your @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments} as though
-              they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
-              @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient}
-              nor @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-              @Identifier[property:magelore]{magelore} armaments.</p>
-            fluent: >-
-              <p>If you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use
-              through your @Identifier[property:magelore]{magelore} armaments, you regain the
-              @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p>
-            proficient: >-
-              <p>If you are @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability}
-              you use through your @Identifier[property:magelore]{magelore} armaments, you regain the
-              @Identifier[core:proficiency-bonus]{proficiency bonus} for that @Pack[teriock.abilities]{ability}.</p>
           powerSources:
             - magical
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Staff Touch
-          skill: true
           slug: staff-touch
-          standard: true
           targets:
             - self
         type: ability
@@ -114,6 +113,10 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.KaKF9S8xxmlr4ipK"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.374bdfd9bbeb3db0
+        description: >-
+          <p>A small circle of glowing vines circles above your head. You gain
+          @Identifier[ability:earthbind-touch]{Earthbind Touch} and @Identifier[ability:earthbind-aura]{Earthbind
+          Aura}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/crown-of-vines.webp
         name: Crown of Vines
         system:
@@ -140,13 +143,10 @@ items:
             raw: 1
           costs:
             components:
-              somatic:
-                type: tag
-              verbal:
-                type: tag
+              - somatic
+              - verbal
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: self
           duration:
             raw: "8"
@@ -154,25 +154,21 @@ items:
           elements:
             - nature
           interaction: manifest
-          invoked: true
           kind: special
-          overview:
-            base: >-
-              <p>A small circle of glowing vines circles above your head. You gain
-              @Identifier[ability:earthbind-touch]{Earthbind Touch} and @Identifier[ability:earthbind-aura]{Earthbind
-              Aura}.</p>
           powerSources:
             - magical
+          provisions:
+            - invoked
+            - rotator
+            - spell
+            - standard
+            - sustained
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Crown of Vines
-          rotator: true
           slug: crown-of-vines
-          spell: true
-          standard: true
-          sustained: true
           targets:
             - self
         type: ability
@@ -180,6 +176,11 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.khvJzg9lBqRsb6VA"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.eabb35503034070a
+        description: >-
+          <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
+          @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
+          @Identifier[keyword:armor-voiding]{AV0} for you.</p>
         img: systems/teriock/src/assets/thumbnails/ability/monstrous-strength.webp
         name: Monstrous Strength
         system:
@@ -214,12 +215,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:supernatural-strength]{Supernatural Strength}. In addition, you deal
-              @Identifier[keyword:boosted]{boosted} with all @Identifier[keyword:melee]{mêlée}
-              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attacks} and they are
-              @Identifier[keyword:armor-voiding]{AV0} for you.</p>
           powerSources:
             - martial
           range:
@@ -359,6 +354,10 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.fYV4GiqKQLBve8Z1"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
+          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
+          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -372,21 +371,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-              class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-              @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Beastly Strength
-          skill: true
           slug: beastly-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -398,6 +393,10 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.PUtKmkuGBwCGIPvW"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+        description: >-
+          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
         name: Giant Strength
         system:
@@ -417,21 +416,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
-              @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
-              consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Giant Strength
-          skill: true
           slug: giant-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -443,6 +438,9 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.6HcTZFulBusgKMhG"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+        description: >-
+          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
+          piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -456,20 +454,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-              piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Armor Piercing
-          skill: true
           slug: improved-armor-piercing
-          standard: true
           targets:
             - self
         type: ability
@@ -477,6 +472,9 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.ydEOym2R90GLjwna"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+        description: >-
+          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
         name: Improved Strength
         system:
@@ -490,20 +488,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
-              @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Improved Strength
-          skill: true
           slug: improved-strength
-          standard: true
           targets:
             - self
           upgrades:
@@ -515,6 +510,14 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.0jF8MAIDKGF8BP4a"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+        description: >-
+          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+          triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
+          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
+          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
+          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
+          @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -528,29 +531,23 @@ items:
             base: r0
           interaction: manifest
           maneuver: reactive
-          overview:
-            base: >-
-              <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
-              triggering @Identifier[core:damage]{damage}.</p>
-            proficient: >-
-              <p>You may spend an additional unused @Identifier[maneuver:active]{action} to
-              @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Mêlée Damage Boost
-          skill: true
           slug: melee-damage-boost
-          standard: true
-          trigger: >-
-            <p>You have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-            @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p>
         type: ability
       - _id: Z8ZJRJiQAsZooPvL
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.Z8ZJRJiQAsZooPvL"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.DYr6GrWagYhH1EZW
+        description: >-
+          <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p><section
+          class="teriock-section" data-section="requirements"><p>You are holding the target.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/shattering-grip.webp
         name: Shattering Grip
         system:
@@ -564,22 +561,18 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: hand
           effectTypes:
             - destruction
           executionTime:
             base: a2
           interaction: manifest
-          overview:
-            base: <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p>
           powerSources:
             - martial
           reference:
             license: teriock-tabletop
             wiki: Ability:Shattering Grip
-          requirements: <p>You are holding the target.</p>
           slug: shattering-grip
           targets:
             - armament
@@ -588,6 +581,12 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.6f09b9ab4b5512cf.XbbO5idmnak0EoGt"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.ItRjMpo3XSZAYYQQ
+        description: >-
+          <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
+          @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
+          @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
+          @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
+          @Identifier[keyword:armor-voiding]{AV0}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/supernatural-strength.webp
         name: Supernatural Strength
         system:
@@ -602,13 +601,6 @@ items:
           interaction: manifest
           kind: special
           maneuver: passive
-          overview:
-            base: >-
-              <p>You gain @Identifier[ability:giant-strength]{Giant Strength} and
-              @Identifier[ability:shattering-grip]{Shattering Grip}. In addition, you may
-              @Identifier[keyword:deboosted]{deboost} any @Identifier[keyword:melee]{mêlée}
-              @Identifier[property:weapon]{weapon} @Identifier[interaction:attack]{attack} to make it
-              @Identifier[keyword:armor-voiding]{AV0}.</p>
           powerSources:
             - martial
           range:
@@ -628,18 +620,18 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/nature-giant.webp
     name: Nature Giant
     system:
-      appearance: >-
-        <p>Humanoid, though of great size and build. Skil colors and features varying by their natural
-        @Identifier[archetype:mage]{mage} type.</p>
       br: 21
       description: >-
         <p>@UUID[Compendium.teriock.tables.RollTable.4186d9a2f93add07]{Giants} are solitary and prefer fighting alone
         (though they will come to each others aid). They are arrogant and will only attack if they see a large group
-        worthy of battle or are attacked themselves.</p>
+        worthy of battle or are attacked themselves.</p><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Humanoid, though of great size
+        and build. Skil colors and features varying by their natural @Identifier[archetype:mage]{mage}
+        type.</p></section>
       families:
         - giant
         - greater-giant
-      innateRanks: <p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature Mage}.</p>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/nature-giant.webp
         ring: true
@@ -690,8 +682,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -775,8 +768,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} can be used to grasp, hold, or manipulate objects, such as while
-          using @Identifier[ability:interact]{Interact}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} can be used to grasp,
+          hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
         img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
         name: Prehensile
         system:
@@ -798,8 +791,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -883,8 +877,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.properties.ActiveEffect.3d2cc8d952adebec
         description: >-
-          <p>An @Pack[teriock.equipment]{armament} with this property is easily concealed and can often be used in the
-          same hand as a @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
+          <p>A <b>[[lookup @this.doc.name style=lower]]</b> @Pack[teriock.equipment]{armament} is easily concealed and
+          can often be used in the same hand as a
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shield}.</p>
         img: systems/teriock/src/assets/thumbnails/property/small.webp
         name: Small
         system:
@@ -924,6 +919,24 @@ items:
         _key: "!actors.items.effects!6f09b9ab4b5512cf.ydXvan39HCLMwxaL.oy1A5zdakXd9Rhxu"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.559bdf5a1380888c
+        description: >-
+          <p>As you cast [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending on
+          what you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging effect} if
+          you choose "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose
+          "healing".</p><p>If you do not take any damage before the start of your next @Identifier[core:turns]{turn},
+          you regain the @Identifier[core:hit-points-and-mana-points]{HP} you spent on [[lookup @this.doc.name]]. This
+          counts as a @Identifier[effect:regeneration]{regeneration effect} and a @Identifier[effect:healing]{healing
+          effect}. This is the only part of [[lookup @this.doc.name]] that counts as a
+          @Identifier[effect:regeneration]{regeneration effect}.</p><section class="teriock-section"
+          data-section="hit"><p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to
+          @Identifier[core:targets]{target} or @Identifier[core:healing]{heal} them (depending on what you
+          chose).</p></section><section class="teriock-section" data-section="critHit"><p>Double the
+          @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}. Or, if you chose
+          "healing", double the number of times that @Identifier[core:targets]{target}
+          @Identifier[core:healing]{heals}.</p></section><section class="teriock-section"
+          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
+          an additional [[/damage 1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the
+          @Identifier[core:targets]{target} again (depending on what you chose).</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/empathic-ray.webp
         name: Empathic Ray
         system:
@@ -958,8 +971,7 @@ items:
             raw: 1
           costs:
             primary:
-              hp:
-                formula: 1d4
+              hp: 1d4
           delivery: missile
           effectTypes:
             - damaging
@@ -967,48 +979,42 @@ items:
             - regeneration
           elements:
             - nature
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage
-            1d6[magic]]]{1d6 magic} or @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again
-            (depending on what you chose).</p>
-          overview:
-            base: >-
-              <p>As you cast [[lookup @this.doc.name]], choose either "damage" or "healing". The effect varies depending
-              on what you choose. [[lookup @this.doc.name]] only counts as a @Identifier[effect:damaging]{damaging
-              effect} if you choose "damage" and only as a @Identifier[effect:healing]{healing effect} if you choose
-              "healing".</p><p>If you do not take any damage before the start of your next
-              @Identifier[core:turns]{turn}, you regain the @Identifier[core:hit-points-and-mana-points]{HP} you spent
-              on [[lookup @this.doc.name]]. This counts as a @Identifier[effect:regeneration]{regeneration effect} and a
-              @Identifier[effect:healing]{healing effect}. This is the only part of [[lookup @this.doc.name]] that
-              counts as a @Identifier[effect:regeneration]{regeneration effect}.</p>
           piercing:
             raw: 1
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "60"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Empathic Ray
-          results:
-            critHit: >-
-              <p>Double the @Identifier[core:damage]{damage dice} dealt by this @Pack[teriock.abilities]{ability}. Or,
-              if you chose "healing", double the number of times that @Identifier[core:targets]{target}
-              @Identifier[core:healing]{heals}.</p>
-            hit: >-
-              <p>Deal [[/damage 1d6[magic]]]{1d6 magic} @Identifier[core:damage]{damage} to
-              @Identifier[core:targets]{target} or @Identifier[core:healing]{heal} them (depending on what you
-              chose).</p>
           slug: empathic-ray
-          spell: true
-          standard: true
         type: ability
       - _id: 3B8CCaqeJdPsJBDU
         _key: "!actors.items.effects!6f09b9ab4b5512cf.ydXvan39HCLMwxaL.3B8CCaqeJdPsJBDU"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.40562e31a7f1563f
+        description: >-
+          <p>[[lookup @this.doc.name]] is a ritual that allows you to bond with an animal companion. As part of this
+          ritual, you call an animal to you and it chooses whether or not to become your <b>familiar</b>. If it chooses
+          to be your familiar, you and it are @Identifier[effect:spiritual]{spiritually} bonded. You can sense feelings
+          and emotions from your familiar and speak to other animals of the same species. Your familiar can sense your
+          feelings and emotions as well. You also gain an @Identifier[tradecraft:tamer]{animal tamer}
+          @Identifier[core:fluency-bonus]{fluency} for your familiar's species. This does not grant you
+          @Identifier[core:proficiency-bonus]{proficiency} with @Identifier[tradecraft:tamer]{animal tamer} in general.
+          If your familiar is in combat with you, treat it as a @Identifier[core:minions]{minion} under your
+          command.</p><section class="teriock-section" data-section="componentMaterial"><p>Something symbolic of the
+          animal you wish to bond with and the relationship you wish to have with it.</p></section><section
+          class="teriock-section" data-section="requirements"><p>This ritual can typically be used only
+          once.</p></section><section class="teriock-section" data-section="proficient"><p>You also gain an
+          @Pack[teriock.abilities]{ability} chosen by the @Identifier[core:game-master]{GM} when your familiar is within
+          100 feet of you. The @Pack[teriock.abilities]{ability} is something your familiar can do naturally, is
+          symbolic of, or that is related to your relationship with it.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
         name: Familiar Bond
         system:
@@ -1030,14 +1036,9 @@ items:
             raw: 1
           costs:
             components:
-              material:
-                description: >-
-                  <p>Something symbolic of the animal you wish to bond with and the relationship you wish to have with
-                  it.</p>
-                type: description
+              - material
             primary:
-              mp:
-                formula: "3"
+              mp: "3"
           delivery: sight
           duration:
             unit: passive
@@ -1052,42 +1053,42 @@ items:
               unit: shortRest
           interaction: manifest
           maneuver: slow
-          overview:
-            base: >-
-              <p>[[lookup @this.doc.name]] is a ritual that allows you to bond with an animal companion. As part of this
-              ritual, you call an animal to you and it chooses whether or not to become your <b>familiar</b>. If it
-              chooses to be your familiar, you and it are @Identifier[effect:spiritual]{spiritually} bonded. You can
-              sense feelings and emotions from your familiar and speak to other animals of the same species. Your
-              familiar can sense your feelings and emotions as well. You also gain an
-              @Identifier[tradecraft:tamer]{animal tamer} @Identifier[core:fluency-bonus]{fluency} for your familiar's
-              species. This does not grant you @Identifier[core:proficiency-bonus]{proficiency} with
-              @Identifier[tradecraft:tamer]{animal tamer} in general. If your familiar is in combat with you, treat it
-              as a @Identifier[core:minions]{minion} under your command.</p>
-            proficient: >-
-              <p>You also gain an @Pack[teriock.abilities]{ability} chosen by the @Identifier[core:game-master]{GM} when
-              your familiar is within 100 feet of you. The @Pack[teriock.abilities]{ability} is something your familiar
-              can do naturally, is symbolic of, or that is related to your relationship with it.</p>
           powerSources:
             - magical
             - primal
             - spiritual
+          provisions:
+            - ritual
+            - spell
+            - standard
+            - sustained
           range:
             raw: "5"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Familiar Bond
-          requirements: <p>This ritual can typically be used only once.</p>
-          ritual: true
           slug: familiar-bond
-          spell: true
-          standard: true
-          sustained: true
         type: ability
       - _id: xK4OnVF5jnqLxb3g
         _key: "!actors.items.effects!6f09b9ab4b5512cf.ydXvan39HCLMwxaL.xK4OnVF5jnqLxb3g"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.edbed0d0ed06dd37
+        description: >-
+          <p>You may ask a question to a deity or other supernatural being with which you have a connection and receive
+          a @Identifier[keyword:visions]{vision} in response. There are limitations on how often you can do this and the
+          strength of the answer you receive. Once per @Identifier[core:short-rest]{short rest}, you may ask a question
+          and get a @Identifier[keyword:visions]{minor vision} in response. If you are at a place of great power or
+          significance to the deity or entity you are asking, you will receive a @Identifier[keyword:visions]{full
+          vision} instead.</p><section class="teriock-section" data-section="proficient"><p>Once per
+          @Identifier[core:long-rest]{long rest}, you may ask a question and get a @Identifier[keyword:visions]{full
+          vision} in response. If you are at a place of great power or significance to the deity or entity you are
+          asking, you will receive a @Identifier[keyword:visions]{greater vision} instead.</p></section><section
+          class="teriock-section" data-section="fluent"><p>Your @Identifier[core:short-rest]{short rest} questions
+          receive a @Identifier[keyword:visions]{full vision} and your @Identifier[core:long-rest]{long rest} questions
+          receive a @Identifier[keyword:visions]{greater vision}. If you are at a place of great power or significance
+          to the deity or entity you are asking, your visions are made even more powerful at
+          @Identifier[core:game-master]{GM} discretion.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/oracle.webp
         name: Oracle
         system:
@@ -1119,8 +1120,7 @@ items:
             raw: 1
           costs:
             primary:
-              mp:
-                formula: "1"
+              mp: "1"
           delivery: self
           effectTypes:
             - vision
@@ -1133,44 +1133,40 @@ items:
               unit: minute
           interaction: manifest
           maneuver: slow
-          overview:
-            base: >-
-              <p>You may ask a question to a deity or other supernatural being with which you have a connection and
-              receive a @Identifier[keyword:visions]{vision} in response. There are limitations on how often you can do
-              this and the strength of the answer you receive. Once per @Identifier[core:short-rest]{short rest}, you
-              may ask a question and get a @Identifier[keyword:visions]{minor vision} in response. If you are at a place
-              of great power or significance to the deity or entity you are asking, you will receive a
-              @Identifier[keyword:visions]{full vision} instead.</p>
-            fluent: >-
-              <p>Your @Identifier[core:short-rest]{short rest} questions receive a @Identifier[keyword:visions]{full
-              vision} and your @Identifier[core:long-rest]{long rest} questions receive a
-              @Identifier[keyword:visions]{greater vision}. If you are at a place of great power or significance to the
-              deity or entity you are asking, your visions are made even more powerful at
-              @Identifier[core:game-master]{GM} discretion.</p>
-            proficient: >-
-              <p>Once per @Identifier[core:long-rest]{long rest}, you may ask a question and get a
-              @Identifier[keyword:visions]{full vision} in response. If you are at a place of great power or
-              significance to the deity or entity you are asking, you will receive a
-              @Identifier[keyword:visions]{greater vision} instead.</p>
           powerSources:
             - divine
             - magical
+          provisions:
+            - ritual
+            - spell
+            - standard
           range:
             raw: "5"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Oracle
-          ritual: true
           slug: oracle
-          spell: true
-          standard: true
           visionLevel: 1
         type: ability
       - _id: synfq4mv5z7bw03a
         _key: "!actors.items.effects!6f09b9ab4b5512cf.ydXvan39HCLMwxaL.synfq4mv5z7bw03a"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.f55f8feaed060d94
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or revert a
+          @Identifier[keyword:transformed]{minor transformation}. The @Identifier[core:size]{size} of the tree is equal
+          to the @Identifier[core:targets]{target's} @Identifier[core:size]{size} prior to being
+          @Identifier[keyword:transformed]{transformed}. If a treeformed creature is reduced to 0
+          @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
+          @Identifier[core:damage]{damage} carries over to their reverted state.</p></section><section
+          class="teriock-section" data-section="critHit"><p>If you want, the target must spend 1
+          @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
+          Revert}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition turn without the target
+          being able to @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
+          data-section="endCondition"><p>The break of dawn.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/treeform-ball.webp
         name: Treeform Ball
         system:
@@ -1213,40 +1209,26 @@ items:
             - transformation
           elements:
             - nature
-          endCondition: <p>The break of dawn.</p>
           expirations:
             - _id: d1f6b6eaa581aa10
               triggers:
                 - dawn
               type: trigger
-          heightenable: true
-          heightened: >-
-            <p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition
-            turn without the target being able to @Identifier[ability:self-revert]{Self Revert}.</p>
           piercing:
             raw: 2
           powerSources:
             - magical
+          provisions:
+            - heightenable
+            - spell
+            - standard
           range:
             raw: "30"
             unit: ft
           reference:
             license: teriock-tabletop
             wiki: Ability:Treeform Ball
-          results:
-            critHit: >-
-              <p>If you want, the target must spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to
-              @Identifier[ability:self-revert]{Self Revert}.</p>
-            hit: >-
-              <p>@Identifier[core:targets]{Target} is @Identifier[keyword:transformed]{minorly transformed} into a
-              @Identifier[creature:tree]{tree} or revert a @Identifier[keyword:transformed]{minor transformation}. The
-              @Identifier[core:size]{size} of the tree is equal to the @Identifier[core:targets]{target's}
-              @Identifier[core:size]{size} prior to being @Identifier[keyword:transformed]{transformed}. If a treeformed
-              creature is reduced to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any
-              remaining @Identifier[core:damage]{damage} carries over to their reverted state.</p>
           slug: treeform-ball
-          spell: true
-          standard: true
           transformationLevel: 1
         type: ability
     folder: fb7e9de05218d569

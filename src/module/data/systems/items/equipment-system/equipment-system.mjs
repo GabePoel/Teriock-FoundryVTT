@@ -97,7 +97,7 @@ export default class EquipmentSystem
   /** @inheritDoc */
   get _displayInputs() {
     const type = this._source.equipmentType;
-    return [{ info: type && `equipment:${type}`, path: "system.equipmentType" }, ...super._displayInputs];
+    return [...super._displayInputs, { info: type && `equipment:${type}`, path: "system.equipmentType" }];
   }
 
   /** @inheritDoc */

@@ -199,15 +199,16 @@ export default class RankSystem
   get _panelBars() {
     return [
       {
+        icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
+        label: _loc("TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label"),
+        wrappers: [getName(`archetype:${this.archetype}`)],
+      },
+      {
         icon: this.classIcon,
         label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.class"),
-        wrappers: [
-          getName(`archetype:${this.archetype}`),
-          getName(`class:${this.class}`),
-          _loc("TERIOCK.SYSTEMS.Rank.PANELS.rank", { value: this.number }),
-        ],
+        wrappers: [getName(`class:${this.class}`), _loc("TERIOCK.SYSTEMS.Rank.PANELS.rank", { value: this.number })],
       },
-      this._statBar,
+      ...this._statBars,
       ...super._panelBars,
     ];
   }

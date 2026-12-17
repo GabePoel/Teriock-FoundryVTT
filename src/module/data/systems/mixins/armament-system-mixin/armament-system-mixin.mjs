@@ -9,6 +9,7 @@ import {
   DefenseModel,
   documentSettingsModels,
 } from "../../../models/_module.mjs";
+import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -106,6 +107,15 @@ export default function ArmamentSystemMixin(Base) {
       return parsed;
     }
 
+    /** @returns {Teriock.Panels.PanelBar[]} */
+    get _classificationBars() {
+      return Panel.toBars(
+        TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
+        "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
+        this._classificationTags,
+      );
+    }
+
     /**
      * Equipment classes tags.
      * @returns {Teriock.Display.DisplayTag[]}
@@ -119,17 +129,15 @@ export default function ArmamentSystemMixin(Base) {
       });
     }
 
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _defenseBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.interaction.block,
-        label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.defense"),
-        wrappers: [
-          this.av.value ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.av", { value: this.av.value }) : "",
-          this.bv.value ? this.summarizedBlock : "",
-          this.spellTurning ? _loc("TERIOCK.TERMS.Properties.spellTurning") : "",
-        ],
-      };
+    /** @returns {Teriock.Panels.PanelBar[]} */
+    get _defenseBars() {
+      const icons = TERIOCK.DISPLAY.icons.manifest;
+      return Panel.toBars(icons.interaction.block, "TERIOCK.SYSTEMS.Armament.PANELS.defense", [
+        this.av.value
+        && { icon: icons.armament.av, label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.av", { value: this.av.value }) },
+        this.bv.value && { icon: icons.armament.bv, label: this.summarizedBlock },
+        this.spellTurning ? _loc("TERIOCK.TERMS.Properties.spellTurning") : "",
+      ]);
     }
 
     /** @inheritDoc */
@@ -172,32 +180,32 @@ export default function ArmamentSystemMixin(Base) {
       ].map(f => ({ group: "combat", ...f }));
     }
 
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _offenseBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.interaction.attack,
-        label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.offense"),
-        wrappers: [
-          this.piercing.label,
-          this.damageTag,
-          FormulaField.exists(this.hitBonus)
-            ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.hitBonus", { value: this.hitBonus })
-            : "",
-          this.attackPenalty
-            ? _loc("TERIOCK.SYSTEMS.Armament.PANELS.attackPenalty", { value: this.attackPenalty })
-            : "",
-          this.warded ? _loc("TERIOCK.TERMS.Properties.warded") : "",
-        ],
-      };
+    /** @returns {Teriock.Panels.PanelBar[]} */
+    get _offenseBars() {
+      const icons = TERIOCK.DISPLAY.icons.manifest;
+      return Panel.toBars(icons.interaction.attack, "TERIOCK.SYSTEMS.Armament.PANELS.offense", [
+        { icon: this.piercing.icon, label: this.piercing.label },
+        { icon: icons.ui.damage, label: this.damageTag },
+        FormulaField.exists(this.hitBonus)
+        && {
+          icon: icons.armament.hitBonus,
+          label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.hitBonus", { value: this.hitBonus }),
+        },
+        this.attackPenalty
+        && {
+          icon: icons.armament.ap,
+          label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.attackPenalty", { value: this.attackPenalty }),
+        },
+        this.warded ? _loc("TERIOCK.TERMS.Properties.warded") : "",
+      ]);
     }
 
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _rangeBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.ability.range,
-        label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.range.label"),
-        wrappers: [this.meleeTag, this.rangedTag],
-      };
+    /** @returns {Teriock.Panels.PanelBar[]} */
+    get _rangeBars() {
+      return Panel.toBars(TERIOCK.DISPLAY.icons.manifest.ability.range, "TERIOCK.SYSTEMS.Armament.FIELDS.range.label", [
+        { icon: TERIOCK.DISPLAY.icons.manifest.armament.reach, label: this.meleeTag },
+        this.rangedTag,
+      ]);
     }
 
     /**
@@ -216,7 +224,9 @@ export default function ArmamentSystemMixin(Base) {
     /** @inheritDoc */
     get embedParts() {
       const parts = super.embedParts;
-      return Object.assign(parts, { text: dotJoin([this.damageTag, ...this._defenseBar.wrappers, parts.text]) });
+      return Object.assign(parts, {
+        text: dotJoin([this.damageTag, ...this._defenseBars.flatMap(b => b.wrappers), parts.text]),
+      });
     }
 
     /** @inheritDoc */
@@ -316,7 +326,7 @@ export default function ArmamentSystemMixin(Base) {
      * @returns {string}
      */
     get summarizedAttack() {
-      return dotJoin(this._offenseBar.wrappers);
+      return dotJoin(this._offenseBars.flatMap(b => b.wrappers));
     }
 
     /**

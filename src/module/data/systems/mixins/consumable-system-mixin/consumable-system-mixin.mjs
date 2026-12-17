@@ -42,19 +42,23 @@ export default function ConsumableSystemMixin(Base) {
       });
     }
 
-    /** @returns {Teriock.Panels.PanelBar} */
-    get _consumableBar() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.quantity,
-        label: _loc("TERIOCK.SYSTEMS.Consumable.FIELDS.quantity.value.label"),
-        wrappers: this.consumption.enabled
-          ? [
-            _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remaining", { value: this.quantity.value }),
-            _loc("TERIOCK.SYSTEMS.Consumable.PANELS.max", { value: asInf(this.quantity.max) }),
-            _loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.consumption.amount }),
-          ]
-          : [],
-      };
+    /** @returns {Teriock.Panels.PanelBar[]} */
+    get _consumableBars() {
+      if (!this.consumption.enabled) { return []; }
+      const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
+      const label = _loc("TERIOCK.SYSTEMS.Consumable.FIELDS.quantity.value.label");
+      return [{
+        icon,
+        label,
+        wrappers: [
+          _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remaining", { value: this.quantity.value }),
+          _loc("TERIOCK.SYSTEMS.Consumable.PANELS.max", { value: asInf(this.quantity.max) }),
+        ],
+      }, {
+        icon,
+        label,
+        wrappers: [_loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.consumption.amount })],
+      }];
     }
 
     /** @inheritDoc */

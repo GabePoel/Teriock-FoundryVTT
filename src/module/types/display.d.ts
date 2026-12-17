@@ -19,7 +19,7 @@ declare global {
 
     export type DisplayField = string | FancyDisplayField;
 
-    export type FancyDisplayTag = { label: string, tooltip?: string };
+    export type FancyDisplayTag = { icon?: string, label: string, tooltip?: string };
 
     export type DisplayTag = string | Partial<FancyDisplayTag>;
 

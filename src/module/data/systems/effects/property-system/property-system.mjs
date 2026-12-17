@@ -77,7 +77,7 @@ export default class PropertySystem
             : "",
         ],
       },
-      this._consumableBar,
+      ...this._consumableBars,
       ...this._metaphysicsBars,
     ];
   }

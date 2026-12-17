@@ -44,6 +44,7 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.qNHyDq8FVNTgE0as"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6009ce878b1e6034
+        description: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/digging.webp
         name: Digging
         system:
@@ -73,8 +74,6 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: <p>You dig at @Identifier[core:movement-speed]{quarter speed}.</p>
           powerSources:
             - martial
           range:
@@ -90,6 +89,13 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.bivABMRrHIPHRTgM"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
+        description: >-
+          <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
+          accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target}
+          takes 1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
+          chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
+          @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
+          depending on what you chose.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hack.webp
         name: Hack
         system:
@@ -102,27 +108,17 @@ items:
           competence:
             raw: 1
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
-          overview:
-            base: >-
-              <p>As you attack, choose either <i>arm</i> or <i>leg</i>. The @Identifier[damage:hack]{damage} gets dealt
-              accordingly.</p>
           powerSources:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Hack
-          results:
-            critHit: >-
-              <p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or
-              legs, depending on what you chose.</p>
-            hit: >-
-              <p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on either an arm or
-              leg, depending on what you chose.</p>
-          skill: true
           slug: hack
-          standard: true
           targets:
             - arm
             - leg
@@ -131,6 +127,16 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.mAi6TgQdw52iCvhv"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.9df212d89cab196d
+        description: >-
+          <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
+          @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
+          @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
+          @Identifier[core:sneak]{sneak}.</p><section class="teriock-section" data-section="requirements"><p>You are in
+          a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some other feature which
+          the @Identifier[core:game-master]{GM} determines is appropriate for being
+          @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
+          @Identifier[condition:hidden]{hidden}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hide.webp
         name: Hide
         system:
@@ -147,28 +153,17 @@ items:
           delivery: self
           featSaveAttribute: snk
           interaction: feat
-          overview:
-            base: >-
-              <p>You become @Identifier[condition:hidden]{hidden}. If the result of your @Identifier[core:sneak]{SNK}
-              @Identifier[interaction:feat]{save} is greater than your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak} (10 + 2 × @Identifier[core:sneak]{SNK}), then you use it as your hidden
-              @Identifier[core:difficulty-class]{DC}. If not, use your @Identifier[core:passive-attributes]{passive}
-              @Identifier[core:sneak]{sneak}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Hide
-          requirements: >-
-            <p>You are in a location with shadows, dim light, @Identifier[core:cover]{three-quarters cover}, or some
-            other feature which the @Identifier[core:game-master]{GM} determines is appropriate for being
-            @Identifier[condition:hidden]{hidden}. You must remain in areas that maintain these conditions to stay
-            @Identifier[condition:hidden]{hidden}.</p>
-          skill: true
           slug: hide
-          standard: true
           targets:
             - self
           upgrades:
@@ -182,6 +177,11 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.T8PG3r2pTYyxzZKV"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c17c6e40cc866b53
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{body hack}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, @Identifier[core:targets]{target} takes
+          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/impale.webp
         name: Impale
         system:
@@ -201,17 +201,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Impale
-          results:
-            critHit: >-
-              <p>If you want, @Identifier[core:targets]{target} takes
-              @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{body hack}.</p>
-          skill: true
           slug: impale
-          standard: true
           targets:
             - vitals
         type: ability
@@ -219,6 +215,7 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.yImSoGCqzBzYxRAx"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4c9ba7e67dd8d160
+        description: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/no-hands.webp
         name: No Hands
         system:
@@ -232,8 +229,6 @@ items:
           interaction: manifest
           kind: flaw
           maneuver: passive
-          overview:
-            base: <p>You cannot use @Pack[teriock.equipment]{armaments} in your @Identifier[equipment:hand]{hands}.</p>
           powerSources:
             - martial
           range:
@@ -339,6 +334,10 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.gzoz0ZuU6CkZDw8s"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.e98ca0f35a33ebe7
+        description: >-
+          <p>You @Identifier[keyword:resistance]{resist} @Identifier[ability:disarm]{Disarm}, have a
+          @Identifier[core:boons-and-banes]{boon} on the roll made for @Identifier[ability:catch-item]{Catch Item}, and
+          gain @Identifier[ability:missile-reflexes]{Missile Reflexes}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/reflexes.webp
         name: Reflexes
         system:
@@ -357,21 +356,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You @Identifier[keyword:resistance]{resist} @Identifier[ability:disarm]{Disarm}, have a
-              @Identifier[core:boons-and-banes]{boon} on the roll made for @Identifier[ability:catch-item]{Catch Item},
-              and gain @Identifier[ability:missile-reflexes]{Missile Reflexes}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Reflexes
-          skill: true
           slug: reflexes
-          standard: true
           targets:
             - self
           upgrades:
@@ -382,6 +377,9 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.GWGMfcoYLi3WwUbi"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1b64c8a7cc5847a8
+        description: >-
+          <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at @Identifier[core:movement-speed]{half
+          speed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/swimming.webp
         name: Swimming
         system:
@@ -417,20 +415,17 @@ items:
             base: passive
           interaction: manifest
           maneuver: passive
-          overview:
-            base: >-
-              <p>You swim at @Identifier[core:movement-speed]{full speed} and dive at
-              @Identifier[core:movement-speed]{half speed}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           range:
             unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Swimming
-          skill: true
           slug: swimming
-          standard: true
           targets:
             - self
         type: ability
@@ -470,6 +465,11 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.px9mEJrdmwKN1tYM"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.26880b8e1f2a3443
+        description: >-
+          <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
+          @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
+          damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -493,15 +493,13 @@ items:
             - martial
           preservedPaths:
             - system.limitation
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Vitals Hack
-          results:
-            critHit: <p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p>
-            hit: <p>@Identifier[core:targets]{Target} takes a @Identifier[damage:hack]{vitals hack} of your choice.</p>
-          skill: true
           slug: vitals-hack
-          standard: true
           targets:
             - vitals
         type: ability
@@ -509,6 +507,19 @@ items:
         _key: "!actors.items.effects!61d7a0c7f9747369.61d7a0c7f9747369.7C6LJtSuWaTYT8Ws"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8NdHAvgIG1I61Chs
+        description: >-
+          <section class="teriock-section" data-section="trigger"><p>You would be hit by a
+          @Identifier[keyword:ranged]{ranged weapon} or @Identifier[delivery:missile]{missile delivery}
+          @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+          data-section="requirements"><p>The triggering @Identifier[interaction:attack]{attack} is not
+          @Identifier[keyword:warded]{warded} and could not cut otherwise through a
+          @Identifier[keyword:resistance]{resistance}.</p></section><section class="teriock-section"
+          data-section="fail"><p>The @Identifier[core:interactions]{attack's} effect applies.</p></section><section
+          class="teriock-section" data-section="save"><p>The @Identifier[interaction:attack]{attack's} effect
+          @Identifier[core:fizzles]{fizzles}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>If the @Identifier[interaction:attack]{attack} was
+          @Identifier[core:deliveries]{delivered} by a @Identifier[keyword:ranged]{ranged weapon} that you could carry,
+          you may choose to catch the @Identifier[property:weapon]{weapon}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/missile-reflexes.webp
         name: Missile Reflexes
         system:
@@ -522,31 +533,18 @@ items:
             base: r1
           interaction: block
           maneuver: reactive
-          overview:
-            proficient: >-
-              <p>If the @Identifier[interaction:attack]{attack} was @Identifier[core:deliveries]{delivered} by a
-              @Identifier[keyword:ranged]{ranged weapon} that you could carry, you may choose to catch the
-              @Identifier[property:weapon]{weapon}.</p>
           powerSources:
             - martial
+          provisions:
+            - skill
+            - standard
           reference:
             license: teriock-tabletop
             wiki: Ability:Missile Reflexes
-          requirements: >-
-            <p>The triggering @Identifier[interaction:attack]{attack} is not @Identifier[keyword:warded]{warded} and
-            could not cut otherwise through a @Identifier[keyword:resistance]{resistance}.</p>
-          results:
-            fail: <p>The @Identifier[core:interactions]{attack's} effect applies.</p>
-            save: <p>The @Identifier[interaction:attack]{attack's} effect @Identifier[core:fizzles]{fizzles}.</p>
-          skill: true
           slug: missile-reflexes
-          standard: true
           targets:
             - armament
             - attack
-          trigger: >-
-            <p>You would be hit by a @Identifier[keyword:ranged]{ranged weapon} or @Identifier[delivery:missile]{missile
-            delivery} @Identifier[interaction:attack]{attack}.</p>
         type: ability
     folder: 30f4d11e5e53d332
     img: systems/teriock/src/assets/thumbnails/creature/otter.webp

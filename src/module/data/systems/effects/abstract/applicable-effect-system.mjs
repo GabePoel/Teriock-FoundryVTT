@@ -1,6 +1,7 @@
 import { TeriockActiveEffect } from "../../../../documents/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
+import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { StatusAutomation } from "../../../pseudo-documents/automations/_module.mjs";
 import {
   AffinableSystemMixin,
@@ -82,19 +83,19 @@ export default class ApplicableEffectSystem
 
   /** @inheritDoc */
   get _panelBars() {
-    return [this._durationBar, ...this._metaphysicsBars, this._statusBar];
+    return [this._durationBar, ...this._metaphysicsBars, ...this._statusBars];
   }
 
   /**
-   * A message bar with status information.
-   * @returns {Teriock.Panels.PanelBar}
+   * Message bars with status information.
+   * @returns {Teriock.Panels.PanelBar[]}
    */
-  get _statusBar() {
-    return {
-      icon: teriock.data.systems.effects.ConditionSystem.metadata.icon,
-      label: _loc("TERIOCK.SYSTEMS.Applicable.PANELS.conditions"),
-      wrappers: Array.from(this.parent.statuses, status => CONFIG.statusEffects[status]?.name ?? status),
-    };
+  get _statusBars() {
+    return Panel.toBars(
+      teriock.data.systems.effects.ConditionSystem.metadata.icon,
+      "TERIOCK.SYSTEMS.Applicable.PANELS.conditions",
+      Array.from(this.parent.statuses, status => CONFIG.statusEffects[status]?.name ?? status),
+    );
   }
 
   /** @inheritDoc */

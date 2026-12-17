@@ -1,5 +1,13 @@
 _id: 32547d4ddc4783c7
 _key: "!effects!32547d4ddc4783c7"
+description: >-
+  <section class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} is
+  @Identifier[condition:lighted]{lighted} and @Identifier[condition:frozen]{frozen}.</p></section><section
+  class="teriock-section" data-section="heightened"><p>For each additional
+  @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic fire]]]{1d4 fire magic}
+  @Identifier[core:damage]{damage} as well.</p></section><section class="teriock-section"
+  data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{target's} actions, they roll
+  [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect ends.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/null-aura.webp
 name: Null Aura
 system:
@@ -23,10 +31,8 @@ system:
       type: target
   costs:
     components:
-      somatic:
-        type: tag
-      verbal:
-        type: tag
+      - somatic
+      - verbal
     primary:
       mp:
         formula: "1"
@@ -56,6 +62,11 @@ system:
   invoked: true
   powerSources:
     - magical
+  provisions:
+    - heightenable
+    - invoked
+    - spell
+    - standard
   range:
     raw: "10"
     unit: ft
