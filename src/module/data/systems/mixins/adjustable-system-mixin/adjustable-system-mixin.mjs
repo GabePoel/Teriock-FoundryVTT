@@ -26,8 +26,8 @@ export default function AdjustableSystemMixin(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         badge: new fields.StringField(),
-        improvement: new fields.HTMLField(),
-        limitation: new fields.HTMLField(),
+        improvement: new fields.HTMLField({ info: "keyword:improved" }),
+        limitation: new fields.HTMLField({ info: "keyword:limited" }),
       });
     }
 

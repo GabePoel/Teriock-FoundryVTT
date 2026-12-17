@@ -466,6 +466,6 @@ export default {
     unset: "ms-backspace",
     variable: "ms-question-mark",
     wiki: "ms-globe-book",
-    world: "ms-globe",
+    world: "fa-earth-asia",
   },
 };

@@ -17,6 +17,7 @@
               {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.add "solid"}}
             </span>
             <span class="teriock-text-field-label">{{ label }}</span>
+            {{#if dataset.info}}{{infoIcon dataset.info}}{{/if}}
           </header>
         {{else}}
           <header class="teriock-text-field-header" data-action="toggleCollapse">
@@ -24,6 +25,7 @@
               {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.menuOpen "solid"}}
             </span>
             <span class="teriock-text-field-label">{{ label }}</span>
+            {{#if dataset.info}}{{infoIcon dataset.info}}{{/if}}
             {{#if @root/editable}}
               {{!-- prettier-ignore --}}
               <button class="teriock-text-field-edit" data-action="editField" data-tooltip="CONTROLS.CommonEdit" type="button">

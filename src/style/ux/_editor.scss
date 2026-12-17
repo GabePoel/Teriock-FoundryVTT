@@ -84,7 +84,8 @@ img.interaction-routine {
   }
 
   &:only-child:not(.empty) {
-    .teriock-text-field-label {
+    .teriock-text-field-label,
+    .teriock-text-field-header > .teriock-info-icon {
       visibility: hidden;
     }
 
@@ -124,8 +125,12 @@ img.interaction-routine {
     background-color: var(--color-panel-header-active);
   }
 
-  &:has(.teriock-text-field-edit:hover) {
+  &:has(.teriock-text-field-edit:hover, > .teriock-info-icon:hover) {
     background-color: unset;
+  }
+
+  > .teriock-info-icon {
+    position: static;
   }
 
   &:hover .teriock-text-field-edit:not(:hover)::before {

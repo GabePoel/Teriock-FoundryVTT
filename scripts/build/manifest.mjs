@@ -27,18 +27,17 @@ const MEDIA = ["IMAGE", "VIDEO"];
 
 const ADJUSTABLE = { htmlFields: ["improvement", "limitation"] };
 const AFFINABLE = { filePathFields: { "affinities.*.img": IMG } };
-const APPEARANCE = { htmlFields: ["appearance"] };
 const ASSOCIATIONS = { filePathFields: { "associations.*.cards.*.img": MEDIA } };
-const BLOCKS = { htmlFields: ["blocks.*.text"] };
+const GM_NOTES = { htmlFields: ["gmNotes"] };
 const THUMBNAIL = { filePathFields: { img: IMG } };
-const INSTRUCTIONS = { htmlFields: ["gmNotes", "instructions"] };
 const MORPH = { filePathFields: { "morph.img": MEDIA, "morph.ringImg": IMG } };
-const NOTES = { htmlFields: ["notes"] };
 
 // Merged Pieces
 // -------------
 
-const BASE_ITEM = mergeObjects(INSTRUCTIONS, { htmlFields: ["description", "flaws"] });
+const APPLICABLE = mergeObjects(AFFINABLE, GM_NOTES);
+const BASE_ACTOR = mergeObjects(GM_NOTES, { htmlFields: ["description"] });
+const BASE_ITEM = mergeObjects(GM_NOTES, { htmlFields: ["description"] });
 const BASE_MESSAGE = {
   filePathFields: {
     img: MEDIA,
@@ -48,7 +47,7 @@ const BASE_MESSAGE = {
   },
   htmlFields: ["panels.*.blocks.*.text"],
 };
-const BASE_PAGE = mergeObjects(INSTRUCTIONS, THUMBNAIL);
+const BASE_PAGE = mergeObjects(GM_NOTES, THUMBNAIL);
 const MAKES_EFFECT = mergeObjects(AFFINABLE, {
   filePathFields: { "automations.*.img": MEDIA, "automations.*.ringImg": IMG },
   htmlFields: ["automations.*.description"],
@@ -57,34 +56,22 @@ const MAKES_EFFECT = mergeObjects(AFFINABLE, {
 // Define Document Types
 // ---------------------
 
-// TODO: At some point it might be good to change things so we don't have so many HTML fields. It's just so much.
 const DOCUMENT_TYPES = {
   ActiveEffect: {
-    ability: mergeObjects(ADJUSTABLE, INSTRUCTIONS, MAKES_EFFECT, {
-      htmlFields: [
-        "automations.*.description",
-        "elderSorceryIncant",
-        "endCondition",
-        "heightened",
-        "overview.*",
-        "requirements",
-        "results.*",
-        "trigger",
-      ],
-    }),
-    attunement: INSTRUCTIONS,
-    condition: mergeObjects(AFFINABLE, MORPH),
-    consequence: mergeObjects(AFFINABLE, ASSOCIATIONS, BLOCKS, MORPH),
+    ability: mergeObjects(ADJUSTABLE, GM_NOTES, MAKES_EFFECT),
+    attunement: GM_NOTES,
+    condition: mergeObjects(APPLICABLE, MORPH),
+    consequence: mergeObjects(APPLICABLE, ASSOCIATIONS, MORPH),
     cover: {},
-    fluency: INSTRUCTIONS,
-    hack: AFFINABLE,
-    holiday: mergeObjects(AFFINABLE, MORPH),
-    imbuement: mergeObjects(AFFINABLE, BLOCKS),
-    insanity: AFFINABLE,
-    property: mergeObjects(ADJUSTABLE, INSTRUCTIONS),
-    resource: INSTRUCTIONS,
+    fluency: GM_NOTES,
+    hack: APPLICABLE,
+    holiday: mergeObjects(APPLICABLE, MORPH),
+    imbuement: APPLICABLE,
+    insanity: APPLICABLE,
+    property: mergeObjects(ADJUSTABLE, GM_NOTES),
+    resource: GM_NOTES,
   },
-  Actor: { creature: NOTES, environment: NOTES, inventory: NOTES, npc: NOTES, pc: NOTES },
+  Actor: { creature: BASE_ACTOR, environment: BASE_ACTOR, inventory: BASE_ACTOR, npc: BASE_ACTOR, pc: BASE_ACTOR },
   Card: { stone: {} },
   ChatMessage: { interactive: BASE_MESSAGE, shared: BASE_MESSAGE, triggered: BASE_MESSAGE },
   CombatantGroup: { commanded: {}, mob: {} },
@@ -92,19 +79,17 @@ const DOCUMENT_TYPES = {
     archetype: BASE_ITEM,
     backstory: BASE_ITEM,
     blessing: BASE_ITEM,
-    body: mergeObjects(APPEARANCE, BASE_ITEM),
+    body: BASE_ITEM,
     curse: BASE_ITEM,
-    equipment: mergeObjects(APPEARANCE, BASE_ITEM),
+    equipment: mergeObjects(BASE_ITEM, { htmlFields: ["identification.description"] }),
     familiar: BASE_ITEM,
-    mount: mergeObjects(APPEARANCE, BASE_ITEM),
+    mount: BASE_ITEM,
     pact: BASE_ITEM,
     power: BASE_ITEM,
     rank: BASE_ITEM,
     scar: BASE_ITEM,
     sorcery: BASE_ITEM,
-    species: mergeObjects(APPEARANCE, BASE_ITEM, MORPH, {
-      htmlFields: ["attributeIncrease", "hpIncrease", "innateRanks", "mpIncrease"],
-    }),
+    species: mergeObjects(BASE_ITEM, MORPH),
   },
   JournalEntryPage: { class: BASE_PAGE, harm: mergeObjects(BASE_PAGE, MAKES_EFFECT), rule: THUMBNAIL, table: {} },
   RegionBehavior: { difficultTerrain: {}, setTerrain: {}, suppress: {} },
@@ -202,6 +187,12 @@ const PACKS = {
       banner: display.thumbnails.manifest.power.learnedElderSorceries,
       flags: { teriock: { icon: display.icons.manifest.ability.scroll } },
       folder: FOLDERS.referenceMaterial,
+    },
+    templateJournals: {
+      banner: display.thumbnails.manifest.core.alternateRules,
+      flags: { teriock: { developer: true, icon: display.icons.manifest.document.alternate } },
+      folder: FOLDERS.systemContent,
+      ownership: GM,
     },
   },
   Macro: {
