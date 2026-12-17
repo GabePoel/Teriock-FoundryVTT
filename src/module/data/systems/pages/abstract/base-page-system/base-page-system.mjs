@@ -145,6 +145,6 @@ export default class BasePageSystem
 
   /** @inheritDoc */
   getRollData() {
-    return {};
+    return { "this.doc.name": this.parent.name };
   }
 }

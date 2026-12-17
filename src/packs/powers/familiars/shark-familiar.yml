@@ -42,8 +42,9 @@ effects:
           <p>If @Identifier[core:targets]{target} is @Identifier[condition:dead]{dead}, they are brought back to life
           with 1 @Identifier[core:hit-points-and-mana-points]{HP}. If @Identifier[core:targets]{target} is
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
-          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup name]] does not count as a
-          @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal} with it.</p>
+          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not
+          count as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal}
+          with it.</p>
         fluent: >-
           <p>If @Identifier[core:targets]{target} is
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
@@ -94,13 +95,13 @@ effects:
         primary:
           hp:
             description: >-
-              <p>[[lookup name]] costs 0 @Identifier[core:hit-points-and-mana-points]{HP} if the body is in your
-              possession. Otherwise, it costs 3 @Identifier[core:hit-points-and-mana-points]{HP} per
+              <p>[[lookup @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{HP} if the body is in
+              your possession. Otherwise, it costs 3 @Identifier[core:hit-points-and-mana-points]{HP} per
               @Identifier[core:size]{size} of the body.</p>
           mp:
             description: >-
-              <p>[[lookup name]] costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the body is in your
-              possession. Otherwise, it costs 2 @Identifier[core:hit-points-and-mana-points]{MP} per
+              <p>[[lookup @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{MP} if the body is in
+              your possession. Otherwise, it costs 2 @Identifier[core:hit-points-and-mana-points]{MP} per
               @Identifier[core:size]{size} of the body.</p>
       delivery: sight
       effectTypes:
@@ -149,7 +150,7 @@ system:
     - contract
   elements:
     - nature
-  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup name]] to gain and delete the other one.</p>
+  instructions: <p>Select one @Pack[teriock.abilities]{ability} from [[lookup @this.doc.name]] to gain and delete the other one.</p>
   maxAv: 0
   powerSources:
     - magical

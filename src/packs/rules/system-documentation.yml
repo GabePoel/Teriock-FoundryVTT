@@ -41,24 +41,28 @@ pages:
         ]]</p></td></tr><tr><td data-colwidth="127"><p>Example Input</p></td><td><p>[[code
         [​[/heal]​]]]</p></td></tr><tr><td data-colwidth="127"><p>Example
         Result</p></td><td><p>[[/heal]]</p></td></tr></tbody></table><p></p><h2>Display Enrichers</h2><p>These enrichers
-        exist just for formatting text.</p><h3>Lookup Enricher</h3><p>Used to display information about the current
-        document as formatted text.</p><table><tbody><tr><td data-colwidth="127"><p>Format</p></td><td><p>[[code
-        [​[lookup &lt;path&gt; &lt;options&gt;]​] ]]</p></td></tr><tr><td data-colwidth="127"><p>Example
-        Input</p></td><td><p>[[code [​[lookup name style=uc]​] ]]</p></td></tr><tr><td data-colwidth="127"><p>Example
-        Result</p></td><td><p>[[lookup name style=uc]]</p></td></tr></tbody></table><h3>Code Enricher</h3><p>Used to
-        display inline code in monospace with the option to click on it to copy the displayed text. This is the enricher
-        that's been used throughout this documentation.</p><table><tbody><tr><td
-        data-colwidth="127"><p>Format</p></td><td><p>[[code [​[code &lt;text&gt;]​] ]]</p></td></tr><tr><td
-        data-colwidth="127"><p>Example Input</p></td><td><p>[[code [​[code /dmg 1d10[fire magic]​]​]
-        ]]</p></td></tr><tr><td data-colwidth="127"><p>Example Result</p></td><td><p>[[code /dmg 1d10[fire
-        magic]]]</p></td></tr></tbody></table><p></p><h2>Embed Enrichers</h2><p>Foundry normally allows [[code
-        @Embed​[uuid options]]] to be used to display a document within a block of text. We expand this functionality so
-        identifiers can be used in place of UUIDs and add a few ways to display a document.</p><ul><li><p>[[code panel]]
-        shows the document in a panel like it would appear in tooltips or chat messages. This is the default for most
-        documents.</p></li><li><p>[[code description]] shows only the document's description without its instructions. This is the default for
-        rules pages.</p></li><li><p>[[code path=&lt;path&gt;]] shows a specific text field of the document such as
-        [[code path=system.gmNotes]].</p></li><li><p>[[code section=&lt;key&gt;]] shows one section of the document's description such as [[code section=heightened]]. [[code section=description]] shows the description without its sections.</p></li><li><p>[[code note=&lt;type&gt;]] shows the first note of that type in the document's description such as [[code note=instructions]].</p></li><li><p>[[code block]] shows the document as a small card like it would
-        appear on a sheet.</p></li></ul><p>For instance [[code @Embed​[body:claw inline]]] produces the
+        exist just for formatting text.</p><h3>Lookup Enricher</h3><p>Used to display a value from the current
+        document's roll data as formatted text.</p><table><tbody><tr><td
+        data-colwidth="127"><p>Format</p></td><td><p>[[code [​[lookup @&lt;key&gt; &lt;options&gt;]​]
+        ]]</p></td></tr><tr><td data-colwidth="127"><p>Example Input</p></td><td><p>[[code [​[lookup @this.doc.name
+        style=upper]​] ]]</p></td></tr><tr><td data-colwidth="127"><p>Example Result</p></td><td><p>[[lookup
+        @this.doc.name style=upper]]</p></td></tr></tbody></table><h3>Code Enricher</h3><p>Used to display inline code
+        in monospace with the option to click on it to copy the displayed text. This is the enricher that's been used
+        throughout this documentation.</p><table><tbody><tr><td data-colwidth="127"><p>Format</p></td><td><p>[[code
+        [​[code &lt;text&gt;]​] ]]</p></td></tr><tr><td data-colwidth="127"><p>Example Input</p></td><td><p>[[code
+        [​[code /dmg 1d10[fire magic]​]​] ]]</p></td></tr><tr><td data-colwidth="127"><p>Example
+        Result</p></td><td><p>[[code /dmg 1d10[fire magic]]]</p></td></tr></tbody></table><p></p><h2>Embed
+        Enrichers</h2><p>Foundry normally allows [[code @Embed​[uuid options]]] to be used to display a document within
+        a block of text. We expand this functionality so identifiers can be used in place of UUIDs and add a few ways to
+        display a document.</p><ul><li><p>[[code panel]] shows the document in a panel like it would appear in tooltips
+        or chat messages. This is the default for most documents.</p></li><li><p>[[code description]] shows only the
+        document's description without its instructions. This is the default for rules pages.</p></li><li><p>[[code
+        path=&lt;path&gt;]] shows a specific text field of the document such as [[code
+        path=system.gmNotes]].</p></li><li><p>[[code section=&lt;key&gt;]] shows one section of the document's
+        description such as [[code section=heightened]]. [[code section=description]] shows the description without its
+        sections.</p></li><li><p>[[code note=&lt;type&gt;]] shows the first note of that type in the document's
+        description such as [[code note=instructions]].</p></li><li><p>[[code block]] shows the document as a small card
+        like it would appear on a sheet.</p></li></ul><p>For instance [[code @Embed​[body:claw inline]]] produces the
         following.</p><p>@Embed[body:claw inline]</p><p>The text [[code @Embed​[body:claw block inline]]] produces the
         following.</p><p>@Embed[body:claw block inline]</p><p>Panels can hide parts of themselves with [[code
         associations=false]], [[code bars=false]], and [[code blocks=false]]. They can also start collapsed with [[code
@@ -273,7 +277,8 @@ pages:
         Delivery</p></td></tr><tr><td><p>[[code @delivery.strike]]</p></td><td><p>Strike
         Delivery</p></td></tr><tr><td><p>[[code @delivery.touch]]</p></td><td><p>Touch
         Delivery</p></td></tr><tr><td><p>[[code @delivery.weapon]]</p></td><td><p>Weapon
-        Delivery</p></td></tr><tr><td><p>[[code @es]]</p></td><td><p>Elder Sorcery</p></td></tr><tr><td><p>[[code
+        Delivery</p></td></tr><tr><td><p>[[code @elderSorcery]]</p></td><td><p>Elder
+        Sorcery</p></td></tr><tr><td><p>[[code @es]]</p></td><td><p>Elder Sorcery</p></td></tr><tr><td><p>[[code
         @expansion.cascade]]</p></td><td><p>Cascade Expansion</p></td></tr><tr><td><p>[[code
         @expansion.detonate]]</p></td><td><p>Detonate Expansion</p></td></tr><tr><td><p>[[code
         @expansion.feat.int]]</p></td><td><p>INT Expansion Attribute</p></td></tr><tr><td><p>[[code
@@ -291,7 +296,8 @@ pages:
         Save</p></td></tr><tr><td><p>[[code @feat.unp]]</p></td><td><p>UNP Feat Save</p></td></tr><tr><td><p>[[code
         @grant.only]]</p></td><td><p>Granter Only</p></td></tr><tr><td><p>[[code @grant.use]]</p></td><td><p>Granter
         Use</p></td></tr><tr><td><p>[[code @guildmaster]]</p></td><td><p>Guildmaster</p></td></tr><tr><td><p>[[code
-        @hit]]</p></td><td><p>Hit Bonus</p></td></tr><tr><td><p>[[code @interaction.attack]]</p></td><td><p>Attack
+        @heightenable]]</p></td><td><p>Heightenable</p></td></tr><tr><td><p>[[code @hit]]</p></td><td><p>Hit
+        Bonus</p></td></tr><tr><td><p>[[code @interaction.attack]]</p></td><td><p>Attack
         Interaction</p></td></tr><tr><td><p>[[code @interaction.block]]</p></td><td><p>Block
         Interaction</p></td></tr><tr><td><p>[[code @interaction.feat]]</p></td><td><p>Feat
         Interaction</p></td></tr><tr><td><p>[[code @interaction.manifest]]</p></td><td><p>Manifest
@@ -942,6 +948,7 @@ pages:
         @species.snake]]</p></td><td><p>Snake Species</p></td></tr><tr><td><p>[[code
         @species.snow-camel]]</p></td><td><p>Snow Camel Species</p></td></tr><tr><td><p>[[code
         @species.songbird]]</p></td><td><p>Songbird Species</p></td></tr><tr><td><p>[[code
+        @species.species]]</p></td><td><p>Species Species</p></td></tr><tr><td><p>[[code
         @species.specter]]</p></td><td><p>Specter Species</p></td></tr><tr><td><p>[[code
         @species.spider]]</p></td><td><p>Spider Species</p></td></tr><tr><td><p>[[code
         @species.spine-locust]]</p></td><td><p>Spine Locust Species</p></td></tr><tr><td><p>[[code
@@ -1180,7 +1187,6 @@ pages:
         @classification.body-parts]]</p></td><td><p>Body Part Classification</p></td></tr><tr><td><p>[[code
         @classification.boulders]]</p></td><td><p>Boulder Classification</p></td></tr><tr><td><p>[[code
         @classification.bows]]</p></td><td><p>Bow Classification</p></td></tr><tr><td><p>[[code
-        @classification.classification]]</p></td><td><p>Classification Classification</p></td></tr><tr><td><p>[[code
         @classification.claws]]</p></td><td><p>Claw Classification</p></td></tr><tr><td><p>[[code
         @classification.clothing]]</p></td><td><p>Clothing Classification</p></td></tr><tr><td><p>[[code
         @classification.containers]]</p></td><td><p>Container Classification</p></td></tr><tr><td><p>[[code
@@ -1241,6 +1247,7 @@ pages:
         @dmg]]</p></td><td><p>Damage</p></td></tr><tr><td><p>[[code @dmg.2h]]</p></td><td><p>Two-Handed
         Damage</p></td></tr><tr><td><p>[[code @dmg.type.agantine]]</p></td><td><p>Agantine Damage
         Type</p></td></tr><tr><td><p>[[code @dmg.type.astamori]]</p></td><td><p>Astamori Damage
+        Type</p></td></tr><tr><td><p>[[code @dmg.type.damage-type]]</p></td><td><p>Damage Type Damage
         Type</p></td></tr><tr><td><p>[[code @dmg.type.deadly]]</p></td><td><p>Deadly Damage
         Type</p></td></tr><tr><td><p>[[code @dmg.type.dirtydark]]</p></td><td><p>Dirtydark Damage
         Type</p></td></tr><tr><td><p>[[code @dmg.type.financial]]</p></td><td><p>Financial Damage
@@ -1525,13 +1532,11 @@ pages:
         Type</p></td></tr><tr><td><p>[[code @equipped]]</p></td><td><p>Equipped</p></td></tr><tr><td><p>[[code
         @glued]]</p></td><td><p>Glued</p></td></tr><tr><td><p>[[code
         @identified]]</p></td><td><p>Identified</p></td></tr><tr><td><p>[[code
-        @kind.enchanted]]</p></td><td><p>Enchanted Power Level</p></td></tr><tr><td><p>[[code
-        @kind.flaw]]</p></td><td><p>Flaw Power Level</p></td></tr><tr><td><p>[[code
-        @kind.intrinsic]]</p></td><td><p>Intrinsic Power Level</p></td></tr><tr><td><p>[[code
-        @kind.magic]]</p></td><td><p>Magic Power Level</p></td></tr><tr><td><p>[[code
-        @kind.mundane]]</p></td><td><p>Mundane Power Level</p></td></tr><tr><td><p>[[code
-        @kind.other]]</p></td><td><p>Other Power Level</p></td></tr><tr><td><p>[[code
-        @kind.unknown]]</p></td><td><p>Unknown Power Level</p></td></tr><tr><td><p>[[code
+        @kind.enchanted]]</p></td><td><p>Enchanted Kind</p></td></tr><tr><td><p>[[code @kind.flaw]]</p></td><td><p>Flaw
+        Kind</p></td></tr><tr><td><p>[[code @kind.intrinsic]]</p></td><td><p>Intrinsic
+        Kind</p></td></tr><tr><td><p>[[code @kind.magic]]</p></td><td><p>Magic Kind</p></td></tr><tr><td><p>[[code
+        @kind.mundane]]</p></td><td><p>Mundane Kind</p></td></tr><tr><td><p>[[code @kind.other]]</p></td><td><p>Other
+        Kind</p></td></tr><tr><td><p>[[code @kind.unknown]]</p></td><td><p>Unknown Kind</p></td></tr><tr><td><p>[[code
         @price]]</p></td><td><p>Price</p></td></tr><tr><td><p>[[code @property.agantine]]</p></td><td><p>Agantine
         Property</p></td></tr><tr><td><p>[[code @property.ammunition]]</p></td><td><p>Ammunition
         Property</p></td></tr><tr><td><p>[[code @property.armor-piercing]]</p></td><td><p>Armor Piercing
@@ -1671,15 +1676,13 @@ pages:
         @weight]]</p></td><td><p>Weight</p></td></tr></tbody></table><h2>Attunement</h2><p>Roll data for
         attunements.</p><p>Includes everything from
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#executable]{Executable}.</p><table><tbody><tr><td><p><strong>Key</strong></p></td><td><p><strong>Description</strong></p></td></tr><tr><td><p>[[code
-        @kind.blessing]]</p></td><td><p>Blessing Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.effect]]</p></td><td><p>Effect Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.equipment]]</p></td><td><p>Equipment Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.familiar]]</p></td><td><p>Familiar Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.flaw]]</p></td><td><p>Flaw Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.mount]]</p></td><td><p>Mount Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.other]]</p></td><td><p>Other Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.pact]]</p></td><td><p>Pact Attunement Origin</p></td></tr><tr><td><p>[[code
-        @kind.unknown]]</p></td><td><p>Unknown Attunement Origin</p></td></tr><tr><td><p>[[code
+        @kind.blessing]]</p></td><td><p>Blessing Kind</p></td></tr><tr><td><p>[[code
+        @kind.effect]]</p></td><td><p>Effect Kind</p></td></tr><tr><td><p>[[code
+        @kind.equipment]]</p></td><td><p>Equipment Kind</p></td></tr><tr><td><p>[[code
+        @kind.familiar]]</p></td><td><p>Familiar Kind</p></td></tr><tr><td><p>[[code @kind.flaw]]</p></td><td><p>Flaw
+        Kind</p></td></tr><tr><td><p>[[code @kind.mount]]</p></td><td><p>Mount Kind</p></td></tr><tr><td><p>[[code
+        @kind.other]]</p></td><td><p>Other Kind</p></td></tr><tr><td><p>[[code @kind.pact]]</p></td><td><p>Pact
+        Kind</p></td></tr><tr><td><p>[[code @kind.unknown]]</p></td><td><p>Unknown Kind</p></td></tr><tr><td><p>[[code
         @target]]</p></td><td><p>Attunement Target</p></td></tr><tr><td><p>[[code
         @tier]]</p></td><td><p>Tier</p></td></tr><tr><td><p>[[code
         @type.attunement]]</p></td><td><p>Attunement</p></td></tr></tbody></table><h2>Backstory</h2><p>Roll data for
@@ -1761,7 +1764,34 @@ pages:
         and effects. Execution roll data is only available while the formula is evaluated as part of an
         execution.</p><p>Includes everything from
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#execution]{Execution}.</p><table><tbody><tr><td><p><strong>Key</strong></p></td><td><p><strong>Description</strong></p></td></tr><tr><td><p>[[code
-        @this.effect.*]]</p></td><td><p>Everything from
+        @this.doc.*]]</p></td><td><p>Everything from
+        @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#child]{Child}.</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.sauragaria]]</p></td><td><p>Sauragaria Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.sauragaria-centibeast-clan]]</p></td><td><p>Sauragaria Centibeast Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.sauragaria-dragon-clan]]</p></td><td><p>Sauragaria
+        Dragon Clan Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.sauragaria-lizard-clan]]</p></td><td><p>Sauragaria Lizard Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.sauragaria-sand-clan]]</p></td><td><p>Sauragaria Sand
+        Clan Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.sauragaria-scorpion-clan]]</p></td><td><p>Sauragaria Scorpion Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.sauragaria-snake-clan]]</p></td><td><p>Sauragaria
+        Snake Clan Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.sauragaria-spider-clan]]</p></td><td><p>Sauragaria Spider Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.sauragaria-worm-clan]]</p></td><td><p>Sauragaria Worm
+        Clan Faction (This Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.tei-koban]]</p></td><td><p>Tei
+        Koban Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.tei-koban-air-clan]]</p></td><td><p>Tei Koban Air Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.tei-koban-earth-clan]]</p></td><td><p>Tei Koban Earth
+        Clan Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.tei-koban-fire-clan]]</p></td><td><p>Tei Koban Fire Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.tei-koban-heaven-clan]]</p></td><td><p>Tei Koban
+        Heaven Clan Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.tei-koban-lake-clan]]</p></td><td><p>Tei Koban Lake Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.tei-koban-mountain-clan]]</p></td><td><p>Tei Koban
+        Mountain Clan Faction (This Document)</p></td></tr><tr><td><p>[[code
+        @this.doc.faction.tei-koban-thunder-clan]]</p></td><td><p>Tei Koban Thunder Clan Faction (This
+        Document)</p></td></tr><tr><td><p>[[code @this.doc.faction.tei-koban-water-clan]]</p></td><td><p>Tei Koban Water
+        Clan Faction (This Document)</p></td></tr><tr><td><p>[[code @this.effect.*]]</p></td><td><p>Everything from
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#ability]{Ability},
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#attunement]{Attunement},
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#common]{Common},
@@ -1915,10 +1945,10 @@ pages:
         hacks.</p><p>Includes everything from
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#executable]{Executable},
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#metaphysics]{Metaphysics}.</p><table><tbody><tr><td><p><strong>Key</strong></p></td><td><p><strong>Description</strong></p></td></tr><tr><td><p>[[code
-        @kind.flaw]]</p></td><td><p>Flaw Kind</p></td></tr><tr><td><p>[[code @kind.normal]]</p></td><td><p>Normal
-        Kind</p></td></tr><tr><td><p>[[code @kind.other]]</p></td><td><p>Other Kind</p></td></tr><tr><td><p>[[code
-        @kind.special]]</p></td><td><p>Special Kind</p></td></tr><tr><td><p>[[code
-        @kind.unknown]]</p></td><td><p>Unknown Kind</p></td></tr><tr><td><p>[[code
+        @hack.part]]</p></td><td><p>Part</p></td></tr><tr><td><p>[[code @kind.flaw]]</p></td><td><p>Flaw
+        Kind</p></td></tr><tr><td><p>[[code @kind.normal]]</p></td><td><p>Normal Kind</p></td></tr><tr><td><p>[[code
+        @kind.other]]</p></td><td><p>Other Kind</p></td></tr><tr><td><p>[[code @kind.special]]</p></td><td><p>Special
+        Kind</p></td></tr><tr><td><p>[[code @kind.unknown]]</p></td><td><p>Unknown Kind</p></td></tr><tr><td><p>[[code
         @type.hack]]</p></td><td><p>Hack</p></td></tr></tbody></table><h2>Holiday</h2><p>Roll data for
         holidays.</p><p>Includes everything from
         @UUID[Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr#executable]{Executable},
@@ -1995,6 +2025,7 @@ pages:
         @apply.condition.wisping]]</p></td><td><p>Applies Wisping</p></td></tr><tr><td><p>[[code
         @damage.agantine]]</p></td><td><p>Agantine Damage</p></td></tr><tr><td><p>[[code
         @damage.astamori]]</p></td><td><p>Astamori Damage</p></td></tr><tr><td><p>[[code
+        @damage.damage-type]]</p></td><td><p>Damage Type Damage</p></td></tr><tr><td><p>[[code
         @damage.deadly]]</p></td><td><p>Deadly Damage</p></td></tr><tr><td><p>[[code
         @damage.dirtydark]]</p></td><td><p>Dirtydark Damage</p></td></tr><tr><td><p>[[code
         @damage.financial]]</p></td><td><p>Financial Damage</p></td></tr><tr><td><p>[[code
@@ -2013,9 +2044,7 @@ pages:
         @damage.starbright]]</p></td><td><p>Starbright Damage</p></td></tr><tr><td><p>[[code
         @damage.terror]]</p></td><td><p>Terror Damage</p></td></tr><tr><td><p>[[code
         @damage.toxic]]</p></td><td><p>Toxic Damage</p></td></tr><tr><td><p>[[code @damage.vine]]</p></td><td><p>Vine
-        Damage</p></td></tr><tr><td><p>[[code @drain.drain-type]]</p></td><td><p>Drain Type
-        Drain</p></td></tr><tr><td><p>[[code @drain.drain-type-2]]</p></td><td><p>Drain Type (2)
-        Drain</p></td></tr><tr><td><p>[[code @drain.lethal]]</p></td><td><p>Lethal Drain</p></td></tr><tr><td><p>[[code
+        Damage</p></td></tr><tr><td><p>[[code @drain.lethal]]</p></td><td><p>Lethal Drain</p></td></tr><tr><td><p>[[code
         @drain.mana]]</p></td><td><p>Mana Drain</p></td></tr><tr><td><p>[[code @drain.memory]]</p></td><td><p>Memory
         Drain</p></td></tr><tr><td><p>[[code @drain.morganti]]</p></td><td><p>Morganti
         Drain</p></td></tr><tr><td><p>[[code @drain.wither]]</p></td><td><p>Wither
@@ -2048,7 +2077,6 @@ pages:
         @effect.divine]]</p></td><td><p>Divine Effect</p></td></tr><tr><td><p>[[code
         @effect.draining]]</p></td><td><p>Draining Effect</p></td></tr><tr><td><p>[[code
         @effect.duel-modifying]]</p></td><td><p>Duel Modifying Effect</p></td></tr><tr><td><p>[[code
-        @effect.effect-type]]</p></td><td><p>Effect Type Effect</p></td></tr><tr><td><p>[[code
         @effect.financial]]</p></td><td><p>Financial Effect</p></td></tr><tr><td><p>[[code
         @effect.healing]]</p></td><td><p>Healing Effect</p></td></tr><tr><td><p>[[code
         @effect.hexproof]]</p></td><td><p>Hexproof Effect</p></td></tr><tr><td><p>[[code
@@ -2126,6 +2154,7 @@ pages:
         @dmg.extra]]</p></td><td><p>Extra Damage</p></td></tr><tr><td><p>[[code
         @dmg.type.agantine]]</p></td><td><p>Agantine Damage Type</p></td></tr><tr><td><p>[[code
         @dmg.type.astamori]]</p></td><td><p>Astamori Damage Type</p></td></tr><tr><td><p>[[code
+        @dmg.type.damage-type]]</p></td><td><p>Damage Type Damage Type</p></td></tr><tr><td><p>[[code
         @dmg.type.deadly]]</p></td><td><p>Deadly Damage Type</p></td></tr><tr><td><p>[[code
         @dmg.type.dirtydark]]</p></td><td><p>Dirtydark Damage Type</p></td></tr><tr><td><p>[[code
         @dmg.type.financial]]</p></td><td><p>Financial Damage Type</p></td></tr><tr><td><p>[[code
@@ -2177,9 +2206,9 @@ pages:
         @class.thief]]</p></td><td><p>Thief Rank</p></td></tr><tr><td><p>[[code
         @class.tradesman]]</p></td><td><p>Tradesman Rank</p></td></tr><tr><td><p>[[code
         @class.veteran]]</p></td><td><p>Veteran Rank</p></td></tr><tr><td><p>[[code @kind.flaw]]</p></td><td><p>Flaw
-        Rank</p></td></tr><tr><td><p>[[code @kind.innate]]</p></td><td><p>Innate Rank</p></td></tr><tr><td><p>[[code
-        @kind.learned]]</p></td><td><p>Learned Rank</p></td></tr><tr><td><p>[[code @kind.other]]</p></td><td><p>Other
-        Rank</p></td></tr><tr><td><p>[[code @kind.unknown]]</p></td><td><p>Unknown Rank</p></td></tr><tr><td><p>[[code
+        Kind</p></td></tr><tr><td><p>[[code @kind.innate]]</p></td><td><p>Innate Kind</p></td></tr><tr><td><p>[[code
+        @kind.learned]]</p></td><td><p>Learned Kind</p></td></tr><tr><td><p>[[code @kind.other]]</p></td><td><p>Other
+        Kind</p></td></tr><tr><td><p>[[code @kind.unknown]]</p></td><td><p>Unknown Kind</p></td></tr><tr><td><p>[[code
         @number]]</p></td><td><p>Rank in Class</p></td></tr><tr><td><p>[[code
         @type.rank]]</p></td><td><p>Rank</p></td></tr></tbody></table><h2>Resource</h2><p>Roll data for
         resources.</p><p>Includes everything from

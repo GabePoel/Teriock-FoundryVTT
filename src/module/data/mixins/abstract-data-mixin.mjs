@@ -4,14 +4,7 @@
  */
 
 import { listFormat } from "../../helpers/localization.mjs";
-import {
-  checkFieldVisibility,
-  fieldSorterFactory,
-  fromKeySync,
-  getName,
-  toCamelCase,
-  toSlug,
-} from "../../utils/_module.mjs";
+import { checkFieldVisibility, fieldSorterFactory, fromKeySync, getName } from "../../utils/_module.mjs";
 import { validateIdentifier } from "../fields/tools/validators.mjs";
 
 const { fields } = foundry.data;
@@ -63,11 +56,7 @@ export default function AbstractDataMixin(Base) {
      * Traverse the data model instance, getting a formatted string representation for a particular property.
      * @param {string|string[]} key
      * @param {object} [options]
-     * @param {boolean} [options.link=false] - Evaluate documents as UUIDs
-     * @param {boolean} [options.name=true] - Evaluate documents as their names
-     * @param {boolean} [options.sort=true] - Sort iterable options
      * @param {boolean} [options.source=false] - Return source data
-     * @param {string} [options.style] - Style formatting
      */
     getStringForProperty(key, options = {}) {
       const field = this.getFieldForProperty(key);
@@ -87,10 +76,6 @@ export default function AbstractDataMixin(Base) {
       let textContent = "";
       let fetched;
 
-      // Assume certain formatting happens by default
-      const name = Boolean(options.name ?? true);
-      const sort = Boolean(options.sort ?? true);
-      const link = Boolean(options.link ?? false);
       const type = ["disjunction", "unit"].includes(options.list) ? options.list : "conjunction";
 
       if (field) {
@@ -126,7 +111,7 @@ export default function AbstractDataMixin(Base) {
           const config = { choices: field.element.choices ?? field.element.suggestions, value };
           fields.StringField._prepareChoiceConfig(config);
           const values = config.value.map((v) => getChoiceLabel(config, v));
-          textContent = listFormat(values, { sort, type });
+          textContent = listFormat(values, { sort: true, type });
           fetched = true;
         }
       }
@@ -138,7 +123,7 @@ export default function AbstractDataMixin(Base) {
           value = identifiers.find(i => game.teriock.identifiers.getName(i)) ?? identifiers[0];
         }
         try {
-          if (validateIdentifier(value, { strict: true }) && name) { textContent = getName(value); }
+          if (validateIdentifier(value, { strict: true })) { textContent = getName(value); }
           else {
             const doc = fromKeySync(value);
             if (doc) { value = doc; }
@@ -149,45 +134,13 @@ export default function AbstractDataMixin(Base) {
         }
       }
       if (!fetched && !textContent && typeof value === "object") {
-        if (name && value?.name) { textContent = value.name; }
-        if (link && value?.link) { textContent = value.uuid; }
+        if (value?.name) { textContent = value.name; }
       }
       if (!fetched && !textContent && ["boolean", "number", "string"].includes(typeof value)) {
         textContent = value.toString();
       }
       if (typeof textContent !== "string") { textContent = ""; }
 
-      // Apply any requested styling
-      const style = options.style;
-      if (style && !link) {
-        switch (style) {
-          case "upper":
-          case "uc":
-            textContent = textContent.toUpperCase();
-            break;
-          case "lower":
-          case "lc":
-            textContent = textContent.toLocaleLowerCase(game.i18n.lang);
-            break;
-          case "title":
-          case "tc":
-            textContent = textContent.titleCase();
-            break;
-          case "camel":
-          case "cc":
-            textContent = toCamelCase(textContent);
-            break;
-          case "slug":
-            textContent = toSlug(textContent);
-            break;
-          case "upperFirst":
-          case "ucf":
-            textContent = textContent.capitalize();
-            break;
-          default:
-            break;
-        }
-      }
       return textContent;
     }
   }

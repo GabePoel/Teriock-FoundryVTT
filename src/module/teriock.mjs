@@ -474,12 +474,13 @@ Hooks.once("teriock.identifiersInit", () => {
     namespaced({ ...rc.common, ...rc.armament }, "armament"),
     namespaced({ ...rc.common, ...rc.armament }, "ammunition"),
   );
-  // Document formulas may run in an execution or against the document's own nearest effect and item
+  // Document formulas may run in an execution or against the document itself and its nearest effect and item
   Object.assign(
     rc.document,
     rc.execution,
     namespaced(effectLabels, "this.effect"),
     namespaced(itemLabels, "this.item"),
+    namespaced({ ...effectLabels, ...itemLabels }, "this.doc"),
   );
   // Widget formulas may also run from a fired trigger
   Object.assign(rc.trigger, rc.document);

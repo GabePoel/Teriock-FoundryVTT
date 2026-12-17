@@ -7,6 +7,7 @@ export const ROLL_DATA_NAMESPACES = {
   ammunition: "TERIOCK.ROLL_CONTEXT.Namespace.ammunition",
   armament: "TERIOCK.ROLL_CONTEXT.Namespace.armament",
   exec: "TERIOCK.ROLL_CONTEXT.Namespace.exec",
+  "this.doc": "TERIOCK.ROLL_CONTEXT.Namespace.thisDoc",
   "this.effect": "TERIOCK.ROLL_CONTEXT.Namespace.thisEffect",
   "this.item": "TERIOCK.ROLL_CONTEXT.Namespace.thisItem",
 };

@@ -264,16 +264,21 @@ export default function CommonSystemMixin(Base) {
     }
 
     /**
-     * The {@link getLocalRollData} of this document's nearest effect and item under `this.effect` and `this.item`.
+     * The {@link getLocalRollData} of this document under `this.doc` and of its nearest effect and item under
+     * `this.effect` and `this.item`.
      * This gets merged into {@link getRollData} so that a document's formulas can reference itself and its host.
      * @returns {object}
      */
     getSystemRollData() {
+      const local = this.getLocalRollData();
       const effect = this.parent.getNearestDocument("ActiveEffect");
       const item = this.parent.getNearestDocument("Item");
       return {
-        ...(item ? prefixObject(item.system.getLocalRollData(), "this.item") : {}),
-        ...(effect ? prefixObject(effect.system.getLocalRollData(), "this.effect") : {}),
+        ...(item ? prefixObject(item === this.parent ? local : item.system.getLocalRollData(), "this.item") : {}),
+        ...(effect
+          ? prefixObject(effect === this.parent ? local : effect.system.getLocalRollData(), "this.effect")
+          : {}),
+        ...prefixObject(local, "this.doc"),
       };
     }
   }

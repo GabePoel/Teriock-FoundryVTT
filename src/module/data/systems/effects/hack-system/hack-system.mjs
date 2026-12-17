@@ -73,6 +73,13 @@ export default class HackSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
+  getLocalRollData() {
+    return Object.assign(super.getLocalRollData(), {
+      ...(this.part && { "hack.part": TERIOCK.CONFIG.hack[this.part]?.part }),
+    });
+  }
+
+  /** @inheritDoc */
   prepareDerivedData() {
     super.prepareDerivedData();
     if (this.escalation && this.part) {

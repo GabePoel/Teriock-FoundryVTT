@@ -1,23 +1,29 @@
-import { TeriockTextEditor } from "../_module.mjs";
-import { createElement, fromKey } from "../../../utils/_module.mjs";
+import { createElement } from "../../../utils/_module.mjs";
 
 /** @type {Teriock.Enrichment.EnricherConfig} */
 const lookupEnricher = {
   format: { aliases: ["lookup"], hasConfig: true, hasMultipleArguments: true, type: "display" },
   process: async (inputs, options) => {
-    let key = inputs.arguments[0];
-    // We don't have any special handling for roll data. But since other systems do, we accommodate "@" prefixes.
-    if (key.startsWith("@")) { key = key.slice(1); }
-    let textContent = "";
-    const doc = options?.relativeTo;
-    if (key && doc && typeof doc.getStringForProperty === "function") {textContent = doc.getStringForProperty(
-        key,
-        inputs.config,
-      );}
-    if (inputs.config.link) {
-      await game.teriock.identifiers.initializing;
-      const doc = await fromKey(textContent);
-      if (doc) { return TeriockTextEditor._createContentLink([null, "UUID", doc?.uuid, ""]); }
+    const key = inputs.arguments[0]?.replace(/^@/, "");
+    let rollData = options?.rollData ?? options?.relativeTo?.getRollData?.() ?? {};
+    if (typeof rollData === "function") { rollData = rollData(); }
+    const value = key ? foundry.utils.getProperty(rollData, key) : undefined;
+    let textContent = ["boolean", "number", "string"].includes(typeof value) ? String(value) : "";
+    switch (inputs.config.style) {
+      case "upper":
+        textContent = textContent.toLocaleUpperCase(game.i18n.lang);
+        break;
+      case "lower":
+        textContent = textContent.toLocaleLowerCase(game.i18n.lang);
+        break;
+      case "capital":
+        textContent = textContent.capitalize();
+        break;
+      case "title":
+        textContent = textContent.titleCase();
+        break;
+      default:
+        break;
     }
     return createElement("span", { textContent });
   },
