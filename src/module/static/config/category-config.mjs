@@ -90,7 +90,7 @@ const categoryConfig = {
     label: "TYPES.ActiveEffect.property",
     suggestions: "registry",
     qualifierBuilder: (slug, exec = "exec.") =>
-      `or(@${exec}identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug})`,
+      `or(@${exec}identifier.property.${slug}, @armament.property.${slug}, @ammunition.property.${slug}, @apply.property.${slug})`,
   },
   source: {
     homebrew: true,

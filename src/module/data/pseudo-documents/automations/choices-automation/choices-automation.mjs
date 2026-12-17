@@ -95,7 +95,7 @@ export default class ChoicesAutomation extends BaseAutomation {
     if (this.preset || this.choiceType !== "select") { return editor; }
     const html = await TeriockTextEditor.renderTemplate("teriock/ui/choices", {
       choices: Object.entries(this._source.choices).map(([id, c]) => ({ ...c, id })),
-      editable: this.getNearestDocument()?.sheet?.isEditable,
+      editable: this.sheet?.isEditable,
       fields: this.schema.fields.choices.element.fields,
       path: `${this.localPath}.choices`,
       rootId: [config.rootId, this.localPath].filterJoin("-"),

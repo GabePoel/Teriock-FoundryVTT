@@ -8,11 +8,8 @@ import { PreviewSheetMixin } from "../sheets/mixins/_module.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
  */
 
-/** @type {{ label: string, types: AffinityType[] }[]} */
-const AFFINITY_GROUPS = Object.values(TERIOCK.CONFIG.affinity.groups);
-
 /**
- * A dialog that lists an actor's affinities that match a chat message.
+ * A dialog that lists the affinities of an actor and its items that match a chat message.
  * @extends {DocumentDialog}
  * @mixes PreviewSheet
  */
@@ -28,18 +25,18 @@ export default class AffinityMatcher extends mixClasses(DocumentDialog, PreviewS
   }
 
   /**
-   * A group for each kind of affinity, limited to those that match the message.
+   * A group for each kind of affinity and one for items. We limit to only those that match the message.
    * @this {AffinityMatcher}
    * @returns {Promise<Teriock.Previews.PreviewGroup[]>}
    */
   static async #previewGroupAffinity() {
     const rollData = await this.options.message.system.rebuildExecutionRollData();
-    const groups = AFFINITY_GROUPS.map(group => ({
-      docs: group.types.flatMap(t => this.document.system.affinities.getTypeSync(t, { active: true, isPassive: true }))
-        .filter(a => a.matches(rollData)),
-      empty: _loc(group.label).toLocaleLowerCase(game.i18n.lang),
+    const [items, own] = this.document.system.getMatchingAffinities(rollData).partition(a => a.appliesToActor);
+    const groups = [...previews.AffinityPreviewModel.buildGroups(own), {
+      docs: items,
+      empty: _loc("DOCUMENT.Items").toLocaleLowerCase(game.i18n.lang),
       optional: true,
-    }));
+    }];
     if (groups.some(g => g.docs.length)) { return groups; }
     return [{ docs: [], empty: _loc("TERIOCK.DIALOGS.AffinityMatcher.empty") }];
   }

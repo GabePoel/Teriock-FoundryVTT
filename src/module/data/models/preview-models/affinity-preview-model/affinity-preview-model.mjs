@@ -23,6 +23,19 @@ export default class AffinityPreviewModel extends BasePreviewModel {
     };
   }
 
+  /**
+   * Build a group for each kind of affinity.
+   * @param {Affinity[]} affinities
+   * @returns {Teriock.Previews.PreviewGroup[]}
+   */
+  static buildGroups(affinities) {
+    return Object.values(TERIOCK.CONFIG.affinity.groups).map(({ label, types }) => ({
+      docs: affinities.filter(a => types.includes(a.type)),
+      empty: _loc(label).toLocaleLowerCase(game.i18n.lang),
+      optional: true,
+    }));
+  }
+
   /** @inheritDoc */
   static defineFilters() {
     return {

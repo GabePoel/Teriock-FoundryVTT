@@ -6,6 +6,7 @@ import { PseudoControllerDataMixin } from "../../../mixins/_module.mjs";
 const { fields } = foundry.data;
 
 /**
+ * @import { DocumentSheetV2 } from "@client/applications/api/_module.mjs";
  * @import { DatabaseCreateOperation, DatabaseDeleteOperation, DatabaseUpdateOperation, DatabaseWriteOperation } from "@common/abstract/_types.mjs";
  * @import { PseudoCollection } from "../../collections/_module.mjs";
  */
@@ -311,6 +312,14 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
    */
   get metadata() {
     return this.constructor.metadata;
+  }
+
+  /**
+   * The sheet of the Document this belongs to.
+   * @returns {DocumentSheetV2|null}
+   */
+  get sheet() {
+    return this.getNearestDocument()?.sheet ?? null;
   }
 
   /**

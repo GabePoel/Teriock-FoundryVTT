@@ -40,6 +40,17 @@ export default function ActorAffinitiesPart(Base) {
     }
 
     /**
+     * Affinities of this actor and its active items that match a chat message's roll data.
+     * @param {object} rollData
+     * @returns {Affinity[]}
+     */
+    getMatchingAffinities(rollData) {
+      const own = this.affinities.active.filter(a => a.isPassive);
+      const items = this.parent.items.filter(i => i.active).flatMap(i => i.system.receivedAffinities);
+      return [...own, ...items].filter(a => a.matches(rollData));
+    }
+
+    /**
      * Checks if there's some protection against something. Only affinities that stop or lessen something count.
      *
      * Relevant wiki pages:

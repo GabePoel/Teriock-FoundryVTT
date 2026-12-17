@@ -71,7 +71,7 @@ export default class MorphAutomation
   /** @inheritDoc */
   async getEditor(config = {}) {
     const editor = await super.getEditor(config);
-    if (!this.getNearestDocument()?.sheet?.isEditable) { return editor; }
+    if (!this.sheet?.isEditable) { return editor; }
     const buttons = createElement("div", { className: "form-fields teriock-button-row" });
     buttons.append(
       ...Object.entries(TERIOCK.CONFIG.morph.presets).map(([preset, { label }]) =>

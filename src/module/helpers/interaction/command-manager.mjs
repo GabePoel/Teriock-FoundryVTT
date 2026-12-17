@@ -163,11 +163,21 @@ export default class CommandManager {
   }
 
   /**
-   * Get a display value from a command for a given property that might depend on its options.
+   * Get roll data describing what a command does.
    * @param {Teriock.Keys.Command} key
-   * @param {"icon"|"label"} property
    * @param {object} [options]
-   * @returns {string}
+   * @returns {object}
+   */
+  getRollData(key, options = {}) {
+    return Object.fromEntries(Array.from(this.getValue(key, "rollData", options), k => [k, 1]));
+  }
+
+  /**
+   * Get a value from a command for a given property that might depend on its options.
+   * @param {Teriock.Keys.Command} key
+   * @param {"icon"|"label"|"rollData"} property
+   * @param {object} [options]
+   * @returns {string|string[]}
    */
   getValue(key, property, options = {}) {
     const value = TERIOCK.CONFIG.command[key]?.[property];

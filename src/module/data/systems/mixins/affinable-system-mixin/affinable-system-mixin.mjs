@@ -23,7 +23,8 @@ export default function AffinableSystemMixin(Base) {
 
     /** @inheritDoc */
     get childChanges() {
-      return [...super.childChanges, ...this.affinities.active.filter(a => a.isPassive).flatMap(a => a.childChanges)];
+      const affinities = this.affinities.active.filter(a => a.appliesToActor && a.isPassive);
+      return [...super.childChanges, ...affinities.flatMap(a => a.childChanges)];
     }
 
     /** @inheritDoc */

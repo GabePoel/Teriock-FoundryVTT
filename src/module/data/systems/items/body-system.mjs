@@ -28,6 +28,19 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
     return Object.assign(super.embedParts, { subtitle: _loc("TYPES.Item.body") });
   }
 
+  /**
+   * Body parts always count as attuned.
+   * @returns {boolean}
+   */
+  get isAttuned() {
+    return true;
+  }
+
+  /** @inheritDoc */
+  getLocalRollData() {
+    return Object.assign(super.getLocalRollData(), { attuned: Number(this.isAttuned) });
+  }
+
   /** @inheritDoc */
   async getPanelParts() {
     return {

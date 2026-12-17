@@ -5,9 +5,6 @@ import * as previews from "../../../../../../data/models/preview-models/_module.
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
  */
 
-/** @type {{ label: string, types: AffinityType[] }[]} */
-const AFFINITY_GROUPS = Object.values(TERIOCK.CONFIG.affinity.groups);
-
 /**
  * @template {MixinBase} T
  * @param {T} Base
@@ -35,13 +32,7 @@ export default function PlayableActorSheetAffinitiesPart(Base) {
      * @returns {Promise<Teriock.Previews.PreviewGroup[]>}
      */
     static async #previewGroupAffinity() {
-      return AFFINITY_GROUPS.map(group => ({
-        docs: group.types.flatMap(t =>
-          this.document.system.affinities.getTypeSync(t, { active: true, isPassive: true })
-        ),
-        empty: _loc(group.label).toLocaleLowerCase(game.i18n.lang),
-        optional: true,
-      }));
+      return previews.AffinityPreviewModel.buildGroups(this.document.system.affinities.active.filter(a => a.isPassive));
     }
 
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */

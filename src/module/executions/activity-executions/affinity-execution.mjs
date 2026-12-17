@@ -1,3 +1,4 @@
+import { prefixObject } from "../../utils/_module.mjs";
 import { BaseExecution } from "../abstract/_module.mjs";
 
 /**
@@ -78,7 +79,12 @@ export default class AffinityExecution extends BaseExecution {
     super._configure(options);
     this.type = options.type ?? this.source.type ?? "immunity";
     this.wrappers = options.wrappers
-      ?? [this.source?.typeLabel, this.source?.categoryLabel, this.source?.name].filter(Boolean);
+      ?? [
+        this.source?.typeLabel,
+        this.source?.categoryLabel,
+        this.source?.name,
+        this.source?.appliesToActor === false && this.source.subject.fullName,
+      ].filter(Boolean);
   }
 
   /** @inheritDoc */
@@ -87,5 +93,11 @@ export default class AffinityExecution extends BaseExecution {
     if (yes === false) { return yes; }
 
     this.fireTrigger(this.type);
+  }
+
+  /** @inheritDoc */
+  getRollData() {
+    const armament = this.source?.getScope?.().armament;
+    return Object.assign(super.getRollData(), prefixObject(armament?.system.getLocalRollData() ?? {}, "armament"));
   }
 }

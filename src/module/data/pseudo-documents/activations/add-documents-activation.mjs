@@ -96,4 +96,13 @@ export default class AddDocumentsActivation
     }
     return results;
   }
+
+  /** @inheritDoc */
+  getLocalRollData() {
+    const statuses = this.constructionNodes.contents.flatMap(n => Array.from(n.data?.statuses ?? []));
+    return Object.assign(
+      super.getLocalRollData(),
+      ...statuses.map(status => game.teriock.commands.getRollData("apply", { status })),
+    );
+  }
 }

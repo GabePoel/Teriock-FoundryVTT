@@ -10,7 +10,9 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.entries(game.teriock.identifiers.getNames("drain", { permission: "LIMITED" })).forEach(([k, name]) => {
     messageContext[`drain.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Message.drain", { name });
   });
-  Object.entries(game.teriock.identifiers.getNames("condition", { permission: "LIMITED" })).forEach(([k, name]) => {
-    messageContext[`apply.condition.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Message.apply", { name });
-  });
+  for (const type of ["condition", "property"]) {
+    Object.entries(game.teriock.identifiers.getNames(type, { permission: "LIMITED" })).forEach(([k, name]) => {
+      messageContext[`apply.${type}.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Message.apply", { name });
+    });
+  }
 });

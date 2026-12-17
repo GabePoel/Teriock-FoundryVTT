@@ -128,7 +128,7 @@ export default class Panel extends BasePseudoDocument {
    */
   static toAssociationCard(document, options = {}) {
     return {
-      color: document.system?.color,
+      color: document.system?.color ?? document.color,
       documentUuid: document.uuid,
       draggable: options.draggable,
       icon: document.system?.tagIcon,

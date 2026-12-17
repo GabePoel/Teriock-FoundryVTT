@@ -59,6 +59,14 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
   }
 
   /**
+   * Whether this applies to its actor rather than to something the actor has.
+   * @returns {boolean}
+   */
+  get appliesToActor() {
+    return true;
+  }
+
+  /**
    * Whether this can depend on heightening.
    * @returns {boolean}
    */
@@ -232,7 +240,7 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
   prepareData() {
     super.prepareData();
     const uuid = this.uuid;
-    if (uuid && this.getNearestDocument()?.documentName !== "Actor") {
+    if (uuid && this.appliesToActor && this.getNearestDocument()?.documentName !== "Actor") {
       this.actor?.getEmbeddedCollection(this.documentName)?.set(toId(uuid, { hash: true }), this);
     }
   }

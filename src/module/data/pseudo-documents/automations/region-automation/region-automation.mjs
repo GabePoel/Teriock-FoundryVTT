@@ -121,7 +121,7 @@ export default class RegionAutomation
   /** @inheritDoc */
   async getEditor(config = {}) {
     const editor = await super.getEditor(config);
-    const editable = this.getNearestDocument()?.sheet?.isEditable;
+    const editable = this.sheet?.isEditable;
     const html = await TeriockTextEditor.renderTemplate("templates/scene/parts/region-behaviors.hbs", {
       behaviors: this.behaviors.map((b, i) => ({
         canDelete: editable,

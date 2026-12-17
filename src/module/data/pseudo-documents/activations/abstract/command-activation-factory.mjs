@@ -68,6 +68,11 @@ export default function CommandActivationFactory(key) {
     async _secondaryAction() {
       return game.teriock.commands.reverse(key, this.actors, { event: this.event, ...this.options });
     }
+
+    /** @inheritDoc */
+    getLocalRollData() {
+      return Object.assign(super.getLocalRollData(), game.teriock.commands.getRollData(key, this.options));
+    }
   }
 
   return CommandActivation;

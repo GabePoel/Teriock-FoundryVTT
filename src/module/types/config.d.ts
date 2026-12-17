@@ -154,6 +154,8 @@ declare global {
       playable?: boolean;
       /** The command to run instead or the operations that reverse this one */
       reverse?: string | CommandOperation;
+      /** Message roll data keys for what this command does */
+      rollData?: ((options: object) => string[]) | string[];
       /** Whether this shared group rolls and only certain actors should roll */
       shared?: boolean;
       slug: Slug;

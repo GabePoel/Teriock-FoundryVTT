@@ -91,4 +91,9 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
       toDebt: this.toDebt,
     });
   }
+
+  /** @inheritDoc */
+  getLocalRollData() {
+    return Object.assign(super.getLocalRollData(), game.teriock.commands.getRollData(this.command, this.options));
+  }
 }

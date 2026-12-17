@@ -1,6 +1,7 @@
 import { TeriockTextEditor } from "../../../../../applications/ux/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { nullIdField } from "../../../../fields/tools/builders.mjs";
+import { Panel } from "../../../../pseudo-documents/_module.mjs";
 import {
   BaseSystemMixin,
   ChildSystemMixin,
@@ -69,6 +70,20 @@ export default class BaseItemSystem
     }];
   }
 
+  /**
+   * Visible affinities this item has itself instead of granting to its actor.
+   * @returns {Affinity[]}
+   */
+  get receivedAffinities() {
+    const effects = Array.from(this.parent.allApplicableEffects()).filter(e =>
+      e.active && e.metadata.tags.granted && (e.system.revealed !== false || game.user.isGM)
+    );
+    const sources = this.parent.isSecret ? effects : [this.parent, ...effects];
+    return sources.flatMap(d => d.system.affinities?.active ?? []).filter(a =>
+      a.subject === this.parent && a.isPassive && !a.children
+    );
+  }
+
   /** @inheritDoc */
   _getTipSuppressions() {
     return { ...super._getTipSuppressions(), dependee: this._isSuppressedDependee.bind(this) };
@@ -81,5 +96,24 @@ export default class BaseItemSystem
    */
   _isSuppressedDependee() {
     return this.parent.dependee?.active === false;
+  }
+
+  /** @inheritDoc */
+  async getPanelParts() {
+    const parts = await super.getPanelParts();
+    const affinities = this.receivedAffinities.filter(a => {
+      const { hasSecrets, revealed } = a.getNearestDocument().system;
+      return !hasSecrets && revealed !== false;
+    });
+    if (affinities.length) {
+      parts.associations.push(
+        Panel.toAssociation(
+          affinities,
+          "EFFECT.TABS.affinities",
+          TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
+        ),
+      );
+    }
+    return parts;
   }
 }

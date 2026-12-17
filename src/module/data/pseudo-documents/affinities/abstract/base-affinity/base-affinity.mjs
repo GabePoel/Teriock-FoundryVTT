@@ -121,6 +121,11 @@ export default class BaseAffinity
     return TERIOCK.CONFIG.affinity.types[this.type];
   }
 
+  /** @inheritDoc */
+  get appliesToActor() {
+    return this.subject?.documentName !== "Item";
+  }
+
   /**
    * The label for the kind of thing this affinity is against.
    * @returns {string}
@@ -189,6 +194,11 @@ export default class BaseAffinity
     return this._typeConfig.identifier;
   }
 
+  /** @inheritDoc */
+  get isPassive() {
+    return this.subject === this.getNearestDocument() || super.isPassive;
+  }
+
   /**
    * If this is a protection.
    * @returns {boolean}
@@ -203,7 +213,19 @@ export default class BaseAffinity
    */
   get sourceName() {
     if (this.sourceCondition) { return this.sourceCondition.name; }
-    return this.getNearestDocument().fullName || this.getNearestDocument().name || "";
+    const name = this.getNearestDocument().fullName || this.getNearestDocument().name || "";
+    if (this.appliesToActor || this.subject === this.getNearestDocument()) { return name; }
+    return dotJoin([name, this.subject.fullName]);
+  }
+
+  /**
+   * The document that has this affinity. Affinities on an item or on things granted to it belong to the item.
+   * @returns {TeriockActor|TeriockItem|null}
+   */
+  get subject() {
+    const doc = this.getNearestDocument();
+    if (doc?.documentName === "Item") { return doc; }
+    return (this.parent?.metadata?.tags?.granted ? this.getNearestDocument("Item") : null) ?? this.actor ?? null;
   }
 
   /**
@@ -286,6 +308,12 @@ export default class BaseAffinity
       img: this.img,
       name: this.name,
     });
+  }
+
+  /** @inheritDoc */
+  getScope(scope = {}) {
+    const armament = this.subject?.metadata?.tags?.armament ? { armament: this.subject } : {};
+    return super.getScope({ ...armament, ...scope });
   }
 
   /**

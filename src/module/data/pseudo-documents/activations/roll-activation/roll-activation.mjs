@@ -61,4 +61,9 @@ export default class RollActivation extends AutomationActivationFactory(RollAuto
   async _secondaryAction() {
     await this.#act("reverse");
   }
+
+  /** @inheritDoc */
+  getLocalRollData() {
+    return Object.assign(super.getLocalRollData(), game.teriock.commands.getRollData(this.command));
+  }
 }

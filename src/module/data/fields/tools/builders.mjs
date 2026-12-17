@@ -73,7 +73,7 @@ export function associationsField(options = {}) {
         new SchemaField({
           badge: new StringField(),
           color: new ColorField({ blank: true, initial: null, nullable: true, required: false }),
-          documentUuid: new DocumentUUIDField(),
+          documentUuid: new StringField({ blank: false, initial: null, nullable: true, required: true }),
           icon: new SchemaField({ icon: new StringField(), tooltip: new StringField() }, {
             initial: null,
             nullable: true,

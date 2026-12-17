@@ -1,6 +1,6 @@
 import { AffinityMatcher } from "../../../../applications/dialogs/_module.mjs";
 import { HarmRoll } from "../../../../dice/rolls/_module.mjs";
-import { checkActors, mergeMetadata, prefixObject, toSlug } from "../../../../utils/_module.mjs";
+import { checkActors, mergeMetadata, prefixObject } from "../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../fields/_module.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { BaseActivation } from "../../../pseudo-documents/activations/abstract/_module.mjs";
@@ -149,7 +149,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
   }
 
   /**
-   * Open a dialog listing an actor's affinities that match this message.
+   * Open a dialog listing the affinities of an actor and its items that match this message.
    * @param {TeriockActor} [actor]
    * @returns {Promise<void>}
    */
@@ -157,7 +157,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
     actor ??= game.actors.default;
     if (!checkActors(actor)) { return; }
     const rollData = await this.rebuildExecutionRollData();
-    if (!actor.system.affinities.active.some(a => a.isPassive && a.matches(rollData))) {
+    if (!actor.system.getMatchingAffinities(rollData).length) {
       ui.notifications.info("TERIOCK.MESSAGE.Affinities.none", { format: { name: actor.name }, localize: true });
       return;
     }
@@ -186,12 +186,8 @@ export default class InteractiveSystem extends BaseMessageSystem {
     if (armament) { Object.assign(rollData, prefixObject(armament.system.getLocalRollData(), "armament")); }
     // Roll data for execution
     Object.assign(rollData, this.rollData);
-    // Roll data for applied statuses
-    for (const activation of this.activations.filter(a => a?.type === "apply" && a.options.status)) {
-      const status = activation.options.status;
-      const [type, slug] = status.includes(":") ? status.split(":") : ["condition", toSlug(status)];
-      rollData[`apply.${type}.${slug}`] = 1;
-    }
+    // Roll data for activations
+    for (const activation of this.activations) { Object.assign(rollData, activation?.getLocalRollData()); }
     // Roll data for damage and drain types
     for (const roll of this.parent.rolls.filter(r => r instanceof HarmRoll)) {
       const commands = roll.commands.filter(c => ["damage", "drain"].includes(c));

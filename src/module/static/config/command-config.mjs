@@ -97,6 +97,18 @@ async function buildStatusOperations(actor, { create = [], delete: del = [], ful
 }
 
 /**
+ * Roll data keys for applying a status and everything it includes.
+ * @param {Teriock.Keys.Status|Identifier} [status]
+ * @returns {string[]}
+ */
+function buildStatusRollData(status) {
+  if (!status) { return []; }
+  return [status, ...(CONFIG.statusEffects[status]?.statuses ?? [])].map(s =>
+    `apply.${s.includes(":") ? s.replace(":", ".") : `condition.${s}`}`
+  );
+}
+
+/**
  * Run some function for each actor.
  * @param {(actor: TeriockActor, options: object) => Promise<*>} fn
  * @returns {(actors: TeriockActor[], options: object) => Promise<void>}
@@ -196,6 +208,7 @@ const commandConfig = {
       tooltip: "TERIOCK.COMMANDS.Wither.tooltip",
     },
     playable: true,
+    rollData: ["drain.wither"],
     slug: "wither",
     trigger: true,
     operations: (actor, { amount }) => buildBarOperations(actor, "lp", amount),
@@ -385,6 +398,7 @@ const commandConfig = {
     operations: async (actor, { amount }) =>
       actor.system.hp.value <= amount ? buildStatusOperations(actor, { create: ["dead"], overlay: true }) : [],
     reverse: actor => buildStatusOperations(actor, { delete: ["dead"] }),
+    rollData: () => buildStatusRollData("dead"),
   },
   pay: {
     armaments: true,
@@ -424,6 +438,7 @@ const commandConfig = {
     operations: async (actor, { amount }) =>
       actor.system.hp.value <= amount ? buildStatusOperations(actor, { create: ["asleep"], overlay: true }) : [],
     reverse: actor => buildStatusOperations(actor, { delete: ["asleep"] }),
+    rollData: () => buildStatusRollData("asleep"),
   },
 
   apply: {
@@ -440,6 +455,7 @@ const commandConfig = {
         ? getEnsureChildrenOperations(actor, [status])
         : buildStatusOperations(actor, { create: [status] });
     },
+    rollData: options => buildStatusRollData(options?.status),
   },
   attack: {
     execute: each((a, { armamentId, ...o }) => a.system.rollAttack({ ...o, armament: a.items.get(armamentId) })),
@@ -505,6 +521,7 @@ const commandConfig = {
     icon: icons.manifest.equipment.dampen,
     label: "TERIOCK.SYSTEMS.Equipment.MENU.dampen",
     reverse: "undampen",
+    rollData: ["apply.property.dampened"],
     slug: "dampen",
   },
   dawn: { icon: icons.manifest.time.dawn, label: "TERIOCK.TRIGGERS.Time.choices.dawn", slug: "dawn", trigger: true },
@@ -527,6 +544,7 @@ const commandConfig = {
     icon: icons.manifest.break.destroy,
     label: "TERIOCK.SYSTEMS.Equipment.MENU.destroy",
     reverse: "reforge",
+    rollData: ["apply.property.destroyed"],
     slug: "destroy",
   },
   dusk: { icon: icons.manifest.time.dusk, label: "TERIOCK.TRIGGERS.Time.choices.dusk", slug: "dusk", trigger: true },
@@ -573,6 +591,7 @@ const commandConfig = {
     icon: icons.manifest.equipment.glue,
     label: "TERIOCK.SYSTEMS.Equipment.MENU.glue",
     reverse: "unglue",
+    rollData: ["apply.property.glued"],
     slug: "glue",
   },
   hack: {
@@ -593,6 +612,7 @@ const commandConfig = {
         delete: config.statuses,
       });
     },
+    rollData: options => ["damage.hack", ...buildStatusRollData(hackConfig[options?.part || "arm"].statuses[0])],
   },
   heal: {
     execute: each((a, o) => teriock.applications.dialogs.HealManager.create(a, o)),
@@ -777,6 +797,7 @@ const commandConfig = {
     icon: icons.manifest.break.shatter,
     label: "TERIOCK.SYSTEMS.Equipment.MENU.shatter",
     reverse: "repair",
+    rollData: ["apply.property.shattered"],
     slug: "shatter",
   },
   shortRest: {
