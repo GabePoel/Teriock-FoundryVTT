@@ -58,15 +58,11 @@ export default function AbilityInfoPart(Base) {
       const labels = {
         ...TERIOCK.CONFIG.ability.provisions,
         conjured: "TERIOCK.COMMON.Conjured",
-        semblant: "TERIOCK.COMMON.Semblant",
       };
       // no sort
       const shown = {
         basic: p.has("basic"),
         sustained: p.has("sustained"),
-        standard: p.has("standard") && !p.has("skill") && !p.has("spell"),
-        semblant: p.has("standard") && p.has("skill"),
-        skill: p.has("skill"),
         conjured: this.conjured,
         spell: p.has("spell"),
         invoked: p.has("invoked"),

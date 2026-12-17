@@ -275,10 +275,7 @@ export default {
     invoked: "ms-record-voice-over",
     ritual: "mdi-candelabra-fire",
     rotator: "ms-autorenew",
-    semblant: "ms-theater-comedy",
-    skill: "ms-sports-gymnastics",
     spell: "mdi-magic-staff",
-    standard: "ms-bookmark",
     sustained: "ms-all-inclusive",
   },
   pseudoDocument: {
