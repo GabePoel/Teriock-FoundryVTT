@@ -161,16 +161,13 @@ img.interaction-routine {
 }
 
 .teriock-text-field-edit {
+  @include mixins.centralize;
   aspect-ratio: 1;
-  border: none;
+  color: var(--color-text-subtle);
   font-size: var(--font-size-12);
-  height: auto;
   inset-block: 0.125rem;
-  min-height: unset;
-  padding: 0;
   position: absolute;
   right: 0.125rem;
-  width: auto;
 
   &::before {
     border-left: 1px solid transparent;
@@ -180,9 +177,8 @@ img.interaction-routine {
     position: absolute;
   }
 
-  &:not(:hover) {
-    background: none;
-    color: var(--color-text-subtle);
+  &:hover:not(:disabled) {
+    color: var(--color-text-primary);
   }
 }
 

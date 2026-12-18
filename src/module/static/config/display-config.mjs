@@ -1,7 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { icons } from "../display/_module.mjs";
+import tradecraftConfig from "./tradecraft-config.mjs";
 
 const { manifest } = icons;
+const { tradecrafts } = tradecraftConfig;
 
 export default {
   // no sort
@@ -63,6 +65,14 @@ export default {
     medium: "TERIOCK.SHEETS.Common.CARD.Sizes.medium",
     large: "TERIOCK.SHEETS.Common.CARD.Sizes.large",
   },
+  tradecraftPanels: [
+    ...["artisan", "mediator", "scholar", "survivalist"].map(field => ({
+      field,
+      tradecrafts: Object.keys(tradecrafts).filter(key => tradecrafts[key].field === field),
+    })),
+    { field: "prestige", tradecrafts: ["metaphysicist"] },
+    { field: "prestige", tradecrafts: ["tinkerer"] },
+  ],
 };
 
 preLocalizeObject("CONFIG.display.fieldsets", { keys: ["label"] });

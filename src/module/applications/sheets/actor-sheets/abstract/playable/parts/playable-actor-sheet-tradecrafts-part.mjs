@@ -62,55 +62,29 @@ export default function PlayableActorSheetTradecraftsPart(Base) {
       context = await super._preparePartContext(partId, context, options);
       if (partId !== "tradecrafts") { return context; }
 
-      /**
-       * Builds a field entry with its tradecrafts nested underneath it.
-       * @param {Teriock.Keys.Field} fieldKey
-       * @returns {object}
-       */
-      const buildField = fieldKey => {
-        const field = foundry.utils.deepClone(TERIOCK.CONFIG.tradecraft.fields[fieldKey]);
-        field.tradecrafts = Object.fromEntries(
-          Object.entries(TERIOCK.CONFIG.tradecraft.tradecrafts).filter(([_tcKey, tcData]) => tcData.field === fieldKey)
-            .map(([tcKey, tcData]) => [tcKey, foundry.utils.deepClone(tcData)]),
-        );
-        return field;
-      };
-
-      const tcFields = {};
-      for (const fieldKey of Object.keys(TERIOCK.CONFIG.tradecraft.fields)) {
-        if (fieldKey !== "prestige") { tcFields[fieldKey] = buildField(fieldKey); }
-      }
-      context.tradecraftFields = tcFields;
-
-      const p1 = buildField("prestige");
-      const p2 = buildField("prestige");
-      delete p1.tradecrafts.tinkerer;
-      delete p2.tradecrafts.metaphysicist;
-      context.prestigeFields = { p1, p2 };
-
+      const { fields, tradecrafts } = TERIOCK.CONFIG.tradecraft;
+      const { system } = this.document;
       const index = game.packs.get("teriock.playerMacros").index;
-      context.tradecraftMacros = Object.fromEntries(
-        Object.keys(TERIOCK.CONFIG.tradecraft.tradecrafts).map(
-          tc => [tc, index.getName(`Make ${tc.capitalize()} Check`)?.uuid]
-        ),
-      );
-
-      // Update score tooltips if more scores amounts defined.
-      const scoreLabel = score =>
-        _loc(`TERIOCK.SHEETS.Actor.Tradecrafts.score.levels.${Math.clamp(score ?? 0, -3, 4)}`);
       const competenceIconClass = level =>
         TERIOCK.CONFIG.competence.levels[Math.clamp(level ?? 0, 0, 2)].simpleIconClass;
-      context.tradecraftDisplay = Object.fromEntries(
-        Object.keys(TERIOCK.CONFIG.tradecraft.tradecrafts).map(key => {
-          const tradecraft = this.document.system.tradecrafts[key];
-          const source = this.document.system._source.tradecrafts[key];
-          return [key, {
-            competenceIconClass: competenceIconClass(tradecraft?.competence?.raw),
-            scoreLabel: scoreLabel(tradecraft?.score),
-            sourceCompetenceIconClass: competenceIconClass(source?.competence?.raw),
-          }];
+      context.tradecraftPanels = TERIOCK.CONFIG.display.tradecraftPanels.map((panel, i) => ({
+        direction: i % 2 ? "RIGHT" : "LEFT",
+        label: fields[panel.field].label,
+        tradecrafts: panel.tradecrafts.map(key => {
+          const modifier = system.tradecrafts[key];
+          const source = system._source.tradecrafts[key];
+          return {
+            ...tradecrafts[key],
+            competenceIconClass: competenceIconClass(modifier.competence.raw),
+            key,
+            macro: index.getName(`Make ${key.capitalize()} Check`)?.uuid,
+            modifier,
+            score: modifier.score,
+            scoreLabel: _loc(`TERIOCK.SHEETS.Actor.Tradecrafts.score.levels.${Math.clamp(modifier.score ?? 0, -3, 4)}`),
+            source: { competenceIconClass: competenceIconClass(source?.competence?.raw), score: source?.score },
+          };
         }),
-      );
+      }));
       return context;
     }
   }

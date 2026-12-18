@@ -17,4 +17,23 @@ export default class TeriockUser extends mixClasses(User, BaseDocumentMixin) {
   get typeIcon() {
     return "fas fa-user";
   }
+
+  /** @inheritDoc */
+  async _preUpdate(changes, options, user) {
+    const yes = await super._preUpdate(changes, options, user);
+    if (yes === false) { return false; }
+    if (changes.character && !game.actors.get(changes.character)?.system.metadata.playable) { return false; }
+  }
 }
+
+/**
+ * Remove non-playable actors from the character choices.
+ * @param {foundry.applications.sheets.UserConfig} _application
+ * @param {HTMLElement} element
+ */
+function removeUnplayableCharacters(_application, element) {
+  for (const option of element.querySelectorAll("select[name=character] option[value]:not([value=''])")) {
+    if (!game.actors.get(option.value)?.system.metadata.playable) { option.remove(); }
+  }
+}
+Hooks.on("renderUserConfig", removeUnplayableCharacters);

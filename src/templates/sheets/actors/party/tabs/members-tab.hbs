@@ -1,0 +1,122 @@
+<section class="actor-tab tab {{ tab.cssClass }}" data-group="{{ tab.group }}" data-tab="{{ tab.id }}">
+  <div class="actor-tab-page">
+    {{#each members as |member|}}
+      <div
+        class="party-member teriock-block-display draggable"
+        data-action="openMember"
+        data-id="{{ member.actor.id }}"
+        data-uuid="{{ member.actor.uuid }}"
+        data-tooltip-class="teriock-rich-tooltip"
+        data-tooltip-direction="RIGHT"
+        data-tooltip-uuid="{{ member.actor.uuid }}"
+      >
+        <img class="party-member-img" alt="" src="{{ member.actor.img }}" />
+        <div class="party-member-content" data-tooltip-class="" data-tooltip-direction="">
+          <div class="party-member-header">
+            <span class="party-member-name tfont">{{ member.actor.name }}</span>
+            <span class="party-member-scaling tsubtle">{{ member.scaling }}</span>
+            {{#if @root/editable}}
+              <button
+                class="party-member-remove tbutton tcolored thover"
+                type="button"
+                data-action="removeMember"
+                data-id="{{ member.actor.id }}"
+                data-tooltip='{{localize "TERIOCK.DIALOGS.RemoveMember.title"}}'
+              >
+                {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.combat.leaveGroup "light"}}
+              </button>
+            {{/if}}
+          </div>
+          <div class="party-member-bars tgrid g2">
+            {{#each member.bars as |bar|}}
+              <div class="actor-{{ bar.config.bar.class }}-bar-container actor-bar-container">
+                <div class="actor-{{ bar.config.bar.class }}-bar actor-bar toutline">
+                  <div class="actor-bar-left" style="width: {{ bar.remaining }}%;"></div>
+                  {{#if bar.config.bar.temp}}
+                    <div class="actor-bar-temp" style="width: {{ bar.temp }}%; {{ bar.tempHide }}"></div>
+                  {{/if}}
+                  <div class="actor-bar-lost" style="width: {{ bar.lost }}%;"></div>
+                  {{#if bar.config.morganti}}
+                    <div class="actor-bar-morganti" style="width: {{ bar.morganti }}%;"></div>
+                  {{/if}}
+                </div>
+                <div class="actor-bar-overlay" data-bar="{{ member.actor.id }}-{{ bar.key }}">
+                  <div class="actor-bar-overlay-text">{{ bar.text }}</div>
+                  {{#if member.actor.isOwner}}
+                    <div class="actor-bar-overlay-inputs">
+                      <input
+                        id="{{ @root/appId }}-{{ member.actor.id }}-{{ bar.paths.value }}"
+                        class="party-member-input"
+                        type="number"
+                        data-disable="false"
+                        data-id="{{ member.actor.id }}"
+                        data-name="{{ bar.paths.value }}"
+                        data-tooltip="{{localize bar.labels.current}}"
+                        max="{{ bar.data.max }}"
+                        min="{{ bar.data.min }}"
+                        value="{{ bar.source.value }}"
+                      />
+                      {{#if bar.config.bar.temp}}
+                        <span>+</span>
+                        <input
+                          id="{{ @root/appId }}-{{ member.actor.id }}-{{ bar.paths.temp }}"
+                          class="party-member-input"
+                          type="number"
+                          data-disable="false"
+                          data-id="{{ member.actor.id }}"
+                          data-name="{{ bar.paths.temp }}"
+                          data-tooltip="{{localize bar.labels.temp}}"
+                          min="0"
+                          value="{{ bar.source.temp }}"
+                        />
+                      {{/if}}
+                      {{#if bar.config.morganti}}
+                        <span>-</span>
+                        <input
+                          id="{{ @root/appId }}-{{ member.actor.id }}-{{ bar.paths.morganti }}"
+                          class="party-member-input"
+                          type="number"
+                          data-disable="false"
+                          data-id="{{ member.actor.id }}"
+                          data-name="{{ bar.paths.morganti }}"
+                          data-tooltip="{{localize bar.labels.morganti}}"
+                          min="0"
+                          value="{{ bar.source.morganti }}"
+                        />
+                      {{/if}}
+                    </div>
+                  {{/if}}
+                  <div class="actor-bar-actions">
+                    {{#if bar.config.identifier}}
+                      {{infoIcon bar.config.identifier}}
+                    {{/if}}
+                    {{#if member.actor.isOwner}}
+                      <button
+                        class="tbutton take-harm-button thover"
+                        type="button"
+                        data-action="takeMemberCommand"
+                        data-command="{{ bar.command }}"
+                        data-disable="false"
+                        data-id="{{ member.actor.id }}"
+                        data-tooltip="{{ bar.labels.take }}"
+                      >
+                        {{makeIcon (path @root/TERIOCK.CONFIG.command bar.command "icon") "light"}}
+                      </button>
+                    {{/if}}
+                  </div>
+                </div>
+              </div>
+            {{/each}}
+            {{> "teriock/sheets/actors/parts/bar-presence"
+              member.actor
+            }}
+          </div>
+        </div>
+      </div>
+    {{else}}
+      <p class="tsubtle">
+        {{localize "TERIOCK.SHEETS.Party.Members.empty"}}
+      </p>
+    {{/each}}
+  </div>
+</section>

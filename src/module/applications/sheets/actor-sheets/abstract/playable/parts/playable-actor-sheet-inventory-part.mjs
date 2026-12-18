@@ -55,7 +55,7 @@ export default function PlayableActorSheetInventoryPart(Base) {
     /** @inheritDoc */
     async _preparePartContext(partId, context, options) {
       context = await super._preparePartContext(partId, context, options);
-      if (partId !== "inventory") { return context; }
+      if (partId !== "inventory" || context.environment) { return context; }
       const { heavy, light, max } = this.document.system.carryingCapacity;
       context.carrying = {
         fill: Math.clamp(this.document.system.weight.carried / max, 0, 1) * 100,

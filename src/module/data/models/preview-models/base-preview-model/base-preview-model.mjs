@@ -148,14 +148,19 @@ export default class BasePreviewModel extends BaseDataModel {
    * Prepare an array of documents for rendering.
    * @template T
    * @param {T[]} documents
+   * @param {(doc: T) => Partial<Teriock.Embeds.EmbedParts>} [parts]
    * @returns {Teriock.Previews.RenderedPreviewEntry<T>[]}
    */
-  #prepareDocuments(documents) {
+  #prepareDocuments(documents, parts) {
     const docs = Array.isArray(documents) ? documents : [];
     const rgx = this.#searchRegex();
     const ordered = this.sortDocuments(docs);
     const visible = new Set(this.filterDocuments(docs));
-    return ordered.map(doc => ({ doc, hidden: !visible.has(doc) || !this.matchesSearch(doc, rgx) }));
+    return ordered.map(doc => ({
+      doc,
+      hidden: !visible.has(doc) || !this.matchesSearch(doc, rgx),
+      parts: parts?.(doc),
+    }));
   }
 
   /**
@@ -224,7 +229,7 @@ export default class BasePreviewModel extends BaseDataModel {
    */
   get renderedGroups() {
     return (this.groups ?? []).filter(group => !group.optional || group.docs?.length).map(group => ({
-      docs: this.#prepareDocuments(group.docs ?? []),
+      docs: this.#prepareDocuments(group.docs ?? [], group.parts),
       empty: group.empty,
       sortable: this.sort.option === "manual" && (group.sortable ?? true),
     }));

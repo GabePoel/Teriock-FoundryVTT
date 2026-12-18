@@ -3,6 +3,7 @@ import {
   EnvironmentSystem,
   InventorySystem,
   NonPlayerCharacterSystem,
+  PartySystem,
   PlayerCharacterSystem,
 } from "./actors/_module.mjs";
 import { BaseCardSystem, StoneSystem } from "./cards/_module.mjs";
@@ -64,6 +65,7 @@ declare global {
     environment: EnvironmentSystem;
     inventory: InventorySystem;
     npc: NonPlayerCharacterSystem;
+    party: PartySystem;
     pc: PlayerCharacterSystem;
   }
 

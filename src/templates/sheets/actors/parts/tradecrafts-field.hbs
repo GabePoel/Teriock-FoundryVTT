@@ -1,5 +1,13 @@
 <div class="field-panel">
   <div class="tradecraft-panel tgrid" data-tooltip-direction="UP">
+    {{#if @root/party}}
+      <div
+        class="tradecraft-panel-symbol field-panel-header thelp"
+        data-tooltip='{{localize "TERIOCK.SHEETS.Party.Tradecrafts.member"}}'
+      >
+        {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.document.pc "light"}}
+      </div>
+    {{/if}}
     <div class="tradecraft-panel-symbol field-panel-header">
       {{localize "TERIOCK.SHEETS.Actor.Tradecrafts.competence.label"}}
       {{infoIcon "core:competence"}}
@@ -13,97 +21,126 @@
     <div class="tradecraft-panel-symbol field-panel-header">
       {{localize "TERIOCK.SHEETS.Actor.Tradecrafts.modifier.label"}}
     </div>
-    {{#each field.tradecrafts as |tradecraft name|}}
+    {{#each field.tradecrafts as |tradecraft|}}
       <div
-        class="tradecraft-container tgrid gi6"
+        class="tradecraft-container tgrid"
         data-tooltip-class="teriock-no-table"
-        {{#if (and (not (eq ../index "artisan")) (not (eq ../index "scholar")) (not (eq ../index "p1")))}}
-          data-tooltip-direction="RIGHT"
-        {{else}}
-          data-tooltip-direction="LEFT"
-        {{/if}}
-        data-tooltip-identifier="tradecraft:{{ name }}"
+        data-tooltip-direction="{{ ../field.direction }}"
+        data-tooltip-identifier="tradecraft:{{ tradecraft.key }}"
       >
-        <button
-          id="{{ @root/appId }}-tradecraft-{{ name }}-competence"
-          class='
-            tradecraft-panel-symbol
-            ch-tradecraft-pro-box
-            grid-fill
-            affix-icon
-            competence
-            updatable
-            {{formClasses
-            @root/document
-            path=(concat
-            "system.tradecrafts."
-            name
-            ".competence.raw")}}
-          '
-          type="button"
-          data-action="updatePaths"
-          data-icon="{{ tradecraft.icon }}"
-          data-paths="system.tradecrafts.{{ name }}.competence.raw system.tradecrafts.{{ name }}.score system.tradecrafts.{{ name }}.bonus"
-          data-title="{{ tradecraft.label }}"
-          data-tooltip-class=""
-          data-tooltip-direction="LEFT"
-          data-tooltip='{{path @root/system.tradecrafts name "competence.description"}}'
-        >
-          <i class='unselected {{path @root/tradecraftDisplay name "competenceIconClass"}}'></i>
-          <i class='selected {{path @root/tradecraftDisplay name "sourceCompetenceIconClass"}}'></i>
-        </button>
+        {{#if @root/party}}
+          {{#if tradecraft.actor}}
+            <img
+              class="party-tradecraft-img thelp"
+              alt=""
+              data-tooltip="{{ tradecraft.actor.name }}"
+              data-tooltip-class=""
+              data-tooltip-direction="LEFT"
+              src="{{ tradecraft.actor.img }}"
+            />
+          {{else}}
+            <img
+              class="party-tradecraft-img thelp"
+              alt=""
+              data-tooltip="TERIOCK.COMMON.None"
+              data-tooltip-class=""
+              data-tooltip-direction="LEFT"
+              src="{{ @root/TERIOCK.DISPLAY.thumbnails.common.unknown }}"
+            />
+          {{/if}}
+          <div
+            class="tradecraft-panel-symbol grid-fill thelp"
+            data-tooltip="{{ tradecraft.modifier.competence.description }}"
+            data-tooltip-class=""
+            data-tooltip-direction="LEFT"
+          >
+            <i class="{{ tradecraft.competenceIconClass }}"></i>
+          </div>
+        {{else}}
+          <button
+            id="{{ @root/appId }}-tradecraft-{{ tradecraft.key }}-competence"
+            class='
+              tradecraft-panel-symbol
+              ch-tradecraft-pro-box
+              grid-fill
+              affix-icon
+              competence
+              updatable
+              {{formClasses
+              @root/document
+              path=(concat
+              "system.tradecrafts."
+              tradecraft.key
+              ".competence.raw")}}
+            '
+            type="button"
+            data-action="updatePaths"
+            data-icon="{{ tradecraft.icon }}"
+            data-paths="system.tradecrafts.{{ tradecraft.key }}.competence.raw system.tradecrafts.{{ tradecraft.key }}.score system.tradecrafts.{{ tradecraft.key }}.bonus"
+            data-title="{{ tradecraft.label }}"
+            data-tooltip-class=""
+            data-tooltip-direction="LEFT"
+            data-tooltip="{{ tradecraft.modifier.competence.description }}"
+          >
+            <i class="unselected {{ tradecraft.competenceIconClass }}"></i>
+            <i class="selected {{ tradecraft.source.competenceIconClass }}"></i>
+          </button>
+        {{/if}}
         {{!-- prettier-ignore --}}
         <button
-          class="tbutton tradecraft-panel-name thover gi3 draggable"
+          class="tbutton tradecraft-panel-name thover gi3 {{#if tradecraft.macro}}draggable{{/if}}"
           data-action="rollTradecraft"
-          data-disable="false"
-          data-tradecraft="{{ name }}"
-          data-uuid="{{lookup @root/tradecraftMacros name}}"
-          id="{{ @root/appId }}-tradecraft-{{ name }}-roll"
+          data-disable="{{#if @root/party}}{{not tradecraft.actor}}{{else}}false{{/if}}"
+          data-id="{{ tradecraft.actor.id }}"
+          data-tradecraft="{{ tradecraft.key }}"
+          data-uuid="{{ tradecraft.macro }}"
+          id="{{ @root/appId }}-tradecraft-{{ tradecraft.key }}-roll"
           type="button"
         >
           {{ tradecraft.label }}
         </button>
-        <button
-          id="{{ @root/appId }}-tradecraft-{{ name }}-score"
-          class='
-            tradecraft-panel-symbol
-            affix
-            updatable
-            {{formClasses
-            @root/document
-            path=(concat
-            "system.tradecrafts."
-            name
-            ".score")}}
-          '
-          type="button"
-          data-action="updatePaths"
-          data-icon="{{ tradecraft.icon }}"
-          data-paths="system.tradecrafts.{{ name }}.competence.raw system.tradecrafts.{{ name }}.score system.tradecrafts.{{ name }}.bonus"
-          data-title="{{ tradecraft.label }}"
-          data-tooltip='{{path @root/tradecraftDisplay name "scoreLabel"}}'
-          data-tooltip-direction="RIGHT"
-          data-tooltip-class=""
-        >
-          <span class="unselected">
-            <span class="tradecraft-score-input tcenter ttransparent">
-              {{path @root/system.tradecrafts name "score"}}
+        {{#if @root/party}}
+          <div class="tradecraft-panel-symbol">
+            {{ tradecraft.score }}
+          </div>
+        {{else}}
+          <button
+            id="{{ @root/appId }}-tradecraft-{{ tradecraft.key }}-score"
+            class='
+              tradecraft-panel-symbol
+              affix
+              updatable
+              {{formClasses
+              @root/document
+              path=(concat
+              "system.tradecrafts."
+              tradecraft.key
+              ".score")}}
+            '
+            type="button"
+            data-action="updatePaths"
+            data-icon="{{ tradecraft.icon }}"
+            data-paths="system.tradecrafts.{{ tradecraft.key }}.competence.raw system.tradecrafts.{{ tradecraft.key }}.score system.tradecrafts.{{ tradecraft.key }}.bonus"
+            data-title="{{ tradecraft.label }}"
+            data-tooltip="{{ tradecraft.scoreLabel }}"
+            data-tooltip-direction="RIGHT"
+            data-tooltip-class=""
+          >
+            <span class="unselected">
+              <span class="tradecraft-score-input tcenter ttransparent">{{ tradecraft.score }}</span>
             </span>
-          </span>
-          <span class="selected">
-            <span class="tradecraft-score-input tcenter ttransparent">
-              {{path @root/system._source.tradecrafts name "score"}}
+            <span class="selected">
+              <span class="tradecraft-score-input tcenter ttransparent">{{ tradecraft.source.score }}</span>
             </span>
-          </span>
-        </button>
+          </button>
+        {{/if}}
         <div
           class="tradecraft-panel-symbol grid-fill thelp"
-          data-tooltip='{{path @root/system.tradecrafts name "formula"}}'
+          data-tooltip="{{ tradecraft.modifier.formula }}"
           data-tooltip-class=""
           data-tooltip-direction="RIGHT"
         >
-          {{path @root/system.tradecrafts name "tag"}}
+          {{ tradecraft.modifier.tag }}
         </div>
       </div>
     {{/each}}

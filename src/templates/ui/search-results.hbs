@@ -16,7 +16,7 @@
   {{#each docs as |entry|}}
     {{> "teriock/ui/block"
       (merge
-        entry.doc.embedParts
+        (merge entry.doc.embedParts entry.parts)
         (object relative=@root.document.uuid hidden=entry.hidden))
     }}
   {{/each}}

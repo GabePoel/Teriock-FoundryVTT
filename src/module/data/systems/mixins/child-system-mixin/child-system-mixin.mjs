@@ -125,7 +125,7 @@ export default function ChildSystemMixin(Base) {
         action: "chatDoc",
         icon: TERIOCK.DISPLAY.icons.manifest.ui.chat,
         tooltip: _loc("TERIOCK.SYSTEMS.Child.MENU.shareWriteup"),
-        visible: this.parent.isViewer,
+        visible: this.parent.testUserPermission(game.user, "OBSERVER"),
         onClick: async () => await this.parent.toMessage(),
       }, {
         action: "toggleDisabledDoc",
@@ -186,9 +186,10 @@ export default function ChildSystemMixin(Base) {
 
     /** @inheritDoc */
     get embedParts() {
+      const observer = this.parent.testUserPermission(game.user, "OBSERVER");
       return Object.assign(super.embedParts, {
-        action: "executeDoc",
-        executable: true,
+        action: observer ? "executeDoc" : null,
+        executable: observer,
         makeTooltip: true,
         struck: this.parent.disabled,
       });
@@ -291,7 +292,9 @@ export default function ChildSystemMixin(Base) {
           group: "usage",
           icon: makeIcon(this.executionIcon, "contextMenu"),
           label: this.executionLabel,
-          visible: this.isExecutable,
+          visible: this.isExecutable && (this.actor && !this.actor.inCompendium
+            ? this.actor.isOwner
+            : this.parent.testUserPermission(game.user, "OBSERVER")),
           onClick: async () => await this.execute(),
         },
         {
@@ -338,6 +341,7 @@ export default function ChildSystemMixin(Base) {
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.shareText, "contextMenu"),
           label: _loc("TERIOCK.SYSTEMS.Child.MENU.shareWriteup"),
           onClick: this.parent.toMessage.bind(this.parent),
+          visible: this.parent.testUserPermission(game.user, "OBSERVER"),
         },
         this._getPanelCardContextMenuEntry(),
         {

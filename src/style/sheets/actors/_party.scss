@@ -1,0 +1,126 @@
+@use "../../mixins" as mixins;
+
+$member-row: 1.5em;
+$member-input: 1.25em;
+$member-gap: 0.25em;
+$member-radius: 3px;
+
+.party-sheet {
+  .window-content > .actor-tab {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .party-member {
+    --color-border: var(--color-light-4);
+    align-items: start;
+    flex-direction: row;
+    gap: 0.5em;
+    padding: 0.5em;
+    position: relative;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    user-select: none;
+
+    &:hover:not(:has(.actor-bar-overlay-inputs:hover)) {
+      @include mixins.frosted-block-hover;
+    }
+
+    &:active:not(:has(button:active, .actor-bar-overlay-inputs:active)) {
+      @include mixins.frosted-block-active;
+    }
+
+    &::after {
+      border-radius: inherit;
+    }
+
+    .party-member-img {
+      @include mixins.image-border(4px, 0.3, $member-radius, var(--color-border));
+      @include mixins.image-position;
+      @include mixins.warm-image-background;
+      flex: none;
+      height: 3 * $member-row + 2 * $member-gap;
+      width: 3 * $member-row + 2 * $member-gap;
+    }
+
+    .party-member-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: $member-gap;
+      min-width: 0;
+    }
+
+    .party-member-header {
+      align-items: center;
+      display: flex;
+      gap: 0.75em;
+      height: $member-row;
+    }
+
+    .party-member-name {
+      flex: 1;
+      font-size: 1.1em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .party-member-scaling {
+      white-space: nowrap;
+    }
+
+    .party-member-bars {
+      gap: $member-gap;
+    }
+
+    .actor-bar-container,
+    .actor-bar {
+      border-radius: $member-radius;
+    }
+
+    .actor-bar {
+      height: $member-row;
+    }
+
+    .actor-presence-container .actor-bar-actions {
+      width: auto;
+    }
+
+    .actor-bar-actions .take-harm-button {
+      font-size: var(--font-size-11);
+      height: 100%;
+      width: 1.75em;
+    }
+
+    .actor-bar-overlay-text,
+    .actor-bar-overlay-inputs {
+      font-size: 1em;
+    }
+
+    .actor-bar-overlay .actor-bar-overlay-inputs {
+      padding-inline: ($member-row - $member-input) * 0.5;
+
+      .party-member-input {
+        height: $member-input;
+      }
+    }
+  }
+
+  .tradecraft-panel,
+  .tradecraft-container {
+    grid-template-columns: 1.5em 30px 1fr 1fr 1fr 40px 30px;
+  }
+
+  .tradecraft-container > .tradecraft-panel-symbol {
+    height: 1.75em;
+  }
+
+  .party-tradecraft-img {
+    @include mixins.image-border(0, 0, 2px);
+    @include mixins.image-position;
+    @include mixins.warm-image-background;
+    height: 1.5em;
+    width: 1.5em;
+  }
+}

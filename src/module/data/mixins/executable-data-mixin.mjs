@@ -42,8 +42,8 @@ export default function ExecutableDataMixin(Base) {
     get _embedActions() {
       return Object.assign(super._embedActions ?? {}, {
         executeDoc: {
-          primary: async (event, relative) => await this.execute({ actor: relative?.actor, event }),
-          secondary: async (event, relative) => await this.execute({ actor: relative?.actor, event }),
+          primary: async (event, relative) => await this.execute({ actor: this.actor ?? relative?.actor, event }),
+          secondary: async (event, relative) => await this.execute({ actor: this.actor ?? relative?.actor, event }),
         },
       });
     }

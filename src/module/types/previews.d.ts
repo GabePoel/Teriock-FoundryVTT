@@ -13,6 +13,8 @@ declare global {
       optional?: boolean;
       /** Whether the group's entries can be sorted manually. Defaults to `true`. */
       sortable?: boolean;
+      /** Embed parts that override each entry's own. */
+      parts?: (doc: Teriock.Embeds.Embeddable) => Partial<Teriock.Embeds.EmbedParts>;
     };
 
     /** A single arranged preview within a {@link RenderedPreviewGroup}. */
@@ -21,6 +23,8 @@ declare global {
       doc: T;
       /** Whether the card is hidden by the current filter/search. */
       hidden: boolean;
+      /** Embed parts that override the document's own. */
+      parts?: Partial<Teriock.Embeds.EmbedParts>;
     };
 
     /** A group that's ready to render after arrangement (filtering/sorting/search). */

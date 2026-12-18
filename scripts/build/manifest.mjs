@@ -119,6 +119,7 @@ const DOCUMENT_TYPES = {
     environment: MERGED.parent,
     inventory: MERGED.parent,
     npc: MERGED.parent,
+    party: MERGED.parent,
     pc: MERGED.parent,
   },
   Card: { stone: {} },

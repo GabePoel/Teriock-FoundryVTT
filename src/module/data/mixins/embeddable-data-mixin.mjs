@@ -81,9 +81,10 @@ export default function EmbeddableDataMixin(Base) {
             if (!fn) { return; }
             ev.stopImmediatePropagation();
             ev.preventDefault();
-            if (["chatDoc", "executeDoc", "openDoc"].includes(action) || checkEditable(relative)) {
-              await fn(ev, relative);
-            }
+            const allowed = ["chatDoc", "executeDoc"].includes(action)
+              ? (this.getNearestDocument?.() ?? this).testUserPermission(game.user, "OBSERVER")
+              : action === "openDoc" || checkEditable(relative);
+            if (allowed) { await fn(ev, relative); }
           });
         }
         new TeriockContextMenu(element, ".teriock-block", this.getEmbedContextMenuEntries(relative), {

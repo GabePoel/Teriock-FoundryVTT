@@ -49,6 +49,7 @@ Links to the original pages with the authors can be found below.
 - [`./document/npc.svg`](https://game-icons.net/1x1/lorc/hood.html)
 - [`./document/package.svg`](https://game-icons.net/1x1/delapouite/stack.html)
 - [`./document/pact.svg`](https://game-icons.net/1x1/delapouite/scroll-quill.html)
+- [`./document/party.svg`](https://game-icons.net/1x1/delapouite/human-pyramid.html)
 - [`./document/pc.svg`](https://game-icons.net/1x1/lorc/cowled.html)
 - [`./document/power.svg`](https://game-icons.net/1x1/lorc/aura.html)
 - [`./document/property.svg`](https://game-icons.net/1x1/lorc/atomic-slashes.html)

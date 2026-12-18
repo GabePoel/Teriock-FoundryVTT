@@ -315,6 +315,7 @@ foundry.helpers.Hooks.once("init", function() {
   // Actor
   rs(d.TeriockActor, sa.EnvironmentSheet, "Environment", { types: ["environment"] });
   rs(d.TeriockActor, sa.InventorySheet, "Inventory", { types: ["inventory"] });
+  rs(d.TeriockActor, sa.PartySheet, "Party", { types: ["party"] });
   rs(d.TeriockActor, sa.PlayableActorSheet, "Playable", { types: ["creature", "npc", "pc"] });
   rs(d.TeriockActor, su.PanelSheet, "Panel", { makeDefault: false, types: d.TeriockActor.TYPES });
 

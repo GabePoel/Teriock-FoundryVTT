@@ -102,21 +102,6 @@
     inset: 0;
     position: absolute;
 
-    .take-harm-button {
-      @include mixins.centralize;
-      color: var(--color-light-2);
-      height: 2.25em;
-      width: 2.25em;
-
-      &:hover {
-        color: white !important;
-      }
-
-      &:active {
-        color: var(--color-light-2) !important;
-      }
-    }
-
     .actor-bar-overlay-inputs {
       opacity: 0;
       padding-inline: 0.25em;
@@ -134,9 +119,7 @@
       }
     }
 
-    &:hover,
-    &:focus-within,
-    &.active {
+    &:has(.actor-bar-overlay-inputs):is(:hover, :focus-within, .active) {
       .actor-bar-overlay-text {
         opacity: 0;
       }
@@ -153,6 +136,21 @@
     inset-block: 0;
     position: absolute;
     right: 0.375em;
+
+    .take-harm-button {
+      @include mixins.centralize;
+      color: var(--color-light-2);
+      height: 2.25em;
+      width: 2.25em;
+
+      &:hover {
+        color: white !important;
+      }
+
+      &:active {
+        color: var(--color-light-2) !important;
+      }
+    }
 
     > .teriock-info-icon {
       color: var(--color-light-2);
