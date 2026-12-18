@@ -29,3 +29,18 @@ export function wikiIndexToConfig(indexKey, localizationPrefix) {
 export function getTriggerGroup(trigger) {
   return Object.values(TERIOCK.CONFIG.trigger).find(g => g.choices?.[trigger]);
 }
+
+/**
+ * This spits out entries for the next dawn and dusk after the specified world time in the order they would occur. The
+ * time on each entry is the world time it occurs at.
+ * @param {number} time
+ * @returns {{ time: number, trigger: Teriock.System.TimeTrigger }[]}
+ * @category Triggers
+ */
+export function nextDawnDusk(time) {
+  const day = TERIOCK.CONFIG.time.day.convert();
+  return Object.entries(TERIOCK.CONFIG.trigger.time.dayFractions).map(([trigger, fraction]) => {
+    const offset = fraction * day;
+    return { time: (Math.floor((time - offset) / day) + 1) * day + offset, trigger };
+  }).sort((a, b) => a.time - b.time);
+}

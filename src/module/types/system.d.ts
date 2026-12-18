@@ -75,6 +75,8 @@ declare global {
       automation?: BaseAutomation;
       /** Triggered message data collected during dispatch keyed by source. */
       chatDataBySource?: Record<string, Partial<Teriock.Data.ChatMessageData>>;
+      /** The world time that passed for a time interval. */
+      deltaTime?: number;
       /** The source or its nearest ancestor effect. */
       effect?: TeriockActiveEffect;
       /** The execution that fired the trigger. */
@@ -174,5 +176,12 @@ declare global {
     type SerializablePrimitive = boolean | number | object | string | null;
 
     export type Serializable = SerializablePrimitive | SerializablePrimitive[];
+
+    export type TimeAdvancementOptions = {
+      teriock: {
+        /** Override which triggers can automatically fire. */
+        automaticTimeTriggers: TimeTrigger[];
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { UnitField } from "../../../data/fields/_module.mjs";
 import { TimeUnitModel } from "../../../data/models/unit-models/_module.mjs";
-import { checkActors, makeIconClass } from "../../../utils/_module.mjs";
+import { checkActors, makeIconClass, nextDawnDusk } from "../../../utils/_module.mjs";
 import { TeriockDialog } from "../../api/_module.mjs";
 import { DocumentSelector } from "../../dialogs/_module.mjs";
 import { HTMLDocumentIdElement } from "../../elements/_module.mjs";
@@ -20,7 +20,6 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
  * @typedef SidebarTriggerEntry
  * @property {"characters"|"relevant"} actors - Actors that can be selected.
  * @property {"characters"|"relevant"} checked - Actors that are selected by default.
- * @property {Teriock.System.TimeTrigger[]} [optionalTriggers] - Triggers that can optionally fire first.
  * @property {boolean} [passesTime] - Whether this can also cause time to pass.
  * @property {Teriock.System.TimeTrigger} trigger - The trigger this fires.
  */
@@ -31,6 +30,21 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
  * @mixes HandlebarsApplication
  */
 export default class TeriockWorldTab extends HandlebarsApplicationMixin(AbstractSidebarTab) {
+  /**
+   * Make checkboxes for the time triggers that automatically fire as time passes.
+   * @param {string} rootId
+   * @returns {HTMLDivElement}
+   */
+  static #makeAutomaticTimeTriggersGroup(rootId) {
+    const setting = game.settings.settings.get("teriock.automaticTimeTriggers");
+    return setting.type.toFormGroup({ hint: setting.hint, label: setting.name, localize: true, rootId }, {
+      columns: 3,
+      name: "automaticTimeTriggers",
+      type: "checkboxes",
+      value: Array.from(game.settings.get("teriock", "automaticTimeTriggers")),
+    });
+  }
+
   /**
    * Select actors to run a command on their user's clients.
    * @param {PointerEvent} _event
@@ -48,30 +62,34 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
    */
   static async #onPassTime(_event, target) {
     const { direction } = target.dataset;
+    const rootId = foundry.utils.randomID();
     const container = document.createElement("div");
     container.className = "teriock-form-container";
     container.append(
       new UnitField(TimeUnitModel).toFormGroup({
         label: "TERIOCK.TRIGGERS.SIDEBAR.FIELDS.time.label",
         localize: true,
-        rootId: foundry.utils.randomID(),
+        rootId,
       }, { name: "time", value: this.#passTime }),
     );
+    if (direction === "forwards") { container.append(TeriockWorldTab.#makeAutomaticTimeTriggersGroup(rootId)); }
     const content = document.createElement("div");
     content.append(container);
-    const time = await TeriockDialog.prompt({
+    const data = await TeriockDialog.prompt({
       content,
-      ok: { callback: (_event, button) => foundry.utils.expandObject(new FormDataExtended(button.form).object).time },
+      ok: { callback: (_event, button) => foundry.utils.expandObject(new FormDataExtended(button.form).object) },
       window: {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.time[direction], "title"),
         title: `TERIOCK.TRIGGERS.SIDEBAR.${direction}`,
       },
     });
-    if (!time) { return; }
-    this.#passTime = time;
-    const model = new TimeUnitModel(time);
+    if (!data) { return; }
+    this.#passTime = data.time;
+    const model = new TimeUnitModel(data.time);
     if (model.value <= 0) { return; }
-    await game.time.advance(direction === "backwards" ? -model.value : model.value);
+    await game.time.advance(direction === "backwards" ? -model.value : model.value, {
+      teriock: { automaticTimeTriggers: data.automaticTimeTriggers },
+    });
     ui.notifications.info(`TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.${direction}`, {
       format: { time: model.label.toLocaleLowerCase() },
       localize: true,
@@ -166,7 +184,6 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     resting: [{ actors: "relevant", checked: "characters", passesTime: true, trigger: "shortRest" }, {
       actors: "relevant",
       checked: "characters",
-      optionalTriggers: ["dusk", "dawn"],
       passesTime: true,
       trigger: "longRest",
     }],
@@ -195,87 +212,73 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
    * Fire a trigger for actors on their user's clients.
    * @param {string} group - The {@link TeriockWorldTab.GROUPS} key.
    * @param {Teriock.System.TimeTrigger} trigger
-   * @param {object} [options]
-   * @param {boolean} [options.prompt=true] - Select actors with a dialog instead of using the default ones.
    */
-  static async fire(group, trigger, { prompt = true } = {}) {
-    const { actors, checked, optionalTriggers = [], passesTime } = this.GROUPS[group].find(e => e.trigger === trigger);
+  static async fire(group, trigger) {
+    const { actors, checked, passesTime } = this.GROUPS[group].find(e => e.trigger === trigger);
     let data = {};
-    let selected = game.actors[checked];
-    if (prompt) {
-      const triggerLabel = TERIOCK.CONFIG.trigger.time.choices[trigger];
-      const prefix = "TERIOCK.TRIGGERS.SIDEBAR.FIELDS";
-      const rootId = foundry.utils.randomID();
-      const container = document.createElement("div");
-      container.className = "teriock-form-container";
-      if (optionalTriggers.length) {
-        const choices = Object.fromEntries(optionalTriggers.map(t => [t, TERIOCK.CONFIG.trigger.time.choices[t]]));
-        container.append(
-          new fields.SetField(new fields.StringField({ choices })).toFormGroup({
-            hint: _loc(`${prefix}.triggers.hint`, { trigger: triggerLabel }),
-            label: `${prefix}.triggers.label`,
-            localize: true,
-            rootId,
-          }, { columns: 2, name: "triggers", type: "checkboxes", value: [] }),
+    const triggerLabel = TERIOCK.CONFIG.trigger.time.choices[trigger];
+    const prefix = "TERIOCK.TRIGGERS.SIDEBAR.FIELDS";
+    const rootId = foundry.utils.randomID();
+    const container = document.createElement("div");
+    container.className = "teriock-form-container";
+    if (passesTime) {
+      const key = `${trigger}Time`;
+      container.append(
+        new fields.BooleanField().toFormGroup({
+          hint: `${prefix}.passTime.hint`,
+          label: `${prefix}.passTime.label`,
+          localize: true,
+          rootId,
+        }, { name: "passTime", value: true }),
+        game.settings.settings.get(`teriock.${key}`).type.toFormGroup({
+          hint: `${prefix}.time.hint`,
+          label: `${prefix}.time.label`,
+          localize: true,
+          rootId,
+        }, { name: "time", value: game.settings.get("teriock", key) }),
+        TeriockWorldTab.#makeAutomaticTimeTriggersGroup(rootId),
+      );
+    }
+    const content = document.createElement("div");
+    if (container.childElementCount) { content.append(container); }
+    const selected = await DocumentSelector.selectMulti(game.actors[actors], {
+      checked: game.actors[checked].map(a => a.uuid),
+      content,
+      icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "title"),
+      noDocumentsMessage: _loc("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.noActors", {
+        trigger: triggerLabel.toLocaleLowerCase(),
+      }),
+      title: triggerLabel,
+      onConfirm: (_event, button) => {
+        data = foundry.utils.expandObject(new FormDataExtended(button.form).object);
+      },
+      render: (_event, dialog) => {
+        const passTime = dialog.form.elements.namedItem("passTime");
+        if (!passTime) { return; }
+        const groups = ["time", "automaticTimeTriggers"].map(n =>
+          dialog.form.elements.namedItem(n).closest(".form-group")
         );
-      }
-      if (passesTime) {
-        const key = `${trigger}Time`;
-        container.append(
-          new fields.BooleanField().toFormGroup({
-            hint: `${prefix}.passTime.hint`,
-            label: `${prefix}.passTime.label`,
-            localize: true,
-            rootId,
-          }, { name: "passTime", value: true }),
-          game.settings.settings.get(`teriock.${key}`).type.toFormGroup({
-            hint: `${prefix}.time.hint`,
-            label: `${prefix}.time.label`,
-            localize: true,
-            rootId,
-          }, { name: "time", value: game.settings.get("teriock", key) }),
-        );
-      }
-      const content = document.createElement("div");
-      if (container.childElementCount) { content.append(container); }
-      selected = await DocumentSelector.selectMulti(game.actors[actors], {
-        checked: game.actors[checked].map(a => a.uuid),
-        content,
-        icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "title"),
-        noDocumentsMessage: _loc("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.noActors", {
-          trigger: triggerLabel.toLocaleLowerCase(),
-        }),
-        title: triggerLabel,
-        onConfirm: (_event, button) => {
-          data = foundry.utils.expandObject(new FormDataExtended(button.form).object);
-        },
-        render: (_event, dialog) => {
-          const passTime = dialog.form.elements.namedItem("passTime");
-          if (!passTime) { return; }
-          const timeGroup = dialog.form.elements.namedItem("time").closest(".form-group");
-          const toggle = () => {
-            timeGroup.hidden = !passTime.checked;
-          };
-          passTime.addEventListener("change", toggle);
-          toggle();
-        },
-      });
-      if (!selected) { return; }
-      if (data.passTime) {
-        const time = new TimeUnitModel(data.time);
-        if (time.value > 0) {
-          await game.time.advance(time.value, { teriock: { dawnDusk: false } });
-          ui.notifications.info("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.forwards", {
-            format: { time: time.label.toLocaleLowerCase() },
-            localize: true,
-          });
-        }
+        const toggle = () => {
+          for (const group of groups) { group.hidden = !passTime.checked; }
+        };
+        passTime.addEventListener("change", toggle);
+        toggle();
+      },
+    });
+    if (!selected) { return; }
+    if (data.passTime) {
+      const time = new TimeUnitModel(data.time);
+      if (time.value > 0) {
+        await game.time.advance(time.value, { teriock: { automaticTimeTriggers: data.automaticTimeTriggers } });
+        ui.notifications.info("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.forwards", {
+          format: { time: time.label.toLocaleLowerCase() },
+          localize: true,
+        });
       }
     }
-    const keys = [...optionalTriggers.filter(t => data.triggers?.includes(t)), trigger];
     for (const [user, userActors] of Map.groupBy(selected, a => a.triggerUser)) {
-      user.query("teriock.runCommand", { keys, uuids: userActors.map(a => a.uuid) }).catch(err =>
-        console.error(`Failed to run ${keys.join(", ")} for ${user.name}.`, err)
+      user.query("teriock.runCommand", { keys: [trigger], uuids: userActors.map(a => a.uuid) }).catch(err =>
+        console.error(`Failed to run ${trigger} for ${user.name}.`, err)
       );
     }
   }
@@ -395,33 +398,3 @@ function renderWorldTime() {
 Hooks.on("updateWorldTime", renderWorldTime);
 
 Hooks.once("teriock.identifiersInit", () => ui.world?.render({ parts: ["settings"] }));
-
-/**
- * The next dawn and dusk after a time, soonest first.
- * @param {number} time
- * @returns {{ time: number, trigger: Teriock.System.TimeTrigger }[]}
- */
-function nextDawnDusk(time) {
-  const day = TERIOCK.CONFIG.time.day.convert();
-  return Object.entries(TERIOCK.CONFIG.trigger.time.dayFractions).map(([trigger, fraction]) => {
-    const offset = fraction * day;
-    return { time: (Math.floor((time - offset) / day) + 1) * day + offset, trigger };
-  }).sort((a, b) => a.time - b.time);
-}
-
-/**
- * Fire dawn and dusk triggers when world time passes them.
- * @param {number} worldTime
- * @param {number} deltaTime
- * @param {object} options
- * @see {@link hookEvents.updateWorldTime}
- */
-async function fireDawnDuskTriggers(worldTime, deltaTime, options) {
-  const mode = game.settings.get("teriock", "dawnDuskTriggers");
-  if (mode === "disabled" || !game.user.isActiveGM || deltaTime <= 0 || options.teriock?.dawnDusk === false) {
-    return;
-  }
-  const passed = nextDawnDusk(worldTime - deltaTime).filter(p => p.time <= worldTime);
-  for (const { trigger } of passed) { await TeriockWorldTab.fire("time", trigger, { prompt: mode === "optional" }); }
-}
-Hooks.on("updateWorldTime", fireDawnDuskTriggers);

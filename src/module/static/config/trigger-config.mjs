@@ -88,6 +88,7 @@ const triggerConfig = {
   },
   time: {
     alwaysAvailable: true,
+    automaticTimeTriggers: ["dawn", "dusk", "timeInterval"],
     choices: {
       dawn: "TERIOCK.TRIGGERS.Time.choices.dawn",
       dusk: "TERIOCK.TRIGGERS.Time.choices.dusk",
@@ -95,6 +96,7 @@ const triggerConfig = {
       sessionEnd: "TERIOCK.TRIGGERS.Time.choices.sessionEnd",
       sessionStart: "TERIOCK.TRIGGERS.Time.choices.sessionStart",
       shortRest: "TERIOCK.TRIGGERS.Time.choices.shortRest",
+      timeInterval: "TERIOCK.TRIGGERS.Time.choices.timeInterval",
     },
     dayFractions: { dawn: 0.25, dusk: 0.75 },
     label: "TERIOCK.TRIGGERS.Time.label",

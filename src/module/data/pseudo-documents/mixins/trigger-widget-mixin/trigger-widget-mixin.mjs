@@ -1,11 +1,14 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
-import { formatDynamicSelectOptions, getTriggerGroup } from "../../../../utils/_module.mjs";
+import { formatDynamicSelectOptions, getTriggerGroup, nextDawnDusk } from "../../../../utils/_module.mjs";
+import { UnitField } from "../../../fields/_module.mjs";
 import { qualifierField } from "../../../fields/tools/builders.mjs";
+import { TimeUnitModel } from "../../../models/_module.mjs";
 
 const { fields } = foundry.data;
 
 /**
  * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
+ * @import * as hookEvents from "@client/hooks.mjs";
  */
 
 /**
@@ -41,6 +44,7 @@ export default function TriggerWidgetMixin(Base) {
       return Object.assign(super.defineSchema(), {
         triggerQualifier: qualifierField({ initial: "1" }),
         triggers: new fields.SetField(new fields.StringField({ choices: this._getTriggerChoices(true) })),
+        triggerTimeInterval: new UnitField(TimeUnitModel, { initial: { raw: 1, unit: "hour" } }),
       });
     }
 
@@ -59,6 +63,7 @@ export default function TriggerWidgetMixin(Base) {
     get _triggerPaths() {
       if (!this.canHaveTriggers) { return []; }
       const paths = ["triggers"];
+      if (this.activeTriggers.has("timeInterval")) { paths.push("triggerTimeInterval"); }
       if (this.activeTriggers.size) { paths.push("triggerQualifier"); }
       return paths;
     }
@@ -112,9 +117,36 @@ export default function TriggerWidgetMixin(Base) {
       if (!this.activeTriggers.has(trigger)) { return false; }
       if (!this.active || !this.isPassive || !this.documentAllowsTrigger) { return false; }
       if (getTriggerGroup(trigger)?.self && !this.isOwnDocument(scope.source)) { return false; }
+      if (trigger === "timeInterval") {
+        const interval = this.triggerTimeInterval.value;
+        const elapsed = game.time.worldTime - (this.getNearestDocument("ActiveEffect")?.start?.time ?? 0);
+        scope.amount = Math.floor(elapsed / interval) - Math.floor((elapsed - scope.deltaTime) / interval);
+        if (!(scope.amount > 0)) { return false; }
+      }
       return BaseRoll.qualify(this.triggerQualifier, () => this._getFireRollData(scope));
     }
   }
 
   return TriggerWidget;
 }
+
+/**
+ * Fire automatic time triggers when world time moves forwards.
+ * @param {number} worldTime
+ * @param {number} deltaTime
+ * @param {Partial<Teriock.System.TimeAdvancementOptions>} options
+ * @see {@link hookEvents.updateWorldTime}
+ */
+async function fireAutomaticTimeTriggers(worldTime, deltaTime, options) {
+  if (!game.user.isActiveGM || deltaTime <= 0) { return; }
+  const automatic = new Set(
+    options.teriock?.automaticTimeTriggers ?? game.settings.get("teriock", "automaticTimeTriggers"),
+  );
+  const actors = game.actors.relevant;
+  const passed = nextDawnDusk(worldTime - deltaTime).filter(p => p.time <= worldTime && automatic.has(p.trigger));
+  for (const { trigger } of passed) { await Promise.all(actors.map(a => a.fireTrigger(trigger))); }
+  if (automatic.has("timeInterval")) {
+    await Promise.all(actors.map(a => a.fireTrigger("timeInterval", { deltaTime })));
+  }
+}
+Hooks.on("updateWorldTime", fireAutomaticTimeTriggers);

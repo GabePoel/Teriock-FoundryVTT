@@ -301,16 +301,18 @@ function getMenuSettings() {
         general: {
           icon: TERIOCK.DISPLAY.icons.manifest.ui.settings,
           settings: {
-            dawnDuskTriggers: {
-              // no sort
-              choices: {
-                automatic: "TERIOCK.SETTINGS.dawnDuskTriggers.choices.automatic",
-                optional: "TERIOCK.SETTINGS.dawnDuskTriggers.choices.optional",
-                disabled: "TERIOCK.SETTINGS.dawnDuskTriggers.choices.disabled",
-              },
-              default: "optional",
+            automaticTimeTriggers: {
+              inputType: "checkboxes",
               scope: "world",
-              type: String,
+              type: new fields.SetField(
+                new fields.StringField({
+                  choices: () => {
+                    const { automaticTimeTriggers, choices } = TERIOCK.CONFIG.trigger.time;
+                    return Object.fromEntries(automaticTimeTriggers.map(t => [t, choices[t]]));
+                  },
+                }),
+                { initial: TERIOCK.CONFIG.trigger.time.automaticTimeTriggers },
+              ),
             },
             playerMacrosFolderName: { default: "Player Macros", scope: "world", type: String },
             preserveTargetRegions: { default: true, scope: "world", type: Boolean },
