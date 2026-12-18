@@ -149,10 +149,14 @@ export async function progressBar(arr, message, callback, options = {}) {
   const count = arr.length;
   if (!count) { return; }
   const progress = ui.notifications[style](message, { pct: 0, progress: true });
+  let done = 0;
   for (let i = 0; i < count; i += batch) {
-    const chunk = arr.slice(i, i + batch);
-    await Promise.all(chunk.map(item => callback(item)));
-    ui.notifications.update(progress, { pct: Math.min((i + batch) / count, 1) });
+    await Promise.all(
+      arr.slice(i, i + batch).map(async item => {
+        await callback(item);
+        ui.notifications.update(progress, { pct: ++done / count });
+      }),
+    );
   }
 }
 

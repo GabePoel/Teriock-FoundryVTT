@@ -357,8 +357,7 @@ export default class IdentifiersRegistry {
   async trackCompendium(pack) {
     const metadata = pack.documentClass?.documentMetadata?.identifier;
     if (metadata?.trackEmbeds) {
-      const index = await pack.getIndex();
-      await Promise.all(index.map(d => foundry.utils.fromUuid(d.uuid)));
+      await pack.getDocuments();
     } else if (metadata?.track) {
       const fields = ["name", "system.slug", "system._sup"];
       if (pack.documentName === "Item") { fields.push(...Object.values(TYPE_FIELDS).map(f => `system.${f}`)); }
@@ -382,7 +381,8 @@ export default class IdentifiersRegistry {
     await teriock.utils.progressBar(
       game.packs.contents,
       _loc("TERIOCK.OPERATIONS.loadingIdentifiers"),
-      p => this.trackCompendium(p),
+      p => this.trackCompendium(p).catch(err => console.error(`Failed to track identifiers in ${p.collection}.`, err)),
+      { batch: game.packs.size },
     );
   }
 
