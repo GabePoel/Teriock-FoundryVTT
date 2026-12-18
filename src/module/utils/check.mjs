@@ -6,16 +6,14 @@
  * Check if what's provided exists or is an empty array or set.
  * @param {Teriock.System.Existable<*>} existable
  * @param {string} [message]
- * @param {string} [type]
- * @param {object} [options]
  * @returns {boolean}
  */
-export function checkExists(existable, message, type = "error", options = { localize: true }) {
+export function checkExists(existable, message) {
   let valid = true;
   if (!existable) { valid = false; }
   if (Array.isArray(existable) && !existable.length) { valid = false; }
   if (existable instanceof Set && existable.size === 0) { valid = false; }
-  if (message && !valid) { ui.notifications.notify(message, type, options); }
+  if (message && !valid) { ui.notifications.error(message, { localize: true }); }
   return valid;
 }
 
