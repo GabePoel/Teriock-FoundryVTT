@@ -123,7 +123,7 @@ export function performPreLocalization(config) {
     e.name = _loc(e.name);
   });
   for (const model of _preLocalizationDataModelRegistrations) {
-    model.localize();
+    foundry.helpers.Localization.localizeDataModel(model);
   }
 }
 

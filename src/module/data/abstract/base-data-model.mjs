@@ -24,14 +24,6 @@ export default class BaseDataModel extends mixClasses(DataModel, AbstractDataMix
   }
 
   /**
-   * Localize this data model.
-   */
-  static localize() {
-    if (!game?.teriock.i18nReady) { return; }
-    foundry.helpers.Localization.localizeDataModel(this);
-  }
-
-  /**
    * Mark this data model to be localized.
    */
   static preLocalize() {

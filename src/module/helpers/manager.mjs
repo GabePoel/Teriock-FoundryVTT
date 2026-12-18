@@ -35,12 +35,6 @@ export default class TeriockManager {
   commands;
 
   /**
-   * Whether i18n localization is ready.
-   * @type {boolean}
-   */
-  i18nReady = false;
-
-  /**
    * The singleton identifiers registry.
    * @type {IdentifiersRegistry}
    */
