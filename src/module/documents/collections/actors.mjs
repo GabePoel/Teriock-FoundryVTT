@@ -32,17 +32,16 @@ export default class TeriockActors extends Actors {
   }
 
   /**
-   * All the currently relevant playable actors. They are either visible, PCs, explicitly set, or members of a relevant
-   * party.
+   * All the currently relevant actors.
    * @returns {TeriockActor[]}
    */
   get relevant() {
     const pinned = Array.from(game.settings.get("teriock", "relevantActors"), id => this.get(id)).filter(Boolean);
-    const actors = new Set([...this.characters, ...pinned, ...this.visible]);
+    const actors = new Set([...this.characters, ...pinned, ...this.viewed]);
     for (const actor of actors) {
       if (actor.type === "party") { actor.system.actors.forEach(member => actors.add(member)); }
     }
-    return Array.from(actors).filter(actor => actor.system.metadata.playable);
+    return Array.from(actors).filter(actor => actor.type !== "party");
   }
 
   /**
@@ -72,10 +71,10 @@ export default class TeriockActors extends Actors {
   }
 
   /**
-   * All the actors visible in the current scene.
+   * All the actors with tokens in the viewed scene.
    * @returns {TeriockActor[]}
    */
-  get visible() {
+  get viewed() {
     return Array.from(new Set(game.scenes.viewed?.tokens.map(token => token.actor).filter(Boolean) ?? []));
   }
 }

@@ -199,9 +199,9 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
   static PARTS = {
     header: { template: "teriock/sidebar/world/header" },
     ...Object.fromEntries(
-      Object.keys(this.GROUPS).map(group => [group, { template: "teriock/sidebar/world/buttons" }]),
+      Object.keys(this.GROUPS).map(group => [group, { template: "teriock/sidebar/world/sections" }]),
     ),
-    settings: { template: "teriock/sidebar/world/settings" },
+    settings: { template: "teriock/sidebar/world/sections" },
     description: { template: "teriock/sidebar/world/description" },
   };
 
@@ -298,17 +298,10 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
 
   /** @inheritDoc */
   async _prepareContext(options) {
-    const settings = Object.fromEntries(["relevantActors", "terrains", "worldEffects"].map(key => {
-      const { name, type } = game.settings.settings.get(`teriock.${key}`);
-      return [key, { field: type, label: name, value: Array.from(game.settings.get("teriock", key)) }];
-    }));
-    const uuids = game.actors.map(a => a.uuid);
-    settings.relevantActors.input = (_field, config) => HTMLDocumentIdElement.create({ ...config, uuids });
     const [next] = nextDawnDusk(game.time.worldTime);
     const minute = TERIOCK.CONFIG.time.minute.convert();
     const remaining = Math.ceil((next.time - game.time.worldTime) / minute) * minute;
     return Object.assign(await super._prepareContext(options), {
-      disabled: !game.user.isGM,
       nextDawnDusk: {
         icon: makeIconClass(TERIOCK.CONFIG.command[next.trigger].icon, "button"),
         label: _loc("TERIOCK.TRIGGERS.SIDEBAR.untilTrigger", {
@@ -316,7 +309,6 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
           trigger: TERIOCK.CONFIG.trigger.time.choices[next.trigger],
         }),
       },
-      settings,
       worldTime: game.time.calendar.format(undefined, "date"),
       worldTitle: game.world.title,
     });
@@ -327,31 +319,48 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     context = await super._preparePartContext(partId, context, options);
     if (partId === "description") { context.description = await TeriockTextEditor.enrichHTML(game.world.description); }
     if (partId === "settings") {
-      context.buttons = [{
-        action: "applyWorldEffects",
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.apply, "button"),
-        label: "TERIOCK.ACTIVATIONS.AddDocuments.BUTTON.generic",
-        type: "button",
-      }, {
-        action: "removeWorldEffects",
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.undo, "button"),
-        label: "TERIOCK.COMMON.Remove",
-        type: "button",
-      }];
+      const disabled = !game.user.isGM;
+      const settings = {
+        relevantActors: {
+          input: (_field, config) => HTMLDocumentIdElement.create({ ...config, uuids: game.actors.map(a => a.uuid) }),
+        },
+        terrains: {},
+        worldEffects: {
+          buttons: [{
+            action: "applyWorldEffects",
+            icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.apply, "button"),
+            label: "TERIOCK.ACTIVATIONS.AddDocuments.BUTTON.generic",
+            type: "button",
+          }, {
+            action: "removeWorldEffects",
+            icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.undo, "button"),
+            label: "TERIOCK.COMMON.Remove",
+            type: "button",
+          }],
+        },
+      };
+      if (disabled) { delete settings.relevantActors; }
+      context.sections = Object.entries(settings).map(([key, entry]) => {
+        const { hint, name, type } = game.settings.settings.get(`teriock.${key}`);
+        const value = Array.from(game.settings.get("teriock", key));
+        return { ...entry, disabled, field: type, hint, label: name, name: key, value };
+      });
     }
     const triggers = this.constructor.GROUPS[partId];
     if (triggers) {
-      context.label = `TERIOCK.TRIGGERS.SIDEBAR.${partId}`;
-      context.buttons = triggers.map(({ trigger }) => ({
-        action: "fire",
-        data: { group: partId, trigger },
-        icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "button"),
-        label: TERIOCK.CONFIG.trigger.time.choices[trigger],
-        type: "button",
-      }));
+      context.sections = [{
+        buttons: triggers.map(({ trigger }) => ({
+          action: "fire",
+          data: { group: partId, trigger },
+          icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "button"),
+          label: TERIOCK.CONFIG.trigger.time.choices[trigger],
+          type: "button",
+        })),
+        label: `TERIOCK.TRIGGERS.SIDEBAR.${partId}`,
+      }];
     }
     if (partId === "time") {
-      context.buttons.unshift(
+      context.sections[0].buttons.unshift(
         ...["backwards", "forwards"].map(direction => ({
           action: "passTime",
           data: { direction },

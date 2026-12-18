@@ -505,10 +505,12 @@ export function registerSettings() {
   }
   const worldSettings = {
     relevantActors: {
+      hint: "TERIOCK.SETTINGS.relevantActors.hint",
       type: new fields.SetField(new fields.ForeignDocumentField(foundry.documents.BaseActor, { idOnly: true })),
       onChange: () => ui.world?.render(),
     },
     terrains: {
+      hint: "TERIOCK.SETTINGS.terrains.hint",
       type: terrainsField(),
       onChange: () => {
         ui.world?.render();

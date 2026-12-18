@@ -1,45 +1,43 @@
-<div class="world-settings">
-  {{#unless disabled}}
+<div class="world-sections">
+  {{#each sections as |section|}}
     <section class="standard-form">
-      <h4 class="divider">{{localize settings.relevantActors.label}}</h4>
-      {{formInput
-        settings.relevantActors.field
-        input=settings.relevantActors.input
-        name="relevantActors"
-        value=settings.relevantActors.value
-      }}
+      <h4 class="divider">{{localize section.label}}</h4>
+      {{#if section.field}}
+        {{formInput
+          section.field
+          disabled=section.disabled
+          input=section.input
+          name=section.name
+          value=section.value
+        }}
+      {{/if}}
+      {{#if section.hint}}
+        <p class="hint">
+          {{localize section.hint}}
+        </p>
+      {{/if}}
+      {{#if section.buttons}}
+        <div class="tgrid g2">
+          {{#each section.buttons as |button|}}
+            <button
+              type="{{ button.type }}"
+              data-action="{{ button.action }}"
+              {{#each button.data}}
+                data-{{ @key }}="{{ this }}"
+              {{/each}}
+            >
+              {{#if button.icon}}
+                <i class="{{ button.icon }}" inert></i>
+              {{/if}}
+              {{#if button.label}}
+                <span>
+                  {{localize button.label}}
+                </span>
+              {{/if}}
+            </button>
+          {{/each}}
+        </div>
+      {{/if}}
     </section>
-  {{/unless}}
-  <section class="standard-form">
-    <h4 class="divider">{{localize settings.terrains.label}}</h4>
-    {{formInput
-      settings.terrains.field
-      disabled=disabled
-      name="terrains"
-      value=settings.terrains.value
-    }}
-  </section>
-  <section class="standard-form">
-    <h4 class="divider">{{localize settings.worldEffects.label}}</h4>
-    {{formInput
-      settings.worldEffects.field
-      disabled=disabled
-      name="worldEffects"
-      value=settings.worldEffects.value
-    }}
-    <div class="tgrid g2">
-      {{#each buttons as |button|}}
-        <button type="{{ button.type }}" data-action="{{ button.action }}">
-          {{#if button.icon}}
-            <i class="{{ button.icon }}" inert></i>
-          {{/if}}
-          {{#if button.label}}
-            <span>
-              {{localize button.label}}
-            </span>
-          {{/if}}
-        </button>
-      {{/each}}
-    </div>
-  </section>
+  {{/each}}
 </div>
