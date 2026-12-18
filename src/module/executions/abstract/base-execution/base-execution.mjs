@@ -190,7 +190,7 @@ export default class BaseExecution extends BaseDataModel {
           this.targets,
           ([{ actor, document }, rollIds]) => ({
             actorUuid: actor?.uuid,
-            img: document.img || TERIOCK.DISPLAY.thumbnails.manifest.document.pc,
+            img: document.img,
             name: document.name,
             rollIds: Array.from(rollIds),
             tokenUuid: document.uuid,

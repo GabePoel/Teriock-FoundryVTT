@@ -1,7 +1,14 @@
-import { dedent, makeIconClass, makeMedia, mixClasses } from "../../utils/_module.mjs";
+import { makeIconClass, makeMedia, mixClasses } from "../../utils/_module.mjs";
 import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
 const { ChatMessage } = foundry.documents;
+
+const videoObserver = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (isIntersecting) { target.play().catch(() => {}); }
+    else { target.pause(); }
+  }
+});
 
 /**
  * @import { ApplicationConfiguration, ApplicationHeaderControlsEntry } from "@client/applications/_types.mjs";
@@ -40,11 +47,9 @@ export default class TeriockChatMessage extends mixClasses(ChatMessage, BaseDocu
    */
   static async fromImg(img, options = {}) {
     if (!img) { return; }
+    const media = makeMedia(img, { alt: options.name, cssClass: "teriock-image", dataset: { openable: true } });
     await this.create({
-      content: dedent(`
-      <div class="timage" data-src="${img}" style="display: flex; justify-content: center;" data-openable="true">
-        ${makeMedia(img, { alt: options.name, cssClass: "teriock-image", dataset: { openable: true } })}
-      </div>`),
+      content: `<div class="timage">${media}</div>`,
       speaker: this.getSpeaker({ actor: options.actor }),
       type: "shared",
     }, { defaultMode: true });
@@ -71,7 +76,7 @@ export default class TeriockChatMessage extends mixClasses(ChatMessage, BaseDocu
    */
   get speakerImg() {
     return this.system.img ?? this.speakerToken?.img ?? this.constructor.getSpeakerActor(this.speaker)?.img
-      ?? this.author.avatar;
+      ?? this.author?.avatar ?? CONST.DEFAULT_TOKEN;
   }
 
   /**
@@ -107,6 +112,9 @@ export default class TeriockChatMessage extends mixClasses(ChatMessage, BaseDocu
   async renderHTML(options = {}) {
     const context = await this.system._prepareContext(options);
     const element = await super.renderHTML(context);
+    //
+    for (const img of element.querySelectorAll("img[loading='lazy']")) { img.loading = "eager"; }
+    for (const video of element.querySelectorAll("video[autoplay]")) { videoObserver.observe(video); }
     await this.system._onRender(context, { element, ...options });
     return element;
   }

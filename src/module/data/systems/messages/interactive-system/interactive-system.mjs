@@ -40,7 +40,11 @@ export default class InteractiveSystem extends BaseMessageSystem {
       targets: new fields.ArrayField(
         new fields.SchemaField({
           actorUuid: new fields.DocumentUUIDField({ initial: null, nullable: true, type: "Actor" }),
-          img: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
+          img: new fields.FilePathField({
+            categories: ["IMAGE", "VIDEO"],
+            initial: TERIOCK.DISPLAY.thumbnails.manifest.document.pc,
+            nullable: false,
+          }),
           name: new fields.StringField(),
           rollIds: new fields.SetField(new fields.DocumentIdField()),
           tokenUuid: new fields.DocumentUUIDField({ initial: null, nullable: true, type: "Token" }),
