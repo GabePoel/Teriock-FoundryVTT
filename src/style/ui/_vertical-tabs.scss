@@ -20,13 +20,14 @@
 
 .teriock-vertical-tab {
   @include mixins.centralize;
+  --tab-edge-color: var(--color-cool-4);
   background: var(--color-cool-5);
-  border: 1px solid var(--color-cool-4);
+  border: 1px solid var(--tab-edge-color);
   border-left: 1px solid var(--color-border);
   border-radius: 0 6px 6px 0;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
   color: var(--color-text-selection);
-  cursor: default;
+  cursor: pointer;
   height: 2.75em;
   overflow: hidden;
   padding: 0;
@@ -54,52 +55,25 @@
     z-index: 1;
   }
 
-  &:hover {
-    border: 1px solid var(--color-cool-3);
-    border-left: 1px solid var(--color-border);
-    color: white;
-    cursor: pointer;
-    width: 2.5em;
-
-    &::before {
-      opacity: 1;
-    }
-  }
-
-  &:focus,
-  &:focus-visible {
-    border: 1px solid var(--color-cool-3);
-    border-left: 1px solid var(--color-border);
+  &:is(:hover, :focus, :active, .active) {
+    --tab-edge-color: var(--color-cool-3);
     color: white;
     outline: none;
     width: 2.5em;
+  }
 
-    &::before {
-      opacity: 1;
-    }
+  &:is(:hover, :focus, :active)::before {
+    opacity: 1;
   }
 
   &.active {
-    border: 1px solid var(--color-warm-2);
-    border-left: 1px dashed var(--color-border);
-    color: white;
-    outline: none;
-    width: 2.5em;
+    --tab-edge-color: var(--color-warm-2);
+    border-left-style: dashed;
   }
 
   &:active {
-    border: 1px solid var(--color-warm-1);
-    border-left: 1px solid var(--color-border);
-    color: white;
-    width: 2.5em;
-
-    i {
-      opacity: 1;
-    }
-
-    &::before {
-      opacity: 1;
-    }
+    --tab-edge-color: var(--color-warm-1);
+    border-left-style: solid;
   }
 
   .mdi-pentagram {
@@ -152,10 +126,7 @@
       z-index: 0;
     }
 
-    &:hover,
-    &:focus,
-    &:focus-visible,
-    &.active {
+    &:is(:hover, :focus, .active) {
       background: var(--color-warm-2);
       box-shadow: none;
       outline: none;

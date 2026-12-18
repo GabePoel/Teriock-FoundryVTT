@@ -12,48 +12,27 @@
   .teriock-panel {
     border: none;
     overflow: auto;
-
-    .teriock-panel-header {
-      background: none;
-      cursor: unset;
-      padding: var(--panel-padding);
-
-      .teriock-panel-image {
-        cursor: unset;
-      }
-
-      &:hover {
-        background: none;
-
-        .teriock-panel-header-icon {
-          opacity: 1;
-        }
-      }
-    }
-
-    .teriock-panel-header-expander {
-      display: none !important;
-    }
-  }
-}
-
-.teriock-chat-message-content {
-  --panel-padding: 8px;
-
-  .timage {
-    @include mixins.inverse-roll-style;
-    overflow: hidden;
-
-    img, video {
-      width: 100%;
-    }
   }
 }
 
 .teriock-panel-body {
-  @include mixins.gapped;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   margin: 8px var(--panel-padding) var(--panel-padding);
-  opacity: 1;
+
+  > * {
+    position: relative;
+
+    & + *::before {
+      border-top: var(--panel-divider);
+      content: "";
+      left: 0;
+      position: absolute;
+      right: 0;
+      top: -8px;
+    }
+  }
 
   &:not(:has(*)) {
     display: none;
@@ -70,7 +49,7 @@
 }
 
 .teriock-panel {
-  @include mixins.inverse-roll-style;
+  @include mixins.roll-style;
   overflow: hidden;
   --panel-padding: 8px;
   width: 100%;
@@ -78,33 +57,13 @@
   .teriock-panel {
     border-radius: 2px;
 
-    .teriock-panel-header {
-      cursor: default;
-
-      &:hover {
-        background: none;
-      }
-    }
     .teriock-panel-content {
       display: none;
-    }
-
-    .teriock-panel-header {
-      .teriock-panel-header-expander {
-        display: none;
-      }
-
-      &:hover {
-        .teriock-panel-header-icon {
-          opacity: 1;
-        }
-      }
     }
   }
 
   .teriock-panel-content {
     @include mixins.collapsible;
-    @include mixins.collapsible-open;
 
     .teriock-panel-spacer {
       overflow: hidden;
@@ -128,11 +87,8 @@
     flex-direction: row;
     padding: 8px;
     position: relative;
+    user-select: none;
     width: 100%;
-
-    * {
-      user-select: none;
-    }
 
     &:hover {
       background-color: var(--color-panel-header-hover);
@@ -249,112 +205,132 @@
     }
   }
 
-  .teriock-panel-table {
-    @include mixins.panel-subsection;
-    margin-top: 0.25em;
-    min-width: 0;
+  .teriock-panel-subsection {
+    background: var(--color-panel-associations-background);
+    border: 1px solid var(--color-panel-edge);
+    border-radius: 2px;
+    box-shadow: 0 0 2px var(--color-panel-associations-shadow-color) inset;
+    overflow: hidden;
+    user-select: none;
 
-    .teriock-panel-table-content {
-      @include mixins.collapsible;
-      @include mixins.collapsible-open;
-      min-width: 0;
-
-      .teriock-panel-table-spacer {
-        border-top: 1px dotted var(--color-panel-associations-border);
-        min-width: 0;
-        overflow: hidden;
-        overflow-x: auto;
-
-        table {
-          margin: 0;
-          max-width: none;
-          min-width: 100%;
-          width: max-content;
-        }
-
-        .roll-table-embed {
-          thead {
-            border-bottom: 1px dotted var(--color-panel-associations-border);
-            border-width: 0 0 1px;
-          }
-        }
-      }
-    }
-
-    @include mixins.panel-subsection-collapsed(".teriock-panel-table-content", ".teriock-panel-table-expander");
-
-    .teriock-panel-table-title {
-      @include mixins.text-subtle;
-      @include mixins.panel-subsection-toggle;
-
-      .teriock-panel-table-icon {
-        @include mixins.panel-subsection-toggle-icon;
+    &.collapsed {
+      .teriock-panel-subsection-content {
+        @include mixins.collapsible-closed;
       }
 
-      .teriock-panel-table-name {
-        @include mixins.text-cutoff;
-      }
-
-      .teriock-panel-table-expander {
-        @include mixins.panel-subsection-toggle-expander;
+      .teriock-panel-subsection-expander {
+        transform: rotate(-90deg);
       }
     }
   }
 
-  .teriock-panel-association {
-    @include mixins.panel-subsection;
+  .teriock-panel-subsection-title {
+    @include mixins.centralize;
+    @include mixins.text-subtle;
+    cursor: pointer;
+    gap: 2px;
+    height: 2em;
+    position: relative;
+    transition: 100ms;
 
-    .teriock-panel-association-card-container {
-      @include mixins.collapsible;
-      @include mixins.collapsible-open;
-
-      .teriock-panel-association-card-spacer {
-        overflow: hidden;
-      }
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.05);
     }
 
-    @include mixins.panel-subsection-collapsed(
-      ".teriock-panel-association-card-container",
-      ".teriock-panel-association-expander",
-    );
+    &:active {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
 
-    .teriock-panel-association-row {
-      align-items: center;
-      display: flex;
-      flex-direction: row;
-      gap: 2px;
-      height: 2em;
-      @include mixins.text-subtle;
+  .teriock-panel-subsection-icon,
+  .teriock-panel-subsection-expander {
+    @include mixins.centralize;
+    height: 2em;
+    position: absolute;
+    top: 0;
+    width: 2em;
+  }
 
-      &:not(.teriock-panel-association-title) {
-        border-top: 1px dotted var(--color-panel-associations-border);
-      }
+  .teriock-panel-subsection-icon {
+    left: 0;
+  }
 
-      .teriock-panel-association-card-name {
-        @include mixins.text-cutoff;
-      }
+  .teriock-panel-subsection-expander {
+    right: 0;
+    transition: 250ms;
+  }
 
-      .teriock-panel-association-row-image {
-        @include mixins.simple-two-layer-image(1.5em);
-        margin: 0.25em;
-      }
+  .teriock-panel-subsection-name {
+    @include mixins.text-cutoff;
+  }
 
-      .teriock-panel-association-row-icon {
-        @include mixins.centralize;
-        height: 100%;
-        margin-left: auto;
-        opacity: 0.7;
-        width: 2em;
-      }
+  .teriock-panel-subsection-content {
+    @include mixins.collapsible;
+    min-width: 0;
+  }
 
-      .teriock-panel-association-row-badge {
-        padding: 0 0.25em;
-        text-wrap: nowrap;
-        width: auto;
-      }
+  .teriock-panel-subsection-spacer {
+    border-top: 1px dotted var(--color-panel-edge);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .teriock-panel-table {
+    margin-top: 0.25em;
+    min-width: 0;
+
+    .teriock-panel-subsection-spacer {
+      overflow-x: auto;
     }
 
-    .teriock-panel-association-card[data-uuid] {
+    table {
+      margin: 0;
+      max-width: none;
+      min-width: 100%;
+      width: max-content;
+    }
+
+    .roll-table-embed thead {
+      border-bottom: 1px dotted var(--color-panel-edge);
+      border-width: 0 0 1px;
+    }
+  }
+
+  .teriock-panel-association-card {
+    @include mixins.text-subtle;
+    align-items: center;
+    display: flex;
+    gap: 2px;
+    height: 2em;
+
+    & + .teriock-panel-association-card {
+      border-top: 1px dotted var(--color-panel-edge);
+    }
+
+    .teriock-panel-association-card-name {
+      @include mixins.text-cutoff;
+    }
+
+    .teriock-panel-association-card-image {
+      @include mixins.simple-two-layer-image(1.5em);
+      margin: 0.25em;
+    }
+
+    .teriock-panel-association-card-icon {
+      @include mixins.centralize;
+      height: 100%;
+      margin-left: auto;
+      opacity: 0.7;
+      width: 2em;
+    }
+
+    .teriock-panel-association-card-badge {
+      padding: 0 0.25em;
+      text-wrap: nowrap;
+      width: auto;
+    }
+
+    &[data-uuid] {
       transition: 100ms;
 
       &:hover {
@@ -362,7 +338,7 @@
         cursor: pointer;
 
         .teriock-panel-association-card-name,
-        .teriock-panel-association-row-image {
+        .teriock-panel-association-card-image {
           filter: drop-shadow(0 0 2px var(--color-shadow-primary));
         }
       }
@@ -371,18 +347,24 @@
         background-color: var(--color-panel-associations-background-active);
       }
     }
+  }
+}
 
-    .teriock-panel-association-title {
-      @include mixins.panel-subsection-toggle;
+:is(.teriock.panel-application, .teriock-panel, [role="tooltip"], .teriock-rich-tooltip)
+  .teriock-panel
+  .teriock-panel-header {
+  cursor: default;
 
-      .teriock-panel-association-icon {
-        @include mixins.panel-subsection-toggle-icon;
-      }
+  &:hover {
+    background: none;
 
-      .teriock-panel-association-expander {
-        @include mixins.panel-subsection-toggle-expander;
-      }
+    .teriock-panel-header-icon {
+      opacity: 1;
     }
+  }
+
+  .teriock-panel-header-expander {
+    display: none;
   }
 }
 
@@ -392,10 +374,6 @@
   flex-wrap: wrap;
   gap: 4px;
   user-select: none;
-
-  * {
-    user-select: none;
-  }
 
   .teriock-panel-chip {
     @include mixins.tag-style;
@@ -424,10 +402,8 @@
         padding-inline: 0.3em;
       }
 
-      .teriock-panel-chip-wrapper {
-        i:not(.fa-inline) {
-          vertical-align: middle;
-        }
+      .teriock-panel-chip-wrapper i:not(.fa-inline) {
+        vertical-align: middle;
       }
     }
   }

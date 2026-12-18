@@ -2,15 +2,20 @@
 @use "./components/colors" as colors;
 
 :root,
-.theme-light {
-  --color-bar-border: var(--color-block-container-border);
-  --color-bar-outline: var(--color-cool-4);
+.theme-light,
+.theme-dark {
   --color-block-active-inset: color-mix(in srgb, var(--color-warm-3), transparent 50%);
+  --color-block-hover-inset: color-mix(in srgb, var(--color-warm-2), transparent 50%);
+  --panel-divider: 1px var(--panel-divider-style) var(--color-panel-divider);
+}
+
+:root,
+.theme-light {
+  --color-bar-outline: var(--color-cool-4);
   --color-block-container-border: var(--color-block-display-border);
   --color-block-display-background-hover: rgba(255, 255, 255, 0.5);
   --color-block-display-background: var(--color-panel-background);
   --color-block-display-border: var(--color-panel-edge);
-  --color-block-hover-inset: color-mix(in srgb, var(--color-warm-2), transparent 50%);
   --color-block-shadow: rgba(0, 0, 0, 0.15);
   --color-field-divider: var(--color-dark-4);
   --color-input-blue-bg: #{color.adjust(colors.$mp-blue, $lightness: 35%)};
@@ -20,7 +25,6 @@
   --color-panel-associations-background-active: rgba(255, 255, 255, 0.2);
   --color-panel-associations-background-hover: rgba(255, 255, 255, 0.1);
   --color-panel-associations-background: rgba(0 0 0 / 5%);
-  --color-panel-associations-border: var(--color-panel-edge);
   --color-panel-associations-shadow-color: #ffffff;
   --color-panel-background: color-mix(in srgb, #f8f4f1, transparent 50%);
   --color-panel-divider: var(--color-panel-edge);
@@ -34,27 +38,18 @@
   --color-sheet-header-shadow: rgba(0, 0, 0, 0.2);
   --color-sticky-background: #e4dfd5;
   --color-table-hover: rgba(0, 0, 0, 0.06);
-  --color-ternary-disabled-false-background: var(--color-dark-6);
-  --color-ternary-disabled-false-knob: color-mix(in srgb, var(--color-light-2), transparent 35%);
-  --color-ternary-disabled-null-background: rgba(0, 0, 0, 0.2);
-  --color-ternary-disabled-null-knob: color-mix(in srgb, var(--color-dark-3), transparent 35%);
-  --color-ternary-disabled-true-background: var(--color-ternary-disabled-false-background);
-  --color-ternary-disabled-true-knob: var(--color-ternary-disabled-false-knob);
-  --color-ternary-enabled-false-background: var(--color-warm-2);
-  --color-ternary-enabled-false-knob: var(--color-light-1);
-  --color-ternary-enabled-hover-background: var(--color-warm-2);
-  --color-ternary-enabled-hover-knob: var(--color-light-1);
-  --color-ternary-enabled-null-background: rgba(0 0 0 / 10%);
-  --color-ternary-enabled-null-knob: color-mix(in srgb, var(--color-dark-5), transparent 15%);
-  --color-ternary-enabled-true-background: var(--color-ternary-enabled-false-background);
-  --color-ternary-enabled-true-knob: var(--color-ternary-enabled-false-knob);
+  --color-ternary-background: rgba(0 0 0 / 10%);
+  --color-ternary-disabled-background: rgba(0, 0, 0, 0.2);
+  --color-ternary-disabled-knob: color-mix(in srgb, var(--color-dark-3), transparent 35%);
+  --color-ternary-disabled-on-background: var(--color-dark-6);
+  --color-ternary-disabled-on-knob: color-mix(in srgb, var(--color-light-2), transparent 35%);
+  --color-ternary-knob: color-mix(in srgb, var(--color-dark-5), transparent 15%);
   --color-text-accent: var(--color-warm-2);
   --color-words-op-even: rgba(198, 70, 0, 0.1);
   --color-words-op-odd: rgba(255, 120, 0, 0.1);
   --compendium-sheet-header-background-color: var(--color-warm-3);
   --content-link-icon-color: var(--color-dark-6);
   --content-link-text-color: var(--color-dark-2);
-  --panel-divider: 1px var(--panel-divider-style) var(--color-panel-divider);
   --panel-divider-style: solid;
   --section-divider: 1px dotted color-mix(in srgb, var(--color-panel-divider), transparent 25%);
 
@@ -64,14 +59,11 @@
 }
 
 .theme-dark {
-  --color-bar-border: var(--color-block-container-border);
   --color-bar-outline: var(--color-light-4);
-  --color-block-active-inset: color-mix(in srgb, var(--color-warm-3), transparent 50%);
   --color-block-container-border: color-mix(in srgb, var(--color-text-subtle), transparent 90%);
   --color-block-display-background-hover: rgba(255, 255, 255, 0.15);
   --color-block-display-background: rgba(255, 255, 255, 0.1);
-  --color-block-display-border: var(--color-bar-border);
-  --color-block-hover-inset: color-mix(in srgb, var(--color-warm-2), transparent 50%);
+  --color-block-display-border: var(--color-block-container-border);
   --color-block-shadow: rgba(0, 0, 0, 0.4);
   --color-field-divider: var(--color-light-5);
   --color-input-blue-bg: #{colors.$mp-blue-drawer};
@@ -81,7 +73,6 @@
   --color-panel-associations-background-active: rgba(255, 255, 255, 0.1);
   --color-panel-associations-background-hover: rgba(255, 255, 255, 0.05);
   --color-panel-associations-background: rgba(255 255 255 / 5%);
-  --color-panel-associations-border: color-mix(in srgb, var(--color-text-subtle), transparent 75%);
   --color-panel-associations-shadow-color: transparent;
   --color-panel-background: rgba(255, 255, 255, 0.03);
   --color-panel-divider: color-mix(in srgb, var(--color-text-subtle), transparent 50%);
@@ -93,27 +84,18 @@
   --color-sheet-header-shadow: rgba(0, 0, 0, 0.6);
   --color-sticky-background: var(--color-cool-5);
   --color-table-hover: rgba(255, 255, 255, 0.06);
-  --color-ternary-disabled-false-background: var(--color-cool-3);
-  --color-ternary-disabled-false-knob: var(--color-cool-5);
-  --color-ternary-disabled-null-background: var(--color-cool-5);
-  --color-ternary-disabled-null-knob: color-mix(in srgb, var(--color-light-5), transparent 35%);
-  --color-ternary-disabled-true-background: var(--color-ternary-disabled-false-background);
-  --color-ternary-disabled-true-knob: var(--color-ternary-disabled-false-knob);
-  --color-ternary-enabled-false-background: var(--color-warm-2);
-  --color-ternary-enabled-false-knob: var(--color-light-1);
-  --color-ternary-enabled-hover-background: var(--color-warm-2);
-  --color-ternary-enabled-hover-knob: var(--color-light-1);
-  --color-ternary-enabled-null-background: var(--color-cool-5-50);
-  --color-ternary-enabled-null-knob: color-mix(in srgb, var(--color-light-3), transparent 35%);
-  --color-ternary-enabled-true-background: var(--color-ternary-enabled-false-background);
-  --color-ternary-enabled-true-knob: var(--color-ternary-enabled-false-knob);
+  --color-ternary-background: var(--color-cool-5-50);
+  --color-ternary-disabled-background: var(--color-cool-5);
+  --color-ternary-disabled-knob: color-mix(in srgb, var(--color-light-5), transparent 35%);
+  --color-ternary-disabled-on-background: var(--color-cool-3);
+  --color-ternary-disabled-on-knob: var(--color-cool-5);
+  --color-ternary-knob: color-mix(in srgb, var(--color-light-3), transparent 35%);
   --color-text-accent: var(--color-warm-1);
   --color-words-op-even: rgba(255, 120, 0, 0.1);
   --color-words-op-odd: rgba(198, 70, 0, 0.1);
   --compendium-sheet-header-background-color: color-mix(in srgb, var(--color-level-error-bg), black 75%);
   --content-link-icon-color: var(--color-light-4);
   --content-link-text-color: var(--color-light-2);
-  --panel-divider: 1px var(--panel-divider-style) var(--color-panel-divider);
   --panel-divider-style: dotted;
   --section-divider: 1px dotted color-mix(in srgb, var(--color-panel-divider), transparent 60%);
 
@@ -141,19 +123,16 @@ body.theme-light,
   --teriock-block-container-box-shadow: none;
   --teriock-block-content-align-items: end;
   --teriock-block-content-flex-direction: column;
-  --teriock-block-content-font-size: 0.8em;
   --teriock-block-content-gap: 0;
   --teriock-block-content-padding: 10px;
   --teriock-block-content-right-padding: 10px;
   --teriock-block-height: 56px;
   --teriock-block-icons-gap: 4px;
-  --teriock-block-image-hide-width: 249px;
   --teriock-block-image-margin-left: 5px;
   --teriock-block-image-padding: 8px;
   --teriock-block-inner-border-width: 1px;
   --teriock-block-outer-border-radius: 6px;
   --teriock-block-outer-border-width: 1px;
-  --teriock-block-subtitle-font-size: 0.8em;
   --teriock-block-title-font-size: large;
   --teriock-block-titles-align-items: flex-start;
   --teriock-block-titles-flex-direction: column;

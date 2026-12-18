@@ -2,9 +2,10 @@
 
 @mixin chat-color($color, $transparency: 90%, $emph: false) {
   @if ($emph) {
-    border-color: color-mix(in srgb, $color, transparent, $transparency);
+    border-color: color-mix(in srgb, $color, transparent $transparency);
     color: $color;
-    .teriock-dice-total-icon, .teriock-dice-formula-icon {
+
+    .teriock-dice-icon {
       color: $color;
     }
   } @else {
@@ -33,9 +34,12 @@
   }
 
   .message-tags {
+    align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
     padding-top: 0.5em;
-    @include mixins.tag-container-style;
   }
 
   .message-tag {
@@ -89,23 +93,25 @@
 }
 
 .teriock-target-container {
-  @include mixins.centralize;
+  @include mixins.roll-style;
   align-items: center;
   display: flex;
-  flex-direction: row;
   height: 26px;
-  justify-content: flex-start;
   line-height: 24px;
   overflow: hidden;
   position: relative;
   text-align: center;
   user-select: none;
-  @include mixins.inverse-roll-style;
+
   &.selectable {
     cursor: pointer;
-    @include mixins.inverse-roll-style-hover;
+
+    &:hover {
+      background: var(--color-panel-inverse-hover);
+    }
+
     &:active {
-      background-color: var(--color-panel-inverse-active);
+      background: var(--color-panel-inverse-active);
     }
   }
 
@@ -125,8 +131,7 @@
 }
 
 .teriock-dice-formula {
-  @include mixins.inverse-roll-style;
-  word-break: break-word;
+  @include mixins.roll-style;
 
   &.ub {
     @include chat-color(var(--color-chat-ub));
@@ -134,7 +139,7 @@
 }
 
 .teriock-dice-total {
-  @include mixins.inverse-roll-style;
+  @include mixins.roll-style;
   position: relative;
 
   nav {
@@ -168,22 +173,15 @@
   }
 }
 
-.teriock-dice-total .teriock-dice-total-icon, .teriock-dice-formula .teriock-dice-formula-icon {
+.teriock-dice-icon {
   @include mixins.centralize;
   bottom: 0;
   color: var(--color-text-subtle);
   font-size: small;
+  left: 4px;
   opacity: 0.5;
   position: absolute;
   top: 0;
-
-  &.left {
-    left: 4px;
-  }
-
-  &.right {
-    right: 4px;
-  }
 }
 
 .message-activations {
@@ -207,13 +205,24 @@
   margin-top: 6px;
 }
 
-.teriock-chat-message-content .table-results img {
-  @include mixins.image-border;
-  @include mixins.warm-image-background;
+.teriock-chat-message-content {
+  .table-results img {
+    @include mixins.image-border;
+    @include mixins.warm-image-background;
+  }
+
+  .timage {
+    @include mixins.roll-style;
+    overflow: hidden;
+
+    img, video {
+      width: 100%;
+    }
+  }
 }
 
 .message-result {
-  @include mixins.inverse-roll-style;
+  @include mixins.roll-style;
 }
 
 .message-timestamp {

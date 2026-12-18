@@ -28,22 +28,24 @@ export default class Panel extends BasePseudoDocument {
       if (table.closest(".teriock-panel-table")) { continue; }
       const tableId = `${rootId}-table-${index++}`;
       const wrap = createElement("div", {
-        className: toClass(["teriock-panel-table collapsible", collapsed && "collapsed"]),
+        className: toClass(["teriock-panel-subsection teriock-panel-table collapsible", collapsed && "collapsed"]),
         dataset: { collapsibleId: tableId },
       });
       const title = createElement("div", {
-        className: "teriock-panel-table-title",
+        className: "teriock-panel-subsection-title",
         dataset: { action: "toggleCollapse" },
         innerHTML: `
-        <div class="teriock-panel-table-icon">${makeIcon(TERIOCK.DISPLAY.icons.manifest.document.table, "light")}</div>
-        <div class="teriock-panel-table-name">${_loc("EDITOR.Table")}</div>
-        <div class="teriock-panel-table-expander">${
+        <div class="teriock-panel-subsection-icon">${
+          makeIcon(TERIOCK.DISPLAY.icons.manifest.document.table, "light")
+        }</div>
+        <div class="teriock-panel-subsection-name">${_loc("EDITOR.Table")}</div>
+        <div class="teriock-panel-subsection-expander">${
           makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.menuOpen, "light")
         }</div>`,
       });
-      const content = createElement("div", { className: "teriock-panel-table-content" });
+      const content = createElement("div", { className: "teriock-panel-subsection-content" });
       const spacer = createElement("div", {
-        className: "teriock-panel-table-spacer",
+        className: "teriock-panel-subsection-spacer",
         dataset: { scrollableId: tableId },
       });
       table.replaceWith(wrap);

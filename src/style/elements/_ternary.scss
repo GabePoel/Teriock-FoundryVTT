@@ -5,28 +5,22 @@ label + ternary-button {
 }
 
 ternary-button {
+  --ternary-background: var(--color-ternary-background);
+  --ternary-knob: var(--color-ternary-knob);
+  --ternary-on-background: var(--color-warm-2);
+  --ternary-on-knob: var(--color-light-1);
   flex: none;
-  --color-ternary-background: var(--color-ternary-enabled-null-background);
-  --color-ternary-background-true: var(--color-ternary-enabled-true-background);
-  --color-ternary-background-false: var(--color-ternary-enabled-false-background);
-  --color-ternary-background-hover: var(--color-ternary-enabled-hover-background);
-  --color-ternary-knob: var(--color-ternary-enabled-null-knob);
-  --color-ternary-knob-true: var(--color-ternary-enabled-true-knob);
-  --color-ternary-knob-false: var(--color-ternary-enabled-false-knob);
-  --color-ternary-knob-hover: var(--color-ternary-enabled-hover-knob);
 
   &[disabled] {
-    --color-ternary-background: var(--color-ternary-disabled-null-background);
-    --color-ternary-background-true: var(--color-ternary-disabled-true-background);
-    --color-ternary-background-false: var(--color-ternary-disabled-false-background);
-    --color-ternary-knob: var(--color-ternary-disabled-null-knob);
-    --color-ternary-knob-true: var(--color-ternary-disabled-true-knob);
-    --color-ternary-knob-false: var(--color-ternary-disabled-false-knob);
+    --ternary-background: var(--color-ternary-disabled-background);
+    --ternary-knob: var(--color-ternary-disabled-knob);
+    --ternary-on-background: var(--color-ternary-disabled-on-background);
+    --ternary-on-knob: var(--color-ternary-disabled-on-knob);
   }
 
   > button {
     @include mixins.centralize;
-    background-color: var(--color-ternary-background);
+    background-color: var(--ternary-background);
     border-color: var(--button-border-color);
     border-radius: 10px;
     height: 18px !important;
@@ -36,21 +30,8 @@ ternary-button {
     position: relative;
     width: 36px !important;
 
-    &:not([disabled]) {
-      cursor: pointer;
-
-      &:hover {
-        background-color: var(--color-ternary-background-hover);
-        border-color: var(--button-hover-border-color);
-
-        > div {
-          background-color: var(--color-ternary-knob-hover);
-        }
-      }
-    }
-
     > div {
-      background-color: var(--color-ternary-knob);
+      background-color: var(--ternary-knob);
       border-radius: 50%;
       height: 14px;
       left: 10px;
@@ -59,22 +40,28 @@ ternary-button {
       width: 14px;
     }
 
-    &[value="true"] {
-      background-color: var(--color-ternary-background-true);
+    &:not([disabled]) {
+      cursor: pointer;
 
-      > div {
-        background-color: var(--color-ternary-knob-true);
-        left: 19px;
+      &:hover {
+        border-color: var(--button-hover-border-color);
       }
     }
 
-    &[value="false"] {
-      background-color: var(--color-ternary-background-false);
+    &:is([value="true"], [value="false"], :not([disabled]):hover) {
+      background-color: var(--ternary-on-background);
 
       > div {
-        background-color: var(--color-ternary-knob-false);
-        left: 1px;
+        background-color: var(--ternary-on-knob);
       }
+    }
+
+    &[value="true"] > div {
+      left: 19px;
+    }
+
+    &[value="false"] > div {
+      left: 1px;
     }
   }
 }

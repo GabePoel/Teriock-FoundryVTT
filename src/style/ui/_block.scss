@@ -1,21 +1,5 @@
 @use "../mixins" as mixins;
 
-@mixin teriock-block-tiny() {
-  --teriock-block-content-align-items: center;
-  --teriock-block-content-flex-direction: row;
-  --teriock-block-content-gap: 8px;
-  --teriock-block-content-padding: 0;
-  --teriock-block-content-right-padding: 8px;
-  --teriock-block-height: 28px;
-  --teriock-block-icons-gap: 6px;
-  --teriock-block-image-padding: 4px;
-  --teriock-block-title-font-size: medium;
-  --teriock-block-titles-align-items: center;
-  --teriock-block-titles-flex-direction: row;
-  --teriock-block-titles-gap: 8px;
-  --teriock-block-titles-padding-left: 2px;
-}
-
 @mixin teriock-block-text-container {
   display: flex;
   flex-direction: var(--teriock-block-content-flex-direction);
@@ -37,7 +21,7 @@
   font-size: 0.8em;
 }
 
-@mixin teriock-block-base {
+.teriock-block {
   align-items: center;
   background-color: var(--color-block-display-background);
   border: var(--teriock-block-outer-border-width) solid
@@ -104,14 +88,12 @@
   }
 
   .teriock-block-image {
-    @include mixins.warm-image-container-background;
-    @include mixins.image-border;
-    border-radius: 2px;
+    @include mixins.warm-image-background;
+    @include mixins.image-border(4px, 0.3, 2px);
     height: calc(var(--teriock-block-height) - 12px);
     margin-left: var(--teriock-block-image-margin-left);
     margin-right: var(--teriock-block-image-padding);
     opacity: var(--teriock-block-opacity);
-    overflow: hidden;
     position: relative;
     user-select: none;
     width: calc(var(--teriock-block-height) - 12px);
@@ -235,10 +217,6 @@
   &.hidden {
     display: none;
   }
-
-  .no-results {
-    @include mixins.no-results-block;
-  }
 }
 
 .teriock-block-container {
@@ -250,11 +228,9 @@
   width: 100%;
 
   &.large {
-    --teriock-block-content-font-size: 0.9em;
     --teriock-block-content-padding: 14px;
     --teriock-block-content-right-padding: 14px;
     --teriock-block-height: 84px;
-    --teriock-block-subtitle-font-size: 1em;
     --teriock-block-title-font-size: x-large;
   }
 
@@ -269,10 +245,6 @@
     --teriock-block-image-padding: 6px;
     --teriock-block-title-font-size: larger;
     --teriock-block-titles-padding-left: 2px;
-  }
-
-  &.tiny {
-    @include teriock-block-tiny;
   }
 
   &.gapless {
@@ -299,12 +271,14 @@
     }
   }
 
-  .teriock-block {
-    @include teriock-block-base;
-  }
-
   .no-results {
-    @include mixins.no-results-block;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.075);
+    border: var(--teriock-block-outer-border-width) solid
+      var(--teriock-block-border-color, var(--color-block-container-border));
+    border-radius: var(--teriock-block-outer-border-radius);
+    border-top: var(--teriock-block-inner-border-width) solid var(--color-block-container-border);
+    box-shadow: var(--teriock-block-box-shadow);
     display: none;
     flex-direction: column;
     height: var(--teriock-block-height);
@@ -316,18 +290,29 @@
     }
   }
 
-  .teriock-block-container-start + .no-results {
+  > .no-results:nth-child(1 of :not(.hidden)) {
     display: flex;
   }
 }
 
-.teriock-block {
-  @include teriock-block-base;
+.teriock-block-container.tiny,
+.teriock-panel {
+  --teriock-block-content-align-items: center;
+  --teriock-block-content-flex-direction: row;
+  --teriock-block-content-gap: 8px;
+  --teriock-block-content-padding: 0;
+  --teriock-block-content-right-padding: 8px;
+  --teriock-block-height: 28px;
+  --teriock-block-icons-gap: 6px;
+  --teriock-block-image-padding: 4px;
+  --teriock-block-title-font-size: medium;
+  --teriock-block-titles-align-items: center;
+  --teriock-block-titles-flex-direction: row;
+  --teriock-block-titles-gap: 8px;
+  --teriock-block-titles-padding-left: 2px;
 }
 
 .teriock-panel {
-  @include teriock-block-tiny;
-
   .teriock-block {
     .teriock-block-body {
       .teriock-block-titles {
@@ -342,10 +327,6 @@
       }
     }
   }
-}
-
-.teriock-block-container > :nth-child(1 of :not(.hidden)) {
-  display: flex;
 }
 
 .teriock-block-results {

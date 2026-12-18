@@ -52,28 +52,27 @@
             <div class="teriock-panel-association-container">
               <div
                 class="
-                  teriock-panel-association
+                  teriock-panel-subsection
                   collapsible
                 "
                 data-collapsible-id='{{concat "panel-" ../_id "-association-" (toSlug title)}}'
               >
-                <div class="teriock-panel-association-row teriock-panel-association-title" data-action="toggleCollapse">
+                <div class="teriock-panel-subsection-title" data-action="toggleCollapse">
                   {{#if (exists icon)}}
-                    <div class="teriock-panel-association-icon">
+                    <div class="teriock-panel-subsection-icon">
                       {{makeIcon icon "light"}}
                     </div>
                   {{/if}}
-                  <div class="teriock-panel-association-name">{{{ title }}}</div>
-                  <div class="teriock-panel-association-expander">
+                  <div class="teriock-panel-subsection-name">{{{ title }}}</div>
+                  <div class="teriock-panel-subsection-expander">
                     {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.menuOpen "light"}}
                   </div>
                 </div>
-                <div class="teriock-panel-association-card-container">
-                  <div class="teriock-panel-association-card-spacer">
+                <div class="teriock-panel-subsection-content">
+                  <div class="teriock-panel-subsection-spacer">
                     {{#each cards}}
                       <div
                         class="
-                          teriock-panel-association-row
                           teriock-panel-association-card
                           {{#if (and documentUuid (or draggable @root/user.isGM))}}
                             draggable
@@ -98,7 +97,7 @@
                         {{/if}}
                       >
                         <div
-                          class="teriock-panel-association-row-image"
+                          class="teriock-panel-association-card-image"
                           {{#if (exists color)}}
                             style="outline-color:{{{ color }}}"
                           {{/if}}
@@ -108,7 +107,7 @@
                         <div class="teriock-panel-association-card-name">{{{ name }}}</div>
                         {{#if (exists icon)}}
                           <div
-                            class="teriock-panel-association-row-icon"
+                            class="teriock-panel-association-card-icon"
                             {{#if icon.tooltip}}
                               data-tooltip="{{{ icon.tooltip }}}"
                               data-tooltip-class=""
@@ -118,7 +117,7 @@
                             {{makeIcon icon.icon "light"}}
                           </div>
                         {{else if (and (ne badge undefined) (ne badge ""))}}
-                          <div class="teriock-panel-association-row-icon teriock-panel-association-row-badge">
+                          <div class="teriock-panel-association-card-icon teriock-panel-association-card-badge">
                             {{{ badge }}}
                           </div>
                         {{/if}}

@@ -1,6 +1,8 @@
 @use "../mixins" as mixins;
 
-@mixin content-link-mixin() {
+.content-link,
+.inline-roll,
+.teriock-inline-command {
   background: none;
   border: none;
   color: var(--content-link-text-color);
@@ -17,21 +19,9 @@
   }
 }
 
-.content-link {
-  @include content-link-mixin();
-}
-
-.inline-roll {
-  @include content-link-mixin();
-}
-
 .theme-light {
   --content-link-background: rgba(255, 255, 255, 0.5);
   --content-link-border-color: var(--color-panel-edge);
-}
-
-.teriock-inline-command {
-  @include content-link-mixin();
 }
 
 document-embed + document-embed {

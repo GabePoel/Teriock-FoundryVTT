@@ -1,29 +1,11 @@
 @use "../mixins" as mixins;
 
-@mixin tgrid-item-base {
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  justify-content: right;
-  @include mixins.tags-below-input;
-
-  .hint {
-    display: none;
-  }
-
-  button {
-    height: 2rem;
-    overflow: hidden;
-    width: 100%;
-  }
-}
-
 .tgrid {
   display: grid;
   gap: 0.5em;
   width: 100%;
 
-  @for $i from 1 through 15 {
+  @for $i from 1 through 8 {
     &.g#{$i} {
       grid-template-columns: repeat($i, 1fr);
     }
@@ -40,8 +22,21 @@
   width: 100%;
 
   .tgrid-item {
-    @include tgrid-item-base;
+    @include mixins.tags-below-input;
+    align-items: center;
+    display: flex;
     flex: 1 1 125px;
+    justify-content: right;
+
+    .hint {
+      display: none;
+    }
+
+    button {
+      height: 2rem;
+      overflow: hidden;
+      width: 100%;
+    }
 
     label {
       line-height: unset;

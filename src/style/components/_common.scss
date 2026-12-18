@@ -14,10 +14,6 @@ table {
   @include mixins.thover-states;
 }
 
-.thover-soft {
-  @include mixins.thover-states;
-}
-
 .thelp {
   cursor: help;
 }
@@ -48,11 +44,6 @@ table {
   --color-text-subtle: color-mix(in srgb, var(--color-level-error-strong), transparent 30%);
 }
 
-.tround {
-  border: 1px solid transparent;
-  border-radius: 4px;
-}
-
 .ttransparent {
   background-color: transparent;
   border: none;
@@ -64,16 +55,14 @@ table {
 }
 
 .tcenter {
-  @include mixins.centralize;
-  flex-direction: column;
+  @include mixins.centralize(column);
 }
 
 .tbox {
-  @include mixins.centralize;
+  @include mixins.centralize(column);
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: 6px;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
-  flex-direction: column;
   padding: 0.5em;
   position: relative;
 }
@@ -125,10 +114,6 @@ table {
       line-height: unset;
     }
   }
-}
-
-.force-hidden {
-  filter: none;
 }
 
 .teriock-info-icon {

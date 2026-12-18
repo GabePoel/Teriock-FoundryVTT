@@ -1,17 +1,13 @@
 @use "../../mixins" as mixins;
 
 .actor-intro-box {
-  @include mixins.centralize;
-  flex-direction: column;
+  @include mixins.centralize(column);
   --shadow-icon-width: 72px;
   position: relative;
 
   .actor-avatar {
     @include mixins.simple-two-layer-image(220px, 0, 0, 6px, var(--color-border), transparent);
-    &::before {
-      display: none;
-    }
-    border-radius: 6px;
+    background: none;
     cursor: pointer;
     position: relative;
 

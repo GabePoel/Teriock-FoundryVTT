@@ -13,8 +13,7 @@
 
 .actor-window {
   .actor-shortbox {
-    @include mixins.centralize;
-    flex-direction: column;
+    @include mixins.centralize(column);
     width: 100%;
 
     .actor-shortbox-value {
@@ -96,8 +95,7 @@
     }
 
     .ch-battle-box {
-      @include mixins.centralize;
-      flex-direction: column;
+      @include mixins.centralize(column);
       padding: 0;
       width: 100%;
 
@@ -220,7 +218,6 @@
 
     .teriock-block-options-content {
       @include mixins.collapsible;
-      @include mixins.collapsible-open;
 
       &.collapsed {
         @include mixins.collapsible-closed;
@@ -251,8 +248,7 @@
 }
 
 .actor-tab-page {
-  @include mixins.centralize;
-  flex-direction: column;
+  @include mixins.centralize(column);
   gap: 1em;
   width: 100%;
 }
@@ -290,8 +286,7 @@
     width: 100%;
 
     .tradecraft-panel-symbol {
-      @include mixins.centralize;
-      flex-direction: column;
+      @include mixins.centralize(column);
 
       &:not(:has(.tradecraft-score-input)) {
         color: var(--color-text-subtle);
@@ -303,10 +298,6 @@
 .tradecraft-panel,
 .tradecraft-container {
   grid-template-columns: 30px 1fr 1fr 1fr 40px 30px;
-
-  .tradecrafts-panel-name, .tradecrafts-panel-title {
-    margin-left: 12px;
-  }
 
   .tradecraft-panel-name {
     color: var(--color-text-secondary);
@@ -354,8 +345,7 @@
   }
 
   .money-icon {
-    @include mixins.centralize;
-    flex-direction: column;
+    @include mixins.centralize(column);
     height: 100%;
 
     img {
@@ -438,8 +428,7 @@
 
 .tgrid {
   .die-box {
-    @include mixins.centralize;
-    flex-direction: column;
+    @include mixins.centralize(column);
     height: 18px;
     line-height: normal;
 
@@ -462,8 +451,7 @@
 }
 
 .die-tooltip {
-  @include mixins.centralize;
-  flex-direction: column;
+  @include mixins.centralize(column);
 }
 
 .die-drawer {
@@ -473,12 +461,10 @@
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
   border-top: none;
-  grid-template-rows: auto;
   line-height: 3;
   margin-block: 1px;
   margin-inline: 0.5em;
   min-height: 2.5em;
-  opacity: 1;
   overflow: hidden;
   padding: 0.5em;
   transition: grid-template-rows 250ms, opacity 250ms, padding-block 250ms, min-height 250ms, visibility 250ms;
