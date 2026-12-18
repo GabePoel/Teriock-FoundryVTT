@@ -47,11 +47,7 @@ export default function ConsumableSystemMixin(Base) {
       if (!this.consumption.enabled) { return []; }
       const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
       const label = _loc("TERIOCK.SYSTEMS.Consumable.FIELDS.quantity.value.label");
-      return [{
-        icon,
-        label,
-        wrappers: [this.remainingString],
-      }, {
+      return [{ icon, label, wrappers: [this.remainingString] }, {
         icon,
         label,
         wrappers: [_loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.consumption.amount })],

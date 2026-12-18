@@ -127,17 +127,13 @@ export default function MetaphysicsSystemMixin(Base) {
     /** @inheritDoc */
     getLocalRollData() {
       const data = super.getLocalRollData();
-      // Add power sources
       for (const powerSource of this.powerSources) { data[`source.${powerSource}`] = 1; }
       for (const domain of this.domains) { data[`domain.${domain}`] = 1; }
-      // Add elements
       for (const element of this.elements) { data[`element.${element}`] = 1; }
-      // Add effect types
       for (const effectType of this.effectTypes) { data[`effect.${effectType}`] = 1; }
-      data.illusion = this.illusionLevel;
-      data.insanity = this.insanityLevel;
-      data.transformation = this.transformationLevel;
-      data.vision = this.visionLevel;
+      for (const t of TERIOCK.CONFIG.metaphysics.levelEffectTypes) {
+        data[t] = this.effectTypes.has(t) ? this[`${t}Level`] : 0;
+      }
       return data;
     }
 
@@ -147,19 +143,6 @@ export default function MetaphysicsSystemMixin(Base) {
         if (!this.effectTypes.has(t)) { this[`${t}Level`] = 0; }
       }
       super.prepareCleanupData();
-    }
-
-    /** @inheritDoc */
-    prepareDerivedData() {
-      super.prepareDerivedData();
-
-      // Give anything that has a power source the corresponding effect type. Maybe this is a bad decision but like
-      // that's the content on the wiki is set up to work.
-      for (const ps of this.powerSources) {
-        if (ps in TERIOCK.CONFIG.metaphysics.effectTypes && !this.effectTypes.has(ps)) {
-          this.effectTypes.add(ps);
-        }
-      }
     }
   }
 

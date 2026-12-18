@@ -1,5 +1,8 @@
 _id: 30fb13e65e433d14
 _key: "!effects!30fb13e65e433d14"
+description: >-
+  <p>You are @Identifier[keyword:vulnerability]{vulnerable} to @Identifier[effect:mental]{mental effects} and
+  @Identifier[core:tradecrafts]{tradecrafts}, except they also go through @Identifier[keyword:immunity]{immunities}!</p>
 img: systems/teriock/src/assets/thumbnails/ability/impressionable.webp
 name: Impressionable
 system:
@@ -13,13 +16,22 @@ system:
       img: systems/teriock/src/assets/thumbnails/core/tradecrafts.webp
       name: Tradecrafts
       type: vulnerability
+  delivery: self
   duration:
-    unit: unlimited
+    unit: passive
   executionTime:
     base: passive
-  maneuver: slow
+  interaction: manifest
+  kind: flaw
+  maneuver: passive
+  powerSources:
+    - martial
+  range:
+    unit: self
   reference:
     license: teriock-tabletop
-    wiki: Property:Impressionable
+    wiki: Ability:Impressionable
   slug: impressionable
+  targets:
+    - self
 type: ability

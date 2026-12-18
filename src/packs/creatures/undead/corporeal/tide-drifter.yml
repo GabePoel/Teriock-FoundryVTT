@@ -304,6 +304,10 @@ items:
         _key: "!actors.items.effects!f3e1f905803a4f31.f3e1f905803a4f31.wG73hAUePeF2pAWe"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.30fb13e65e433d14
+        description: >-
+          <p>You are @Identifier[keyword:vulnerability]{vulnerable} to @Identifier[effect:mental]{mental effects} and
+          @Identifier[core:tradecrafts]{tradecrafts}, except they also go through
+          @Identifier[keyword:immunity]{immunities}!</p>
         img: systems/teriock/src/assets/thumbnails/ability/impressionable.webp
         name: Impressionable
         system:
@@ -319,15 +323,24 @@ items:
               type: vulnerability
           competence:
             raw: 1
+          delivery: self
           duration:
-            unit: unlimited
+            unit: passive
           executionTime:
             base: passive
-          maneuver: slow
+          interaction: manifest
+          kind: flaw
+          maneuver: passive
+          powerSources:
+            - martial
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
-            wiki: Property:Impressionable
+            wiki: Ability:Impressionable
           slug: impressionable
+          targets:
+            - self
         type: ability
       - _id: aaWUqXRPy623459a
         _key: "!actors.items.effects!f3e1f905803a4f31.f3e1f905803a4f31.aaWUqXRPy623459a"
@@ -928,6 +941,7 @@ items:
         creatures]{crabs}.</p></section>
       families:
         - crab
+        - crustacean
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/tide-drifter.webp
         ring: true
@@ -1010,6 +1024,8 @@ items:
         - body-parts
       damage:
         base: "1"
+      powerSources:
+        - martial
       reference:
         license: teriock-tabletop
         wiki: Body:Foot
@@ -1097,6 +1113,8 @@ items:
         - jaws
       damage:
         base: "1"
+      powerSources:
+        - martial
       reference:
         license: teriock-tabletop
         wiki: Body:Mouth
@@ -1162,6 +1180,8 @@ items:
         - pincers
       damage:
         base: 1d4
+      powerSources:
+        - martial
       reference:
         license: teriock-tabletop
         wiki: Body:Pincer
@@ -1184,6 +1204,8 @@ items:
         - body-parts
         - exoskeletons
         - natural-armor
+      powerSources:
+        - martial
       range:
         reach:
           unit: none
