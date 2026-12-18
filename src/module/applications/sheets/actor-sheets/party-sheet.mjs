@@ -85,7 +85,7 @@ export default class PartySheet extends InventorySheet {
    */
   static async #previewGroupFluency() {
     return [{
-      docs: this.document.system.actors.flatMap(actor => actor.previewed.getTypeSync("fluency")),
+      docs: this.document.system.getVisibleActors("fluencies").flatMap(a => a.previewed.getTypeSync("fluency")),
       empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.fluency.plural").toLocaleLowerCase(game.i18n.lang),
       sortable: false,
       parts: doc => ({
@@ -205,8 +205,8 @@ export default class PartySheet extends InventorySheet {
   /** @inheritDoc */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
-    const actors = this.document.system.actors;
     if (partId === "members") {
+      const actors = this.document.system.getVisibleActors("members");
       const labels = "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.labels";
       context.members = actors.map(actor => {
         const { scaling } = actor.system;
@@ -225,6 +225,7 @@ export default class PartySheet extends InventorySheet {
       });
     } else if (partId === "tradecrafts") {
       const { competence, tradecraft } = TERIOCK.CONFIG;
+      const actors = this.document.system.getVisibleActors("tradecrafts");
       context.party = true;
       context.tradecraftPanels = TERIOCK.CONFIG.display.tradecraftPanels.map((panel, i) => ({
         direction: i % 2 ? "RIGHT" : "LEFT",

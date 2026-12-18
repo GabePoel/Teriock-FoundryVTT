@@ -157,6 +157,24 @@ export function levelField(levels, options = {}) {
 }
 
 /**
+ * Field for selecting a document ownership level.
+ * @param {NumberFieldOptions} [options]
+ * @returns {NumberField}
+ */
+export function permissionField(options = {}) {
+  return new NumberField({
+    choices: Object.fromEntries(
+      ["NONE", "LIMITED", "OBSERVER", "OWNER"].map(k => [CONST.DOCUMENT_OWNERSHIP_LEVELS[k], `OWNERSHIP.${k}`]),
+    ),
+    initial: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE,
+    integer: true,
+    nullable: false,
+    required: true,
+    ...options,
+  });
+}
+
+/**
  * Attribute field.
  * @param {StringFieldOptions} [options]
  * @param {boolean} [options.unp]

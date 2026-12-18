@@ -3,9 +3,19 @@
     {{#if isGM}}
       <div class="standard-form teriock-form-container">
         {{formGroup
-          systemFields.memberPermission
+          systemFields.permissions.fields.members
           localize=true
-          value=source.system.memberPermission
+          value=source.system.permissions.members
+        }}
+        {{formGroup
+          systemFields.permissions.fields.tradecrafts
+          localize=true
+          value=source.system.permissions.tradecrafts
+        }}
+        {{formGroup
+          systemFields.permissions.fields.fluencies
+          localize=true
+          value=source.system.permissions.fluencies
         }}
       </div>
     {{/if}}

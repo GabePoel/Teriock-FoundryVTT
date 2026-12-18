@@ -1,5 +1,5 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
-import { asInf, barClamp, mergeMetadata, safeInf } from "../../../../utils/_module.mjs";
+import { barClamp, mergeMetadata, safeInf } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { documentSettingsModels } from "../../../models/_module.mjs";
 

@@ -1,4 +1,5 @@
 import { mergeMetadata } from "../../../../utils/_module.mjs";
+import { permissionField } from "../../../fields/tools/builders.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 import InventorySystem from "../inventory-system.mjs";
 
@@ -22,27 +23,21 @@ export default class PartySystem extends InventorySystem {
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      memberPermission: new fields.NumberField({
-        choices: Object.fromEntries(
-          ["NONE", "LIMITED", "OBSERVER", "OWNER"].map(k => [CONST.DOCUMENT_OWNERSHIP_LEVELS[k], `OWNERSHIP.${k}`]),
-        ),
-        initial: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED,
-        integer: true,
-        nullable: false,
-        required: true,
-      }),
       members: new fields.SetField(new fields.ForeignDocumentField(foundry.documents.BaseActor, { idOnly: true })),
+      permissions: new fields.SchemaField({
+        fluencies: permissionField({ initial: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED }),
+        members: permissionField(),
+        tradecrafts: permissionField(),
+      }),
     });
   }
 
   /**
-   * The playable actors in this party that the current user can see sorted by name.
+   * The playable actors in this party sorted by name.
    * @returns {TeriockActor[]}
    */
   get actors() {
-    const actors = Array.from(this.members, id => game.actors.get(id)).filter(actor =>
-      actor?.system.metadata.playable && actor.testUserPermission(game.user, this.memberPermission)
-    );
+    const actors = Array.from(this.members, id => game.actors.get(id)).filter(actor => actor?.system.metadata.playable);
     return actors.sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   }
 
@@ -50,7 +45,7 @@ export default class PartySystem extends InventorySystem {
   async _preUpdate(changes, options, user) {
     const yes = await super._preUpdate(changes, options, user);
     if (yes === false) { return false; }
-    if (!user.isGM && foundry.utils.hasProperty(changes, "system.memberPermission")) { return false; }
+    if (!user.isGM && foundry.utils.hasProperty(changes, "system.permissions")) { return false; }
   }
 
   /**
@@ -76,9 +71,22 @@ export default class PartySystem extends InventorySystem {
   async getPanelParts() {
     const parts = await super.getPanelParts();
     parts.associations.unshift(
-      Panel.toAssociation(this.actors, "TERIOCK.SHEETS.Actor.TABS.members", TERIOCK.DISPLAY.icons.manifest.document.pc),
+      Panel.toAssociation(
+        this.getVisibleActors("members"),
+        "TERIOCK.SHEETS.Actor.TABS.members",
+        TERIOCK.DISPLAY.icons.manifest.document.pc,
+      ),
     );
     return parts;
+  }
+
+  /**
+   * The actors in this party that the current user can see for some reason.
+   * @param {"fluencies"|"members"|"tradecrafts"} reason
+   * @returns {TeriockActor[]}
+   */
+  getVisibleActors(reason) {
+    return this.actors.filter(actor => actor.testUserPermission(game.user, this.permissions[reason]));
   }
 
   /**
