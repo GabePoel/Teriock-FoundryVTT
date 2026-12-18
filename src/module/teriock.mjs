@@ -511,6 +511,12 @@ Hooks.once("ready", () => {
   applications.ux.TeriockDragDrop.registerGlobalDragHandler();
 });
 
+// Looping Videos
+// ==============
+
+utils.observeLoopingVideos();
+Hooks.on("openDetachedWindow", (_id, win) => utils.observeLoopingVideos(win));
+
 // Register Handlebars Helpers
 // ===========================
 

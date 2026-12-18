@@ -3,14 +3,6 @@ import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
 const { ChatMessage } = foundry.documents;
 
-// Observer to stop looping off-screen videos.
-const videoObserver = new IntersectionObserver(entries => {
-  for (const { isIntersecting, target } of entries) {
-    if (isIntersecting) { target.play().catch(() => {}); }
-    else { target.pause(); }
-  }
-});
-
 /**
  * @import { ApplicationConfiguration, ApplicationHeaderControlsEntry } from "@client/applications/_types.mjs";
  * @import { ImagePopout } from "@client/applications/apps/_module.mjs";
@@ -103,7 +95,7 @@ export default class TeriockChatMessage extends mixClasses(ChatMessage, BaseDocu
     if (yes === false) { return false; }
 
     // This was already made by an `InitiativeExecution` and will be redundant.
-    if (foundry.utils.getProperty(data, "flags.teriock.dontCreate")) { return false; }
+    if (foundry.utils.getProperty(data, "flags.teriock.doNotCreate")) { return false; }
     if (!foundry.utils.hasProperty(data, "flags.core.canPopout")) {
       this.updateSource({ "flags.core.canPopout": true });
     }
@@ -115,8 +107,6 @@ export default class TeriockChatMessage extends mixClasses(ChatMessage, BaseDocu
     const element = await super.renderHTML(context);
     // This keeps us from stalling during `waitForImages()`.
     for (const img of element.querySelectorAll("img[loading='lazy']")) { img.loading = "eager"; }
-    // This keeps us from having infinitely looping off-screen videos.
-    for (const video of element.querySelectorAll("video[autoplay]")) { videoObserver.observe(video); }
     await this.system._onRender(context, { element, ...options });
     return element;
   }

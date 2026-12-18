@@ -521,7 +521,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
         if (typeof total === "number") {
           options.formula = total.toString();
           options.messageOptions = execution.message.toObject();
-          foundry.utils.setProperty(options, "messageOptions.flags.teriock.dontCreate", true);
+          foundry.utils.setProperty(options, "messageOptions.flags.teriock.doNotCreate", true);
         }
       } else { rollers = []; }
     }

@@ -38,12 +38,45 @@ export function createElement(tagName, attributes = {}) {
  */
 export function makeMedia(src, { alt, cssClass, dataset = {}, loading } = {}) {
   const isVideo = foundry.helpers.media.VideoHelper.hasVideoExtension(src);
-  const attributes = { class: cssClass, [isVideo ? "aria-label" : "alt"]: alt ?? "", loading, src };
+  const attributes = {
+    class: isVideo ? toClass([cssClass, "teriock-video"]) : cssClass,
+    [isVideo ? "aria-label" : "alt"]: alt ?? "",
+    loading,
+    src,
+  };
   for (const [k, v] of Object.entries(dataset)) { attributes[`data-${toSlug(k, { convertCamel: true })}`] = v; }
   const html = Object.entries(attributes).filter(([_k, v]) => v !== null && v !== undefined).map(([k, v]) =>
     `${k}="${foundry.utils.escapeHTML(String(v))}"`
   ).join(" ");
   return isVideo ? `<video ${html} autoplay loop muted playsinline></video>` : `<img ${html}>`;
+}
+
+/**
+ * Play the looping videos from {@link makeMedia} only while they are visible.
+ * @param {Window} [win]
+ */
+export function observeLoopingVideos(win = window) {
+  const selector = "video.teriock-video";
+  const visibility = new win.IntersectionObserver(entries => {
+    for (const { isIntersecting, target } of entries) {
+      if (isIntersecting) { target.play().catch(() => {}); }
+      else { target.pause(); }
+    }
+  });
+  const forVideos = (nodes, fn) => {
+    for (const node of nodes) {
+      if (node.nodeType !== Node.ELEMENT_NODE) { continue; }
+      if (node.matches(selector)) { fn(node); }
+      for (const video of node.querySelectorAll(selector)) { fn(video); }
+    }
+  };
+  forVideos([win.document.body], video => visibility.observe(video));
+  new win.MutationObserver(records => {
+    for (const { addedNodes, removedNodes } of records) {
+      forVideos(removedNodes, video => visibility.unobserve(video));
+      forVideos(addedNodes, video => visibility.observe(video));
+    }
+  }).observe(win.document.body, { childList: true, subtree: true });
 }
 
 /**
