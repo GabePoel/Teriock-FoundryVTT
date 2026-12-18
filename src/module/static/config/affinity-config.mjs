@@ -18,7 +18,10 @@ export default {
   ],
   // no sort
   groups: {
-    immunities: { label: "TERIOCK.SHEETS.Actor.Affinities.GROUPS.immunities", types: ["hexseal", "immunity"] },
+    immunities: {
+      label: "TERIOCK.SHEETS.Actor.Affinities.GROUPS.immunities",
+      types: ["hexseal", "immunity", "susceptibility"],
+    },
     resistances: {
       label: "TERIOCK.SHEETS.Actor.Affinities.GROUPS.resistances",
       types: ["hexproof", "resistance", "vulnerability"],
@@ -51,6 +54,13 @@ export default {
       img: thumbnails.manifest.effect.immunity,
       label: "TERIOCK.TERMS.Affinities.immunity.single",
       protection: true,
+    },
+    susceptibility: {
+      color: colors.palette.red,
+      identifier: "keyword:susceptibility",
+      img: thumbnails.manifest.keyword.susceptibility,
+      label: "TERIOCK.TERMS.Affinities.susceptibility.single",
+      weakness: true,
     },
     hexproof: {
       button: "TERIOCK.ROLLS.Hexproof.button",

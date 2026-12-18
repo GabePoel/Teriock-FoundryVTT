@@ -1,21 +1,30 @@
 _id: 30fb13e65e433d14
 _key: "!effects!30fb13e65e433d14"
 description: >-
-  <p>You are @Identifier[keyword:vulnerability]{vulnerable} to @Identifier[effect:mental]{mental effects} and
-  @Identifier[core:tradecrafts]{tradecrafts}, except they also go through @Identifier[keyword:immunity]{immunities}!</p>
+  <p>You are @Identifier[keyword:susceptibility]{susceptible} to @Identifier[effect:mental]{mental effects} and
+  @Identifier[core:tradecrafts]{tradecrafts}.</p>
 img: systems/teriock/src/assets/thumbnails/ability/impressionable.webp
 name: Impressionable
 system:
   affinities:
-    - _id: gJnR2IEI2j79pZTA
+    - _id: Fg5pxPd7sTnLAb9C
+      activeQualifier: "1"
       category: effect
+      competence:
+        raw: 0
       slug: mental
-      type: vulnerability
-    - _id: xykItdgVoIsekrQP
+      type: susceptibility
+    - _id: u42v1V8jVyxs6QpK
+      activeQualifier: "1"
       category: other
+      competence:
+        raw: 0
       img: systems/teriock/src/assets/thumbnails/core/tradecrafts.webp
       name: Tradecrafts
-      type: vulnerability
+      qualifier: >-
+        or(@exec.field.artisan, @exec.field.mediator, @exec.field.scholar, @exec.field.survivalist,
+        @exec.field.prestige)
+      type: susceptibility
   delivery: self
   duration:
     unit: passive
