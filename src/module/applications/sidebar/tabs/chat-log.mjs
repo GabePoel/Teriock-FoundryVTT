@@ -91,15 +91,14 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       },
       visible: li => {
         const message = game.messages.get(li.dataset.messageId);
-        if (!message.isContentVisible) { return false; }
         const src = message?.system?.origin;
-        if (!src) { return false; }
+        if (!src || !message.isContentVisible) { return false; }
         let doc;
         if (!src.startsWith("Compendium")) { doc = fromUuidSync(src); }
         else {
           const parsed = foundry.utils.parseUuid(src);
-          if (parsed.embedded.length === 0) { doc = fromUuidSync(src); }
-          if (parsed.collection.visible) { return true; }
+          if (parsed?.embedded.length === 0) { doc = fromUuidSync(src); }
+          if (parsed?.collection?.visible) { return true; }
         }
         if (!doc) { return false; }
         return game.user.isGM || game.settings.get("teriock", "openChatDocuments") || doc.isViewer;
@@ -136,11 +135,11 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
   }
 
   /** @inheritDoc */
-  async updateMessage(message, notify = false) {
+  async updateMessage(message, options = {}) {
     const selector = `.message[data-message-id="${message.id}"]`;
     const oldCard = this.element?.querySelector(selector);
     if (oldCard) { this._captureScrollPositions(oldCard); }
-    await super.updateMessage(message, notify);
+    await super.updateMessage(message, options);
     const card = this.element?.querySelector(selector);
     if (card) { this._reapplyCollapsibleStates(card); }
     this._dragDrop.bind(this.element);
