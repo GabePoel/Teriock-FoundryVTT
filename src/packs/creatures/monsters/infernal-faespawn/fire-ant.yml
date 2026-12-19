@@ -125,15 +125,11 @@ items:
         system:
           automations:
             - _id: Efc94klXBtg41ATE
-              changes:
-                - applyIfSuppressed: false
-                  key: system.damage.*
-                  phase: main
-                  qualifier: and(@type.body, @dmg)
-                  target: armament
-                  type: add
-                  value: 1d4[fire magic]
-              type: changes
+              key: system.damage.*
+              qualifier: and(@type.body, @dmg)
+              target: armament
+              type: change
+              value: 1d4[fire magic]
             - _id: 29b275994cf9f5b1
               command: damage
               formula: 1d4[fire magic]

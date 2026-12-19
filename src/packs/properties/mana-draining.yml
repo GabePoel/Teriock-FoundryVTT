@@ -8,43 +8,32 @@ name: Mana Draining
 system:
   automations:
     - _id: udU7DNrjyiIgrmKt
-      changes:
-        - applyIfSuppressed: false
-          key: system.commands
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: add
-          value: drain
-        - applyIfSuppressed: false
-          key: system.commands
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: subtract
-          value: damage
-        - applyIfSuppressed: false
-          key: system.damage.*
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: typeSet
-          value: mana
-      type: changes
+      key: system.commands
+      priority: 10
+      target: item
+      type: change
+      value: drain
+    - _id: 603f8b92ab4aa8db
+      changeType: subtract
+      key: system.commands
+      priority: 10
+      target: item
+      type: change
+      value: damage
+    - _id: 603f8c92ab4aaa8e
+      changeType: typeSet
+      key: system.damage.*
+      priority: 10
+      target: item
+      type: change
+      value: mana
     - _id: 0XEfkNduDGMhr56R
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 30
-          qualifier: "1"
-          target: item
-          type: override
-          value: positive
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 30
+      target: item
+      type: change
+      value: positive
   ignoredSuppressions:
     - dampened
     - elderInactive

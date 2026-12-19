@@ -11,16 +11,13 @@ system:
   automations:
     - _id: gp0ZMcHc8kdMAYs1
       activeQualifier: not(@this.item.classification.magelore-equipment)
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "2"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "2"
   ignoredSuppressions:
     - elderInactive
     - parentUnequipped

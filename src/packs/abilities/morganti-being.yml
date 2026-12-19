@@ -10,15 +10,12 @@ name: Morganti Being
 system:
   automations:
     - _id: kNa6wxhCFAKpEEHZ
-      changes:
-        - applyIfSuppressed: false
-          key: system.damage.*
-          phase: main
-          qualifier: and(@type.body, @dmg)
-          target: armament
-          type: typeAdd
-          value: morganti
-      type: changes
+      changeType: typeAdd
+      key: system.damage.*
+      qualifier: and(@type.body, @dmg)
+      target: armament
+      type: change
+      value: morganti
   delivery: self
   duration:
     unit: passive

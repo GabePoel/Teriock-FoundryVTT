@@ -8,15 +8,11 @@ name: Holy Body
 system:
   automations:
     - _id: 98sNglS2TBDkffO0
-      changes:
-        - applyIfSuppressed: false
-          key: system.damage.*
-          phase: main
-          qualifier: and(@type.body, @dmg)
-          target: armament
-          type: add
-          value: 1d4[holy magic]
-      type: changes
+      key: system.damage.*
+      qualifier: and(@type.body, @dmg)
+      target: armament
+      type: change
+      value: 1d4[holy magic]
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d4[holy magic]

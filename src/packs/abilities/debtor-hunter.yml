@@ -47,33 +47,25 @@ name: Debtor Hunter
 system:
   automations:
     - _id: aUKk7tvEvxlKjoSx
-      changes:
-        - applyIfSuppressed: false
-          key: system.range.raw
-          phase: main
-          priority: 50
-          qualifier: "1"
-          target: self
-          type: override
-          value: 10 * (1 + @p)
+      changeType: override
       disabledToggles:
         - competenceFluent
         - competenceNone
-      type: changes
+      key: system.range.raw
+      priority: 50
+      target: self
+      type: change
+      value: 10 * (1 + @p)
     - _id: goiBBw6Vz82z09XB
-      changes:
-        - applyIfSuppressed: false
-          key: system.range.raw
-          phase: main
-          priority: 50
-          qualifier: "1"
-          target: self
-          type: override
-          value: 10 * (1 + @f)
+      changeType: override
       disabledToggles:
         - competenceNone
         - competenceProficient
-      type: changes
+      key: system.range.raw
+      priority: 50
+      target: self
+      type: change
+      value: 10 * (1 + @f)
     - _id: WkRS2uec1XQaiYlY
       multi: true
       status: dueling

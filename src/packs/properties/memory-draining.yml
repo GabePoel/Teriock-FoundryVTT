@@ -8,43 +8,32 @@ name: Memory Draining
 system:
   automations:
     - _id: vgqgut1GV9OQ4R6h
-      changes:
-        - applyIfSuppressed: false
-          key: system.commands
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: add
-          value: drain
-        - applyIfSuppressed: false
-          key: system.commands
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: subtract
-          value: damage
-        - applyIfSuppressed: false
-          key: system.damage.*
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: typeSet
-          value: memory
-      type: changes
+      key: system.commands
+      priority: 10
+      target: item
+      type: change
+      value: drain
+    - _id: 742b393eb5008df3
+      changeType: subtract
+      key: system.commands
+      priority: 10
+      target: item
+      type: change
+      value: damage
+    - _id: 742b3a3eb5008fa6
+      changeType: typeSet
+      key: system.damage.*
+      priority: 10
+      target: item
+      type: change
+      value: memory
     - _id: GaoxmYKinRfP4ZQa
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 30
-          qualifier: "1"
-          target: item
-          type: override
-          value: positive
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 30
+      target: item
+      type: change
+      value: positive
   ignoredSuppressions:
     - dampened
     - elderInactive

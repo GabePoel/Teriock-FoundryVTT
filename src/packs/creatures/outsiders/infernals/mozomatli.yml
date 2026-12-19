@@ -131,16 +131,11 @@ items:
               type: resistance
           automations:
             - _id: kBnStvJk9WvWBids
-              changes:
-                - applyIfSuppressed: false
-                  key: system.hp.causes.unconscious
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: override
-                  value: "false"
-              type: changes
+              changeType: override
+              key: system.hp.causes.unconscious
+              priority: 10
+              type: change
+              value: "false"
           competence:
             raw: 1
           delivery: self
@@ -361,35 +356,25 @@ items:
         name: Flying
         system:
           automations:
-            - _id: 5KN7CIW4kc6fgrgW
-              movementAction: fly
-              type: changeMovement
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "2"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "3"
+            - _id: 5KN7CIW4kc6fgrgW
+              movementAction: fly
+              type: changeMovement
           competence:
             raw: 1
           costs:
@@ -484,20 +469,15 @@ items:
         name: Gliding
         system:
           automations:
+            - _id: e789ed5e109ebd1a
+              changeType: upgrade
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "1"
             - _id: 17K8dGUXzbAizT95
               movementAction: fly
               type: changeMovement
-            - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "1"
-              type: changes
           competence:
             raw: 1
           delivery: self
@@ -1897,18 +1877,14 @@ items:
         system:
           automations:
             - _id: aHZEmOkCos8wyCwF
-              changes:
-                - applyIfSuppressed: false
-                  key: system.visionLevel
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: upgrade
-                  value: "2"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
-              type: changes
+              key: system.visionLevel
+              priority: 50
+              target: self
+              type: change
+              value: "2"
             - _id: lds7GngDLZOOtwDS
               activeQualifier: "1"
               disabledToggles:
@@ -2124,53 +2100,38 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "@ranks.archetype.mage - 1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: "@ranks.archetype.mage - 1"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1)
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1)
             - _id: f7da3b5e1992a724
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1) + @p
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1) + @p
           competence:
             raw: 1
           delivery: self
@@ -2209,15 +2170,11 @@ items:
           _sup: cirogt3aILQXokIv
           automations:
             - _id: Y4tkQwce00WMBG20
-              changes:
-                - applyIfSuppressed: false
-                  key: system.boosts.damage
-                  phase: main
-                  qualifier: "@spell"
-                  target: ability
-                  type: add
-                  value: 1 + @h
-              type: changes
+              key: system.boosts.damage
+              qualifier: "@spell"
+              target: ability
+              type: change
+              value: 1 + @h
           competence:
             raw: 1
           costs:
@@ -2349,15 +2306,11 @@ items:
               type: resistance
           automations:
             - _id: xcIT6RMeLEKOON09
-              changes:
-                - applyIfSuppressed: false
-                  key: system.damage.*
-                  phase: main
-                  qualifier: "@dmg"
-                  target: armament
-                  type: add
-                  value: 1d4[fire magic]
-              type: changes
+              key: system.damage.*
+              qualifier: "@dmg"
+              target: armament
+              type: change
+              value: 1d4[fire magic]
             - _id: dYuGyhEwQceIhEHF
               command: damage
               formula: 1d4[fire magic]
@@ -2782,53 +2735,38 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "@ranks.archetype.mage - 1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: "@ranks.archetype.mage - 1"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1)
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1)
             - _id: f7da3b5e1992a724
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1) + @p
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1) + @p
           competence:
             raw: 1
           delivery: self

@@ -29,28 +29,27 @@ effects:
     system:
       automations:
         - _id: iSxkhemk7psQTxpR
-          changes:
-            - applyIfSuppressed: false
-              key: system.hp.max
-              phase: final
-              priority: 50
-              qualifier: "1"
-              target: actor
-              type: multiply
-              value: "0.5"
-            - applyIfSuppressed: false
-              key: system.mp.max
-              phase: final
-              priority: 50
-              qualifier: "1"
-              target: actor
-              type: multiply
-              value: "0.5"
+          changeType: multiply
           disabledToggles:
             - competenceFluent
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.hp.max
+          phase: final
+          priority: 50
+          type: change
+          value: "0.5"
+        - _id: b8281475a879904b
+          changeType: multiply
+          disabledToggles:
+            - competenceFluent
+            - resultsAlt
+            - resultsAltCrit
+          key: system.mp.max
+          phase: final
+          priority: 50
+          type: change
+          value: "0.5"
         - _id: ZdtyUjiggvt0bxgX
           common:
             - revive
@@ -213,22 +212,14 @@ effects:
     system:
       automations:
         - _id: uHiJx3PztlH7ye4V
-          changes:
-            - applyIfSuppressed: false
-              key: system.traits
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: undead
-            - applyIfSuppressed: false
-              key: system.undeadLevel
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
-          type: changes
+          key: system.traits
+          type: change
+          value: undead
+        - _id: dc7bd234b1458984
+          changeType: upgrade
+          key: system.undeadLevel
+          type: change
+          value: "3"
       competence:
         raw: 1
       delivery: self
@@ -297,16 +288,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.weight.self
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: override
-              value: "0"
-          type: changes
+          changeType: override
+          key: system.weight.self
+          priority: 10
+          type: change
+          value: "0"
       competence:
         raw: 1
       delivery: self
@@ -560,16 +546,11 @@ effects:
       _sup: AoFWm4xlEVPWCwuj
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.senses.ethereal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "120"
-          type: changes
+          changeType: upgrade
+          key: system.senses.ethereal
+          priority: 10
+          type: change
+          value: "120"
       competence:
         raw: 1
       delivery: self

@@ -99,22 +99,14 @@ items:
         system:
           automations:
             - _id: uHiJx3PztlH7ye4V
-              changes:
-                - applyIfSuppressed: false
-                  key: system.traits
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: undead
-                - applyIfSuppressed: false
-                  key: system.undeadLevel
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
-              type: changes
+              key: system.traits
+              type: change
+              value: undead
+            - _id: dc7bd234b1458984
+              changeType: upgrade
+              key: system.undeadLevel
+              type: change
+              value: "3"
           competence:
             raw: 1
           delivery: self
@@ -389,16 +381,11 @@ items:
           _sup: aVp9Rcevk5CDJGnc
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.ethereal
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "120"
-              type: changes
+              changeType: upgrade
+              key: system.senses.ethereal
+              priority: 10
+              type: change
+              value: "120"
           competence:
             raw: 1
           delivery: self
@@ -696,16 +683,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "1"
           ignoredSuppressions:
             - dampened
             - deattuned

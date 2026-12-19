@@ -1,4 +1,4 @@
-import { mergeMetadata } from "../../../../utils/_module.mjs";
+import { mergeMetadata, toId } from "../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../fields/_module.mjs";
 import { BaseAutomation } from "../../../pseudo-documents/automations/abstract/_module.mjs";
 
@@ -43,19 +43,18 @@ export default function AutomatableSystemMixin(Base) {
 
     /** @inheritDoc */
     static migrateData(source, options) {
-      for (const a of Object.values(source.automations ?? {})) {
-        if (a?.type !== "childChange") { continue; }
-        a.type = "changes";
-        a.changes ??= [{
-          key: a.key,
-          phase: a.phase,
-          priority: a.priority,
-          qualifier: a.qualifier,
-          target: a.target ?? "ability",
-          type: a.changeType,
-          value: a.value,
-        }];
-        for (const k of ["changeType", "key", "phase", "priority", "qualifier", "target", "value"]) { delete a[k]; }
+      if (Object.values(source.automations ?? {}).some(a => ["changes", "childChange"].includes(a?.type))) {
+        source.automations = Object.fromEntries(
+          Object.entries(source.automations).flatMap(([id, a]) => {
+            if (a?.type === "childChange") { return [[id, { ...a, target: a.target ?? "ability", type: "change" }]]; }
+            if (a?.type !== "changes") { return [[id, a]]; }
+            const { changes, ...rest } = a;
+            return (changes?.length ? changes : [{}]).map(({ type: changeType, ...c }, i) => {
+              const _id = i ? toId(`${id}.${i}`, { hash: true }) : id;
+              return [_id, { ...rest, ...c, _id, changeType, type: "change" }];
+            });
+          }),
+        );
       }
       return super.migrateData(source, options);
     }

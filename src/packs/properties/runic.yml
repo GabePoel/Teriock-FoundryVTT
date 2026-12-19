@@ -12,27 +12,20 @@ name: Runic
 system:
   automations:
     - _id: VNRGd9o4tkopLIeA
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "2"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "2"
     - _id: RDDIFC47oSh8rO04
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 20
-          qualifier: "1"
-          target: item
-          type: override
-          value: partial
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 20
+      target: item
+      type: change
+      value: partial
     - _id: UTATyzasio6nlxqs
       activeQualifier: "@this.item.shattered"
       common:

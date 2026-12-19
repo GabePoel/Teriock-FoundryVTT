@@ -204,16 +204,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.blind
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "60"
-              type: changes
+              changeType: upgrade
+              key: system.senses.blind
+              priority: 10
+              type: change
+              value: "60"
           competence:
             raw: 1
           delivery: self
@@ -284,16 +279,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.dark
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "60"
-              type: changes
+              changeType: upgrade
+              key: system.senses.dark
+              priority: 10
+              type: change
+              value: "60"
           competence:
             raw: 1
           delivery: self
@@ -764,16 +754,11 @@ items:
           automations:
             - _id: e789ed5e109ebd1a
               activeQualifier: not(@condition.down)
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.smell
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "10"
-              type: changes
+              changeType: upgrade
+              key: system.senses.smell
+              priority: 10
+              type: change
+              value: "10"
           competence:
             raw: 1
           delivery: self
@@ -1318,53 +1303,38 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "@ranks.archetype.mage - 1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: "@ranks.archetype.mage - 1"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1)
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1)
             - _id: f7da3b5e1992a724
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1) + @p
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1) + @p
           competence:
             raw: 1
           delivery: self
@@ -1604,37 +1574,29 @@ items:
         system:
           _sup: 1klgEP0n84zFa2hg
           automations:
-            - _id: 0J3hhorbG6wtm6pD
-              movementAction: blink
-              type: changeMovement
             - _id: uURRIFd3a1PAqlEG
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.raw
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: override
-                  value: 10 * (1 + @p)
+              changeType: override
               disabledToggles:
                 - competenceFluent
                 - competenceNone
-              type: changes
+              key: system.range.raw
+              priority: 50
+              target: self
+              type: change
+              value: 10 * (1 + @p)
             - _id: LPe0t1Aeaq9SNPmJ
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.raw
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: override
-                  value: 10 * (1 + @f)
+              changeType: override
               disabledToggles:
                 - competenceNone
                 - competenceProficient
-              type: changes
+              key: system.range.raw
+              priority: 50
+              target: self
+              type: change
+              value: 10 * (1 + @f)
+            - _id: 0J3hhorbG6wtm6pD
+              movementAction: blink
+              type: changeMovement
           competence:
             raw: 1
           delivery: sight

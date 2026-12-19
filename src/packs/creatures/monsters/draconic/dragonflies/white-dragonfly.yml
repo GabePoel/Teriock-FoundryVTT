@@ -92,35 +92,25 @@ items:
         name: Flying
         system:
           automations:
-            - _id: 5KN7CIW4kc6fgrgW
-              movementAction: fly
-              type: changeMovement
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "2"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "3"
+            - _id: 5KN7CIW4kc6fgrgW
+              movementAction: fly
+              type: changeMovement
           competence:
             raw: 1
           delivery: self
@@ -626,50 +616,41 @@ items:
           _sup: TPfajavq7W4k4SlJ
           automations:
             - _id: F9NLbFodo8GgQLdh
-              changes:
-                - applyIfSuppressed: false
-                  key: system.bv.bonus
-                  phase: main
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: "1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.bv.bonus
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: "1"
             - _id: iijE8Q6bC3GKvrTX
-              changes:
-                - applyIfSuppressed: false
-                  key: system.bv.bonus
-                  phase: main
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: "2"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.bv.bonus
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: "2"
             - _id: pI8dAIbbmiCqE5n9
-              changes:
-                - applyIfSuppressed: false
-                  key: system.bv.bonus
-                  phase: main
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: "3"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.bv.bonus
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: "3"
           competence:
             raw: 1
           delivery: self
@@ -713,53 +694,44 @@ items:
           _sup: TPfajavq7W4k4SlJ
           automations:
             - _id: xX7Z0MBjQuUVHdLg
-              changes:
-                - applyIfSuppressed: false
-                  key: system.damage.*
-                  phase: main
-                  priority: 10
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: 1d4
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.damage.*
+              priority: 10
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: 1d4
             - _id: IlASfQucE28oO7eo
-              changes:
-                - applyIfSuppressed: false
-                  key: system.damage.*
-                  phase: main
-                  priority: 10
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: 1d6
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.damage.*
+              priority: 10
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: 1d6
             - _id: LNqxuNUNDqEtcbmb
-              changes:
-                - applyIfSuppressed: false
-                  key: system.damage.*
-                  phase: main
-                  priority: 10
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: 1d8
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.damage.*
+              priority: 10
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: 1d8
             - _id: 29b275994cf9f5b1
               command: damage
               formula: 1d4
@@ -887,16 +859,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "1"
           ignoredSuppressions:
             - dampened
             - deattuned

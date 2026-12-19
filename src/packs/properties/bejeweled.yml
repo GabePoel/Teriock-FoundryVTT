@@ -10,27 +10,20 @@ name: Bejeweled
 system:
   automations:
     - _id: sOMjdjUnsH6KPU3f
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "4"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "4"
     - _id: lRhEj0zLmaAg9mQV
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 20
-          qualifier: "1"
-          target: item
-          type: override
-          value: partial
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 20
+      target: item
+      type: change
+      value: partial
   damageType: bejeweled
   ignoredSuppressions:
     - dampened

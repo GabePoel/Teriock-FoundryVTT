@@ -9,26 +9,15 @@ system:
   automations:
     - _id: 4zgoh7K1YsUFtRvr
       activeQualifier: or(@terrain.coastal, @terrain.ocean)
-      changes:
-        - applyIfSuppressed: false
-          key: system.attributes.mov.score
-          phase: main
-          qualifier: "1"
-          target: actor
-          type: add
-          value: "1"
-      type: changes
+      key: system.attributes.mov.score
+      type: change
+      value: "1"
     - _id: eJVmqZpmelVnzgW1
       activeQualifier: not(or(@terrain.coastal, @terrain.ocean))
-      changes:
-        - applyIfSuppressed: false
-          key: system.attributes.mov.score
-          phase: main
-          qualifier: "1"
-          target: actor
-          type: subtract
-          value: "1"
-      type: changes
+      changeType: subtract
+      key: system.attributes.mov.score
+      type: change
+      value: "1"
   delivery: self
   duration:
     unit: passive

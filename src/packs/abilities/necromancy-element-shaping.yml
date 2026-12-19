@@ -28,33 +28,25 @@ name: Necromancy Element Shaping
 system:
   automations:
     - _id: Sn8bn32tPhFnkQQ7
-      changes:
-        - applyIfSuppressed: false
-          key: system.range.raw
-          phase: main
-          priority: 50
-          qualifier: "1"
-          target: self
-          type: upgrade
-          value: 10 * (1 + @p)
+      changeType: upgrade
       disabledToggles:
         - competenceFluent
         - competenceNone
-      type: changes
+      key: system.range.raw
+      priority: 50
+      target: self
+      type: change
+      value: 10 * (1 + @p)
     - _id: TgUJa3YvMzunl5AP
-      changes:
-        - applyIfSuppressed: false
-          key: system.range.raw
-          phase: main
-          priority: 50
-          qualifier: "1"
-          target: self
-          type: upgrade
-          value: 10 * (1 + @f)
+      changeType: upgrade
       disabledToggles:
         - competenceNone
         - competenceProficient
-      type: changes
+      key: system.range.raw
+      priority: 50
+      target: self
+      type: change
+      value: 10 * (1 + @f)
     - _id: JjfM09UMk8f0dj9P
       deleteOnTurnChange: false
       disabledToggles:

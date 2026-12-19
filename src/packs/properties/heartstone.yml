@@ -11,38 +11,28 @@ name: Heartstone
 system:
   automations:
     - _id: aZRNjxCDeYp5InLH
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "300000"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "300000"
     - _id: H7FsChYP6ILcnUQX
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "2000"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "2000"
     - _id: OhDKZp9jHwW6YFQU
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 30
-          qualifier: "1"
-          target: item
-          type: override
-          value: positive
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 30
+      target: item
+      type: change
+      value: positive
   damageType: magic
   ignoredSuppressions:
     - dampened

@@ -23,28 +23,27 @@ name: Animate Dead
 system:
   automations:
     - _id: iSxkhemk7psQTxpR
-      changes:
-        - applyIfSuppressed: false
-          key: system.hp.max
-          phase: final
-          priority: 50
-          qualifier: "1"
-          target: actor
-          type: multiply
-          value: "0.5"
-        - applyIfSuppressed: false
-          key: system.mp.max
-          phase: final
-          priority: 50
-          qualifier: "1"
-          target: actor
-          type: multiply
-          value: "0.5"
+      changeType: multiply
       disabledToggles:
         - competenceFluent
         - resultsAlt
         - resultsAltCrit
-      type: changes
+      key: system.hp.max
+      phase: final
+      priority: 50
+      type: change
+      value: "0.5"
+    - _id: b8281475a879904b
+      changeType: multiply
+      disabledToggles:
+        - competenceFluent
+        - resultsAlt
+        - resultsAltCrit
+      key: system.mp.max
+      phase: final
+      priority: 50
+      type: change
+      value: "0.5"
     - _id: ZdtyUjiggvt0bxgX
       common:
         - revive

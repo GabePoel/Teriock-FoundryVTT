@@ -27,16 +27,11 @@ items:
               type: resistance
           automations:
             - _id: kBnStvJk9WvWBids
-              changes:
-                - applyIfSuppressed: false
-                  key: system.hp.causes.unconscious
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: override
-                  value: "false"
-              type: changes
+              changeType: override
+              key: system.hp.causes.unconscious
+              priority: 10
+              type: change
+              value: "false"
           competence:
             raw: 1
           delivery: self
@@ -70,16 +65,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.dark
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "60"
-              type: changes
+              changeType: upgrade
+              key: system.senses.dark
+              priority: 10
+              type: change
+              value: "60"
           competence:
             raw: 1
           delivery: self
@@ -149,25 +139,18 @@ items:
         system:
           automations:
             - _id: dZdzGQfm90BHxkCn
-              changes:
-                - applyIfSuppressed: false
-                  key: system.boosts.damage
-                  phase: main
-                  qualifier: and(@dmg, @range.melee)
-                  target: armament
-                  type: add
-                  value: "1"
-              type: changes
+              key: system.boosts.damage
+              qualifier: and(@dmg, @range.melee)
+              target: armament
+              type: change
+              value: "1"
             - _id: r4QAYN9B2RLw1glP
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  qualifier: "@range.melee"
-                  target: armament
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              qualifier: "@range.melee"
+              target: armament
+              type: change
+              value: "1"
           competence:
             raw: 1
           delivery: self

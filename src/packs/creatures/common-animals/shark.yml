@@ -387,16 +387,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.walk
-                  phase: main
-                  priority: 30
-                  qualifier: "1"
-                  target: actor
-                  type: override
-                  value: "0"
-              type: changes
+              changeType: override
+              key: system.speedAdjustments.walk
+              priority: 30
+              type: change
+              value: "0"
           competence:
             raw: 1
           delivery: self
@@ -436,16 +431,11 @@ items:
           _sup: ncKdIdklPmWSchjx
           automations:
             - _id: dt3NrMkJ6kuVnJgB
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.dive
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
-              type: changes
+              changeType: upgrade
+              key: system.speedAdjustments.dive
+              priority: 10
+              type: change
+              value: "3"
           competence:
             raw: 1
           delivery: self
@@ -487,16 +477,11 @@ items:
           automations:
             - _id: e789ed5e109ebd1a
               activeQualifier: not(@condition.down)
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.smell
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "10"
-              type: changes
+              changeType: upgrade
+              key: system.senses.smell
+              priority: 10
+              type: change
+              value: "10"
           competence:
             raw: 1
           delivery: self
@@ -535,28 +520,21 @@ items:
         system:
           _sup: ncKdIdklPmWSchjx
           automations:
+            - _id: e789ed5e109ebd1a
+              changeType: upgrade
+              key: system.speedAdjustments.swim
+              priority: 10
+              type: change
+              value: "3"
+            - _id: a7f0fe69b3bae1ab
+              changeType: upgrade
+              key: system.speedAdjustments.dive
+              priority: 10
+              type: change
+              value: "2"
             - _id: 3MU324Tac2hBbZe2
               movementAction: swim
               type: changeMovement
-            - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.swim
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.dive
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "2"
-              type: changes
           competence:
             raw: 1
           delivery: self
@@ -686,16 +664,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "1"
           ignoredSuppressions:
             - dampened
             - deattuned

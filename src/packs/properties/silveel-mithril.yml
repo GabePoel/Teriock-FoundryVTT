@@ -13,43 +13,35 @@ system:
   _sup: cfc0b6c93805cb1b
   automations:
     - _id: parameterChanges
-      changes:
-        - applyIfSuppressed: false
-          key: system.av.bonus
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: upgrade
-          value: "1"
-        - applyIfSuppressed: true
-          key: system.weight
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "0.5"
-        - applyIfSuppressed: false
-          key: system.minStr
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: subtract
-          value: "1"
-      type: changes
+      changeType: upgrade
+      key: system.av.bonus
+      priority: 10
+      target: item
+      type: change
+      value: "1"
+    - _id: 2ff128f3cdc968c4
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.weight
+      priority: 10
+      target: item
+      type: change
+      value: "0.5"
+    - _id: 2ff12bf3cdc96ddd
+      changeType: subtract
+      key: system.minStr
+      priority: 10
+      target: item
+      type: change
+      value: "1"
     - _id: owG6eOirlX1I6srN
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "40000"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "40000"
   ignoredSuppressions:
     - dampened
     - deattuned

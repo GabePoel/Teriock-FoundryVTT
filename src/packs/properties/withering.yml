@@ -8,44 +8,33 @@ name: Withering
 system:
   automations:
     - _id: KrYAcDzYur17YLq9
-      changes:
-        - applyIfSuppressed: false
-          key: system.commands
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: add
-          value: wither
-        - applyIfSuppressed: false
-          key: system.commands
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: subtract
-          value: damage
-        - applyIfSuppressed: false
-          key: system.damage.*
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: typeSet
-          value:
-            - wither
-      type: changes
+      key: system.commands
+      priority: 10
+      target: item
+      type: change
+      value: wither
+    - _id: 35f827f574ead7a1
+      changeType: subtract
+      key: system.commands
+      priority: 10
+      target: item
+      type: change
+      value: damage
+    - _id: 35f824f574ead288
+      changeType: typeSet
+      key: system.damage.*
+      priority: 10
+      target: item
+      type: change
+      value:
+        - wither
     - _id: 1PSPLB1Z50SWWNUw
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 30
-          qualifier: "1"
-          target: item
-          type: override
-          value: positive
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 30
+      target: item
+      type: change
+      value: positive
   ignoredSuppressions:
     - elderInactive
     - parentUnequipped

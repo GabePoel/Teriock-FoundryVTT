@@ -320,28 +320,21 @@ effects:
     name: Swimming
     system:
       automations:
+        - _id: e789ed5e109ebd1a
+          changeType: upgrade
+          key: system.speedAdjustments.swim
+          priority: 10
+          type: change
+          value: "3"
+        - _id: a7f0fe69b3bae1ab
+          changeType: upgrade
+          key: system.speedAdjustments.dive
+          priority: 10
+          type: change
+          value: "2"
         - _id: 3MU324Tac2hBbZe2
           movementAction: swim
           type: changeMovement
-        - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.swim
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.dive
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
       competence:
         raw: 1
       delivery: self
@@ -587,16 +580,11 @@ effects:
       automations:
         - _id: e789ed5e109ebd1a
           activeQualifier: not(@condition.down)
-          changes:
-            - applyIfSuppressed: false
-              key: system.senses.smell
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "10"
-          type: changes
+          changeType: upgrade
+          key: system.senses.smell
+          priority: 10
+          type: change
+          value: "10"
       competence:
         raw: 1
       delivery: self

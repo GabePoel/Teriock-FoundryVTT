@@ -8,15 +8,11 @@ name: Vine Body
 system:
   automations:
     - _id: WT8nDv2jwIldjtKB
-      changes:
-        - applyIfSuppressed: false
-          key: system.damage.*
-          phase: main
-          qualifier: and(@type.body, @dmg)
-          target: armament
-          type: add
-          value: 1d4[vine magic]
-      type: changes
+      key: system.damage.*
+      qualifier: and(@type.body, @dmg)
+      target: armament
+      type: change
+      value: 1d4[vine magic]
     - _id: 29b275994cf9f5b1
       command: damage
       formula: 1d4[vine magic]

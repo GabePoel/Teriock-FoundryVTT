@@ -14,26 +14,15 @@ effects:
       automations:
         - _id: q2cvAnxqjuuwd0Fz
           activeQualifier: "@terrain.desert"
-          changes:
-            - applyIfSuppressed: false
-              key: system.attributes.mov.score
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: "1"
-          type: changes
+          key: system.attributes.mov.score
+          type: change
+          value: "1"
         - _id: 3Z7dxl0vKGCzRAqq
           activeQualifier: not(@terrain.desert)
-          changes:
-            - applyIfSuppressed: false
-              key: system.attributes.mov.score
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: subtract
-              value: "1"
-          type: changes
+          changeType: subtract
+          key: system.attributes.mov.score
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self
@@ -277,16 +266,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.tradecrafts.hunter.score
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "1"
-          type: changes
+          changeType: upgrade
+          key: system.tradecrafts.hunter.score
+          priority: 10
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self
@@ -320,16 +304,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.tradecrafts.tracker.score
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "1"
-          type: changes
+          changeType: upgrade
+          key: system.tradecrafts.tracker.score
+          priority: 10
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self

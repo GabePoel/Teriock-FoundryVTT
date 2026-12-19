@@ -53,16 +53,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.dark
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "60"
-              type: changes
+              changeType: upgrade
+              key: system.senses.dark
+              priority: 10
+              type: change
+              value: "60"
           competence:
             raw: 1
           delivery: self
@@ -119,33 +114,25 @@ items:
         system:
           automations:
             - _id: WCI50Onqmuj7kvZW
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.raw
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: upgrade
-                  value: 10 * (1 + @p)
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
-              type: changes
+              key: system.range.raw
+              priority: 50
+              target: self
+              type: change
+              value: 10 * (1 + @p)
             - _id: Lqfle2Y32sgvMTeU
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.raw
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: upgrade
-                  value: 10 * (1 + @f)
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
-              type: changes
+              key: system.range.raw
+              priority: 50
+              target: self
+              type: change
+              value: 10 * (1 + @f)
             - _id: m3xyYibIac67OTLk
               deleteOnTurnChange: false
               disabledToggles:
@@ -304,25 +291,18 @@ items:
         system:
           automations:
             - _id: dZdzGQfm90BHxkCn
-              changes:
-                - applyIfSuppressed: false
-                  key: system.boosts.damage
-                  phase: main
-                  qualifier: and(@dmg, @range.melee)
-                  target: armament
-                  type: add
-                  value: "1"
-              type: changes
+              key: system.boosts.damage
+              qualifier: and(@dmg, @range.melee)
+              target: armament
+              type: change
+              value: "1"
             - _id: r4QAYN9B2RLw1glP
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  qualifier: "@range.melee"
-                  target: armament
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              qualifier: "@range.melee"
+              target: armament
+              type: change
+              value: "1"
           competence:
             raw: 1
           delivery: self
@@ -1093,16 +1073,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "1"
           ignoredSuppressions:
             - dampened
             - deattuned

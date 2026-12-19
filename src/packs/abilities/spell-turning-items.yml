@@ -10,17 +10,14 @@ name: Spell Turning Items
 system:
   automations:
     - _id: JHHBRzxelVJVucCa
-      changes:
-        - applyIfSuppressed: false
-          key: system.spellTurning
-          phase: main
-          qualifier: >-
-            or(@classification.objects, @classification.knickknacks, @classification.tools, @classification.containers,
-            @classification.clothing)
-          target: armament
-          type: upgrade
-          value: "true"
-      type: changes
+      changeType: upgrade
+      key: system.spellTurning
+      qualifier: >-
+        or(@classification.objects, @classification.knickknacks, @classification.tools, @classification.containers,
+        @classification.clothing)
+      target: armament
+      type: change
+      value: "true"
   delivery: self
   duration:
     unit: passive

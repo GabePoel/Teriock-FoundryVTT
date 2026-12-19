@@ -14,7 +14,6 @@ import * as parts from "./parts/_module.mjs";
  */
 export default function WidgetsSheetMixin(Base) {
   /**
-   * @mixes WidgetsSheetChangesPart
    * @mixes WidgetsSheetChoicesPart
    * @mixes WidgetsSheetConstructionNodesPart
    * @mixes WidgetsSheetMorphPart
@@ -25,7 +24,6 @@ export default function WidgetsSheetMixin(Base) {
   class WidgetsSheet
     extends mixClasses(
       Base,
-      parts.WidgetsSheetChangesPart,
       parts.WidgetsSheetChoicesPart,
       parts.WidgetsSheetConstructionNodesPart,
       parts.WidgetsSheetMorphPart,

@@ -18,16 +18,11 @@ effects:
     system:
       automations:
         - _id: dt3NrMkJ6kuVnJgB
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.dive
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
-          type: changes
+          changeType: upgrade
+          key: system.speedAdjustments.dive
+          priority: 10
+          type: change
+          value: "3"
       competence:
         raw: 1
       delivery: self
@@ -247,26 +242,15 @@ effects:
       automations:
         - _id: mDPmuEul74FQxD1D
           activeQualifier: "@terrain.swamp"
-          changes:
-            - applyIfSuppressed: false
-              key: system.attributes.mov.score
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: "1"
-          type: changes
+          key: system.attributes.mov.score
+          type: change
+          value: "1"
         - _id: 9KeE1dTy0zgk1v0L
           activeQualifier: not(@terrain.swamp)
-          changes:
-            - applyIfSuppressed: false
-              key: system.attributes.mov.score
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: subtract
-              value: "1"
-          type: changes
+          changeType: subtract
+          key: system.attributes.mov.score
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self
@@ -329,28 +313,21 @@ effects:
     name: Swimming
     system:
       automations:
+        - _id: e789ed5e109ebd1a
+          changeType: upgrade
+          key: system.speedAdjustments.swim
+          priority: 10
+          type: change
+          value: "3"
+        - _id: a7f0fe69b3bae1ab
+          changeType: upgrade
+          key: system.speedAdjustments.dive
+          priority: 10
+          type: change
+          value: "2"
         - _id: 3MU324Tac2hBbZe2
           movementAction: swim
           type: changeMovement
-        - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.swim
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.dive
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
       competence:
         raw: 1
       delivery: self
@@ -384,16 +361,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.tradecrafts.hunter.score
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "1"
-          type: changes
+          changeType: upgrade
+          key: system.tradecrafts.hunter.score
+          priority: 10
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self
@@ -427,16 +399,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.tradecrafts.tracker.score
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "1"
-          type: changes
+          changeType: upgrade
+          key: system.tradecrafts.tracker.score
+          priority: 10
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self

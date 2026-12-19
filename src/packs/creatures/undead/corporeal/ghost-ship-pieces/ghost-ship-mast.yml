@@ -241,20 +241,15 @@ items:
         name: Gliding
         system:
           automations:
+            - _id: e789ed5e109ebd1a
+              changeType: upgrade
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "1"
             - _id: 17K8dGUXzbAizT95
               movementAction: fly
               type: changeMovement
-            - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "1"
-              type: changes
           competence:
             raw: 1
           delivery: self
@@ -354,22 +349,14 @@ items:
         system:
           automations:
             - _id: AGoGvSReOaQBeyvm
-              changes:
-                - applyIfSuppressed: false
-                  key: system.traits
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: undead
-                - applyIfSuppressed: false
-                  key: system.undeadLevel
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "1"
-              type: changes
+              key: system.traits
+              type: change
+              value: undead
+            - _id: 6e97a26f858c5220
+              changeType: upgrade
+              key: system.undeadLevel
+              type: change
+              value: "1"
           competence:
             raw: 1
           delivery: self
@@ -405,15 +392,11 @@ items:
         system:
           automations:
             - _id: WFCcbxLlaCCP16sZ
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.reach.raw
-                  phase: main
-                  qualifier: and(@property.weapon, @range.melee)
-                  target: armament
-                  type: add
-                  value: "5"
-              type: changes
+              key: system.range.reach.raw
+              qualifier: and(@property.weapon, @range.melee)
+              target: armament
+              type: change
+              value: "5"
           competence:
             raw: 1
           delivery: self
@@ -524,16 +507,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.tradecrafts.mariner.score
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.tradecrafts.mariner.score
+              priority: 10
+              type: change
+              value: "1"
           competence:
             raw: 1
           delivery: self
@@ -822,16 +800,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "1"
           ignoredSuppressions:
             - dampened
             - deattuned
@@ -861,16 +835,10 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.encumbranceLevel
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: "1"
-              type: changes
+              key: system.encumbranceLevel
+              priority: 10
+              type: change
+              value: "1"
           ignoredSuppressions:
             - dampened
             - deattuned

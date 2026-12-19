@@ -27,16 +27,11 @@ items:
               type: resistance
           automations:
             - _id: kBnStvJk9WvWBids
-              changes:
-                - applyIfSuppressed: false
-                  key: system.hp.causes.unconscious
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: override
-                  value: "false"
-              type: changes
+              changeType: override
+              key: system.hp.causes.unconscious
+              priority: 10
+              type: change
+              value: "false"
           competence:
             raw: 1
           delivery: self
@@ -330,15 +325,12 @@ items:
         system:
           automations:
             - _id: sgVY1ePMa9tYFypk
-              changes:
-                - applyIfSuppressed: false
-                  key: system.av.bonus
-                  phase: main
-                  qualifier: and(@type.body, @av)
-                  target: armament
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.av.bonus
+              qualifier: and(@type.body, @av)
+              target: armament
+              type: change
+              value: "1"
           competence:
             raw: 1
           delivery: self

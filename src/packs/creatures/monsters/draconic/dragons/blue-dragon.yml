@@ -145,6 +145,26 @@ items:
         name: Dragon Elder Sorcery
         system:
           automations:
+            - _id: ErqU552Mxi28lo8V
+              key: system.elderSorceryCreation.penalties.metaphysics
+              type: change
+              value: "50"
+            - _id: 147d7c1791770964
+              key: system.elderSorceryCreation.ratings.incantation
+              type: change
+              value: "5"
+            - _id: 147d7f1791770e7d
+              key: system.elderSorceryCreation.ratings.intention
+              type: change
+              value: "3"
+            - _id: 147d7e1791770cca
+              key: system.elderSorceryCreation.ratings.creationCost
+              type: change
+              value: "3"
+            - _id: 147d79179177044b
+              key: system.elderSorceryCreation.ratings.castingCost
+              type: change
+              value: "3"
             - _id: HhJlbgaDt2W9sjNz
               competence:
                 raw: 2
@@ -160,44 +180,6 @@ items:
                 raw: 2
               identifier: ability:dragon-snapcast
               type: changeCompetence
-            - _id: ErqU552Mxi28lo8V
-              changes:
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.penalties.metaphysics
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: "50"
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.ratings.incantation
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: "5"
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.ratings.intention
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: "3"
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.ratings.creationCost
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: "3"
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.ratings.castingCost
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: "3"
-              type: changes
           competence:
             raw: 1
           delivery: self
@@ -299,35 +281,25 @@ items:
         name: Flying
         system:
           automations:
-            - _id: 5KN7CIW4kc6fgrgW
-              movementAction: fly
-              type: changeMovement
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "2"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.speedAdjustments.fly
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.speedAdjustments.fly
+              priority: 10
+              type: change
+              value: "3"
+            - _id: 5KN7CIW4kc6fgrgW
+              movementAction: fly
+              type: changeMovement
           competence:
             raw: 1
           delivery: self
@@ -493,25 +465,18 @@ items:
         system:
           automations:
             - _id: dZdzGQfm90BHxkCn
-              changes:
-                - applyIfSuppressed: false
-                  key: system.boosts.damage
-                  phase: main
-                  qualifier: and(@dmg, @range.melee)
-                  target: armament
-                  type: add
-                  value: "1"
-              type: changes
+              key: system.boosts.damage
+              qualifier: and(@dmg, @range.melee)
+              target: armament
+              type: change
+              value: "1"
             - _id: r4QAYN9B2RLw1glP
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  qualifier: "@range.melee"
-                  target: armament
-                  type: upgrade
-                  value: "1"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              qualifier: "@range.melee"
+              target: armament
+              type: change
+              value: "1"
           competence:
             raw: 1
           delivery: self
@@ -549,16 +514,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.dark
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "120"
-              type: changes
+              changeType: upgrade
+              key: system.senses.dark
+              priority: 10
+              type: change
+              value: "120"
           competence:
             raw: 1
           delivery: self
@@ -1130,16 +1090,11 @@ items:
           _sup: P8UqjiL0D8Da7IjS
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.ethereal
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "120"
-              type: changes
+              changeType: upgrade
+              key: system.senses.ethereal
+              priority: 10
+              type: change
+              value: "120"
           competence:
             raw: 1
           delivery: self
@@ -1312,6 +1267,24 @@ items:
         system:
           _sup: PdOJumrJeIpDculA
           automations:
+            - _id: 0gqsEG5QEqQkXAW8
+              disabledToggles:
+                - competenceFluent
+                - competenceNone
+                - resultsAlt
+                - resultsAltCrit
+              key: system.elderSorceryCreation.bonuses.experience
+              type: change
+              value: 10 * @p
+            - _id: RkstdlO1k6jqBeNj
+              disabledToggles:
+                - competenceNone
+                - competenceProficient
+                - resultsAlt
+                - resultsAltCrit
+              key: system.elderSorceryCreation.bonuses.experience
+              type: change
+              value: 10 * @f
             - _id: IcIHebYPkEqIqVWZ
               competence:
                 raw: 1
@@ -1352,36 +1325,6 @@ items:
                 - resultsAltCrit
               identifier: ability:all-elder-sorcery-words
               type: changeCompetence
-            - _id: 0gqsEG5QEqQkXAW8
-              changes:
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.bonuses.experience
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: 10 * @p
-              disabledToggles:
-                - competenceFluent
-                - competenceNone
-                - resultsAlt
-                - resultsAltCrit
-              type: changes
-            - _id: RkstdlO1k6jqBeNj
-              changes:
-                - applyIfSuppressed: false
-                  key: system.elderSorceryCreation.bonuses.experience
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: 10 * @f
-              disabledToggles:
-                - competenceNone
-                - competenceProficient
-                - resultsAlt
-                - resultsAltCrit
-              type: changes
           competence:
             raw: 1
           delivery: self
@@ -1615,32 +1558,23 @@ items:
           _sup: qoKB2dBqwgiFpIEC
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.detection.illusionLevel
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
-                - applyIfSuppressed: false
-                  key: system.detection.transformationLevel
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "3"
-                - applyIfSuppressed: false
-                  key: system.senses.truth
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "120"
-              type: changes
+              changeType: upgrade
+              key: system.detection.illusionLevel
+              priority: 10
+              type: change
+              value: "3"
+            - _id: a7f0fe69b3bae1ab
+              changeType: upgrade
+              key: system.detection.transformationLevel
+              priority: 10
+              type: change
+              value: "3"
+            - _id: a7f0ff69b3bae35e
+              changeType: upgrade
+              key: system.senses.truth
+              priority: 10
+              type: change
+              value: "120"
           competence:
             raw: 1
           delivery: self
@@ -1853,16 +1787,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "2"
           ignoredSuppressions:
             - dampened
             - deattuned
@@ -2045,16 +1975,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              priority: 10
+              target: item
+              type: change
+              value: "2"
           ignoredSuppressions:
             - dampened
             - deattuned
@@ -2497,53 +2423,38 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "@ranks.archetype.mage - 1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: "@ranks.archetype.mage - 1"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1)
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1)
             - _id: f7da3b5e1992a724
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1) + @p
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1) + @p
           competence:
             raw: 1
           delivery: self
@@ -2783,37 +2694,29 @@ items:
         system:
           _sup: 1klgEP0n84zFa2hg
           automations:
-            - _id: 0J3hhorbG6wtm6pD
-              movementAction: blink
-              type: changeMovement
             - _id: uURRIFd3a1PAqlEG
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.raw
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: override
-                  value: 10 * (1 + @p)
+              changeType: override
               disabledToggles:
                 - competenceFluent
                 - competenceNone
-              type: changes
+              key: system.range.raw
+              priority: 50
+              target: self
+              type: change
+              value: 10 * (1 + @p)
             - _id: LPe0t1Aeaq9SNPmJ
-              changes:
-                - applyIfSuppressed: false
-                  key: system.range.raw
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: override
-                  value: 10 * (1 + @f)
+              changeType: override
               disabledToggles:
                 - competenceNone
                 - competenceProficient
-              type: changes
+              key: system.range.raw
+              priority: 50
+              target: self
+              type: change
+              value: 10 * (1 + @f)
+            - _id: 0J3hhorbG6wtm6pD
+              movementAction: blink
+              type: changeMovement
           competence:
             raw: 1
           delivery: sight
@@ -3946,16 +3849,12 @@ items:
         system:
           automations:
             - _id: parameterChanges
-              changes:
-                - applyIfSuppressed: false
-                  key: system.av.bonus
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: item
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.av.bonus
+              priority: 10
+              target: item
+              type: change
+              value: "2"
           ignoredSuppressions:
             - dampened
             - deattuned

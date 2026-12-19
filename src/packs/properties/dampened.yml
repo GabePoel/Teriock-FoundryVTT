@@ -12,16 +12,12 @@ name: Dampened
 system:
   automations:
     - _id: parameterChanges
-      changes:
-        - applyIfSuppressed: false
-          key: system.dampened
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: override
-          value: "true"
-      type: changes
+      changeType: override
+      key: system.dampened
+      priority: 10
+      target: item
+      type: change
+      value: "true"
   ignoredSuppressions:
     - dampened
     - deattuned

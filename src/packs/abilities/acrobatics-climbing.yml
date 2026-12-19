@@ -10,35 +10,25 @@ name: Climbing
 system:
   _sup: 0e75f7075511721e
   automations:
-    - _id: AXwLjBzDx4XcVcAJ
-      movementAction: climb
-      type: changeMovement
     - _id: e789ed5e109ebd1a
-      changes:
-        - applyIfSuppressed: false
-          key: system.speedAdjustments.climb
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: actor
-          type: upgrade
-          value: "2"
-      type: changes
+      changeType: upgrade
+      key: system.speedAdjustments.climb
+      priority: 10
+      type: change
+      value: "2"
     - _id: f025905e157ac261
-      changes:
-        - applyIfSuppressed: false
-          key: system.speedAdjustments.climb
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: actor
-          type: upgrade
-          value: "3"
+      changeType: upgrade
       disabledToggles:
         - competenceNone
         - resultsAlt
         - resultsAltCrit
-      type: changes
+      key: system.speedAdjustments.climb
+      priority: 10
+      type: change
+      value: "3"
+    - _id: AXwLjBzDx4XcVcAJ
+      movementAction: climb
+      type: changeMovement
   delivery: self
   duration:
     unit: passive

@@ -12,35 +12,25 @@ effects:
     name: Flying
     system:
       automations:
-        - _id: 5KN7CIW4kc6fgrgW
-          movementAction: fly
-          type: changeMovement
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.fly
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
+          changeType: upgrade
+          key: system.speedAdjustments.fly
+          priority: 10
+          type: change
+          value: "2"
         - _id: f025905e157ac261
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.fly
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
+          changeType: upgrade
           disabledToggles:
             - competenceNone
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.speedAdjustments.fly
+          priority: 10
+          type: change
+          value: "3"
+        - _id: 5KN7CIW4kc6fgrgW
+          movementAction: fly
+          type: changeMovement
       competence:
         raw: 1
       delivery: self
@@ -82,22 +72,14 @@ effects:
     system:
       automations:
         - _id: uHiJx3PztlH7ye4V
-          changes:
-            - applyIfSuppressed: false
-              key: system.traits
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: undead
-            - applyIfSuppressed: false
-              key: system.undeadLevel
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
-          type: changes
+          key: system.traits
+          type: change
+          value: undead
+        - _id: dc7bd234b1458984
+          changeType: upgrade
+          key: system.undeadLevel
+          type: change
+          value: "3"
       competence:
         raw: 1
       delivery: self
@@ -166,16 +148,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.weight.self
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: override
-              value: "0"
-          type: changes
+          changeType: override
+          key: system.weight.self
+          priority: 10
+          type: change
+          value: "0"
       competence:
         raw: 1
       delivery: self
@@ -362,16 +339,11 @@ effects:
       _sup: pZzjR3pNWBwxqfh8
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.senses.ethereal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "120"
-          type: changes
+          changeType: upgrade
+          key: system.senses.ethereal
+          priority: 10
+          type: change
+          value: "120"
       competence:
         raw: 1
       delivery: self

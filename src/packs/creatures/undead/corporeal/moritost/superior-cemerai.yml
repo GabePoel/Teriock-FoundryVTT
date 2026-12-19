@@ -36,28 +36,27 @@ items:
         system:
           automations:
             - _id: iSxkhemk7psQTxpR
-              changes:
-                - applyIfSuppressed: false
-                  key: system.hp.max
-                  phase: final
-                  priority: 50
-                  qualifier: "1"
-                  target: actor
-                  type: multiply
-                  value: "0.5"
-                - applyIfSuppressed: false
-                  key: system.mp.max
-                  phase: final
-                  priority: 50
-                  qualifier: "1"
-                  target: actor
-                  type: multiply
-                  value: "0.5"
+              changeType: multiply
               disabledToggles:
                 - competenceFluent
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.hp.max
+              phase: final
+              priority: 50
+              type: change
+              value: "0.5"
+            - _id: b8281475a879904b
+              changeType: multiply
+              disabledToggles:
+                - competenceFluent
+                - resultsAlt
+                - resultsAltCrit
+              key: system.mp.max
+              phase: final
+              priority: 50
+              type: change
+              value: "0.5"
             - _id: ZdtyUjiggvt0bxgX
               common:
                 - revive
@@ -244,22 +243,14 @@ items:
         system:
           automations:
             - _id: fp0NW4IOnlIglvcp
-              changes:
-                - applyIfSuppressed: false
-                  key: system.traits
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: add
-                  value: undead
-                - applyIfSuppressed: false
-                  key: system.undeadLevel
-                  phase: main
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "4"
-              type: changes
+              key: system.traits
+              type: change
+              value: undead
+            - _id: e235d77187431508
+              changeType: upgrade
+              key: system.undeadLevel
+              type: change
+              value: "4"
           competence:
             raw: 1
           delivery: self
@@ -449,16 +440,11 @@ items:
           _sup: 8KV44cjub6kkbxKd
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.senses.ethereal
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "120"
-              type: changes
+              changeType: upgrade
+              key: system.senses.ethereal
+              priority: 10
+              type: change
+              value: "120"
           competence:
             raw: 1
           delivery: self
@@ -799,50 +785,41 @@ items:
           _sup: 8e9roKoeCSmTjbbo
           automations:
             - _id: F9NLbFodo8GgQLdh
-              changes:
-                - applyIfSuppressed: false
-                  key: system.bv.bonus
-                  phase: main
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: "1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.bv.bonus
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: "1"
             - _id: iijE8Q6bC3GKvrTX
-              changes:
-                - applyIfSuppressed: false
-                  key: system.bv.bonus
-                  phase: main
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: "2"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.bv.bonus
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: "2"
             - _id: pI8dAIbbmiCqE5n9
-              changes:
-                - applyIfSuppressed: false
-                  key: system.bv.bonus
-                  phase: main
-                  qualifier: "@property.handy"
-                  target: armament
-                  type: upgrade
-                  value: "3"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.bv.bonus
+              qualifier: "@property.handy"
+              target: armament
+              type: change
+              value: "3"
           competence:
             raw: 1
           delivery: self
@@ -1230,16 +1207,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.tradecrafts.peacekeeper.score
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.tradecrafts.peacekeeper.score
+              priority: 10
+              type: change
+              value: "2"
           competence:
             raw: 1
           delivery: self
@@ -1788,25 +1760,18 @@ items:
         system:
           automations:
             - _id: Axozk1FdcJFFmu6r
-              changes:
-                - applyIfSuppressed: false
-                  key: system.boosts.damage
-                  phase: main
-                  qualifier: "@property.weapon"
-                  target: armament
-                  type: add
-                  value: "1"
-              type: changes
+              key: system.boosts.damage
+              qualifier: "@property.weapon"
+              target: armament
+              type: change
+              value: "1"
             - _id: XAFvURmf8rUSddkm
-              changes:
-                - applyIfSuppressed: false
-                  key: system.piercing.raw
-                  phase: main
-                  qualifier: "@property.weapon"
-                  target: armament
-                  type: upgrade
-                  value: "2"
-              type: changes
+              changeType: upgrade
+              key: system.piercing.raw
+              qualifier: "@property.weapon"
+              target: armament
+              type: change
+              value: "2"
             - _id: 5e9e1d2033fe152a
               relation: apply
               status: ruined

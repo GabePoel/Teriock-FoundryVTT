@@ -2,10 +2,10 @@ import {
   AddDocumentsAutomation,
   AttackAutomation,
   AttunementAutomation,
+  ChangeAutomation,
   ChangeCompetenceAutomation,
   ChangeMovementAutomation,
   ChangeQuantityAutomation,
-  ChangesAutomation,
   ChoicesAutomation,
   CommonOutcomesAutomation,
   ConsumptionAutomation,
@@ -42,10 +42,10 @@ declare global {
     addDocuments: AddDocumentsAutomation;
     attack: AttackAutomation;
     attunement: AttunementAutomation;
+    change: ChangeAutomation;
     changeCompetence: ChangeCompetenceAutomation;
     changeMovement: ChangeMovementAutomation;
     changeQuantity: ChangeQuantityAutomation;
-    changes: ChangesAutomation;
     choices: ChoicesAutomation;
     common: CommonOutcomesAutomation;
     consumption: ConsumptionAutomation;

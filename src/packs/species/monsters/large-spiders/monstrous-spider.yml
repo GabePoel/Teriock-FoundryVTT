@@ -65,16 +65,11 @@ effects:
           type: resistance
       automations:
         - _id: kBnStvJk9WvWBids
-          changes:
-            - applyIfSuppressed: false
-              key: system.hp.causes.unconscious
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: override
-              value: "false"
-          type: changes
+          changeType: override
+          key: system.hp.causes.unconscious
+          priority: 10
+          type: change
+          value: "false"
       competence:
         raw: 1
       delivery: self
@@ -107,16 +102,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.senses.dark
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "60"
-          type: changes
+          changeType: upgrade
+          key: system.senses.dark
+          priority: 10
+          type: change
+          value: "60"
       competence:
         raw: 1
       delivery: self
@@ -494,15 +484,12 @@ effects:
     system:
       automations:
         - _id: JSQ4VFQaY3W9x3gL
-          changes:
-            - applyIfSuppressed: false
-              key: system.av.bonus
-              phase: main
-              qualifier: and(@type.equipment, @classification.armor)
-              target: armament
-              type: upgrade
-              value: "1"
-          type: changes
+          changeType: upgrade
+          key: system.av.bonus
+          qualifier: and(@type.equipment, @classification.armor)
+          target: armament
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self
@@ -650,35 +637,25 @@ effects:
     system:
       _sup: AqvlaMb1OozovZdn
       automations:
-        - _id: AXwLjBzDx4XcVcAJ
-          movementAction: climb
-          type: changeMovement
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.climb
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
+          changeType: upgrade
+          key: system.speedAdjustments.climb
+          priority: 10
+          type: change
+          value: "2"
         - _id: f025905e157ac261
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.climb
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
+          changeType: upgrade
           disabledToggles:
             - competenceNone
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.speedAdjustments.climb
+          priority: 10
+          type: change
+          value: "3"
+        - _id: AXwLjBzDx4XcVcAJ
+          movementAction: climb
+          type: changeMovement
       competence:
         raw: 1
       delivery: self
@@ -785,51 +762,41 @@ effects:
     system:
       _sup: AqvlaMb1OozovZdn
       automations:
-        - _id: Arm4CqvFyyRVggkV
-          movementAction: jump
-          type: changeMovement
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapVertical
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "1"
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapHorizontal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
+          changeType: upgrade
+          key: system.speedAdjustments.leapVertical
+          priority: 10
+          type: change
+          value: "1"
+        - _id: a7f0fe69b3bae1ab
+          changeType: upgrade
+          key: system.speedAdjustments.leapHorizontal
+          priority: 10
+          type: change
+          value: "2"
         - _id: f025905e157ac261
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapVertical
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapHorizontal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
+          changeType: upgrade
           disabledToggles:
             - competenceNone
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.speedAdjustments.leapVertical
+          priority: 10
+          type: change
+          value: "2"
+        - _id: 5fad2a59375ca006
+          changeType: upgrade
+          disabledToggles:
+            - competenceNone
+            - resultsAlt
+            - resultsAltCrit
+          key: system.speedAdjustments.leapHorizontal
+          priority: 10
+          type: change
+          value: "3"
+        - _id: Arm4CqvFyyRVggkV
+          movementAction: jump
+          type: changeMovement
       competence:
         raw: 1
       delivery: self

@@ -25,27 +25,20 @@ system:
       type: resistance
   automations:
     - _id: Hc7Fidc1BDRoPpGj
-      changes:
-        - applyIfSuppressed: true
-          key: system.price
-          phase: main
-          priority: 10
-          qualifier: "1"
-          target: item
-          type: multiply
-          value: "150"
-      type: changes
+      applyIfSuppressed: true
+      changeType: multiply
+      key: system.price
+      priority: 10
+      target: item
+      type: change
+      value: "150"
     - _id: OAhKuwUIIBc3QNws
-      changes:
-        - applyIfSuppressed: false
-          key: system.kind
-          phase: main
-          priority: 50
-          qualifier: "1"
-          target: item
-          type: override
-          value: negative
-      type: changes
+      changeType: override
+      key: system.kind
+      priority: 50
+      target: item
+      type: change
+      value: negative
   damageType: dirtydark
   ignoredSuppressions:
     - dampened

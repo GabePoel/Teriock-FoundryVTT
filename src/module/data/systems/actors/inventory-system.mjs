@@ -35,10 +35,11 @@ export default class InventorySystem extends BaseActorSystem {
     if (yes === false) { return false; }
 
     const LIGHT_CHANGE = {
+      changeType: "override",
       phase: TERIOCK.CONFIG.change.defaultPhase,
       priority: 150,
       target: "token",
-      type: "override",
+      type: "change",
       value: "0",
     };
     const BAR = { attribute: null, type: null, value: null };
@@ -49,11 +50,8 @@ export default class InventorySystem extends BaseActorSystem {
           name: _loc("TERIOCK.SYSTEMS.Inventory.EFFECTS.disableLighting"),
           system: {
             automations: {
-              invChanges000001: {
-                _id: "invChanges000001",
-                changes: [{ key: "light.dim", ...LIGHT_CHANGE }, { key: "light.bright", ...LIGHT_CHANGE }],
-                type: "changes",
-              },
+              invChanges000001: { _id: "invChanges000001", key: "light.dim", ...LIGHT_CHANGE },
+              invChanges000002: { _id: "invChanges000002", key: "light.bright", ...LIGHT_CHANGE },
             },
           },
           type: "consequence",

@@ -423,16 +423,11 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.deathBag.pull
-                  phase: main
-                  priority: 5
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "15"
-              type: changes
+              changeType: upgrade
+              key: system.deathBag.pull
+              priority: 5
+              type: change
+              value: "15"
           competence:
             raw: 1
           delivery: self
@@ -942,18 +937,14 @@ items:
         system:
           automations:
             - _id: aHZEmOkCos8wyCwF
-              changes:
-                - applyIfSuppressed: false
-                  key: system.visionLevel
-                  phase: main
-                  priority: 50
-                  qualifier: "1"
-                  target: self
-                  type: upgrade
-                  value: "2"
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
-              type: changes
+              key: system.visionLevel
+              priority: 50
+              target: self
+              type: change
+              value: "2"
             - _id: lds7GngDLZOOtwDS
               activeQualifier: "1"
               disabledToggles:
@@ -1168,53 +1159,38 @@ items:
         system:
           automations:
             - _id: e789ed5e109ebd1a
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: "@ranks.archetype.mage - 1"
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: "@ranks.archetype.mage - 1"
             - _id: f025905e157ac261
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1)
+              changeType: upgrade
               disabledToggles:
                 - competenceFluent
                 - competenceNone
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1)
             - _id: f7da3b5e1992a724
-              changes:
-                - applyIfSuppressed: false
-                  key: system.rotators.max
-                  phase: main
-                  priority: 10
-                  qualifier: "1"
-                  target: actor
-                  type: upgrade
-                  value: 2 * (@ranks.archetype.mage - 1) + @p
+              changeType: upgrade
               disabledToggles:
                 - competenceNone
                 - competenceProficient
                 - resultsAlt
                 - resultsAltCrit
-              type: changes
+              key: system.rotators.max
+              priority: 10
+              type: change
+              value: 2 * (@ranks.archetype.mage - 1) + @p
           competence:
             raw: 1
           delivery: self

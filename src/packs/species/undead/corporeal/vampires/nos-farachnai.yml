@@ -108,28 +108,27 @@ effects:
     system:
       automations:
         - _id: iSxkhemk7psQTxpR
-          changes:
-            - applyIfSuppressed: false
-              key: system.hp.max
-              phase: final
-              priority: 50
-              qualifier: "1"
-              target: actor
-              type: multiply
-              value: "0.5"
-            - applyIfSuppressed: false
-              key: system.mp.max
-              phase: final
-              priority: 50
-              qualifier: "1"
-              target: actor
-              type: multiply
-              value: "0.5"
+          changeType: multiply
           disabledToggles:
             - competenceFluent
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.hp.max
+          phase: final
+          priority: 50
+          type: change
+          value: "0.5"
+        - _id: b8281475a879904b
+          changeType: multiply
+          disabledToggles:
+            - competenceFluent
+            - resultsAlt
+            - resultsAltCrit
+          key: system.mp.max
+          phase: final
+          priority: 50
+          type: change
+          value: "0.5"
         - _id: ZdtyUjiggvt0bxgX
           common:
             - revive
@@ -245,16 +244,11 @@ effects:
     system:
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.senses.dark
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "60"
-          type: changes
+          changeType: upgrade
+          key: system.senses.dark
+          priority: 10
+          type: change
+          value: "60"
       competence:
         raw: 1
       delivery: self
@@ -482,22 +476,14 @@ effects:
     system:
       automations:
         - _id: fp0NW4IOnlIglvcp
-          changes:
-            - applyIfSuppressed: false
-              key: system.traits
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: undead
-            - applyIfSuppressed: false
-              key: system.undeadLevel
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "4"
-          type: changes
+          key: system.traits
+          type: change
+          value: undead
+        - _id: e235d77187431508
+          changeType: upgrade
+          key: system.undeadLevel
+          type: change
+          value: "4"
       competence:
         raw: 1
       delivery: self
@@ -682,15 +668,12 @@ effects:
     system:
       automations:
         - _id: sgVY1ePMa9tYFypk
-          changes:
-            - applyIfSuppressed: false
-              key: system.av.bonus
-              phase: main
-              qualifier: and(@type.body, @av)
-              target: armament
-              type: upgrade
-              value: "1"
-          type: changes
+          changeType: upgrade
+          key: system.av.bonus
+          qualifier: and(@type.body, @av)
+          target: armament
+          type: change
+          value: "1"
       competence:
         raw: 1
       delivery: self
@@ -1224,35 +1207,25 @@ effects:
     system:
       _sup: HCRjAV8h2QXG6Bjf
       automations:
-        - _id: AXwLjBzDx4XcVcAJ
-          movementAction: climb
-          type: changeMovement
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.climb
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
+          changeType: upgrade
+          key: system.speedAdjustments.climb
+          priority: 10
+          type: change
+          value: "2"
         - _id: f025905e157ac261
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.climb
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
+          changeType: upgrade
           disabledToggles:
             - competenceNone
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.speedAdjustments.climb
+          priority: 10
+          type: change
+          value: "3"
+        - _id: AXwLjBzDx4XcVcAJ
+          movementAction: climb
+          type: changeMovement
       competence:
         raw: 1
       delivery: self
@@ -1429,16 +1402,11 @@ effects:
       _sup: CEGwPwzTNKOxsGkx
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.senses.ethereal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "120"
-          type: changes
+          changeType: upgrade
+          key: system.senses.ethereal
+          priority: 10
+          type: change
+          value: "120"
       competence:
         raw: 1
       delivery: self
@@ -1859,6 +1827,24 @@ effects:
     system:
       _sup: kyMJXzGi5OsmKivc
       automations:
+        - _id: 0gqsEG5QEqQkXAW8
+          disabledToggles:
+            - competenceFluent
+            - competenceNone
+            - resultsAlt
+            - resultsAltCrit
+          key: system.elderSorceryCreation.bonuses.experience
+          type: change
+          value: 10 * @p
+        - _id: RkstdlO1k6jqBeNj
+          disabledToggles:
+            - competenceNone
+            - competenceProficient
+            - resultsAlt
+            - resultsAltCrit
+          key: system.elderSorceryCreation.bonuses.experience
+          type: change
+          value: 10 * @f
         - _id: IcIHebYPkEqIqVWZ
           competence:
             raw: 1
@@ -1899,36 +1885,6 @@ effects:
             - resultsAltCrit
           identifier: ability:all-elder-sorcery-words
           type: changeCompetence
-        - _id: 0gqsEG5QEqQkXAW8
-          changes:
-            - applyIfSuppressed: false
-              key: system.elderSorceryCreation.bonuses.experience
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: 10 * @p
-          disabledToggles:
-            - competenceFluent
-            - competenceNone
-            - resultsAlt
-            - resultsAltCrit
-          type: changes
-        - _id: RkstdlO1k6jqBeNj
-          changes:
-            - applyIfSuppressed: false
-              key: system.elderSorceryCreation.bonuses.experience
-              phase: main
-              qualifier: "1"
-              target: actor
-              type: add
-              value: 10 * @f
-          disabledToggles:
-            - competenceNone
-            - competenceProficient
-            - resultsAlt
-            - resultsAltCrit
-          type: changes
       competence:
         raw: 1
       delivery: self
@@ -2012,51 +1968,41 @@ effects:
     system:
       _sup: HCRjAV8h2QXG6Bjf
       automations:
-        - _id: Arm4CqvFyyRVggkV
-          movementAction: jump
-          type: changeMovement
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapVertical
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "1"
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapHorizontal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-          type: changes
+          changeType: upgrade
+          key: system.speedAdjustments.leapVertical
+          priority: 10
+          type: change
+          value: "1"
+        - _id: a7f0fe69b3bae1ab
+          changeType: upgrade
+          key: system.speedAdjustments.leapHorizontal
+          priority: 10
+          type: change
+          value: "2"
         - _id: f025905e157ac261
-          changes:
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapVertical
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "2"
-            - applyIfSuppressed: false
-              key: system.speedAdjustments.leapHorizontal
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "3"
+          changeType: upgrade
           disabledToggles:
             - competenceNone
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.speedAdjustments.leapVertical
+          priority: 10
+          type: change
+          value: "2"
+        - _id: 5fad2a59375ca006
+          changeType: upgrade
+          disabledToggles:
+            - competenceNone
+            - resultsAlt
+            - resultsAltCrit
+          key: system.speedAdjustments.leapHorizontal
+          priority: 10
+          type: change
+          value: "3"
+        - _id: Arm4CqvFyyRVggkV
+          movementAction: jump
+          type: changeMovement
       competence:
         raw: 1
       delivery: self
@@ -2312,53 +2258,38 @@ effects:
       _sup: kyMJXzGi5OsmKivc
       automations:
         - _id: e789ed5e109ebd1a
-          changes:
-            - applyIfSuppressed: false
-              key: system.rotators.max
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: "@ranks.archetype.mage - 1"
+          changeType: upgrade
           disabledToggles:
             - competenceFluent
             - competenceProficient
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.rotators.max
+          priority: 10
+          type: change
+          value: "@ranks.archetype.mage - 1"
         - _id: f025905e157ac261
-          changes:
-            - applyIfSuppressed: false
-              key: system.rotators.max
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: 2 * (@ranks.archetype.mage - 1)
+          changeType: upgrade
           disabledToggles:
             - competenceFluent
             - competenceNone
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.rotators.max
+          priority: 10
+          type: change
+          value: 2 * (@ranks.archetype.mage - 1)
         - _id: f7da3b5e1992a724
-          changes:
-            - applyIfSuppressed: false
-              key: system.rotators.max
-              phase: main
-              priority: 10
-              qualifier: "1"
-              target: actor
-              type: upgrade
-              value: 2 * (@ranks.archetype.mage - 1) + @p
+          changeType: upgrade
           disabledToggles:
             - competenceNone
             - competenceProficient
             - resultsAlt
             - resultsAltCrit
-          type: changes
+          key: system.rotators.max
+          priority: 10
+          type: change
+          value: 2 * (@ranks.archetype.mage - 1) + @p
       competence:
         raw: 1
       delivery: self
