@@ -106,44 +106,40 @@ export default class PartySheet extends InventorySheet {
     },
     classes: ["party-sheet"],
     position: { height: 650, width: 600 },
-    teriock: { tabHeaders: false },
   };
 
   /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */
   static PARTS = {
     header: super.PARTS.header,
-    tabs: { template: "templates/generic/tab-navigation.hbs" },
-    members: { scrollable: [""], template: "teriock/sheets/actors/party/tabs/members-tab" },
+    members: { scrollable: [""], template: "teriock/sheets/actors/tabs/members-tab" },
     tradecrafts: {
       scrollable: [""],
       template: "teriock/sheets/actors/tabs/tradecrafts-tab",
       teriock: { previews: ["tradecrafts"] },
     },
-    inventory: {
-      scrollable: [""],
-      template: "teriock/sheets/actors/tabs/inventory-tab",
-      teriock: { previews: ["inventory"] },
-    },
-    details: { scrollable: [""], template: "teriock/sheets/actors/party/tabs/details-tab" },
+    inventory: super.PARTS.inventory,
+    details: super.PARTS.details,
   };
 
   /** @type {Record<string, Teriock.Previews.PreviewConfig>} */
   static PREVIEWS = {
     ...super.PREVIEWS,
-    tradecrafts: { groups: this.#previewGroupFluency, model: FluencyPreviewModel },
+    tradecrafts: {
+      data: { display: { size: "small" } },
+      groups: this.#previewGroupFluency,
+      model: FluencyPreviewModel,
+    },
   };
 
   /** @type {Record<string, Partial<ApplicationTabsConfiguration>>} */
   static TABS = {
     primary: {
+      ...super.TABS.primary,
       initial: "members",
-      labelPrefix: "TERIOCK.SHEETS.Actor.TABS",
-      tabs: [
-        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.document.party, "solid"), id: "members" },
-        { icon: makeIconClass(FluencySystem.metadata.icon, "solid"), id: "tradecrafts" },
-        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.document.inventory, "solid"), id: "inventory" },
-        { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.details, "solid"), id: "details" },
-      ],
+      tabs: [{ icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.document.party, "solid"), id: "members" }, {
+        icon: makeIconClass(FluencySystem.metadata.icon, "solid"),
+        id: "tradecrafts",
+      }, ...super.TABS.primary.tabs],
     },
   };
 

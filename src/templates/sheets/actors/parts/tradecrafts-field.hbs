@@ -2,7 +2,7 @@
   <div class="tradecraft-panel tgrid" data-tooltip-direction="UP">
     {{#if @root/party}}
       <div
-        class="tradecraft-panel-symbol field-panel-header thelp"
+        class="tradecraft-panel-symbol field-panel-header"
         data-tooltip='{{localize "TERIOCK.SHEETS.Party.Tradecrafts.member"}}'
       >
         {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.document.pc "light"}}
@@ -29,27 +29,20 @@
         data-tooltip-identifier="tradecraft:{{ tradecraft.key }}"
       >
         {{#if @root/party}}
-          {{#if tradecraft.actor}}
-            <img
-              class="party-tradecraft-img thelp"
-              alt=""
-              data-tooltip="{{ tradecraft.actor.name }}"
-              data-tooltip-class=""
-              data-tooltip-direction="LEFT"
-              src="{{ tradecraft.actor.img }}"
-            />
-          {{else}}
-            <img
-              class="party-tradecraft-img thelp"
-              alt=""
-              data-tooltip="TERIOCK.COMMON.None"
-              data-tooltip-class=""
-              data-tooltip-direction="LEFT"
-              src="{{ @root/TERIOCK.DISPLAY.thumbnails.common.unknown }}"
-            />
-          {{/if}}
           <div
-            class="tradecraft-panel-symbol grid-fill thelp"
+            class="tradecraft-panel-symbol"
+            data-tooltip='{{ifThen tradecraft.actor tradecraft.actor.name "TERIOCK.COMMON.None"}}'
+            data-tooltip-class=""
+            data-tooltip-direction="LEFT"
+          >
+            <img
+              class="party-tradecraft-img"
+              alt=""
+              src="{{ifThen tradecraft.actor tradecraft.actor.img @root/TERIOCK.DISPLAY.thumbnails.common.unknown}}"
+            />
+          </div>
+          <div
+            class="tradecraft-panel-symbol grid-fill"
             data-tooltip="{{ tradecraft.modifier.competence.description }}"
             data-tooltip-class=""
             data-tooltip-direction="LEFT"
@@ -135,7 +128,7 @@
           </button>
         {{/if}}
         <div
-          class="tradecraft-panel-symbol grid-fill thelp"
+          class="tradecraft-panel-symbol grid-fill"
           data-tooltip="{{ tradecraft.modifier.formula }}"
           data-tooltip-class=""
           data-tooltip-direction="RIGHT"

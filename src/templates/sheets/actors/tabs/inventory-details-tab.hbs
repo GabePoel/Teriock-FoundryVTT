@@ -1,6 +1,6 @@
 <section class="actor-tab tab {{ tab.cssClass }}" data-group="{{ tab.group }}" data-tab="{{ tab.id }}">
   <div class="actor-tab-page">
-    {{#if isGM}}
+    {{#if (and isGM systemFields.permissions)}}
       <div class="standard-form teriock-form-container">
         {{formGroup
           systemFields.permissions.fields.members
