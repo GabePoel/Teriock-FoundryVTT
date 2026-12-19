@@ -6,11 +6,24 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/property/entangling.webp
 name: Entangling
 system:
+  automations:
+    - _id: zUSyfnffLhMhjjJA
+      changes:
+        - applyIfSuppressed: false
+          key: system.kind
+          phase: main
+          priority: 20
+          qualifier: "1"
+          target: item
+          type: override
+          value: partial
+      type: changes
   damageType: vine
   elements:
     - nature
   ignoredSuppressions:
     - dampened
+    - deattuned
     - elderInactive
     - parentUnequipped
   kind: intrinsic
