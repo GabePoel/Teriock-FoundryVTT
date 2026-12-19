@@ -55,9 +55,12 @@ export default class StatPoolModel extends BaseDataModel {
    */
   get callback() {
     return async amount => {
-      if (!this.actor) { return; }
-      await game.teriock.commands.reverse(this.#config?.command, [this.actor], { amount });
-      if (this.stat === "hp" && !this.actor.statuses.has("critically-wounded")) { await this.actor.run("awaken"); }
+      const actor = this.actor;
+      if (!actor) { return; }
+      const critical = actor.statuses.has("critically-wounded") || actor.statuses.has("dead");
+      const before = actor.system[this.stat].value;
+      await game.teriock.commands.reverse(this.#config?.command, [actor], { amount });
+      if (!critical && actor.system[this.stat].value > before) { await actor.run("awaken"); }
     };
   }
 

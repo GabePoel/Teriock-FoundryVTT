@@ -181,7 +181,7 @@ declare global {
       teriock: {
         /** Override which triggers can automatically fire. */
         automaticTimeTriggers: TimeTrigger[];
-      }
-    }
+      };
+    };
   }
 }
