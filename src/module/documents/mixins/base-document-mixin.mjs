@@ -1,6 +1,7 @@
+import { default as thumbnailMigrations } from "../../../json/thumbnail-migrations.json" with { type: "json" };
 import { TeriockTextEditor } from "../../applications/ux/_module.mjs";
 import { AbstractDataMixin, PseudoControllerDataMixin } from "../../data/mixins/_module.mjs";
-import { checkFieldVisibility, createElement, makeIconClass, mixClasses } from "../../utils/_module.mjs";
+import { checkFieldVisibility, createElement, makeIconClass, mixClasses, systemPath } from "../../utils/_module.mjs";
 
 const { FormDataExtended } = foundry.applications.ux;
 
@@ -261,6 +262,24 @@ export default function BaseDocumentMixin(Base) {
           foundry.utils.setProperty(source, path, note + description);
         }
         delete source.system.instructions;
+      }
+      const thumbnails = systemPath("assets/thumbnails/");
+      const imgPaths = [
+        "img",
+        "prototypeToken.ring.subject.texture",
+        "prototypeToken.texture.src",
+        "ring.subject.texture",
+        "system.img",
+        "system.morph.img",
+        "system.morph.ringImg",
+        "texture.src",
+        ...Object.keys(source.system?.affinities ?? {}).map(id => `system.affinities.${id}.img`),
+      ];
+      for (const imgPath of imgPaths) {
+        const img = foundry.utils.getProperty(source, imgPath);
+        const migrated = typeof img === "string" && img.startsWith(thumbnails)
+          && thumbnailMigrations[img.slice(thumbnails.length)];
+        if (migrated) { foundry.utils.setProperty(source, imgPath, thumbnails + migrated); }
       }
       return super.migrateData(source, options);
     }
