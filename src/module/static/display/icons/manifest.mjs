@@ -229,6 +229,7 @@ export default {
   interaction: { attack: "ms-swords", block: "ms-shield", feat: "ms-star", manifest: "ms-flare" },
   kind: {
     bespoke: "ms-design-services",
+    mixed: "ms-shuffle",
     mundane: "ms-candle",
     negative: "ms-block",
     neutral: "ms-category",

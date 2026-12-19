@@ -6,6 +6,7 @@ const executableContext = {
   proficient: "TERIOCK.SCHEMA.Competence.choices.1",
 
   "kind.bespoke": "TERIOCK.ROLL_CONTEXT.Kind.bespoke",
+  "kind.mixed": "TERIOCK.ROLL_CONTEXT.Kind.mixed",
   "kind.mundane": "TERIOCK.ROLL_CONTEXT.Kind.mundane",
   "kind.negative": "TERIOCK.ROLL_CONTEXT.Kind.negative",
   "kind.neutral": "TERIOCK.ROLL_CONTEXT.Kind.neutral",

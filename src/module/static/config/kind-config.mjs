@@ -8,6 +8,7 @@ const kindConfig = {
   bespoke: { color: colors.palette.orange, icon: icons.manifest.kind.bespoke, label: "TERIOCK.TERMS.Kind.bespoke" },
   positive: { color: colors.palette.green, icon: icons.manifest.kind.positive, label: "TERIOCK.TERMS.Kind.positive" },
   partial: { color: colors.palette.blue, icon: icons.manifest.kind.partial, label: "TERIOCK.TERMS.Kind.partial" },
+  mixed: { color: colors.palette.yellow, icon: icons.manifest.kind.mixed, label: "TERIOCK.TERMS.Kind.mixed" },
   neutral: { color: colors.palette.brown, icon: icons.manifest.kind.neutral, label: "TERIOCK.TERMS.Kind.neutral" },
   mundane: { color: colors.palette.grey, icon: icons.manifest.kind.mundane, label: "TERIOCK.TERMS.Kind.mundane" },
   negative: { color: colors.palette.red, icon: icons.manifest.kind.negative, label: "TERIOCK.TERMS.Kind.negative" },
