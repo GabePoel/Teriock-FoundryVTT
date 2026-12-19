@@ -12,7 +12,7 @@ export default class BlessingSystem extends mixClasses(ContractItemSystem, Affil
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.blessing,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.blessing,
-    initialKind: "special",
+    initialKind: "wondrous",
     type: "blessing",
   });
 

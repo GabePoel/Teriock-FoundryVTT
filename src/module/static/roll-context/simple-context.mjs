@@ -11,8 +11,3 @@ preLocalizeObject("ROLL_CONTEXT.simple");
 Hooks.once("teriock.metaphysicsContextInit", () => {
   Object.assign(simpleContext, metaphysicsContext);
 });
-Hooks.once("teriock.identifiersInit", () => {
-  Object.entries(TERIOCK.CONFIG.kind.default).forEach(([k, v]) => {
-    simpleContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-  });
-});

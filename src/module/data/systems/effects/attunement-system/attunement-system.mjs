@@ -18,8 +18,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.attunement,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.attunement,
-    initialKind: "other",
-    kinds: _replace(TERIOCK.CONFIG.attunement.kind),
+    initialKind: "neutral",
     tags: { executable: true },
     type: "attunement",
   });

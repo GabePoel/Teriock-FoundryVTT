@@ -8,6 +8,27 @@ import { CommonDocumentSettingsModel } from "../../../models/settings-models/_mo
 const { fields } = foundry.data;
 const { ImagePopout } = foundry.applications.apps;
 
+const LEGACY_KINDS = {
+  blessing: "neutral",
+  echo: "bespoke",
+  effect: "neutral",
+  enchanted: "partial",
+  equipment: "neutral",
+  familiar: "neutral",
+  flaw: "negative",
+  gifted: "partial",
+  innate: "wondrous",
+  intrinsic: "mundane",
+  learned: "positive",
+  magic: "wondrous",
+  mount: "neutral",
+  normal: "positive",
+  other: "neutral",
+  pact: "neutral",
+  special: "wondrous",
+  unknown: "neutral",
+};
+
 /**
  * @import { TypeDataModel } from "@common/abstract/_module.mjs";
  */
@@ -42,8 +63,7 @@ export default function ChildSystemMixin(Base) {
      * @type {Teriock.Metadata.ChildSystemMetadata}
      */
     static metadata = mergeMetadata(super.metadata, {
-      initialKind: "normal",
-      kinds: TERIOCK.CONFIG.kind.default,
+      initialKind: "positive",
       preserveOnRefresh: ["system.competence", ...super.metadata.preserveOnRefresh],
       tags: { triggerable: true },
     });
@@ -71,12 +91,18 @@ export default function ChildSystemMixin(Base) {
         }),
         kind: new fields.StringField({
           blank: false,
-          choices: objectMap(this.metadata.kinds, v => v.label, { localize: true }),
+          choices: TERIOCK.CONFIG.kind,
           initial: this.metadata.initialKind,
           required: true,
         }),
         settings: new fields.EmbeddedDataField(CommonDocumentSettingsModel),
       });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      if (source.kind in LEGACY_KINDS) { source.kind = LEGACY_KINDS[source.kind]; }
+      return super.migrateData(source, options);
     }
 
     /**
@@ -157,7 +183,7 @@ export default function ChildSystemMixin(Base) {
      * @returns {Teriock.Config.KindEntry}
      */
     get _kindEntry() {
-      return this.constructor.metadata.kinds[this.kind];
+      return TERIOCK.CONFIG.kind[this.kind];
     }
 
     /** @inheritDoc */
@@ -214,11 +240,11 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Position of the current kind in this type's kinds.
+     * Position of the current kind among all kinds.
      * @returns {number}
      */
     get kindIndex() {
-      return Object.keys(this.metadata.kinds).indexOf(this.kind);
+      return Object.keys(TERIOCK.CONFIG.kind).indexOf(this.kind);
     }
 
     /** @inheritDoc */

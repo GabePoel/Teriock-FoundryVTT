@@ -12,7 +12,7 @@ export default class PactSystem extends mixClasses(ContractItemSystem, Affiliati
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.pact,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.pact,
-    initialKind: "special",
+    initialKind: "wondrous",
     type: "pact",
   });
 

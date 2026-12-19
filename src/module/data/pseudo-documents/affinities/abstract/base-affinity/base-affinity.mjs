@@ -165,7 +165,7 @@ export default class BaseAffinity
    * @returns {Color}
    */
   get color() {
-    return foundry.utils.Color.from(this._typeConfig?.color);
+    return foundry.utils.Color.from(TERIOCK.CONFIG.kind[this.kind]?.color);
   }
 
   /** @inheritDoc */
@@ -197,6 +197,14 @@ export default class BaseAffinity
   /** @inheritDoc */
   get isPassive() {
     return this.subject === this.getNearestDocument() || super.isPassive;
+  }
+
+  /**
+   * The kind of this, determined by its type.
+   * @returns {Teriock.Keys.Kind}
+   */
+  get kind() {
+    return this._typeConfig?.kind;
   }
 
   /**

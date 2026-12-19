@@ -11,7 +11,7 @@ export default class ScarSystem extends SimpleItemSystem {
     icon: TERIOCK.DISPLAY.icons.manifest.document.scar,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.scar,
     importable: true,
-    initialKind: "flaw",
+    initialKind: "negative",
     type: "scar",
   });
 

@@ -154,7 +154,7 @@ export default function AttunableSystemMixin(Base) {
         changes: [{ key: "system.attunements", phase: "initial", priority: 10, type: "add", value: this.parent._id }],
         img: this.parent.img,
         name: _loc("TERIOCK.SYSTEMS.Attunable.USAGE.Attune.defaultName", { name: this.parent.name }),
-        system: { inheritTier: true, kind: this.parent.type, target: this.parent._id, tier: this.tier.value },
+        system: { inheritTier: true, kind: this.kind, target: this.parent._id, tier: this.tier.value },
         type: "attunement",
       };
       if (!this.actor?.metadata.childTypes.includes("attunement")) { return null; }

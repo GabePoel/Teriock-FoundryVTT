@@ -70,9 +70,4 @@ Hooks.once("teriock.identifiersInit", () => {
   game.teriock.identifiers.equipmentTypes.entries().filter(([, e]) => e.name).forEach(([k, e]) => {
     armamentContext[`equipment.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Armament.equipment", { name: e.name });
   });
-  Object.entries({ ...TERIOCK.CONFIG.equipment.kind, intrinsic: TERIOCK.CONFIG.effect.kind.intrinsic }).forEach(
-    ([k, v]) => {
-      armamentContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-    },
-  );
 });

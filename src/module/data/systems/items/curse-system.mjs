@@ -10,7 +10,7 @@ export default class CurseSystem extends SimpleItemSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.curse,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.curse,
-    initialKind: "flaw",
+    initialKind: "negative",
     type: "curse",
   });
 

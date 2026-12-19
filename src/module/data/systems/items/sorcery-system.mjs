@@ -23,7 +23,7 @@ export default class SorcerySystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.sorcery,
     importable: true,
     initialCompetence: 1,
-    initialKind: "special",
+    initialKind: "wondrous",
     tags: { simple: true },
     type: "sorcery",
   });

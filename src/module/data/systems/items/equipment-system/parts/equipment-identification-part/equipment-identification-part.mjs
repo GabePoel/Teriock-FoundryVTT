@@ -233,9 +233,14 @@ export default function EquipmentIdentificationPart(Base) {
 
     /** @inheritDoc */
     prepareBaseData() {
-      if (!this.identification.read) { this.kind = "unknown"; }
       super.prepareBaseData();
       this.identification.description = this._source.identification.description;
+    }
+
+    /** @inheritDoc */
+    prepareDerivedData() {
+      super.prepareDerivedData();
+      if (!this.identification.read) { this.kind = "neutral"; }
     }
 
     /**

@@ -6,6 +6,8 @@ declare module "./rank-system.mjs" {
     class: Teriock.Keys.Class;
     /** <schema> Flaws */
     flaws: string;
+    /** <schema> Whether this rank is innate instead of learned */
+    innate: boolean;
     /** <schema> What number rank this is, with respect to its class */
     number: number;
   }

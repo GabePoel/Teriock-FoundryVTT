@@ -38,7 +38,7 @@ export default function AbilityElderSorceryPart(Base) {
       if (foundry.utils.hasProperty(this.parent._source, "flags._teriock.sup")) { return; }
       this.parent.updateSource(
         foundry.utils.mergeObject({
-          system: { effectTypes: ["magical"], kind: "special", provisions: ["elderSorcery", "rotator", "spell"] },
+          system: { effectTypes: ["magical"], kind: "wondrous", provisions: ["elderSorcery", "rotator", "spell"] },
         }, data),
       );
     }

@@ -1,6 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
-import { colors, icons, thumbnails } from "../display/_module.mjs";
-import kindConfig from "./kind-config.mjs";
+import { icons, thumbnails } from "../display/_module.mjs";
 
 export default {
   archetypes: {
@@ -136,20 +135,10 @@ export default {
     },
   },
   defaults: { maxAv: 2 },
-  kind: /** @enum {Teriock.Config.KindEntry} */ {
-    innate: { color: colors.palette.purple, icon: icons.manifest.rank.innate, label: "TERIOCK.TERMS.RankKind.innate" },
-    learned: {
-      color: colors.palette.green,
-      icon: icons.manifest.rank.learned,
-      label: "TERIOCK.TERMS.RankKind.learned",
-    },
-    ...kindConfig.child,
-  },
   /** @enum {Teriock.Config.PageSubtypeEntry} */
   subtypes: { spec: { label: "TERIOCK.TERMS.ClassSubtypes.spec" } },
 };
 
 preLocalizeObject("CONFIG.class.archetypes", { keys: ["label"], sort: true });
 preLocalizeObject("CONFIG.class.classes", { keys: ["label"] });
-preLocalizeObject("CONFIG.class.kind", { keys: ["label"] });
 preLocalizeObject("CONFIG.class.subtypes", { keys: ["label"], sort: true });

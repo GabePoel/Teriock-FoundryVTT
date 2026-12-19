@@ -12,7 +12,7 @@ export default class HackSystem extends ApplicableEffectSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.ui.hack,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.hack,
-    initialKind: "flaw",
+    initialKind: "negative",
     tags: { developer: true },
     type: "hack",
   });

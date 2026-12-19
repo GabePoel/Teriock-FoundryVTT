@@ -59,9 +59,6 @@ Hooks.once("teriock.identifiersInit", () => {
     abilityContext[`expansion.feat.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.expansionFeat", { name });
   });
   Object.assign(abilityContext, TERIOCK.CONFIG.ability.provisions);
-  Object.entries(TERIOCK.CONFIG.effect.kind).forEach(([k, v]) => {
-    abilityContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-  });
   Object.entries(TERIOCK.CONFIG.cost.tweaks).forEach(([k, v]) => {
     abilityContext[`tweak.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Ability.tweak", { name: v.label });
   });

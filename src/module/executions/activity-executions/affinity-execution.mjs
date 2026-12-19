@@ -62,7 +62,8 @@ export default class AffinityExecution extends BaseExecution {
         ],
       }],
       collapsed: true,
-      color: this.source?.color ?? foundry.utils.Color.from(TERIOCK.CONFIG.affinity.types[this.type]?.color),
+      color: this.source?.color
+        ?? foundry.utils.Color.from(TERIOCK.CONFIG.kind[TERIOCK.CONFIG.affinity.types[this.type]?.kind]?.color),
       icon: this.icon,
       img: this.img,
       label: _loc("DOCUMENT.Affinity"),

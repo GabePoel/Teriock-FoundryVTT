@@ -1,20 +1,18 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { colors, icons } from "../display/_module.mjs";
 
-const child = /** @enum {Teriock.Config.KindEntry} */ {
-  flaw: { color: colors.palette.red, icon: icons.manifest.kind.flaw, label: "TERIOCK.TERMS.Kind.flaw" },
-  other: { color: colors.palette.brown, icon: icons.manifest.kind.other, label: "TERIOCK.TERMS.Kind.other" },
-  unknown: { color: colors.palette.grey, icon: icons.manifest.kind.unknown, label: "TERIOCK.TERMS.Kind.unknown" },
+/** @enum {Teriock.Config.KindEntry} */
+// no sort
+const kindConfig = {
+  wondrous: { color: colors.palette.purple, icon: icons.manifest.kind.wondrous, label: "TERIOCK.TERMS.Kind.wondrous" },
+  bespoke: { color: colors.palette.orange, icon: icons.manifest.kind.bespoke, label: "TERIOCK.TERMS.Kind.bespoke" },
+  positive: { color: colors.palette.green, icon: icons.manifest.kind.positive, label: "TERIOCK.TERMS.Kind.positive" },
+  partial: { color: colors.palette.blue, icon: icons.manifest.kind.partial, label: "TERIOCK.TERMS.Kind.partial" },
+  neutral: { color: colors.palette.brown, icon: icons.manifest.kind.neutral, label: "TERIOCK.TERMS.Kind.neutral" },
+  mundane: { color: colors.palette.grey, icon: icons.manifest.kind.mundane, label: "TERIOCK.TERMS.Kind.mundane" },
+  negative: { color: colors.palette.red, icon: icons.manifest.kind.negative, label: "TERIOCK.TERMS.Kind.negative" },
 };
 
-export default {
-  child,
-  default: /** @enum {Teriock.Config.KindEntry} */ {
-    normal: { color: colors.palette.green, icon: icons.manifest.kind.normal, label: "TERIOCK.TERMS.Kind.normal" },
-    special: { color: colors.palette.purple, icon: icons.manifest.kind.special, label: "TERIOCK.TERMS.Kind.special" },
-    ...child,
-  },
-};
+export default kindConfig;
 
-preLocalizeObject("CONFIG.kind.child", { keys: ["label"] });
-preLocalizeObject("CONFIG.kind.default", { keys: ["label"] });
+preLocalizeObject("CONFIG.kind", { keys: ["label"] });

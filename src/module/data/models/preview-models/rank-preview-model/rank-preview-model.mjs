@@ -1,4 +1,5 @@
 import { pathSorterFactory } from "../../../../utils/_module.mjs";
+import { TernaryField } from "../../../fields/_module.mjs";
 import { choiceSetField, classesField } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
@@ -37,13 +38,18 @@ export default class RankPreviewModel extends BasePreviewModel {
         label: "TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label",
       }),
       class: classesField({ label: "TERIOCK.SYSTEMS.Rank.FIELDS.class.label" }),
-      kind: choiceSetField(TERIOCK.CONFIG.class.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
+      innate: new TernaryField({ label: "TERIOCK.SYSTEMS.Rank.FIELDS.innate.label" }),
     });
   }
 
   /** @inheritDoc */
   get _formPathsSelect() {
-    return [...super._formPathsSelect, "filters.archetype", "filters.class", "filters.kind"];
+    return [...super._formPathsSelect, "filters.archetype", "filters.class"];
+  }
+
+  /** @inheritDoc */
+  get _formPathsTernary() {
+    return [...super._formPathsTernary, "filters.innate"];
   }
 
   /**
@@ -63,11 +69,8 @@ export default class RankPreviewModel extends BasePreviewModel {
         matches = this._checkValueFilter(f.archetype, system?.archetype)
           && this._checkValueFilter(f.class, system?.class);
       }
-      // Archetypes have no kind of their own, so they take the kind of their corresponding ranks.
-      matches &&= this._checkValueFilter(
-        f.kind,
-        system?.kind ?? (system?.ranks?.some(r => r.system.kind === "innate") ? "innate" : "learned"),
-      );
+      // Archetypes are innate when any of their corresponding ranks are.
+      matches &&= this._checkTernaryFilter(f.innate, system?.innate ?? system?.ranks?.some(r => r.system.innate));
       if (matches) { yield document; }
     }
   }

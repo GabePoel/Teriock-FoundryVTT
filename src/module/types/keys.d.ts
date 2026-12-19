@@ -57,7 +57,6 @@ declare global {
     // Armament Keys
     export type Classification = keyof typeof CONFIG.reference.wiki.classification;
     export type Style = keyof typeof CONFIG.reference.wiki.style;
-    export type EquipmentKind = keyof typeof CONFIG.equipment.kind;
 
     // Property Keys
     export type Property = keyof typeof CONFIG.reference.wiki.property;
@@ -69,10 +68,7 @@ declare global {
     export type UndeadLevel = keyof typeof CONFIG.species.undeadLevels;
 
     // Kind Keys
-    export type Kind = keyof typeof CONFIG.kind.default;
-    export type EffectKind = keyof typeof CONFIG.effect.kind;
-    export type AttunementKind = keyof typeof CONFIG.attunement.kind;
-    export type RankKind = keyof typeof CONFIG.class.kind;
+    export type Kind = keyof typeof CONFIG.kind;
 
     // Effect Keys
     export type ApplicationTarget = keyof typeof CONFIG.effect.applicationTargets;

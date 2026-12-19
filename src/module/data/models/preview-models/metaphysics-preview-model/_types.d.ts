@@ -10,7 +10,6 @@ declare global {
       domain: Teriock.Keys.Domain | null;
       effectType: Teriock.Keys.Effect | null;
       element: Teriock.Keys.Element | null;
-      kind: Teriock.Keys.EffectKind | null;
       powerSource: Teriock.Keys.Source | null;
     };
   }

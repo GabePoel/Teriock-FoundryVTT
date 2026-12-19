@@ -6,7 +6,6 @@ declare module "./equipment-preview-model.mjs" {
       consumable: boolean | null;
       equipped: boolean | null;
       identified: boolean | null;
-      kind: Teriock.Keys.EquipmentKind | null;
       properties: string | null;
       style: string | null;
     };

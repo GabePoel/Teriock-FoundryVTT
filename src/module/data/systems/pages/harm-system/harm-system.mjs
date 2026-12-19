@@ -114,7 +114,7 @@ export default class HarmSystem
         name: this.parent.name,
         type: _loc(TERIOCK.CONFIG.command[this.subtype].label),
       }),
-      system: { kind: "flaw" },
+      system: { kind: "negative" },
     });
   }
 }

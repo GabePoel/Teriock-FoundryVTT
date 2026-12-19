@@ -42,6 +42,7 @@ export default class AffinityPreviewModel extends BasePreviewModel {
       category: choiceSetField(TERIOCK.CONFIG.category, {
         label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.category.label",
       }),
+      kind: choiceSetField(TERIOCK.CONFIG.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
       protection: new TernaryField({ label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.protection.label" }),
       type: choiceSetField(TERIOCK.CONFIG.affinity.types, {
         label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.type.label",
@@ -52,7 +53,7 @@ export default class AffinityPreviewModel extends BasePreviewModel {
 
   /** @inheritDoc */
   get _formPathsSelect() {
-    return ["filters.type", "filters.category"];
+    return ["filters.type", "filters.category", "filters.kind"];
   }
 
   /** @inheritDoc */
@@ -70,6 +71,7 @@ export default class AffinityPreviewModel extends BasePreviewModel {
       if (
         this._checkValueFilter(this.filters.category, affinity.category)
         && this._checkValueFilter(this.filters.type, affinity.type)
+        && this._checkValueFilter(this.filters.kind, affinity.kind)
         && this._checkTernaryFilter(this.filters.protection, affinity.protection)
         && this._checkTernaryFilter(this.filters.weakness, affinity.weakness)
       ) {

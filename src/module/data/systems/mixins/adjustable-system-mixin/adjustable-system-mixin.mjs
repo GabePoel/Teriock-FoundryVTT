@@ -1,5 +1,3 @@
-import { mergeMetadata } from "../../../../utils/_module.mjs";
-
 const { fields } = foundry.data;
 
 /**
@@ -20,15 +18,23 @@ export default function AdjustableSystemMixin(Base) {
     static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Adjustable"];
 
     /** @inheritDoc */
-    static metadata = mergeMetadata(super.metadata, { kinds: _replace(TERIOCK.CONFIG.effect.kind) });
-
-    /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         badge: new fields.StringField(),
         improvement: new fields.HTMLField({ info: "keyword:improved" }),
         limitation: new fields.HTMLField({ info: "keyword:limited" }),
       });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      if (source.kind === "intrinsic") {
+        source.ignoredSuppressions = [...new Set([...source.ignoredSuppressions ?? [], "dampened", "deattuned"])];
+        if (this.metadata.type === "ability") {
+          source.preservedPaths = [...new Set([...source.preservedPaths ?? [], "system.ignoredSuppressions"])];
+        }
+      }
+      return super.migrateData(source, options);
     }
 
     /** @inheritDoc */
@@ -56,16 +62,6 @@ export default function AdjustableSystemMixin(Base) {
         tags.push(_loc("TERIOCK.SYSTEMS.Adjustable.NAME.improved"));
       }
       return [...tags, ...super._nameTags];
-    }
-
-    /** @inheritDoc */
-    get needsAttunement() {
-      return this.kind !== "intrinsic" && super.needsAttunement;
-    }
-
-    /** @inheritDoc */
-    _isSuppressedDampened() {
-      return this.kind !== "intrinsic" && super._isSuppressedDampened();
     }
   }
 

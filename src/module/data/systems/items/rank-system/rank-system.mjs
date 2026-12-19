@@ -42,8 +42,7 @@ export default class RankSystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.rank,
     importable: true,
     initialCompetence: 1,
-    initialKind: "learned",
-    kinds: _replace(TERIOCK.CONFIG.class.kind),
+    initialKind: "positive",
     sortPaths: ["system.kindIndex", "system.archetype", "system.class", "system.number", "name", "_stats.createdTime"],
     type: "rank",
   });
@@ -53,6 +52,7 @@ export default class RankSystem
     return Object.assign(super.defineSchema(), {
       archetype: archetypeField({ blank: false, initial: "everyman", required: true }),
       class: classField({ blank: false, initial: "journeyman", required: true }),
+      innate: new fields.BooleanField(),
       maxAv: new fields.ExtendedNumberField({
         info: "core:armor-class",
         initial: TERIOCK.CONFIG.class.defaults.maxAv,
@@ -82,13 +82,15 @@ export default class RankSystem
     if (!selectedRanks?.length) { return null; }
     const rank = game.items.fromCompendium(selectedRanks[0]);
     if (createOptions.parent) {
-      foundry.utils.setProperty(
-        rank,
-        "system.kind",
-        createOptions.parent.documentName === "Actor" ? "learned" : "innate",
-      );
+      foundry.utils.setProperty(rank, "system.innate", createOptions.parent.documentName !== "Actor");
     }
     return rank;
+  }
+
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.kind === "innate") { source.innate = true; }
+    return super.migrateData(source, options);
   }
 
   /**
@@ -171,23 +173,22 @@ export default class RankSystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    const kind = this.parent.sup?.type === "species"
+    const innate = this.parent.sup?.type === "species"
       ? {
         disabled: true,
         hint: _loc("TERIOCK.SYSTEMS.Rank.DIALOG.speciesInnate"),
-        path: "system.kind",
-        value: this.kind,
+        path: "system.innate",
+        value: this.innate,
       }
-      : "system.kind";
+      : "system.innate";
     const classes = Object.entries(TERIOCK.CONFIG.class.classes).filter(([, c]) =>
       c.archetype === this._source.archetype
     );
-    return [
-      ...super._displayInputs.map(f => f === "system.kind" ? kind : f),
-      { info: `archetype:${this.archetype}`, path: "system.archetype" },
-      { choices: Object.fromEntries(classes), info: `class:${this.class}`, path: "system.class" },
-      "system.number",
-    ];
+    return [...super._displayInputs, innate, { info: `archetype:${this.archetype}`, path: "system.archetype" }, {
+      choices: Object.fromEntries(classes),
+      info: `class:${this.class}`,
+      path: "system.class",
+    }, "system.number"];
   }
 
   /** @inheritDoc */
@@ -236,7 +237,7 @@ export default class RankSystem
 
   /** @inheritDoc */
   _canToggleStatDice(stat) {
-    return super._canToggleStatDice(stat) && this.kind !== "innate";
+    return super._canToggleStatDice(stat) && !this.innate;
   }
 
   /** @inheritDoc */
@@ -296,6 +297,6 @@ export default class RankSystem
     super.prepareBaseData();
     // Enforce matching class/archetype
     this.archetype = TERIOCK.CONFIG.class.classes[this._source.class]?.archetype ?? this._source.archetype;
-    if (this.parent.sup?.type === "species") { this.kind = "innate"; }
+    if (this.parent.sup?.type === "species") { this.innate = true; }
   }
 }

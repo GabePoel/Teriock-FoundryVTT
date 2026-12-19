@@ -150,7 +150,7 @@ export default function AbilityEquipmentPart(Base) {
         system: {
           consumption: { enabled: true },
           description: _loc("TERIOCK.SYSTEMS.Ability.DIALOG.MakeScroll.description", { id: effects[0]._id }),
-          kind: "enchanted",
+          kind: "partial",
           needsAttunement: false,
           quantity: { value: 1 },
           slug: `${equipmentType}-of-${this.slug}`,

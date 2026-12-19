@@ -116,10 +116,7 @@ declare global {
 
     export type CharacterActorSystemMetadata = ActorSystemMetadata & { defaultChildIdentifiers: Identifier[] };
 
-    export type ChildSystemMetadata = CommonSystemMetadata & {
-      initialKind: string;
-      kinds: Record<string, Teriock.Config.KindEntry>;
-    };
+    export type ChildSystemMetadata = CommonSystemMetadata & { initialKind: Teriock.Keys.Kind };
   }
 }
 

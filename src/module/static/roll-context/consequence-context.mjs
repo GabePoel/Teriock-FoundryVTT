@@ -16,9 +16,3 @@ Hooks.once("teriock.metaphysicsContextInit", () => {
 });
 
 preLocalizeObject("ROLL_CONTEXT.consequence");
-
-Hooks.once("teriock.identifiersInit", () => {
-  Object.entries(TERIOCK.CONFIG.kind.default).forEach(([k, v]) => {
-    consequenceContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-  });
-});

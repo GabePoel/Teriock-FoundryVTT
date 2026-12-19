@@ -216,14 +216,7 @@ export default {
     scholar: "ms-newsstand",
     survivalist: "ms-grass",
   },
-  form: {
-    echo: "ms-animation",
-    flaw: "ms-block",
-    gifted: "ms-hand-package",
-    intrinsic: "ms-deployed-code",
-    normal: "ms-nearby",
-    special: "ms-star-shine",
-  },
+  form: { flaw: "ms-block", gifted: "ms-hand-package", special: "ms-star-shine" },
   hack: {
     arm: "ms-back-hand",
     body: "ms-pulmonology",
@@ -235,11 +228,13 @@ export default {
   },
   interaction: { attack: "ms-swords", block: "ms-shield", feat: "ms-star", manifest: "ms-flare" },
   kind: {
-    flaw: "ms-block",
-    normal: "ms-nearby",
-    other: "ms-category",
-    special: "ms-star-shine",
-    unknown: "ms-question-mark",
+    bespoke: "ms-design-services",
+    mundane: "ms-candle",
+    negative: "ms-block",
+    neutral: "ms-category",
+    partial: "ms-contrast",
+    positive: "ms-add-circle",
+    wondrous: "ms-star-shine",
   },
   maneuver: { active: "ms-arrow-right-alt", passive: "ms-cycle", reactive: "ms-undo", slow: "ms-airwave" },
   movement: {
@@ -269,7 +264,6 @@ export default {
     unpreserved: "ms-file-save",
   },
   piercing: { av0: "ms-line-end-arrow-notch", none: "ms-close", ub: "ms-nat" },
-  powerLevel: { enchanted: "ms-wand-shine", magic: "ms-wand-stars", mundane: "ms-candle", unknown: "ms-question-mark" },
   provision: {
     basic: "ms-foundation",
     conjured: "ms-wand-shine",
@@ -288,12 +282,7 @@ export default {
     expiration: "ms-av-timer",
     widget: "ms-widgets",
   },
-  rank: {
-    combatAbility: "ms-swords",
-    innate: "ms-person",
-    learned: "ms-cognition-2",
-    supportAbility: "ms-shield-with-heart",
-  },
+  rank: { combatAbility: "ms-swords", supportAbility: "ms-shield-with-heart" },
   results: {
     alt: "ms-location-disabled",
     altCrit: "ms-crisis-alert",

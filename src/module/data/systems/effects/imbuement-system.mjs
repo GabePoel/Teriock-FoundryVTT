@@ -12,7 +12,7 @@ export default class ImbuementSystem extends mixClasses(ExecutedEffectSystem, Gr
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.imbuement,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.imbuement,
-    initialKind: "other",
+    initialKind: "neutral",
     type: "imbuement",
   });
 }

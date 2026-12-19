@@ -2,6 +2,7 @@ import { sortObjectEntries } from "../../../../helpers/localization.mjs";
 import { createElement, getTypeLabel, objectMap, pathSorterFactory } from "../../../../utils/_module.mjs";
 import { BaseDataModel } from "../../../abstract/_module.mjs";
 import { TernaryField } from "../../../fields/_module.mjs";
+import { choiceSetField } from "../../../fields/tools/builders.mjs";
 
 const { fields } = foundry.data;
 const { SearchFilter } = foundry.applications.ux;
@@ -85,6 +86,7 @@ export default class BasePreviewModel extends BaseDataModel {
       children: new TernaryField({ label: "EFFECT.TABS.children" }),
       duplicates: new TernaryField({ label: "TERIOCK.COMMON.Duplicates" }),
       fluent: new TernaryField({ label: "TERIOCK.SCHEMA.Competence.choices.2" }),
+      kind: choiceSetField(TERIOCK.CONFIG.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
       proficient: new TernaryField({ label: "TERIOCK.SCHEMA.Competence.choices.1" }),
     };
   }
@@ -194,7 +196,7 @@ export default class BasePreviewModel extends BaseDataModel {
    * @returns {string[]}
    */
   get _formPathsSelect() {
-    return [];
+    return ["filters.kind"];
   }
 
   /**
@@ -399,6 +401,7 @@ export default class BasePreviewModel extends BaseDataModel {
         this._checkTernaryFilter(this.filters.active, document?.active)
         && this._checkTernaryFilter(this.filters.proficient, document?.system?.competence?.proficient)
         && this._checkTernaryFilter(this.filters.fluent, document?.system?.competence?.fluent)
+        && this._checkValueFilter(this.filters.kind, document?.system?.kind)
         && duplicateFilter
         && (!this.relativeTo
           || this._checkTernaryFilter(

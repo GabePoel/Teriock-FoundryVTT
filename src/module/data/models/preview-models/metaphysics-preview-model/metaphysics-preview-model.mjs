@@ -1,4 +1,4 @@
-import { choiceSetField, metaphysicsSchema } from "../../../fields/tools/builders.mjs";
+import { metaphysicsSchema } from "../../../fields/tools/builders.mjs";
 import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 
 /**
@@ -8,9 +8,7 @@ import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
 export default class MetaphysicsPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
-    return Object.assign(super.defineFilters(), metaphysicsSchema(), {
-      kind: choiceSetField(TERIOCK.CONFIG.effect.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
-    });
+    return Object.assign(super.defineFilters(), metaphysicsSchema());
   }
 
   /** @inheritDoc */
@@ -20,7 +18,6 @@ export default class MetaphysicsPreviewModel extends BasePreviewModel {
       "filters.domains",
       "filters.effectTypes",
       "filters.elements",
-      "filters.kind",
       "filters.powerSources",
     ];
   }
@@ -29,7 +26,7 @@ export default class MetaphysicsPreviewModel extends BasePreviewModel {
   *filterDocuments(documents) {
     for (const document of super.filterDocuments(documents)) {
       if (
-        ["domains", "effectTypes", "elements", "kind", "powerSources"].every(k =>
+        ["domains", "effectTypes", "elements", "powerSources"].every(k =>
           this._checkValueFilter(this.filters[k], document?.system?.[k])
         )
       ) { yield document; }

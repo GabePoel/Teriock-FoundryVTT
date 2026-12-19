@@ -14,8 +14,7 @@ export default class HolidaySystem extends mixClasses(ApplicableEffectSystem, Mo
     childTypes: ConsequenceSystem.metadata.childTypes,
     icon: TERIOCK.DISPLAY.icons.manifest.document.holiday,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.holiday,
-    initialKind: "echo",
-    kinds: _replace(TERIOCK.CONFIG.effect.kind),
+    initialKind: "bespoke",
     type: "holiday",
   });
 

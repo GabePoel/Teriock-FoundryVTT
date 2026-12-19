@@ -12,11 +12,6 @@ const sorceryContext = {
 export default sorceryContext;
 
 preLocalizeObject("ROLL_CONTEXT.sorcery");
-Hooks.once("teriock.identifiersInit", () => {
-  Object.entries(TERIOCK.CONFIG.kind.default).forEach(([k, v]) => {
-    sorceryContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-  });
-});
 
 Hooks.once("teriock.metaphysicsContextInit", () => {
   Object.assign(sorceryContext, metaphysicsContext);

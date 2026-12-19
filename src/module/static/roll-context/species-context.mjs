@@ -33,8 +33,3 @@ Hooks.once("teriock.metaphysicsContextInit", () => {
 Hooks.once("teriock.taxonomyContextInit", () => {
   Object.assign(speciesContext, taxonomyContext);
 });
-Hooks.once("teriock.identifiersInit", () => {
-  Object.entries(TERIOCK.CONFIG.kind.default).forEach(([k, v]) => {
-    speciesContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-  });
-});

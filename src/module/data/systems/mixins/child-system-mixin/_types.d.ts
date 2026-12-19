@@ -8,7 +8,7 @@ declare global {
       /** <schema> Suppression reasons this ignores */
       ignoredSuppressions: Set<Teriock.Config.SuppressionMessageKey>;
       /** <schema> Categorical kind for this document */
-      kind: string;
+      kind: Teriock.Keys.Kind;
       /** <schema> Per-document behavior and display settings */
       settings: CommonDocumentSettingsModel;
     }

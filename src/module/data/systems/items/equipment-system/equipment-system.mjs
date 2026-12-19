@@ -60,7 +60,6 @@ export default class EquipmentSystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.equipment,
     importable: true,
     initialKind: "mundane",
-    kinds: _replace(TERIOCK.CONFIG.equipment.kind),
     preserveOnRefresh: ["system.identification", ...super.metadata.preserveOnRefresh],
     tags: { executable: true },
     type: "equipment",

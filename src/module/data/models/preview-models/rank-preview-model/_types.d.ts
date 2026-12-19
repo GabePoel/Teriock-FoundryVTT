@@ -3,7 +3,7 @@ declare module "./rank-preview-model.mjs" {
     filters: Teriock.Models.BaseFilters & {
       archetype: Teriock.Keys.Archetype | null;
       class: Teriock.Keys.Class | null;
-      kind: Teriock.Keys.RankKind | null;
+      innate: boolean | null;
     };
   }
 }

@@ -23,9 +23,6 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.class.archetypes).forEach(([k, v]) => {
     rankContext[`archetype.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Rank.archetype", { name: v.label });
   });
-  Object.entries(TERIOCK.CONFIG.class.kind).forEach(([k, v]) => {
-    rankContext[`kind.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Common.kind", { name: v.label });
-  });
 });
 Hooks.once("teriock.affiliationContextInit", () => {
   Object.assign(rankContext, affiliationContext);

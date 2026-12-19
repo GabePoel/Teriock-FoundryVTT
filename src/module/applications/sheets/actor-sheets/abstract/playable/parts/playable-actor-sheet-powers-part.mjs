@@ -1,4 +1,3 @@
-import * as previews from "../../../../../../data/models/preview-models/_module.mjs";
 import { getSystemClass } from "../../../../../../utils/_module.mjs";
 
 /**
@@ -53,7 +52,6 @@ export default function PlayableActorSheetPowersPart(Base) {
       powers: {
         addButton: { type: "power" },
         groups: this.#previewGroupPower,
-        model: previews.PowerPreviewModel,
         types: ["power", "species", "backstory", "blessing", "curse", "familiar", "pact", "scar"],
       },
     };

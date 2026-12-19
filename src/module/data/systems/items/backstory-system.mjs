@@ -16,7 +16,7 @@ export default class BackstorySystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.backstory,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.backstory,
     initialCompetence: 1,
-    initialKind: "other",
+    initialKind: "neutral",
     type: "backstory",
   });
 

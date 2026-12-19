@@ -43,7 +43,6 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
       consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),
       equipped: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.equipped.label" }),
       identified: new TernaryField({ label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label" }),
-      kind: choiceSetField(TERIOCK.CONFIG.equipment.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
       properties: choiceSetField(() => game.teriock.identifiers.getNames("property", { permission: "LIMITED" }), {
         label: "TERIOCK.PACKS.properties.label",
       }),
@@ -55,13 +54,7 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
 
   /** @inheritDoc */
   get _formPathsSelect() {
-    return [
-      ...super._formPathsSelect,
-      "filters.classifications",
-      "filters.properties",
-      "filters.style",
-      "filters.kind",
-    ];
+    return [...super._formPathsSelect, "filters.classifications", "filters.properties", "filters.style"];
   }
 
   /** @inheritDoc */
@@ -90,7 +83,6 @@ export default class EquipmentPreviewModel extends BasePreviewModel {
         && this._checkTernaryFilter(f.attuned, system?.isAttuned)
         && this._checkTernaryFilter(f.identified, system?.identification?.identified)
         && this._checkTernaryFilter(f.consumable, system?.consumption?.enabled)
-        && this._checkValueFilter(f.kind, system?.kind)
         && this._checkValueFilter(f.classifications, system?.classifications)
         && this._checkValueFilter(f.style, system?.style)
       ) { yield document; }

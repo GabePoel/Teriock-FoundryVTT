@@ -48,15 +48,13 @@ export default function AbilityDurationPart(Base) {
       super.prepareSpecialData();
 
       // Gifted and inept modifications
-      const forced = this.costs.tweaks.gifted ? { "system.kind": "gifted" } : {};
-      if ((this.costs.tweaks.gifted || this.costs.tweaks.inept) && this.maneuver === "passive") {
-        Object.assign(forced, {
-          "system.duration.raw": "1",
-          "system.duration.unit": "minute",
-          "system.executionTime.base": "a1",
-          "system.maneuver": "active",
-        });
-      }
+      if (!(this.costs.tweaks.gifted || this.costs.tweaks.inept) || this.maneuver !== "passive") { return; }
+      const forced = {
+        "system.duration.raw": "1",
+        "system.duration.unit": "minute",
+        "system.executionTime.base": "a1",
+        "system.maneuver": "active",
+      };
       for (const [path, value] of Object.entries(forced)) {
         if (this.fixedPaths.has(path)) { continue; }
         foundry.utils.setProperty(this.parent, path, value);

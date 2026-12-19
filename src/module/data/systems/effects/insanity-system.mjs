@@ -11,7 +11,7 @@ export default class InsanitySystem extends ApplicableEffectSystem {
     childTypes: ["ability", "fluency"],
     icon: TERIOCK.DISPLAY.icons.manifest.document.insanity,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.insanity,
-    initialKind: "flaw",
+    initialKind: "negative",
     type: "insanity",
   });
 

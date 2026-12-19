@@ -16,6 +16,7 @@ declare global {
       children: boolean | null;
       duplicates: boolean | null;
       fluent: boolean | null;
+      kind: Teriock.Keys.Kind | null;
       proficient: boolean | null;
     };
   }

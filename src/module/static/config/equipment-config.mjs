@@ -1,31 +1,9 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { wikiIndexToConfig } from "../../utils/_module.mjs";
-import { colors, icons } from "../display/_module.mjs";
-import kindConfig from "./kind-config.mjs";
 
 export default {
   classifications: wikiIndexToConfig("classification", "TERIOCK.TERMS.Classifications"),
-  kind: /** @enum {Teriock.Config.KindEntry} */ {
-    enchanted: {
-      color: colors.palette.blue,
-      icon: icons.manifest.powerLevel.enchanted,
-      label: "TERIOCK.TERMS.EquipmentKind.enchanted",
-    },
-    magic: {
-      color: colors.palette.purple,
-      icon: icons.manifest.powerLevel.magic,
-      label: "TERIOCK.TERMS.EquipmentKind.magic",
-    },
-    mundane: {
-      color: colors.palette.brown,
-      icon: icons.manifest.powerLevel.mundane,
-      label: "TERIOCK.TERMS.EquipmentKind.mundane",
-    },
-    ...kindConfig.child,
-    unknown: { ...kindConfig.child.unknown, label: "TERIOCK.TERMS.EquipmentKind.unknown" },
-  },
   unidentifiedProperties: ["cumbersome", "destroyed", "glowing", "master-crafted", "morganti", "shattered", "small"],
 };
 
 preLocalizeObject("CONFIG.equipment.classifications", { key: "label" });
-preLocalizeObject("CONFIG.equipment.kind", { keys: ["label"] });

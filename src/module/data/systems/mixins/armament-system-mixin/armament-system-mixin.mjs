@@ -417,7 +417,6 @@ export default function ArmamentSystemMixin(Base) {
       for (const p of properties.filter(p => p.active)) {
         if (p.system.damageType) { this.damage.types.add(p.system.damageType); }
       }
-      if (this.kind === "magic") { this.damage.types.add("magic"); }
       this.damage.base = FormulaField.addTypes(this.damage.base, this.damage.types);
       this.damage.twoHanded = FormulaField.addTypes(this.damage.twoHanded, this.damage.types);
     }
