@@ -27,6 +27,11 @@ export default class ChangeCompetenceAutomation
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return game.teriock.identifiers.getName(this.identifier, { forced: true });
+  }
+
+  /** @inheritDoc */
   _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
     if (path === "identifier") {
       inputConfig.suggestions = this.actor?.previewed.getNames({ filter: d => !d.system?.isBasic });

@@ -89,6 +89,11 @@ export default class ChangeQuantityAutomation extends mixClasses(BaseAutomation,
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return game.teriock.identifiers.getName(this.identifier, { forced: true });
+  }
+
+  /** @inheritDoc */
   async _getActivations(options = {}) {
     const rollData = Object.assign(this.getRollData(), options?.rollData ?? {});
     const formula = BaseRoll.replaceFormulaData(this.#formula(options), rollData);

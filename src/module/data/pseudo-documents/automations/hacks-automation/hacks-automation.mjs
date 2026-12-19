@@ -1,3 +1,4 @@
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import commandActivations from "../../activations/command-activations.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -35,6 +36,11 @@ export default class HacksAutomation extends mixClasses(BaseAutomation, TriggerA
   /** @inheritDoc */
   get makesOneActivation() {
     return false;
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    return listFormat(Array.from(this.hacks, h => TERIOCK.CONFIG.hack[h]?.part ?? h));
   }
 
   /** @inheritDoc */

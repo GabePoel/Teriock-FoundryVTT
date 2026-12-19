@@ -1,3 +1,4 @@
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
 import { SlugField } from "../../../fields/_module.mjs";
 import { BaseExpiration } from "../abstract/_module.mjs";
@@ -46,6 +47,15 @@ export default class StatusExpiration extends BaseExpiration {
     if (!this.actor) { return false; }
     return this.statuses.present.intersects(this.actor.statuses)
       || !this.statuses.absent.isSubsetOf(this.actor.statuses);
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    const name = s => _loc(TERIOCK.STATUSES.conditions[s]?.name ?? s);
+    return listFormat([
+      ...Array.from(this.statuses.present, name),
+      ...Array.from(this.statuses.absent, s => _loc("TERIOCK.FORMAT.invert", { value: name(s) })),
+    ]);
   }
 
   /**

@@ -1,5 +1,6 @@
 import { ConstructionNode } from "../../_module.mjs";
 import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../fields/_module.mjs";
 import { AddDocumentsActivation } from "../../activations/_module.mjs";
@@ -93,6 +94,12 @@ export default class AddDocumentsAutomation
   /** @inheritDoc */
   get makesEffectData() {
     return this.attachToEffect || super.makesEffectData;
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    const generic = _loc(ConstructionNode.typeLabel);
+    return listFormat(new Set(this.rootNodes.map(n => n.name).filter(n => n && n !== generic)));
   }
 
   /** @inheritDoc */

@@ -1,3 +1,4 @@
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import commandActivations from "../../activations/command-activations.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -38,6 +39,11 @@ export default class CommonOutcomesAutomation extends mixClasses(BaseAutomation,
   /** @inheritDoc */
   get makesOneActivation() {
     return false;
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    return listFormat(Array.from(this.common, c => TERIOCK.CONFIG.command[c]?.label ?? c));
   }
 
   /** @inheritDoc */

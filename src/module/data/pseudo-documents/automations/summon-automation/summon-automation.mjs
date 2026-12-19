@@ -1,3 +1,4 @@
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, IdentifierField } from "../../../fields/_module.mjs";
 import { SummonActivation } from "../../activations/_module.mjs";
@@ -54,6 +55,13 @@ export default class SummonAutomation
       "addToCombat",
       "addToGroup",
     ];
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    return listFormat(
+      Array.from(this.globalIdentifiers, i => game.teriock.identifiers.getName(i, { forced: true }) ?? i),
+    );
   }
 
   /** @inheritDoc */

@@ -236,6 +236,11 @@ export default class BaseAffinity
     return (this.parent?.metadata?.tags?.granted ? this.getNearestDocument("Item") : null) ?? this.actor ?? null;
   }
 
+  /** @inheritDoc */
+  get subtitle() {
+    return this.name;
+  }
+
   /**
    * The identifier for whatever this targets.
    * @returns {Identifier}

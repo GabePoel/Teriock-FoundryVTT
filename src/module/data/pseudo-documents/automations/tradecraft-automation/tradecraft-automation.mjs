@@ -1,4 +1,5 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { tradecraftsField } from "../../../fields/tools/builders.mjs";
 import commandActivations from "../../activations/command-activations.mjs";
@@ -64,6 +65,11 @@ export default class TradecraftAutomation
   /** @inheritDoc */
   get makesOneActivation() {
     return false;
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    return listFormat(Array.from(this.tradecrafts, t => TERIOCK.CONFIG.tradecraft.tradecrafts[t]?.label ?? t));
   }
 
   /**

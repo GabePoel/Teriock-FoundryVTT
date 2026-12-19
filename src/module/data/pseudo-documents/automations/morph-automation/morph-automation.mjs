@@ -1,3 +1,4 @@
+import { listFormat } from "../../../../helpers/localization.mjs";
 import { createElement, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, IdentifierField } from "../../../fields/_module.mjs";
 import { levelField } from "../../../fields/tools/builders.mjs";
@@ -66,6 +67,13 @@ export default class MorphAutomation
   /** @inheritDoc */
   get makesEffectData() {
     return true;
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    return listFormat(
+      Array.from(this.globalIdentifiers, i => game.teriock.identifiers.getName(i, { forced: true }) ?? i),
+    );
   }
 
   /** @inheritDoc */

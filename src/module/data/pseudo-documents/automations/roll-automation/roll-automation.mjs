@@ -40,6 +40,11 @@ export default class RollAutomation extends mixClasses(BaseAutomation, TriggerAu
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return TERIOCK.CONFIG.command[this.command]?.numeric?.deal ?? "";
+  }
+
+  /** @inheritDoc */
   async _getActivations(options = {}) {
     const formula = options?.execution?._resolveString(this.formula) ?? this.formula;
     if (formula) {

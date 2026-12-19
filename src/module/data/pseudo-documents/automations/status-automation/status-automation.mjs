@@ -130,6 +130,11 @@ export default class StatusAutomation extends mixClasses(BaseAutomation, Trigger
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return _loc(TERIOCK.STATUSES.conditions[this.status]?.name ?? "");
+  }
+
+  /** @inheritDoc */
   async _getActivations() {
     if (this.relation === "apply") { return [new commandActivations.apply({ options: { status: this.status } })]; }
     else if (this.relation === "remove") { return [

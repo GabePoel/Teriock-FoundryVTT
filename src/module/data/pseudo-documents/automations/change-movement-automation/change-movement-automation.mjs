@@ -26,6 +26,11 @@ export default class ChangeMovementAutomation extends mixClasses(BaseAutomation,
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return ChangeMovementActivation.getLabel(this.movementAction);
+  }
+
+  /** @inheritDoc */
   async _getActivations() {
     return [new ChangeMovementActivation({ movementAction: this.movementAction })];
   }

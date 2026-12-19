@@ -84,8 +84,8 @@ export default class ChangeAutomation extends BaseAutomation {
   }
 
   /** @inheritDoc */
-  get label() {
-    return this.key ? _loc("TERIOCK.FORMAT.subtitle", { subtitle: this.key, title: super.label }) : super.label;
+  get subtitle() {
+    return this.key;
   }
 
   /** @inheritDoc */

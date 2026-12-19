@@ -29,6 +29,12 @@ export default class CombatExpiration extends BaseExpiration {
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    const { event, timing } = TERIOCK.CONFIG.combat;
+    return _loc("TERIOCK.EXPIRATIONS.Combat.SUBTITLE", { event: event[this.event], timing: timing[this.timing] });
+  }
+
+  /** @inheritDoc */
   _validateExpirationAttempt(type, context) {
     const progress = super._validateExpirationAttempt(type, context) && context.event === this.event
       && context.timing === this.timing

@@ -44,6 +44,7 @@ export default class LightAutomation extends BaseAutomation {
   /** @inheritDoc */
   async getEditor(config = {}) {
     const html = await TeriockTextEditor.renderTemplate("templates/scene/token/light.hbs", {
+      colorationTechniques: foundry.canvas.rendering.shaders.AdaptiveLightingShader.SHADER_TECHNIQUES,
       gridUnits: _loc("MEASUREMENT.GridUnits"),
       lightAnimations: this.light.negative ? CONFIG.Canvas.darknessAnimations : CONFIG.Canvas.lightAnimations,
       lightFields: this.getFieldForProperty("light").fields,
@@ -51,7 +52,7 @@ export default class LightAutomation extends BaseAutomation {
       source: this._source,
     });
     const element = foundry.utils.parseHTML(html);
-    element.className = "teriock-form-container";
+    element.className = "standard-form";
     element.querySelectorAll("[name]").forEach((el) => {
       el.setAttribute("name", el.getAttribute("name").replace("system.automations.element.light", this.localPath));
     });

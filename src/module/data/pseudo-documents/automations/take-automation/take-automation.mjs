@@ -42,6 +42,11 @@ export default class TakeAutomation extends mixClasses(BaseAutomation, TriggerAu
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return TERIOCK.CONFIG.command[this.command]?.numeric?.take ?? "";
+  }
+
+  /** @inheritDoc */
   async _getActivations({ execution } = {}) {
     if (this.command) {
       return [

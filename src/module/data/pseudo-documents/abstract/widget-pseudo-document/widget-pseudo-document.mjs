@@ -107,6 +107,12 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
     return this.getNearestDocument()?.system?.isPassive ?? true;
   }
 
+  /** @inheritDoc */
+  get label() {
+    const subtitle = this.subtitle;
+    return subtitle ? _loc("TERIOCK.FORMAT.subtitle", { subtitle, title: super.label }) : super.label;
+  }
+
   /**
    * Whether this contributes to chat data if its document makes any.
    * @returns {boolean}
@@ -138,6 +144,14 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
    */
   get modifiesEffectData() {
     return Boolean(this.getNearestDocument()?.system?.makesEffectData) && this.makesEffectData;
+  }
+
+  /**
+   * A fun little bonus string that's shown after the label to further distinguish this.
+   * @returns {string}
+   */
+  get subtitle() {
+    return "";
   }
 
   /**

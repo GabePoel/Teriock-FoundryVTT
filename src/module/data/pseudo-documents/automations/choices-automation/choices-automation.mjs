@@ -84,6 +84,11 @@ export default class ChoicesAutomation extends BaseAutomation {
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return this.name;
+  }
+
+  /** @inheritDoc */
   _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
     if (["max", "min"].includes(path)) { inputConfig.classes = "placeholder-fa-solid"; }
     return super._makeFormGroup(path, groupConfig, inputConfig, config);

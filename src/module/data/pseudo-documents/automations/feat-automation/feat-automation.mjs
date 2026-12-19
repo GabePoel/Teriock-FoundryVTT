@@ -31,6 +31,11 @@ export default class FeatAutomation extends mixClasses(ThresholdAutomation, Trig
   }
 
   /** @inheritDoc */
+  get subtitle() {
+    return TERIOCK.CONFIG.attribute[this.attribute]?.label ?? "";
+  }
+
+  /** @inheritDoc */
   async _getActivations(options) {
     const threshold = await this.getThreshold(options?.rollData ?? {});
     return [
