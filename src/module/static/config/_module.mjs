@@ -26,6 +26,7 @@ import metaphysicsConfig from "./metaphysics-config.mjs";
 import morphConfig from "./morph-config.mjs";
 import pathConfig from "./path-config.mjs";
 import piercingConfig from "./piercing-config.mjs";
+import rarityConfig from "./rarity-config.mjs";
 import referenceConfig from "./reference-config.mjs";
 import ruleConfig from "./rule-config.mjs";
 import sectionConfig from "./section-config.mjs";
@@ -67,6 +68,7 @@ const config = {
   morph: morphConfig,
   path: pathConfig,
   piercing: piercingConfig,
+  rarity: rarityConfig,
   reference: referenceConfig,
   rule: ruleConfig,
   section: sectionConfig,

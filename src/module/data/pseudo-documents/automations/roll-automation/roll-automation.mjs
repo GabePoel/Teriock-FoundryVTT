@@ -30,7 +30,7 @@ export default class RollAutomation extends mixClasses(BaseAutomation, TriggerAu
         initial: null,
         nullable: true,
       }),
-      formula: new FormulaField({ deterministic: false, nullable: true, placeholder: _loc("COMMON.None") }),
+      formula: new FormulaField({ deterministic: false, nullable: true, placeholder: _loc("TERIOCK.COMMON.None") }),
     });
   }
 

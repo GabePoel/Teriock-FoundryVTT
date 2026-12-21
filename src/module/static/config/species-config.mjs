@@ -5,7 +5,7 @@ export default {
   families: wikiIndexToConfig("family", "TERIOCK.TERMS.Families"),
   traits: wikiIndexToConfig("trait", "TERIOCK.TERMS.Traits"),
   undeadLevels: {
-    0: "COMMON.None",
+    0: "TERIOCK.COMMON.None",
     1: "TERIOCK.SYSTEMS.Taxonomy.UNDEAD_LEVELS.partial",
     2: "TERIOCK.SYSTEMS.Taxonomy.UNDEAD_LEVELS.minor",
     3: "TERIOCK.SYSTEMS.Taxonomy.UNDEAD_LEVELS.full",

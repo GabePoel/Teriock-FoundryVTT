@@ -43,15 +43,16 @@ export default class HackSystem extends ApplicableEffectSystem {
   get _panelChips() {
     return [
       ...super._panelChips,
-      {
+      this.part
+      && {
         icon: TERIOCK.CONFIG.hack[this.part]?.icon,
         label: _loc("TERIOCK.COMMON.Hack"),
         wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
       },
       ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.effect.morganti, "TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label", [
-        this.permanent ? _loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label") : "",
+        this.permanent && _loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label"),
       ]),
-    ];
+    ].filter(Boolean);
   }
 
   /** @inheritDoc */

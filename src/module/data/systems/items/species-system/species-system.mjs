@@ -65,14 +65,14 @@ export default class SpeciesSystem
     return Object.assign(super.defineSchema(), {
       br: new fields.NumberField({ info: "core:battle-rating", initial: 1 }),
       lifespan: new fields.SchemaField({
-        adulthood: new fields.NumberField({ initial: 0, min: 0, placeholder: _loc("COMMON.None") }),
+        adulthood: new fields.NumberField({ initial: 0, min: 0, placeholder: _loc("TERIOCK.COMMON.None") }),
         enabled: new fields.BooleanField({ initial: false }),
         max: new fields.ExtendedNumberField({ min: 0, required: true }),
       }, { info: "core:aging" }),
       size: new fields.SchemaField({
         enabled: new fields.BooleanField({ initial: true }),
-        max: new fields.NumberField({ placeholder: _loc("COMMON.None") }),
-        min: new fields.NumberField({ placeholder: _loc("COMMON.None") }),
+        max: new fields.NumberField({ placeholder: _loc("TERIOCK.COMMON.None") }),
+        min: new fields.NumberField({ placeholder: _loc("TERIOCK.COMMON.None") }),
         value: new fields.NumberField({
           initial: TERIOCK.CONFIG.actor.defaults.size,
           min: 0,

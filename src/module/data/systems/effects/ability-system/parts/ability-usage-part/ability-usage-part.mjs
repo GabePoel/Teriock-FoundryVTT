@@ -140,16 +140,13 @@ export default function AbilityUsagePart(Base) {
           ],
         },
         { icon: icons.ability.expansionRange, label, wrappers: [this.expansion.range.tag] },
-        {
+        FormulaField.exists(this.expansion.cap)
+        && {
           icon: icons.ability.expansionCap,
           label,
-          wrappers: [
-            FormulaField.exists(this.expansion.cap)
-              ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.expansionCap", { value: this.expansion.cap })
-              : "",
-          ],
+          wrappers: [_loc("TERIOCK.SYSTEMS.Ability.PANELS.expansionCap", { value: this.expansion.cap })],
         },
-      ];
+      ].filter(Boolean);
     }
 
     /**

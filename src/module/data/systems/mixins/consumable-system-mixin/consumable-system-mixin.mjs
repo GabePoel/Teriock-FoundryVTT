@@ -34,7 +34,7 @@ export default function ConsumableSystemMixin(Base) {
         }, { info: "core:consumables" }),
         quantity: new fields.SchemaField({
           max: new fields.ExtendedNumberField({ min: 0, persisted: false, required: true }),
-          maxFormula: new FormulaField({ deterministic: true, placeholder: _loc("COMMON.None") }),
+          maxFormula: new FormulaField({ deterministic: true, placeholder: _loc("TERIOCK.COMMON.None") }),
           min: new fields.NumberField({ initial: 0, integer: true, persisted: false }),
           value: new fields.NumberField({ initial: 1, integer: true, nullable: false, placeholder: "1" }),
         }, { info: "core:consumables" }),

@@ -64,8 +64,8 @@ export default function ArmamentSystemMixin(Base) {
           { initial: () => ["damage"] },
         ),
         damage: new MultiChangeField({
-          base: rollableFormulaField({ info: "core:base-damage", placeholder: _loc("COMMON.None") }),
-          twoHanded: rollableFormulaField({ info: "property:two-handed", placeholder: _loc("COMMON.None") }),
+          base: rollableFormulaField({ info: "core:base-damage", placeholder: _loc("TERIOCK.COMMON.None") }),
+          twoHanded: rollableFormulaField({ info: "property:two-handed", placeholder: _loc("TERIOCK.COMMON.None") }),
           types: new ExtendedSetField(new SlugField(), { info: "core:damage" }),
         }, { multiChangePaths: ["base", "twoHanded"] }),
         range: new MultiChangeField({
@@ -80,7 +80,7 @@ export default function ArmamentSystemMixin(Base) {
           info: "core:style-bonus",
           initial: null,
           nullable: true,
-          placeholder: _loc("COMMON.None"),
+          placeholder: _loc("TERIOCK.COMMON.None"),
           types: ["style"],
           validateChoices: false,
           choices: () =>
@@ -138,7 +138,7 @@ export default function ArmamentSystemMixin(Base) {
         this.av.value
         && { icon: icons.armament.av, label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.av", { value: this.av.value }) },
         this.bv.value && { icon: icons.armament.bv, label: this.summarizedBlock },
-        this.spellTurning ? _loc("TERIOCK.TERMS.Properties.spellTurning") : "",
+        this.spellTurning && _loc("TERIOCK.TERMS.Properties.spellTurning"),
       ]);
     }
 
@@ -172,7 +172,7 @@ export default function ArmamentSystemMixin(Base) {
         {
           fieldset: "damage",
           path: "system.damage.twoHanded",
-          placeholder: this._source.damage.base || _loc("COMMON.None"),
+          placeholder: this._source.damage.base || _loc("TERIOCK.COMMON.None"),
         },
         { fieldset: "damage", path: "system.damage.types" },
         { fieldset: "damage", path: "system.commands" },
@@ -186,8 +186,8 @@ export default function ArmamentSystemMixin(Base) {
     get _offenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
       return Panel.toChips(icons.interaction.attack, "TERIOCK.SYSTEMS.Armament.PANELS.offense", [
-        { icon: this.piercing.icon, label: this.piercing.label },
-        { icon: icons.ui.damage, label: this.damageTag },
+        this.piercing.value && { icon: this.piercing.icon, label: this.piercing.label },
+        this.damageTag && { icon: icons.ui.damage, label: this.damageTag },
         FormulaField.exists(this.hitBonus)
         && {
           icon: icons.armament.hitBonus,
@@ -198,7 +198,7 @@ export default function ArmamentSystemMixin(Base) {
           icon: icons.armament.ap,
           label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.attackPenalty", { value: this.attackPenalty }),
         },
-        this.warded ? _loc("TERIOCK.TERMS.Properties.warded") : "",
+        this.warded && _loc("TERIOCK.TERMS.Properties.warded"),
       ]);
     }
 

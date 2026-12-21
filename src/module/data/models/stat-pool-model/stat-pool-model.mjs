@@ -23,7 +23,7 @@ export default class StatPoolModel extends BaseDataModel {
         blank: true,
         deterministic: false,
         nullable: false,
-        placeholder: _loc("COMMON.None"),
+        placeholder: _loc("TERIOCK.COMMON.None"),
         required: true,
       }),
       spent: new fields.SetField(new fields.NumberField()),

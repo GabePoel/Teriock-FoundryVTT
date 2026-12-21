@@ -18,14 +18,14 @@ export function speciesMorphFields() {
       categories: ["IMAGE", "VIDEO"],
       hint: "TERIOCK.SCHEMA.Morph.img.hint",
       label: "TERIOCK.SCHEMA.Morph.img.label",
-      placeholder: _loc("COMMON.None"),
+      placeholder: _loc("TERIOCK.COMMON.None"),
     }),
     ring: new TernaryField({ hint: "TERIOCK.SCHEMA.Morph.ring.hint", label: "TERIOCK.SCHEMA.Morph.ring.label" }),
     ringImg: new fields.FilePathField({
       categories: ["IMAGE"],
       hint: "TERIOCK.SCHEMA.Morph.ringImg.hint",
       label: "TERIOCK.SCHEMA.Morph.ringImg.label",
-      placeholder: _loc("COMMON.None"),
+      placeholder: _loc("TERIOCK.COMMON.None"),
     }),
   };
 }

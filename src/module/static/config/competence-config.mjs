@@ -7,7 +7,7 @@ export default {
     0: {
       icon: icons.manifest.competence.none,
       identifier: "core:competency-bonus",
-      label: "TERIOCK.SCHEMA.Competence.choices.0",
+      label: "TERIOCK.COMMON.None",
       simpleIconClass: makeIconClass(icons.manifest.ui.filled0, "light"),
       toggle: "competenceNone",
     },

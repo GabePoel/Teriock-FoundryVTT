@@ -5,7 +5,7 @@ export default class RangeUnitModel extends LengthUnitModel {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     formula: true,
-    rawOptions: { placeholder: "COMMON.None" },
+    rawOptions: { placeholder: "TERIOCK.COMMON.None" },
     unlimited: true,
   });
 

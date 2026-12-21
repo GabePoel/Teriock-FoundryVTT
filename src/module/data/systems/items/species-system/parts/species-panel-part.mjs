@@ -27,11 +27,10 @@ export default function SpeciesPanelPart(Base) {
           this.lifespan.enabled
             ? [
               this.lifespan.adulthood
-                ? {
-                  icon: icons.adulthood,
-                  label: _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.adulthood", { value: this.lifespan.adulthood }),
-                }
-                : "",
+              && {
+                icon: icons.adulthood,
+                label: _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.adulthood", { value: this.lifespan.adulthood }),
+              },
               Number.isFinite(this.lifespan.max)
                 ? _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.max", { value: this.lifespan.max })
                 : _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.infinite"),
@@ -45,17 +44,15 @@ export default function SpeciesPanelPart(Base) {
             ? [
               _loc("TERIOCK.SYSTEMS.Species.PANELS.size.value", { value: this.size.value }),
               this.size.min && this.size.max
-                ? {
-                  icon: icons.minSize,
-                  label: _loc("TERIOCK.SYSTEMS.Species.PANELS.size.min", { value: this.size.min }),
-                }
-                : "",
+              && {
+                icon: icons.minSize,
+                label: _loc("TERIOCK.SYSTEMS.Species.PANELS.size.min", { value: this.size.min }),
+              },
               this.size.min && this.size.max
-                ? {
-                  icon: icons.maxSize,
-                  label: _loc("TERIOCK.SYSTEMS.Species.PANELS.size.max", { value: this.size.max }),
-                }
-                : "",
+              && {
+                icon: icons.maxSize,
+                label: _loc("TERIOCK.SYSTEMS.Species.PANELS.size.max", { value: this.size.max }),
+              },
             ]
             : [],
         ),

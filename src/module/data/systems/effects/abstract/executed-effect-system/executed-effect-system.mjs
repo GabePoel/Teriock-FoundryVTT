@@ -52,12 +52,10 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
     return [
       ...super._panelChips,
       ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.SYSTEMS.Executed.PANELS.execution", [
-        this.critical ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical") : "",
-        this.heightened
-          ? this.heightened === 1
-            ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")
-            : _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })
-          : "",
+        this.critical && _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical"),
+        this.heightened && (this.heightened === 1
+          ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")
+          : _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })),
       ]),
     ];
   }

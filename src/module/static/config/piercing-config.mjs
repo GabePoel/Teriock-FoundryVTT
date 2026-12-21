@@ -3,17 +3,9 @@ import { icons } from "../display/_module.mjs";
 
 export default {
   levels: {
-    0: {
-      icon: icons.manifest.piercing.none,
-      identifier: "interaction:attack",
-      label: "TERIOCK.MODELS.Piercing.MENU.0",
-    },
-    1: {
-      icon: icons.manifest.piercing.av0,
-      identifier: "keyword:armor-voiding",
-      label: "TERIOCK.MODELS.Piercing.MENU.1",
-    },
-    2: { icon: icons.manifest.piercing.ub, identifier: "keyword:unblockable", label: "TERIOCK.MODELS.Piercing.MENU.2" },
+    0: { icon: icons.manifest.piercing.none, identifier: "interaction:attack", label: "TERIOCK.COMMON.None" },
+    1: { icon: icons.manifest.piercing.av0, identifier: "keyword:armor-voiding", label: "TERIOCK.PIERCING.av0" },
+    2: { icon: icons.manifest.piercing.ub, identifier: "keyword:unblockable", label: "TERIOCK.PIERCING.ub" },
   },
 };
 

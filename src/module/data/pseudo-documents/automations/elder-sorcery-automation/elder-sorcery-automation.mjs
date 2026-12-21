@@ -30,8 +30,8 @@ export default class ElderSorceryAutomation extends mixClasses(BaseAutomation, S
       }),
       globalIdentifiers: new ExtendedSetField(new IdentifierField({ types: ["table"] })),
       globalUuids: new fields.SetField(new fields.DocumentUUIDField({ type: "JournalEntryPage" })),
-      maxOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
-      minOp: new FormulaField({ placeholder: _loc("COMMON.None") }),
+      maxOp: new FormulaField({ placeholder: _loc("TERIOCK.COMMON.None") }),
+      minOp: new FormulaField({ placeholder: _loc("TERIOCK.COMMON.None") }),
       parts: choiceSlugSetField(TERIOCK.CONFIG.elderSorcery.partsOfSpeech, {
         columns: 2,
         initial: Object.keys(TERIOCK.CONFIG.elderSorcery.partsOfSpeech),

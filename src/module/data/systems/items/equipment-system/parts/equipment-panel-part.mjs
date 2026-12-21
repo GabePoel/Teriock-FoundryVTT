@@ -21,23 +21,23 @@ export default function EquipmentPanelPart(Base) {
     async getPanelParts() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
       const chips = this._withKindChip([
-        {
+        this.equipmentType
+        && {
           icon: icons.equipment.equipmentType,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentType.label"),
-          wrappers: [this.equipmentType && getName(`equipment:${this.equipmentType}`)],
+          wrappers: [getName(`equipment:${this.equipmentType}`)],
         },
         ...this._offenseChips,
         ...this._defenseChips,
         ...this._rangeChips,
-        {
+        this.ammunition.enabled
+        && {
           icon: icons.equipment.ammunition,
           label: _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.ammunition.type.label"),
-          wrappers: this.ammunition.enabled
-            ? [
-              getName(`equipment:${this.ammunition.type}`),
-              _loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.ammunition.amount }),
-            ]
-            : [],
+          wrappers: [
+            getName(`equipment:${this.ammunition.type}`),
+            _loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.ammunition.amount }),
+          ],
         },
         ...this._consumableChips,
         ...this._classificationChips,
@@ -49,8 +49,8 @@ export default function EquipmentPanelPart(Base) {
           icon: icons.equipment.minStr,
           label: _loc("TERIOCK.SYSTEMS.Equipment.PANELS.minStr", { value: this.minStr }),
         }]),
-        this._attunableChip,
-        { ...this._priceChip, wrappers: [!this.hasSecrets && this.price.unitType === "finite" ? this.price.tag : ""] },
+        this._shouldShowTierWrapper && this._attunableChip,
+        ...this._priceChips,
         ...Panel.toChips(
           icons.equipment.identify,
           "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label",

@@ -5,6 +5,8 @@ declare global {
     export interface PriceSystemData {
       /** <schema> Price */
       price: MoneyUnitModel;
+      /** <schema> Rarity */
+      rarity: Teriock.Keys.RarityLevel;
     }
   }
 }

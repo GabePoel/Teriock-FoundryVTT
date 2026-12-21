@@ -171,7 +171,7 @@ export default {
     { label: "TERIOCK.TERMS.Sizes.colossal", length: 6, max: Infinity, reach: 30, slug: "colossal" },
   ],
   speedAdjustments: {
-    0: { label: "TERIOCK.TERMS.SpeedAdjustments.0", multiplier: 0 },
+    0: { label: "TERIOCK.COMMON.None", multiplier: 0 },
     1: { label: "TERIOCK.TERMS.SpeedAdjustments.1", multiplier: 0.25 },
     2: { label: "TERIOCK.TERMS.SpeedAdjustments.2", multiplier: 0.5 },
     3: { label: "TERIOCK.TERMS.SpeedAdjustments.3", multiplier: 1 },

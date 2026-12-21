@@ -307,7 +307,7 @@ export default function ChildSystemMixin(Base) {
      * @todo This is clunky and I should do better. The homies deserve better.
      */
     _withKindChip(chips = []) {
-      return [this._kindChip, ...chips];
+      return [this._kindChip, ...chips.filter(Boolean)];
     }
 
     /** @inheritDoc */

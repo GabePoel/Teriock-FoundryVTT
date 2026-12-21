@@ -38,7 +38,7 @@ export function localizeChoices(choices, options = {}) {
  * @param {string} [options.noneChoice]
  * @returns {Record<string, T|string|{label: string}>}
  */
-export function choicesWithNone(choices = {}, { noneChoice = "COMMON.None" } = {}) {
+export function choicesWithNone(choices = {}, { noneChoice = "TERIOCK.COMMON.None" } = {}) {
   const sample = Object.values(choices)[0];
   const none = sample && typeof sample === "object" && "label" in sample
     ? { label: _sloc(noneChoice) }

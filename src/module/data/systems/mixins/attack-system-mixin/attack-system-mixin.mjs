@@ -26,7 +26,7 @@ export default function AttackSystemMixin(Base) {
           initial: "-3",
           placeholder: "-3",
         }),
-        hitBonus: new FormulaField({ deterministic: false, placeholder: _loc("COMMON.None") }),
+        hitBonus: new FormulaField({ deterministic: false, placeholder: _loc("TERIOCK.COMMON.None") }),
         piercing: new fields.EmbeddedDataField(PiercingModel),
         warded: new fields.BooleanField({ info: "keyword:warded" }),
       });

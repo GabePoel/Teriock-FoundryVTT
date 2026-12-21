@@ -14,13 +14,13 @@ export default {
     storm: { img: thumbnails.manifest.element.storm, label: "TERIOCK.TERMS.Elements.storm" },
   },
   illusionLevels: {
-    0: { label: "COMMON.None", short: "COMMON.None" },
+    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
     1: { label: "TERIOCK.EFFECTS.IllusionLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
     2: { label: "TERIOCK.EFFECTS.IllusionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.IllusionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
   insanityLevels: {
-    0: { label: "COMMON.None", short: "COMMON.None" },
+    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
     1: { label: "TERIOCK.EFFECTS.InsanityLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
     2: { label: "TERIOCK.EFFECTS.InsanityLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.InsanityLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
@@ -28,13 +28,13 @@ export default {
   levelEffectTypes: ["illusion", "insanity", "transformation", "vision"],
   powerSources: wikiIndexToConfig("source", "TERIOCK.TERMS.PowerSources"),
   transformationLevels: {
-    0: { label: "COMMON.None", short: "COMMON.None" },
+    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
     1: { label: "TERIOCK.EFFECTS.TransformationLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
     2: { label: "TERIOCK.EFFECTS.TransformationLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.TransformationLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
   },
   visionLevels: {
-    0: { label: "COMMON.None", short: "COMMON.None" },
+    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
     1: { label: "TERIOCK.EFFECTS.VisionLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
     2: { label: "TERIOCK.EFFECTS.VisionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
     3: { label: "TERIOCK.EFFECTS.VisionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },

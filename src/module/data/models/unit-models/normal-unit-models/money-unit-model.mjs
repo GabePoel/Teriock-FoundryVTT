@@ -13,7 +13,7 @@ export default class MoneyUnitModel extends BaseUnitModel {
    * @returns {Teriock.Units.UnitEntry[]}
    */
   static get zeroChoiceEntries() {
-    return [{ id: "none", label: "TERIOCK.MODELS.MoneyUnit.UNITS.none.label" }];
+    return [{ id: "none", label: "TERIOCK.COMMON.None" }];
   }
 
   /** @inheritDoc */

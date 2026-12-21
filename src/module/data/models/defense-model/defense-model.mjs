@@ -7,7 +7,7 @@ export default class DefenseModel extends BaseDataModel {
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       bonus: new fields.NumberField({ initial: 0, persisted: false }),
-      raw: new fields.NumberField({ initial: 0, nullable: false, placeholder: _loc("COMMON.None") }),
+      raw: new fields.NumberField({ initial: 0, nullable: false, placeholder: _loc("TERIOCK.COMMON.None") }),
     });
   }
 

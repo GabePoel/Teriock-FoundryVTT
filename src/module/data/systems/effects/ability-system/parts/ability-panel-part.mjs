@@ -30,10 +30,9 @@ export default function AbilityPanelPart(Base) {
           label: _loc("TERIOCK.COMMON.ExecutionTime"),
           wrappers: [time],
         },
-        fieldChip("range", icons.ability.range, [
-          this.isRanged || this.range.unitType !== "zero" ? this.range.tag : "",
-        ]),
-        {
+        (this.isRanged || this.range.unitType !== "zero") && fieldChip("range", icons.ability.range, [this.range.tag]),
+        this.piercing.value
+        && {
           icon: this.piercing.icon,
           label: _loc("TERIOCK.MODELS.Piercing.FIELDS.raw.label"),
           wrappers: [this.piercing.label],

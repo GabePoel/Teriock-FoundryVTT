@@ -1,4 +1,5 @@
 import { UnitField } from "../../../fields/_module.mjs";
+import { levelField } from "../../../fields/tools/builders.mjs";
 import { MoneyUnitModel } from "../../../models/_module.mjs";
 
 /**
@@ -21,21 +22,28 @@ export default function PriceSystemMixin(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         price: new UnitField(MoneyUnitModel, { info: "core:price", secret: true }),
+        rarity: levelField(TERIOCK.CONFIG.rarity.levels, { secret: true }),
       });
     }
 
     /** @inheritDoc */
     get _displayInputs() {
-      return [...super._displayInputs, { fieldset: "value", path: "system.price" }];
+      return [...super._displayInputs, ...["system.price", "system.rarity"].map(path => ({ fieldset: "value", path }))];
     }
 
-    /** @returns {Teriock.Panels.PanelChip} */
-    get _priceChip() {
-      return {
-        icon: TERIOCK.DISPLAY.icons.manifest.stat.gp,
-        label: this.schema.fields.price.label,
-        wrappers: this._priceWrappers,
-      };
+    /**
+     * Price and rarity chips.
+     * @returns {Teriock.Panels.PanelChip[]}
+     */
+    get _priceChips() {
+      if (this.hasSecrets) { return []; }
+      const { price, rarity } = this.schema.fields;
+      const { icon, label } = TERIOCK.CONFIG.rarity.levels[this.rarity];
+      return [
+        this.price.unitType === "finite"
+        && { icon: TERIOCK.DISPLAY.icons.manifest.stat.gp, label: price.label, wrappers: [this.price.tag] },
+        this.rarity && { icon, label: rarity.label, wrappers: [label] },
+      ].filter(Boolean);
     }
 
     /**
