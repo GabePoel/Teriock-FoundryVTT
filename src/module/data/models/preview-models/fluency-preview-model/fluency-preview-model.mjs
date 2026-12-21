@@ -9,8 +9,8 @@ export default class FluencyPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      field: choiceSetField(TERIOCK.CONFIG.tradecraft.fields, { label: "TERIOCK.COMMON.Field" }),
-      tradecraft: tradecraftsField({ label: "TERIOCK.COMMON.Tradecraft" }),
+      field: choiceSetField(TERIOCK.CONFIG.tradecraft.fields, { label: "TERIOCK.TRADECRAFT.Field" }),
+      tradecraft: tradecraftsField({ label: "TERIOCK.TRADECRAFT.Tradecraft" }),
     });
   }
 

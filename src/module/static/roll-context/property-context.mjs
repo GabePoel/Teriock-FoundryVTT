@@ -6,7 +6,7 @@ const propertyContext = {
   ...executableContext,
   "type.property": "TYPES.ActiveEffect.property",
 
-  "dmg.extra": "TERIOCK.ROLL_CONTEXT.Property.extraDamage",
+  "dmg.extra": "TERIOCK.PROPERTY.FIELDS.extraDamage.label",
 };
 
 export default propertyContext;
@@ -14,7 +14,7 @@ export default propertyContext;
 preLocalizeObject("ROLL_CONTEXT.property");
 Hooks.once("teriock.identifiersInit", () => {
   Object.entries(game.teriock.identifiers.getNames("damage", { permission: "LIMITED" })).forEach(([k, name]) => {
-    propertyContext[`dmg.type.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Property.damageType", { name });
+    propertyContext[`dmg.type.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ARMAMENT.damageType", { name });
   });
 });
 

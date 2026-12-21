@@ -48,7 +48,7 @@ export default function MorphSystemMixin(Base) {
    */
   class MorphSystem extends /** @type {InitializedDataModel<T, Teriock.Models.MorphSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SCHEMA.Morph"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MORPH"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { tags: { morph: true } });
@@ -310,7 +310,7 @@ export default function MorphSystemMixin(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.effect.morph, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Species.MENU.setPrimaryMorph"),
+        label: _loc("TERIOCK.SPECIES.SetPrimaryMorph"),
         onClick: this.setPrimaryMorph.bind(this),
         visible: this.isMorph && !this.isPrimaryMorph,
       }];

@@ -158,7 +158,7 @@ export default function WidgetsSheetMixin(Base) {
         ).map(([documentName, collection]) => {
           const name = _loc(`DOCUMENT.${documentName}`);
           return [collection.field.name, {
-            addLabel: _loc("TERIOCK.SHEETS.Common.ACTIONS.addChild", { name }),
+            addLabel: _loc("TERIOCK.SHEETS.AddNamed", { name }),
             baseClass: collection.documentClass,
             collection,
             icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument[documentName.toLowerCase()]

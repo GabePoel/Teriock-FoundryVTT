@@ -13,7 +13,7 @@ export default function RevealableSystemMixin(Base) {
    */
   class RevealableSystem extends /** @type {InitializedDataModel<T, Teriock.Models.RevealableSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Revealable"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.REVEALABLE"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, {
@@ -37,7 +37,7 @@ export default function RevealableSystemMixin(Base) {
     /** @inheritDoc */
     get _nameTags() {
       const tags = super._nameTags;
-      if (!this.revealed) { tags.unshift(_loc("TERIOCK.SYSTEMS.Revealable.NAME.unrevealed")); }
+      if (!this.revealed) { tags.unshift(_loc("TERIOCK.REVEALABLE.Unrevealed")); }
       return tags;
     }
 
@@ -46,13 +46,13 @@ export default function RevealableSystemMixin(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "reveal",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.show, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Revealable.MENU.reveal"),
+        label: _loc("TERIOCK.REVEALABLE.Reveal"),
         visible: !this.revealed && game.user.isGM && doc?.sheet?.isEditable,
         onClick: async () => this.parent.update({ "system.revealed": true }),
       }, {
         group: "reveal",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.hide, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Revealable.MENU.unreveal"),
+        label: _loc("TERIOCK.REVEALABLE.Unreveal"),
         visible: this.revealed && game.user.isGM && doc?.sheet?.isEditable,
         onClick: async () => this.parent.update({ "system.revealed": false }),
       }];

@@ -10,12 +10,12 @@ export default class AbilityDurationUnitModel extends ExecutedDurationUnitModel 
    * @returns {Teriock.Units.UnitEntry[]}
    */
   static get infiniteChoiceEntries() {
-    return [...super.infiniteChoiceEntries, { id: "passive", label: "TERIOCK.MODELS.Duration.UNITS.passive" }];
+    return [...super.infiniteChoiceEntries, { id: "passive", label: "TERIOCK.DURATION.UNITS.passive" }];
   }
 
   /** @inheritDoc */
   get label() {
-    if (this.unit === "passive") { return _loc("TERIOCK.MODELS.Duration.UNITS.alwaysActive"); }
+    if (this.unit === "passive") { return _loc("TERIOCK.DURATION.UNITS.alwaysActive"); }
     return super.label;
   }
 }

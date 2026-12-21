@@ -23,7 +23,7 @@ export function checkExists(existable, message) {
  * @returns {boolean}
  */
 export function checkActors(actors) {
-  return checkExists(actors, "TERIOCK.DIALOGS.Common.ERRORS.noActor");
+  return checkExists(actors, "TERIOCK.WARNING.NoActor");
 }
 
 /**
@@ -33,7 +33,7 @@ export function checkActors(actors) {
  */
 export function checkEditable(appOrDoc) {
   const sheet = appOrDoc instanceof foundry.abstract.Document ? appOrDoc.sheet : appOrDoc;
-  return checkExists(sheet.isEditable, "TERIOCK.DIALOGS.Common.ERRORS.notEditable");
+  return checkExists(sheet.isEditable, "TERIOCK.WARNING.NotEditable");
 }
 
 /**
@@ -41,7 +41,7 @@ export function checkEditable(appOrDoc) {
  * @returns {boolean}
  */
 export function checkScene() {
-  return checkExists(canvas?.scene, "TERIOCK.DIALOGS.Common.ERRORS.noScene");
+  return checkExists(canvas?.scene, "TERIOCK.WARNING.NoScene");
 }
 
 /**
@@ -50,5 +50,5 @@ export function checkScene() {
  * @returns {boolean}
  */
 export function checkTokens(tokens) {
-  return checkExists(tokens, "TERIOCK.DIALOGS.Common.ERRORS.noToken");
+  return checkExists(tokens, "TERIOCK.WARNING.NoToken");
 }

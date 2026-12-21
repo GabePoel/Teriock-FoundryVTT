@@ -5,7 +5,7 @@ const { fields } = foundry.data;
 
 export default class DocumentExecution extends BaseExecution {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Document"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.document"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -18,7 +18,7 @@ export default class DocumentExecution extends BaseExecution {
       action: "confirm",
       default: true,
       icon: TERIOCK.DISPLAY.icons.manifest.ui.enable,
-      label: "TERIOCK.DIALOGS.ThresholdExecutionOptions.use",
+      label: "TERIOCK.COMMON.Use",
       name: "ok",
     }];
   }

@@ -380,7 +380,7 @@ export default class IdentifiersRegistry {
   async trackCompendiums() {
     await teriock.utils.progressBar(
       game.packs.contents,
-      _loc("TERIOCK.OPERATIONS.loadingIdentifiers"),
+      _loc("TERIOCK.IDENTIFIER.LoadingRegistry"),
       p => this.trackCompendium(p).catch(err => console.error(`Failed to track identifiers in ${p.collection}.`, err)),
       { batch: game.packs.size },
     );

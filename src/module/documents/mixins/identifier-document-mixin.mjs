@@ -105,10 +105,7 @@ function addIdentifierClipboardListener(application, _element, _context, options
       e.stopImmediatePropagation();
       const id = application.document?.identifier;
       if (!id || application.document?.isSecret) {
-        ui.notifications.warn("TERIOCK.SHEETS.Common.NOTIFICATIONS.noIdentifier", {
-          format: { label },
-          localize: true,
-        });
+        ui.notifications.warn("TERIOCK.IDENTIFIER.None", { format: { label }, localize: true });
         return;
       }
       await game.clipboard.copyPlainText(id);

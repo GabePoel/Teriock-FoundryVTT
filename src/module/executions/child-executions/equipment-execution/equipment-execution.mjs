@@ -11,7 +11,7 @@ const { fields } = foundry.data;
  */
 export default class EquipmentExecution extends mixClasses(ArmamentExecution, AmmunitionExecutionMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Equipment"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.equipment"];
 
   /** @inheritDoc */
   static defineSchema() {

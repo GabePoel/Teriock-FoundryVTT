@@ -14,7 +14,7 @@ const { fields } = foundry.data;
  */
 export default class FallExecution extends BaseExecution {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Fall"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.fall"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -31,7 +31,7 @@ export default class FallExecution extends BaseExecution {
       action: "confirm",
       default: true,
       icon: TERIOCK.DISPLAY.icons.manifest.ui.dice,
-      label: "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.rollDamage",
+      label: "TERIOCK.ACTOR.SIDEBAR.RollDamage",
       name: "rollDamage",
     }];
   }
@@ -67,7 +67,7 @@ export default class FallExecution extends BaseExecution {
 
   /** @inheritDoc */
   get name() {
-    return _loc("TERIOCK.DIALOGS.Fall.title");
+    return _loc("TERIOCK.FALL.Fall");
   }
 
   /** @inheritDoc */
@@ -110,8 +110,8 @@ export default class FallExecution extends BaseExecution {
   /** @inheritDoc */
   async _buildTags() {
     await super._buildTags();
-    this.tags.push(_loc("TERIOCK.DIALOGS.Fall.TAGS.distance", { distance: this.distance ?? 0 }));
-    if (this.water) { this.tags.push(_loc("TERIOCK.EXECUTIONS.Fall.FIELDS.water.label")); }
+    this.tags.push(_loc("TERIOCK.FALL.Distance", { distance: this.distance ?? 0 }));
+    if (this.water) { this.tags.push(_loc("TERIOCK.EXECUTION.TYPES.fall.FIELDS.water.label")); }
   }
 
   /** @inheritDoc */

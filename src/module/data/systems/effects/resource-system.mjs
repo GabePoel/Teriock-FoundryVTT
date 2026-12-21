@@ -18,6 +18,7 @@ export default class ResourceSystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.resource,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.resource,
     initialConsumable: true,
+    labelPlural: "TYPES.ActiveEffect.resources",
     tags: { executable: true },
     type: "resource",
   });

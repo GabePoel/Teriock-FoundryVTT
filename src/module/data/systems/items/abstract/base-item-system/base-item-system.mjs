@@ -23,7 +23,7 @@ export default class BaseItemSystem
   extends mixClasses(TypeDataModel, BaseSystemMixin, ChildSystemMixin, GmNotesSystemMixin, ReferenceSystemMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BaseItem"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ITEM"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {

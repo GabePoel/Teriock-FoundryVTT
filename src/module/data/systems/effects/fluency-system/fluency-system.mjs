@@ -20,7 +20,7 @@ export default class FluencySystem
   extends mixClasses(CleanedEffectSystem, RevealableSystemMixin, CompetenceDisplaySystemMixin, ThresholdDataMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Fluency"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.FLUENCY"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -28,6 +28,7 @@ export default class FluencySystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.fluency,
     importable: true,
     initialCompetence: 2,
+    labelPlural: "TYPES.ActiveEffect.fluencies",
     tags: { executable: true },
     type: "fluency",
   });
@@ -43,7 +44,7 @@ export default class FluencySystem
    * @returns {string|null}
    */
   static defaultName({ tradecraft }) {
-    return tradecraft ? _loc("TERIOCK.SYSTEMS.Fluency.name", { tradecraft }) : null;
+    return tradecraft ? _loc("TERIOCK.FLUENCY.Named", { tradecraft }) : null;
   }
 
   /** @inheritDoc */
@@ -61,7 +62,7 @@ export default class FluencySystem
     }, {
       openable: true,
       resolve: true,
-      title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: _loc("TERIOCK.COMMON.Tradecraft") }),
+      title: _loc("TERIOCK.SELECT.Named", { name: _loc("TERIOCK.TRADECRAFT.Tradecraft") }),
     });
     const tc = selected?.[0];
     if (!tc) { return null; }
@@ -159,11 +160,11 @@ export default class FluencySystem
       ...(await super.getPanelParts()),
       chips: this._withKindChip([{
         icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
-        label: _loc("TERIOCK.SYSTEMS.Fluency.FIELDS.field.label"),
+        label: _loc("TERIOCK.FLUENCY.FIELDS.field.label"),
         wrappers: [TERIOCK.CONFIG.tradecraft.fields[this.field].label],
       }, {
         icon: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].icon,
-        label: _loc("TERIOCK.COMMON.Tradecraft"),
+        label: _loc("TERIOCK.TRADECRAFT.Tradecraft"),
         wrappers: [getName(`tradecraft:${this.tradecraft}`)],
       }]),
     };

@@ -16,16 +16,19 @@ export function speciesMorphFields() {
   return {
     img: new fields.FilePathField({
       categories: ["IMAGE", "VIDEO"],
-      hint: "TERIOCK.SCHEMA.Morph.img.hint",
-      label: "TERIOCK.SCHEMA.Morph.img.label",
-      placeholder: _loc("TERIOCK.COMMON.None"),
+      hint: "TERIOCK.MORPH.FIELDS.morph.img.hint",
+      label: "TERIOCK.MORPH.FIELDS.morph.img.label",
+      placeholder: _loc("COMMON.None"),
     }),
-    ring: new TernaryField({ hint: "TERIOCK.SCHEMA.Morph.ring.hint", label: "TERIOCK.SCHEMA.Morph.ring.label" }),
+    ring: new TernaryField({
+      hint: "TERIOCK.MORPH.FIELDS.morph.ring.hint",
+      label: "TERIOCK.MORPH.FIELDS.morph.ring.label",
+    }),
     ringImg: new fields.FilePathField({
       categories: ["IMAGE"],
-      hint: "TERIOCK.SCHEMA.Morph.ringImg.hint",
-      label: "TERIOCK.SCHEMA.Morph.ringImg.label",
-      placeholder: _loc("TERIOCK.COMMON.None"),
+      hint: "TERIOCK.MORPH.FIELDS.morph.ringImg.hint",
+      label: "TERIOCK.MORPH.FIELDS.morph.ringImg.label",
+      placeholder: _loc("COMMON.None"),
     }),
   };
 }
@@ -52,27 +55,27 @@ export function automationMorphFields() {
   return Object.assign(speciesMorphFields(), {
     attributes: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.attribute }), {
       columns: 3,
-      hint: "TERIOCK.SCHEMA.Morph.attributes.hint",
+      hint: "TERIOCK.MORPH.FIELDS.morph.attributes.hint",
       inputType: "checkboxes",
-      label: "TERIOCK.SCHEMA.Morph.attributes.label",
+      label: "TERIOCK.MORPH.FIELDS.morph.attributes.label",
     }),
     override: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.override }), {
       columns: 2,
-      hint: "TERIOCK.SCHEMA.Morph.override.hint",
+      hint: "TERIOCK.MORPH.FIELDS.morph.override.hint",
       inputType: "checkboxes",
-      label: "TERIOCK.SCHEMA.Morph.override.label",
+      label: "TERIOCK.MORPH.FIELDS.morph.override.label",
     }),
     resets: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.stat }), {
       columns: 4,
-      hint: "TERIOCK.SCHEMA.Morph.resets.hint",
+      hint: "TERIOCK.MORPH.FIELDS.morph.resets.hint",
       inputType: "checkboxes",
-      label: "TERIOCK.SCHEMA.Morph.resets.label",
+      label: "TERIOCK.MORPH.FIELDS.morph.resets.label",
     }),
     suppress: new ExtendedSetField(new fields.StringField({ choices: TERIOCK.CONFIG.morph.suppress }), {
       columns: 3,
-      hint: "TERIOCK.SCHEMA.Morph.suppress.hint",
+      hint: "TERIOCK.MORPH.FIELDS.morph.suppress.hint",
       inputType: "checkboxes",
-      label: "TERIOCK.SCHEMA.Morph.suppress.label",
+      label: "TERIOCK.MORPH.FIELDS.morph.suppress.label",
     }),
   });
 }
@@ -86,15 +89,15 @@ export function effectMorphFields() {
   return Object.assign(automationMorphFields(), {
     competence: new fields.EmbeddedDataField(CompetenceModel),
     enabled: new fields.BooleanField({
-      hint: "TERIOCK.SCHEMA.Morph.enabled.hint",
+      hint: "TERIOCK.MORPH.FIELDS.morph.enabled.hint",
       initial: false,
-      label: "TERIOCK.SCHEMA.Morph.enabled.label",
+      label: "TERIOCK.MORPH.FIELDS.morph.enabled.label",
       nullable: false,
       required: false,
     }),
     primary: new LocalDocumentField(foundry.documents.BaseItem, {
-      hint: "TERIOCK.SCHEMA.Morph.primary.hint",
-      label: "TERIOCK.SCHEMA.Morph.primary.label",
+      hint: "TERIOCK.MORPH.FIELDS.morph.primary.hint",
+      label: "TERIOCK.MORPH.FIELDS.morph.primary.label",
       filter: (d, m) => d.type === "species" && d.dependee === m.getNearestDocument(),
     }),
   });

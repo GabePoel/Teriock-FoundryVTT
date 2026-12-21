@@ -17,7 +17,7 @@ const { fields } = foundry.data;
  */
 export default class BasePseudoDocument extends mixClasses(BaseDataModel, PseudoControllerDataMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.PSEUDOS.Base"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.PSEUDO_DOCUMENT"];
 
   /**
    * @inheritDoc
@@ -220,7 +220,7 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
     const config = TERIOCK.CONFIG[documentName];
     if (config && type) {
       config.dataModels[type] = this;
-      config.typeHints[type] = `TERIOCK.DOCUMENTS.${documentName}.${type}.hint`;
+      config.typeHints[type] = `TYPES.HINTS.${documentName}.${type}`;
       config.typeIcons[type] = makeIconClass(this.metadata.icon);
       config.typeLabels[type] = this.typeLabel;
     }

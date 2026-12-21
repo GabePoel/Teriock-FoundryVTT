@@ -20,7 +20,7 @@ export default function invisibleEtherealVisionMode() {
       uniforms: { brightness: -2, contrast: 1, saturation: -1.0, tint: [0, 0, 0] },
     },
     id: "invisibleEthereal",
-    label: "TERIOCK.PERCEPTION.VisionModes.invisibleEthereal",
+    label: "TERIOCK.VISION.InvisibleEthereal",
     lighting: {
       background: { visibility: VisionMode.LIGHTING_VISIBILITY.DISABLED },
       coloration: { visibility: VisionMode.LIGHTING_VISIBILITY.DISABLED },

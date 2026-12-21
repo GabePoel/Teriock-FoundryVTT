@@ -87,23 +87,17 @@ export default function AbilityUpgradesPart(Base) {
         const attribute = attributeLink(score.attribute);
         this.appendToDescription(
           "scoreUpgrade",
-          `<p>${
-            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.description", { attribute, value: score.value })
-          }</p>`,
+          `<p>${_loc("TERIOCK.ABILITY.FIELDS.upgrades.score.description", { attribute, value: score.value })}</p>`,
         );
       }
       if (competence.attribute && competence.value) {
         const attribute = attributeLink(competence.attribute);
         const { identifier, label } = TERIOCK.CONFIG.competence.levels[competence.value];
         const upgrade = `@Identifier[${identifier}]{${label.toLocaleLowerCase(game.i18n.lang)}}`;
-        const saves = `@Identifier[interaction:feat]{${
-          _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.saves")
-        }}`;
+        const saves = `@Identifier[interaction:feat]{${_loc("TERIOCK.ABILITY.FIELDS.upgrades.competence.saves")}}`;
         this.appendToDescription(
           "competenceUpgrade",
-          `<p>${
-            _loc("TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })
-          }</p>`,
+          `<p>${_loc("TERIOCK.ABILITY.FIELDS.upgrades.competence.description", { attribute, saves, upgrade })}</p>`,
         );
       }
     }

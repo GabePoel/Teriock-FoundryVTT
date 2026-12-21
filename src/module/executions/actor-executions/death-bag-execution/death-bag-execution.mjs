@@ -37,7 +37,7 @@ export default class DeathBagExecution extends DocumentExecution {
       action: "confirm",
       default: true,
       icon: TERIOCK.DISPLAY.icons.manifest.execution.deathBag,
-      label: "TERIOCK.DIALOGS.DeathBag.BUTTONS.makePull",
+      label: "TERIOCK.DEATH_BAG.MakePull",
       name: "makePull",
     }];
   }
@@ -78,7 +78,7 @@ export default class DeathBagExecution extends DocumentExecution {
    * @returns {string}
    */
   get name() {
-    return _loc("TERIOCK.DIALOGS.DeathBag.title");
+    return _loc("TERIOCK.DEATH_BAG.DeathBag");
   }
 
   /** @inheritDoc */
@@ -87,13 +87,13 @@ export default class DeathBagExecution extends DocumentExecution {
     let outcome = "";
     switch (this.pulledStones.black ?? 0) {
       case 1:
-        outcome = _loc("TERIOCK.DIALOGS.DeathBag.PANEL.outcome1");
+        outcome = _loc("TERIOCK.DEATH_BAG.OUTCOMES.1");
         break;
       case 2:
-        outcome = _loc("TERIOCK.DIALOGS.DeathBag.PANEL.outcome2");
+        outcome = _loc("TERIOCK.DEATH_BAG.OUTCOMES.2");
         break;
       case 3:
-        outcome = _loc("TERIOCK.DIALOGS.DeathBag.PANEL.outcome3");
+        outcome = _loc("TERIOCK.DEATH_BAG.OUTCOMES.3");
         break;
       default:
         break;
@@ -102,17 +102,17 @@ export default class DeathBagExecution extends DocumentExecution {
     const resultPanel = {
       blocks: [{
         italic: true,
-        text: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.descriptionText"),
-        title: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.description"),
-      }, { text: outcome, title: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.outcome") }],
+        text: _loc("TERIOCK.DEATH_BAG.DescriptionText"),
+        title: _loc("TERIOCK.COMMON.Description"),
+      }, { text: outcome, title: _loc("TERIOCK.DEATH_BAG.Outcome") }],
       chips: Panel.toChips(
         teriock.data.systems.cards.StoneSystem.metadata.icon,
-        "TERIOCK.DIALOGS.DeathBag.PANEL.initialStonesInBag",
+        "TERIOCK.DEATH_BAG.InitialStones",
         this.wrappers,
       ),
       icon: TERIOCK.DISPLAY.icons.manifest.execution.deathBag,
       img: TERIOCK.DISPLAY.thumbnails.manifest.misc.deathBag,
-      name: _loc("TERIOCK.DIALOGS.DeathBag.PANEL.name"),
+      name: _loc("TERIOCK.DEATH_BAG.DeathBag"),
     };
     this.panels.push(resultPanel);
   }
@@ -136,18 +136,15 @@ export default class DeathBagExecution extends DocumentExecution {
       this.wrappers.push(`${startingStones[color]} ${TERIOCK.CONFIG.deathBag.stones[color]?.label}`);
     }
     if (totalStonesCount > 99) {
-      ui.notifications.error("TERIOCK.DIALOGS.DeathBag.ERRORS.maxStones", {
-        format: { count: totalStonesCount },
-        localize: true,
-      });
+      ui.notifications.error("TERIOCK.DEATH_BAG.MaxStones", { format: { count: totalStonesCount }, localize: true });
       return false;
     }
     for (const color of Object.keys(startingStones)) {
       for (let i = 0; i < startingStones[color]; i++) { bag.push(color); }
     }
-    this.wrappers.push(_loc("TERIOCK.DIALOGS.DeathBag.PANEL.total", { count: bag.length }));
+    this.wrappers.push(_loc("TERIOCK.DEATH_BAG.Total", { count: bag.length }));
     if (bag.length < this.toPullCount) {
-      ui.notifications.error("TERIOCK.DIALOGS.DeathBag.ERRORS.cannotPull", {
+      ui.notifications.error("TERIOCK.DEATH_BAG.CannotPull", {
         format: { bagCount: bag.length, toPullCount: this.toPullCount },
         localize: true,
       });
@@ -170,7 +167,7 @@ export default class DeathBagExecution extends DocumentExecution {
 
   /** @inheritDoc */
   async _buildTags() {
-    this.tags.push(_loc("TERIOCK.DIALOGS.DeathBag.PANEL.pulledStonesTag", { count: this.toPullCount }));
+    this.tags.push(_loc("TERIOCK.DEATH_BAG.PulledStones", { count: this.toPullCount }));
   }
 
   /**

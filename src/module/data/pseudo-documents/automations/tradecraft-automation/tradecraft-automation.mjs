@@ -18,7 +18,7 @@ export default class TradecraftAutomation
   extends mixClasses(ThresholdAutomation, TriggerAutomationMixin, OverrideCompetencePseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Tradecraft"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.tradecraft"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { interactInExecution: true }, type: "tradecraft" });
@@ -82,10 +82,7 @@ export default class TradecraftAutomation
       auto: this.automatic,
       globalIdentifiers: choices.map(c => `tradecraft:${c}`),
       multi: this.multi,
-    }, {
-      nullable: !this.multi,
-      title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: _loc("TERIOCK.COMMON.Tradecraft") }),
-    });
+    }, { nullable: !this.multi, title: _loc("TERIOCK.SELECT.Named", { name: _loc("TERIOCK.TRADECRAFT.Tradecraft") }) });
     if (documents === false) { return false; }
     return (documents ?? []).map(d => d.system.slug);
   }

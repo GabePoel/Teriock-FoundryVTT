@@ -31,7 +31,7 @@ export default class TeriockChatPopout extends mixClasses(ChatPopout, ChatMessag
 
   /** @inheritDoc */
   get title() {
-    return _loc("TYPES.ChatMessage.message");
+    return _loc("DOCUMENT.ChatMessage");
   }
 
   /** @inheritDoc */

@@ -13,6 +13,7 @@ export default class PactSystem extends mixClasses(ContractItemSystem, Affiliati
     icon: TERIOCK.DISPLAY.icons.manifest.document.pact,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.pact,
     initialKind: "wondrous",
+    labelPlural: "TYPES.Item.pacts",
     type: "pact",
   });
 

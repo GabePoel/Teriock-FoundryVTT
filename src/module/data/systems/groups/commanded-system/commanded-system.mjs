@@ -20,7 +20,7 @@ export default class CommandedSystem extends BaseGroupSystem {
 
   /** @inheritDoc */
   static defaultName({ commander }) {
-    return commander ? _loc("TERIOCK.COMBAT.Group.commanded", { name: commander?.name }) : null;
+    return commander ? _loc("TERIOCK.COMBATANT_GROUP.Commanded", { name: commander?.name }) : null;
   }
 
   /** @inheritDoc */
@@ -60,11 +60,11 @@ export default class CommandedSystem extends BaseGroupSystem {
     parts.associations = [{
       cards: commanders,
       icon: TERIOCK.DISPLAY.icons.manifest.combat.commander,
-      title: _loc("TERIOCK.SYSTEMS.CombatantGroup.FIELDS.commanderId.label"),
+      title: _loc("TERIOCK.COMBATANT_GROUP.FIELDS.commanderId.label"),
     }, {
       cards: minions,
       icon: TERIOCK.DISPLAY.icons.manifest.combat.minion,
-      title: _loc("TERIOCK.COMBAT.Group.minions"),
+      title: _loc("TERIOCK.COMBATANT_GROUP.Minions"),
     }].filter(a => a.cards.length);
     return parts;
   }

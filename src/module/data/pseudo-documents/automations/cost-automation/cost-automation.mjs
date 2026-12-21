@@ -7,7 +7,7 @@ const { fields } = foundry.data;
 
 export default class CostAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Cost"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.cost"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { ability: true }, type: "cost" });
@@ -17,13 +17,13 @@ export default class CostAutomation extends BaseAutomation {
     return Object.assign(super.defineSchema(), {
       costs: new fields.SchemaField(objectMap(TERIOCK.CONFIG.stat, v =>
         new FormulaField({
-          hint: _loc("TERIOCK.AUTOMATIONS.Cost.FIELDS.costs.hint"),
+          hint: _loc("TERIOCK.AUTOMATION.TYPES.cost.FIELDS.costs.hint"),
           label: _loc(v.label),
           placeholder: "@base",
         }))),
       tweaks: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.tweaks, v =>
         new FormulaField({
-          hint: _loc("TERIOCK.AUTOMATIONS.Cost.FIELDS.tweaks.hint"),
+          hint: _loc("TERIOCK.AUTOMATION.TYPES.cost.FIELDS.tweaks.hint"),
           label: _loc(v.label),
           placeholder: "@base",
         }))),

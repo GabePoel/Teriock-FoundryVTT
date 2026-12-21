@@ -31,6 +31,7 @@ export default class ConsequenceSystem extends mixClasses(ExecutedEffectSystem, 
     icon: TERIOCK.DISPLAY.icons.manifest.document.consequence,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.consequence,
     initialKind: "neutral",
+    labelPlural: "TYPES.ActiveEffect.consequences",
     type: "consequence",
   });
 

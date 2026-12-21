@@ -2,7 +2,7 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 import affiliationContext from "./affiliation-context.mjs";
 import simpleContext from "./simple-context.mjs";
 
-const powerContext = { "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label", "type.power": "TYPES.Item.power" };
+const powerContext = { "av.max": "TERIOCK.ITEM.FIELDS.maxAv.label", "type.power": "TYPES.Item.power" };
 
 export default powerContext;
 

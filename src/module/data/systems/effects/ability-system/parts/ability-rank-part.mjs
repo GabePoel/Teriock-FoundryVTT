@@ -18,13 +18,13 @@ export default function AbilityRankPart(Base) {
           return {
             cssClass: "ability-category-tag-icon",
             icon: TERIOCK.DISPLAY.icons.manifest.rank.combatAbility,
-            tooltip: _loc("TERIOCK.SYSTEMS.Ability.EMBED.combat"),
+            tooltip: _loc("TERIOCK.ABILITY.Combat"),
           };
         } else if (this.parent.getFlag("teriock", "category") === "support") {
           return {
             cssClass: "ability-category-tag-icon",
             icon: TERIOCK.DISPLAY.icons.manifest.rank.supportAbility,
-            tooltip: _loc("TERIOCK.SYSTEMS.Ability.EMBED.support"),
+            tooltip: _loc("TERIOCK.ABILITY.Support"),
           };
         }
       }
@@ -38,21 +38,21 @@ export default function AbilityRankPart(Base) {
         entries.push({
           group: "edit",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.rank.combatAbility, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Ability.EMBED.setCombatCategory"),
+          label: _loc("TERIOCK.ABILITY.SetCombatCategory"),
           visible: this.parent.getFlag("teriock", "category") !== "combat",
           onClick: async () => await this.parent.setFlag("teriock", "category", "combat"),
         });
         entries.push({
           group: "edit",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.rank.supportAbility, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Ability.EMBED.setSupportCategory"),
+          label: _loc("TERIOCK.ABILITY.SetSupportCategory"),
           visible: this.parent.getFlag("teriock", "category") !== "support",
           onClick: async () => await this.parent.setFlag("teriock", "category", "support"),
         });
         entries.push({
           group: "edit",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.unset, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Ability.EMBED.unsetCategory"),
+          label: _loc("TERIOCK.ABILITY.UnsetCategory"),
           visible: Boolean(this.parent.getFlag("teriock", "category")),
           onClick: async () => await this.parent.unsetFlag("teriock", "category"),
         });

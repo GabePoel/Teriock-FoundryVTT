@@ -72,9 +72,7 @@ export default function EquipmentWieldingPart(Base) {
           icon: this.glued
             ? TERIOCK.DISPLAY.icons.manifest.equipment.glue
             : TERIOCK.DISPLAY.icons.manifest.equipment.unglue,
-          tooltip: this.glued
-            ? _loc("TERIOCK.SYSTEMS.Equipment.EMBED.glued")
-            : _loc("TERIOCK.SYSTEMS.Equipment.EMBED.unglued"),
+          tooltip: this.glued ? _loc("TERIOCK.EQUIPMENT.FIELDS.glued.label") : _loc("TERIOCK.EQUIPMENT.Unglued"),
           visible: this.parent.isEditable && this.actor && this.actor.type !== "inventory",
           onClick: async () => {
             if (this.glued) {await this.unglue();}
@@ -86,8 +84,8 @@ export default function EquipmentWieldingPart(Base) {
           action: "toggleEquippedDoc",
           icon: this.equipped ? TERIOCK.DISPLAY.icons.manifest.ui.enabled : TERIOCK.DISPLAY.icons.manifest.ui.disabled,
           tooltip: this.equipped
-            ? _loc("TERIOCK.SYSTEMS.Equipment.EMBED.equipped")
-            : _loc("TERIOCK.SYSTEMS.Equipment.EMBED.unequipped"),
+            ? _loc("TERIOCK.EQUIPMENT.FIELDS.equipped.label")
+            : _loc("TERIOCK.EQUIPMENT.Unequipped"),
           visible: this.parent.isEditable,
           onClick: async () => {
             if (this.equipped) { await this.unequip(); }
@@ -144,25 +142,25 @@ export default function EquipmentWieldingPart(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.equip"),
+        label: _loc("TERIOCK.EQUIPMENT.Equip"),
         onClick: this.equip.bind(this),
         visible: this.canEquip && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.unequip"),
+        label: _loc("TERIOCK.EQUIPMENT.Unequip"),
         onClick: this.unequip.bind(this),
         visible: this.canUnequip && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.glue, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.glue"),
+        label: _loc("TERIOCK.EQUIPMENT.Glue"),
         onClick: this.glue.bind(this),
         visible: !this.glued && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unglue, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.unglue"),
+        label: _loc("TERIOCK.EQUIPMENT.Unglue"),
         onClick: this.unglue.bind(this),
         visible: this.glued && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
       }];

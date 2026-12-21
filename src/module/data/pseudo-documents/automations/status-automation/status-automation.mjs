@@ -8,10 +8,10 @@ const { fields } = foundry.data;
 
 /** Every relationship a condition can have. */
 const RELATION_CHOICES = {
-  apply: "TERIOCK.AUTOMATIONS.Status.FIELDS.relation.choices.apply",
-  include: "TERIOCK.AUTOMATIONS.Status.FIELDS.relation.choices.include",
-  remove: "TERIOCK.AUTOMATIONS.Status.FIELDS.relation.choices.remove",
-  toggle: "TERIOCK.AUTOMATIONS.Status.FIELDS.relation.choices.toggle",
+  apply: "TERIOCK.AUTOMATION.TYPES.status.FIELDS.relation.choices.apply",
+  include: "TERIOCK.AUTOMATION.TYPES.status.FIELDS.relation.choices.include",
+  remove: "TERIOCK.AUTOMATION.TYPES.status.FIELDS.relation.choices.remove",
+  toggle: "TERIOCK.AUTOMATION.TYPES.status.FIELDS.relation.choices.toggle",
 };
 
 /**
@@ -20,7 +20,7 @@ const RELATION_CHOICES = {
  */
 export default class StatusAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Status"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.status"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "status" });
@@ -33,13 +33,13 @@ export default class StatusAutomation extends mixClasses(BaseAutomation, Trigger
       relation: new fields.StringField({
         choices: localizeChoices(RELATION_CHOICES),
         initial: "include",
-        label: "TERIOCK.AUTOMATIONS.Base.FIELDS.relation.label",
+        label: "TERIOCK.AUTOMATION.FIELDS.relation.label",
         nullable: false,
         required: true,
       }),
       status: new fields.StringField({
         initial: Object.keys(TERIOCK.STATUSES.conditions)[0],
-        label: "TERIOCK.COMMON.Condition",
+        label: "TYPES.ActiveEffect.condition",
         required: true,
         choices: () => objectMap(TERIOCK.STATUSES.conditions, c => c.name, { localize: true }),
       }),
@@ -97,9 +97,7 @@ export default class StatusAutomation extends mixClasses(BaseAutomation, Trigger
         return { documentUuid: uuid, img: doc?.img, name: doc?.name };
       })),
       icon: teriock.data.systems.actors.CreatureSystem.metadata.icon,
-      title: _loc("TERIOCK.SYSTEMS.Ability.PANELS.statusWithRespectTo", {
-        status: CONFIG.statusEffects[this.status]?.name,
-      }),
+      title: _loc("TERIOCK.ABILITY.StatusWithRespectTo", { status: CONFIG.statusEffects[this.status]?.name }),
     };
   }
 
@@ -185,9 +183,8 @@ export default class StatusAutomation extends mixClasses(BaseAutomation, Trigger
    */
   async selectVisibleTokens(options = {}) {
     return game.canvas.tokens.selectVisible({
-      hint: _loc("TERIOCK.AUTOMATIONS.Status.DIALOGS.SelectVisibleTokens.hint", {
-        effect: this.getNearestDocument()?.name
-          || _loc("TERIOCK.AUTOMATIONS.Status.DIALOGS.SelectVisibleTokens.effect"),
+      hint: _loc("TERIOCK.AUTOMATION.TYPES.status.SelectTokensHint", {
+        effect: this.getNearestDocument()?.name || _loc("TERIOCK.AUTOMATION.TYPES.status.ThisEffect"),
         status: CONFIG.statusEffects[this.status]?.name,
       }),
       multi: this.multi,

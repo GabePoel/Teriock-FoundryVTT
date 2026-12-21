@@ -13,7 +13,7 @@
             noTable=true
           }}
           <div class="actor-stat">
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.movementSpeed.label"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.movementSpeed.label"}}</div>
             {{formHover
               document
               cssClass="actor-stat-value updatable"
@@ -79,7 +79,7 @@
             <div class="teriock-block-display-divider"></div>
             <div class="details-terrains">
               {{#each terrains as |terrain|}}
-                <span class="details-terrain" data-tooltip="TERIOCK.SHEETS.Actor.Details.terrains.label">
+                <span class="details-terrain" data-tooltip="TERIOCK.TERRAIN.FIELDS.terrains.label">
                   {{ terrain }}
                 </span>
               {{/each}}
@@ -89,8 +89,8 @@
         <div class="details-right-column">
           <div class="teriock-block-display details-senses">
             <div class="details-list">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.sense.label"}}</div>
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.sense.range"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.Sense"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.SenseRange"}}</div>
               {{#each TERIOCK.CONFIG.actor.senses as |config key|}}
                 {{#unless config.hidden}}
                   <div class="details-label">
@@ -133,7 +133,7 @@
               noTable=true
             }}
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.curses.label"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.curses.label"}}</div>
               <div class="actor-stat-value details-fraction">
                 {{formHover
                   document
@@ -161,7 +161,7 @@
           {{infoIcon "condition:hidden"}}
           <div class="actor-stats">
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.hiding.label"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.detection.hiding.label"}}</div>
               {{formHover
                 document
                 cssClass="actor-stat-value updatable"
@@ -173,7 +173,7 @@
               }}
             </div>
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.perceiving.label"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.detection.perceiving.label"}}</div>
               {{formHover
                 document
                 cssClass="actor-stat-value updatable"
@@ -185,7 +185,7 @@
               }}
             </div>
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.illusionLevel.label"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.Illusions"}}</div>
               {{formHover
                 document
                 cssClass="actor-stat-value updatable"
@@ -199,7 +199,7 @@
               }}
             </div>
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.transformationLevel.label"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.Transformations"}}</div>
               {{formHover
                 document
                 cssClass="actor-stat-value updatable"
@@ -222,7 +222,7 @@
             noTable=true
           }}
           <div class="actor-stat">
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.size.label"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.size.value.label"}}</div>
             {{formHover
               document
               cssClass="actor-stat-value updatable"
@@ -234,15 +234,15 @@
             }}
           </div>
           <div class="actor-stat">
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.size.category"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.SizeCategory"}}</div>
             <div class="actor-stat-value">{{localize system.size.label}}</div>
           </div>
           <div class="actor-stat">
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.size.space"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.Space"}}</div>
             <div class="actor-stat-value">{{ sizeDetails.space }}</div>
           </div>
           <div class="actor-stat">
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.size.reach"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.Reach"}}</div>
             <div class="actor-stat-value">{{{ sizeDetails.reach }}}</div>
           </div>
         </div>
@@ -254,7 +254,7 @@
               noTable=true
             }}
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.weight.label"}}</div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.weight.label"}}</div>
               {{formHover
                 document
                 cssClass="actor-stat-value updatable"
@@ -266,11 +266,8 @@
               }}
             </div>
             <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Details.weight.total"}}</div>
-              <div class="actor-stat-value">
-                {{{ system.weight.value }}}
-                {{localize "TERIOCK.SHEETS.Actor.Details.weight.unit"}}
-              </div>
+              <div class="tsubtle">{{localize "TERIOCK.ACTOR.TotalWeight"}}</div>
+              <div class="actor-stat-value">{{{ system.weight.value }}} {{localize "TERIOCK.WEIGHT.lb.abbr"}}</div>
             </div>
           </div>
           <div class="teriock-block-display-divider"></div>
@@ -281,7 +278,7 @@
               </span>
             {{else}}
               <span class="tsubtle">
-                {{localize "TERIOCK.SHEETS.Actor.Details.taxonomy.empty"}}
+                {{localize "TERIOCK.TAXONOMY.Empty"}}
               </span>
             {{/each}}
             {{!-- prettier-ignore --}}
@@ -292,7 +289,7 @@
               data-action="updatePaths"
               data-icon="{{ TERIOCK.DISPLAY.icons.manifest.species.traits }}"
               data-paths="system.traits system.families system.undeadLevel"
-              data-tooltip="TERIOCK.SHEETS.Actor.Details.taxonomy.edit"
+              data-tooltip="TERIOCK.TAXONOMY.Edit"
               {{disabled (not editable)}}
             >
               {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.edit "button"}}
@@ -306,7 +303,7 @@
               </span>
             {{else}}
               <span class="tsubtle">
-                {{localize "TERIOCK.SHEETS.Actor.Details.factions.empty"}}
+                {{localize "TERIOCK.ACTOR.NoFactions"}}
               </span>
             {{/each}}
             {{!-- prettier-ignore --}}
@@ -317,7 +314,7 @@
               data-action="updatePaths"
               data-icon="{{ TERIOCK.DISPLAY.icons.manifest.document.faction }}"
               data-paths="system.factions"
-              data-tooltip="TERIOCK.SHEETS.Actor.Details.factions.edit"
+              data-tooltip="TERIOCK.ACTOR.EditFactions"
               {{disabled (not editable)}}
             >
               {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.edit "button"}}

@@ -116,7 +116,7 @@ export function formatDynamicSelectOptions(choices = {}, options = {}) {
 export function formatGp(amount) {
   const value = String(amount);
   const sign = value.startsWith("-") ? "-" : "";
-  return sign + _loc("TERIOCK.SYSTEMS.Equipment.PANELS.price", { value: value.slice(sign.length) });
+  return sign + _loc("TERIOCK.EQUIPMENT.Price", { value: value.slice(sign.length) });
 }
 
 /**
@@ -126,7 +126,7 @@ export function formatGp(amount) {
  * @returns {string}
  */
 export function formatDate(calendar, components) {
-  return _loc("TERIOCK.FORMAT.date", {
+  return _loc("TERIOCK.FORMAT.Date", {
     day: (components.dayOfMonth + 1).ordinalString(),
     hour: components.hour.paddedString(2),
     minute: components.minute.paddedString(2),

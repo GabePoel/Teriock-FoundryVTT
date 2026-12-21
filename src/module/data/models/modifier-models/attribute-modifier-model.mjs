@@ -16,7 +16,7 @@ export default class AttributeModifierModel extends BaseModifierModel {
 
   /** @inheritDoc */
   get executionLabel() {
-    return _loc("TERIOCK.ROLLS.Feat.name", { value: this.name });
+    return _loc("TERIOCK.DICE.NamedFeatSave", { value: this.name });
   }
 
   /** @inheritDoc */

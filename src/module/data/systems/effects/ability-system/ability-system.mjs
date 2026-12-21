@@ -59,7 +59,7 @@ export default class AbilitySystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Ability"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ABILITY"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -68,6 +68,7 @@ export default class AbilitySystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.ability,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.ability,
     importable: true,
+    labelPlural: "TYPES.ActiveEffect.abilities",
     sortPaths: ["system.kindIndex", "name", "_stats.createdTime"],
     tags: { executable: true },
     type: "ability",
@@ -100,7 +101,7 @@ export default class AbilitySystem
         tooltip: _loc("SIDEBAR.PLACEABLES.ACTIONS.Locked"),
         visible: this.provisions.has("basic"),
         onClick: () => {
-          ui.notifications.error("TERIOCK.SYSTEMS.Ability.EMBED.basic", { localize: true });
+          ui.notifications.error("TERIOCK.ABILITY.BasicLocked", { localize: true });
         },
       });
     }
@@ -115,7 +116,7 @@ export default class AbilitySystem
     for (const [k, v] of Object.entries(TERIOCK.CONFIG.cost.tweaks)) {
       if (this.costs.tweaks[k]) { tags.push(v.label); }
     }
-    if (this.grantOnly) { tags.push(_loc("TERIOCK.SYSTEMS.Ability.NAME.granted")); }
+    if (this.grantOnly) { tags.push(_loc("TERIOCK.ABILITY.Granted")); }
     return [...tags, ...super._nameTags];
   }
 
@@ -137,9 +138,7 @@ export default class AbilitySystem
 
   /** @inheritDoc */
   get executionLabel() {
-    if (this.provisions.has("spell")) { return _loc("TERIOCK.SYSTEMS.Ability.USAGE.cast", {
-        value: this.parent.name,
-      }); }
+    if (this.provisions.has("spell")) { return _loc("TERIOCK.ABILITY.Cast", { value: this.parent.name }); }
     return super.executionLabel;
   }
 
@@ -178,37 +177,44 @@ export default class AbilitySystem
      * @param {string} key
      * @returns {Teriock.Widgets.WidgetToggleEntry}
      */
-    const resultToggle = (slot, key) => ({
-      group: "results",
-      icon: TERIOCK.DISPLAY.icons.manifest.results[slot],
-      id: `results${slot.capitalize()}`,
-      name: `TERIOCK.WIDGET_TOGGLES.Results.${key}.name`,
-      off: `TERIOCK.WIDGET_TOGGLES.Results.${key}.off`,
-      on: `TERIOCK.WIDGET_TOGGLES.Results.${key}.on`,
-      variant: true,
-      visible: pseudo => pseudo.modifiesEffectData,
-    });
+    const resultToggle = (slot, key) => {
+      const normal = key === "base";
+      const result = normal ? "" : _loc(`TERIOCK.WIDGET.RESULTS.${key}`);
+      return {
+        group: "results",
+        icon: TERIOCK.DISPLAY.icons.manifest.results[slot],
+        id: `results${slot.capitalize()}`,
+        name: _loc(normal ? "TERIOCK.WIDGET.Effect" : "TERIOCK.WIDGET.ResultEffect", {
+          name: this.parent.name,
+          result,
+        }),
+        off: _loc(normal ? "TERIOCK.WIDGET.DoesNotApplyNormally" : "TERIOCK.WIDGET.DoesNotApplyOn", { result }),
+        on: _loc(normal ? "TERIOCK.WIDGET.AppliesNormally" : "TERIOCK.WIDGET.AppliesOn", { result }),
+        variant: true,
+        visible: pseudo => pseudo.modifiesEffectData,
+      };
+    };
     const resultToggles = [
       this.hasSection(keys.baseCrit) && resultToggle("baseCrit", keys.baseCrit),
       resultToggle("base", hasAlt ? keys.base : "base"),
       hasAlt && resultToggle("alt", keys.alt),
       this.hasSection(keys.altCrit) && resultToggle("altCrit", keys.altCrit),
     ].filter(Boolean);
-    return [...resultToggles, {
-      group: "heightening",
-      icon: TERIOCK.DISPLAY.icons.manifest.ability.unheightened,
-      id: "unheightened",
-      off: "TERIOCK.WIDGET_TOGGLES.Heightening.unheightened.off",
-      on: "TERIOCK.WIDGET_TOGGLES.Heightening.unheightened.on",
-      visible: pseudo => pseudo.canToggleHeightening,
-    }, {
-      group: "heightening",
-      icon: TERIOCK.DISPLAY.icons.manifest.ability.heightened,
-      id: "heightened",
-      off: "TERIOCK.WIDGET_TOGGLES.Heightening.heightened.off",
-      on: "TERIOCK.WIDGET_TOGGLES.Heightening.heightened.on",
-      visible: pseudo => pseudo.canToggleHeightening,
-    }, ...super.widgetToggles];
+    const heighteningToggles = [["unheightened", "TERIOCK.ABILITY.Unheightened"], [
+      "heightened",
+      "TERIOCK.EXECUTED.FIELDS.heightened.label",
+    ]].map(([id, label]) => {
+      const condition = _loc(label);
+      return {
+        group: "heightening",
+        icon: TERIOCK.DISPLAY.icons.manifest.ability[id],
+        id,
+        off: _loc("TERIOCK.WIDGET.DoesNotApplyIf", { condition }),
+        on: _loc("TERIOCK.WIDGET.AppliesIf", { condition }),
+        visible: pseudo => pseudo.canToggleHeightening,
+      };
+    });
+    return [...resultToggles, ...heighteningToggles, ...super.widgetToggles];
   }
 
   /**
@@ -240,7 +246,7 @@ export default class AbilitySystem
     return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
       children: this.parent.subs.map(s => s.toObject()),
       description,
-      name: _loc(toggle.name, { name: this.parent.name }),
+      name: toggle.name,
       system: {
         heightened: execution.heightened,
         ignoredSuppressions: ["deattuned"],

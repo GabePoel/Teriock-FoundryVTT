@@ -33,8 +33,8 @@ export default class ChangeAutomation extends BaseAutomation {
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       applyIfSuppressed: new fields.BooleanField({
-        hint: "TERIOCK.SCHEMA.Change.applyIfSuppressed.hint",
-        label: "TERIOCK.SCHEMA.Change.applyIfSuppressed.label",
+        hint: "TERIOCK.EFFECT.CHANGES.FIELDS.applyIfSuppressed.hint",
+        label: "TERIOCK.EFFECT.CHANGES.FIELDS.applyIfSuppressed.label",
       }),
       changeType: new fields.StringField({
         blank: false,
@@ -52,14 +52,14 @@ export default class ChangeAutomation extends BaseAutomation {
       }),
       priority: new fields.NumberField({ initial: null, label: "EFFECT.FIELDS.changes.element.priority.label" }),
       qualifier: qualifierField({
-        hint: "TERIOCK.SCHEMA.Change.qualifier.hint",
+        hint: "TERIOCK.EFFECT.CHANGES.FIELDS.qualifier.hint",
         initial: "1",
-        label: "TERIOCK.SCHEMA.Change.qualifier.label",
+        label: "TERIOCK.EFFECT.CHANGES.FIELDS.qualifier.label",
       }),
       target: new fields.StringField({
         choices: TERIOCK.CONFIG.change.targets,
         initial: "actor",
-        label: "TERIOCK.SCHEMA.Change.target.label",
+        label: "TERIOCK.EFFECT.CHANGES.FIELDS.target.label",
         required: true,
       }),
       value: new ChangeValueField(),
@@ -154,7 +154,9 @@ function changePathChoices(target) {
   for (const [path, { group, label, targets }] of Object.entries(paths)) {
     if (!targets.includes(target)) { continue; }
     out[group] ??= { choices: {}, label: groups[group] };
-    out[group].choices[path] = group === "boosts" ? _loc("TERIOCK.CHANGES.commandBoosts", { command: label }) : label;
+    out[group].choices[path] = group === "boosts"
+      ? _loc("TERIOCK.EFFECT.CHANGES.CommandBoosts", { command: label })
+      : label;
   }
   return formatDynamicSelectOptions(out);
 }

@@ -2,9 +2,9 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 import simpleContext from "./simple-context.mjs";
 
 const contractContext = {
-  attuned: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned",
-  "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",
-  tier: "TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label",
+  attuned: "TERIOCK.ATTUNEMENT.Attuned",
+  "av.max": "TERIOCK.ITEM.FIELDS.maxAv.label",
+  tier: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
 };
 
 export default contractContext;

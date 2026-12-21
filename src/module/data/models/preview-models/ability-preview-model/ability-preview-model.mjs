@@ -16,27 +16,19 @@ export default class AbilityPreviewModel extends MetaphysicsPreviewModel {
       ...objectMap(TERIOCK.CONFIG.ability.provisions, label => new TernaryField({ label })),
       costs: new fields.SchemaField({
         components: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.components.keys, (c) =>
-          new TernaryField({ label: _loc("TERIOCK.COSTS.Long.component", { key: _loc(c) }) }))),
+          new TernaryField({ label: _loc("TERIOCK.COST.NamedComponents", { key: _loc(c) }) }))),
         primary: new fields.SchemaField(objectMap(TERIOCK.CONFIG.stat, (c) =>
-          new TernaryField({ label: _loc("TERIOCK.COSTS.Long.primary", { key: _loc(c.label) }) }))),
+          new TernaryField({ label: _loc("TERIOCK.COST.Named", { key: _loc(c.label) }) }))),
         tweaks: new fields.SchemaField(objectMap(TERIOCK.CONFIG.cost.tweaks, (c) =>
           new TernaryField({ label: c.label }))),
       }),
-      delivery: choiceSetField(TERIOCK.CONFIG.ability.delivery, {
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.delivery.label",
-      }),
-      expansion: choiceSetField(TERIOCK.CONFIG.ability.expansion, {
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label",
-      }),
+      delivery: choiceSetField(TERIOCK.CONFIG.ability.delivery, { label: "TERIOCK.ABILITY.FIELDS.delivery.label" }),
+      expansion: choiceSetField(TERIOCK.CONFIG.ability.expansion, { label: "TERIOCK.ABILITY.FIELDS.expansion.label" }),
       interaction: choiceSetField(TERIOCK.CONFIG.ability.interaction, {
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.interaction.label",
+        label: "TERIOCK.ABILITY.FIELDS.interaction.label",
       }),
-      maneuver: choiceSetField(TERIOCK.CONFIG.ability.maneuver, {
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.maneuver.label",
-      }),
-      targets: choiceSetField(TERIOCK.CONFIG.ability.targets, {
-        label: "TERIOCK.SYSTEMS.Ability.FIELDS.targets.label",
-      }),
+      maneuver: choiceSetField(TERIOCK.CONFIG.ability.maneuver, { label: "TERIOCK.ABILITY.FIELDS.maneuver.label" }),
+      targets: choiceSetField(TERIOCK.CONFIG.ability.targets, { label: "TERIOCK.ABILITY.FIELDS.targets.label" }),
     });
   }
 

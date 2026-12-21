@@ -19,7 +19,7 @@
           "core:carrying-capacity"
           noTable=true
         }}
-        <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.title"}}</div>
+        <div class="tsubtle">{{localize "TERIOCK.ACTOR.CARRYING.Capacity"}}</div>
         <div class="carrying-bar" data-level="{{ carrying.level }}">
           <div class="carrying-bar-fill" style="width: {{ carrying.fill }}%"></div>
           <div
@@ -44,11 +44,8 @@
         </div>
         <div class="carrying-labels">
           <div class="carrying-label">
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.label"}}</div>
-            <div class="carrying-value">
-              {{{ system.weight.carried }}}
-              {{localize "TERIOCK.SHEETS.Actor.Details.weight.unit"}}
-            </div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.CARRYING.Carrying"}}</div>
+            <div class="carrying-value">{{{ system.weight.carried }}} {{localize "TERIOCK.WEIGHT.lb.abbr"}}</div>
           </div>
           <div
             class="
@@ -57,15 +54,15 @@
                 exceeded
               {{/if}}
             "
-            data-tooltip='{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.lightCapacity"}}'
+            data-tooltip='{{localize "TERIOCK.ACTOR.CARRYING.LightCapacity"}}'
             data-tooltip-direction="DOWN"
             data-tooltip-class=""
             style="--position: {{ carrying.light }}%"
           >
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.light"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.CARRYING.Light"}}</div>
             <div class="carrying-value">
               {{{ system.carryingCapacity.light }}}
-              {{localize "TERIOCK.SHEETS.Actor.Details.weight.unit"}}
+              {{localize "TERIOCK.WEIGHT.lb.abbr"}}
             </div>
           </div>
           <div
@@ -75,15 +72,15 @@
                 exceeded
               {{/if}}
             "
-            data-tooltip='{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.heavyCapacity"}}'
+            data-tooltip='{{localize "TERIOCK.ACTOR.CARRYING.HeavyCapacity"}}'
             data-tooltip-direction="DOWN"
             data-tooltip-class=""
             style="--position: {{ carrying.heavy }}%"
           >
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.heavy"}}</div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.CARRYING.Heavy"}}</div>
             <div class="carrying-value">
               {{{ system.carryingCapacity.heavy }}}
-              {{localize "TERIOCK.SHEETS.Actor.Details.weight.unit"}}
+              {{localize "TERIOCK.WEIGHT.lb.abbr"}}
             </div>
           </div>
           <div
@@ -93,15 +90,12 @@
                 exceeded
               {{/if}}
             "
-            data-tooltip='{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.maxCapacity"}}'
+            data-tooltip='{{localize "TERIOCK.ACTOR.CARRYING.MaxCapacity"}}'
             data-tooltip-direction="DOWN"
             data-tooltip-class=""
           >
-            <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.Inventory.carrying.max"}}</div>
-            <div class="carrying-value">
-              {{{ system.carryingCapacity.max }}}
-              {{localize "TERIOCK.SHEETS.Actor.Details.weight.unit"}}
-            </div>
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.CARRYING.Max"}}</div>
+            <div class="carrying-value">{{{ system.carryingCapacity.max }}} {{localize "TERIOCK.WEIGHT.lb.abbr"}}</div>
           </div>
         </div>
       </div>

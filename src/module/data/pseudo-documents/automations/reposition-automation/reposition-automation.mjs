@@ -14,7 +14,7 @@ const { fields } = foundry.data;
  */
 export default class RepositionAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Move"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.move"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { interactInExecution: true }, type: "move" });
@@ -26,10 +26,10 @@ export default class RepositionAutomation extends mixClasses(BaseAutomation, Tri
       movementAction: movementActionField({ blank: true, initial: null, nullable: true, required: false }),
       origin: new fields.StringField({
         choices: localizeChoices({
-          chosen: "TERIOCK.AUTOMATIONS.Move.FIELDS.origin.choices.chosen",
-          executor: "TERIOCK.AUTOMATIONS.Move.FIELDS.origin.choices.executor",
-          random: "TERIOCK.AUTOMATIONS.Move.FIELDS.origin.choices.random",
-          target: "TERIOCK.AUTOMATIONS.Move.FIELDS.origin.choices.target",
+          chosen: "TERIOCK.AUTOMATION.TYPES.move.FIELDS.origin.choices.chosen",
+          executor: "TERIOCK.AUTOMATION.TYPES.move.FIELDS.origin.choices.executor",
+          random: "TERIOCK.AUTOMATION.TYPES.move.FIELDS.origin.choices.random",
+          target: "TERIOCK.AUTOMATION.TYPES.move.FIELDS.origin.choices.target",
         }),
         initial: "executor",
         required: true,

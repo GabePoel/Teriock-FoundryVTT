@@ -93,7 +93,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
         {
           auto: false,
           checked: current?.uuid,
-          hint: _loc(`TERIOCK.SHEETS.Actor.ACTIONS.Select${role.capitalize()}.hint`),
+          hint: _loc(`TERIOCK.ACTOR.Select${role.capitalize()}Hint`),
           nullable: true,
           openable: true,
           textKey: role === "attacker" ? "system.summarizedAttack" : "system.summarizedBlock",
@@ -206,10 +206,10 @@ export default function PlayableActorSheetSidebarPart(Base) {
      * @returns {string}
      */
     get displayedImgTooltip() {
-      if (this.#imageToDisplay === "actor") { return _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Avatar.imgActor"); }
+      if (this.#imageToDisplay === "actor") { return _loc("TERIOCK.ACTOR.SIDEBAR.ActorImage"); }
       return this.imgToken.ring.enabled
-        ? _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Avatar.imgRing")
-        : _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Avatar.imgToken");
+        ? _loc("TERIOCK.ACTOR.SIDEBAR.TokenRingImage")
+        : _loc("TERIOCK.ACTOR.SIDEBAR.TokenImage");
     }
 
     /**

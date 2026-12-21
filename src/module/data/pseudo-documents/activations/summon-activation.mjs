@@ -71,7 +71,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
   async #createSummonsFolder() {
     return TeriockFolder.create({
       _id: this.#summonsFolderId,
-      name: _loc("TERIOCK.ACTIVATIONS.Summon.FOLDER"),
+      name: _loc("TERIOCK.ACTIVATION.TYPES.summon.Folder"),
       type: "Actor",
     }, { asGM: true, keepId: true });
   }

@@ -43,7 +43,7 @@ export default function DocumentDirectoryMixin(Base) {
     _getEntryContextOptions() {
       return [{
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.panel),
-        label: _loc("TERIOCK.SHEETS.Panel.OPEN"),
+        label: _loc("TERIOCK.PANEL.Open"),
         visible: this._validateOpenPanelEntryContextOption.bind(this),
         onClick: async (_ev, li) => (await this._getEntryFromLi(li))?.openPanelSheet(),
       }, ...super._getEntryContextOptions()];

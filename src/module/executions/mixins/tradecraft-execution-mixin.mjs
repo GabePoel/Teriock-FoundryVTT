@@ -30,14 +30,12 @@ export default function TradecraftExecutionMixin(Base) {
     /** @inheritDoc */
     get flavor() {
       if (typeof this.threshold === "number") {
-        return _loc("TERIOCK.ROLLS.Tradecraft.thresholded", {
+        return _loc("TERIOCK.DICE.ThresholdedCheck", {
           threshold: this.threshold,
           value: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].label,
         });
       }
-      return _loc("TERIOCK.ROLLS.Tradecraft.name", {
-        value: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].label,
-      });
+      return _loc("TERIOCK.DICE.NamedCheck", { value: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].label });
     }
 
     /** @inheritDoc */

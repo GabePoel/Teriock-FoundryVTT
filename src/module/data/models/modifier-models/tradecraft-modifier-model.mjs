@@ -13,7 +13,7 @@ export default class TradecraftModifierModel extends BaseModifierModel {
 
   /** @inheritDoc */
   get executionLabel() {
-    return _loc("TERIOCK.ROLLS.Tradecraft.name", { value: this.name });
+    return _loc("TERIOCK.DICE.NamedCheck", { value: this.name });
   }
 
   /** @inheritDoc */

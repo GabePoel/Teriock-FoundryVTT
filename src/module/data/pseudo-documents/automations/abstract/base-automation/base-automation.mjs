@@ -5,7 +5,7 @@ const { fields } = foundry.data;
 
 export default class BaseAutomation extends WidgetPseudoDocument {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Base"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION"];
 
   /**
    * @inheritDoc

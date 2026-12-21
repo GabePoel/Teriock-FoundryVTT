@@ -5,12 +5,12 @@ import * as STATUSES from "../statuses.mjs";
 export default {
   applicationTargets: {
     actor: { effectType: "consequence", label: "DOCUMENT.Actors" },
-    armament: { effectType: "imbuement", label: "TERIOCK.DOCUMENTS.Item.armament.plural" },
+    armament: { effectType: "imbuement", label: "TYPES.Item.armaments" },
     item: { effectType: "imbuement", label: "DOCUMENT.Items" },
   },
   common: {
     conditionImmunity: {
-      name: "TERIOCK.SYSTEMS.BaseActor.DEFAULTS.conditionImmunity",
+      name: "TERIOCK.ACTOR.ConditionImmunity",
       system: {
         affinities: Object.fromEntries(
           Object.keys(STATUSES.conditions).map(

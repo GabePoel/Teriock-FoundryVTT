@@ -10,7 +10,7 @@ import { BasePageSystem } from "../abstract/_module.mjs";
  */
 export default class ClassSystem extends mixClasses(BasePageSystem, GmNotesSystemMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Rank"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.RANK"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -35,9 +35,7 @@ export default class ClassSystem extends mixClasses(BasePageSystem, GmNotesSyste
         required: true,
         types: ["archetype"],
       }),
-      ranks: new ExtendedSetField(new IdentifierField({ types: ["rank"] }), {
-        label: "TERIOCK.DOCUMENTS.Item.rank.plural",
-      }),
+      ranks: new ExtendedSetField(new IdentifierField({ types: ["rank"] }), { label: "TYPES.Item.ranks" }),
     });
   }
 
@@ -50,7 +48,7 @@ export default class ClassSystem extends mixClasses(BasePageSystem, GmNotesSyste
   get _panelChips() {
     return [{
       icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
-      label: _loc("TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label"),
+      label: _loc("TERIOCK.RANK.FIELDS.archetype.label"),
       wrappers: [getName(`archetype:${this.archetype}`)],
     }];
   }

@@ -10,6 +10,6 @@ export default class ArmamentRangeUnitModel extends LengthUnitModel {
    * @returns {Teriock.Units.UnitEntry[]}
    */
   static get zeroChoiceEntries() {
-    return [{ id: "none", label: "TERIOCK.COMMON.None" }];
+    return [{ id: "none", label: "COMMON.None" }];
   }
 }

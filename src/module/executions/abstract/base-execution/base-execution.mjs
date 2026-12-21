@@ -331,7 +331,6 @@ export default class BaseExecution extends BaseDataModel {
    * @returns {Promise<void>}
    */
   async _buildEffectActivations() {
-    const labels = "TERIOCK.COMMANDS.ApplyEffect";
     for (const { source, targets, toggles } of this._effectSources) {
       const automations = this._orderedAutomations.filter(a => a.getNearestDocument() === source);
       for (const a of automations) { if ((await a.interactOnExecutionEffectData(this)) === false) { return false; } }
@@ -358,7 +357,9 @@ export default class BaseExecution extends BaseDataModel {
         const showIcon = type === "consequence"
           ? CONST.ACTIVE_EFFECT_SHOW_ICON.CONDITIONAL
           : CONST.ACTIVE_EFFECT_SHOW_ICON.NEVER;
-        const [namedLabel, label] = target === "actor" ? ["applyNamed", "label"] : ["applyArmamentNamed", "armament"];
+        const [namedLabel, label] = target === "actor"
+          ? ["TERIOCK.COMMON.ApplyNamed", "TYPES.Activation.addDocuments"]
+          : ["TERIOCK.COMMAND.ApplyEffect.ApplyArmamentNamed", "TERIOCK.COMMAND.ApplyEffect.Armament"];
         const activation = new AddDocumentsActivation({
           all: false,
           auto: true,
@@ -374,7 +375,7 @@ export default class BaseExecution extends BaseDataModel {
               setCompetence: "override",
             };
           }),
-          display: { label: name ? _loc(`${labels}.${namedLabel}`, { name }) : _loc(`${labels}.${label}`) },
+          display: { label: name ? _loc(namedLabel, { name }) : _loc(label) },
           multi: false,
           target,
         });
@@ -420,9 +421,7 @@ export default class BaseExecution extends BaseDataModel {
     if (this.competence.proficient) { this.tags.push(this.competence.label); }
     for (const [k, v] of Object.entries(this._boostsResolved)) {
       if (this._hasBoostForCommand(k)) {
-        this.tags.push(
-          _loc(`TERIOCK.SYSTEMS.Child.EXECUTION.tags.boost${v === 1 ? "" : "s"}`, { command: k, formula: v }),
-        );
+        this.tags.push(_loc(`TERIOCK.DICE.BOOSTS.${game.i18n.pluralRules.select(v)}`, { command: k, formula: v }));
       }
     }
   }

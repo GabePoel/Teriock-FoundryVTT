@@ -2,21 +2,21 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 
 const combatConfig = {
   event: {
-    action: "TERIOCK.COMBAT.Event.action",
-    combat: "TERIOCK.COMBAT.Event.combat",
-    round: "TERIOCK.COMBAT.Event.round",
-    turn: "TERIOCK.COMBAT.Event.turn",
+    action: "TERIOCK.COMBAT.EVENTS.action",
+    combat: "TERIOCK.COMBAT.EVENTS.combat",
+    round: "TERIOCK.COMBAT.EVENTS.round",
+    turn: "TERIOCK.COMBAT.EVENTS.turn",
   },
   maxActions: 3,
   maxReactions: 1,
   relation: {
-    everyone: "TERIOCK.COMBAT.Relation.everyone",
-    executor: "TERIOCK.COMBAT.Relation.executor",
-    target: "TERIOCK.COMBAT.Relation.target",
+    everyone: "TERIOCK.COMBAT.RELATIONS.everyone",
+    executor: "TERIOCK.COMBAT.RELATIONS.executor",
+    target: "TERIOCK.COMBAT.RELATIONS.target",
   },
   targetThresholdDeltas: { limb: 2, vitals: 3 },
   // no sort
-  timing: { start: "TERIOCK.COMBAT.Timing.start", end: "TERIOCK.COMBAT.Timing.end" },
+  timing: { start: "TERIOCK.COMBAT.TIMINGS.start", end: "TERIOCK.COMBAT.TIMINGS.end" },
 };
 
 preLocalizeObject("CONFIG.combat.event", { sort: true });

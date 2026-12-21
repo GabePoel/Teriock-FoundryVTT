@@ -16,7 +16,7 @@ export default function woundedVisionMode(id, color) {
       uniforms: { contrast: 0, exposure: -0.65, saturation: -0.8 },
     },
     id,
-    label: `TERIOCK.PERCEPTION.VisionModes.${id}`,
+    label: `TERIOCK.EFFECT.STATUSES.${id}`,
     lighting: {
       background: { visibility: VisionMode.LIGHTING_VISIBILITY.DISABLED },
       darkness: { visibility: VisionMode.LIGHTING_VISIBILITY.DISABLED },

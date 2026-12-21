@@ -45,26 +45,27 @@ function wikiKeys(obj, titleCase = false) {
   return Object.fromEntries(Object.entries(obj).map(([k, v]) => [toCamelCase(k), cleanWikiPage(v, titleCase)]));
 }
 
+const WIKI_LANG = {
+  ARMAMENT: { CLASSIFICATIONS: wikiKeys(index.classification, true) },
+  CLASS: { TYPES: wikiKeys(index.class) },
+  EFFECT: { STATUSES: wikiKeys(index.condition) },
+  METAPHYSICS: {
+    DOMAINS: wikiKeys(index.domain),
+    EFFECT_TYPES: wikiKeys(index.effect, true),
+    ELEMENTS: wikiKeys(index.element),
+    POWER_SOURCES: wikiKeys(index.source),
+  },
+  TAXONOMY: { FAMILIES: wikiKeys(index.family, true), TRAITS: wikiKeys(index.trait, true) },
+  TERRAIN: { TYPES: wikiKeys(index.terrain) },
+  TRADECRAFT: { TYPES: wikiKeys(index.tradecraft) },
+};
+
 const LANG = mergeObjects(
+  { TERIOCK: WIKI_LANG },
   ...fs.readdirSync(SRC).filter(f => f.endsWith(".json")).sort().map(f =>
     JSON.parse(fs.readFileSync(path.join(SRC, f), "utf-8"))
   ),
 );
-
-LANG.TERIOCK.STATUSES.Conditions = wikiKeys(index.condition);
-
-Object.assign(LANG.TERIOCK.TERMS, {
-  Classes: wikiKeys(index.class),
-  Classifications: wikiKeys(index.classification, true),
-  Domains: wikiKeys(index.domain),
-  EffectTypes: wikiKeys(index.effect, true),
-  Elements: wikiKeys(index.element),
-  Families: wikiKeys(index.family, true),
-  PowerSources: wikiKeys(index.source),
-  Terrains: wikiKeys(index.terrain),
-  Tradecrafts: wikiKeys(index.tradecraft),
-  Traits: { ...wikiKeys(index.trait, true), corporeal: "Corporeal", skeletal: "Skeletal", spectral: "Spectral" },
-});
 
 // Write and then rename after so Foundry's hot reload never deals with a partially written file.
 await fs.promises.writeFile(`${DST}.tmp`, JSON.stringify(sortObject(LANG), null, 2), "utf-8");

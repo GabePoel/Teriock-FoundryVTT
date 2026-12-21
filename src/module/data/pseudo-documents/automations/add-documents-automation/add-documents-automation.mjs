@@ -20,8 +20,8 @@ export default class AddDocumentsAutomation
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
-    "TERIOCK.PSEUDOS.Selection",
-    "TERIOCK.AUTOMATIONS.AddDocuments",
+    "TERIOCK.SELECTION",
+    "TERIOCK.AUTOMATION.TYPES.addDocuments",
   ];
 
   /** @inheritDoc */

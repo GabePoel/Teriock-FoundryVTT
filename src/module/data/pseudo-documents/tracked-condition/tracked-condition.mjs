@@ -56,7 +56,7 @@ export default class TrackedCondition
     return Object.assign(super.defineSchema(), {
       status: new fields.StringField({
         initial: Object.keys(TERIOCK.STATUSES.conditions)[0],
-        label: "TERIOCK.COMMON.Condition",
+        label: "TYPES.ActiveEffect.condition",
         required: true,
         choices: () => objectMap(TERIOCK.STATUSES.conditions, c => c.name, { localize: true }),
       }),
@@ -192,7 +192,7 @@ export default class TrackedCondition
     return [{
       group: "open",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.openWindow, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Common.MENU.openSource"),
+      label: _loc("TERIOCK.DOCUMENT.OpenSource"),
       onClick: async () => await this.openSource(),
       visible: () => this.#sourceDocuments.size > 0,
     }];
@@ -202,10 +202,7 @@ export default class TrackedCondition
   async getPanelParts() {
     const effect = await this.getCondition();
     const trackers = await this.getTrackers();
-    const sources = Panel.toAssociation(
-      Array.from(this.#sourceDocuments),
-      "TERIOCK.SHEETS.DocumentSettings.TABS.sources",
-    );
+    const sources = Panel.toAssociation(Array.from(this.#sourceDocuments), "TERIOCK.DOCUMENT.TABS.sources");
     sources.cards.push(...Array.from(this.#sourceNames, name => ({ img: this.img, name: _loc(name) })));
     return Object.assign(await effect?.getPanelParts?.() ?? {}, {
       associations: [sources, Panel.toAssociation(trackers, undefined, TERIOCK.DISPLAY.icons.manifest.ability.target)],
@@ -233,9 +230,9 @@ export default class TrackedCondition
    */
   async openSource() {
     const source = await DocumentSelector.selectSingle(this.#sourceDocuments.filter((d) => d?.isViewer), {
-      hint: _loc("TERIOCK.DIALOGS.Select.Source.hint"),
+      hint: _loc("TERIOCK.SELECT.SourceHint"),
       openable: true,
-      title: _loc("TERIOCK.DIALOGS.Select.Source.title"),
+      title: _loc("TERIOCK.SELECT.Source"),
     });
     await source?.sheet?.render(true);
   }

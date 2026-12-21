@@ -23,7 +23,7 @@ function getSharedWords(lists) {
  */
 export default class BaseGroupSystem extends mixClasses(TypeDataModel, BaseSystemMixin, UncommonSystemMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.CombatantGroup"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.COMBATANT_GROUP"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -49,7 +49,7 @@ export default class BaseGroupSystem extends mixClasses(TypeDataModel, BaseSyste
     const shared = getSharedWords(words).join(" ")
       || getSharedWords(words.map(w => w.toReversed())).toReversed().join(" ");
     return shared
-      ? _loc("TERIOCK.COMBAT.Group.name", {
+      ? _loc("TERIOCK.COMBATANT_GROUP.Name", {
         name: shared,
         type: _loc(CONFIG.CombatantGroup.typeLabels[this.metadata.type]),
       })
@@ -113,23 +113,23 @@ export default class BaseGroupSystem extends mixClasses(TypeDataModel, BaseSyste
       associations: [{
         cards: members.map(m => ({
           ...Panel.toAssociationCard(m),
-          badge: _loc("TERIOCK.SYSTEMS.Combatant.PANELS.attackPenalty", { value: m.system.attackPenalty }),
+          badge: _loc("TERIOCK.ATTACK.Penalty", { value: m.system.attackPenalty }),
         })),
         icon: TERIOCK.DISPLAY.icons.manifest.document.combatant,
-        title: _loc("TERIOCK.COMBAT.Group.members"),
+        title: _loc("TERIOCK.COMBATANT_GROUP.Members"),
       }],
       chips: [
-        ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ui.info, "TERIOCK.SYSTEMS.Ability.PANELS.info", [
+        ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ui.info, "TERIOCK.ABILITY.BasicInformation", [
           this.parent.typeLabel,
-          _loc(`TERIOCK.SYSTEMS.CombatantGroup.PANELS.members.${game.i18n.pluralRules.select(members.length)}`, {
+          _loc(`TERIOCK.COMBATANT_GROUP.MEMBERS.${game.i18n.pluralRules.select(members.length)}`, {
             value: members.length,
           }),
         ]),
         Number.isFinite(this.parent.initiative)
         && {
           icon: TERIOCK.DISPLAY.icons.manifest.roll.initiative,
-          label: _loc("TERIOCK.COMBAT.Event.combat"),
-          wrappers: [_loc("TERIOCK.SYSTEMS.Combatant.PANELS.initiative", { value: this.parent.initiative })],
+          label: _loc("TERIOCK.COMBAT.EVENTS.combat"),
+          wrappers: [_loc("TERIOCK.COMBATANT.Initiative", { value: this.parent.initiative })],
         },
       ].filter(Boolean),
       color: this.color,

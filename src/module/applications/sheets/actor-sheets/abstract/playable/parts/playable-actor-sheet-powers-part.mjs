@@ -19,18 +19,18 @@ export default function PlayableActorSheetPowersPart(Base) {
       return [
         {
           docs: this.document.previewed.getTypeSync("species"),
-          empty: _loc("TERIOCK.DOCUMENTS.Item.species.plural").toLocaleLowerCase(game.i18n.lang),
+          empty: _loc("TYPES.Item.species").toLocaleLowerCase(game.i18n.lang),
           optional: !this.document.metadata.childTypes.includes("species"),
         },
         {
           docs: this.document.previewed.getTypeSync("power"),
-          empty: _loc("TERIOCK.DOCUMENTS.Item.power.plural").toLocaleLowerCase(game.i18n.lang),
+          empty: _loc("TYPES.Item.powers").toLocaleLowerCase(game.i18n.lang),
         },
         ...Item.implementation.TYPES.filter(t =>
           !["power", "sorcery"].includes(t) && getSystemClass(t)?.metadata.tags.simple
         ).map(t => ({
           docs: this.document.previewed.getTypeSync(t),
-          empty: _loc(`TERIOCK.DOCUMENTS.Item.${t}.plural`).toLocaleLowerCase(game.i18n.lang),
+          empty: _loc(getSystemClass(t).metadata.labelPlural).toLocaleLowerCase(game.i18n.lang),
           optional: true,
         })),
       ];

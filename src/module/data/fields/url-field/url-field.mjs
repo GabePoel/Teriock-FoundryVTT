@@ -28,7 +28,7 @@ export default class URLField extends SuggestionField {
 
   /** @inheritDoc */
   _validateType(value) {
-    if (value && !this.base && !URL.canParse(value)) { throw new Error(_loc("TERIOCK.FIELDS.URLField.invalid")); }
+    if (value && !this.base && !URL.canParse(value)) { throw new Error(_loc("TERIOCK.ERROR.InvalidURL")); }
     return super._validateType(value);
   }
 }

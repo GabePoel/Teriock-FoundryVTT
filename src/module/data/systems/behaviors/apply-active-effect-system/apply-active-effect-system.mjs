@@ -21,7 +21,10 @@ export default class ApplyActiveEffectSystem extends WrappedBehaviorSystemMixin(
     return Object.assign(super.defineSchema(), {
       identifiers: new ExtendedSetField(
         new IdentifierField({ types: ActiveEffect.implementation.TYPES.filter(t => t !== "base") }),
-        { hint: "TERIOCK.SCHEMA.EffectIdentifiers.hint", label: "TERIOCK.SCHEMA.EffectIdentifiers.label" },
+        {
+          hint: "TERIOCK.BEHAVIOR.FIELDS.effectIdentifiers.hint",
+          label: "TERIOCK.BEHAVIOR.FIELDS.effectIdentifiers.label",
+        },
       ),
     });
   }

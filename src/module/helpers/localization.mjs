@@ -38,7 +38,7 @@ export function localizeChoices(choices, options = {}) {
  * @param {string} [options.noneChoice]
  * @returns {Record<string, T|string|{label: string}>}
  */
-export function choicesWithNone(choices = {}, { noneChoice = "TERIOCK.COMMON.None" } = {}) {
+export function choicesWithNone(choices = {}, { noneChoice = "COMMON.None" } = {}) {
   const sample = Object.values(choices)[0];
   const none = sample && typeof sample === "object" && "label" in sample
     ? { label: _sloc(noneChoice) }
@@ -191,5 +191,5 @@ export function secondaryFormat(primary, secondary, options = {}) {
   if (secondary === primary || !secondFilter(secondary)) { return primary; }
   const first = options.reverse ? secondary : primary;
   const second = options.reverse ? primary : secondary;
-  return _loc("TERIOCK.FORMAT.secondary", { first, second });
+  return _loc("TERIOCK.FORMAT.Secondary", { first, second });
 }

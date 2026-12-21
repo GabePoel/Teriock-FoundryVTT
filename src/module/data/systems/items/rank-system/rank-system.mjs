@@ -34,7 +34,7 @@ export default class RankSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Rank"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.RANK"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -43,6 +43,7 @@ export default class RankSystem
     importable: true,
     initialCompetence: 1,
     initialKind: "positive",
+    labelPlural: "TYPES.Item.ranks",
     sortPaths: ["system.kindIndex", "system.archetype", "system.class", "system.number", "name", "_stats.createdTime"],
     type: "rank",
   });
@@ -74,10 +75,8 @@ export default class RankSystem
     const selectedRanks = await DocumentSelector.selectFromConfig({
       globalIdentifiers: Array.from(classDocument.system.ranks ?? []),
     }, {
-      hint: _loc("TERIOCK.DIALOGS.Select.Name.hint", {
-        name: _loc("TYPES.Item.rank").toLocaleLowerCase(game.i18n.lang),
-      }),
-      title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: _loc("TYPES.Item.rank") }),
+      hint: _loc("TERIOCK.SELECT.NamedHint", { name: _loc("TYPES.Item.rank").toLocaleLowerCase(game.i18n.lang) }),
+      title: _loc("TERIOCK.SELECT.Named", { name: _loc("TYPES.Item.rank") }),
     });
     if (!selectedRanks?.length) { return null; }
     const rank = game.items.fromCompendium(selectedRanks[0]);
@@ -120,11 +119,11 @@ export default class RankSystem
       }
       if (selectMap.size) {
         const chosen = await DocumentSelector.selectSingle(Array.from(selectMap.values()), {
-          hint: _loc("TERIOCK.DIALOGS.Select.Name.hint", {
+          hint: _loc("TERIOCK.SELECT.NamedHint", {
             name: _loc("TYPES.ActiveEffect.ability").toLocaleLowerCase(game.i18n.lang),
           }),
           openable: true,
-          title: _loc(`TERIOCK.SHEETS.Common.MENU.CreateRank.select${category.capitalize()}`),
+          title: _loc(`TERIOCK.RANK.Select${category.capitalize()}`),
         });
         if (!chosen) { continue; }
         toDelete.push(...selectMap.values().filter(a => a.id !== chosen.id).map(a => a.id));
@@ -174,12 +173,7 @@ export default class RankSystem
   /** @inheritDoc */
   get _displayInputs() {
     const innate = this.parent.sup?.type === "species"
-      ? {
-        disabled: true,
-        hint: _loc("TERIOCK.SYSTEMS.Rank.DIALOG.speciesInnate"),
-        path: "system.innate",
-        value: this.innate,
-      }
+      ? { disabled: true, hint: _loc("TERIOCK.RANK.SpeciesInnate"), path: "system.innate", value: this.innate }
       : "system.innate";
     const classes = Object.entries(TERIOCK.CONFIG.class.classes).filter(([, c]) =>
       c.archetype === this._source.archetype
@@ -193,7 +187,7 @@ export default class RankSystem
 
   /** @inheritDoc */
   get _maxAvChip() {
-    return { ...super._maxAvChip, label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.details") };
+    return { ...super._maxAvChip, label: _loc("TERIOCK.RANK.Details") };
   }
 
   /** @inheritDoc */
@@ -201,13 +195,13 @@ export default class RankSystem
     return [
       {
         icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
-        label: _loc("TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label"),
+        label: _loc("TERIOCK.RANK.FIELDS.archetype.label"),
         wrappers: [getName(`archetype:${this.archetype}`)],
       },
       {
         icon: this.classIcon,
-        label: _loc("TERIOCK.SYSTEMS.Rank.PANELS.class"),
-        wrappers: [getName(`class:${this.class}`), _loc("TERIOCK.SYSTEMS.Rank.PANELS.rank", { value: this.number })],
+        label: _loc("TERIOCK.RANK.FIELDS.class.label"),
+        wrappers: [getName(`class:${this.class}`), _loc("TERIOCK.RANK.Rank", { value: this.number })],
       },
       ...this._statChips,
       ...super._panelChips,

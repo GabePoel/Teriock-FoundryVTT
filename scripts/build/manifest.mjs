@@ -314,8 +314,8 @@ Object.assign(manifest, {
   packs: Object.entries(PACKS).flatMap(([type, packs]) =>
     Object.entries(packs).map(([name, { folder, ...data }]) => {
       if (!folder) { throw new Error(`Pack "${name}" has no folder.`); }
-      const flags = { teriock: { tooltip: `TERIOCK.PACKS.${name}.tooltip` } };
-      const label = `TERIOCK.PACKS.${name}.label`;
+      const flags = { teriock: { tooltip: `TERIOCK.COMPENDIUM.PACKS.${name}.tooltip` } };
+      const label = `TERIOCK.COMPENDIUM.PACKS.${name}.label`;
       return mergeObjects({ flags, label, name, type }, { ownership: OWNERSHIP.public, ...data });
     })
   ).sort((a, b) => a.name.localeCompare(b.name)),

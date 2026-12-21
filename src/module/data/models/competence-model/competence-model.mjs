@@ -16,9 +16,9 @@ export default class CompetenceModel extends BaseDataModel {
    * @returns {string}
    */
   get description() {
-    let out = "TERIOCK.COMMON.None";
-    if (this.proficient) { out = "TERIOCK.SCHEMA.Competence.choices.1"; }
-    if (this.fluent) { out = "TERIOCK.SCHEMA.Competence.choices.2"; }
+    let out = "COMMON.None";
+    if (this.proficient) { out = "TERIOCK.COMPETENCE.Proficient"; }
+    if (this.fluent) { out = "TERIOCK.COMPETENCE.Fluent"; }
     return _loc(out);
   }
 

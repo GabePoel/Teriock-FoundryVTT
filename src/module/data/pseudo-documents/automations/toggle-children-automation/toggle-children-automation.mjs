@@ -10,7 +10,7 @@ import { BaseAutomation } from "../abstract/_module.mjs";
 
 export default class ToggleChildrenAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.ToggleChildren"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.toggleChildren"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { species: true }, type: "toggleChildren" });

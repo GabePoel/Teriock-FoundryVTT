@@ -8,10 +8,10 @@ const { RegionLayer: Regions } = foundry.canvas.layers;
  */
 async function deleteTargets() {
   TeriockDialog.confirm({
-    content: `<p>${_loc("TERIOCK.DIALOGS.ClearTargets.hint")}</p>`,
+    content: `<p>${_loc("TERIOCK.REGION.ClearTargetsHint")}</p>`,
     window: {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.clearTargets, "title"),
-      title: "TERIOCK.DIALOGS.ClearTargets.title",
+      title: "TERIOCK.REGION.ClearTargetsTitle",
     },
     yes: {
       callback: async () => {
@@ -43,7 +43,7 @@ export default class TeriockRegionLayer extends Regions {
           name: "clearTargets",
           onChange: deleteTargets,
           order: controls.tools.clear.order,
-          title: "TERIOCK.DIALOGS.ClearTargets.title",
+          title: "TERIOCK.REGION.ClearTargetsTitle",
         },
 
         clear: Object.assign(controls.tools.clear, { order: controls.tools.clear.order + 1 }),

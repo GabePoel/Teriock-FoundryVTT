@@ -61,8 +61,8 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
   /** @inheritDoc */
   _notify(action, result) {
     const key = action === "primary"
-      ? "TERIOCK.ACTIVATIONS.Take.NOTIFICATIONS.applied"
-      : "TERIOCK.ACTIVATIONS.Take.NOTIFICATIONS.reversed";
+      ? "TERIOCK.ACTIVATION.TYPES.take.NOTIFICATIONS.Applied"
+      : "TERIOCK.ACTIVATION.TYPES.take.NOTIFICATIONS.Reversed";
     const message = _loc(key, {
       actor: listFormat(result.actors.map(a => a.fullName)),
       amount: result.amount,

@@ -17,35 +17,35 @@ export const detectionModes = {
   basicSight: new detection.BaseDetectionMode({
     angle: false,
     id: "basicSight",
-    label: "TERIOCK.PERCEPTION.DetectionModes.basicSight",
+    label: "TERIOCK.DETECTION.BasicSight",
     type: BaseDetectionMode.DETECTION_TYPES.MOVE,
   }),
   /** Blind fighting detection mode */
   blindFighting: new detection.BlindFightingDetectionMode({
     angle: false,
     id: "blindFighting",
-    label: "TERIOCK.PERCEPTION.DetectionModes.blindFighting",
+    label: "TERIOCK.ACTOR.SENSES.blind",
     type: BaseDetectionMode.DETECTION_TYPES.MOVE,
   }),
   /** Dark vision detection mode */
   darkVision: new detection.BaseDetectionMode({
     angle: false,
     id: "darkVision",
-    label: "TERIOCK.PERCEPTION.DetectionModes.darkVision",
+    label: "TERIOCK.ACTOR.SENSES.dark",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Light perception detection mode */
   lightPerception: new detection.LightDetectionMode({
     angle: false,
     id: "lightPerception",
-    label: "TERIOCK.PERCEPTION.DetectionModes.lightPerception",
+    label: "DETECTION.LightPerception",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Night vision detection mode */
   nightVision: new detection.BaseDetectionMode({
     angle: false,
     id: "nightVision",
-    label: "TERIOCK.PERCEPTION.DetectionModes.nightVision",
+    label: "TERIOCK.DETECTION.NightVision",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
     walls: false,
   }),
@@ -53,7 +53,7 @@ export const detectionModes = {
   scentPerception: new detection.ScentDetectionMode({
     angle: false,
     id: "scentPerception",
-    label: "TERIOCK.PERCEPTION.DetectionModes.scentPerception",
+    label: "TERIOCK.DETECTION.ScentPerception",
     material: false,
     type: BaseDetectionMode.DETECTION_TYPES.OTHER,
   }),
@@ -62,7 +62,7 @@ export const detectionModes = {
     angle: false,
     ethereal: true,
     id: "seeEthereal",
-    label: "TERIOCK.PERCEPTION.DetectionModes.seeEthereal",
+    label: "TERIOCK.DETECTION.SeeEthereal",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Illusion revealing detection mode */
@@ -70,7 +70,7 @@ export const detectionModes = {
     angle: false,
     ethereal: true,
     id: "seeIllusion",
-    label: "TERIOCK.PERCEPTION.DetectionModes.seeIllusion",
+    label: "TERIOCK.ACTOR.SENSES.illusion",
     level: "illusionLevel",
     outlineColor: TERIOCK.DISPLAY.colors.perception.illusion,
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
@@ -79,7 +79,7 @@ export const detectionModes = {
   seeInvisible: new detection.InvisibleDetectionMode({
     angle: false,
     id: "seeInvisible",
-    label: "TERIOCK.PERCEPTION.DetectionModes.seeInvisible",
+    label: "TERIOCK.ACTOR.SENSES.invisible",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
   /** Transformation revealing detection mode */
@@ -87,7 +87,7 @@ export const detectionModes = {
     angle: false,
     ethereal: true,
     id: "seeTransformation",
-    label: "TERIOCK.PERCEPTION.DetectionModes.seeTransformation",
+    label: "TERIOCK.ACTOR.SENSES.transformation",
     level: "transformationLevel",
     outlineColor: TERIOCK.DISPLAY.colors.perception.transformation,
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
@@ -96,7 +96,7 @@ export const detectionModes = {
   soundPerception: new detection.SoundDetectionMode({
     angle: false,
     id: "soundPerception",
-    label: "TERIOCK.PERCEPTION.DetectionModes.soundPerception",
+    label: "TERIOCK.DETECTION.SoundPerception",
     material: false,
     type: BaseDetectionMode.DETECTION_TYPES.SOUND,
   }),
@@ -105,7 +105,7 @@ export const detectionModes = {
     angle: true,
     ethereal: true,
     id: "spectral",
-    label: "TERIOCK.PERCEPTION.DetectionModes.spectral",
+    label: "TERIOCK.DETECTION.Spectral",
     type: BaseDetectionMode.DETECTION_TYPES.SIGHT,
   }),
 };

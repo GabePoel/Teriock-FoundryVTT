@@ -85,7 +85,6 @@ export default function BaseSystemMixin(Base) {
       const config = CONFIG[documentName];
       if (config && type) {
         CONFIG[documentName].dataModels[type] = this;
-        CONFIG[documentName].typeHints[type] = `TERIOCK.DOCUMENTS.${documentName}.${type}.hint`;
         CONFIG[documentName].typeIcons[type] = makeIconClass(this.metadata.icon, "title");
         CONFIG[documentName].typeLabels[type] = this.typeLabel;
       }
@@ -112,7 +111,7 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.Display.FancyDisplayField}
      */
     get _displayFieldDescription() {
-      return { label: _loc("TERIOCK.SYSTEMS.Child.FIELDS.description.label"), path: this.metadata.descriptionPath };
+      return { label: _loc("TERIOCK.CHILD.FIELDS.description.label"), path: this.metadata.descriptionPath };
     }
 
     /**
@@ -178,21 +177,17 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.Widgets.WidgetToggleEntry[]}
      */
     get _widgetTogglesHit() {
-      return [{
-        group: "results",
-        icon: TERIOCK.DISPLAY.icons.manifest.results.baseCrit,
-        id: "resultsBaseCrit",
-        off: "TERIOCK.WIDGET_TOGGLES.Results.critHit.off",
-        on: "TERIOCK.WIDGET_TOGGLES.Results.critHit.on",
-        visible: pseudo => pseudo.modifiesChatData || pseudo.modifiesEffectData,
-      }, {
-        group: "results",
-        icon: TERIOCK.DISPLAY.icons.manifest.results.base,
-        id: "resultsBase",
-        off: "TERIOCK.WIDGET_TOGGLES.Results.hit.off",
-        on: "TERIOCK.WIDGET_TOGGLES.Results.hit.on",
-        visible: pseudo => pseudo.modifiesChatData || pseudo.modifiesEffectData,
-      }];
+      return [["baseCrit", "critHit"], ["base", "hit"]].map(([slot, key]) => {
+        const result = _loc(`TERIOCK.WIDGET.RESULTS.${key}`);
+        return {
+          group: "results",
+          icon: TERIOCK.DISPLAY.icons.manifest.results[slot],
+          id: `results${slot.capitalize()}`,
+          off: _loc("TERIOCK.WIDGET.DoesNotApplyOn", { result }),
+          on: _loc("TERIOCK.WIDGET.AppliesOn", { result }),
+          visible: pseudo => pseudo.modifiesChatData || pseudo.modifiesEffectData,
+        };
+      });
     }
 
     /**
@@ -218,13 +213,10 @@ export default function BaseSystemMixin(Base) {
     get fullName() {
       let name = this.parent?.name ?? "";
       if (this._nameBadge) {
-        name = _loc("TERIOCK.SYSTEMS.Base.EMBED.valueNameString", { name, value: this._nameBadge.trim() });
+        name = _loc("TERIOCK.FORMAT.NamedValue", { name, value: this._nameBadge.trim() });
       }
       if (this._nameTags.length > 0) {
-        name = _loc("TERIOCK.SYSTEMS.Base.EMBED.taggedNameString", {
-          name,
-          tags: this._nameTags.join(_loc("TERIOCK.SYSTEMS.Base.EMBED.valueSeparator")),
-        });
+        name = _loc("TERIOCK.FORMAT.Tagged", { name, tags: this._nameTags.join(_loc("TERIOCK.FORMAT.Separator")) });
       }
       return name.trim();
     }

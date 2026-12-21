@@ -14,7 +14,7 @@ const { fields } = foundry.data;
  */
 export default class ChangeQuantityAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.ChangeQuantity"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.changeQuantity"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { requires: { consumable: true }, type: "changeQuantity" });
@@ -78,7 +78,7 @@ export default class ChangeQuantityAutomation extends mixClasses(BaseAutomation,
   get formTips() {
     const tips = super.formTips;
     if (this.targetParent && !this.getNearestDocument()?.system?.consumption?.enabled) {
-      tips.unshift({ level: "error", text: "TERIOCK.AUTOMATIONS.ChangeQuantity.NOTIFICATIONS.parentNotConsumable" });
+      tips.unshift({ level: "error", text: "TERIOCK.AUTOMATION.ParentNotConsumable" });
     }
     return tips;
   }

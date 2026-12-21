@@ -19,40 +19,34 @@ export default function SpeciesPanelPart(Base) {
         {
           icon: icons.br,
           label: this.schema.fields.br.label,
-          wrappers: [_loc("TERIOCK.SYSTEMS.Species.PANELS.br", { value: this.br })],
+          wrappers: [_loc("TERIOCK.SPECIES.BR", { value: this.br })],
         },
         ...Panel.toChips(
           icons.lifespan,
-          "TERIOCK.SYSTEMS.Species.FIELDS.lifespan.enabled.label",
+          "TERIOCK.SPECIES.FIELDS.lifespan.enabled.label",
           this.lifespan.enabled
             ? [
               this.lifespan.adulthood
               && {
                 icon: icons.adulthood,
-                label: _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.adulthood", { value: this.lifespan.adulthood }),
+                label: _loc("TERIOCK.SPECIES.LIFESPAN.adulthood", { value: this.lifespan.adulthood }),
               },
               Number.isFinite(this.lifespan.max)
-                ? _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.max", { value: this.lifespan.max })
-                : _loc("TERIOCK.SYSTEMS.Species.PANELS.lifespan.infinite"),
+                ? _loc("TERIOCK.SPECIES.LIFESPAN.max", { value: this.lifespan.max })
+                : _loc("TERIOCK.SPECIES.LIFESPAN.infinite"),
             ]
             : [],
         ),
         ...Panel.toChips(
           icons.size,
-          "TERIOCK.SYSTEMS.Species.FIELDS.size.enabled.label",
+          "TERIOCK.SPECIES.FIELDS.size.enabled.label",
           this.size.enabled
             ? [
-              _loc("TERIOCK.SYSTEMS.Species.PANELS.size.value", { value: this.size.value }),
+              _loc("TERIOCK.SPECIES.SIZE.value", { value: this.size.value }),
               this.size.min && this.size.max
-              && {
-                icon: icons.minSize,
-                label: _loc("TERIOCK.SYSTEMS.Species.PANELS.size.min", { value: this.size.min }),
-              },
+              && { icon: icons.minSize, label: _loc("TERIOCK.SPECIES.SIZE.min", { value: this.size.min }) },
               this.size.min && this.size.max
-              && {
-                icon: icons.maxSize,
-                label: _loc("TERIOCK.SYSTEMS.Species.PANELS.size.max", { value: this.size.max }),
-              },
+              && { icon: icons.maxSize, label: _loc("TERIOCK.SPECIES.SIZE.max", { value: this.size.max }) },
             ]
             : [],
         ),

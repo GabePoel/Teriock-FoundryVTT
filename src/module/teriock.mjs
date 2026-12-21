@@ -288,10 +288,12 @@ foundry.helpers.Hooks.once("init", function() {
   // Configure Sheets
   // ----------------
 
-  const rs = (doc, sheet, label, options = {}) => {
+  const rs = (doc, sheet, options = {}) => {
+    const name = doc.documentName;
+    const type = options.types ? `TYPES.${name}.${options.types[0]}` : `DOCUMENT.${name}`;
     foundry.applications.apps.DocumentSheetConfig.registerSheet(doc, "teriock", sheet, {
-      label: `TERIOCK.SHEETS.${label}.LABEL`,
       makeDefault: true,
+      label: () => _loc("TERIOCK.SHEETS.TypeSheet", { type: _loc(type) }),
       ...options,
     });
   };
@@ -304,61 +306,74 @@ foundry.helpers.Hooks.once("init", function() {
   const su = s.utility;
 
   // Active Effect
-  rs(d.TeriockActiveEffect, se.AbilitySheet, "Ability", { types: ["ability"] });
-  rs(d.TeriockActiveEffect, se.ApplicableEffectSheet, "ApplicableEffect", { types: ["imbuement", "insanity"] });
-  rs(d.TeriockActiveEffect, se.ConditionSheet, "Condition", { types: ["condition"] });
-  rs(d.TeriockActiveEffect, se.DependeeSheet, "Dependee", { types: ["consequence", "holiday"] });
-  rs(d.TeriockActiveEffect, se.HackSheet, "Hack", { types: ["hack"] });
-  rs(d.TeriockActiveEffect, su.ChildSheet, "Child", { types: ["attunement", "fluency", "property", "resource"] });
-  rs(d.TeriockActiveEffect, su.PanelSheet, "Panel", { makeDefault: false, types: d.TeriockActiveEffect.TYPES });
+  rs(d.TeriockActiveEffect, se.AbilitySheet, { types: ["ability"] });
+  rs(d.TeriockActiveEffect, se.ApplicableEffectSheet, {
+    label: "TERIOCK.SHEETS.ApplicableEffect",
+    types: ["imbuement", "insanity"],
+  });
+  rs(d.TeriockActiveEffect, se.ConditionSheet, { types: ["condition"] });
+  rs(d.TeriockActiveEffect, se.DependeeSheet, { label: "TERIOCK.SHEETS.Dependee", types: ["consequence", "holiday"] });
+  rs(d.TeriockActiveEffect, se.HackSheet, { types: ["hack"] });
+  rs(d.TeriockActiveEffect, su.ChildSheet, {
+    label: "TERIOCK.SHEETS.Child",
+    types: ["attunement", "fluency", "property", "resource"],
+  });
+  rs(d.TeriockActiveEffect, su.PanelSheet, {
+    label: "TERIOCK.SHEETS.Panel",
+    makeDefault: false,
+    types: d.TeriockActiveEffect.TYPES,
+  });
 
   // Actor
-  rs(d.TeriockActor, sa.EnvironmentSheet, "Environment", { types: ["environment"] });
-  rs(d.TeriockActor, sa.InventorySheet, "Inventory", { types: ["inventory"] });
-  rs(d.TeriockActor, sa.PartySheet, "Party", { types: ["party"] });
-  rs(d.TeriockActor, sa.PlayableActorSheet, "Playable", { types: ["creature", "npc", "pc"] });
-  rs(d.TeriockActor, su.PanelSheet, "Panel", { makeDefault: false, types: d.TeriockActor.TYPES });
+  rs(d.TeriockActor, sa.EnvironmentSheet, { types: ["environment"] });
+  rs(d.TeriockActor, sa.InventorySheet, { types: ["inventory"] });
+  rs(d.TeriockActor, sa.PartySheet, { types: ["party"] });
+  rs(d.TeriockActor, sa.PlayableActorSheet, { label: "TERIOCK.SHEETS.Playable", types: ["creature", "npc", "pc"] });
+  rs(d.TeriockActor, su.PanelSheet, { label: "TERIOCK.SHEETS.Panel", makeDefault: false, types: d.TeriockActor.TYPES });
 
   // Ambient Light
-  rs(d.TeriockAmbientLightDocument, s.TeriockAmbientLightConfig, "AmbientLight");
+  rs(d.TeriockAmbientLightDocument, s.TeriockAmbientLightConfig);
 
   // Combatant
-  rs(d.TeriockCombatant, s.TeriockCombatantConfig, "Combatant");
+  rs(d.TeriockCombatant, s.TeriockCombatantConfig);
 
   // Combatant Group
-  rs(d.TeriockCombatantGroup, s.CombatantGroupConfig, "CombatantGroup");
+  rs(d.TeriockCombatantGroup, s.CombatantGroupConfig);
 
   // Item
-  rs(d.TeriockItem, s.EquipmentSheet, "Equipment", { types: ["equipment"] });
-  rs(d.TeriockItem, su.ChildSheet, "Child", { types: d.TeriockItem.TYPES.filter(t => t !== "equipment") });
-  rs(d.TeriockItem, su.PanelSheet, "Panel", { makeDefault: false, types: d.TeriockItem.TYPES });
+  rs(d.TeriockItem, s.EquipmentSheet, { types: ["equipment"] });
+  rs(d.TeriockItem, su.ChildSheet, {
+    label: "TERIOCK.SHEETS.Child",
+    types: d.TeriockItem.TYPES.filter(t => t !== "equipment"),
+  });
+  rs(d.TeriockItem, su.PanelSheet, { label: "TERIOCK.SHEETS.Panel", makeDefault: false, types: d.TeriockItem.TYPES });
 
   // Journal Entry
-  rs(d.TeriockJournalEntry, s.TeriockJournalEntrySheet, "Journal");
+  rs(d.TeriockJournalEntry, s.TeriockJournalEntrySheet);
 
   // Journal Entry Page
-  rs(d.TeriockJournalEntryPage, sp.RuleSheet, "Rule", { types: ["rule"] });
-  rs(d.TeriockJournalEntryPage, sp.ClassSheet, "Class", { types: ["class"] });
-  rs(d.TeriockJournalEntryPage, sp.BasePageSheet, "Harm", { types: ["harm"] });
-  rs(d.TeriockJournalEntryPage, sp.TableSheet, "Table", { types: ["table"] });
+  rs(d.TeriockJournalEntryPage, sp.RuleSheet, { types: ["rule"] });
+  rs(d.TeriockJournalEntryPage, sp.ClassSheet, { types: ["class"] });
+  rs(d.TeriockJournalEntryPage, sp.BasePageSheet, { types: ["harm"] });
+  rs(d.TeriockJournalEntryPage, sp.TableSheet, { types: ["table"] });
 
   // Level
-  rs(d.TeriockLevel, s.TeriockLevelConfig, "Level");
+  rs(d.TeriockLevel, s.TeriockLevelConfig);
 
   // Region
-  rs(d.TeriockRegionDocument, s.TeriockRegionConfig, "Region");
+  rs(d.TeriockRegionDocument, s.TeriockRegionConfig);
 
   // Region Behavior
-  rs(d.TeriockRegionBehavior, s.TeriockRegionBehaviorConfig, "RegionBehavior");
+  rs(d.TeriockRegionBehavior, s.TeriockRegionBehaviorConfig);
 
   // Roll Table
-  rs(d.TeriockRollTable, s.TeriockRollTableSheet, "RollTable");
+  rs(d.TeriockRollTable, s.TeriockRollTableSheet);
 
   // Scene
-  rs(d.TeriockScene, s.TeriockSceneConfig, "Scene");
+  rs(d.TeriockScene, s.TeriockSceneConfig);
 
   // Table Result
-  rs(d.TeriockTableResult, s.TeriockTableResultConfig, "TableResult");
+  rs(d.TeriockTableResult, s.TeriockTableResultConfig);
 
   // Configure Dice
   // ==============

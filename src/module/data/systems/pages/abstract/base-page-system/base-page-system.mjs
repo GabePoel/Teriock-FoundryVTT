@@ -22,7 +22,7 @@ export default class BasePageSystem
   extends mixClasses(TypeDataModel, BaseSystemMixin, UncommonSystemMixin, IdentifierSystemMixin, ReferenceSystemMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BasePage"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.PAGE"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {

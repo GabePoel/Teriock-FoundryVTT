@@ -20,7 +20,7 @@ export default class AttackRollExecution extends mixClasses(BaseExecution, Attac
 
   /** @inheritDoc */
   get name() {
-    return _loc("TERIOCK.ROLLS.Attack.label");
+    return _loc("TERIOCK.DICE.AttackRoll");
   }
 
   /**

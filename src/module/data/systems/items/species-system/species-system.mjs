@@ -47,7 +47,7 @@ export default class SpeciesSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Species"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SPECIES"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -57,6 +57,7 @@ export default class SpeciesSystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.species,
     importable: true,
     initialCompetence: 1,
+    labelPlural: "TYPES.Item.species",
     type: "species",
   });
 
@@ -65,21 +66,21 @@ export default class SpeciesSystem
     return Object.assign(super.defineSchema(), {
       br: new fields.NumberField({ info: "core:battle-rating", initial: 1 }),
       lifespan: new fields.SchemaField({
-        adulthood: new fields.NumberField({ initial: 0, min: 0, placeholder: _loc("TERIOCK.COMMON.None") }),
+        adulthood: new fields.NumberField({ initial: 0, min: 0, placeholder: _loc("COMMON.None") }),
         enabled: new fields.BooleanField({ initial: false }),
         max: new fields.ExtendedNumberField({ min: 0, required: true }),
       }, { info: "core:aging" }),
       size: new fields.SchemaField({
         enabled: new fields.BooleanField({ initial: true }),
-        max: new fields.NumberField({ placeholder: _loc("TERIOCK.COMMON.None") }),
-        min: new fields.NumberField({ placeholder: _loc("TERIOCK.COMMON.None") }),
+        max: new fields.NumberField({ placeholder: _loc("COMMON.None") }),
+        min: new fields.NumberField({ placeholder: _loc("COMMON.None") }),
         value: new fields.NumberField({
           initial: TERIOCK.CONFIG.actor.defaults.size,
           min: 0,
           nullable: false,
           placeholder: `${TERIOCK.CONFIG.actor.defaults.size}`,
           validate: validateNonZero,
-          validationError: _loc("TERIOCK.SYSTEMS.Species.FIELDS.size.value.zeroValidationError"),
+          validationError: _loc("TERIOCK.SPECIES.FIELDS.size.value.zeroValidationError"),
         }),
       }, { info: "core:size" }),
     });
@@ -100,7 +101,7 @@ export default class SpeciesSystem
     if (!this.size.enabled || this.size.value === actor.system._source.size.value) { return; }
     const proceed = await TeriockDialog.confirm({
       content: await TeriockTextEditor.enrichHTML(
-        _loc("TERIOCK.DIALOGS.ChangeSize.content", {
+        _loc("TERIOCK.ACTOR.ChangeSizeContent", {
           actor: `@UUID[${actor.uuid}]`,
           actorSize: actor.system._source.size.value,
           species: `@UUID[${this.parent.uuid}]`,
@@ -111,7 +112,7 @@ export default class SpeciesSystem
       position: { width: 400 },
       window: {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.confirm, "title"),
-        title: _loc("TERIOCK.DIALOGS.ChangeSize.title"),
+        title: _loc("TERIOCK.ACTOR.ChangeSizeTitle"),
       },
     });
     if (proceed) { await actor.update({ "system.size.value": this.size.value }); }

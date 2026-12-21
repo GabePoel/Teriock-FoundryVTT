@@ -63,7 +63,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
   _getEntryContextOptions() {
     return [...super._getEntryContextOptions(), {
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.expand, "contextMenu"),
-      label: "TERIOCK.MESSAGE.Menu.expandAll",
+      label: "TERIOCK.CHAT.ExpandAll",
       onClick: (_ev, li) => {
         li.querySelectorAll(".collapsible[data-collapsible-id]").forEach(el => {
           this._toggleCollapsed(el.dataset.collapsibleId, false);
@@ -72,7 +72,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       visible: li => Boolean(li.querySelector(".collapsible.collapsed")),
     }, {
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.collapse, "contextMenu"),
-      label: "TERIOCK.MESSAGE.Menu.collapseAll",
+      label: "TERIOCK.CHAT.CollapseAll",
       onClick: (_ev, li) => {
         li.querySelectorAll(".collapsible[data-collapsible-id]").forEach(el => {
           this._toggleCollapsed(el.dataset.collapsibleId, true);
@@ -81,7 +81,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       visible: li => Boolean(li.querySelector(".collapsible:not(.collapsed)")),
     }, {
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.openWindow, "contextMenu"),
-      label: "TERIOCK.SYSTEMS.Common.MENU.openSource",
+      label: "TERIOCK.DOCUMENT.OpenSource",
       onClick: async (_ev, li) => {
         const message = game.messages.get(li.dataset.messageId);
         const doc = await fromUuid(message?.system?.origin);
@@ -105,7 +105,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       },
     }, {
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity, "contextMenu"),
-      label: "TERIOCK.MESSAGE.Affinities.check",
+      label: "TERIOCK.AFFINITY.Check",
       onClick: async (_ev, li) => await game.messages.get(li.dataset.messageId)?.system.checkAffinities(),
       visible: li => Boolean(game.messages.get(li.dataset.messageId)?.system.showAffinities),
     }];

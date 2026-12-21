@@ -220,7 +220,7 @@ export default class BaseRoll extends Roll {
   _getFormulaContextOptions(config = {}) {
     return [{
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.roll.reroll, "contextMenu"),
-      label: "TERIOCK.ROLLS.Base.reroll",
+      label: "TERIOCK.DICE.Reroll",
       onClick: async () => {
         const newRoll = this.clone();
         await newRoll.evaluate();

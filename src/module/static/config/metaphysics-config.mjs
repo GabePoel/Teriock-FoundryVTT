@@ -2,43 +2,44 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { wikiIndexToConfig } from "../../utils/_module.mjs";
 import { thumbnails } from "../display/_module.mjs";
 
+/**
+ * Levels of an effect type.
+ * @param {string} type
+ * @returns {Record<number, { label: string, short: string }>}
+ */
+function levels(type) {
+  const entries = ["minor", "full", "greater"].map((
+    level,
+    i,
+  ) => [i + 1, {
+    label: "TERIOCK.METAPHYSICS.TypedLevel",
+    labelData: { level: `TERIOCK.METAPHYSICS.LEVELS.${level}`, type: `TERIOCK.METAPHYSICS.EFFECT_TYPES.${type}` },
+    short: `TERIOCK.METAPHYSICS.LEVELS.${level}`,
+  }]);
+  return { 0: { label: "COMMON.None", short: "COMMON.None" }, ...Object.fromEntries(entries) };
+}
+
 export default {
-  domains: wikiIndexToConfig("domain", "TERIOCK.TERMS.Domains"),
-  effectTypes: wikiIndexToConfig("effect", "TERIOCK.TERMS.EffectTypes"),
+  domains: wikiIndexToConfig("domain", "TERIOCK.METAPHYSICS.DOMAINS"),
+  effectTypes: wikiIndexToConfig("effect", "TERIOCK.METAPHYSICS.EFFECT_TYPES"),
   elements: {
-    celestial: { img: thumbnails.manifest.element.celestial, label: "TERIOCK.TERMS.Elements.celestial", special: true },
-    flame: { img: thumbnails.manifest.element.flame, label: "TERIOCK.TERMS.Elements.flame" },
-    life: { img: thumbnails.manifest.element.life, label: "TERIOCK.TERMS.Elements.life" },
-    nature: { img: thumbnails.manifest.element.nature, label: "TERIOCK.TERMS.Elements.nature" },
-    necromancy: { img: thumbnails.manifest.element.necromancy, label: "TERIOCK.TERMS.Elements.necromancy" },
-    storm: { img: thumbnails.manifest.element.storm, label: "TERIOCK.TERMS.Elements.storm" },
+    celestial: {
+      img: thumbnails.manifest.element.celestial,
+      label: "TERIOCK.METAPHYSICS.ELEMENTS.celestial",
+      special: true,
+    },
+    flame: { img: thumbnails.manifest.element.flame, label: "TERIOCK.METAPHYSICS.ELEMENTS.flame" },
+    life: { img: thumbnails.manifest.element.life, label: "TERIOCK.METAPHYSICS.ELEMENTS.life" },
+    nature: { img: thumbnails.manifest.element.nature, label: "TERIOCK.METAPHYSICS.ELEMENTS.nature" },
+    necromancy: { img: thumbnails.manifest.element.necromancy, label: "TERIOCK.METAPHYSICS.ELEMENTS.necromancy" },
+    storm: { img: thumbnails.manifest.element.storm, label: "TERIOCK.METAPHYSICS.ELEMENTS.storm" },
   },
-  illusionLevels: {
-    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
-    1: { label: "TERIOCK.EFFECTS.IllusionLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
-    2: { label: "TERIOCK.EFFECTS.IllusionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
-    3: { label: "TERIOCK.EFFECTS.IllusionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
-  },
-  insanityLevels: {
-    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
-    1: { label: "TERIOCK.EFFECTS.InsanityLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
-    2: { label: "TERIOCK.EFFECTS.InsanityLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
-    3: { label: "TERIOCK.EFFECTS.InsanityLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
-  },
+  illusionLevels: levels("illusion"),
+  insanityLevels: levels("insanity"),
   levelEffectTypes: ["illusion", "insanity", "transformation", "vision"],
-  powerSources: wikiIndexToConfig("source", "TERIOCK.TERMS.PowerSources"),
-  transformationLevels: {
-    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
-    1: { label: "TERIOCK.EFFECTS.TransformationLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
-    2: { label: "TERIOCK.EFFECTS.TransformationLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
-    3: { label: "TERIOCK.EFFECTS.TransformationLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
-  },
-  visionLevels: {
-    0: { label: "TERIOCK.COMMON.None", short: "TERIOCK.COMMON.None" },
-    1: { label: "TERIOCK.EFFECTS.VisionLevel.minor", short: "TERIOCK.EFFECTS.Level.minor" },
-    2: { label: "TERIOCK.EFFECTS.VisionLevel.full", short: "TERIOCK.EFFECTS.Level.full" },
-    3: { label: "TERIOCK.EFFECTS.VisionLevel.greater", short: "TERIOCK.EFFECTS.Level.greater" },
-  },
+  powerSources: wikiIndexToConfig("source", "TERIOCK.METAPHYSICS.POWER_SOURCES"),
+  transformationLevels: levels("transformation"),
+  visionLevels: levels("vision"),
 };
 
 preLocalizeObject("CONFIG.metaphysics.domains", { key: "label" });

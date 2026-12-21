@@ -13,13 +13,11 @@ export default class ArchetypeSystem
   extends mixClasses(BaseItemSystem, ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Archetype"];
-
-  /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.archetype,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.archetype,
     initialCompetence: 1,
+    labelPlural: "TYPES.Item.archetypes",
     tags: { developer: true },
     type: "archetype",
   });
@@ -31,11 +29,7 @@ export default class ArchetypeSystem
 
   /** @inheritDoc */
   get _panelChips() {
-    return Panel.toChips(
-      teriock.data.systems.items.RankSystem.metadata.icon,
-      "TERIOCK.DOCUMENTS.Item.rank.plural",
-      this.classNames,
-    );
+    return Panel.toChips(teriock.data.systems.items.RankSystem.metadata.icon, "TYPES.Item.ranks", this.classNames);
   }
 
   /**

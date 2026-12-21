@@ -30,7 +30,7 @@ export default class HarmSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Harm"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.HARM"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -72,7 +72,7 @@ export default class HarmSystem
   get _panelChips() {
     return [{
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
-      label: _loc("TERIOCK.SYSTEMS.Harm.FIELDS.duration.label"),
+      label: _loc("TERIOCK.HARM.FIELDS.duration.label"),
       wrappers: [this.duration.tag],
     }, ...this._metaphysicsChips];
   }
@@ -110,7 +110,7 @@ export default class HarmSystem
     return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {
       description: `<p>@Embed[${this.parent.identifier} description inline]</p>`,
       duration: { expiry: null, seconds: seconds >= TERIOCK.CONST.INF / 10 ? undefined : seconds },
-      name: _loc("TERIOCK.SYSTEMS.Harm.EMBED.effectName", {
+      name: _loc("TERIOCK.HARM.EffectName", {
         name: this.parent.name,
         type: _loc(TERIOCK.CONFIG.command[this.subtype].label),
       }),

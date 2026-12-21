@@ -180,9 +180,7 @@ export default class TeriockActiveEffect
    * @returns {string|null}
    */
   get remainingString() {
-    return this.duration.remaining < Infinity
-      ? this.duration.label
-      : _loc("TERIOCK.SYSTEMS.BaseEffect.PANELS.noTimeLimit");
+    return this.duration.remaining < Infinity ? this.duration.label : _loc("TERIOCK.EFFECT.NoTimeLimit");
   }
 
   /**

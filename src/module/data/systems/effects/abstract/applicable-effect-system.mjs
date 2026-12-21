@@ -32,9 +32,6 @@ export default class ApplicableEffectSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Applicable"];
-
-  /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     automationTags: { passive: true, triggered: true },
     childTypes: ["ability", "fluency", "property", "resource"],
@@ -76,7 +73,7 @@ export default class ApplicableEffectSystem
   get _durationChip() {
     return {
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
-      label: _loc("TERIOCK.SYSTEMS.Applicable.PANELS.duration"),
+      label: _loc("EFFECT.DURATION.Label"),
       wrappers: [this.parent.remainingString],
     };
   }
@@ -93,7 +90,7 @@ export default class ApplicableEffectSystem
   get _statusChips() {
     return Panel.toChips(
       teriock.data.systems.effects.ConditionSystem.metadata.icon,
-      "TERIOCK.SYSTEMS.Applicable.PANELS.conditions",
+      "TYPES.ActiveEffect.conditions",
       Array.from(this.parent.statuses, status => CONFIG.statusEffects[status]?.name ?? status),
     );
   }
@@ -105,7 +102,7 @@ export default class ApplicableEffectSystem
 
   /** @inheritDoc */
   get executionLabel() {
-    return _loc("TERIOCK.SYSTEMS.Condition.USAGE.use", { value: this.parent.name });
+    return _loc("TERIOCK.CONDITION.RollToRemoveNamed", { value: this.parent.name });
   }
 
   /** @inheritDoc */

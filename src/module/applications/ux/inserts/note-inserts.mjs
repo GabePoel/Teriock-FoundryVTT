@@ -1,5 +1,3 @@
-const title = (s) => s === "fanwar" ? "FanWar" : s.capitalize();
-
 /** @type {ProseMirrorInsert} */
 const noteInserts = {
   action: "teriock.notes",
@@ -7,10 +5,10 @@ const noteInserts = {
     return {
       action: `teriock.note-${level}`,
       html: `<aside class="notification ${level}"><selection>Add text here.</selection></aside>`,
-      title: `TERIOCK.COMMON.${title(level)}`,
+      title: `TERIOCK.EDITOR.NOTES.${level}`,
     };
   }),
-  title: "TERIOCK.COMMON.Notes",
+  title: "TERIOCK.EDITOR.Notes",
 };
 
 export default noteInserts;

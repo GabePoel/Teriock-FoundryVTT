@@ -39,8 +39,8 @@ export default class TeriockTableResultConfig extends TableResultConfig {
     const documentUuidGroup = result.sheet?.querySelector(".form-group:has(document-tags[name=\"documentUuid\"])");
     if (documentUuidGroup) {
       const field = new IdentifierField({
-        hint: _loc("TERIOCK.SHEETS.TableResult.documentIdentifier.hint"),
-        label: _loc("TERIOCK.SHEETS.TableResult.documentIdentifier.label"),
+        hint: _loc("TERIOCK.TABLE_RESULT.FIELDS.documentIdentifier.hint"),
+        label: _loc("TERIOCK.TABLE_RESULT.FIELDS.documentIdentifier.label"),
       });
       documentUuidGroup.after(
         field.toFormGroup({ rootId: this.id }, {

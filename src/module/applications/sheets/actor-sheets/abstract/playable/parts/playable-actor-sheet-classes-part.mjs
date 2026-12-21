@@ -18,10 +18,10 @@ export default function PlayableActorSheetClassesPart(Base) {
     static async #previewGroupRank() {
       return [{
         docs: this.document.previewed.getTypeSync("rank"),
-        empty: _loc("TERIOCK.DOCUMENTS.Item.rank.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.Item.ranks").toLocaleLowerCase(game.i18n.lang),
       }, {
         docs: this.document.previewed.getTypeSync("archetype"),
-        empty: _loc("TERIOCK.DOCUMENTS.Item.archetype.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.Item.archetypes").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }];
     }

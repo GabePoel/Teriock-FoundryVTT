@@ -4,20 +4,20 @@ import { icons } from "../display/_module.mjs";
 export default {
   components: {
     keys: {
-      material: "TERIOCK.COSTS.Components.material",
-      somatic: "TERIOCK.COSTS.Components.somatic",
-      verbal: "TERIOCK.COSTS.Components.verbal",
+      material: "TERIOCK.COST.COMPONENTS.material",
+      somatic: "TERIOCK.COST.COMPONENTS.somatic",
+      verbal: "TERIOCK.COST.COMPONENTS.verbal",
 
-      break: "TERIOCK.COSTS.Components.break",
-      hack: "TERIOCK.COSTS.Components.hack",
+      break: "TERIOCK.COST.COMPONENTS.break",
+      hack: "TERIOCK.COST.COMPONENTS.hack",
 
-      other: "TERIOCK.COSTS.Components.other",
+      other: "TERIOCK.COST.COMPONENTS.other",
     },
   },
   tweaks: {
-    adept: { icon: icons.manifest.form.special, label: "TERIOCK.COSTS.Tweaks.adept", multiplier: -1, primary: "mp" },
-    gifted: { icon: icons.manifest.form.gifted, label: "TERIOCK.COSTS.Tweaks.gifted", multiplier: 1, primary: "mp" },
-    inept: { icon: icons.manifest.form.flaw, label: "TERIOCK.COSTS.Tweaks.inept", multiplier: 1, primary: "mp" },
+    adept: { icon: icons.manifest.form.special, label: "TERIOCK.COST.TWEAKS.adept", multiplier: -1, primary: "mp" },
+    gifted: { icon: icons.manifest.form.gifted, label: "TERIOCK.COST.TWEAKS.gifted", multiplier: 1, primary: "mp" },
+    inept: { icon: icons.manifest.form.flaw, label: "TERIOCK.COST.TWEAKS.inept", multiplier: 1, primary: "mp" },
   },
 };
 

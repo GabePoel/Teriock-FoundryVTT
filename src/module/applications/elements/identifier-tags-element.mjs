@@ -27,8 +27,8 @@ export default class HTMLIdentifierTagsElement extends HTMLSuggestionTagsElement
   /** @inheritDoc */
   static labels = {
     ...super.labels,
-    add: "TERIOCK.ELEMENTS.IDENTIFIER_TAGS.add",
-    remove: "TERIOCK.ELEMENTS.IDENTIFIER_TAGS.remove",
+    add: "TERIOCK.ELEMENTS.IDENTIFIER_TAGS.Add",
+    remove: "TERIOCK.ELEMENTS.IDENTIFIER_TAGS.Remove",
   };
 
   /** @inheritDoc */
@@ -41,7 +41,7 @@ export default class HTMLIdentifierTagsElement extends HTMLSuggestionTagsElement
    */
   static create(config) {
     const types = config.types ?? [];
-    config.placeholder ||= _loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.placeholder", {
+    config.placeholder ||= _loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.Placeholder", {
       type: types.length ? types.map(t => getTypeLabel(t) ?? t).join(", ") : _loc("TERIOCK.COMMON.Identifier"),
     });
     const tags = super.create(config);
@@ -88,30 +88,30 @@ export default class HTMLIdentifierTagsElement extends HTMLSuggestionTagsElement
       fromUuid(data.uuid).then(d => {
         const identifier = d?.documentMetadata?.identifier.track ? d.identifier : null;
         if (identifier) { this._tryAdd(identifier); }
-        else { ui.notifications.error("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.noIdentifier", { localize: true }); }
+        else { ui.notifications.error("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.NoIdentifier", { localize: true }); }
       });
       return;
     }
-    ui.notifications.error("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.noIdentifier", { localize: true });
+    ui.notifications.error("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.NoIdentifier", { localize: true });
   }
 
   /** @inheritDoc */
   _resolveTag(identifier) {
     identifier = identifier.split(":").map(part => toSlug(part)).join(":");
-    if (!identifier) { throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorBlank")); }
+    if (!identifier) { throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorBlank")); }
     const types = this.types;
     if (!validateIdentifier(identifier, { types })) {
       const parsed = parseIdentifier(identifier);
-      if (!parsed.type) { throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorRequireType")); }
+      if (!parsed.type) { throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorRequireType")); }
       if (types.length) {
         throw new Error(
-          _loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorWrongType", {
+          _loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorWrongType", {
             provided: parsed.type,
             required: listFormat(types, { type: "disjunction" }),
           }),
         );
       }
-      throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorRequireType"));
+      throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorRequireType"));
     }
     return [identifier, game.teriock.identifiers.getName(identifier) ?? identifier];
   }

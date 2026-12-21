@@ -132,8 +132,8 @@ function select(method, filter, title, types = ["equipment"]) {
     const chosen = await teriock.applications.dialogs.DocumentSelector.selectMulti(
       types.flatMap(t => actor.previewedTypes[t]).filter(filter),
       {
-        hint: _loc(`TERIOCK.COMMANDS.${method.capitalize()}.hint`),
-        noDocumentsMessage: _loc("TERIOCK.DIALOGS.Common.ERRORS.noRelevantItems"),
+        hint: _loc(`TERIOCK.COMMAND.${method.capitalize()}.hint`),
+        noDocumentsMessage: _loc("TERIOCK.WARNING.NoRelevantItems"),
         title: _loc(title),
       },
     );
@@ -165,14 +165,14 @@ const commandConfig = {
   damage: {
     aliases: ["dmg"],
     icon: icons.manifest.effect.damage,
-    label: "TERIOCK.COMMANDS.Damage.label",
+    label: "TERIOCK.COMMAND.Damage.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Damage.deal",
+      deal: "TERIOCK.COMMAND.Damage.deal",
       integer: true,
       min: 0,
       morganti: true,
-      take: "TERIOCK.COMMANDS.Damage.take",
-      tooltip: "TERIOCK.COMMANDS.Damage.tooltip",
+      take: "TERIOCK.COMMAND.Damage.take",
+      tooltip: "TERIOCK.COMMAND.Damage.tooltip",
     },
     playable: true,
     reverse: "healing",
@@ -183,14 +183,14 @@ const commandConfig = {
   drain: {
     aliases: ["drn"],
     icon: icons.manifest.effect.drain,
-    label: "TERIOCK.COMMANDS.Drain.label",
+    label: "TERIOCK.COMMAND.Drain.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Drain.deal",
+      deal: "TERIOCK.COMMAND.Drain.deal",
       integer: true,
       min: 0,
       morganti: true,
-      take: "TERIOCK.COMMANDS.Drain.take",
-      tooltip: "TERIOCK.COMMANDS.Drain.tooltip",
+      take: "TERIOCK.COMMAND.Drain.take",
+      tooltip: "TERIOCK.COMMAND.Drain.tooltip",
     },
     playable: true,
     reverse: "revitalizing",
@@ -200,12 +200,12 @@ const commandConfig = {
   },
   wither: {
     icon: icons.manifest.effect.wither,
-    label: "TERIOCK.COMMANDS.Wither.label",
+    label: "TERIOCK.COMMAND.Wither.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Wither.deal",
+      deal: "TERIOCK.COMMAND.Wither.deal",
       integer: true,
-      take: "TERIOCK.COMMANDS.Wither.take",
-      tooltip: "TERIOCK.COMMANDS.Wither.tooltip",
+      take: "TERIOCK.COMMAND.Wither.take",
+      tooltip: "TERIOCK.COMMAND.Wither.tooltip",
     },
     playable: true,
     rollData: ["drain.wither"],
@@ -217,13 +217,13 @@ const commandConfig = {
 
   healing: {
     icon: icons.manifest.effect.heal,
-    label: "TERIOCK.COMMANDS.Healing.label",
+    label: "TERIOCK.COMMAND.Healing.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Healing.deal",
+      deal: "TERIOCK.COMMAND.Healing.apply",
       integer: true,
       min: 0,
-      take: "TERIOCK.COMMANDS.Healing.take",
-      tooltip: "TERIOCK.COMMANDS.Healing.tooltip",
+      take: "TERIOCK.COMMAND.Healing.apply",
+      tooltip: "TERIOCK.COMMAND.Healing.tooltip",
     },
     playable: true,
     reverse: "damage",
@@ -233,13 +233,13 @@ const commandConfig = {
   },
   revitalizing: {
     icon: icons.manifest.effect.revitalize,
-    label: "TERIOCK.COMMANDS.Revitalizing.label",
+    label: "TERIOCK.COMMAND.Revitalizing.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Revitalizing.deal",
+      deal: "TERIOCK.COMMAND.Revitalizing.apply",
       integer: true,
       min: 0,
-      take: "TERIOCK.COMMANDS.Revitalizing.take",
-      tooltip: "TERIOCK.COMMANDS.Revitalizing.tooltip",
+      take: "TERIOCK.COMMAND.Revitalizing.apply",
+      tooltip: "TERIOCK.COMMAND.Revitalizing.tooltip",
     },
     playable: true,
     reverse: "drain",
@@ -251,12 +251,12 @@ const commandConfig = {
   gainTempHp: {
     aliases: ["gth"],
     icon: icons.manifest.command.tempHp,
-    label: "TERIOCK.COMMANDS.GainTempHp.label",
+    label: "TERIOCK.ACTOR.FIELDS.hp.temp.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.GainTempHp.deal",
+      deal: "TERIOCK.COMMAND.GainTempHp.apply",
       integer: true,
-      take: "TERIOCK.COMMANDS.GainTempHp.take",
-      tooltip: "TERIOCK.COMMANDS.GainTempHp.tooltip",
+      take: "TERIOCK.COMMAND.GainTempHp.apply",
+      tooltip: "TERIOCK.COMMAND.GainTempHp.tooltip",
     },
     playable: true,
     slug: "gain-temp-hp",
@@ -273,12 +273,12 @@ const commandConfig = {
   gainTempMp: {
     aliases: ["gtm"],
     icon: icons.manifest.command.tempMp,
-    label: "TERIOCK.COMMANDS.GainTempMp.label",
+    label: "TERIOCK.ACTOR.FIELDS.mp.temp.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.GainTempMp.deal",
+      deal: "TERIOCK.COMMAND.GainTempMp.apply",
       integer: true,
-      take: "TERIOCK.COMMANDS.GainTempMp.take",
-      tooltip: "TERIOCK.COMMANDS.GainTempMp.tooltip",
+      take: "TERIOCK.COMMAND.GainTempMp.apply",
+      tooltip: "TERIOCK.COMMAND.GainTempMp.tooltip",
     },
     playable: true,
     slug: "gain-temp-mp",
@@ -295,13 +295,13 @@ const commandConfig = {
   setTempHp: {
     aliases: ["sth"],
     icon: icons.manifest.command.tempHp,
-    label: "TERIOCK.COMMANDS.SetTempHp.label",
+    label: "TERIOCK.ACTOR.FIELDS.hp.temp.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.SetTempHp.deal",
+      deal: "TERIOCK.COMMAND.SetTempHp.apply",
       integer: true,
       min: 0,
-      take: "TERIOCK.COMMANDS.SetTempHp.take",
-      tooltip: "TERIOCK.COMMANDS.SetTempHp.tooltip",
+      take: "TERIOCK.COMMAND.SetTempHp.apply",
+      tooltip: "TERIOCK.COMMAND.SetTempHp.tooltip",
     },
     playable: true,
     slug: "set-temp-hp",
@@ -312,13 +312,13 @@ const commandConfig = {
   setTempMp: {
     aliases: ["stm"],
     icon: icons.manifest.command.tempMp,
-    label: "TERIOCK.COMMANDS.SetTempMp.label",
+    label: "TERIOCK.ACTOR.FIELDS.mp.temp.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.SetTempMp.deal",
+      deal: "TERIOCK.COMMAND.SetTempMp.apply",
       integer: true,
       min: 0,
-      take: "TERIOCK.COMMANDS.SetTempMp.take",
-      tooltip: "TERIOCK.COMMANDS.SetTempMp.tooltip",
+      take: "TERIOCK.COMMAND.SetTempMp.apply",
+      tooltip: "TERIOCK.COMMAND.SetTempMp.tooltip",
     },
     playable: true,
     slug: "set-temp-mp",
@@ -329,13 +329,13 @@ const commandConfig = {
 
   hide: {
     icon: icons.manifest.ui.hide,
-    label: "TERIOCK.COMMANDS.Hide.label",
+    label: "TERIOCK.COMMAND.Hide.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Hide.deal",
+      deal: "TERIOCK.COMMAND.Hide.apply",
       integer: true,
       nullable: true,
-      take: "TERIOCK.COMMANDS.Hide.take",
-      tooltip: "TERIOCK.COMMANDS.Hide.tooltip",
+      take: "TERIOCK.COMMAND.Hide.apply",
+      tooltip: "TERIOCK.COMMAND.Hide.tooltip",
     },
     playable: true,
     slug: "hide",
@@ -345,13 +345,13 @@ const commandConfig = {
   },
   perceive: {
     icon: icons.manifest.ui.show,
-    label: "TERIOCK.COMMANDS.Perceive.label",
+    label: "TERIOCK.COMMAND.Perceive.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Perceive.deal",
+      deal: "TERIOCK.COMMAND.Perceive.apply",
       integer: true,
       nullable: true,
-      take: "TERIOCK.COMMANDS.Perceive.take",
-      tooltip: "TERIOCK.COMMANDS.Perceive.tooltip",
+      take: "TERIOCK.COMMAND.Perceive.apply",
+      tooltip: "TERIOCK.COMMAND.Perceive.tooltip",
     },
     playable: true,
     slug: "perceive",
@@ -363,12 +363,12 @@ const commandConfig = {
   earn: {
     armaments: true,
     icon: icons.manifest.stat.gp,
-    label: "TERIOCK.COMMANDS.Earn.label",
+    label: "TERIOCK.COMMAND.Earn.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Earn.deal",
+      deal: "TERIOCK.COMMAND.Earn.deal",
       options: ["currencies", "debt", "equipmentTypes", "mode", "toDebt"],
-      take: "TERIOCK.COMMANDS.Earn.take",
-      tooltip: ({ amount }) => _loc("TERIOCK.COMMANDS.Earn.tooltip", { amount: formatGp(amount) }),
+      take: "TERIOCK.COMMAND.Earn.take",
+      tooltip: ({ amount }) => _loc("TERIOCK.COMMAND.Earn.tooltip", { amount: formatGp(amount) }),
     },
     reverse: "pay",
     slug: "earn",
@@ -385,12 +385,12 @@ const commandConfig = {
   },
   kill: {
     icon: icons.manifest.effect.kill,
-    label: "TERIOCK.COMMANDS.Kill.label",
+    label: "TERIOCK.COMMAND.Kill.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Kill.deal",
+      deal: "TERIOCK.COMMAND.Kill.apply",
       integer: true,
-      take: "TERIOCK.COMMANDS.Kill.take",
-      tooltip: "TERIOCK.COMMANDS.Kill.tooltip",
+      take: "TERIOCK.COMMAND.Kill.apply",
+      tooltip: "TERIOCK.COMMAND.Kill.tooltip",
     },
     playable: true,
     slug: "kill",
@@ -403,12 +403,12 @@ const commandConfig = {
   pay: {
     armaments: true,
     icon: icons.manifest.stat.gp,
-    label: "TERIOCK.COMMANDS.Pay.label",
+    label: "TERIOCK.COMMAND.Pay.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Pay.deal",
+      deal: "TERIOCK.COMMAND.Pay.deal",
       options: ["currencies", "debt", "equipmentTypes", "mode", "toDebt"],
-      take: "TERIOCK.COMMANDS.Pay.take",
-      tooltip: ({ amount }) => _loc("TERIOCK.COMMANDS.Pay.tooltip", { amount: formatGp(amount) }),
+      take: "TERIOCK.COMMAND.Pay.take",
+      tooltip: ({ amount }) => _loc("TERIOCK.COMMAND.Pay.tooltip", { amount: formatGp(amount) }),
     },
     reverse: "earn",
     slug: "pay",
@@ -425,12 +425,12 @@ const commandConfig = {
   },
   sleep: {
     icon: icons.manifest.effect.sleep,
-    label: "TERIOCK.COMMANDS.Sleep.label",
+    label: "TERIOCK.COMMAND.Sleep.label",
     numeric: {
-      deal: "TERIOCK.COMMANDS.Sleep.deal",
+      deal: "TERIOCK.COMMAND.Sleep.apply",
       integer: true,
-      take: "TERIOCK.COMMANDS.Sleep.take",
-      tooltip: "TERIOCK.COMMANDS.Sleep.tooltip",
+      take: "TERIOCK.COMMAND.Sleep.apply",
+      tooltip: "TERIOCK.COMMAND.Sleep.tooltip",
     },
     playable: true,
     slug: "sleep",
@@ -447,8 +447,8 @@ const commandConfig = {
     reverse: "remove",
     slug: "apply",
     label: options => options?.status
-      ? _loc("TERIOCK.COMMANDS.Status.applyNamed", { name: CONFIG.statusEffects[options.status]?.name })
-      : _loc("TERIOCK.COMMANDS.Status.applyUnnamed"),
+      ? _loc("TERIOCK.COMMON.ApplyNamed", { name: CONFIG.statusEffects[options.status]?.name })
+      : _loc("TERIOCK.COMMAND.Status.ApplyUnnamed"),
     operations: (actor, { status }) => {
       if (!status) { return []; }
       return validateIdentifier(status, { strict: true })
@@ -460,7 +460,7 @@ const commandConfig = {
   attack: {
     execute: each((a, { armamentId, ...o }) => a.system.rollAttack({ ...o, armament: a.items.get(armamentId) })),
     icon: icons.manifest.interaction.attack,
-    label: "TERIOCK.COMMANDS.Attack.label",
+    label: "TERIOCK.COMMAND.Attack.label",
     playable: true,
     reverse: "attack",
     shared: true,
@@ -469,19 +469,16 @@ const commandConfig = {
   attune: {
     armaments: true,
     common: true,
-    execute: select("attune", d => !d.system.isAttuned, "TERIOCK.SYSTEMS.Attunable.MENU.attune", [
-      "equipment",
-      "mount",
-    ]),
+    execute: select("attune", d => !d.system.isAttuned, "TERIOCK.ATTUNABLE.Attune", ["equipment", "mount"]),
     icon: icons.manifest.attunable.attune,
-    label: "TERIOCK.SYSTEMS.Attunable.MENU.attune",
+    label: "TERIOCK.ATTUNABLE.Attune",
     reverse: "deattune",
     slug: "attune",
   },
   awaken: {
     common: true,
     icon: icons.manifest.effect.awaken,
-    label: "TERIOCK.EFFECTS.Common.awaken",
+    label: "TERIOCK.COMMAND.Awaken.label",
     playable: true,
     slug: "awaken",
     trigger: true,
@@ -498,14 +495,14 @@ const commandConfig = {
       await teriock.executions.actor.DeathBagExecution.create({}, { source: a });
     }),
     icon: icons.manifest.execution.deathBag,
-    label: "TERIOCK.EFFECTS.Common.bag",
+    label: "TERIOCK.COMMAND.DeathBag.label",
     playable: true,
     slug: "bag",
   },
   cover: {
     args: ["amount"],
     icon: icons.manifest.cover.full,
-    label: "TERIOCK.COMMANDS.Cover.label",
+    label: "TERIOCK.COMMAND.Cover.label",
     playable: true,
     reverse: "uncover",
     slug: "cover",
@@ -517,37 +514,34 @@ const commandConfig = {
   dampen: {
     armaments: true,
     common: true,
-    execute: select("dampen", e => !e.system.dampened, "TERIOCK.SYSTEMS.Equipment.MENU.dampen"),
+    execute: select("dampen", e => !e.system.dampened, "TERIOCK.EQUIPMENT.Dampen"),
     icon: icons.manifest.equipment.dampen,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.dampen",
+    label: "TERIOCK.EQUIPMENT.Dampen",
     reverse: "undampen",
     rollData: ["apply.property.dampened"],
     slug: "dampen",
   },
-  dawn: { icon: icons.manifest.time.dawn, label: "TERIOCK.TRIGGERS.Time.choices.dawn", slug: "dawn", trigger: true },
+  dawn: { icon: icons.manifest.time.dawn, label: "TERIOCK.TRIGGER.TYPES.dawn", slug: "dawn", trigger: true },
   deattune: {
     armaments: true,
     common: true,
-    execute: select("deattune", d => d.system.isAttuned, "TERIOCK.SYSTEMS.Attunable.MENU.deattune", [
-      "equipment",
-      "mount",
-    ]),
+    execute: select("deattune", d => d.system.isAttuned, "TERIOCK.ATTUNABLE.Deattune", ["equipment", "mount"]),
     icon: icons.manifest.attunable.deattune,
-    label: "TERIOCK.SYSTEMS.Attunable.MENU.deattune",
+    label: "TERIOCK.ATTUNABLE.Deattune",
     reverse: "attune",
     slug: "deattune",
   },
   destroy: {
     armaments: true,
     common: true,
-    execute: select("destroy", e => !e.system.destroyed, "TERIOCK.SYSTEMS.Equipment.MENU.destroy"),
+    execute: select("destroy", e => !e.system.destroyed, "TERIOCK.EQUIPMENT.Destroy"),
     icon: icons.manifest.break.destroy,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.destroy",
+    label: "TERIOCK.EQUIPMENT.Destroy",
     reverse: "reforge",
     rollData: ["apply.property.destroyed"],
     slug: "destroy",
   },
-  dusk: { icon: icons.manifest.time.dusk, label: "TERIOCK.TRIGGERS.Time.choices.dusk", slug: "dusk", trigger: true },
+  dusk: { icon: icons.manifest.time.dusk, label: "TERIOCK.TRIGGER.TYPES.dusk", slug: "dusk", trigger: true },
   elderSorcery: {
     aliases: ["es"],
     common: true,
@@ -555,7 +549,7 @@ const commandConfig = {
       await teriock.executions.actor.ElderSorceryExecution.create({}, { actor: a, source: a });
     }),
     icon: icons.manifest.execution.elderSorcery,
-    label: "TERIOCK.EFFECTS.Common.elderSorcery",
+    label: "TERIOCK.COMMAND.ElderSorcery.label",
     playable: true,
     slug: "elder-sorcery",
   },
@@ -563,7 +557,7 @@ const commandConfig = {
     args: ["distance"],
     common: true,
     icon: icons.manifest.execution.fall,
-    label: "TERIOCK.EFFECTS.Common.fall",
+    label: "TERIOCK.FALL.Fall",
     noActor: true,
     playable: true,
     slug: "fall",
@@ -581,15 +575,15 @@ const commandConfig = {
     slug: "feat",
     icon: options => attributeConfig[options?.attribute]?.icon || "star",
     label: options => attributeConfig[options?.attribute]?.abbreviation
-      ? _loc("TERIOCK.ROLLS.Feat.name", { value: attributeConfig[options?.attribute]?.abbreviation })
-      : _loc("TERIOCK.ROLLS.Feat.label"),
+      ? _loc("TERIOCK.DICE.NamedFeatSave", { value: attributeConfig[options?.attribute]?.abbreviation })
+      : _loc("TERIOCK.DICE.FeatSave"),
   },
   glue: {
     armaments: true,
     common: true,
-    execute: select("glue", e => !e.system.glued, "TERIOCK.SYSTEMS.Equipment.MENU.glue"),
+    execute: select("glue", e => !e.system.glued, "TERIOCK.EQUIPMENT.Glue"),
     icon: icons.manifest.equipment.glue,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.glue",
+    label: "TERIOCK.EQUIPMENT.Glue",
     reverse: "unglue",
     rollData: ["apply.property.glued"],
     slug: "glue",
@@ -617,21 +611,21 @@ const commandConfig = {
   heal: {
     execute: each((a, o) => teriock.applications.dialogs.HealManager.create(a, o)),
     icon: icons.manifest.effect.heal,
-    label: "TERIOCK.EFFECTS.Common.heal",
+    label: "TERIOCK.COMMAND.Heal.label",
     playable: true,
     slug: "heal",
     trigger: true,
   },
   help: {
     icon: icons.manifest.ui.info,
-    label: "TERIOCK.COMMANDS.Help.name",
+    label: "TERIOCK.COMMAND.Help.label",
     noActor: true,
     reverse: "help",
     slug: "help",
     execute: async () => {
       /** @type {Partial<Teriock.Config.CommandEntry>[]} */
       const entries = [...Object.values(commandConfig), { aliases: ["r"], args: ["formula"], slug: "roll" }];
-      let code = `<h6>${_loc("TERIOCK.COMMANDS.Help.name")}</h6><p>${_loc("TERIOCK.COMMANDS.Help.format")}</p>`;
+      let code = `<h6>${_loc("TERIOCK.COMMAND.Help.label")}</h6><p>${_loc("TERIOCK.COMMAND.Help.Format")}</p>`;
       for (const entry of entries.sort((a, b) => a.slug.localeCompare(b.slug))) {
         const args = entry.numeric ? ["formula"] : entry.args;
         const aliases = (entry.aliases ?? []).filter(a => a !== entry.slug);
@@ -649,9 +643,9 @@ const commandConfig = {
   identify: {
     armaments: true,
     common: true,
-    execute: select("identify", e => !e.system.identification.identified, "TERIOCK.SYSTEMS.Equipment.MENU.identify"),
+    execute: select("identify", e => !e.system.identification.identified, "TERIOCK.EQUIPMENT.Identify"),
     icon: icons.manifest.equipment.identify,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.identify",
+    label: "TERIOCK.EQUIPMENT.Identify",
     slug: "identify",
   },
   longRest: {
@@ -659,23 +653,23 @@ const commandConfig = {
     common: true,
     execute: rest("LongRest"),
     icon: icons.manifest.execution.longRest,
-    label: "TERIOCK.SHEETS.Actor.ACTIONS.TakeLongRest.label",
+    label: "TERIOCK.REST.TakeLongRest",
     slug: "long-rest",
   },
   readMagic: {
     armaments: true,
     common: true,
-    execute: select("readMagic", e => !e.system.identification.read, "TERIOCK.SYSTEMS.Equipment.MENU.readMagic"),
+    execute: select("readMagic", e => !e.system.identification.read, "TERIOCK.EQUIPMENT.ReadMagic"),
     icon: icons.manifest.equipment.readMagic,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.readMagic",
+    label: "TERIOCK.EQUIPMENT.ReadMagic",
     slug: "read-magic",
   },
   reforge: {
     armaments: true,
     common: true,
-    execute: select("reforge", e => e.system.destroyed, "TERIOCK.SYSTEMS.Equipment.MENU.reforge"),
+    execute: select("reforge", e => e.system.destroyed, "TERIOCK.EQUIPMENT.Reforge"),
     icon: icons.manifest.break.reforge,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.reforge",
+    label: "TERIOCK.EQUIPMENT.Reforge",
     reverse: "destroy",
     slug: "reforge",
   },
@@ -685,8 +679,8 @@ const commandConfig = {
     reverse: "apply",
     slug: "remove",
     label: options => options?.status
-      ? _loc("TERIOCK.COMMANDS.Status.removeNamed", { name: CONFIG.statusEffects[options.status]?.name })
-      : _loc("TERIOCK.COMMANDS.Status.removeUnnamed"),
+      ? _loc("TERIOCK.COMMAND.Status.RemoveNamed", { name: CONFIG.statusEffects[options.status]?.name })
+      : _loc("TERIOCK.COMMAND.Status.RemoveUnnamed"),
     operations: (actor, { status }) => {
       if (!status) { return []; }
       return validateIdentifier(status, { strict: true })
@@ -697,15 +691,15 @@ const commandConfig = {
   repair: {
     armaments: true,
     common: true,
-    execute: select("repair", e => e.system.shattered, "TERIOCK.SYSTEMS.Equipment.MENU.repair"),
+    execute: select("repair", e => e.system.shattered, "TERIOCK.EQUIPMENT.Repair"),
     icon: icons.manifest.break.repair,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.repair",
+    label: "TERIOCK.EQUIPMENT.Repair",
     reverse: "shatter",
     slug: "repair",
   },
   reset: {
     icon: icons.manifest.ui.reset,
-    label: "TERIOCK.COMMANDS.Reset.label",
+    label: "TERIOCK.COMMAND.Reset.label",
     playable: true,
     slug: "reset",
     operations: async (actor, options) => {
@@ -756,7 +750,7 @@ const commandConfig = {
   revitalize: {
     execute: each((a, o) => teriock.applications.dialogs.RevitalizeManager.create(a, o)),
     icon: icons.manifest.effect.revitalize,
-    label: "TERIOCK.EFFECTS.Common.revitalize",
+    label: "TERIOCK.COMMAND.Revitalize.label",
     playable: true,
     slug: "revitalize",
     trigger: true,
@@ -764,7 +758,7 @@ const commandConfig = {
   revive: {
     common: true,
     icon: icons.manifest.effect.revive,
-    label: "TERIOCK.EFFECTS.Common.revive",
+    label: "TERIOCK.COMMAND.Revive.label",
     playable: true,
     slug: "revive",
     trigger: true,
@@ -780,22 +774,22 @@ const commandConfig = {
   },
   sessionEnd: {
     icon: icons.manifest.time.sessionEnd,
-    label: "TERIOCK.TRIGGERS.Time.choices.sessionEnd",
+    label: "TERIOCK.TRIGGER.TYPES.sessionEnd",
     slug: "session-end",
     trigger: true,
   },
   sessionStart: {
     icon: icons.manifest.time.sessionStart,
-    label: "TERIOCK.TRIGGERS.Time.choices.sessionStart",
+    label: "TERIOCK.TRIGGER.TYPES.sessionStart",
     slug: "session-start",
     trigger: true,
   },
   shatter: {
     armaments: true,
     common: true,
-    execute: select("shatter", e => !e.system.shattered, "TERIOCK.SYSTEMS.Equipment.MENU.shatter"),
+    execute: select("shatter", e => !e.system.shattered, "TERIOCK.EQUIPMENT.Shatter"),
     icon: icons.manifest.break.shatter,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.shatter",
+    label: "TERIOCK.EQUIPMENT.Shatter",
     reverse: "repair",
     rollData: ["apply.property.shattered"],
     slug: "shatter",
@@ -805,7 +799,7 @@ const commandConfig = {
     common: true,
     execute: rest("ShortRest"),
     icon: icons.manifest.execution.shortRest,
-    label: "TERIOCK.SHEETS.Actor.ACTIONS.TakeShortRest.label",
+    label: "TERIOCK.REST.TakeShortRest",
     slug: "short-rest",
   },
   standardDamage: {
@@ -823,7 +817,7 @@ const commandConfig = {
         options.ammunition = await foundry.utils.fromUuid(options.ammunition, { relative: actor });
       }
       if (options.select) {
-        const selOpts = { noDocumentsMessage: _loc("TERIOCK.DIALOGS.Common.ERRORS.noRelevantItems") };
+        const selOpts = { noDocumentsMessage: _loc("TERIOCK.WARNING.NoRelevantItems") };
         if (attacker?.uuid) { selOpts.checked = attacker.uuid; }
         attacker = await teriock.applications.dialogs.DocumentSelector.selectSingle(
           actor.previewedTags.armament.filter(a => a.active),
@@ -832,7 +826,7 @@ const commandConfig = {
         if (attacker === false) { return; }
       }
       if (!attacker) {
-        ui.notifications.error("TERIOCK.COMMANDS.StandardDamage.noDefaultWeapon", {
+        ui.notifications.error("TERIOCK.COMMAND.StandardDamage.NoDefaultWeapon", {
           format: { name: actor.name },
           localize: true,
         });
@@ -841,7 +835,7 @@ const commandConfig = {
       await attacker.use(options);
     }),
     icon: icons.manifest.effect.dealDamage,
-    label: "TERIOCK.EFFECTS.Common.standardDamage",
+    label: "TERIOCK.COMMAND.StandardDamage.label",
     playable: true,
     reverse: "standardDamage",
     slug: "standard-damage",
@@ -851,8 +845,8 @@ const commandConfig = {
     icon: icons.manifest.ui.toggle,
     slug: "toggle",
     label: options => options?.status
-      ? _loc("TERIOCK.COMMANDS.Status.toggleNamed", { name: CONFIG.statusEffects[options.status]?.name })
-      : _loc("TERIOCK.COMMANDS.Status.toggleUnnamed"),
+      ? _loc("TERIOCK.COMMAND.Status.ToggleNamed", { name: CONFIG.statusEffects[options.status]?.name })
+      : _loc("TERIOCK.COMMAND.Status.ToggleUnnamed"),
     operations: (actor, { status }) => {
       if (!status) { return []; }
       if (!validateIdentifier(status, { strict: true })) {
@@ -876,13 +870,13 @@ const commandConfig = {
     slug: "tradecraft",
     icon: options => tradecraftConfig.tradecrafts[options?.tradecraft || "artist"].icon,
     label: options => tradecraftConfig.tradecrafts[options?.tradecraft]?.label
-      ? _loc("TERIOCK.ROLLS.Tradecraft.name", { value: tradecraftConfig.tradecrafts[options?.tradecraft].label })
-      : _loc("TERIOCK.ROLLS.Tradecraft.label"),
+      ? _loc("TERIOCK.DICE.NamedCheck", { value: tradecraftConfig.tradecrafts[options?.tradecraft].label })
+      : _loc("TERIOCK.DICE.TradecraftCheck"),
   },
   uncover: {
     args: ["amount"],
     icon: icons.manifest.cover.half,
-    label: "TERIOCK.COMMANDS.Uncover.label",
+    label: "TERIOCK.COMMAND.Uncover.label",
     playable: true,
     reverse: "cover",
     slug: "uncover",
@@ -894,18 +888,18 @@ const commandConfig = {
   undampen: {
     armaments: true,
     common: true,
-    execute: select("undampen", e => e.system.dampened, "TERIOCK.SYSTEMS.Equipment.MENU.undampen"),
+    execute: select("undampen", e => e.system.dampened, "TERIOCK.EQUIPMENT.Undampen"),
     icon: icons.manifest.equipment.undampen,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.undampen",
+    label: "TERIOCK.EQUIPMENT.Undampen",
     reverse: "dampen",
     slug: "undampen",
   },
   unglue: {
     armaments: true,
     common: true,
-    execute: select("unglue", e => e.system.glued, "TERIOCK.SYSTEMS.Equipment.MENU.unglue"),
+    execute: select("unglue", e => e.system.glued, "TERIOCK.EQUIPMENT.Unglue"),
     icon: icons.manifest.equipment.unglue,
-    label: "TERIOCK.SYSTEMS.Equipment.MENU.unglue",
+    label: "TERIOCK.EQUIPMENT.Unglue",
     reverse: "glue",
     slug: "unglue",
   },
@@ -935,7 +929,7 @@ const commandConfig = {
     slug: "use",
     execute: async (actors, options) => {
       if (!options.key) {
-        ui.notifications.error("TERIOCK.COMMANDS.Use.noKey", { localize: true });
+        ui.notifications.error("TERIOCK.COMMAND.Use.NoKey", { localize: true });
         return;
       }
       if (["number", "string"].includes(typeof options.competence)) {
@@ -946,7 +940,7 @@ const commandConfig = {
         const local = await findBestDocument(options.key, actor);
         const documents = local ? [local] : await resolveDocuments([options.key], { ...options, expandFolders: true });
         if (!documents.length) {
-          ui.notifications.warn("TERIOCK.SYSTEMS.Macro.EXECUTION.noDocument", {
+          ui.notifications.warn("TERIOCK.MACRO.NoDocument", {
             format: { actor: actor.name, lookup: options.key },
             localize: true,
           });
@@ -965,9 +959,7 @@ const commandConfig = {
       const name = options?.key && !options.key.includes(".")
         ? game.teriock.identifiers.getName(options.key, { forced: true })
         : "";
-      return name
-        ? _loc("TERIOCK.COMMANDS.UseDocument.useNamed", { name })
-        : _loc("TERIOCK.COMMANDS.UseDocument.useUnnamed");
+      return name ? _loc("TERIOCK.COMMAND.UseDocument.Named", { name }) : _loc("TERIOCK.COMMAND.UseDocument.label");
     },
   },
 };

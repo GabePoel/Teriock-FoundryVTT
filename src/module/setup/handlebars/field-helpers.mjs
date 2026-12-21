@@ -189,7 +189,7 @@ function formUpdaterTooltip(model, options = { hash: {} }) {
   const status = changed ? "changed" : fixed === undefined ? null : fixed ? "fixed" : "unfixed";
   const entries = { source };
   if (String(data) !== String(source)) { entries.data = data; }
-  if (status) { entries.state = _loc(`TERIOCK.SHEETS.Common.UPDATE.STATUS.${status}`); }
+  if (status) { entries.state = _loc(`TERIOCK.SHEETS.UPDATE_STATUS.${status}`); }
   const tooltipElement = createElement("div", { className: "teriock-updater-tooltip-container" });
   for (const [key, value] of Object.entries(entries)) {
     if (value == null || value === "") { continue; }
@@ -199,7 +199,7 @@ function formUpdaterTooltip(model, options = { hash: {} }) {
     entryElement.append(
       createElement("label", {
         className: "teriock-updater-tooltip-label",
-        textContent: _loc(`TERIOCK.SHEETS.Common.UPDATE.${key}`),
+        textContent: _loc(`TERIOCK.SHEETS.UPDATE.${key}`),
       }),
       createElement("span", { className: "teriock-updater-tooltip-value", innerHTML: value }),
     );

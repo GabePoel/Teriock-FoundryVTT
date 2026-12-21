@@ -16,18 +16,12 @@ export default class StoneSystem extends BaseCardSystem {
     const copy = foundry.utils.deepClone(data);
     this.parent.updateSource(
       foundry.utils.mergeObject({
-        back: {
-          img: TERIOCK.DISPLAY.thumbnails.manifest.stone.unknown,
-          name: _loc("TERIOCK.SYSTEMS.Stone.DEFAULTS.back"),
-        },
+        back: { img: TERIOCK.DISPLAY.thumbnails.manifest.stone.unknown, name: _loc("TERIOCK.DEATH_BAG.UnknownStone") },
       }, data),
     );
     if (!foundry.utils.hasProperty(copy, "faces") || foundry.utils.isEmpty(copy.faces[0])) {
       this.parent.updateSource({
-        faces: [{
-          img: TERIOCK.DISPLAY.thumbnails.manifest.stone.brown,
-          name: _loc("TERIOCK.SYSTEMS.Stone.DEFAULTS.faces"),
-        }],
+        faces: [{ img: TERIOCK.DISPLAY.thumbnails.manifest.stone.brown, name: _loc("TYPES.Card.stone") }],
       });
     }
   }

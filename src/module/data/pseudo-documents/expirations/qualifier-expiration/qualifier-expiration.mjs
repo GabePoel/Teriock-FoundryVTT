@@ -5,7 +5,7 @@ import { BaseExpiration } from "../abstract/_module.mjs";
 
 export default class QualifierExpiration extends BaseExpiration {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATIONS.Qualifier"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATION.TYPES.qualifier"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "qualifier" });

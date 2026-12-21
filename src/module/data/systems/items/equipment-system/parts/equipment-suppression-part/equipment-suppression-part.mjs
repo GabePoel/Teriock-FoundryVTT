@@ -44,9 +44,7 @@ export default function EquipmentSuppressionPart(Base) {
         icon: this.dampened
           ? TERIOCK.DISPLAY.icons.manifest.equipment.dampen
           : TERIOCK.DISPLAY.icons.manifest.equipment.undampen,
-        tooltip: this.dampened
-          ? _loc("TERIOCK.SYSTEMS.Equipment.FIELDS.dampened.label")
-          : _loc("TERIOCK.SYSTEMS.Equipment.EMBED.undampened"),
+        tooltip: this.dampened ? _loc("TERIOCK.EQUIPMENT.FIELDS.dampened.label") : _loc("TERIOCK.EQUIPMENT.Undampened"),
         visible: this.parent.isEditable,
         onClick: async () => {
           if (this.dampened) { await this.undampen(); }
@@ -58,8 +56,8 @@ export default function EquipmentSuppressionPart(Base) {
           ? TERIOCK.DISPLAY.icons.manifest.break.shatter
           : TERIOCK.DISPLAY.icons.manifest.break.repair,
         tooltip: this.shattered
-          ? _loc("TERIOCK.TERMS.Properties.shattered")
-          : _loc("TERIOCK.SYSTEMS.Equipment.EMBED.unshatterd"),
+          ? _loc("TERIOCK.EQUIPMENT.FIELDS.shattered.label")
+          : _loc("TERIOCK.EQUIPMENT.Unshattered"),
         visible: this.parent.isEditable,
         onClick: async () => {
           if (this.shattered) { await this.repair(); }
@@ -71,7 +69,7 @@ export default function EquipmentSuppressionPart(Base) {
     /** @inheritDoc */
     get _nameTags() {
       const tags = super._nameTags;
-      if (this.stashed) { tags.push(_loc("TERIOCK.SYSTEMS.Equipment.FIELDS.stashed.label")); }
+      if (this.stashed) { tags.push(_loc("TERIOCK.EQUIPMENT.FIELDS.stashed.label")); }
       return tags;
     }
 
@@ -144,49 +142,49 @@ export default function EquipmentSuppressionPart(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.break.shatter, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.shatter"),
+        label: _loc("TERIOCK.EQUIPMENT.Shatter"),
         onClick: this.shatter.bind(this),
         visible: !this.shattered && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.break.repair, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.repair"),
+        label: _loc("TERIOCK.EQUIPMENT.Repair"),
         onClick: this.repair.bind(this),
         visible: this.shattered && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.break.destroy, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.destroy"),
+        label: _loc("TERIOCK.EQUIPMENT.Destroy"),
         onClick: this.destroy.bind(this),
         visible: !this.destroyed && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.break.reforge, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.reforge"),
+        label: _loc("TERIOCK.EQUIPMENT.Reforge"),
         onClick: this.reforge.bind(this),
         visible: this.destroyed && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.dampen, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.dampen"),
+        label: _loc("TERIOCK.EQUIPMENT.Dampen"),
         onClick: this.dampen.bind(this),
         visible: !this.dampened && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.undampen, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.undampen"),
+        label: _loc("TERIOCK.EQUIPMENT.Undampen"),
         onClick: this.undampen.bind(this),
         visible: this.dampened && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.stash, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.stash"),
+        label: _loc("TERIOCK.EQUIPMENT.Stash"),
         onClick: this.stash.bind(this),
         visible: !this.stashed && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unstash, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.unstash"),
+        label: _loc("TERIOCK.EQUIPMENT.Unstash"),
         onClick: this.unstash.bind(this),
         visible: this.stashed && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
       }];

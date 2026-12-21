@@ -5,7 +5,7 @@ const { fields } = foundry.data;
 
 export default class CombatExpiration extends BaseExpiration {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATIONS.Combat"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATION.TYPES.combat"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "combat" });
@@ -31,7 +31,7 @@ export default class CombatExpiration extends BaseExpiration {
   /** @inheritDoc */
   get subtitle() {
     const { event, timing } = TERIOCK.CONFIG.combat;
-    return _loc("TERIOCK.EXPIRATIONS.Combat.SUBTITLE", { event: event[this.event], timing: timing[this.timing] });
+    return _loc("TERIOCK.EXPIRATION.TYPES.combat.Subtitle", { event: event[this.event], timing: timing[this.timing] });
   }
 
   /** @inheritDoc */

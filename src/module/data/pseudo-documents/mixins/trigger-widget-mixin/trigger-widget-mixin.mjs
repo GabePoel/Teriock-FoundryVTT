@@ -24,7 +24,7 @@ export default function TriggerWidgetMixin(Base) {
    */
   class TriggerWidget extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.TriggerWidgetData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.WIDGETS.Trigger"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.WIDGET.TRIGGER"];
 
     /**
      * Format the trigger groups a widget can choose from into options for a select.

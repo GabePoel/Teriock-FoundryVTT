@@ -5,7 +5,7 @@ import BaseAutomation from "../base-automation/base-automation.mjs";
 
 export default class ThresholdAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Threshold"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.threshold"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -26,7 +26,7 @@ export default class ThresholdAutomation extends BaseAutomation {
    * @returns {{tooltip: string|null}}
    */
   getDisplayData(threshold) {
-    return { tooltip: typeof threshold === "number" ? _loc("TERIOCK.ROLLS.Feat.dc", { threshold }) : null };
+    return { tooltip: typeof threshold === "number" ? _loc("TERIOCK.DICE.FeatThreshold", { threshold }) : null };
   }
 
   /**

@@ -6,13 +6,14 @@ const { fields } = foundry.data;
 
 export default class HackSystem extends ApplicableEffectSystem {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Hack"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.HACK"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.ui.hack,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.hack,
     initialKind: "negative",
+    labelPlural: "TYPES.ActiveEffect.hacks",
     tags: { developer: true },
     type: "hack",
   });
@@ -46,11 +47,11 @@ export default class HackSystem extends ApplicableEffectSystem {
       this.part
       && {
         icon: TERIOCK.CONFIG.hack[this.part]?.icon,
-        label: _loc("TERIOCK.COMMON.Hack"),
+        label: _loc("TYPES.ActiveEffect.hack"),
         wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
       },
-      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.effect.morganti, "TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label", [
-        this.permanent && _loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label"),
+      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.effect.morganti, "TERIOCK.HACK.FIELDS.permanent.label", [
+        this.permanent && _loc("TERIOCK.HACK.FIELDS.permanent.label"),
       ]),
     ].filter(Boolean);
   }
@@ -59,7 +60,7 @@ export default class HackSystem extends ApplicableEffectSystem {
   get embedParts() {
     const textParts = [];
     if (this.part) { textParts.push(TERIOCK.CONFIG.hack[this.part]?.part); }
-    if (this.permanent) { textParts.push(_loc("TERIOCK.SYSTEMS.Hack.FIELDS.permanent.label")); }
+    if (this.permanent) { textParts.push(_loc("TERIOCK.HACK.FIELDS.permanent.label")); }
     return Object.assign(super.embedParts, { text: dotJoin(textParts) });
   }
 

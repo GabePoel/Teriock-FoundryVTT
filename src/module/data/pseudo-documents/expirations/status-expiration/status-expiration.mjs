@@ -19,7 +19,7 @@ function conditionField() {
 
 export default class StatusExpiration extends BaseExpiration {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATIONS.Status"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATION.TYPES.status"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "status" });
@@ -54,7 +54,7 @@ export default class StatusExpiration extends BaseExpiration {
     const name = s => _loc(TERIOCK.STATUSES.conditions[s]?.name ?? s);
     return listFormat([
       ...Array.from(this.statuses.present, name),
-      ...Array.from(this.statuses.absent, s => _loc("TERIOCK.FORMAT.invert", { value: name(s) })),
+      ...Array.from(this.statuses.absent, s => _loc("TERIOCK.FORMAT.Invert", { value: name(s) })),
     ]);
   }
 

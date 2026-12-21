@@ -20,9 +20,9 @@
                   class="tbutton thover"
                   type="button"
                   {{#if displayedImgRing}}
-                    data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Avatar.ringEnabled"}}'
+                    data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.RingEnabled"}}'
                   {{else}}
-                    data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Avatar.ringDisabled"}}'
+                    data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.RingDisabled"}}'
                   {{/if}}
                   data-action="toggleRing"
                 >
@@ -78,15 +78,13 @@
                 data-action="updatePaths"
                 data-icon="{{ TERIOCK.DISPLAY.icons.manifest.ui.level }}"
                 data-paths="system.scaling.lvl system.scaling.br system.scaling.basis"
-                data-title='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.label"}}'
+                data-title='{{localize "TERIOCK.ACTOR.SIDEBAR.Scaling"}}'
               >
                 <span class="unselected">{{ system.scaling.lvl }}</span>
                 <span class="selected">{{ system._source.scaling.lvl }}</span>
               </button>
             </span>
-            <span class="actor-level-label actor-shortbox-label">
-              {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.labels.lvl"}}
-            </span>
+            <span class="actor-level-label actor-shortbox-label">{{localize "TERIOCK.ACTOR.SCALING.lvl"}}</span>
             {{infoIcon "core:leveling-up"}}
           </span>
           {{#if (eq system.scaling.basis "br")}}
@@ -99,7 +97,7 @@
                   data-action="updatePaths"
                   data-icon="{{ TERIOCK.DISPLAY.icons.manifest.ui.level }}"
                   data-paths="system.scaling.lvl system.scaling.br system.scaling.basis"
-                  data-title='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.label"}}'
+                  data-title='{{localize "TERIOCK.ACTOR.SIDEBAR.Scaling"}}'
                 >
                   <span class="unselected">{{ system.scaling.br }}</span>
                   <span class="selected">
@@ -108,49 +106,40 @@
                 </button>
               </span>
               <span class="actor-br-label actor-shortbox-label">
-                {{localize "TERIOCK.SYSTEMS.BaseActor.FIELDS.scaling.br.abbreviation"}}
+                {{localize "TERIOCK.ACTOR.FIELDS.scaling.br.abbreviation"}}
               </span>
               {{infoIcon "core:battle-rating"}}
             </span>
           {{/if}}
           {{#unless environment}}
-            <span
-              class="actor-shortbox actor-rank-box"
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.tooltip.lvl"}}'
-            >
+            <span class="actor-shortbox actor-rank-box" data-tooltip='{{localize "TERIOCK.ACTOR.SCALES_OFF.lvl"}}'>
               <span class="actor-shortbox-value">{{ system.scaling.rank }}</span>
-              <span class="actor-class-label actor-shortbox-label">
-                {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.labels.rank"}}
-              </span>
+              <span class="actor-class-label actor-shortbox-label">{{localize "TERIOCK.ACTOR.SCALING.rank"}}</span>
               {{infoIcon "core:classes"}}
             </span>
           {{/unless}}
           <span
             class="actor-shortbox actor-proficiency-box"
             {{#if (eq system.scaling.basis "br")}}
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.tooltip.br"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SCALES_OFF.br"}}'
             {{else}}
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.tooltip.lvl"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SCALES_OFF.lvl"}}'
             {{/if}}
           >
             <span class="actor-shortbox-value">{{ system.scaling.p }}</span>
-            <span class="actor-level-label actor-shortbox-label">
-              {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.labels.pro"}}
-            </span>
+            <span class="actor-level-label actor-shortbox-label">{{localize "TERIOCK.ACTOR.SCALING.pro"}}</span>
             {{infoIcon "core:proficiency-bonus"}}
           </span>
           <span
             class="actor-shortbox actor-fluency-box"
             {{#if (eq system.scaling.basis "br")}}
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.tooltip.br"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SCALES_OFF.br"}}'
             {{else}}
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.tooltip.lvl"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SCALES_OFF.lvl"}}'
             {{/if}}
           >
             <span class="actor-shortbox-value">{{ system.scaling.f }}</span>
-            <span class="actor-fluency-label actor-shortbox-label">
-              {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.labels.flu"}}
-            </span>
+            <span class="actor-fluency-label actor-shortbox-label">{{localize "TERIOCK.ACTOR.SCALING.flu"}}</span>
             {{infoIcon "core:fluency-bonus"}}
           </span>
         </div>
@@ -168,7 +157,7 @@
   <div
     class="actor-sidebar-tabber-container sidebar-collapser collapsible"
     data-collapsible-id="sidebar"
-    data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.Toggle.label"}}'
+    data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.Toggle"}}'
     data-tooltip-direction="RIGHT"
   >
     <button

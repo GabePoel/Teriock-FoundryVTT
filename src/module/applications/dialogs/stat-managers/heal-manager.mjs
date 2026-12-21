@@ -11,7 +11,10 @@ const { fields } = foundry.data;
 export default class HealManager extends BaseStatManager {
   /** @type {Partial<ApplicationConfiguration>} */
   static DEFAULT_OPTIONS = {
-    window: { icon: makeIconClass(TERIOCK.CONFIG.command.healing.icon, "title"), title: "TERIOCK.DIALOGS.Heal.title" },
+    window: {
+      icon: makeIconClass(TERIOCK.CONFIG.command.healing.icon, "title"),
+      title: "TERIOCK.COMMAND.Healing.label",
+    },
   };
 
   /** @type {Record<string, HandlebarsTemplatePart>} */
@@ -31,14 +34,14 @@ export default class HealManager extends BaseStatManager {
     const { noStatDice = false } = options;
     this._noDice = noStatDice;
     this._forHarmField = new fields.BooleanField({
-      hint: _loc("TERIOCK.AUTOMATIONS.Heal.FIELDS.forHarm.hint"),
+      hint: _loc("TERIOCK.AUTOMATION.TYPES.heal.FIELDS.forHarm.hint"),
       initial: false,
-      label: _loc("TERIOCK.AUTOMATIONS.Heal.FIELDS.forHarm.label"),
+      label: _loc("TERIOCK.AUTOMATION.TYPES.heal.FIELDS.forHarm.label"),
     });
     this._consumeStatDiceField = new fields.BooleanField({
-      hint: _loc("TERIOCK.AUTOMATIONS.Heal.FIELDS.consumeStatDice.hint"),
+      hint: _loc("TERIOCK.AUTOMATION.TYPES.heal.FIELDS.consumeStatDice.hint"),
       initial: true,
-      label: _loc("TERIOCK.AUTOMATIONS.Heal.FIELDS.consumeStatDice.label"),
+      label: _loc("TERIOCK.AUTOMATION.TYPES.heal.FIELDS.consumeStatDice.label"),
     });
   }
 
@@ -49,7 +52,7 @@ export default class HealManager extends BaseStatManager {
 
   /** @inheritDoc */
   get _titlePrefix() {
-    return "TERIOCK.EFFECTS.Common.heal";
+    return "TERIOCK.COMMAND.Heal.label";
   }
 
   /** @inheritDoc */

@@ -31,13 +31,14 @@ export default class MountSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Mount"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MOUNT"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     disabledPath: null,
     icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.mount,
+    labelPlural: "TYPES.Item.mounts",
     type: "mount",
   });
 
@@ -60,9 +61,7 @@ export default class MountSystem
     return [...super._embedIcons, {
       action: "toggleMountedDoc",
       icon: this.mounted ? TERIOCK.DISPLAY.icons.manifest.ui.enabled : TERIOCK.DISPLAY.icons.manifest.ui.disabled,
-      tooltip: this.mounted
-        ? _loc("TERIOCK.SYSTEMS.Mount.EMBED.mounted")
-        : _loc("TERIOCK.SYSTEMS.Mount.EMBED.unmounted"),
+      tooltip: this.mounted ? _loc("TERIOCK.MOUNT.FIELDS.mounted.label") : _loc("TERIOCK.MOUNT.Unmounted"),
       visible: this.parent.isEditable,
       onClick: async () => {
         if (this.mounted) { await this.unmount(); }
@@ -78,7 +77,7 @@ export default class MountSystem
       this.mountType
       && {
         icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
-        label: _loc("TERIOCK.SYSTEMS.Mount.FIELDS.mountType.label"),
+        label: _loc("TERIOCK.MOUNT.FIELDS.mountType.label"),
         wrappers: [getName(`mount:${this.mountType}`)],
       },
       this._shouldShowTierWrapper && this._attunableChip,
@@ -93,10 +92,7 @@ export default class MountSystem
     const promises = super._refreshPromises;
     if (this.mountType) {
       promises.push(
-        this._formatRefreshPromise(
-          fromIdentifier(`mount:${this.mountType}`),
-          "TERIOCK.SYSTEMS.Mount.FIELDS.mountType.label",
-        ),
+        this._formatRefreshPromise(fromIdentifier(`mount:${this.mountType}`), "TERIOCK.MOUNT.FIELDS.mountType.label"),
       );
     }
     return promises;
@@ -129,13 +125,13 @@ export default class MountSystem
     return [...super.getEmbedContextMenuEntries(doc), {
       group: "control",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Mount.MENU.mount"),
+      label: _loc("TERIOCK.MOUNT.Mount"),
       onClick: this.mount.bind(this),
       visible: !this.mounted && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
     }, {
       group: "control",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Mount.MENU.unmount"),
+      label: _loc("TERIOCK.MOUNT.Unmount"),
       onClick: this.unmount.bind(this),
       visible: this.mounted && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
     }];

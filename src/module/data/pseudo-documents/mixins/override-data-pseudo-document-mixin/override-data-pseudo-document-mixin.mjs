@@ -15,7 +15,7 @@ export default function OverrideDataPseudoDocumentMixin(Base) {
     extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.OverrideDataPseudoDocumentData>} */ (Base)
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.OverrideData"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.overrideData"];
 
     /** @inheritDoc */
     static defineSchema() {

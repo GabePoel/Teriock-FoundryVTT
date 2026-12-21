@@ -18,8 +18,8 @@ export default function PlayableActorSheetAbilitiesPart(Base) {
     static async #previewGroupAbility() {
       return [{
         docs: this.document.previewed.getTypeSync("ability").filter(a => !a.system.isBasic),
-        empty: _loc("TERIOCK.SHEETS.Actor.Abilities.nonBasic"),
-      }, { docs: game.teriock.basicAbilities, empty: _loc("TERIOCK.SHEETS.Actor.Abilities.basic"), sortable: false }];
+        empty: _loc("TERIOCK.ACTOR.NonBasicAbilities"),
+      }, { docs: game.teriock.basicAbilities, empty: _loc("TERIOCK.ACTOR.BasicAbilities"), sortable: false }];
     }
 
     /** @type {Record<string, HandlebarsTemplatePart & Teriock.Sheet._TemplatePart>} */

@@ -16,7 +16,7 @@ export default function ConsumableSystemMixin(Base) {
    */
   class ConsumableSystem extends /** @type {InitializedDataModel<T, Teriock.Models.ConsumableSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Consumable"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.CONSUMABLE"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, {
@@ -34,7 +34,7 @@ export default function ConsumableSystemMixin(Base) {
         }, { info: "core:consumables" }),
         quantity: new fields.SchemaField({
           max: new fields.ExtendedNumberField({ min: 0, persisted: false, required: true }),
-          maxFormula: new FormulaField({ deterministic: true, placeholder: _loc("TERIOCK.COMMON.None") }),
+          maxFormula: new FormulaField({ deterministic: true, placeholder: _loc("COMMON.None") }),
           min: new fields.NumberField({ initial: 0, integer: true, persisted: false }),
           value: new fields.NumberField({ initial: 1, integer: true, nullable: false, placeholder: "1" }),
         }, { info: "core:consumables" }),
@@ -46,11 +46,11 @@ export default function ConsumableSystemMixin(Base) {
     get _consumableChips() {
       if (!this.consumption.enabled) { return []; }
       const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
-      const label = _loc("TERIOCK.SYSTEMS.Consumable.FIELDS.quantity.value.label");
+      const label = _loc("TERIOCK.CONSUMABLE.FIELDS.quantity.value.label");
       return [{ icon, label, wrappers: [this.remainingString] }, {
         icon,
         label,
-        wrappers: [_loc("TERIOCK.SYSTEMS.Consumable.EMBED.perUse", { value: this.consumption.amount })],
+        wrappers: [_loc("TERIOCK.CONSUMABLE.PerUse", { value: this.consumption.amount })],
       }];
     }
 
@@ -68,7 +68,7 @@ export default function ConsumableSystemMixin(Base) {
       if (this._source.consumption.enabled) {
         inputs.push({ path: "system.quantity.value" }, {
           path: "system.quantity.maxFormula",
-          placeholder: _loc("TERIOCK.SYSTEMS.Consumable.PANELS.noMax"),
+          placeholder: _loc("TERIOCK.CONSUMABLE.NoMaximum"),
         }, { path: "system.consumption.amount" });
       }
       return inputs.map(f => ({ fieldset: "quantity", group: "consumption", ...f }));
@@ -86,7 +86,7 @@ export default function ConsumableSystemMixin(Base) {
       const parts = super.embedParts;
       if (this.consumption.enabled) {
         parts.subtitleAction = "useOneDoc";
-        parts.subtitleTooltip = _loc("TERIOCK.SYSTEMS.Consumable.EMBED.consumeOne");
+        parts.subtitleTooltip = _loc("TERIOCK.CONSUMABLE.ConsumeOne");
         parts.subtitle = this.remainingString;
       }
       return parts;
@@ -98,8 +98,8 @@ export default function ConsumableSystemMixin(Base) {
      */
     get remainingString() {
       return this.quantity.max === Infinity
-        ? _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remaining", { value: this.quantity.value })
-        : _loc("TERIOCK.SYSTEMS.Consumable.EMBED.remainingMax", { max: this.quantity.max, value: this.quantity.value });
+        ? _loc("TERIOCK.CONSUMABLE.Remaining", { value: this.quantity.value })
+        : _loc("TERIOCK.CONSUMABLE.RemainingMax", { max: this.quantity.max, value: this.quantity.value });
     }
 
     /** @inheritDoc */

@@ -67,7 +67,7 @@ export default class BaseActorSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BaseActor"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ACTOR"];
 
   /**
    * @inheritDoc
@@ -141,16 +141,10 @@ export default class BaseActorSystem
    */
   get _scalingTags() {
     const icons = TERIOCK.DISPLAY.icons.manifest;
-    return [{
-      icon: icons.ui.level,
-      label: _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.lvl", { number: this.scaling.lvl }),
-    }, {
+    return [{ icon: icons.ui.level, label: _loc("TERIOCK.ACTOR.SCALED.lvl", { number: this.scaling.lvl }) }, {
       icon: icons.species.br,
-      label: _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.br", { number: this.scaling.br }),
-    }, {
-      icon: icons.species.size,
-      label: _loc("TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.scaled.size", { number: this.size.value }),
-    }];
+      label: _loc("TERIOCK.ACTOR.SCALED.br", { number: this.scaling.br }),
+    }, { icon: icons.species.size, label: _loc("TERIOCK.ACTOR.SCALED.size", { number: this.size.value }) }];
   }
 
   /** @inheritDoc */
@@ -171,14 +165,10 @@ export default class BaseActorSystem
   async getPanelParts() {
     return Object.assign(await super.getPanelParts(), {
       chips: [
-        ...Panel.toChips(
-          TERIOCK.DISPLAY.icons.manifest.ui.info,
-          "TERIOCK.SYSTEMS.Ability.PANELS.info",
-          this._scalingTags,
-        ),
+        ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ui.info, "TERIOCK.ABILITY.BasicInformation", this._scalingTags),
         ...Panel.toChips(
           TERIOCK.DISPLAY.icons.manifest.interaction.feat,
-          "TERIOCK.COMMON.Attributes",
+          "TERIOCK.ATTRIBUTE.Attributes",
           this._attributeTags,
         ),
         ...this._affiliationChips,

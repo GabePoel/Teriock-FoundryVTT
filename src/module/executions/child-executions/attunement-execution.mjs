@@ -13,7 +13,7 @@ export default class AttunementExecution extends DocumentExecution {
     return [useButton, {
       action: "confirm",
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.deattune,
-      label: "TERIOCK.SYSTEMS.Attunable.MENU.deattune",
+      label: "TERIOCK.ATTUNABLE.Deattune",
       name: "deattune",
       callback: () => (this.#deattune = true),
     }];
@@ -22,7 +22,7 @@ export default class AttunementExecution extends DocumentExecution {
   /** @inheritDoc */
   async _buildTags() {
     await super._buildTags();
-    if (this.#deattune) { this.tags.push(_loc("TERIOCK.SYSTEMS.Attunement.USAGE.deattuned")); }
+    if (this.#deattune) { this.tags.push(_loc("TERIOCK.ATTUNEMENT.Deattuned")); }
   }
 
   /** @inheritDoc */

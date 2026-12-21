@@ -20,7 +20,7 @@ const { fields } = foundry.data;
  */
 export default class BaseModifierModel extends mixClasses(BaseDataModel, ExecutableDataMixin, ThresholdDataMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODELS.BaseModifier"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODIFIER"];
 
   /**
    * @inheritDoc

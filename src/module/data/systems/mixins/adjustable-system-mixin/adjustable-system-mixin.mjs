@@ -15,7 +15,7 @@ export default function AdjustableSystemMixin(Base) {
    */
   class AdjustableSystem extends /** @type {InitializedDataModel<T, Teriock.Models.AdjustableSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Adjustable"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ADJUSTABLE"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -56,10 +56,10 @@ export default function AdjustableSystemMixin(Base) {
     get _nameTags() {
       const tags = [];
       if (this.limitation) {
-        tags.push(_loc("TERIOCK.SYSTEMS.Adjustable.NAME.limited"));
+        tags.push(_loc("TERIOCK.ADJUSTABLE.Limited"));
       }
       if (this.improvement) {
-        tags.push(_loc("TERIOCK.SYSTEMS.Adjustable.NAME.improved"));
+        tags.push(_loc("TERIOCK.ADJUSTABLE.Improved"));
       }
       return [...tags, ...super._nameTags];
     }

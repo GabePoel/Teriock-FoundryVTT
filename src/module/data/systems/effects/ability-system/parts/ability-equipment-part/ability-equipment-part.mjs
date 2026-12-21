@@ -39,9 +39,7 @@ export default function AbilityEquipmentPart(Base) {
         icon: this.grantUse
           ? TERIOCK.DISPLAY.icons.manifest.ability.onUse
           : TERIOCK.DISPLAY.icons.manifest.ability.notOnUse,
-        tooltip: this.grantUse
-          ? _loc("TERIOCK.SYSTEMS.Ability.USAGE.onlyOnUse")
-          : _loc("TERIOCK.SYSTEMS.Ability.USAGE.alwaysActive"),
+        tooltip: this.grantUse ? _loc("TERIOCK.ABILITY.OnlyOnUse") : _loc("TERIOCK.DURATION.UNITS.alwaysActive"),
         visible: this.parent.isEditable && this.isArmamentChild,
         onClick: async (_ev, doc) => {
           if (doc === this.parent.parent) { await this.parent.update({ "system.grantUse": !this._source.grantUse }); }
@@ -74,7 +72,7 @@ export default function AbilityEquipmentPart(Base) {
       entries.push({
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ability.scroll, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Ability.EMBED.makeScroll"),
+        label: _loc("TERIOCK.ABILITY.MakeScroll"),
         visible: Boolean(
           this.parent.parent?.isOwner && this.provisions.has("spell") && doc !== this.parent
             && (!doc?.actor || doc?.actor?.sheet?.isEditable),
@@ -116,10 +114,7 @@ export default function AbilityEquipmentPart(Base) {
         })
       ) {
         if (active) {
-          this.appendToDescription(
-            key,
-            _loc(`TERIOCK.SYSTEMS.Ability.PANELS.${key}.${uuid ? "text" : "noParent"}`, { uuid }),
-          );
+          this.appendToDescription(key, _loc(`TERIOCK.ABILITY.PANELS.${key}.${uuid ? "text" : "noParent"}`, { uuid }));
         }
       }
     }
@@ -143,13 +138,13 @@ export default function AbilityEquipmentPart(Base) {
       const effects = [this.parent.toObject()];
       effects[0].system.grantUse = true;
       let out = foundry.utils.mergeObject(reference, {
-        name: _loc("TERIOCK.SYSTEMS.Ability.DIALOG.MakeScroll.name", {
+        name: _loc("TERIOCK.ABILITY.ScrollName", {
           spell: this.parent.fullName,
           type: getName(`equipment:${equipmentType}`),
         }),
         system: {
           consumption: { enabled: true },
-          description: _loc("TERIOCK.SYSTEMS.Ability.DIALOG.MakeScroll.description", { id: effects[0]._id }),
+          description: _loc("TERIOCK.ABILITY.ScrollDescription", { id: effects[0]._id }),
           kind: "partial",
           needsAttunement: false,
           quantity: { value: 1 },

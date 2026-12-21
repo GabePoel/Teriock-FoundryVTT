@@ -31,7 +31,7 @@ export default function AbilityCostsPart(Base) {
           }),
           primary: new fields.SchemaField(
             objectMap(TERIOCK.CONFIG.stat, v =>
-              rollableFormulaField({ label: _loc("TERIOCK.COSTS.Long.primary", { key: _loc(v.label) }) })),
+              rollableFormulaField({ label: _loc("TERIOCK.COST.Named", { key: _loc(v.label) }) })),
           ),
           tweaks: new fields.SchemaField(
             objectMap(TERIOCK.CONFIG.cost.tweaks, v =>
@@ -62,7 +62,7 @@ export default function AbilityCostsPart(Base) {
     get _costTagsComponents() {
       return Object.entries(TERIOCK.CONFIG.cost.components.keys).filter(([k]) => this.costs.components.has(k)).map((
         [, v],
-      ) => ({ label: v, tooltip: _loc("TERIOCK.COMMON.Components") }));
+      ) => ({ label: v, tooltip: _loc("TERIOCK.ABILITY.FIELDS.costs.components.label") }));
     }
 
     /**
@@ -74,11 +74,11 @@ export default function AbilityCostsPart(Base) {
         ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) => ({
           icon: TERIOCK.CONFIG.command[v.command].icon,
           label: FormulaField.exists(this.costs.primary[k])
-            ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.constant", { cost: v.abbreviation, value: this.costs.primary[k] })
+            ? _loc("TERIOCK.ABILITY.ConstantCost", { cost: v.abbreviation, value: this.costs.primary[k] })
             : this.hasSection(`cost${k.capitalize()}`)
-            ? _loc("TERIOCK.SYSTEMS.Ability.PANELS.variable", { cost: v.abbreviation })
+            ? _loc("TERIOCK.ABILITY.VariableCost", { cost: v.abbreviation })
             : "",
-          tooltip: _loc("TERIOCK.COMMON.Costs"),
+          tooltip: _loc("TERIOCK.ABILITY.FIELDS.costs.label"),
         })).filter(t => t.label),
       ];
     }

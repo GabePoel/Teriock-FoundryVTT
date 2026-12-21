@@ -22,8 +22,8 @@ export default class TeriockUsers extends Users {
   async queryGM(queryName, queryData, queryOptions = {}) {
     let {
       failMessage = "",
-      failPrefix = _loc("TERIOCK.SYSTEMS.User.QUERY.failPrefix"),
-      failReason = _loc("TERIOCK.SYSTEMS.User.QUERY.failReason"),
+      failPrefix = _loc("TERIOCK.QUERY.FailPrefix"),
+      failReason = _loc("TERIOCK.QUERY.FailReason"),
     } = queryOptions;
     const { notifyFailure = true } = queryOptions;
     if (queryOptions.localize) {
@@ -31,7 +31,7 @@ export default class TeriockUsers extends Users {
       failReason = _loc(failReason, queryOptions.format);
     }
     if (!failMessage) {
-      failMessage = _loc("TERIOCK.SYSTEMS.User.QUERY.failFormat", { prefix: failPrefix, reason: failReason });
+      failMessage = _loc("TERIOCK.QUERY.FailFormat", { prefix: failPrefix, reason: failReason });
     }
     if (!this.activeGM && notifyFailure) {
       ui.notifications.warn(failMessage, { format: queryOptions.format, localize: queryOptions.localize });

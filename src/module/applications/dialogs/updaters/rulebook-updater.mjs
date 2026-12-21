@@ -22,15 +22,15 @@ export default class RulebookUpdater extends BaseUpdater {
     if (path === "flags.teriock.ruleIcon") {
       const subtypes = this.document.system.constructor.subtypes ?? {};
       context.field = new SuggestionField({
-        hint: "TERIOCK.SHEETS.Journal.rulebook.ruleIcon.hint",
-        label: "TERIOCK.SHEETS.Journal.rulebook.ruleIcon.label",
+        hint: "TERIOCK.RULEBOOK.FIELDS.ruleIcon.hint",
+        label: "TERIOCK.RULEBOOK.FIELDS.ruleIcon.label",
         placeholder: subtypes[this.document.system.subtype]?.icon ?? this.document.system.metadata.icon,
         suggestions: Object.values(subtypes).map(s => s.icon).filter(Boolean),
       });
     } else if (path === "flags.teriock.hiddenSubpage") {
       context.field = new BooleanField({
-        hint: "TERIOCK.SHEETS.Journal.rulebook.hiddenSubpage.hint",
-        label: "TERIOCK.SHEETS.Journal.rulebook.hiddenSubpage.label",
+        hint: "TERIOCK.RULEBOOK.FIELDS.hiddenSubpage.hint",
+        label: "TERIOCK.RULEBOOK.FIELDS.hiddenSubpage.label",
       });
     }
     return context;

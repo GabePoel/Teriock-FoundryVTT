@@ -31,7 +31,7 @@ export default function AttackExecutionMixin(Base) {
     )
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Attack"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.attack"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -39,10 +39,10 @@ export default function AttackExecutionMixin(Base) {
         existingAttackPenalty: new fields.NumberField({ initial: 0, integer: true, max: 0, nullable: false }),
         incurredAttackPenalty: rollableFormulaField(),
         piercing: new fields.EmbeddedDataField(PiercingModel),
-        sb: new fields.BooleanField({ label: "TERIOCK.SYSTEMS.BaseActor.FIELDS.offense.sb.label" }),
+        sb: new fields.BooleanField({ label: "TERIOCK.ACTOR.FIELDS.offense.sb.label" }),
         useArmament: new fields.BooleanField(),
-        vitals: new fields.BooleanField({ label: "TERIOCK.SYSTEMS.Armament.FIELDS.vitals.label" }),
-        warded: new fields.BooleanField({ label: "TERIOCK.SYSTEMS.Attack.FIELDS.warded.label" }),
+        vitals: new fields.BooleanField({ label: "TERIOCK.ARMAMENT.FIELDS.vitals.label" }),
+        warded: new fields.BooleanField({ label: "TERIOCK.ATTACK.FIELDS.warded.label" }),
       });
     }
 
@@ -178,9 +178,9 @@ export default function AttackExecutionMixin(Base) {
     /** @inheritDoc */
     get flavor() {
       if (!this.isAttack) { return super.flavor; }
-      let flavor = _loc("TERIOCK.ROLLS.Attack.label");
-      if (this.piercing.ub) { flavor = _loc("TERIOCK.EXECUTIONS.Attack.FLAVOR.ub", { flavor }); }
-      if (this.warded) { flavor = _loc("TERIOCK.EXECUTIONS.Attack.FLAVOR.warded", { flavor }); }
+      let flavor = _loc("TERIOCK.DICE.AttackRoll");
+      if (this.piercing.ub) { flavor = _loc("TERIOCK.ATTACK.UnblockableFlavor", { flavor }); }
+      if (this.warded) { flavor = _loc("TERIOCK.ATTACK.WardedFlavor", { flavor }); }
       return flavor;
     }
 
@@ -217,7 +217,7 @@ export default function AttackExecutionMixin(Base) {
       if (this.piercing.ub) {
         generalRollOptions.styles.dice.icon = TERIOCK.DISPLAY.icons.manifest.piercing.ub;
         generalRollOptions.styles.dice.classes.push("ub");
-        generalRollOptions.styles.dice.tooltip = _loc("TERIOCK.TERMS.Properties.unblockable");
+        generalRollOptions.styles.dice.tooltip = _loc("TERIOCK.PIERCING.Unblockable");
       }
       for (const [target, rollIds] of this.targets) {
         const rollOptions = foundry.utils.deepClone(generalRollOptions);
@@ -255,10 +255,10 @@ export default function AttackExecutionMixin(Base) {
       await super._buildTags();
       if (this.isAttack) {
         if (this.piercing.av0) { this.tags.push(this.piercing.label); }
-        if (this.sb) { this.tags.push(_loc("TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.sb.label")); }
+        if (this.sb) { this.tags.push(_loc("TERIOCK.ACTOR.SIDEBAR.SB")); }
       }
-      if (this.warded) { this.tags.push(_loc("TERIOCK.SYSTEMS.Attack.FIELDS.warded.label")); }
-      if (this.vitals) { this.tags.push(_loc("TERIOCK.TERMS.Targets.vitals")); }
+      if (this.warded) { this.tags.push(_loc("TERIOCK.ATTACK.FIELDS.warded.label")); }
+      if (this.vitals) { this.tags.push(_loc("TERIOCK.ABILITY.TARGETS.vitals")); }
     }
 
     /**

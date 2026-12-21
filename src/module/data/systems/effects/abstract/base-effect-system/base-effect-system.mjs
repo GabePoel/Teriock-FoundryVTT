@@ -18,7 +18,7 @@ export default class BaseEffectSystem
   extends mixClasses(ActiveEffectTypeDataModel, BaseSystemMixin, ChildSystemMixin, ReferenceSystemMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.BaseEffect"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EFFECT"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -26,6 +26,7 @@ export default class BaseEffectSystem
     disabledPath: "disabled",
     documentName: "ActiveEffect",
     icon: TERIOCK.DISPLAY.icons.manifest.ability.effectType,
+    labelPlural: "TYPES.ActiveEffect.bases",
     preserveOnRefresh: ["disabled", "duration", ...super.metadata.preserveOnRefresh],
     type: "base",
   });
@@ -34,7 +35,7 @@ export default class BaseEffectSystem
   get _displayInputs() {
     return [...super._displayInputs, {
       fieldset: "status",
-      label: _loc("TERIOCK.SYSTEMS.BaseItem.FIELDS.disabled.label"),
+      label: _loc("TERIOCK.ITEM.FIELDS.disabled.label"),
       path: "disabled",
     }];
   }
@@ -42,7 +43,7 @@ export default class BaseEffectSystem
   /** @inheritDoc */
   get _statusTags() {
     const tags = super._statusTags;
-    if (this.needsAttunement) { tags.push("TERIOCK.SYSTEMS.Attunable.FIELDS.needsAttunement.true"); }
+    if (this.needsAttunement) { tags.push("TERIOCK.ATTUNABLE.FIELDS.needsAttunement.true"); }
     return tags;
   }
 
@@ -190,10 +191,7 @@ export default class BaseEffectSystem
     if (options?.dialog) { expired = Boolean(await this.parent.deleteDialog()); }
     else { await this.parent.delete(); }
     if (expired && !this.parent.trackable) {
-      ui.notifications.success("TERIOCK.OPERATIONS.expiredUntracked", {
-        format: { name: this.parent.name },
-        localize: true,
-      });
+      ui.notifications.success("TERIOCK.EFFECT.Expired", { format: { name: this.parent.name }, localize: true });
     }
     return expired;
   }

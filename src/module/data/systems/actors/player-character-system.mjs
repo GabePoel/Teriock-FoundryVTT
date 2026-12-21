@@ -10,6 +10,7 @@ export default class PlayerCharacterSystem extends PlayableActorSystem {
     defaultChildIdentifiers: [...super.metadata.defaultChildIdentifiers, "resource:agency-spark"],
     icon: TERIOCK.DISPLAY.icons.manifest.document.pc,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.pc,
+    labelPlural: "TYPES.Actor.pcs",
     type: "pc",
   });
 }

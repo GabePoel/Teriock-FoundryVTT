@@ -8,6 +8,7 @@ export default class InventorySystem extends BaseActorSystem {
     childTypes: ["base", "consequence", "equipment"],
     icon: TERIOCK.DISPLAY.icons.manifest.document.inventory,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.inventory,
+    labelPlural: "TYPES.Actor.inventories",
     playable: false,
     type: "inventory",
   });
@@ -20,8 +21,9 @@ export default class InventorySystem extends BaseActorSystem {
     const equipmentAmount = this.parent.previewedTypes.equipment.map(e =>
       (e.system?.consumption?.enabled ? (e.system?.quantity?.value ?? 1) : 1) || 1
     ).reduce((a, b) => a + b, 0);
-    if (equipmentAmount === 1) { return _loc("TERIOCK.SYSTEMS.Inventory.PANEL.contents.single"); }
-    return _loc("TERIOCK.SYSTEMS.Inventory.PANEL.contents.plural", { number: equipmentAmount });
+    return _loc(`TERIOCK.INVENTORY.CONTENTS.${game.i18n.pluralRules.select(equipmentAmount)}`, {
+      number: equipmentAmount,
+    });
   }
 
   /** @inheritDoc */
@@ -47,7 +49,7 @@ export default class InventorySystem extends BaseActorSystem {
     this.parent.updateSource(
       foundry.utils.mergeObject({
         effects: [foundry.utils.deepClone(TERIOCK.CONFIG.effect.common.conditionImmunity), {
-          name: _loc("TERIOCK.SYSTEMS.Inventory.EFFECTS.disableLighting"),
+          name: _loc("TERIOCK.INVENTORY.DisableLighting"),
           system: {
             automations: {
               invChanges000001: { _id: "invChanges000001", key: "light.dim", ...LIGHT_CHANGE },
@@ -78,7 +80,7 @@ export default class InventorySystem extends BaseActorSystem {
     return Object.assign(await super.getPanelParts(), {
       chips: [{
         icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-        label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
+        label: _loc("TERIOCK.ABILITY.BasicInformation"),
         wrappers: [this.containing],
       }],
     });

@@ -14,7 +14,7 @@ export default function TaxonomySystemMixin(Base) {
    */
   class TaxonomySystem extends /** @type {InitializedDataModel<T, Teriock.Models.TaxonomySystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Taxonomy"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.TAXONOMY"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -44,11 +44,7 @@ export default function TaxonomySystemMixin(Base) {
         t => t.tooltip.endsWith("families.label") ? "families" : "traits",
       );
       return ["traits", "families"].flatMap(k =>
-        Panel.toChips(
-          TERIOCK.DISPLAY.icons.manifest.species[k],
-          `TERIOCK.SYSTEMS.Taxonomy.FIELDS.${k}.label`,
-          tags[k] ?? [],
-        )
+        Panel.toChips(TERIOCK.DISPLAY.icons.manifest.species[k], `TERIOCK.TAXONOMY.FIELDS.${k}.label`, tags[k] ?? [])
       );
     }
 
@@ -63,20 +59,20 @@ export default function TaxonomySystemMixin(Base) {
           traits,
           t => ({
             label: TERIOCK.CONFIG.species.traits[t]?.label ?? getName(`trait:${t}`),
-            tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.traits.label",
+            tooltip: "TERIOCK.TAXONOMY.FIELDS.traits.label",
           }),
         ),
         ...(undeadLevel
           ? [{
             label: TERIOCK.CONFIG.species.undeadLevels[undeadLevel],
-            tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.undeadLevel.label",
+            tooltip: "TERIOCK.TAXONOMY.FIELDS.undeadLevel.label",
           }]
           : []),
         ...Array.from(
           families,
           f => ({
             label: TERIOCK.CONFIG.species.families[f]?.label ?? getName(`family:${f}`),
-            tooltip: "TERIOCK.SYSTEMS.Taxonomy.FIELDS.families.label",
+            tooltip: "TERIOCK.TAXONOMY.FIELDS.families.label",
           }),
         ),
       ];

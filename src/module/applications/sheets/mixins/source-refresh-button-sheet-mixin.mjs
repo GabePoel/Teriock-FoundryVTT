@@ -19,7 +19,7 @@ export default function SourceRefreshButtonSheetMixin(Base) {
         controls: [{
           action: "sourceRefresh",
           icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.compendium, "contextMenu"),
-          label: "TERIOCK.SYSTEMS.Common.MENU.sourceRefresh",
+          label: "TERIOCK.SOURCE_REFRESH.Refresh",
           ownership: "OWNER",
           visible() {
             return this.isEditable;

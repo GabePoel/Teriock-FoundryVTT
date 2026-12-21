@@ -22,7 +22,7 @@ export default function CommandsExecutionMixin(Base) {
     extends /** @type {InitializedDataModel<T, Teriock.Execution.CommandsExecutionData>} */ (Base)
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Boost"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.boost"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -45,14 +45,14 @@ export default function CommandsExecutionMixin(Base) {
         action: "confirm",
         default: !this.crit,
         icon: TERIOCK.DISPLAY.icons.manifest.results.base,
-        label: "TERIOCK.DIALOGS.Boost.BUTTONS.ok",
+        label: "TERIOCK.COMMON.Normal",
         name: "ok",
         callback: () => this.updateSource({ crit: false }),
       }, {
         action: "confirm",
         default: this.crit,
         icon: TERIOCK.DISPLAY.icons.manifest.results.baseCrit,
-        label: "TERIOCK.DIALOGS.Boost.BUTTONS.crit",
+        label: "TERIOCK.EXECUTED.FIELDS.critical.label",
         name: "crit",
         type: "button",
         callback: () => this.updateSource({ crit: true }),
@@ -129,7 +129,7 @@ export default function CommandsExecutionMixin(Base) {
      */
     async _buildTags() {
       await super._buildTags();
-      if (this.crit) { this.tags.push(_loc("TERIOCK.DIALOGS.Boost.TAGS.crit")); }
+      if (this.crit) { this.tags.push(_loc("TERIOCK.EXECUTED.FIELDS.critical.label")); }
     }
 
     /**

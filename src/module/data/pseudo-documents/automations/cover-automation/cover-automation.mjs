@@ -11,7 +11,7 @@ const { fields } = foundry.data;
  */
 export default class CoverAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Cover"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.cover"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "cover" });

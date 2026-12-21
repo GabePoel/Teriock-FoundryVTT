@@ -9,7 +9,7 @@ export default class TeriockSidebar extends Sidebar {
     const entries = Object.entries(super.TABS);
     const world = {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.world, "solid"),
-      tooltip: "TERIOCK.TRIGGERS.SIDEBAR.label",
+      tooltip: "TERIOCK.WORLD.World",
     };
     entries.splice(entries.findIndex(([k]) => k === "settings"), 0, ["world", world]);
     return Object.fromEntries(entries);

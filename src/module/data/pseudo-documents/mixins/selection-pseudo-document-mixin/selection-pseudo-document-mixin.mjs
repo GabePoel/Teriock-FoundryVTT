@@ -32,7 +32,7 @@ export default function SelectionPseudoDocumentMixin(Base) {
     extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.SelectionPseudoDocumentData>} */ (Base)
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.PSEUDOS.Selection"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SELECTION"];
 
     /** @inheritDoc */
     static defineSchema() {

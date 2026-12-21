@@ -39,7 +39,7 @@ export default class RollActivation extends AutomationActivationFactory(RollAuto
   get label() {
     const command = TERIOCK.CONFIG.command[this.command]?.label;
     if (this.display.label || !command) { return super.label; }
-    return _loc("TERIOCK.ACTIVATIONS.Roll.BUTTON", { command });
+    return _loc("TERIOCK.ACTIVATION.TYPES.roll.Button", { command });
   }
 
   /** @inheritDoc */

@@ -15,7 +15,7 @@ const { fields } = foundry.data;
  */
 export default class BaseUnitModel extends BaseDataModel {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODELS.BaseUnit"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.UNIT"];
 
   /**
    * @inheritDoc
@@ -24,9 +24,9 @@ export default class BaseUnitModel extends BaseDataModel {
   static metadata = mergeMetadata(super.metadata, {
     formula: false,
     groupLabels: {
-      finite: "TERIOCK.MODELS.BaseUnit.GROUPS.finite",
-      infinite: "TERIOCK.MODELS.BaseUnit.GROUPS.infinite",
-      zero: "TERIOCK.MODELS.BaseUnit.GROUPS.zero",
+      finite: "TERIOCK.UNIT.GROUPS.finite",
+      infinite: "TERIOCK.UNIT.GROUPS.infinite",
+      zero: "TERIOCK.UNIT.GROUPS.zero",
     },
     icon: TERIOCK.DISPLAY.icons.manifest.ui.edit,
     rawOptions: { placeholder: "0" },
@@ -81,7 +81,7 @@ export default class BaseUnitModel extends BaseDataModel {
 
   /** @returns {Teriock.Units.UnitEntry[]} */
   static get infiniteChoiceEntries() {
-    return this.metadata.unlimited ? [{ id: "unlimited", label: "TERIOCK.MODELS.BaseUnit.UNITS.unlimited" }] : [];
+    return this.metadata.unlimited ? [{ id: "unlimited", label: "TERIOCK.UNIT.NoLimit" }] : [];
   }
 
   /** @returns {Teriock.Units.UnitEntry[]} */
@@ -185,7 +185,7 @@ export default class BaseUnitModel extends BaseDataModel {
   get label() {
     const entry = this.entry;
     if (entry?.type !== "finite") { return entry ? _loc(entry.label) : ""; }
-    return _loc("TERIOCK.MODELS.BaseUnit.FORMAT", { number: this.converted, unit: this.unitLabel });
+    return _loc("TERIOCK.UNIT.Format", { number: this.converted, unit: this.unitLabel });
   }
 
   /**
@@ -220,7 +220,7 @@ export default class BaseUnitModel extends BaseDataModel {
    */
   get tag() {
     if (this.unitType !== "finite") { return this.label; }
-    return _loc("TERIOCK.MODELS.BaseUnit.FORMAT", { number: this.converted, unit: _loc(this.symbol) });
+    return _loc("TERIOCK.UNIT.Format", { number: this.converted, unit: _loc(this.symbol) });
   }
 
   /**

@@ -19,7 +19,7 @@ const { fields } = foundry.data;
  */
 export default class BaseExpiration extends WidgetPseudoDocument {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATIONS.Base"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXPIRATION"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { documentName: "Expiration", typed: true });
@@ -31,8 +31,8 @@ export default class BaseExpiration extends WidgetPseudoDocument {
       method: new fields.StringField({
         blank: false,
         choices: {
-          automatic: _loc("TERIOCK.EXPIRATIONS.Base.METHOD.automatic"),
-          roll: _loc("TERIOCK.EXPIRATIONS.Base.METHOD.roll"),
+          automatic: _loc("TERIOCK.EXPIRATION.METHODS.automatic"),
+          roll: _loc("TERIOCK.EXPIRATION.METHODS.roll"),
         },
         initial: "automatic",
         required: true,

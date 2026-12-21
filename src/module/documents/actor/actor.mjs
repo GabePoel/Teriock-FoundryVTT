@@ -30,13 +30,13 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
     return {
       expiration: {
         icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.expiration,
-        panelKey: "TERIOCK.MESSAGE.Expiration.panel",
-        titleKey: "TERIOCK.MESSAGE.Expiration.title",
+        panelKey: "TERIOCK.EXPIRATION.Named",
+        titleKey: "TERIOCK.EXPIRATION.EffectToExpire",
       },
       trigger: {
         icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.automation,
-        panelKey: "TERIOCK.MESSAGE.Trigger.panel",
-        titleKey: "TERIOCK.MESSAGE.Trigger.title",
+        panelKey: "TERIOCK.TRIGGER.Named",
+        titleKey: "TERIOCK.TRIGGER.Source",
       },
     };
   }
@@ -475,10 +475,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
     const doc = await findBestDocument(lookup, this);
     if (doc) { await doc.use(Object.assign(options, { actor: this })); }
     else {
-      ui.notifications.warn("TERIOCK.SYSTEMS.Macro.EXECUTION.noDocument", {
-        format: { actor: this.name, lookup },
-        localize: true,
-      });
+      ui.notifications.warn("TERIOCK.MACRO.NoDocument", { format: { actor: this.name, lookup }, localize: true });
     }
   }
 }

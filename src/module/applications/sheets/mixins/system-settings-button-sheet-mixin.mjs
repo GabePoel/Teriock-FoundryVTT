@@ -19,7 +19,7 @@ export default function SystemSettingsButtonSheetMixin(Base) {
         controls: [{
           action: "openDocumentSettings",
           icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.configure, "contextMenu"),
-          label: "TERIOCK.SYSTEMS.Common.MENU.configureDocument",
+          label: "TERIOCK.DOCUMENT.Configure",
           ownership: "OWNER",
           visible() {
             return this.isEditable;

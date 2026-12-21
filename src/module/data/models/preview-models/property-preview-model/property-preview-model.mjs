@@ -10,9 +10,9 @@ export default class PropertyPreviewModel extends MetaphysicsPreviewModel {
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      consumable: new TernaryField({ label: "TERIOCK.SYSTEMS.Consumable.FIELDS.consumption.enabled.label" }),
+      consumable: new TernaryField({ label: "TERIOCK.CONSUMABLE.FIELDS.consumption.enabled.label" }),
       ignoredSuppressions: choiceSetField(TERIOCK.CONFIG.tip.suppression, {
-        label: "TERIOCK.SYSTEMS.Child.FIELDS.ignoredSuppressions.label",
+        label: "TERIOCK.CHILD.FIELDS.ignoredSuppressions.label",
       }),
     });
   }

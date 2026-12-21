@@ -16,20 +16,16 @@ export default function PlayableActorSheetResourcesPart(Base) {
      * @returns {Promise<Teriock.Previews.PreviewGroup[]>}
      */
     static async #previewGroupResource() {
-      const consumable = "TERIOCK.SHEETS.Actor.Resources.consumable";
+      const consumable = "TERIOCK.ACTOR.ConsumableNamed";
       return [{
         docs: this.document.previewed.getTypeSync("resource"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.resource.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.resources").toLocaleLowerCase(game.i18n.lang),
       }, {
         docs: this.document.previewed.getTypeSync("ability").filter(a => a.system.consumption.enabled),
-        empty: _loc(consumable, {
-          value: _loc("TERIOCK.DOCUMENTS.ActiveEffect.ability.plural").toLocaleLowerCase(game.i18n.lang),
-        }),
+        empty: _loc(consumable, { value: _loc("TYPES.ActiveEffect.abilities").toLocaleLowerCase(game.i18n.lang) }),
       }, {
         docs: this.document.previewed.getTypeSync("property").filter(p => p.system.consumption.enabled),
-        empty: _loc(consumable, {
-          value: _loc("TERIOCK.DOCUMENTS.ActiveEffect.property.plural").toLocaleLowerCase(game.i18n.lang),
-        }),
+        empty: _loc(consumable, { value: _loc("TYPES.ActiveEffect.properties").toLocaleLowerCase(game.i18n.lang) }),
       }];
     }
 

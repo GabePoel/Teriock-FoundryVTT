@@ -33,9 +33,9 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
       const selected = game.settings.get("teriock", "confirmSummonsAddToCombat")
         ? await DocumentSelector.selectMulti(summons, {
           checked: summons.map(s => s.uuid),
-          hint: _loc("TERIOCK.DIALOGS.AddSummons.hint"),
+          hint: _loc("TERIOCK.COMBAT.AddSummonsHint"),
           textKey: "summoner.name",
-          title: _loc("TERIOCK.DIALOGS.AddSummons.title"),
+          title: _loc("TERIOCK.COMBAT.AddSummonsTitle"),
         })
         : summons;
       if (!selected) { return []; }

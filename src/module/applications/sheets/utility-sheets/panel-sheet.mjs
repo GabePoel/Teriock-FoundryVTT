@@ -30,7 +30,7 @@ export default class PanelSheet extends mixClasses(TeriockDocumentSheet, DragDro
       controls: [{
         action: "openSheet",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.sheet),
-        label: "TERIOCK.SHEETS.Panel.OPEN_SHEET",
+        label: "CONTROLS.CommonOpenSheet",
         ownership: "VIEWER",
       }],
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.panel, "title"),

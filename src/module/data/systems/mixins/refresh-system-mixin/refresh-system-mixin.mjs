@@ -39,7 +39,7 @@ export default function RefreshSystemMixin(Base) {
    */
   class RefreshSystem extends /** @type {InitializedDataModel<T, Teriock.Models.RefreshSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Refresh"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.REFRESH"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -77,7 +77,7 @@ export default function RefreshSystemMixin(Base) {
         promises.push(
           this._formatRefreshPromise(
             fromUuid(this.parent._stats.compendiumSource),
-            "TERIOCK.SHEETS.DocumentSettings.FIELDS.compendiumSource.label",
+            "TERIOCK.DOCUMENT.FIELDS._stats.compendiumSource.label",
           ),
         );
       }
@@ -85,7 +85,7 @@ export default function RefreshSystemMixin(Base) {
         promises.push(
           this._formatRefreshPromise(
             fromUuid(this.parent._stats.duplicateSource),
-            "TERIOCK.SHEETS.DocumentSettings.FIELDS.duplicateSource.label",
+            "TERIOCK.DOCUMENT.FIELDS._stats.duplicateSource.label",
           ),
         );
       }

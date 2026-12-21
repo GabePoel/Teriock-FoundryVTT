@@ -63,7 +63,7 @@ export default class ChoiceSelector extends ResolvableDialog {
   static async prompt(choices, options = {}) {
     const app = new this({
       choices,
-      hint: _loc("TERIOCK.DIALOGS.Select.defaults.hint"),
+      hint: _loc("TERIOCK.SELECT.Hint"),
       icon: TERIOCK.DISPLAY.icons.manifest.ui.select,
       label: _loc("CONTROLS.CommonSelect"),
       other: false,

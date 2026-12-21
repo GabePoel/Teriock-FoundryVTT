@@ -11,8 +11,8 @@ const calendarConfig = {
   months: {
     values: gregorian.months.values.map((month) => ({
       ...month,
-      abbreviation: `TERIOCK.TIME.Months.${month.ordinal}.abbreviation`,
-      name: `TERIOCK.TIME.Months.${month.ordinal}.name`,
+      abbreviation: `TERIOCK.TIME.MONTHS.${month.ordinal}.abbreviation`,
+      name: `TERIOCK.TIME.MONTHS.${month.ordinal}.name`,
     })),
   },
   name: "Cramcorn",

@@ -22,6 +22,7 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
     icon: TERIOCK.DISPLAY.icons.manifest.document.condition,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.condition,
     initialKind: "negative",
+    labelPlural: "TYPES.ActiveEffect.conditions",
     tags: { developer: true },
     type: "condition",
   });
@@ -36,7 +37,7 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
     return [{
       action: "removeConditionDoc",
       icon: "mdi-dice-d4",
-      tooltip: _loc("TERIOCK.SYSTEMS.Condition.EMBED.rollToRemove"),
+      tooltip: _loc("TERIOCK.CONDITION.RollToRemove"),
       visible: true,
       onClick: async () => this.parent.use(),
     }];

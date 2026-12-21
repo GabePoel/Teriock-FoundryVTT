@@ -17,8 +17,8 @@ export async function selectCompendiumsDialog(checked = true) {
   packDocs.sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
   const selected = await DocumentSelector.selectMulti(packDocs, {
     checked: checked ? packDocs.map(p => p.uuid) : [],
-    hint: _loc("TERIOCK.DIALOGS.Select.Compendiums.hint"),
-    title: _loc("TERIOCK.DIALOGS.Select.Compendiums.title"),
+    hint: _loc("TERIOCK.COMPENDIUM.SelectHint"),
+    title: _loc("TERIOCK.COMPENDIUM.SelectTitle"),
     tooltip: false,
   });
   return (selected || []).map(c => game.packs.get(c.uuid));
@@ -33,10 +33,10 @@ export async function selectCompendiumsDialog(checked = true) {
 export async function selectDocument(type, config = {}) {
   const label = getTypeLabel(type) ?? type;
   const selected = await DocumentSelector.selectFromConfig({ globalTypes: [type], multi: false, ...config }, {
-    hint: _loc("TERIOCK.DIALOGS.Select.Name.hint", { name: label.toLocaleLowerCase(game.i18n.lang) }),
+    hint: _loc("TERIOCK.SELECT.NamedHint", { name: label.toLocaleLowerCase(game.i18n.lang) }),
     openable: true,
     resolve: true,
-    title: _loc("TERIOCK.DIALOGS.Select.Name.title", { name: label }),
+    title: _loc("TERIOCK.SELECT.Named", { name: label }),
   });
   if (!selected?.length) { return null; }
   return selected[0];

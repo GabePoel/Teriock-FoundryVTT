@@ -18,6 +18,7 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.body,
     importable: true,
     initialKind: "mundane",
+    labelPlural: "TYPES.Item.bodies",
     tags: { executable: true },
     type: "body",
   });

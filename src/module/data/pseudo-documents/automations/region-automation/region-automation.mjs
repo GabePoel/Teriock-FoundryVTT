@@ -29,8 +29,8 @@ export default class RegionAutomation
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
-    "TERIOCK.AUTOMATIONS.Duration",
-    "TERIOCK.AUTOMATIONS.Region",
+    "TERIOCK.AUTOMATION.TYPES.duration",
+    "TERIOCK.AUTOMATION.TYPES.region",
   ];
 
   /** @inheritDoc */
@@ -154,7 +154,7 @@ export default class RegionAutomation
         },
       },
       highlightMode: "shapes",
-      name: _loc("TERIOCK.AUTOMATIONS.Region.DATA.name", {
+      name: _loc("TERIOCK.AUTOMATION.TYPES.region.Name", {
         name: options.execution?.source.name ?? this.getNearestDocument().name,
       }),
       ...this.data,

@@ -12,7 +12,7 @@ const { fields } = foundry.data;
  */
 export default class CommonOutcomesAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.CommonOutcomes"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.common"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "common" });

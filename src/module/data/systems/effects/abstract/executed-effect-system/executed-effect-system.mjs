@@ -9,7 +9,7 @@ const { fields } = foundry.data;
  */
 export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Executed"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTED"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -43,7 +43,7 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   /** @inheritDoc */
   get _nameTags() {
     const tags = super._nameTags;
-    if (this.critical) { tags.unshift(_loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical")); }
+    if (this.critical) { tags.unshift(_loc("TERIOCK.EXECUTED.FIELDS.critical.label")); }
     return tags;
   }
 
@@ -51,11 +51,12 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   get _panelChips() {
     return [
       ...super._panelChips,
-      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.SYSTEMS.Executed.PANELS.execution", [
-        this.critical && _loc("TERIOCK.SYSTEMS.Applicable.PANELS.critical"),
-        this.heightened && (this.heightened === 1
-          ? _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")
-          : _loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })),
+      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.EXECUTION.Execution", [
+        this.critical && _loc("TERIOCK.EXECUTED.FIELDS.critical.label"),
+        this.heightened
+        && _loc(`TERIOCK.EXECUTED.HEIGHTENED.${game.i18n.pluralRules.select(this.heightened)}`, {
+          value: this.heightened,
+        }),
       ]),
     ];
   }

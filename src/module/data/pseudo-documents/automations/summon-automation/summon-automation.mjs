@@ -18,7 +18,7 @@ export default class SummonAutomation
   extends mixClasses(BaseAutomation, SelectionAutomationMixin, TriggerAutomationMixin, OverrideDataPseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Summon"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.summon"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { interactInExecution: true }, type: "summon" });
@@ -70,8 +70,8 @@ export default class SummonAutomation
     if (!selection) { return []; }
     const display = {};
     if (selection.document) {
-      display.label = _loc("TERIOCK.AUTOMATIONS.Summon.BUTTONS.placeNamed", {
-        name: selection.document.name || _loc("TERIOCK.AUTOMATIONS.Summon.BUTTONS.defaultName"),
+      display.label = _loc("TERIOCK.AUTOMATION.TYPES.summon.Place", {
+        name: selection.document.name || _loc("DOCUMENT.Token"),
       });
     }
     return [

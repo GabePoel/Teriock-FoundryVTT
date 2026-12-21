@@ -38,7 +38,7 @@ export default class AffinityMatcher extends mixClasses(DocumentDialog, PreviewS
       optional: true,
     }];
     if (groups.some(g => g.docs.length)) { return groups; }
-    return [{ docs: [], empty: _loc("TERIOCK.DIALOGS.AffinityMatcher.empty") }];
+    return [{ docs: [], empty: _loc("TERIOCK.AFFINITY.Affinities") }];
   }
 
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
@@ -75,7 +75,7 @@ export default class AffinityMatcher extends mixClasses(DocumentDialog, PreviewS
 
   /** @inheritDoc */
   get _titlePrefix() {
-    return "TERIOCK.DIALOGS.AffinityMatcher.title";
+    return "TERIOCK.AFFINITY.Check";
   }
 
   /** @inheritDoc */

@@ -13,7 +13,7 @@ export default class RevitalizeManager extends BaseStatManager {
   static DEFAULT_OPTIONS = {
     window: {
       icon: makeIconClass(TERIOCK.CONFIG.command.revitalizing.icon, "title"),
-      title: "TERIOCK.DIALOGS.Revitalize.title",
+      title: "TERIOCK.STAT.Revitalizing",
     },
   };
 
@@ -32,14 +32,14 @@ export default class RevitalizeManager extends BaseStatManager {
   constructor(actor, options, ...args) {
     super(actor, options, ...args);
     this._forHarmField = new fields.BooleanField({
-      hint: _loc("TERIOCK.AUTOMATIONS.Revitalize.FIELDS.forHarm.hint"),
+      hint: _loc("TERIOCK.AUTOMATION.TYPES.revitalize.FIELDS.forHarm.hint"),
       initial: false,
-      label: _loc("TERIOCK.AUTOMATIONS.Revitalize.FIELDS.forHarm.label"),
+      label: _loc("TERIOCK.AUTOMATION.TYPES.revitalize.FIELDS.forHarm.label"),
     });
     this._consumeStatDiceField = new fields.BooleanField({
-      hint: _loc("TERIOCK.AUTOMATIONS.Revitalize.FIELDS.consumeStatDice.hint"),
+      hint: _loc("TERIOCK.AUTOMATION.TYPES.revitalize.FIELDS.consumeStatDice.hint"),
       initial: true,
-      label: _loc("TERIOCK.AUTOMATIONS.Revitalize.FIELDS.consumeStatDice.label"),
+      label: _loc("TERIOCK.AUTOMATION.TYPES.revitalize.FIELDS.consumeStatDice.label"),
     });
   }
 
@@ -50,6 +50,6 @@ export default class RevitalizeManager extends BaseStatManager {
 
   /** @inheritDoc */
   get _titlePrefix() {
-    return "TERIOCK.EFFECTS.Common.revitalize";
+    return "TERIOCK.COMMAND.Revitalize.label";
   }
 }

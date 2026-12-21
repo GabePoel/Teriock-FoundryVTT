@@ -137,7 +137,7 @@ export function competenceField(options = {}) {
   return new NumberField({
     choices: TERIOCK.CONFIG.competence.levels,
     initial: 0,
-    label: _sloc("TERIOCK.COMMON.Competence"),
+    label: _sloc("TERIOCK.COMPETENCE.Competence"),
     max: 2,
     min: 0,
     nullable: false,
@@ -261,7 +261,7 @@ function deathBagStoneField(color, number, options = {}) {
   return new FormulaField({
     deterministic: false,
     initial: `${number}`,
-    label: _sloc("TERIOCK.TERMS.Stones.ofColor", { color: _sloc(`TERIOCK.TERMS.StoneColor.${color}`) }),
+    label: _sloc("TERIOCK.DEATH_BAG.ColorStones", { color: _sloc(`TERIOCK.DEATH_BAG.COLORS.${color}`) }),
     nullable: false,
     ...options,
   });
@@ -296,9 +296,9 @@ export function deathBagSchema(options = {}) {
   return {
     pull: new FormulaField({
       deterministic: false,
-      hint: "TERIOCK.SYSTEMS.BaseActor.FIELDS.deathBag.pull.hint",
+      hint: "TERIOCK.ACTOR.FIELDS.deathBag.pull.hint",
       initial: "10",
-      label: "TERIOCK.SYSTEMS.BaseActor.FIELDS.deathBag.pull.label",
+      label: "TERIOCK.ACTOR.FIELDS.deathBag.pull.label",
       nullable: false,
       ...options,
     }),
@@ -321,7 +321,7 @@ export function deathBagSchema(options = {}) {
  * @returns {Record<"bonuses" | "penalties" | "ratings", SchemaField>}
  */
 export function elderSorceryCreationSchema() {
-  const prefix = "TERIOCK.SYSTEMS.BaseActor.FIELDS.elderSorceryCreation";
+  const prefix = "TERIOCK.ACTOR.FIELDS.elderSorceryCreation";
   const bonusField = key => rollableFormulaField({ label: `${prefix}.bonuses.${key}.label` });
   const penaltyField = key => rollableFormulaField({ label: `${prefix}.penalties.${key}.label` });
   const ratingField = key =>
@@ -366,7 +366,7 @@ export function tradecraftField(options = {}) {
   return new SlugField({
     choices: getTradecraftChoices(),
     initial: Object.keys(TERIOCK.CONFIG.tradecraft.tradecrafts)[0],
-    label: _sloc("TERIOCK.COMMON.Tradecraft"),
+    label: _sloc("TERIOCK.TRADECRAFT.Tradecraft"),
     nullable: false,
     types: ["tradecraft"],
     ...options,
@@ -394,8 +394,8 @@ export function tradecraftsField(options = {}) {
  */
 export function terrainsField(options = {}) {
   return suggestionSlugSetField("terrain", {
-    hint: _sloc("TERIOCK.SCHEMA.Terrains.hint"),
-    label: _sloc("TERIOCK.SCHEMA.Terrains.label"),
+    hint: _sloc("TERIOCK.TERRAIN.FIELDS.terrains.hint"),
+    label: _sloc("TERIOCK.TERRAIN.FIELDS.terrains.label"),
     ...options,
   });
 }
@@ -409,9 +409,9 @@ export function terrainSchema() {
   return {
     terrainMode: new StringField({
       choices: objectMap(TERIOCK.CONFIG.terrain.modes, m => m.label, { localize: true }),
-      hint: _sloc("TERIOCK.SCHEMA.TerrainMode.hint"),
+      hint: _sloc("TERIOCK.TERRAIN.FIELDS.mode.hint"),
       initial: "add",
-      label: _sloc("TERIOCK.SCHEMA.TerrainMode.label"),
+      label: _sloc("TERIOCK.TERRAIN.FIELDS.mode.label"),
       required: true,
     }),
     terrains: terrainsField(),
@@ -453,7 +453,7 @@ export function suggestionSlugSetField(category, options = {}) {
  * @returns {Record<"domains" | "effectTypes" | "elements" | "powerSources", ExtendedSetField>}
  */
 export function metaphysicsSchema() {
-  const label = key => _sloc(`TERIOCK.SYSTEMS.Metaphysics.FIELDS.${key}.label`);
+  const label = key => _sloc(`TERIOCK.METAPHYSICS.FIELDS.${key}.label`);
   return {
     domains: suggestionSlugSetField("domain", { info: "core:domains", label: label("domains") }),
     effectTypes: suggestionSlugSetField("effect", { info: "core:effect-types", label: label("effectTypes") }),
@@ -470,7 +470,7 @@ export function metaphysicsSchema() {
 export function factionsField(options = {}) {
   return new ExtendedSetField(new SlugField({ types: ["faction"] }), {
     info: "core:factions",
-    label: "TERIOCK.SCHEMA.Factions.label",
+    label: "TERIOCK.TAXONOMY.Factions",
     ...options,
   });
 }
@@ -480,7 +480,7 @@ export function factionsField(options = {}) {
  * @returns {Record<"families" | "traits", ExtendedSetField>}
  */
 export function taxonomySchema() {
-  const label = key => _sloc(`TERIOCK.SYSTEMS.Taxonomy.FIELDS.${key}.label`);
+  const label = key => _sloc(`TERIOCK.TAXONOMY.FIELDS.${key}.label`);
   return {
     families: suggestionSlugSetField("family", { info: "core:families", label: label("families") }),
     traits: suggestionSlugSetField("trait", { info: "core:traits", label: label("traits") }),
@@ -496,7 +496,7 @@ export function fieldField(options = {}) {
   return new SlugField({
     choices: TERIOCK.CONFIG.tradecraft.fields,
     initial: Object.keys(TERIOCK.CONFIG.tradecraft.fields).find(k => TERIOCK.CONFIG.tradecraft.fields[k].initial),
-    label: _sloc("TERIOCK.COMMON.Field"),
+    label: _sloc("TERIOCK.TRADECRAFT.Field"),
     nullable: false,
     types: ["field"],
     validateChoices: false,
@@ -513,7 +513,7 @@ export function classField(options = {}) {
   return new SlugField({
     choices: getClassChoices(),
     initial: Object.keys(TERIOCK.CONFIG.class.classes)[0],
-    label: _sloc("TERIOCK.SYSTEMS.Rank.FIELDS.class.label"),
+    label: _sloc("TERIOCK.RANK.FIELDS.class.label"),
     nullable: false,
     types: ["class"],
     validateChoices: false,
@@ -575,7 +575,7 @@ export function archetypeField(options = {}) {
   return new SlugField({
     choices: TERIOCK.CONFIG.class.archetypes,
     initial: Object.keys(TERIOCK.CONFIG.class.archetypes).find(k => TERIOCK.CONFIG.class.archetypes[k].initial),
-    label: _sloc("TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label"),
+    label: _sloc("TERIOCK.RANK.FIELDS.archetype.label"),
     nullable: false,
     types: ["archetype"],
     validateChoices: false,

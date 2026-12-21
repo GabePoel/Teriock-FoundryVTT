@@ -4,7 +4,7 @@ import { BaseAutomation } from "../abstract/_module.mjs";
 
 export default class RollStyleAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.RollStyle"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.rollStyle"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { harm: true }, type: "rollStyle" });
@@ -23,7 +23,7 @@ export default class RollStyleAutomation extends BaseAutomation {
   get formTips() {
     const tips = super.formTips;
     if (!game.modules.get("dice-so-nice")?.active) {
-      tips.unshift({ level: "error", text: "TERIOCK.AUTOMATIONS.RollStyle.NOTIFICATIONS.DsnRequired" });
+      tips.unshift({ level: "error", text: "TERIOCK.AUTOMATION.TYPES.rollStyle.DsnRequired" });
     }
     return tips;
   }

@@ -17,15 +17,15 @@ export default class AddDocumentsActivation
     const names = new Set(this.rootNodes.map(n => n.name));
     const name = names.size === 1 ? names.first() : null;
     return name && name !== _loc(ConstructionNode.typeLabel)
-      ? _loc("TERIOCK.ACTIVATIONS.AddDocuments.BUTTON.named", { name })
-      : _loc("TERIOCK.ACTIVATIONS.AddDocuments.BUTTON.generic");
+      ? _loc("TERIOCK.COMMON.ApplyNamed", { name })
+      : _loc("TERIOCK.COMMON.Apply");
   }
 
   /** @inheritDoc */
   _notify(action) {
     const key = action === "primary"
-      ? "TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.added"
-      : "TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.removed";
+      ? "TERIOCK.ACTIVATION.TYPES.addDocuments.NOTIFICATIONS.Added"
+      : "TERIOCK.ACTIVATION.TYPES.addDocuments.NOTIFICATIONS.Removed";
     ui.notifications.success(key, { localize: true });
   }
 
@@ -55,7 +55,7 @@ export default class AddDocumentsActivation
     if (!operations.length) { return; }
     const results = await foundry.documents.modifyBatch(operations);
     if (!results.length || results.some(r => !r?.length)) {
-      ui.notifications.error("TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.notAdded", { localize: true });
+      ui.notifications.error("TERIOCK.ACTIVATION.TYPES.addDocuments.NOTIFICATIONS.NotAdded", { localize: true });
       return;
     }
     return results;
@@ -91,7 +91,7 @@ export default class AddDocumentsActivation
     if (!operations.length) { return; }
     const results = await foundry.documents.modifyBatch(operations);
     if (!results.length || results.some(r => !r?.length)) {
-      ui.notifications.error("TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS.notRemoved", { localize: true });
+      ui.notifications.error("TERIOCK.ACTIVATION.TYPES.addDocuments.NOTIFICATIONS.NotRemoved", { localize: true });
       return;
     }
     return results;

@@ -123,7 +123,7 @@ function addShareImageToHeader(application, controls) {
   controls.push({
     action: "shareImageInChat",
     icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.shareImage, "contextMenu"),
-    label: _loc("TERIOCK.SYSTEMS.Child.MENU.shareInChat"),
+    label: _loc("TERIOCK.CHILD.ShareInChat"),
     onClick: () => TeriockChatMessage.fromImg(application.options.src),
   });
 }

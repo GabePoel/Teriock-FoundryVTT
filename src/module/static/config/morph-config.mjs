@@ -21,26 +21,16 @@ const config = {
     size: { phase: "setup", priority: 5 },
     token: { phase: "initial", priority: 5 },
   },
-  override: {
-    art: { label: "TERIOCK.SCHEMA.Morph.override.choices.art" },
-    size: { label: "TERIOCK.SCHEMA.Morph.override.choices.size" },
-  },
+  override: { art: { label: "TERIOCK.MORPH.OVERRIDES.art" }, size: { label: "TERIOCK.MORPH.OVERRIDES.size" } },
   // no sort
   presets: {
-    none: {
-      attributes: [],
-      label: "TERIOCK.COMMON.None",
-      override: [],
-      resets: [],
-      suppress: [],
-      transformationLevel: 0,
-    },
-    minor: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.EFFECTS.Level.minor", transformationLevel: 1 },
-    full: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.EFFECTS.Level.full", transformationLevel: 2 },
+    none: { attributes: [], label: "COMMON.None", override: [], resets: [], suppress: [], transformationLevel: 0 },
+    minor: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.METAPHYSICS.LEVELS.minor", transformationLevel: 1 },
+    full: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.METAPHYSICS.LEVELS.full", transformationLevel: 2 },
     greater: {
       ...TRANSFORMATION_PRESETS,
       attributes: ["int", ...TRANSFORMATION_PRESETS.attributes],
-      label: "TERIOCK.EFFECTS.Level.greater",
+      label: "TERIOCK.METAPHYSICS.LEVELS.greater",
       resets: ["mp", ...TRANSFORMATION_PRESETS.resets],
       transformationLevel: 3,
     },

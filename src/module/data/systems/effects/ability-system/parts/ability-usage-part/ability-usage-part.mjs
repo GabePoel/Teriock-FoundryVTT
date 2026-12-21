@@ -127,7 +127,7 @@ export default function AbilityUsagePart(Base) {
       const expansion = TERIOCK.CONFIG.ability.expansion[this.expansion.type];
       if (!expansion) { return []; }
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const label = _loc("TERIOCK.SYSTEMS.Ability.FIELDS.expansion.label");
+      const label = _loc("TERIOCK.ABILITY.FIELDS.expansion.label");
       return [
         {
           icon: icons.expansionDelivery[this.expansion.type] ?? icons.ability.expansion,
@@ -144,7 +144,7 @@ export default function AbilityUsagePart(Base) {
         && {
           icon: icons.ability.expansionCap,
           label,
-          wrappers: [_loc("TERIOCK.SYSTEMS.Ability.PANELS.expansionCap", { value: this.expansion.cap })],
+          wrappers: [_loc("TERIOCK.ABILITY.ExpansionCap", { value: this.expansion.cap })],
         },
       ].filter(Boolean);
     }

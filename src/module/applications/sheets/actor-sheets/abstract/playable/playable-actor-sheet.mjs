@@ -114,7 +114,7 @@ export default class TeriockPlayableActorSheet
       controls: [{
         action: "deathBagPull",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.execution.deathBag, "contextMenu"),
-        label: "TERIOCK.SHEETS.Actor.ACTIONS.DeathBagPull.label",
+        label: "TERIOCK.DEATH_BAG.Pull",
         ownership: "OWNER",
         visible() {
           return this.isEditable;
@@ -122,7 +122,7 @@ export default class TeriockPlayableActorSheet
       }, {
         action: "takeLongRest",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.execution.longRest, "contextMenu"),
-        label: "TERIOCK.SHEETS.Actor.ACTIONS.TakeLongRest.label",
+        label: "TERIOCK.REST.TakeLongRest",
         ownership: "OWNER",
         visible() {
           return this.isEditable;
@@ -130,7 +130,7 @@ export default class TeriockPlayableActorSheet
       }, {
         action: "takeShortRest",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.execution.shortRest, "contextMenu"),
-        label: "TERIOCK.SHEETS.Actor.ACTIONS.TakeShortRest.label",
+        label: "TERIOCK.REST.TakeShortRest",
         ownership: "OWNER",
         visible() {
           return this.isEditable;
@@ -143,7 +143,7 @@ export default class TeriockPlayableActorSheet
   static TABS = {
     primary: {
       initial: "tradecrafts",
-      labelPrefix: "TERIOCK.SHEETS.Actor.TABS",
+      labelPrefix: "TERIOCK.ACTOR.TABS",
       tabs: [
         { icon: makeIconClass(FluencySystem.metadata.icon, "light"), id: "tradecrafts" },
         { icon: makeIconClass(AbilitySystem.metadata.icon, "light"), id: "abilities" },
@@ -163,7 +163,7 @@ export default class TeriockPlayableActorSheet
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     if (this.document.type !== "environment" && this.document.previewedTypes.species.length === 0) {
-      ui.notifications.warn("TERIOCK.SHEETS.Actor.NOTIFICATIONS.noSpecies", {
+      ui.notifications.warn("TERIOCK.ACTOR.NoSpecies", {
         format: { compendium: _loc(game.packs.get("teriock.species").title), name: this.document.name },
         localize: true,
       });

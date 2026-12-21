@@ -68,7 +68,7 @@ export default function CommonDocumentMixin(Base) {
         buttons: [{
           action: "import",
           icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.import, "button"),
-          label: _loc("TERIOCK.DIALOGS.ImportDocument", { type: label }),
+          label: _loc("TERIOCK.DOCUMENT.Import", { type: label }),
           callback: async (_event, button) => {
             const importData = await getSystemClass(button.form.elements.type.value).importDocument(createOptions);
             if (!importData) { return null; }
@@ -156,12 +156,10 @@ export default function CommonDocumentMixin(Base) {
       if (!parent?.system?.childTypes) { return true; }
       const out = parent.system.childTypes.includes(child?.type);
       if (!out && operation.notifyOnFailure) {
-        ui.notifications.error("TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropType", {
+        ui.notifications.error("TERIOCK.WARNING.CantDropType", {
           format: {
-            children: _loc(`TERIOCK.DOCUMENTS.${child.documentName}.${child.type}.plural`),
-            parents: _loc(`TERIOCK.DOCUMENTS.${parent.documentName}.${parent.type}.plural`).toLocaleLowerCase(
-              game.i18n.lang,
-            ),
+            children: _loc(child.system.metadata.labelPlural),
+            parents: _loc(parent.system.metadata.labelPlural).toLocaleLowerCase(game.i18n.lang),
           },
           localize: true,
         });

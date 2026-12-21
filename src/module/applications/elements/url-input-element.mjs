@@ -63,9 +63,9 @@ export default class HTMLURLInputElement extends HTMLSuggestionInputElement {
     const [group] = super._buildElements();
     if (!this.base) { this._primaryInput.type = "url"; }
     this.#openButton = createElement("button", {
-      ariaLabel: _loc("TERIOCK.ELEMENTS.URL_INPUT.open"),
+      ariaLabel: _loc("TERIOCK.ELEMENTS.URL_INPUT.Open"),
       className: `icon ${makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.openWindow, "button")}`,
-      dataset: { tooltip: "TERIOCK.ELEMENTS.URL_INPUT.open" },
+      dataset: { tooltip: "TERIOCK.ELEMENTS.URL_INPUT.Open" },
       type: "button",
     });
     group.append(this.#openButton);

@@ -21,6 +21,7 @@ export default class EnvironmentSystem extends BaseActorSystem {
     ),
     icon: TERIOCK.DISPLAY.icons.manifest.document.environment,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.environment,
+    labelPlural: "TYPES.Actor.environments",
     playable: false,
     type: "environment",
   });
@@ -40,7 +41,7 @@ export default class EnvironmentSystem extends BaseActorSystem {
     this.parent.updateSource(
       foundry.utils.mergeObject({
         effects: [foundry.utils.deepClone(TERIOCK.CONFIG.effect.common.conditionImmunity)],
-        items: [{ name: _loc("TERIOCK.SYSTEMS.Environment.DEFAULTS.environmentPower"), type: "power" }],
+        items: [{ name: _loc("TERIOCK.ENVIRONMENT.Power"), type: "power" }],
         prototypeToken: {
           actorLink: false,
           bar1: BAR,

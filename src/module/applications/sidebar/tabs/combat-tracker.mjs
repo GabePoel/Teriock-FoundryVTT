@@ -171,17 +171,17 @@ export default class TeriockCombatTracker
     }
     return [{
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.combat.commander, "contextMenu"),
-      label: "TERIOCK.COMBAT.Group.ACTIONS.makeCommander",
+      label: "TERIOCK.COMBATANT_GROUP.ACTIONS.MakeCommander",
       onClick: (_event, li) => this.viewed?.setCommander(getCombatant(li)),
       visible: li => game.user.isGM && Boolean(getCombatant(li)?.isMinion),
     }, {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.combat.leaveGroup, "contextMenu"),
-      label: "TERIOCK.COMBAT.Group.ACTIONS.leaveGroup",
+      label: "TERIOCK.COMBATANT_GROUP.ACTIONS.LeaveGroup",
       onClick: (_event, li) => this.viewed?.leaveGroup(getCombatant(li)),
       visible: li => game.user.isGM && Boolean(getCombatant(li)?.group),
     }, {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.combat.disbandGroup, "contextMenu"),
-      label: "TERIOCK.COMBAT.Group.ACTIONS.disbandGroup",
+      label: "TERIOCK.COMBATANT_GROUP.ACTIONS.DisbandGroup",
       onClick: (_event, li) => this.viewed?.disbandGroup(getCombatant(li).group),
       visible: li => game.user.isGM && Boolean(getCombatant(li)?.group),
     }, ...options];
@@ -196,7 +196,7 @@ export default class TeriockCombatTracker
     const getGroup = li => this.viewed?.groups.get(li.closest("[data-group-id]")?.dataset.groupId);
     return [{
       icon: "fa-solid fa-edit",
-      label: "TERIOCK.COMBAT.Group.ACTIONS.update",
+      label: "TERIOCK.COMBATANT_GROUP.ACTIONS.Update",
       onClick: (_event, li) =>
         getGroup(li)?.sheet.render({
           force: true,
@@ -218,7 +218,7 @@ export default class TeriockCombatTracker
       visible: () => game.user.isGM,
     }, {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.combat.disbandGroup, "contextMenu"),
-      label: "TERIOCK.COMBAT.Group.ACTIONS.disbandGroup",
+      label: "TERIOCK.COMBATANT_GROUP.ACTIONS.DisbandGroup",
       onClick: (_event, li) => {
         const group = getGroup(li);
         if (group) { return this.viewed.disbandGroup(group); }
@@ -226,7 +226,7 @@ export default class TeriockCombatTracker
       visible: () => game.user.isGM,
     }, {
       icon: "fa-solid fa-trash",
-      label: "TERIOCK.COMBAT.Group.ACTIONS.removeAllCombatants",
+      label: "TERIOCK.COMBATANT_GROUP.ACTIONS.RemoveAllCombatants",
       onClick: (_event, li) => {
         const group = getGroup(li);
         if (group) { return this.viewed.removeCombatants([...group.members]); }

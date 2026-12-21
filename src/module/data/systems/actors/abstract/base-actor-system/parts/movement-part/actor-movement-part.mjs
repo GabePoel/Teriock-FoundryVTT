@@ -32,7 +32,7 @@ export default function ActorMovementPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         difficultTerrain: new fields.BooleanField({ persisted: false }),
-        movementSpeed: new fields.NumberField({ initial: null, nullable: true, units: "TERIOCK.LENGTH.ft.symbol" }),
+        movementSpeed: new fields.NumberField({ initial: null, nullable: true, units: "TERIOCK.LENGTH.ft.abbr" }),
         speedAdjustments: new MultiChangeField(
           objectMap(TERIOCK.CONFIG.actor.movement, e => speedField(e.initial, e.label)),
         ),
@@ -193,7 +193,7 @@ function speedField(initial, label) {
     choices: TERIOCK.CONFIG.actor.speedAdjustments,
     initial,
     integer: true,
-    label: _loc("TERIOCK.SYSTEMS.BaseActor.FIELDS.speedAdjustments.subLabel", { name: _loc(label) }),
+    label: _loc("TERIOCK.ACTOR.FIELDS.speedAdjustments.subLabel", { name: _loc(label) }),
     max: 4,
     min: 0,
     step: 1,

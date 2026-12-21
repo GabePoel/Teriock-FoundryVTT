@@ -18,7 +18,7 @@ export default class AttackAutomation
   extends mixClasses(ThresholdAutomation, TriggerAutomationMixin, OverrideCompetencePseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Attack"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.attack"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "attack" });
@@ -30,10 +30,10 @@ export default class AttackAutomation
       consumeAmmunition: new TernaryField(),
       keepArmament: new fields.BooleanField({ initial: true }),
       limb: new TernaryField(),
-      sb: new TernaryField({ label: "TERIOCK.SYSTEMS.BaseActor.FIELDS.offense.sb.label" }),
+      sb: new TernaryField({ label: "TERIOCK.ACTOR.FIELDS.offense.sb.label" }),
       useArmament: new fields.BooleanField({ initial: true }),
-      vitals: new TernaryField({ label: "TERIOCK.SYSTEMS.Armament.FIELDS.vitals.label" }),
-      warded: new TernaryField({ label: "TERIOCK.SYSTEMS.Attack.FIELDS.warded.label" }),
+      vitals: new TernaryField({ label: "TERIOCK.ARMAMENT.FIELDS.vitals.label" }),
+      warded: new TernaryField({ label: "TERIOCK.ATTACK.FIELDS.warded.label" }),
     });
   }
 
@@ -69,6 +69,6 @@ export default class AttackAutomation
 
   /** @inheritDoc */
   getDisplayData(threshold) {
-    return { tooltip: typeof threshold === "number" ? _loc("TERIOCK.ROLLS.Attack.ac", { threshold }) : null };
+    return { tooltip: typeof threshold === "number" ? _loc("TERIOCK.DICE.AttackThreshold", { threshold }) : null };
   }
 }

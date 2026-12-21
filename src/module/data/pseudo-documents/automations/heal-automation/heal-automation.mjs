@@ -9,7 +9,7 @@ const { fields } = foundry.data;
  */
 export default class HealAutomation extends StatAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Heal"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.heal"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "heal" });

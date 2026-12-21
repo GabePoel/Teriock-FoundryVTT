@@ -43,7 +43,7 @@ export default class DealCommandExecution extends mixClasses(BaseExecution, Comm
 
   /** @inheritDoc */
   get name() {
-    return _loc("TERIOCK.DIALOGS.Boost.title");
+    return _loc("TERIOCK.COMMAND.Deal");
   }
 
   /** @inheritDoc */

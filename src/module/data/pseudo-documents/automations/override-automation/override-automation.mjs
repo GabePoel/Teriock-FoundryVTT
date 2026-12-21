@@ -14,7 +14,7 @@ export default class OverrideAutomation
   extends mixClasses(BaseAutomation, OverrideDataPseudoDocumentMixin, OverrideCompetencePseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Override"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.override"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { ability: true }, type: "override" });

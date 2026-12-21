@@ -6,7 +6,7 @@ const sorceryContext = {
   ...executableContext,
   "type.sorcery": "TYPES.Item.sorcery",
 
-  "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",
+  "av.max": "TERIOCK.ITEM.FIELDS.maxAv.label",
 };
 
 export default sorceryContext;

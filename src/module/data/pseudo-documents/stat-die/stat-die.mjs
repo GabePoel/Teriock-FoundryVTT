@@ -111,12 +111,12 @@ export default class StatDie extends BasePseudoDocument {
       if (!game.settings.get("teriock", "confirmStatDiceRerolls")) { proceed = true; }
       else {
         proceed = await TeriockDialog.confirm({
-          content: _loc("TERIOCK.MODELS.StatDie.DIALOG.Reroll.content"),
+          content: _loc("TERIOCK.STAT_POOL.RerollContent"),
           modal: true,
           rejectClose: false,
           window: {
             icon: makeIconClass(getRollIcon(this.formula), "title"),
-            title: _loc("TERIOCK.MODELS.StatDie.DIALOG.Reroll.title"),
+            title: _loc("TERIOCK.STAT_POOL.RerollTitle"),
           },
         });
       }
@@ -125,7 +125,7 @@ export default class StatDie extends BasePseudoDocument {
       let formula = this.formula;
       if (FormulaField.exists(substitution)) { formula = FormulaField.substitute(formula, substitution); }
       const roll = new BaseRoll(formula, this.parent.getRollData(), {
-        flavor: _loc("TERIOCK.ROLLS.Base.name", { value: this.parent.dieName }),
+        flavor: _loc("TERIOCK.DICE.Named", { value: this.parent.dieName }),
       });
       await roll.evaluate();
       const callback = this.parent.callback;

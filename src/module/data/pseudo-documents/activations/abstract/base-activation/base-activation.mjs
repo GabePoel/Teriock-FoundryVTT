@@ -304,10 +304,7 @@ export default class BaseActivation extends BasePseudoDocument {
    */
   async secondaryAction() {
     if (!this.reversible) {
-      ui.notifications.warn("TERIOCK.ACTIVATIONS.Base.NOTIFICATIONS.irreversible", {
-        format: { name: _loc(this.label) },
-        localize: true,
-      });
+      ui.notifications.warn("TERIOCK.ACTIVATION.Irreversible", { format: { name: _loc(this.label) }, localize: true });
       return;
     }
     return this.#act("secondary");

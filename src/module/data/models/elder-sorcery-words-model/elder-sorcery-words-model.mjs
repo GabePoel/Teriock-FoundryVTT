@@ -15,7 +15,7 @@ export default class ElderSorceryWordsModel extends BaseDataModel {
    */
   static async copyWord(text) {
     await game.clipboard.copyPlainText(text);
-    ui.notifications.info("TERIOCK.SHEETS.Common.NOTIFICATIONS.copiedToClipboard", { format: { text } });
+    ui.notifications.info("TERIOCK.SHEETS.CopiedToClipboard", { format: { text } });
   }
 
   /** @inheritDoc */
@@ -123,7 +123,7 @@ export default class ElderSorceryWordsModel extends BaseDataModel {
         columns.push({
           cssClass: `es-${element}`,
           element,
-          label: _loc("TERIOCK.SHEETS.Table.HEADERS.words", { element: elementLabel, partOfSpeech: label }),
+          label: _loc("TERIOCK.ELDER_SORCERY.WordsHeader", { element: elementLabel, partOfSpeech: label }),
           part,
         });
       }

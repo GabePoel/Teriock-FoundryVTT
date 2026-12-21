@@ -37,7 +37,7 @@ export default class PropertySystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Property"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.PROPERTY"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -46,6 +46,7 @@ export default class PropertySystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.property,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.property,
     importable: true,
+    labelPlural: "TYPES.ActiveEffect.properties",
     sortPaths: ["system.kindIndex", "name", "_stats.createdTime"],
     tags: { executable: true },
     type: "property",
@@ -72,11 +73,11 @@ export default class PropertySystem
     return [
       {
         icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
-        label: _loc("TERIOCK.SYSTEMS.Property.PANELS.damage"),
+        label: _loc("TERIOCK.PROPERTY.Damage"),
         wrappers: [
           this.damageType ? getName(`damage:${this.damageType}`) : "",
           FormulaField.exists(this.extraDamage)
-            ? _loc("TERIOCK.SYSTEMS.Property.PANELS.extraDamage", { value: this.extraDamage })
+            ? _loc("TERIOCK.PROPERTY.ExtraDamage", { value: this.extraDamage })
             : "",
         ],
       },

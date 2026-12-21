@@ -17,6 +17,7 @@ export default class BackstorySystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.backstory,
     initialCompetence: 1,
     initialKind: "neutral",
+    labelPlural: "TYPES.Item.backstories",
     type: "backstory",
   });
 

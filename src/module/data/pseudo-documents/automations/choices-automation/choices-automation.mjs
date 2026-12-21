@@ -15,14 +15,14 @@ const { fields } = foundry.data;
  */
 export default class ChoicesAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Choices"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.choices"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { ability: true, harm: true }, type: "choices" });
 
   /** @inheritDoc */
   static defineSchema() {
-    const prefix = "TERIOCK.AUTOMATIONS.Choices.FIELDS.choices.element";
+    const prefix = "TERIOCK.AUTOMATION.TYPES.choices.FIELDS.choices.element";
     return Object.assign(super.defineSchema(), {
       allowNone: new fields.BooleanField({ initial: true }),
       choices: new fields.TypedObjectField(
@@ -34,9 +34,9 @@ export default class ChoicesAutomation extends BaseAutomation {
       choiceType: new fields.StringField({
         blank: false,
         choices: {
-          formula: _loc("TERIOCK.AUTOMATIONS.Choices.TYPES.formula"),
-          number: _loc("TERIOCK.AUTOMATIONS.Choices.TYPES.number"),
-          select: _loc("TERIOCK.AUTOMATIONS.Choices.TYPES.select"),
+          formula: _loc("TERIOCK.AUTOMATION.TYPES.choices.TYPES.formula"),
+          number: _loc("TERIOCK.AUTOMATION.TYPES.choices.TYPES.number"),
+          select: _loc("TERIOCK.AUTOMATION.TYPES.choices.TYPES.select"),
         },
         initial: "select",
         required: true,
@@ -62,7 +62,7 @@ export default class ChoicesAutomation extends BaseAutomation {
   static validateJoint(data) {
     super.validateJoint(data);
     if (Number.isFinite(data.min) && Number.isFinite(data.max) && data.min > data.max) {
-      throw new Error(_loc("TERIOCK.AUTOMATIONS.Choices.ERRORS.minAboveMax"));
+      throw new Error(_loc("TERIOCK.AUTOMATION.TYPES.choices.MinAboveMax"));
     }
   }
 
@@ -115,7 +115,7 @@ export default class ChoicesAutomation extends BaseAutomation {
     if (!this.namespace) { return; }
     const options = { hintHtml: this.description, title: this.name || this.display.label || this.label };
     if (this.choiceType !== "select") {
-      const label = _loc("TERIOCK.AUTOMATIONS.Choices.FIELDS.choices.element.value.label");
+      const label = _loc("TERIOCK.AUTOMATION.TYPES.choices.FIELDS.choices.element.value.label");
       const field = this.choiceType === "number"
         ? new fields.NumberField({
           initial: Math.clamp(this.initialNumber ?? 0, this.min ?? -Infinity, this.max ?? Infinity),

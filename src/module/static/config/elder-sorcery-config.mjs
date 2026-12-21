@@ -3,14 +3,14 @@ import { preLocalizeObject } from "../../helpers/localization.mjs";
 /** @category Sorcery */
 const elderSorceryConfig = {
   partsOfSpeech: {
-    adjective: "TERIOCK.TERMS.PartsOfSpeech.adjective",
-    adverb: "TERIOCK.TERMS.PartsOfSpeech.adverb",
-    article: "TERIOCK.TERMS.PartsOfSpeech.article",
-    conjunction: "TERIOCK.TERMS.PartsOfSpeech.conjunction",
-    noun: "TERIOCK.TERMS.PartsOfSpeech.noun",
-    preposition: "TERIOCK.TERMS.PartsOfSpeech.preposition",
-    pronoun: "TERIOCK.TERMS.PartsOfSpeech.pronoun",
-    verb: "TERIOCK.TERMS.PartsOfSpeech.verb",
+    adjective: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.adjective",
+    adverb: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.adverb",
+    article: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.article",
+    conjunction: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.conjunction",
+    noun: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.noun",
+    preposition: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.preposition",
+    pronoun: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.pronoun",
+    verb: "TERIOCK.ELDER_SORCERY.PARTS_OF_SPEECH.verb",
   },
 };
 

@@ -13,7 +13,7 @@ export default class TargetAutomation extends BaseAutomation {
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [
     ...super.LOCALIZATION_PREFIXES,
-    "TERIOCK.AUTOMATIONS.Target",
+    "TERIOCK.AUTOMATION.TYPES.target",
     "SHAPE.TYPES.circle",
     "SHAPE.TYPES.cone",
     "SHAPE.TYPES.ellipse",
@@ -194,7 +194,7 @@ export default class TargetAutomation extends BaseAutomation {
       },
       highlightMode: "coverage",
       levels: canvas?.level?.id ? [canvas.level.id] : [],
-      name: _loc("TERIOCK.AUTOMATIONS.Target.DATA.name", {
+      name: _loc("TERIOCK.AUTOMATION.TYPES.target.Name", {
         name: options.execution?.source.name ?? this.getNearestDocument().name,
       }),
       ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER },

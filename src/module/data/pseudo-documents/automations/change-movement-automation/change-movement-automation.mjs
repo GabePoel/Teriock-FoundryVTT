@@ -10,7 +10,7 @@ import { TriggerAutomationMixin } from "../mixins/_module.mjs";
  */
 export default class ChangeMovementAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.ChangeMovement"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.changeMovement"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "changeMovement" });

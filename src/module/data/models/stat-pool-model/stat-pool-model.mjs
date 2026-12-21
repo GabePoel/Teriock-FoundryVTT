@@ -13,7 +13,7 @@ const { Collection } = foundry.utils;
  */
 export default class StatPoolModel extends BaseDataModel {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODELS.BaseStatPool"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.STAT_POOL"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -23,7 +23,7 @@ export default class StatPoolModel extends BaseDataModel {
         blank: true,
         deterministic: false,
         nullable: false,
-        placeholder: _loc("TERIOCK.COMMON.None"),
+        placeholder: _loc("COMMON.None"),
         required: true,
       }),
       spent: new fields.SetField(new fields.NumberField()),
@@ -101,7 +101,7 @@ export default class StatPoolModel extends BaseDataModel {
    */
   get panels() {
     const panels = [{
-      blocks: [{ text: _loc(this.#config.pool.panel.text), title: _loc("TERIOCK.MODELS.BaseStatPool.PANELS.title") }],
+      blocks: [{ text: _loc(this.#config.pool.panel.text), title: _loc("TERIOCK.COMMON.Description") }],
       chips: [],
       icon: this.#config.icon,
       img: this.#config.pool.img,
@@ -111,7 +111,7 @@ export default class StatPoolModel extends BaseDataModel {
       panels.push({
         blocks: [{
           text: TERIOCK.STATUSES.conditions["critically-wounded"].description,
-          title: _loc("TERIOCK.MODELS.BaseStatPool.PANELS.title"),
+          title: _loc("TERIOCK.COMMON.Description"),
         }],
         chips: [],
         icon: teriock.data.systems.effects.ConditionSystem.metadata.icon,
@@ -120,14 +120,11 @@ export default class StatPoolModel extends BaseDataModel {
       });
     } else if (this.stat === "hp" && this.actor?.statuses.has("unconscious")) {
       panels.push({
-        blocks: [{
-          text: "@Embed[keyword:awaken description inline]",
-          title: _loc("TERIOCK.MODELS.BaseStatPool.PANELS.title"),
-        }],
+        blocks: [{ text: "@Embed[keyword:awaken description inline]", title: _loc("TERIOCK.COMMON.Description") }],
         chips: [],
         icon: TERIOCK.DISPLAY.icons.manifest.effect.awaken,
         img: TERIOCK.DISPLAY.thumbnails.manifest.effect.awakening,
-        name: _loc("TERIOCK.EFFECTS.Common.awaken"),
+        name: _loc("TERIOCK.COMMAND.Awaken.label"),
       });
     }
     return panels;
@@ -169,7 +166,7 @@ export default class StatPoolModel extends BaseDataModel {
 
   /** @inheritDoc */
   prepareUpdaterContext() {
-    const data = _loc("TERIOCK.MODELS.BaseStatPool.PANELS.summary", { formula: this.formula, value: this.value });
+    const data = _loc("TERIOCK.STAT_POOL.Summary", { formula: this.formula, value: this.value });
     return {
       abbreviation: this.#config.abbreviation,
       action: "updateStatDice",

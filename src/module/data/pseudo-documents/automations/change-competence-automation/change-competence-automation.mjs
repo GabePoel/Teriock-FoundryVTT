@@ -11,7 +11,7 @@ export default class ChangeCompetenceAutomation
   extends mixClasses(BaseAutomation, OverrideCompetencePseudoDocumentMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.ChangeCompetence"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.changeCompetence"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { passive: true }, type: "changeCompetence" });

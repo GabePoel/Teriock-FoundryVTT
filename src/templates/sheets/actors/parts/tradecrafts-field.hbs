@@ -1,26 +1,19 @@
 <div class="field-panel">
   <div class="tradecraft-panel tgrid" data-tooltip-direction="UP">
     {{#if @root/party}}
-      <div
-        class="tradecraft-panel-symbol field-panel-header"
-        data-tooltip='{{localize "TERIOCK.SHEETS.Party.Tradecrafts.member"}}'
-      >
+      <div class="tradecraft-panel-symbol field-panel-header" data-tooltip='{{localize "TERIOCK.PARTY.BestMember"}}'>
         {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.document.pc "light"}}
       </div>
     {{/if}}
     <div class="tradecraft-panel-symbol field-panel-header">
-      {{localize "TERIOCK.SHEETS.Actor.Tradecrafts.competence.label"}}
+      {{localize "TERIOCK.COMPETENCE.Abbreviation"}}
       {{infoIcon "core:competence"}}
     </div>
     <div class="tradecraft-panel-title field-panel-header gi3">
       <span>{{ field.label }}</span>
     </div>
-    <div class="tradecraft-panel-symbol field-panel-header">
-      {{localize "TERIOCK.SHEETS.Actor.Tradecrafts.score.label"}}
-    </div>
-    <div class="tradecraft-panel-symbol field-panel-header">
-      {{localize "TERIOCK.SHEETS.Actor.Tradecrafts.modifier.label"}}
-    </div>
+    <div class="tradecraft-panel-symbol field-panel-header">{{localize "TERIOCK.MODIFIER.FIELDS.score.label"}}</div>
+    <div class="tradecraft-panel-symbol field-panel-header">{{localize "TERIOCK.MODIFIER.Abbreviation"}}</div>
     {{#each field.tradecrafts as |tradecraft|}}
       <div
         class="tradecraft-container tgrid"
@@ -31,7 +24,7 @@
         {{#if @root/party}}
           <div
             class="tradecraft-panel-symbol"
-            data-tooltip='{{ifThen tradecraft.actor tradecraft.actor.name "TERIOCK.COMMON.None"}}'
+            data-tooltip='{{ifThen tradecraft.actor tradecraft.actor.name "COMMON.None"}}'
             data-tooltip-class=""
             data-tooltip-direction="LEFT"
           >

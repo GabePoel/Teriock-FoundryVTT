@@ -3,7 +3,7 @@ import TimeUnitModel from "../normal-unit-models/time-unit-model.mjs";
 
 export default class UnlimitedTimeUnitModel extends TimeUnitModel {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODELS.Duration"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.DURATION"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { unitOptions: { initial: "unlimited" }, unlimited: true });

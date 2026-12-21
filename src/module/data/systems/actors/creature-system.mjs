@@ -16,6 +16,7 @@ export default class CreatureSystem extends PlayableActorSystem {
     icon: TERIOCK.DISPLAY.icons.manifest.document.creature,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.creature,
     importable: true,
+    labelPlural: "TYPES.Actor.creatures",
     type: "creature",
   });
 

@@ -38,18 +38,14 @@ export default function ActorSensesPart(Base) {
             initial: null,
             integer: true,
             nullable: true,
-            placeholder: _loc("TERIOCK.ROLL_CONTEXT.Mod.passive", {
-              name: _loc("TERIOCK.TERMS.Attributes.snk.abbreviation"),
-            }),
+            placeholder: _loc("TERIOCK.ROLL_CONTEXT.MOD.passive", { name: _loc("TERIOCK.ATTRIBUTE.snk.abbreviation") }),
           }),
           illusionLevel: levelField(TERIOCK.CONFIG.metaphysics.illusionLevels),
           perceiving: new fields.NumberField({
             initial: null,
             integer: true,
             nullable: true,
-            placeholder: _loc("TERIOCK.ROLL_CONTEXT.Mod.passive", {
-              name: _loc("TERIOCK.TERMS.Attributes.per.abbreviation"),
-            }),
+            placeholder: _loc("TERIOCK.ROLL_CONTEXT.MOD.passive", { name: _loc("TERIOCK.ATTRIBUTE.per.abbreviation") }),
           }),
           transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels),
         }),
@@ -108,6 +104,6 @@ export default function ActorSensesPart(Base) {
  */
 function senseField(label) {
   return new UnitField(UnlimitedLengthUnitModel, {
-    label: _loc("TERIOCK.SYSTEMS.BaseActor.FIELDS.senses.subLabel", { name: _loc(label) }),
+    label: _loc("TERIOCK.ACTOR.NamedSenseRange", { name: _loc(label) }),
   });
 }

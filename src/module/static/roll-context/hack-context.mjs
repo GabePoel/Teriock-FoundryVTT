@@ -4,7 +4,7 @@ import metaphysicsContext from "./metaphysics-context.mjs";
 
 const hackContext = {
   ...executableContext,
-  "hack.part": "TERIOCK.SYSTEMS.Hack.FIELDS.part.label",
+  "hack.part": "TERIOCK.HACK.FIELDS.part.label",
   "type.hack": "TYPES.ActiveEffect.hack",
 };
 

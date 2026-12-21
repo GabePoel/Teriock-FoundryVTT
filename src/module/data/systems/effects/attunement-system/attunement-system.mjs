@@ -12,13 +12,14 @@ const { fields } = foundry.data;
  */
 export default class AttunementSystem extends CleanedEffectSystem {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Attunement"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ATTUNEMENT"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.attunement,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.attunement,
     initialKind: "neutral",
+    labelPlural: "TYPES.ActiveEffect.attunements",
     tags: { executable: true },
     type: "attunement",
   });
@@ -55,7 +56,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
     return [{
       action: "deattuneDoc",
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.deattune,
-      tooltip: _loc("TERIOCK.SYSTEMS.Attunable.MENU.deattune"),
+      tooltip: _loc("TERIOCK.ATTUNABLE.Deattune"),
       visible: this.parent.isEditable,
       onClick: async () => await this.deattune(),
     }, ...super._embedIcons];
@@ -64,7 +65,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
   /** @inheritDoc */
   get embedParts() {
     const parts = super.embedParts;
-    parts.subtitle = _loc("TERIOCK.SYSTEMS.Attunement.PANELS.subtitle", { tier: this.tier || 0 });
+    parts.subtitle = _loc("TERIOCK.ATTUNEMENT.Subtitle", { tier: this.tier || 0 });
     parts.text = dotJoin([_loc(this._kindEntry.label), this.usage]);
     return parts;
   }
@@ -76,14 +77,14 @@ export default class AttunementSystem extends CleanedEffectSystem {
   get usage() {
     if (this.target) {
       if (this.target.type === "equipment") {
-        if (this.target.system.equipped) { return _loc("TERIOCK.SYSTEMS.Equipment.EMBED.equipped"); }
-        return _loc("TERIOCK.SYSTEMS.Equipment.EMBED.unequipped");
+        if (this.target.system.equipped) { return _loc("TERIOCK.EQUIPMENT.FIELDS.equipped.label"); }
+        return _loc("TERIOCK.EQUIPMENT.Unequipped");
       } else if (this.target.type === "mount") {
-        if (this.target.system.mounted) { return _loc("TERIOCK.SYSTEMS.Mount.EMBED.mounted"); }
-        return _loc("TERIOCK.SYSTEMS.Mount.EMBED.unmounted");
+        if (this.target.system.mounted) { return _loc("TERIOCK.MOUNT.FIELDS.mounted.label"); }
+        return _loc("TERIOCK.MOUNT.Unmounted");
       }
-      return _loc("TERIOCK.SYSTEMS.Attunement.USAGE.attuned");
-    } else if (this._source.target) { return _loc("TERIOCK.SYSTEMS.Attunement.USAGE.missing"); }
+      return _loc("TERIOCK.ATTUNEMENT.Attuned");
+    } else if (this._source.target) { return _loc("TERIOCK.ATTUNEMENT.Missing"); }
     return "";
   }
 
@@ -101,7 +102,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
     return [...entries, {
       group: "attunement",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.attunable.deattune, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Attunable.MENU.deattune"),
+      label: _loc("TERIOCK.ATTUNABLE.Deattune"),
       onClick: async () => await this.deattune(),
     }];
   }
@@ -116,8 +117,8 @@ export default class AttunementSystem extends CleanedEffectSystem {
     const parts = await super.getPanelParts();
     parts.chips = this._withKindChip([{
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-      label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),
-      wrappers: [_loc("TERIOCK.SYSTEMS.Attunable.PANELS.tier", { value: this.tier || 0 })],
+      label: _loc("TERIOCK.ATTUNABLE.FIELDS.tier.raw.label"),
+      wrappers: [_loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier || 0 })],
     }]);
     if (this.target) {
       parts.associations = [{
@@ -130,7 +131,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
           uuid: this.target.uuid,
         }],
         icon: this.metadata.icon,
-        title: _loc("TERIOCK.SYSTEMS.Attunement.PANELS.for"),
+        title: _loc("TERIOCK.ATTUNEMENT.For"),
       }];
     }
     return parts;

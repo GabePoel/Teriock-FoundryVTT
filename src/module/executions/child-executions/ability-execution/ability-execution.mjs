@@ -14,7 +14,7 @@ const { fields } = foundry.data;
  */
 export default class AbilityExecution extends mixClasses(DocumentExecution, AttackExecutionMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Ability"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.ability"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -23,7 +23,7 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       bv: new fields.NumberField({
         initial: 0,
         integer: true,
-        label: "TERIOCK.SYSTEMS.Armament.FIELDS.bv.raw.label",
+        label: "TERIOCK.ARMAMENT.FIELDS.bv.raw.label",
         nullable: false,
       }),
       consumeEquipment: new fields.BooleanField({ initial: false }),
@@ -194,8 +194,8 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
 
   /** @inheritDoc */
   get flavor() {
-    if (this.isFeat) { return _loc("TERIOCK.SYSTEMS.Ability.EXECUTION.flavor.feat"); }
-    if (this.isBlock) { return _loc("TERIOCK.SYSTEMS.Ability.EXECUTION.flavor.block"); }
+    if (this.isFeat) { return _loc("TERIOCK.ABILITY.FLAVOR.feat"); }
+    if (this.isBlock) { return _loc("TERIOCK.ABILITY.FLAVOR.block"); }
     return super.flavor;
   }
 
@@ -313,18 +313,18 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
     if (await super._buildTags() === false) { return false; }
 
     if (this.heightened > 0) {
-      if (this.heightened === 1) { this.tags.push(_loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedSingle")); }
-      else { this.tags.push(_loc("TERIOCK.SYSTEMS.Applicable.PANELS.heightenedPlural", { value: this.heightened })); }
+      this.tags.push(
+        _loc(`TERIOCK.EXECUTED.HEIGHTENED.${game.i18n.pluralRules.select(this.heightened)}`, {
+          value: this.heightened,
+        }),
+      );
     }
     if (this.executionTime !== this.source.system.executionTime.base) {
       this.tags.push(TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime].label);
     }
     for (const c of Object.keys(this.costs).filter(c => this.costs[c] > 0)) {
       this.tags.push(
-        _loc("TERIOCK.SYSTEMS.Applicable.PANELS.spent", {
-          amount: this.costs[c],
-          label: TERIOCK.CONFIG.stat[c]?.abbreviation,
-        }),
+        _loc("TERIOCK.EFFECT.Spent", { amount: this.costs[c], label: TERIOCK.CONFIG.stat[c]?.abbreviation }),
       );
     }
   }

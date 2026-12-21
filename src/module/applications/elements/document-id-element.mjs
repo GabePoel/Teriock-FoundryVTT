@@ -21,7 +21,7 @@ export default class HTMLDocumentIdElement extends HTMLSuggestionTagsElement {
   /** @inheritDoc */
   static labels = {
     ...super.labels,
-    add: "TERIOCK.ELEMENTS.DOCUMENT_ID.select",
+    add: "TERIOCK.ELEMENTS.DOCUMENT_ID.Select",
     remove: "ELEMENTS.DOCUMENT_TAGS.Remove",
   };
 
@@ -34,7 +34,7 @@ export default class HTMLDocumentIdElement extends HTMLSuggestionTagsElement {
    * @returns {HTMLDocumentIdElement}
    */
   static create(config) {
-    config.placeholder ||= _loc("TERIOCK.ELEMENTS.DOCUMENT_ID.placeholder");
+    config.placeholder ||= _loc("TERIOCK.ELEMENTS.DOCUMENT_ID.Placeholder");
     const el = super.create(config);
     el.uuids = config.uuids;
     return el;

@@ -8,7 +8,7 @@ import { qualifierField } from "../../fields/tools/builders.mjs";
  */
 export default class SuppressionModel extends BaseDataModel {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.MODELS.Suppression"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SUPPRESSION"];
 
   /** @inheritDoc */
   static defineSchema() {

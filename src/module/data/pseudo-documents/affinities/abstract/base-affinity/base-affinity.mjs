@@ -25,7 +25,7 @@ export default class BaseAffinity
   extends mixClasses(WidgetPseudoDocument, PanelDataMixin, EmbeddableDataMixin, ExecutableDataMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITIES.Base"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITY"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -256,7 +256,7 @@ export default class BaseAffinity
   get typeLabel() {
     const label = _loc(this._typeConfig?.label ?? "");
     if (!this._typeConfig?.stacking) { return label; }
-    return _loc("TERIOCK.SHEETS.Actor.Affinities.stackingLabel", { amount: this.amount, label });
+    return _loc("TERIOCK.AFFINITY.StackingLabel", { amount: this.amount, label });
   }
 
   /**
@@ -299,7 +299,7 @@ export default class BaseAffinity
     return [{
       group: "open",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.openWindow, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Common.MENU.openSource"),
+      label: _loc("TERIOCK.DOCUMENT.OpenSource"),
       onClick: async () => {
         const source = await this.sourceCondition?.getCondition() ?? this.getNearestDocument();
         await source.sheet.render(true);

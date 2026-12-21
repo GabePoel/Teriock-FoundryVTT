@@ -8,7 +8,7 @@ const resourceContext = {
   ...executableContext,
   "type.resource": "TYPES.ActiveEffect.resource",
 
-  revealed: "TERIOCK.SYSTEMS.Revealable.FIELDS.revealed.label",
+  revealed: "TERIOCK.REVEALABLE.FIELDS.revealed.label",
 };
 
 export default resourceContext;

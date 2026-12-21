@@ -7,7 +7,7 @@ const { fields } = foundry.data;
 
 export default class ConsumptionAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Consumption"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.consumption"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { consumable: true }, type: "consumption" });
@@ -29,7 +29,7 @@ export default class ConsumptionAutomation extends BaseAutomation {
   get formTips() {
     const tips = super.formTips;
     if (!this.getNearestDocument()?.system?.consumption?.enabled) {
-      tips.unshift({ level: "error", text: "TERIOCK.AUTOMATIONS.Consumption.NOTIFICATIONS.parentNotConsumable" });
+      tips.unshift({ level: "error", text: "TERIOCK.AUTOMATION.ParentNotConsumable" });
     }
     return tips;
   }

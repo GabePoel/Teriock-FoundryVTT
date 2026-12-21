@@ -19,7 +19,7 @@
             <span class="money-name">{{ currency.label }}</span>
             <span class="money-value">
               {{localize
-                "TERIOCK.SHEETS.Actor.Inventory.money.value"
+                "TERIOCK.ACTOR.MoneyValue"
                 value=currency.conversion
                 weight=currency.weight
               }}
@@ -52,17 +52,17 @@
           <span class="selected">{{toNearest system._source.money.debt 0.01}}</span>
         </button>
         <span class="money-info tsubtle tcenter gi3">
-          <span class="money-name">{{localize "TERIOCK.CURRENCY.debt.label"}}</span>
+          <span class="money-name">{{localize "TERIOCK.CURRENCY.debt.one"}}</span>
           <span class='money-value affix {{formClasses @root/document path="system.interestRate"}}'>
             <span class="unselected">
               {{localize
-                "TERIOCK.SYSTEMS.BaseActor.FIELDS.interestRate.daily"
+                "TERIOCK.ACTOR.FIELDS.interestRate.daily"
                 rate=system.interestRate
               }}
             </span>
             <span class="selected">
               {{localize
-                "TERIOCK.SYSTEMS.BaseActor.FIELDS.interestRate.daily"
+                "TERIOCK.ACTOR.FIELDS.interestRate.daily"
                 rate=system._source.interestRate
               }}
             </span>

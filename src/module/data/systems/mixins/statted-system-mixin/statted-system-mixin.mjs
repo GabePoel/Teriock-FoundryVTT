@@ -17,7 +17,7 @@ export default function StattedSystemMixin(Base) {
    */
   class StattedSystem extends /** @type {InitializedDataModel<T, Teriock.Models.StattedSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Statted"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.STAT"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { tags: { statted: true } });
@@ -56,7 +56,7 @@ export default function StattedSystemMixin(Base) {
         ...POOL_STATS.map(k => ({
           fieldset: "statDice",
           group: "stats",
-          label: _loc(`TERIOCK.SYSTEMS.Statted.FIELDS.statDice.${k}.label`),
+          label: _loc(`TERIOCK.STAT.FIELDS.statDice.${k}.label`),
           path: `system.statDice.${k}.formula`,
         })),
       ];
@@ -70,7 +70,9 @@ export default function StattedSystemMixin(Base) {
           return {
             action: `toggle${stat.capitalize()}DiceDoc`,
             icon: this.statDice[stat].icon,
-            tooltip: _loc(`TERIOCK.SYSTEMS.Statted.EMBED.${stat}${disabled ? "Disabled" : "Enabled"}`),
+            tooltip: _loc(`TERIOCK.STAT.Dice${disabled ? "Disabled" : "Enabled"}`, {
+              dice: _loc(`TERIOCK.STAT.FIELDS.statDice.${stat}.label`),
+            }),
             onClick: async () => {
               await this.parent.update({ [`system.statDice.${stat}.disabled`]: !disabled });
             },
@@ -85,8 +87,13 @@ export default function StattedSystemMixin(Base) {
     get _statChips() {
       return POOL_STATS.filter(k => this.statDice[k].hasDice).map(k => ({
         icon: TERIOCK.CONFIG.stat[k].icon,
-        label: _loc("TERIOCK.SYSTEMS.Statted.PANELS.statDice"),
-        wrappers: [_loc(`TERIOCK.SYSTEMS.Statted.PANELS.${k}`, { value: this.statDice[k].formula })],
+        label: _loc("TERIOCK.STAT.StatDice"),
+        wrappers: [
+          _loc("TERIOCK.STAT.DiceCount", {
+            dice: _loc(`TERIOCK.STAT.FIELDS.statDice.${k}.label`),
+            value: this.statDice[k].formula,
+          }),
+        ],
       }));
     }
 
@@ -105,10 +112,11 @@ export default function StattedSystemMixin(Base) {
       if (!doc?.isOwner) { return entries; }
       for (const stat of POOL_STATS) {
         const canToggle = this._canToggleStatDice(stat) && this.statDice[stat].hasDice;
+        const dice = _loc(`TERIOCK.STAT.FIELDS.statDice.${stat}.label`);
         entries.push({
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.stat[`${stat}On`], "contextMenu"),
-          label: _loc(`TERIOCK.SYSTEMS.Statted.MENU.enable${stat.capitalize()}Dice`),
+          label: _loc("TERIOCK.STAT.EnableDice", { dice }),
           onClick: async () => {
             await this.parent.update({ [`system.statDice.${stat}.disabled`]: false });
           },
@@ -117,7 +125,7 @@ export default function StattedSystemMixin(Base) {
         }, {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.stat[`${stat}Off`], "contextMenu"),
-          label: _loc(`TERIOCK.SYSTEMS.Statted.MENU.disable${stat.capitalize()}Dice`),
+          label: _loc("TERIOCK.STAT.DisableDice", { dice }),
           onClick: async () => {
             await this.parent.update({ [`system.statDice.${stat}.disabled`]: true });
           },

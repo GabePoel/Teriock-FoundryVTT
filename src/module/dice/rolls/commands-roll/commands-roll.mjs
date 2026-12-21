@@ -31,7 +31,7 @@ export default class CommandsRoll extends BaseRoll {
     if (!this.commands.length) { delete this.options.flavor; }
     else {
       const commandLabels = this.commands.map(i => TERIOCK.CONFIG.command[i]?.label);
-      this.options.flavor = _loc("TERIOCK.ROLLS.Base.name", { value: listFormat(commandLabels, { style: "short" }) });
+      this.options.flavor = _loc("TERIOCK.DICE.Named", { value: listFormat(commandLabels, { style: "short" }) });
     }
   }
 
@@ -59,7 +59,7 @@ export default class CommandsRoll extends BaseRoll {
   _getFormulaContextOptions(config = {}) {
     return [{
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.roll.boost, "contextMenu"),
-      label: "TERIOCK.DIALOGS.Boost.FIELDS.boosts.single",
+      label: "TERIOCK.DICE.Boost",
       visible: this.canBoost,
       onClick: async () => {
         const newRoll = await this.boost(this.options);
@@ -67,7 +67,7 @@ export default class CommandsRoll extends BaseRoll {
       },
     }, {
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.roll.deboost, "contextMenu"),
-      label: "TERIOCK.DIALOGS.Boost.FIELDS.deboosts.single",
+      label: "TERIOCK.DICE.Deboost",
       visible: this.canBoost,
       onClick: async () => {
         const newRoll = await this.deboost(this.options);

@@ -54,8 +54,8 @@ export default function CommandActivationFactory(key) {
     /** @inheritDoc */
     _notify(action) {
       const key = action === "primary"
-        ? "TERIOCK.ACTIVATIONS.Command.NOTIFICATIONS.executed"
-        : "TERIOCK.ACTIVATIONS.Command.NOTIFICATIONS.reversed";
+        ? "TERIOCK.ACTIVATION.TYPES.command.NOTIFICATIONS.Executed"
+        : "TERIOCK.ACTIVATION.TYPES.command.NOTIFICATIONS.Reversed";
       ui.notifications.success(key, { format: { command: _loc(this.label) }, localize: true });
     }
 

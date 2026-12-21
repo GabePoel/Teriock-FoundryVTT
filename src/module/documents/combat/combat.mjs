@@ -39,7 +39,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
       attackPenaltyUuids: getResetUuids(attackPenalties),
       reactionUuids: getResetUuids(reactions),
       sceneUuid: this.scene?.uuid ?? null,
-    }, { failPrefix: "TERIOCK.SYSTEMS.Combat.QUERY.turnChange.failPrefix", localize: true });
+    }, { failPrefix: "TERIOCK.COMBAT.TurnChangeFailed", localize: true });
   }
 
   /**
@@ -201,9 +201,9 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
       const tokens = [...summons.values()].flatMap(s => s.joiners.map(c => c.token));
       const selected = await DocumentSelector.selectMulti(tokens, {
         checked: tokens.map(t => t.uuid),
-        hint: _loc("TERIOCK.DIALOGS.GroupSummons.hint"),
+        hint: _loc("TERIOCK.COMBAT.GroupSummonsHint"),
         textKey: "summoner.name",
-        title: _loc("TERIOCK.DIALOGS.GroupSummons.title"),
+        title: _loc("TERIOCK.COMBAT.GroupSummonsTitle"),
       });
       if (!selected) { return null; }
       for (const s of summons.values()) { s.joiners = s.joiners.filter(c => selected.includes(c.token)); }

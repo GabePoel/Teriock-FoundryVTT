@@ -26,8 +26,8 @@ export default class TeriockCombatant
       struck: this.isDefeated,
       subtitle: _loc("DOCUMENT.Combatant"),
       text: dotJoin([
-        this.isDefeated ? _loc("TERIOCK.SYSTEMS.Combatant.EMBED.defeated") : "",
-        this.hidden ? _loc("TERIOCK.SYSTEMS.Combatant.EMBED.hidden") : "",
+        this.isDefeated ? _loc("COMBATANT.FIELDS.defeated.label") : "",
+        this.hidden ? _loc("COMBATANT.FIELDS.hidden.label") : "",
         parts.text,
       ]),
     });
@@ -77,8 +77,8 @@ export default class TeriockCombatant
 
   /** @inheritDoc */
   get typeLabel() {
-    if (this.isCommander) { return _loc("TERIOCK.SYSTEMS.CombatantGroup.FIELDS.commanderId.label"); }
-    if (this.isMinion) { return _loc("TERIOCK.SYSTEMS.Combatant.EMBED.minion"); }
+    if (this.isCommander) { return _loc("TERIOCK.COMBATANT_GROUP.FIELDS.commanderId.label"); }
+    if (this.isMinion) { return _loc("TERIOCK.COMBATANT.Minion"); }
     return super.typeLabel;
   }
 

@@ -162,7 +162,7 @@ export default class InteractiveSystem extends BaseMessageSystem {
     if (!checkActors(actor)) { return; }
     const rollData = await this.rebuildExecutionRollData();
     if (!actor.system.getMatchingAffinities(rollData).length) {
-      ui.notifications.info("TERIOCK.MESSAGE.Affinities.none", { format: { name: actor.name }, localize: true });
+      ui.notifications.info("TERIOCK.AFFINITY.NoneApply", { format: { name: actor.name }, localize: true });
       return;
     }
     await AffinityMatcher.create({ document: actor, message: this.parent });

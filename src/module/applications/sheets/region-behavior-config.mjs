@@ -10,9 +10,9 @@ export default class TeriockRegionBehaviorConfig extends RegionBehaviorConfig {
     const statusFieldset = fieldsets.find(f => f.legend === "BEHAVIOR.SECTIONS.status");
     if (statusFieldset) {
       const field = qualifierField({
-        hint: _loc("TERIOCK.SCHEMA.BehaviorQualifier.hint"),
+        hint: _loc("TERIOCK.BEHAVIOR.FIELDS.qualifier.hint"),
         initial: "1",
-        label: _loc("TERIOCK.SCHEMA.BehaviorQualifier.label"),
+        label: _loc("TERIOCK.BEHAVIOR.FIELDS.qualifier.label"),
         placeholder: "1",
       });
       field.name = "flags.teriock.qualifier";

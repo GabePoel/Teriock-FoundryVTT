@@ -3,13 +3,13 @@ export const EMBED_TYPES = /** @type {const} */ (["panel", "description", "path"
 export const INF = 999999999999999;
 export const INF_CODE = "\uF534";
 export const ROLL_DATA_NAMESPACES = {
-  ability: "TERIOCK.ROLL_CONTEXT.Namespace.ability",
-  ammunition: "TERIOCK.ROLL_CONTEXT.Namespace.ammunition",
-  armament: "TERIOCK.ROLL_CONTEXT.Namespace.armament",
-  exec: "TERIOCK.ROLL_CONTEXT.Namespace.exec",
-  "this.doc": "TERIOCK.ROLL_CONTEXT.Namespace.thisDoc",
-  "this.effect": "TERIOCK.ROLL_CONTEXT.Namespace.thisEffect",
-  "this.item": "TERIOCK.ROLL_CONTEXT.Namespace.thisItem",
+  ability: "TERIOCK.ROLL_CONTEXT.NAMESPACE.ability",
+  ammunition: "TERIOCK.ROLL_CONTEXT.NAMESPACE.ammunition",
+  armament: "TERIOCK.ROLL_CONTEXT.NAMESPACE.armament",
+  exec: "TERIOCK.ROLL_CONTEXT.NAMESPACE.exec",
+  "this.doc": "TERIOCK.ROLL_CONTEXT.NAMESPACE.thisDoc",
+  "this.effect": "TERIOCK.ROLL_CONTEXT.NAMESPACE.thisEffect",
+  "this.item": "TERIOCK.ROLL_CONTEXT.NAMESPACE.thisItem",
 };
 export const ROLL_DATA_PAGE_UUID =
   "Compendium.teriock.rules.JournalEntry.pIYm1KYBRZQdHajT.JournalEntryPage.vYEGP3eYW2JQJ1kr";

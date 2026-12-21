@@ -110,6 +110,7 @@ declare global {
       associationTypes?: Teriock.Documents.ChildType[];
       childTypes: Teriock.Documents.ChildType[];
       importable: boolean;
+      labelPlural: string;
     };
 
     export type ActorSystemMetadata = CommonSystemMetadata & { playable: boolean };

@@ -178,10 +178,7 @@ export default function HierarchyDocumentMixin(Base) {
     static async validateRelationship(sup, sub, operation) {
       const out = !this.checkIfCyclic(sup, sub);
       if (out === false && operation.notifyOnFailure) {
-        ui.notifications.error("TERIOCK.OPERATIONS.cyclic", {
-          format: { sub: sub.name, sup: sup.name },
-          localize: true,
-        });
+        ui.notifications.error("TERIOCK.WARNING.Cyclic", { format: { sub: sub.name, sup: sup.name }, localize: true });
       }
       return out;
     }

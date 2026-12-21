@@ -57,20 +57,17 @@ export default class CommandManager {
     const amountField = new fields.NumberField({
       initial: initialAmount,
       integer: entry.numeric.integer,
-      label: _loc("TERIOCK.AUTOMATIONS.Take.FIELDS.amount.label"),
+      label: _loc("TERIOCK.AUTOMATION.TYPES.take.FIELDS.amount.label"),
       min: entry.numeric.min,
       nullable: Boolean(entry.numeric.nullable),
       placeholder: entry.numeric.nullable ? "" : "0",
     });
-    const morgantiField = new fields.BooleanField({
-      initial: Boolean(morganti),
-      label: _loc("TERIOCK.TERMS.DamageTypes.morganti"),
-    });
+    const morgantiField = new fields.BooleanField({ initial: Boolean(morganti), label: _loc("TERIOCK.HARM.Morganti") });
     const showToDebt = Boolean(entry.numeric.options?.includes("toDebt"));
     const toDebtField = new fields.BooleanField({
-      hint: _loc("TERIOCK.EXECUTIONS.Boost.FIELDS.toDebt.hint"),
+      hint: _loc("TERIOCK.EXECUTION.TYPES.boost.FIELDS.toDebt.hint"),
       initial: Boolean(toDebt),
-      label: _loc("TERIOCK.EXECUTIONS.Boost.FIELDS.toDebt.label"),
+      label: _loc("TERIOCK.EXECUTION.TYPES.boost.FIELDS.toDebt.label"),
     });
     const rootId = foundry.utils.randomID();
     const content = document.createElement("div");

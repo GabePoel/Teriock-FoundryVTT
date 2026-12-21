@@ -9,17 +9,17 @@ import BasePreviewModel from "../base-preview-model/base-preview-model.mjs";
  */
 export default class AffinityPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITIES.Preview"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITY.PREVIEW"];
 
   /** @inheritDoc */
   static get sorters() {
     return {
       category: {
-        label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.category.label",
+        label: "TERIOCK.AFFINITY.PREVIEW.FIELDS.filters.category.label",
         sorter: pathSorterFactory("categoryLabel"),
       },
       name: { label: "DOCUMENT.FIELDS.name.label", sorter: pathSorterFactory("name") },
-      type: { label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.type.label", sorter: pathSorterFactory("typeLabel") },
+      type: { label: "TERIOCK.AFFINITY.PREVIEW.FIELDS.filters.type.label", sorter: pathSorterFactory("typeLabel") },
     };
   }
 
@@ -40,14 +40,14 @@ export default class AffinityPreviewModel extends BasePreviewModel {
   static defineFilters() {
     return {
       category: choiceSetField(TERIOCK.CONFIG.category, {
-        label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.category.label",
+        label: "TERIOCK.AFFINITY.PREVIEW.FIELDS.filters.category.label",
       }),
-      kind: choiceSetField(TERIOCK.CONFIG.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
-      protection: new TernaryField({ label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.protection.label" }),
+      kind: choiceSetField(TERIOCK.CONFIG.kind, { label: "TERIOCK.CHILD.FIELDS.kind.label" }),
+      protection: new TernaryField({ label: "TERIOCK.AFFINITY.PREVIEW.FIELDS.filters.protection.label" }),
       type: choiceSetField(TERIOCK.CONFIG.affinity.types, {
-        label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.type.label",
+        label: "TERIOCK.AFFINITY.PREVIEW.FIELDS.filters.type.label",
       }),
-      weakness: new TernaryField({ label: "TERIOCK.AFFINITIES.Preview.FIELDS.filters.weakness.label" }),
+      weakness: new TernaryField({ label: "TERIOCK.AFFINITY.PREVIEW.FIELDS.filters.weakness.label" }),
     };
   }
 

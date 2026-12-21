@@ -62,7 +62,7 @@ export default function ActorStatsPart(Base) {
       const add = (w, statuses, reason) =>
         this._addTrackedConditions(
           statuses,
-          `TERIOCK.SYSTEMS.BaseActor.VIRTUAL_EFFECTS.${reason}${w.stat.capitalize()}`,
+          _loc(`TERIOCK.ACTOR.WOUNDS.${reason}`, { stat: TERIOCK.CONFIG.stat[w.stat].abbreviation }),
         );
       for (const w of wounds.filter(w => w.dead && autoDead)) { add(w, ["dead"], "negativeHalfMax"); }
       for (const w of wounds.filter(w => w.crit && autoCrit)) { add(w, ["critically-wounded"], "criticallyNegative"); }

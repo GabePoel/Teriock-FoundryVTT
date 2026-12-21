@@ -9,6 +9,7 @@ export default class NonPlayerCharacterSystem extends PlayableActorSystem {
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.npc,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.npc,
+    labelPlural: "TYPES.Actor.npcs",
     type: "npc",
   });
 }

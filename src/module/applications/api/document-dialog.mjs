@@ -25,7 +25,7 @@ export default class DocumentDialog extends mixClasses(TeriockDocumentSheet, Tem
 
   /** @inheritDoc */
   get title() {
-    return _loc("TERIOCK.DIALOGS.Sheet.TITLE", {
+    return _loc("TERIOCK.FORMAT.PrefixedName", {
       name: this.document.fullName || this.document.name,
       prefix: _loc(this._titlePrefix),
     });

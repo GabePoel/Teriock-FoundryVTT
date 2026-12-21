@@ -37,7 +37,7 @@ export default class RuleSheet
       paths: ["flags.teriock.ruleIcon", "flags.teriock.hiddenSubpage"],
       window: {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.document.rule, "title"),
-        title: "TERIOCK.SHEETS.Journal.rulebook.title",
+        title: "TERIOCK.RULEBOOK.Configure",
       },
     });
   }
@@ -49,7 +49,7 @@ export default class RuleSheet
       controls: [{
         action: "updateRulebook",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.document.rule, "contextMenu"),
-        label: "TERIOCK.SHEETS.Journal.rulebook.title",
+        label: "TERIOCK.RULEBOOK.Configure",
         ownership: "OWNER",
         visible() {
           return this.isEditable && game.settings.get("teriock", "developerMode");

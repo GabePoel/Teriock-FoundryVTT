@@ -113,12 +113,12 @@ export default function SpeciesMorphPart(Base) {
       super._onDelete(options, userId);
       if (options.interactive && this.morphEffect && this.getNearestDocument().checkEditor(userId)) {
         TeriockDialog.confirm({
-          content: _loc("TERIOCK.SYSTEMS.Species.DIALOG.deleteEffect.content"),
+          content: _loc("TERIOCK.SPECIES.DeleteEffectContent"),
           modal: true,
           rejectClose: false,
           window: {
             icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.effect.morph, "title"),
-            title: _loc("TERIOCK.SYSTEMS.Species.DIALOG.deleteEffect.title"),
+            title: _loc("TERIOCK.SPECIES.DeleteEffectTitle"),
           },
         }).then((p) => {
           if (p) { this.morphEffect.delete(); }
@@ -132,7 +132,7 @@ export default function SpeciesMorphPart(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.effect.morph, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Species.MENU.setPrimaryMorph"),
+        label: _loc("TERIOCK.SPECIES.SetPrimaryMorph"),
         onClick: this.setPrimaryMorph.bind(this),
         visible: this.isMorph && !(this.isPrimaryMorph && isPrimarySpecies),
       }];

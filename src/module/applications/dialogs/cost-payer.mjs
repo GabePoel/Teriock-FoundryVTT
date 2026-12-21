@@ -19,7 +19,7 @@ class CostPayerOptions extends BaseDataModel {
       heightened: new fields.NumberField({
         initial: 0,
         integer: true,
-        label: _loc("TERIOCK.SYSTEMS.Ability.DIALOG.VariableCosts.heightened"),
+        label: _loc("TERIOCK.ABILITY.HeightenedAmount"),
         min: 0,
       }),
       primary: new fields.SchemaField(
@@ -219,7 +219,7 @@ export default class CostPayer extends ResolvableDialog {
 
   /** @inheritDoc */
   get title() {
-    return _loc("TERIOCK.DIALOGS.CostPayer.TITLE", { name: this.#ability.fullName });
+    return _loc("TERIOCK.COST.PayTitle", { name: this.#ability.fullName });
   }
 
   /** @inheritDoc */
@@ -271,7 +271,7 @@ export default class CostPayer extends ResolvableDialog {
               uuid: d.uuid,
             }]),
           ),
-          sourcesHint: _loc("TERIOCK.DIALOGS.CostPayer.sources", {
+          sourcesHint: _loc("TERIOCK.COST.SourcesHint", {
             key: TERIOCK.CONFIG.stat[k].label.toLocaleLowerCase(game.i18n.lang),
           }),
           value: this.state.costOptions.primary[k],

@@ -33,7 +33,7 @@ export default class DocumentSettingsSheet extends DocumentDialog {
   static TABS = {
     primary: {
       initial: "sources",
-      labelPrefix: "TERIOCK.SHEETS.DocumentSettings.TABS",
+      labelPrefix: "TERIOCK.DOCUMENT.TABS",
       tabs: [{ icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.compendium, "solid"), id: "sources" }, {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.settings.documentBehavior, "solid"),
         id: "behavior",
@@ -63,9 +63,9 @@ export default class DocumentSettingsSheet extends DocumentDialog {
         ],
     };
     const placeholders = {
-      "system.reference.license": _loc("TERIOCK.SYSTEMS.Reference.FIELDS.reference.license.placeholder"),
-      "system.reference.url": _loc("TERIOCK.COMMON.None"),
-      "system.reference.wiki": _loc("TERIOCK.COMMON.None"),
+      "system.reference.license": _loc("TERIOCK.REFERENCE.FIELDS.reference.license.placeholder"),
+      "system.reference.url": _loc("COMMON.None"),
+      "system.reference.wiki": _loc("COMMON.None"),
       "system.slug": slug,
     };
     const tabFields = {};
@@ -86,7 +86,7 @@ export default class DocumentSettingsSheet extends DocumentDialog {
 
   /** @inheritDoc */
   get _titlePrefix() {
-    return "TERIOCK.SYSTEMS.Common.MENU.configureDocument";
+    return "TERIOCK.DOCUMENT.Configure";
   }
 
   /** @inheritDoc */
@@ -115,9 +115,9 @@ export default class DocumentSettingsSheet extends DocumentDialog {
     if (!license || !options.parts.includes("sources")) { return; }
     const getUrl = () => TERIOCK.CONFIG.reference.licenses[license.value]?.url;
     const button = createElement("button", {
-      ariaLabel: _loc("TERIOCK.SYSTEMS.Reference.MENU.viewLicense"),
+      ariaLabel: _loc("TERIOCK.REFERENCE.ViewLicense"),
       className: `icon ${makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.license, "button")}`,
-      dataset: { tooltip: "TERIOCK.SYSTEMS.Reference.MENU.viewLicense" },
+      dataset: { tooltip: "TERIOCK.REFERENCE.ViewLicense" },
       type: "button",
     });
     button.addEventListener("click", () => window.open(getUrl(), "_blank"));

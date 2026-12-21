@@ -11,13 +11,14 @@ const { fields } = foundry.data;
  */
 export default class FamiliarSystem extends ContractItemSystem {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Familiar"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.FAMILIAR"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.familiar,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.familiar,
     importable: true,
+    labelPlural: "TYPES.Item.familiars",
     type: "familiar",
   });
 

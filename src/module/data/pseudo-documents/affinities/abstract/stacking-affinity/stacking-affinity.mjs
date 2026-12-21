@@ -8,7 +8,7 @@ const { fields } = foundry.data;
  */
 export default class StackingAffinity extends BaseAffinity {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITIES.Stacking"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AFFINITY.STACKING"];
 
   /** @inheritDoc */
   static defineSchema() {

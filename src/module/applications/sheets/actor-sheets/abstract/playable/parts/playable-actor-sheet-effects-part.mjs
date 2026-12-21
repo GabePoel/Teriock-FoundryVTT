@@ -37,30 +37,30 @@ export default function PlayableActorSheetEffectsPart(Base) {
     static async #previewGroupConsequence() {
       return [{
         docs: this.document.previewed.getTypeSync("consequence"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.consequence.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.consequences").toLocaleLowerCase(game.i18n.lang),
       }, {
         docs: this.document.previewed.getTypeSync("imbuement"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.imbuement.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.imbuements").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
         docs: this.document.previewed.getTypeSync("holiday"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.holiday.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.holidays").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
         docs: this.document.previewed.getTypeSync("insanity"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.insanity.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.insanities").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
         docs: this.document.previewed.getTypeSync("attunement"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.attunement.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.attunements").toLocaleLowerCase(game.i18n.lang),
         optional: !this.document.metadata.childTypes.includes("attunement"),
       }, {
         docs: this.document.effects.filter(e => ["base", "condition", "cover", "hack"].includes(e.type) && !e.isStatus),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.effect.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TERIOCK.ACTOR.TABS.effects").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
         docs: this.document.system.trackedConditions.contents,
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.condition.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.conditions").toLocaleLowerCase(game.i18n.lang),
       }];
     }
 

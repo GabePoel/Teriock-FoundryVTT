@@ -15,7 +15,7 @@ export default function AttunableSystemMixin(Base) {
    */
   class AttunableSystem extends /** @type {InitializedDataModel<T, Teriock.Models.AttunableSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Attunable"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ATTUNABLE"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { tags: { attunable: true } });
@@ -46,7 +46,7 @@ export default function AttunableSystemMixin(Base) {
     get _attunableChip() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-        label: _loc("TERIOCK.SYSTEMS.Attunable.FIELDS.tier.raw.label"),
+        label: _loc("TERIOCK.ATTUNABLE.FIELDS.tier.raw.label"),
         wrappers: this._attunableWrappers,
       };
     }
@@ -57,8 +57,8 @@ export default function AttunableSystemMixin(Base) {
      */
     get _attunableTags() {
       const key = this.needsAttunement.toString();
-      const tags = [{ label: `TERIOCK.SYSTEMS.Attunable.FIELDS.needsAttunement.${key}` }];
-      if (this.isAttuned) { tags.push({ label: "TERIOCK.SYSTEMS.Attunement.USAGE.attuned" }); }
+      const tags = [{ label: `TERIOCK.ATTUNABLE.FIELDS.needsAttunement.${key}` }];
+      if (this.isAttuned) { tags.push({ label: "TERIOCK.ATTUNEMENT.Attuned" }); }
       return tags.map(t => {
         return { label: t.label, tooltip: "TYPES.ActiveEffect.attunement" };
       });
@@ -71,7 +71,7 @@ export default function AttunableSystemMixin(Base) {
     get _attunableWrappers() {
       const wrappers = [];
       if (this._shouldShowTierWrapper) {
-        wrappers.push(_loc("TERIOCK.SYSTEMS.Attunable.PANELS.tier", { value: this.tier.raw }));
+        wrappers.push(_loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier.raw }));
       }
       return wrappers;
     }
@@ -96,9 +96,7 @@ export default function AttunableSystemMixin(Base) {
         icon: this.isAttuned
           ? TERIOCK.DISPLAY.icons.manifest.attunable.attune
           : TERIOCK.DISPLAY.icons.manifest.attunable.deattune,
-        tooltip: this.isAttuned
-          ? _loc("TERIOCK.SYSTEMS.Attunement.USAGE.attuned")
-          : _loc("TERIOCK.SYSTEMS.Attunement.USAGE.deattuned"),
+        tooltip: this.isAttuned ? _loc("TERIOCK.ATTUNEMENT.Attuned") : _loc("TERIOCK.ATTUNEMENT.Deattuned"),
         visible: this.parent.isEditable && Boolean(this.actor?.metadata.childTypes.includes("attunement")),
         onClick: async () => {
           if (this.isAttuned) { await this.deattune(); }
@@ -153,7 +151,7 @@ export default function AttunableSystemMixin(Base) {
       const attunementData = {
         changes: [{ key: "system.attunements", phase: "initial", priority: 10, type: "add", value: this.parent._id }],
         img: this.parent.img,
-        name: _loc("TERIOCK.SYSTEMS.Attunable.USAGE.Attune.defaultName", { name: this.parent.name }),
+        name: _loc("TERIOCK.ATTUNEMENT.DefaultName", { name: this.parent.name }),
         system: { inheritTier: true, kind: this.kind, target: this.parent._id, tier: this.tier.value },
         type: "attunement",
       };
@@ -162,8 +160,8 @@ export default function AttunableSystemMixin(Base) {
       [attunement] = await this.actor.createEmbeddedDocuments("ActiveEffect", [attunementData]);
       if (attunement) { await this.parent.fireTrigger("attune"); }
       const options = { format: { name: this.parent.fullName }, localize: true };
-      if (enoughPresence) { ui.notifications.success("TERIOCK.SYSTEMS.Attunable.USAGE.Attune.success", options); }
-      else { ui.notifications.warn("TERIOCK.SYSTEMS.Attunable.USAGE.Attune.notEnoughPresence", options); }
+      if (enoughPresence) { ui.notifications.success("TERIOCK.ATTUNABLE.AttuneSuccess", options); }
+      else { ui.notifications.warn("TERIOCK.ATTUNABLE.NotEnoughPresence", options); }
       await this.parent.render();
       return attunement;
     }
@@ -180,7 +178,7 @@ export default function AttunableSystemMixin(Base) {
       if (this.attunement) {
         await this.parent.fireTrigger("deattune");
         await this.attunement.delete();
-        ui.notifications.success("TERIOCK.SYSTEMS.Attunable.USAGE.Deattune.success", {
+        ui.notifications.success("TERIOCK.ATTUNABLE.DeattuneSuccess", {
           format: { name: this.parent.fullName },
           localize: true,
         });
@@ -193,13 +191,13 @@ export default function AttunableSystemMixin(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.attunable.attune, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Attunable.MENU.attune"),
+        label: _loc("TERIOCK.ATTUNABLE.Attune"),
         onClick: this.attune.bind(this),
         visible: !this.isAttuned && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.attunable.deattune, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Attunable.MENU.deattune"),
+        label: _loc("TERIOCK.ATTUNABLE.Deattune"),
         onClick: this.deattune.bind(this),
         visible: this.isAttuned && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
       }];

@@ -29,7 +29,7 @@ const SCOPE_RELATIONS = {
  */
 export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument, PropagationDataMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.WIDGETS.Base"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.WIDGET"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { widget: true } });
@@ -110,7 +110,7 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
   /** @inheritDoc */
   get label() {
     const subtitle = this.subtitle;
-    return subtitle ? _loc("TERIOCK.FORMAT.subtitle", { subtitle, title: super.label }) : super.label;
+    return subtitle ? _loc("TERIOCK.FORMAT.Subtitle", { subtitle, title: super.label }) : super.label;
   }
 
   /**

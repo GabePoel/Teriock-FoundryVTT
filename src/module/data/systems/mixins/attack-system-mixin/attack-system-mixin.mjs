@@ -14,7 +14,7 @@ export default function AttackSystemMixin(Base) {
    */
   class AttackSystem extends /** @type {InitializedDataModel<T, Teriock.Models.AttackSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Attack"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ATTACK"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -26,7 +26,7 @@ export default function AttackSystemMixin(Base) {
           initial: "-3",
           placeholder: "-3",
         }),
-        hitBonus: new FormulaField({ deterministic: false, placeholder: _loc("TERIOCK.COMMON.None") }),
+        hitBonus: new FormulaField({ deterministic: false, placeholder: _loc("COMMON.None") }),
         piercing: new fields.EmbeddedDataField(PiercingModel),
         warded: new fields.BooleanField({ info: "keyword:warded" }),
       });

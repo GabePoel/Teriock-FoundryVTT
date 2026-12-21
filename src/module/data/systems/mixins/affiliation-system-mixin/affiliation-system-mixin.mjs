@@ -28,7 +28,7 @@ export default function AffiliationSystemMixin(Base) {
     get _affiliationChips() {
       return Panel.toChips(
         TERIOCK.DISPLAY.icons.manifest.document.faction,
-        "TERIOCK.SCHEMA.Factions.label",
+        "TERIOCK.TAXONOMY.Factions",
         this._affiliationTags,
       );
     }
@@ -40,7 +40,7 @@ export default function AffiliationSystemMixin(Base) {
     get _affiliationTags() {
       return Array.from(
         this.affiliations,
-        f => ({ label: getName(`faction:${f}`), tooltip: "TERIOCK.SCHEMA.Factions.label" }),
+        f => ({ label: getName(`faction:${f}`), tooltip: "TERIOCK.TAXONOMY.Factions" }),
       );
     }
 

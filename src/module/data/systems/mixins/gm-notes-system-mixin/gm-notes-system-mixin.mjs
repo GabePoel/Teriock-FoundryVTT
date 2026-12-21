@@ -16,7 +16,7 @@ export default function GmNotesSystemMixin(Base) {
    */
   class GmNotesSystem extends /** @type {InitializedDataModel<T, Teriock.Models.GmNotesSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.GmNotes"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.GM_NOTES"];
 
     /** @inheritDoc */
     static defineSchema() {

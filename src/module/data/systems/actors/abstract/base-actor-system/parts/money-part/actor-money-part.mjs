@@ -32,15 +32,11 @@ export default function ActorMoneyPart(Base) {
           integer: false,
           min: 0,
           nullable: false,
-          units: "TERIOCK.SYSTEMS.BaseActor.FIELDS.interestRate.units",
+          units: "TERIOCK.ACTOR.FIELDS.interestRate.units",
         }),
         money: new fields.SchemaField({
           ...objectMap(TERIOCK.CONFIG.currency, e => currencyField({ label: e.label })),
-          debt: currencyField({
-            integer: false,
-            placeholder: true,
-            units: "TERIOCK.SYSTEMS.BaseActor.FIELDS.money.debt.units",
-          }),
+          debt: currencyField({ integer: false, placeholder: true, units: "TERIOCK.STAT.gp.abbreviation" }),
           physical: currencyField({ integer: false, placeholder: true }),
           total: currencyField({ integer: false, placeholder: true }),
         }),

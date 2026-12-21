@@ -28,9 +28,7 @@ export default function PreviewSheetMixin(Base) {
         types.map(
           t => [t, {
             docs: [],
-            empty: _loc(`TERIOCK.DOCUMENTS.${getSystemClass(t).metadata.documentName}.${t}.plural`).toLocaleLowerCase(
-              game.i18n.lang,
-            ),
+            empty: _loc(getSystemClass(t).metadata.labelPlural).toLocaleLowerCase(game.i18n.lang),
             optional: true,
           }]
         ),

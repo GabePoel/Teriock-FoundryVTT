@@ -56,7 +56,7 @@ export default function ChildSystemMixin(Base) {
     )
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Child"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.CHILD"];
 
     /**
      * @inheritDoc
@@ -150,7 +150,7 @@ export default function ChildSystemMixin(Base) {
       return [...super._embedIcons, {
         action: "chatDoc",
         icon: TERIOCK.DISPLAY.icons.manifest.ui.chat,
-        tooltip: _loc("TERIOCK.SYSTEMS.Child.MENU.shareWriteup"),
+        tooltip: _loc("TERIOCK.CHILD.ShareWriteup"),
         visible: this.parent.testUserPermission(game.user, "OBSERVER"),
         onClick: async () => await this.parent.toMessage(),
       }, {
@@ -158,9 +158,7 @@ export default function ChildSystemMixin(Base) {
         icon: this.parent.disabled
           ? TERIOCK.DISPLAY.icons.manifest.ui.disabled
           : TERIOCK.DISPLAY.icons.manifest.ui.enabled,
-        tooltip: this.parent.disabled
-          ? _loc("TERIOCK.SYSTEMS.Child.EMBED.disabled")
-          : _loc("TERIOCK.SYSTEMS.Child.EMBED.enabled"),
+        tooltip: this.parent.disabled ? _loc("TERIOCK.CHILD.Disabled") : _loc("TERIOCK.CHILD.Enabled"),
         visible: this.parent.isEditable && Boolean(this.metadata.disabledPath),
         onClick: () => this.parent.update({ [this.metadata.disabledPath]: !this.parent.disabled }),
       }];
@@ -197,8 +195,8 @@ export default function ChildSystemMixin(Base) {
      */
     get _statusTags() {
       return [{
-        label: this.parent.active ? "TERIOCK.SHEETS.Common.TAGS.active" : "TERIOCK.SHEETS.Common.TAGS.inactive",
-        tooltip: "TERIOCK.SHEETS.Child.DISPLAY.activeStatus",
+        label: this.parent.active ? "TERIOCK.SHEETS.Active" : "TERIOCK.SHEETS.Inactive",
+        tooltip: "TERIOCK.CHILD.States",
       }];
     }
 
@@ -223,7 +221,7 @@ export default function ChildSystemMixin(Base) {
 
     /** @inheritDoc */
     get executionLabel() {
-      return _loc("TERIOCK.SYSTEMS.Child.USAGE.use", { value: this.parent.name });
+      return _loc("TERIOCK.CHILD.Use", { value: this.parent.name });
     }
 
     /** @returns {boolean} */
@@ -326,7 +324,7 @@ export default function ChildSystemMixin(Base) {
         {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Child.MENU.enable"),
+          label: _loc("TERIOCK.CHILD.Enable"),
           visible: this.parent?.isEditable
             && this.parent.disabled
             && Boolean(this.metadata.disabledPath)
@@ -336,7 +334,7 @@ export default function ChildSystemMixin(Base) {
         {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Child.MENU.disable"),
+          label: _loc("TERIOCK.CHILD.Disable"),
           visible: this.parent?.isEditable
             && !this.parent.disabled
             && Boolean(this.metadata.disabledPath)
@@ -347,7 +345,7 @@ export default function ChildSystemMixin(Base) {
         {
           group: "open",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.image, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Child.MENU.openImage"),
+          label: _loc("TERIOCK.CHILD.OpenImage"),
           onClick: async () => {
             await new ImagePopout({
               src: this.parent.img,
@@ -359,13 +357,13 @@ export default function ChildSystemMixin(Base) {
         {
           group: "share",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.shareImage, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Child.MENU.shareImage"),
+          label: _loc("TERIOCK.CHILD.ShareImage"),
           onClick: async () => TeriockChatMessage.fromImg(this.parent.img, { actor: this.actor }),
         },
         {
           group: "share",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.shareText, "contextMenu"),
-          label: _loc("TERIOCK.SYSTEMS.Child.MENU.shareWriteup"),
+          label: _loc("TERIOCK.CHILD.ShareWriteup"),
           onClick: this.parent.toMessage.bind(this.parent),
           visible: this.parent.testUserPermission(game.user, "OBSERVER"),
         },

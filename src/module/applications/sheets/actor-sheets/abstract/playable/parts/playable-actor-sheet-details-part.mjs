@@ -46,17 +46,17 @@ export default function PlayableActorSheetDetailsPart(Base) {
       }
       context.sizeDetails = {
         reach: toRangeHTML(this.document.system.size.reach),
-        space: _loc("TERIOCK.SHEETS.Actor.Details.size.spaceFormat", {
+        space: _loc("TERIOCK.ACTOR.SpaceFormat", {
           length: this.document.system.size.length * game.system.grid.distance,
-          unit: _loc("TERIOCK.LENGTH.ft.symbol"),
+          unit: _loc("TERIOCK.LENGTH.ft.abbr"),
         }),
       };
-      const unit = _loc("TERIOCK.SHEETS.Actor.Details.movementSpeed.rate");
+      const unit = _loc("TERIOCK.ACTOR.MovementRate");
       context.movementSpeed = {
-        data: _loc("TERIOCK.MODELS.BaseUnit.FORMAT", { number: this.document.system.movementSpeed, unit }),
+        data: _loc("TERIOCK.UNIT.Format", { number: this.document.system.movementSpeed, unit }),
         source: this.document.system._source.movementSpeed === null
           ? null
-          : _loc("TERIOCK.MODELS.BaseUnit.FORMAT", { number: this.document.system._source.movementSpeed, unit }),
+          : _loc("TERIOCK.UNIT.Format", { number: this.document.system._source.movementSpeed, unit }),
       };
       const activeSpeedAdjustments = this.document.system.activeSpeedAdjustments;
       const token = this.document.defaultToken?.document;
@@ -72,7 +72,7 @@ export default function PlayableActorSheetDetailsPart(Base) {
             inferred,
             label: v.label,
             movementAction: v.movementAction,
-            tooltip: _loc(`TERIOCK.SHEETS.Actor.Details.movementSpeed.${inferred ? "tooltipInferred" : "tooltip"}`, {
+            tooltip: _loc(`TERIOCK.ACTOR.MovementAction${inferred ? "Default" : ""}Hint`, {
               name: _loc(CONFIG.Token.movement.actions[v.movementAction]?.label ?? "COMMON.No"),
             }),
           }];
@@ -103,6 +103,6 @@ export default function PlayableActorSheetDetailsPart(Base) {
 function toRangeHTML(range) {
   if ([Infinity, null].includes(range)) { return asInf(range); }
   return createElement("span", {
-    innerText: _loc("TERIOCK.MODELS.BaseUnit.FORMAT", { number: range, unit: _loc("TERIOCK.LENGTH.ft.symbol") }),
+    innerText: _loc("TERIOCK.UNIT.Format", { number: range, unit: _loc("TERIOCK.LENGTH.ft.abbr") }),
   }).outerHTML;
 }

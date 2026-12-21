@@ -12,7 +12,7 @@ const { fields } = foundry.data;
  */
 export default class RollAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Roll"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.roll"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "roll" });
@@ -30,7 +30,7 @@ export default class RollAutomation extends mixClasses(BaseAutomation, TriggerAu
         initial: null,
         nullable: true,
       }),
-      formula: new FormulaField({ deterministic: false, nullable: true, placeholder: _loc("TERIOCK.COMMON.None") }),
+      formula: new FormulaField({ deterministic: false, nullable: true, placeholder: _loc("COMMON.None") }),
     });
   }
 

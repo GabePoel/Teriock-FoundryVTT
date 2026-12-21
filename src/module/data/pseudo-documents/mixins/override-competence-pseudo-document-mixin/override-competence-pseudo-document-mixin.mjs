@@ -17,7 +17,7 @@ export default function OverrideCompetencePseudoDocumentMixin(Base) {
     extends /** @type {InitializedDataModel<T, Teriock.PseudoDocuments.OverrideCompetencePseudoDocumentData>} */ (Base)
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Competence"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.competence"];
 
     /**
      * The initial setCompetence value.
@@ -34,8 +34,8 @@ export default function OverrideCompetencePseudoDocumentMixin(Base) {
         setCompetence: new fields.StringField({
           blank: true,
           choices: localizeChoices({
-            inherit: "TERIOCK.AUTOMATIONS.Competence.FIELDS.setCompetence.choices.inherit",
-            override: "TERIOCK.AUTOMATIONS.Competence.FIELDS.setCompetence.choices.override",
+            inherit: "TERIOCK.AUTOMATION.TYPES.competence.FIELDS.setCompetence.choices.inherit",
+            override: "TERIOCK.AUTOMATION.TYPES.competence.FIELDS.setCompetence.choices.override",
           }, { none: true, sort: false }),
           initial: this._setCompetenceInitial,
           nullable: false,

@@ -6,7 +6,7 @@ const { fields } = foundry.data;
 
 export default class ShortRestExecution extends DocumentExecution {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.ShortRest"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.shortRest"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -22,7 +22,7 @@ export default class ShortRestExecution extends DocumentExecution {
       action: "confirm",
       default: true,
       icon: this.icon,
-      label: `TERIOCK.DIALOGS.${this.executionTime.capitalize()}.BUTTONS.take${this.executionTime.capitalize()}`,
+      label: `TERIOCK.REST.Take${this.executionTime.capitalize()}`,
       name: `take${this.executionTime.capitalize()}`,
     }];
   }
@@ -65,7 +65,7 @@ export default class ShortRestExecution extends DocumentExecution {
 
   /** @inheritDoc */
   get name() {
-    return _loc(`TERIOCK.DIALOGS.${this.executionTime.capitalize()}.title`);
+    return TERIOCK.CONFIG.ability.maneuver.slow.executionTimes[this.executionTime].label;
   }
 
   /** @inheritDoc */

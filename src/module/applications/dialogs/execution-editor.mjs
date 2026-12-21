@@ -54,15 +54,16 @@ export default class ExecutionEditor extends ResolvableDialog {
     const entry = this.#documents[index];
     if (!entry?.editable || typeof entry.getChoices !== "function") { return; }
     const choices = await entry.getChoices();
+    const name = _loc("TYPES.Item.armament");
     const options = {
-      hint: _loc(entry.selectHint ?? "TERIOCK.DIALOGS.Select.Armament.hint"),
+      hint: entry.selectHint ?? _loc("TERIOCK.SELECT.NamedHint", { name: name.toLocaleLowerCase(game.i18n.lang) }),
       openable: true,
       textKey: this.#execution?.source?.system?.interaction === "attack"
         ? "system.summarizedAttack"
         : this.#execution?.source?.system?.interaction === "block"
         ? "system.summarizedBlock"
         : null,
-      title: _loc(entry.selectTitle ?? "TERIOCK.DIALOGS.Select.Armament.title"),
+      title: entry.selectTitle ?? _loc("TERIOCK.SELECT.Named", { name }),
     };
     const selected = entry.multi
       ? await DocumentSelector.selectMulti(choices, {
@@ -106,10 +107,7 @@ export default class ExecutionEditor extends ResolvableDialog {
     foundry.utils.setProperty(
       this.options,
       "window.title",
-      _loc("TERIOCK.DIALOGS.ThresholdExecutionOptions.title", {
-        name: execution.name,
-        use: _loc("TERIOCK.EXECUTIONS.Base.USE"),
-      }).trim(),
+      _loc("TERIOCK.EXECUTION.OptionsTitle", { name: execution.name, use: _loc("TERIOCK.EXECUTION.Execution") }).trim(),
     );
     foundry.utils.setProperty(this.options, "window.icon", makeIconClass(execution.icon, "title"));
   }
@@ -223,7 +221,7 @@ export default class ExecutionEditor extends ResolvableDialog {
     const documents = dialogDocuments.map((entry, index) => {
       return {
         editable: entry.editable,
-        embedParts: entry.document?.embedParts ?? { title: _loc("TERIOCK.COMMON.None") },
+        embedParts: entry.document?.embedParts ?? { title: _loc("COMMON.None") },
         index,
         label: entry.label,
         openable: entry.openable ?? true,

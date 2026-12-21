@@ -16,12 +16,13 @@ export default class InitiativeExecution extends mixClasses(DocumentExecution, T
     const docs = super._dialogDocuments;
     if (this.source.documentName === "CombatantGroup") {
       docs[0].label = _loc("DOCUMENT.CombatantGroup");
+      const name = _loc("DOCUMENT.Combatant");
       docs.push({
         document: this.roller,
         editable: true,
-        label: _loc("DOCUMENT.Combatant"),
-        selectHint: "TERIOCK.DIALOGS.Select.Combatant.hint",
-        selectTitle: "TERIOCK.DIALOGS.Select.Combatant.title",
+        label: name,
+        selectHint: _loc("TERIOCK.SELECT.NamedHint", { name: name.toLocaleLowerCase(game.i18n.lang) }),
+        selectTitle: _loc("TERIOCK.SELECT.Named", { name }),
         getChoices: () => [...this.source.members],
         update: roller => {
           this.roller = /** @type {TeriockCombatant} */ (roller);
@@ -73,7 +74,7 @@ export default class InitiativeExecution extends mixClasses(DocumentExecution, T
 
   /** @inheritDoc */
   get name() {
-    return _loc("TERIOCK.EXECUTIONS.Initiative.NAME", { name: foundry.utils.escapeHTML(this.source.name) });
+    return _loc("TERIOCK.COMBATANT.NamedInitiative", { name: foundry.utils.escapeHTML(this.source.name) });
   }
 
   /** @inheritDoc */

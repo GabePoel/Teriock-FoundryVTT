@@ -8,20 +8,20 @@ const speciesContext = {
   ...executableContext,
   "type.species": "TYPES.Item.species",
 
-  br: "TERIOCK.SYSTEMS.Species.FIELDS.br.label",
+  br: "TERIOCK.SPECIES.FIELDS.br.label",
 
   ...stattedContext,
 
-  lifespan: "TERIOCK.SYSTEMS.Species.FIELDS.lifespan.max.label",
-  "lifespan.adulthood": "TERIOCK.SYSTEMS.Species.FIELDS.lifespan.adulthood.label",
-  "lifespan.enabled": "TERIOCK.ROLL_CONTEXT.Species.lifespanEnabled",
-  "lifespan.max": "TERIOCK.SYSTEMS.Species.FIELDS.lifespan.max.label",
-  morph: "TERIOCK.ROLL_CONTEXT.Species.morph",
-  "morph.primary": "TERIOCK.ROLL_CONTEXT.Species.morphPrimary",
-  size: "TERIOCK.SYSTEMS.Species.FIELDS.size.value.label",
-  "size.enabled": "TERIOCK.ROLL_CONTEXT.Species.sizeEnabled",
-  "size.max": "TERIOCK.SYSTEMS.Species.FIELDS.size.max.label",
-  "size.min": "TERIOCK.SYSTEMS.Species.FIELDS.size.min.label",
+  lifespan: "TERIOCK.SPECIES.FIELDS.lifespan.max.label",
+  "lifespan.adulthood": "TERIOCK.SPECIES.FIELDS.lifespan.adulthood.label",
+  "lifespan.enabled": "TERIOCK.ROLL_CONTEXT.SPECIES.lifespanEnabled",
+  "lifespan.max": "TERIOCK.SPECIES.FIELDS.lifespan.max.label",
+  morph: "TERIOCK.ROLL_CONTEXT.SPECIES.morph",
+  "morph.primary": "TERIOCK.ROLL_CONTEXT.SPECIES.morphPrimary",
+  size: "TERIOCK.SPECIES.FIELDS.size.value.label",
+  "size.enabled": "TERIOCK.ROLL_CONTEXT.SPECIES.sizeEnabled",
+  "size.max": "TERIOCK.SPECIES.FIELDS.size.max.label",
+  "size.min": "TERIOCK.SPECIES.FIELDS.size.min.label",
 };
 
 export default speciesContext;

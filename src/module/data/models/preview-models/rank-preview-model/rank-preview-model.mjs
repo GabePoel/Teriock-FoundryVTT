@@ -18,27 +18,22 @@ export default class RankPreviewModel extends BasePreviewModel {
   /** @inheritDoc */
   static get sorters() {
     return Object.assign(super.sorters, {
-      archetype: {
-        label: "TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label",
-        sorter: pathSorterFactory("system.archetype"),
-      },
-      class: { label: "TERIOCK.SYSTEMS.Rank.FIELDS.class.label", sorter: pathSorterFactory("system.class") },
+      archetype: { label: "TERIOCK.RANK.FIELDS.archetype.label", sorter: pathSorterFactory("system.archetype") },
+      class: { label: "TERIOCK.RANK.FIELDS.class.label", sorter: pathSorterFactory("system.class") },
       default: {
         label: "COMMON.Default",
         sorter: pathSorterFactory(...teriock.data.systems.items.RankSystem.metadata.sortPaths),
       },
-      number: { label: "TERIOCK.SYSTEMS.Rank.FIELDS.number.label", sorter: pathSorterFactory("system.number") },
+      number: { label: "TERIOCK.RANK.FIELDS.number.label", sorter: pathSorterFactory("system.number") },
     });
   }
 
   /** @inheritDoc */
   static defineFilters() {
     return Object.assign(super.defineFilters(), {
-      archetype: choiceSetField(TERIOCK.CONFIG.class.archetypes, {
-        label: "TERIOCK.SYSTEMS.Rank.FIELDS.archetype.label",
-      }),
-      class: classesField({ label: "TERIOCK.SYSTEMS.Rank.FIELDS.class.label" }),
-      innate: new TernaryField({ label: "TERIOCK.SYSTEMS.Rank.FIELDS.innate.label" }),
+      archetype: choiceSetField(TERIOCK.CONFIG.class.archetypes, { label: "TERIOCK.RANK.FIELDS.archetype.label" }),
+      class: classesField({ label: "TERIOCK.RANK.FIELDS.class.label" }),
+      innate: new TernaryField({ label: "TERIOCK.RANK.FIELDS.innate.label" }),
     });
   }
 

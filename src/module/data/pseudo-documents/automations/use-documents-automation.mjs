@@ -22,7 +22,7 @@ export default class UseDocumentsAutomation
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.UseDocuments"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.useDocuments"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {

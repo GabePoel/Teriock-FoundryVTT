@@ -8,7 +8,7 @@ import { TeriockTextEditor } from "../_module.mjs";
 /** @type {ProseMirrorInsert} */
 const sectionInserts = {
   action: "teriock.sections",
-  title: "TERIOCK.SECTIONS.menu",
+  title: "TERIOCK.EDITOR.Sections",
   get children() {
     const children = [];
     const groups = {};
@@ -28,7 +28,7 @@ const sectionInserts = {
         groups[entry.group] = {
           action: `teriock.sections-${entry.group}`,
           children: [],
-          title: `TERIOCK.SECTIONS.GROUPS.${entry.group}`,
+          title: `TERIOCK.EDITOR.SECTION_GROUPS.${entry.group}`,
         };
         children.push(groups[entry.group]);
       }
@@ -62,7 +62,7 @@ export function addCleanSectionsItem(menu, items) {
     action: "teriock.clean-sections",
     icon: "<i class=\"fa-solid fa-broom fa-fw\"></i>",
     scope: menu.constructor._MENU_ITEM_SCOPES.TEXT,
-    title: "TERIOCK.SECTIONS.clean",
+    title: "TERIOCK.EDITOR.CleanSections",
     cmd: (state, dispatch) => {
       const { AllSelection, dom } = foundry.prosemirror;
       const html = TeriockTextEditor.cleanSections(dom.serializeString(state.doc.content));

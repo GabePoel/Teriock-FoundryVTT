@@ -2,7 +2,7 @@
   <div class="defense-box">
     <div class="actor-stats defense-box-main">
       <div class="actor-stat">
-        <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.CoverBox.label"}} {{infoIcon "core:cover"}}</div>
+        <div class="tsubtle">{{localize "TYPES.ActiveEffect.cover"}} {{infoIcon "core:cover"}}</div>
         <button
           id="{{ @root/appId }}-cover"
           class="actor-stat-value updatable tnormal"
@@ -14,29 +14,26 @@
           <i
             {{#if (eq system.cover 0)}}
               class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.ui.off "solid"}}'
-              data-tooltip='{{localize "TERIOCK.STATUSES.Cover.noCover"}}'
+              data-tooltip='{{localize "TERIOCK.EFFECT.STATUSES.noCover"}}'
             {{/if}}
             {{#if (eq system.cover 1)}}
               class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.cover.half "solid"}}'
-              data-tooltip='{{localize "TERIOCK.STATUSES.Cover.halfCover"}}'
+              data-tooltip='{{localize "TERIOCK.EFFECT.STATUSES.halfCover"}}'
             {{/if}}
             {{#if (eq system.cover 2)}}
               class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.cover.partial "solid"}}'
-              data-tooltip='{{localize "TERIOCK.STATUSES.Cover.threeQuartersCover"}}'
+              data-tooltip='{{localize "TERIOCK.EFFECT.STATUSES.threeQuartersCover"}}'
             {{/if}}
             {{#if (eq system.cover 3)}}
               class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.cover.full "solid"}}'
-              data-tooltip='{{localize "TERIOCK.STATUSES.Cover.fullCover"}}'
+              data-tooltip='{{localize "TERIOCK.EFFECT.STATUSES.fullCover"}}'
             {{/if}}
           ></i>
         </button>
       </div>
 
       <div class="actor-stat">
-        <div class="tsubtle">
-          {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.ac.label"}}
-          {{infoIcon "core:armor-class"}}
-        </div>
+        <div class="tsubtle">{{localize "TERIOCK.ACTOR.SIDEBAR.AC"}} {{infoIcon "core:armor-class"}}</div>
         <button
           id="{{ @root/appId }}-ac"
           class='actor-stat-value affix updatable tnormal {{formClasses @root/document path="system.defense.ac"}}'
@@ -44,7 +41,7 @@
           data-action="updatePaths"
           data-icon="{{ TERIOCK.DISPLAY.icons.manifest.armament.av }}"
           data-paths="system.defense.ac"
-          data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.ac.tooltip"}}'
+          data-tooltip='{{localize "TERIOCK.ACTOR.FIELDS.defense.ac.label"}}'
         >
           <span class="unselected">{{ system.defense.ac }}</span>
           <span class="selected">
@@ -55,7 +52,7 @@
 
       <div class="actor-stat">
         <div class="tsubtle">
-          {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.bv.label"}}
+          {{localize "TERIOCK.ACTOR.SIDEBAR.BV"}}
           {{infoIcon
             "interaction:block"
             noImg=true
@@ -68,7 +65,7 @@
           data-action="updatePaths"
           data-icon="{{ TERIOCK.DISPLAY.icons.manifest.armament.bv }}"
           data-paths="system.defense.bv"
-          data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.bv.tooltip"}}'
+          data-tooltip='{{localize "TERIOCK.ACTOR.FIELDS.defense.bv.label"}}'
         >
           <span class="unselected">{{ system.defense.bv }}</span>
           <span class="selected">
@@ -78,11 +75,8 @@
       </div>
 
       <div class="actor-stat">
-        <div class="tsubtle">{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.cc.label"}}</div>
-        <div
-          class="actor-stat-value tnormal"
-          data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.cc.tooltip"}}'
-        >
+        <div class="tsubtle">{{localize "TERIOCK.ACTOR.SIDEBAR.CC"}}</div>
+        <div class="actor-stat-value tnormal" data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.CCHint"}}'>
           {{{ system.defense.cc }}}
         </div>
       </div>
@@ -90,7 +84,7 @@
 
     <div class="actor-primary-blocker teriock-full-width">
       <div class="tsubtle little-title">
-        <div class="title-left">{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.blockingWith"}}</div>
+        <div class="title-left">{{localize "TERIOCK.ACTOR.SIDEBAR.BlockingWith"}}</div>
         <div class="title-right">
           {{#if (exists system.wielding.blocker)}}
             <button
@@ -99,7 +93,7 @@
               type="button"
               data-action="useAbility"
               data-ability="ability:basic-block"
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.rollBlock"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.RollBlock"}}'
               data-disable="false"
             >
               <i class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.interaction.block "light"}}'></i>
@@ -110,7 +104,7 @@
               type="button"
               data-action="quickUse"
               data-id="{{ system.wielding.blocker._id }}"
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.rollInteract"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.RollInteract"}}'
               data-deal-commands="false"
               data-disable="false"
             >
@@ -122,7 +116,7 @@
               type="button"
               data-action="openWielder"
               data-wielding="blocker"
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.open"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.Open"}}'
               data-disable="false"
             >
               <i class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.ui.openWindow "light"}}'></i>
@@ -153,7 +147,7 @@
         {{#if (exists system.wielding.blocker)}}
           {{{ system.wielding.blocker.name }}}
         {{else}}
-          {{localize "TERIOCK.COMMON.None"}}
+          {{localize "COMMON.None"}}
         {{/if}}
       </button>
     </div>
@@ -164,13 +158,13 @@
       <div class="actor-stats">
         <div class="actor-stat">
           <div class="tsubtle">
-            {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.ActionBox.label"}}
+            {{localize "TERIOCK.COMBATANT.FIELDS.actions.label"}}
             {{infoIcon "maneuver:active"}}
           </div>
           {{numberInput
             actions
             classes="actor-combatant-input actor-stat-value updatable tnormal"
-            dataset=(object tooltip=(localize "TERIOCK.SHEETS.Actor.SIDEBAR.ActionBox.tooltip"))
+            dataset=(object tooltip=(localize "TERIOCK.ACTOR.SIDEBAR.ActionsHint"))
             id=(concat @root/appId "-combatant-actions")
             name="system.actions"
             named=false
@@ -179,33 +173,27 @@
           }}
         </div>
         <div class="actor-stat">
-          <div class="tsubtle">
-            {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.ReactionBox.label"}}
-            {{infoIcon "maneuver:reactive"}}
-          </div>
+          <div class="tsubtle">{{localize "TERIOCK.ABILITY.EXECUTION_TIME.r1"}} {{infoIcon "maneuver:reactive"}}</div>
           <button
             id="{{ @root/appId }}-reaction"
             class="actor-stat-value updatable tnormal"
             type="button"
             data-action="toggleReaction"
-            data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.ReactionBox.tooltip"}}'
+            data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.ReactionHint"}}'
           >
             <i class='{{makeIconClass (path TERIOCK.DISPLAY.icons.manifest.ui (ifThen reactions "on" "off")) "light"}}'
             ></i>
           </button>
         </div>
         <div class="actor-stat">
-          <div class="tsubtle">
-            {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.penalty.label"}}
-            {{infoIcon "core:multiple-attacks"}}
-          </div>
+          <div class="tsubtle">{{localize "TERIOCK.ACTOR.SIDEBAR.Penalty"}} {{infoIcon "core:multiple-attacks"}}</div>
           {{formInput
             combatantFields.attackPenalty
             value=attackPenalty
             classes="actor-combatant-input actor-stat-value updatable tnormal"
             dataset=(object
             action="resetAttackPenalty"
-            tooltip=(localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.penalty.tooltip"))
+            tooltip=(localize "TERIOCK.ACTOR.SIDEBAR.PenaltyHint"))
             id=(concat @root/appId "-combatant-attackPenalty")
             name="system.attackPenalty"
             named=false
@@ -219,7 +207,7 @@
     <div class="actor-stats attack-box-main">
       <div class="actor-stat">
         <div class="tsubtle">
-          {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.piercing.label"}}
+          {{localize "TERIOCK.PIERCING.FIELDS.raw.label"}}
           {{#if (or
             system.offense.piercing.ub
             system.wielding.attacker.system.piercing.ub)
@@ -236,16 +224,16 @@
           data-action="updatePaths"
           data-icon="{{ TERIOCK.DISPLAY.icons.manifest.piercing.ub }}"
           data-paths="system.offense.piercing.raw"
-          data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.piercing.tooltip"}}'
+          data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.PiercingHint"}}'
         >
           {{#if (or
             system.offense.piercing.ub
             system.wielding.attacker.system.piercing.ub)
           }}
             {{#if system.offense.piercing.ub}}
-              {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.ub.forced"}}
+              {{localize "TERIOCK.PIERCING.ubForced"}}
             {{else}}
-              {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.ub.normal"}}
+              {{localize "TERIOCK.PIERCING.ub"}}
             {{/if}}
           {{else}}
             {{#if (or
@@ -253,9 +241,9 @@
               system.wielding.attacker.system.piercing.av0)
             }}
               {{#if system.offense.piercing.av0}}
-                {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.av0.forced"}}
+                {{localize "TERIOCK.PIERCING.av0Forced"}}
               {{else}}
-                {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.av0.normal"}}
+                {{localize "TERIOCK.PIERCING.av0"}}
               {{/if}}
             {{else}}
               <i class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.ui.off "light"}}'></i>
@@ -266,7 +254,7 @@
 
       <div class="actor-stat">
         <div class="tsubtle">
-          {{localize "TERIOCK.SYSTEMS.BaseActor.FIELDS.offense.sb.label"}}
+          {{localize "TERIOCK.ACTOR.FIELDS.offense.sb.label"}}
           {{infoIcon
             "core:style-bonus"
             noTable=true
@@ -277,7 +265,7 @@
           class="actor-stat-value updatable tnormal"
           type="button"
           data-action="toggleSb"
-          data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.sb.tooltip"}}'
+          data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.SBHint"}}'
         >
           <i
             class='{{makeIconClass (path TERIOCK.DISPLAY.icons.manifest.ui (ifThen system.offense.sb "on" "off")) "light"}}'
@@ -288,7 +276,7 @@
 
     <div class="actor-primary-attacker teriock-full-width">
       <div class="tsubtle little-title">
-        <div class="title-left">{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.attackingWith"}}</div>
+        <div class="title-left">{{localize "TERIOCK.ACTOR.SIDEBAR.AttackingWith"}}</div>
         <div class="title-right">
           <button
             id="{{ @root/appId }}-attack-roll"
@@ -296,7 +284,7 @@
             type="button"
             data-action="useAbility"
             data-ability="ability:basic-attack"
-            data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.rollAttack"}}'
+            data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.RollAttack"}}'
             data-disable="false"
           >
             <i class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.interaction.attack "light"}}'></i>
@@ -308,7 +296,7 @@
               type="button"
               data-action="quickUse"
               data-id="{{ system.wielding.attacker._id }}"
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.rollDamage"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.RollDamage"}}'
               data-deal-commands="true"
               data-disable="false"
             >
@@ -320,7 +308,7 @@
               type="button"
               data-action="openWielder"
               data-wielding="attacker"
-              data-tooltip='{{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.open"}}'
+              data-tooltip='{{localize "TERIOCK.ACTOR.SIDEBAR.Open"}}'
               data-disable="false"
             >
               <i class='{{makeIconClass TERIOCK.DISPLAY.icons.manifest.ui.openWindow "light"}}'></i>
@@ -352,14 +340,14 @@
         {{#if (exists system.wielding.attacker)}}
           {{{ system.wielding.attacker.name }}}
         {{else}}
-          {{localize "TERIOCK.COMMON.None"}}
+          {{localize "COMMON.None"}}
         {{/if}}
       </button>
 
       {{#if (exists enrichedStyleDescription)}}
         <div class="tsubtle little-title actor-fighting-style-label">
           {{getName (concat "style:" system.wielding.attacker.system.style)}}
-          {{localize "TERIOCK.SHEETS.Actor.SIDEBAR.BattleBox.fightingStyle"}}
+          {{localize "TERIOCK.ARMAMENT.FIELDS.style.label"}}
         </div>
         <div class="actor-fighting-style-summary">
           {{{ enrichedStyleDescription }}}

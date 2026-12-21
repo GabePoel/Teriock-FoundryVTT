@@ -21,7 +21,7 @@ export default function etherealVisionMode() {
       uniforms: { brightness: 0, contrast: 0, saturation: -0.75 },
     },
     id: "ethereal",
-    label: "TERIOCK.PERCEPTION.VisionModes.ethereal",
+    label: "TERIOCK.EFFECT.STATUSES.ethereal",
     lighting: { background: DESATURATION, coloration: DESATURATION, illumination: DESATURATION },
     vision: {
       background: { shader: EtherealBackgroundVisionShader },

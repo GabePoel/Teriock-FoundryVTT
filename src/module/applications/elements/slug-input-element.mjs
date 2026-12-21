@@ -65,9 +65,9 @@ export default class HTMLSlugInputElement extends HTMLSuggestionInputElement {
     const [group] = super._buildElements();
     if (this.generate) {
       this.#generateButton = createElement("button", {
-        ariaLabel: _loc("TERIOCK.ELEMENTS.SLUG_INPUT.generate"),
+        ariaLabel: _loc("TERIOCK.ELEMENTS.SLUG_INPUT.Generate"),
         className: `icon ${makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.generate, "button")}`,
-        dataset: { tooltip: "TERIOCK.ELEMENTS.SLUG_INPUT.generate" },
+        dataset: { tooltip: "TERIOCK.ELEMENTS.SLUG_INPUT.Generate" },
         type: "button",
       });
       group.append(this.#generateButton);

@@ -20,7 +20,7 @@ export default class InventorySheet extends BaseActorSheet {
   static async #previewGroupEquipment() {
     return [{
       docs: this.document.previewed.getTypeSync("equipment").filter(e => !e?.sup || e.sup.type !== "equipment"),
-      empty: _loc("TERIOCK.DOCUMENTS.Item.equipment.plural").toLocaleLowerCase(game.i18n.lang),
+      empty: _loc("TYPES.Item.equipment").toLocaleLowerCase(game.i18n.lang),
     }];
   }
 
@@ -57,7 +57,7 @@ export default class InventorySheet extends BaseActorSheet {
   static TABS = {
     primary: {
       initial: "inventory",
-      labelPrefix: "TERIOCK.SHEETS.Actor.TABS",
+      labelPrefix: "TERIOCK.ACTOR.TABS",
       tabs: [{ icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.document.inventory, "solid"), id: "inventory" }, {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.details, "solid"),
         id: "details",

@@ -16,7 +16,7 @@ export default function IdentifierSystemMixin(Base) {
    */
   class IdentifierSystem extends /** @type {InitializedDataModel<T, Teriock.Models.IdentifierSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Identifier"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.IDENTIFIER"];
 
     /** @inheritDoc */
     static _onChangeCreateDialog(dialog) {

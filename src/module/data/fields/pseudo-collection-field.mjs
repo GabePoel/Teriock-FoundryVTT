@@ -39,7 +39,7 @@ export default class PseudoCollectionField extends TypedObjectField {
    */
   constructor(model, options = {}, context = {}) {
     if (!foundry.utils.isSubclass(model, BasePseudoDocument)) {
-      throw new Error(_loc("TERIOCK.FIELDS.PseudoCollectionField.notPseudoDocument"));
+      throw new Error(_loc("TERIOCK.ERROR.NotPseudoDocument"));
     }
     options.types ??= model.TYPE_MODELS;
     super(new PseudoTypedSchemaField(options.types), options, context);

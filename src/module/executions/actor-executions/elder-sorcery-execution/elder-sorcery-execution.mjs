@@ -13,7 +13,7 @@ const { fields } = foundry.data;
  */
 export default class ElderSorceryExecution extends DocumentExecution {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.ElderSorcery"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.elderSorcery"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -41,7 +41,7 @@ export default class ElderSorceryExecution extends DocumentExecution {
       action: "confirm",
       default: true,
       icon: TERIOCK.DISPLAY.icons.manifest.ui.dice,
-      label: "TERIOCK.DIALOGS.ElderSorcery.BUTTONS.rollSpellCreation",
+      label: "TERIOCK.ELDER_SORCERY.RollCreation",
       name: "rollSpellCreation",
     }];
   }
@@ -68,7 +68,7 @@ export default class ElderSorceryExecution extends DocumentExecution {
 
   /** @inheritDoc */
   get name() {
-    return _loc("TERIOCK.DIALOGS.ElderSorcery.title");
+    return _loc("TERIOCK.ELDER_SORCERY.ElderSorcery");
   }
 
   /** @inheritDoc */
@@ -82,7 +82,7 @@ export default class ElderSorceryExecution extends DocumentExecution {
     for (const [category, rating] of Object.entries(this.ratings)) {
       const dc = 25 + 10 * (10 - rating) - this.level;
       const roll = new ThresholdRoll(this.formula, rollData, {
-        flavor: _loc("TERIOCK.DIALOGS.ElderSorcery.flavor", {
+        flavor: _loc("TERIOCK.ELDER_SORCERY.Flavor", {
           category: _loc(this.schema.getField(`ratings.${category}`).label),
           dc,
           rating,
@@ -110,7 +110,7 @@ export default class ElderSorceryExecution extends DocumentExecution {
    * @returns {Partial<Teriock.Dice.ThresholdData>[]}
    */
   _getThresholds(dc) {
-    const labels = "TERIOCK.DIALOGS.ElderSorcery.OUTCOMES";
+    const labels = "TERIOCK.ELDER_SORCERY.OUTCOMES";
     const minorTarget = Math.max(dc, this.modifier + 3);
     const majorTarget = Math.max(dc - 25, this.modifier + 2);
     return [{ comparison: "lt", label: `${labels}.major`, level: -2, target: majorTarget, type: "roll" }, {

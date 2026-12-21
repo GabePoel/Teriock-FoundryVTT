@@ -34,8 +34,8 @@ export default class BasePreviewModel extends BaseDataModel {
   static get sorters() {
     return {
       age: { label: "TERIOCK.COMMON.Age", sorter: pathSorterFactory("_stats.createdTime") },
-      competence: { label: "TERIOCK.COMMON.Competence", sorter: pathSorterFactory("system.competence.raw") },
-      kind: { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label", sorter: pathSorterFactory("system.kindIndex") },
+      competence: { label: "TERIOCK.COMPETENCE.Competence", sorter: pathSorterFactory("system.competence.raw") },
+      kind: { label: "TERIOCK.CHILD.FIELDS.kind.label", sorter: pathSorterFactory("system.kindIndex") },
       manual: { label: "FOLDER.SortManual", sorter: pathSorterFactory("sort") },
       name: { label: "DOCUMENT.FIELDS.name.label", sorter: pathSorterFactory("name") },
     };
@@ -60,16 +60,16 @@ export default class BasePreviewModel extends BaseDataModel {
   static defineDisplay() {
     return {
       gapless: new fields.BooleanField({
-        hint: "TERIOCK.SCHEMA.BlackGapless.hint",
+        hint: "TERIOCK.SHEETS.FIELDS.blockGapless.hint",
         initial: false,
-        label: "TERIOCK.SCHEMA.BlackGapless.label",
+        label: "TERIOCK.SHEETS.FIELDS.blockGapless.label",
       }),
       size: new fields.StringField({
         blank: false,
         choices: TERIOCK.CONFIG.display.sizes,
-        hint: "TERIOCK.SCHEMA.BlockSize.hint",
+        hint: "TERIOCK.SHEETS.FIELDS.blockSize.hint",
         initial: "medium",
-        label: "TERIOCK.SCHEMA.BlockSize.label",
+        label: "TERIOCK.SHEETS.FIELDS.blockSize.label",
         nullable: false,
         required: true,
       }),
@@ -82,12 +82,12 @@ export default class BasePreviewModel extends BaseDataModel {
    */
   static defineFilters() {
     return {
-      active: new TernaryField({ label: "TERIOCK.SHEETS.Common.TAGS.active" }),
+      active: new TernaryField({ label: "TERIOCK.SHEETS.Active" }),
       children: new TernaryField({ label: "EFFECT.TABS.children" }),
       duplicates: new TernaryField({ label: "TERIOCK.COMMON.Duplicates" }),
-      fluent: new TernaryField({ label: "TERIOCK.SCHEMA.Competence.choices.2" }),
-      kind: choiceSetField(TERIOCK.CONFIG.kind, { label: "TERIOCK.SYSTEMS.Child.FIELDS.kind.label" }),
-      proficient: new TernaryField({ label: "TERIOCK.SCHEMA.Competence.choices.1" }),
+      fluent: new TernaryField({ label: "TERIOCK.COMPETENCE.Fluent" }),
+      kind: choiceSetField(TERIOCK.CONFIG.kind, { label: "TERIOCK.CHILD.FIELDS.kind.label" }),
+      proficient: new TernaryField({ label: "TERIOCK.COMPETENCE.Proficient" }),
     };
   }
 
@@ -133,8 +133,8 @@ export default class BasePreviewModel extends BaseDataModel {
     const tooltip = add.label
       ? _loc(add.label)
       : dataType
-      ? _loc("TERIOCK.SHEETS.Common.PREVIEW.addType", { type: getTypeLabel(dataType) ?? dataType })
-      : _loc("TERIOCK.SHEETS.Common.PREVIEW.addChildDocument");
+      ? _loc("TERIOCK.SHEETS.AddType", { type: getTypeLabel(dataType) ?? dataType })
+      : _loc("TERIOCK.SHEETS.AddChildDocument");
     return { dataType, dataTypes: types.join(","), tooltip };
   }
 

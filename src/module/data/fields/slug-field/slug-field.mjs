@@ -34,7 +34,7 @@ export default class SlugField extends SuggestionField {
   /** @inheritDoc */
   _validateType(value) {
     if (!validateSlug(value, { strict: !this.nullable })) {
-      throw new Error(_loc("TERIOCK.SYSTEMS.Identifier.FIELDS.slug.validationError"));
+      throw new Error(_loc("TERIOCK.IDENTIFIER.FIELDS.slug.validationError"));
     }
     return super._validateType(value);
   }

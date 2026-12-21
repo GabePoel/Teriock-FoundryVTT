@@ -11,12 +11,13 @@ const { fields } = foundry.data;
  */
 export default class PartySystem extends InventorySystem {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Party"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.PARTY"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.party,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.party,
+    labelPlural: "TYPES.Actor.parties",
     type: "party",
   });
 
@@ -73,7 +74,7 @@ export default class PartySystem extends InventorySystem {
     parts.associations.unshift(
       Panel.toAssociation(
         this.getVisibleActors("members"),
-        "TERIOCK.SHEETS.Actor.TABS.members",
+        "TERIOCK.ACTOR.TABS.members",
         TERIOCK.DISPLAY.icons.manifest.document.pc,
       ),
     );

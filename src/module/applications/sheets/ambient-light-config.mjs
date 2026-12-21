@@ -11,8 +11,8 @@ export default class TeriockAmbientLightConfig extends AmbientLightConfig {
     const wallsGroup = result.basic?.querySelector(".form-group:has(.form-fields input[name='walls'])");
     if (wallsGroup) {
       const field = new BooleanField({
-        hint: _loc("TERIOCK.SHEETS.AmbientLight.isEthereal.hint"),
-        label: _loc("TERIOCK.SHEETS.AmbientLight.isEthereal.label"),
+        hint: _loc("TERIOCK.AMBIENT_LIGHT.FIELDS.isEthereal.hint"),
+        label: _loc("TERIOCK.AMBIENT_LIGHT.FIELDS.isEthereal.label"),
       });
       wallsGroup.after(
         field.toFormGroup({ rootId: this.id }, {

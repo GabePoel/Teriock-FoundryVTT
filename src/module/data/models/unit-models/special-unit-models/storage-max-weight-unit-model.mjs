@@ -17,7 +17,7 @@ export default class StorageMaxWeightUnitModel extends WeightUnitModel {
     const carried = this.parent.storage.weight.value;
     const format = max =>
       max.unitType === "finite"
-        ? _loc("TERIOCK.FORMAT.outOf", {
+        ? _loc("TERIOCK.FORMAT.OutOf", {
           denominator: max.converted,
           numerator: (carried / max.conversion).toNearest(TERIOCK.CONST.UNIT_PRECISION),
         })
@@ -25,8 +25,8 @@ export default class StorageMaxWeightUnitModel extends WeightUnitModel {
     const context = { ...super.prepareUpdaterContext(), data: format(this), source: format(this.clone()) };
     // Weight carried without a maximum is in pounds
     if (this.unitType !== "finite") {
-      context.abbreviation = _loc("TERIOCK.WEIGHT.lb.symbol");
-      context.abbreviationTooltip = _loc("TERIOCK.WEIGHT.lb.plural");
+      context.abbreviation = _loc("TERIOCK.WEIGHT.lb.abbr");
+      context.abbreviationTooltip = _loc("TERIOCK.WEIGHT.lb.other");
     }
     return context;
   }

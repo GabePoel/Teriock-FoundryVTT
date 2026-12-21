@@ -473,13 +473,13 @@ function childTypeChoices() {
  * @param {Teriock.Settings.MenuEntry} menuEntry
  */
 function localizeSettingMenuEntry(menuKey, menuEntry) {
-  const path = `TERIOCK.MENUS.${menuKey.capitalize()}`;
+  const path = `TERIOCK.SETTINGS.MENUS.${menuKey.capitalize()}`;
   menuEntry.hint ??= `${path}.hint`;
   menuEntry.label ??= `${path}.label`;
   menuEntry.title ??= `${path}.name`;
   const settingEntries = [];
   for (const [groupKey, groupEntry] of Object.entries(menuEntry.groups)) {
-    groupEntry.label ??= `${path}.parts.${groupKey}`;
+    groupEntry.label ??= `TERIOCK.SETTINGS.SECTIONS.${groupKey}`;
     for (const [settingKey, settingEntry] of Object.entries(groupEntry.settings)) {
       settingEntry.name ??= `TERIOCK.SETTINGS.${settingKey}.name`;
       settingEntry.hint ??= `TERIOCK.SETTINGS.${settingKey}.hint`;

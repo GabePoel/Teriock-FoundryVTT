@@ -13,7 +13,7 @@ export default async function identifyItemQuery(queryData) {
   const user = await fromUuid(queryData.userUuid);
   if (!item || !user || item.system.identification.identified) { return false; }
   const content = await TeriockTextEditor.enrichHTML(
-    _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.question", {
+    _loc("TERIOCK.EQUIPMENT.IDENTIFY.Question", {
       item: `@UUID[${item.uuid}]{${item.system.identification.name}}`,
       user: user.link,
     }),
@@ -24,15 +24,15 @@ export default async function identifyItemQuery(queryData) {
       modal: false,
       window: {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.equipment.identify, "title"),
-        title: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.title"),
+        title: _loc("TERIOCK.EQUIPMENT.IDENTIFY.Title"),
       },
     });
   if (doIdentify) {
     const unrevealed = item.previewedTags.revealable.filter(c => !c.system.revealed);
     const toReveal = await DocumentSelector.selectMulti(unrevealed, {
       checked: unrevealed.map(r => r.uuid),
-      hint: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.hint"),
-      noDocumentsMessage: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.noDocumentsMessage"),
+      hint: _loc("TERIOCK.EQUIPMENT.IDENTIFY.Hint"),
+      noDocumentsMessage: _loc("TERIOCK.EQUIPMENT.IDENTIFY.NoDocumentsMessage"),
       silent: true,
     });
     if (!toReveal) { return false; }

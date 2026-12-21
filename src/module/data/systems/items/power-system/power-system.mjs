@@ -12,13 +12,11 @@ export default class PowerSystem
   extends mixClasses(SimpleItemSystem, ArmorSuppressionSystemMixin, AffiliationSystemMixin)
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Power"];
-
-  /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.power,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.power,
     initialCompetence: 1,
+    labelPlural: "TYPES.Item.powers",
     type: "power",
   });
 

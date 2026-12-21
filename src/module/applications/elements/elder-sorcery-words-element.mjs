@@ -71,7 +71,7 @@ export default class HTMLElderSorceryWordsElement extends AbstractFormInputEleme
    * @returns {Promise<void>}
    */
   async #addWord() {
-    const prefix = "TERIOCK.SHEETS.Table.ADD";
+    const prefix = "TERIOCK.ELDER_SORCERY.ADD_WORD";
     const fields = {
       element: new StringField({ blank: false, choices: TERIOCK.CONFIG.metaphysics.elements, required: true }),
       op: new NumberField({ integer: true, min: 0, nullable: false, required: true }),
@@ -136,7 +136,7 @@ export default class HTMLElderSorceryWordsElement extends AbstractFormInputEleme
     Object.assign(this.#search, {
       autocomplete: "off",
       className: "teriock-block-search",
-      placeholder: _loc("TERIOCK.SHEETS.Common.SEARCH.placeholder"),
+      placeholder: _loc("TERIOCK.SHEETS.SEARCH.Placeholder"),
       type: "search",
     });
     this.#search.dataset.disable = "false";
@@ -188,7 +188,7 @@ export default class HTMLElderSorceryWordsElement extends AbstractFormInputEleme
       this.#content.insertAdjacentHTML(
         "beforeend",
         `<div class="teriock-words-buttons"><button data-action="addWord" type="button"><i class="${context.icons.add}"></i>${
-          _loc("TERIOCK.SHEETS.Table.ADD.title")
+          _loc("TERIOCK.ELDER_SORCERY.ADD_WORD.title")
         }</button></div>`,
       );
     }

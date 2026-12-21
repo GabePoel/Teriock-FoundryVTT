@@ -36,12 +36,10 @@ export default class PartySheet extends InventorySheet {
     const actor = game.actors.get(target.dataset.id);
     if (!actor || !checkEditable(this)) { return; }
     await TeriockDialog.confirm({
-      content: `<p>${
-        _loc("TERIOCK.DIALOGS.RemoveMember.content", { name: actor.name, party: this.document.name })
-      }</p>`,
+      content: `<p>${_loc("TERIOCK.PARTY.RemoveMemberContent", { name: actor.name, party: this.document.name })}</p>`,
       window: {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.combat.leaveGroup, "title"),
-        title: _loc("TERIOCK.DIALOGS.RemoveMember.title"),
+        title: _loc("TERIOCK.PARTY.RemoveMemberTitle"),
       },
       yes: { callback: () => this.document.system.removeMember(actor) },
     });
@@ -57,7 +55,7 @@ export default class PartySheet extends InventorySheet {
     const actor = game.actors.get(target.dataset.id);
     if (!actor) { return; }
     if (!actor.isOwner) {
-      ui.notifications.warn("TERIOCK.DIALOGS.Common.ERRORS.notOwner", { localize: true });
+      ui.notifications.warn("TERIOCK.WARNING.NotOwner", { localize: true });
       return;
     }
     await actor.run("tradecraft", { event, tradecraft: target.dataset.tradecraft });
@@ -73,7 +71,7 @@ export default class PartySheet extends InventorySheet {
     const actor = game.actors.get(target.dataset.id);
     if (!actor) { return; }
     if (!actor.isOwner) {
-      ui.notifications.warn("TERIOCK.DIALOGS.Common.ERRORS.notOwner", { localize: true });
+      ui.notifications.warn("TERIOCK.WARNING.NotOwner", { localize: true });
       return;
     }
     await actor.run(target.dataset.command, { showDialog: true });
@@ -86,7 +84,7 @@ export default class PartySheet extends InventorySheet {
   static async #previewGroupFluency() {
     return [{
       docs: this.document.system.getVisibleActors("fluencies").flatMap(a => a.previewed.getTypeSync("fluency")),
-      empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.fluency.plural").toLocaleLowerCase(game.i18n.lang),
+      empty: _loc("TYPES.ActiveEffect.fluencies").toLocaleLowerCase(game.i18n.lang),
       sortable: false,
       parts: doc => ({
         action: doc.actor?.isOwner ? "executeDoc" : null,
@@ -203,7 +201,7 @@ export default class PartySheet extends InventorySheet {
     context = await super._preparePartContext(partId, context, options);
     if (partId === "members") {
       const actors = this.document.system.getVisibleActors("members");
-      const labels = "TERIOCK.SHEETS.Actor.SIDEBAR.Scaling.labels";
+      const labels = "TERIOCK.ACTOR.SCALING";
       context.members = actors.map(actor => {
         const { scaling } = actor.system;
         return {
@@ -211,8 +209,7 @@ export default class PartySheet extends InventorySheet {
           bars: context.barStats.map(key => this._prepareBar(key, actor.system)),
           scaling: dotJoin([
             `${_loc(`${labels}.lvl`)} ${scaling.lvl}`,
-            scaling.basis === "br"
-            && `${_loc("TERIOCK.SYSTEMS.BaseActor.FIELDS.scaling.br.abbreviation")} ${scaling.br}`,
+            scaling.basis === "br" && `${_loc("TERIOCK.ACTOR.FIELDS.scaling.br.abbreviation")} ${scaling.br}`,
             `${_loc(`${labels}.rank`)} ${scaling.rank}`,
             `${_loc(`${labels}.pro`)} ${scaling.p}`,
             `${_loc(`${labels}.flu`)} ${scaling.f}`,

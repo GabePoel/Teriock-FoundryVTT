@@ -94,7 +94,7 @@ export default class TeriockRollTable extends mixClasses(RollTable, BaseDocument
             uuid: r.uuid,
           })),
           icon: TERIOCK.DISPLAY.icons.manifest.document.tableResult,
-          title: _loc("TERIOCK.DOCUMENTS.TableResult.base.plural"),
+          title: _loc("TABLE.TABS.results"),
         }]
         : [],
       blocks: [{ text: this.description, title: this.getFieldForProperty("description").label }],

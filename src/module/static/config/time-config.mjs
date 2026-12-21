@@ -20,17 +20,17 @@ const calendar = (earth = false) => (earth ? game.time?.earthCalendar : game.tim
 const timeConfig = {
   second: {
     conversion: 1,
-    label: "TERIOCK.TIME.second.label",
-    plural: "TERIOCK.TIME.second.plural",
-    symbol: "TERIOCK.TIME.second.symbol",
+    label: "TIME.Second.one",
+    plural: "TIME.Second.other",
+    symbol: "TIME.Second.abbr",
     convert() {
       return 1;
     },
   },
   minute: {
-    label: "TERIOCK.TIME.minute.label",
-    plural: "TERIOCK.TIME.minute.plural",
-    symbol: "TERIOCK.TIME.minute.symbol",
+    label: "TIME.Minute.one",
+    plural: "TIME.Minute.other",
+    symbol: "TERIOCK.TIME.Minute.abbr",
     get conversion() {
       return this.convert();
     },
@@ -39,9 +39,9 @@ const timeConfig = {
     },
   },
   hour: {
-    label: "TERIOCK.TIME.hour.label",
-    plural: "TERIOCK.TIME.hour.plural",
-    symbol: "TERIOCK.TIME.hour.symbol",
+    label: "TIME.Hour.one",
+    plural: "TIME.Hour.other",
+    symbol: "TERIOCK.TIME.Hour.abbr",
     get conversion() {
       return this.convert();
     },
@@ -50,9 +50,9 @@ const timeConfig = {
     },
   },
   day: {
-    label: "TERIOCK.TIME.day.label",
-    plural: "TERIOCK.TIME.day.plural",
-    symbol: "TERIOCK.TIME.day.symbol",
+    label: "TIME.Day.one",
+    plural: "TIME.Day.other",
+    symbol: "TERIOCK.TIME.Day.abbr",
     get conversion() {
       return this.convert();
     },
@@ -61,9 +61,9 @@ const timeConfig = {
     },
   },
   week: {
-    label: "TERIOCK.TIME.week.label",
-    plural: "TERIOCK.TIME.week.plural",
-    symbol: "TERIOCK.TIME.week.symbol",
+    label: "TERIOCK.TIME.Week.one",
+    plural: "TERIOCK.TIME.Week.other",
+    symbol: "TERIOCK.TIME.Week.abbr",
     get conversion() {
       return this.convert();
     },
@@ -72,9 +72,9 @@ const timeConfig = {
     },
   },
   year: {
-    label: "TERIOCK.TIME.year.label",
-    plural: "TERIOCK.TIME.year.plural",
-    symbol: "TERIOCK.TIME.year.symbol",
+    label: "TIME.Year.one",
+    plural: "TIME.Year.other",
+    symbol: "TERIOCK.TIME.Year.abbr",
     get conversion() {
       return this.convert();
     },

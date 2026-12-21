@@ -50,7 +50,7 @@ export default class EquipmentSystem
   )
 {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Equipment"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EQUIPMENT"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -60,6 +60,7 @@ export default class EquipmentSystem
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.equipment,
     importable: true,
     initialKind: "mundane",
+    labelPlural: "TYPES.Item.equipment",
     preserveOnRefresh: ["system.identification", ...super.metadata.preserveOnRefresh],
     tags: { executable: true },
     type: "equipment",
@@ -111,7 +112,7 @@ export default class EquipmentSystem
       promises.push(
         this._formatRefreshPromise(
           fromIdentifier(`equipment:${this.equipmentType}`),
-          "TERIOCK.SYSTEMS.Equipment.FIELDS.equipmentType.label",
+          "TERIOCK.EQUIPMENT.FIELDS.equipmentType.label",
         ),
       );
     }
@@ -128,7 +129,7 @@ export default class EquipmentSystem
       text: dotJoin([
         ...this._attunableWrappers,
         ...this._priceWrappers,
-        _loc("TERIOCK.SYSTEMS.Equipment.PANELS.weight", { value: this.weight.total }),
+        _loc("TERIOCK.EQUIPMENT.Weight", { value: this.weight.total }),
         parts.text,
       ]),
     });

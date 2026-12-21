@@ -92,7 +92,7 @@ export default class TeriockHotbar extends Hotbar {
     return TeriockMacro.create({
       command: `const doc = await fromUuid("${document.uuid}");\nawait doc?.use({ actor: doc.actor, event });`,
       img: document.img,
-      name: _loc("TERIOCK.SYSTEMS.Child.USAGE.use", { value: document.name }),
+      name: _loc("TERIOCK.CHILD.Use", { value: document.name }),
       type: "script",
     });
   }
@@ -153,7 +153,7 @@ export default class TeriockHotbar extends Hotbar {
     const hotbarFolder = this.hotbarFolder;
     if (hotbarFolder) { return hotbarFolder; }
     await game.users.queryGM("teriock.createHotbarFolder", { id: game.user.id, name: game.user.name }, {
-      failPrefix: "TERIOCK.SYSTEMS.Macro.QUERY.createHotbarFolder.failPrefix",
+      failPrefix: "TERIOCK.HOTBAR.CreateFolderFailed",
       localize: true,
       timeout: TERIOCK.CONST.WRITE_OPERATION_TIMEOUT,
     });
@@ -199,7 +199,7 @@ function createChildHotbarDropMacro(hotbar, data, slot) {
           action: "useDocument",
           default: true,
           icon: makeIconClass(doc.typeIcon ?? TERIOCK.DISPLAY.icons.manifest.ui.linked),
-          label: _loc("TERIOCK.HOTBAR.UseDocument"),
+          label: _loc("TERIOCK.COMMAND.UseDocument.label"),
           callback: () => hotbar._createDocumentUse,
         },
         position: { width: 550 },

@@ -5,10 +5,10 @@ class Threshold {
   constructor(data = {}) {
     Object.assign(this, data);
     if (!this.label) {
-      if (this.level === -2) { this.label = "TERIOCK.ROLLS.Base.critFailure"; }
-      if (this.level === -1) { this.label = "TERIOCK.ROLLS.Base.failure"; }
-      if (this.level === 1) { this.label = "TERIOCK.ROLLS.Base.success"; }
-      if (this.level === 2) { this.label = "TERIOCK.ROLLS.Base.critSuccess"; }
+      if (this.level === -2) { this.label = "TERIOCK.DICE.CritFailure"; }
+      if (this.level === -1) { this.label = "TERIOCK.DICE.Failure"; }
+      if (this.level === 1) { this.label = "TERIOCK.DICE.Success"; }
+      if (this.level === 2) { this.label = "TERIOCK.DICE.CritSuccess"; }
     }
   }
 

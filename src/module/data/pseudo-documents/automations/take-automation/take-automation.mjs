@@ -11,7 +11,7 @@ const { fields } = foundry.data;
  */
 export default class TakeAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Take"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.take"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "take" });

@@ -84,7 +84,7 @@ export default class ApplicableEffectSheet
       !this.document.actor
       && new Set(this.document.system.metadata.childTypes).intersection(new Set(Item.implementation.TYPES)).size
     ) {
-      context.childrenTips = [{ level: "warning", text: "TERIOCK.SHEETS.ApplicableEffect.TIPS.noItems" }];
+      context.childrenTips = [{ level: "warning", text: "TERIOCK.EFFECT.NoItemsTip" }];
     }
     return context;
   }
@@ -95,7 +95,7 @@ export default class ApplicableEffectSheet
     if (!result.duration) { return; }
     const container = createElement("ul", { className: "notification-container" });
     const li = createElement("li", { className: "notification info" });
-    li.append(createElement("span", { innerText: _loc("TERIOCK.SHEETS.ApplicableEffect.TIPS.duration") }));
+    li.append(createElement("span", { innerText: _loc("TERIOCK.EFFECT.DurationTip") }));
     container.append(li);
     result.duration.prepend(container);
   }

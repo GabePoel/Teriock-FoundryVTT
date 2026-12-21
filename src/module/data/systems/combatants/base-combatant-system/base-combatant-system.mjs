@@ -14,7 +14,7 @@ const { fields } = foundry.data;
  */
 export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseSystemMixin, UncommonSystemMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Combatant"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.COMBATANT"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
@@ -89,29 +89,19 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
     return Object.assign(await super.getPanelParts(), {
       associations: actor?.isViewer ? [Panel.toAssociation([actor], "DOCUMENT.Actor", actor.typeIcon)] : [],
       chips: [
-        { icon: icons.ui.info, label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"), wrappers: [this.parent.typeLabel] },
-        ...Panel.toChips(icons.interaction.attack, "TERIOCK.COMBAT.Event.combat", [
+        { icon: icons.ui.info, label: _loc("TERIOCK.ABILITY.BasicInformation"), wrappers: [this.parent.typeLabel] },
+        ...Panel.toChips(icons.interaction.attack, "TERIOCK.COMBAT.EVENTS.combat", [
           {
             icon: icons.maneuver.active,
-            label: _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.actions.${pluralRules.select(this.actions)}`, {
-              value: this.actions,
-            }),
+            label: _loc(`TERIOCK.COMBATANT.ACTIONS.${pluralRules.select(this.actions)}`, { value: this.actions }),
           },
           {
             icon: icons.maneuver.reactive,
-            label: _loc(`TERIOCK.SYSTEMS.Combatant.PANELS.reactions.${pluralRules.select(this.reactions)}`, {
-              value: this.reactions,
-            }),
+            label: _loc(`TERIOCK.COMBATANT.REACTIONS.${pluralRules.select(this.reactions)}`, { value: this.reactions }),
           },
-          {
-            icon: icons.armament.ap,
-            label: _loc("TERIOCK.SYSTEMS.Combatant.PANELS.attackPenalty", { value: this.attackPenalty }),
-          },
+          { icon: icons.armament.ap, label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }) },
           Number.isFinite(initiative)
-          && {
-            icon: icons.roll.initiative,
-            label: _loc("TERIOCK.SYSTEMS.Combatant.PANELS.initiative", { value: initiative }),
-          },
+          && { icon: icons.roll.initiative, label: _loc("TERIOCK.COMBATANT.Initiative", { value: initiative }) },
         ]),
       ],
       color: this.color,

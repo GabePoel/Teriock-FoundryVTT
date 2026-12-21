@@ -11,7 +11,7 @@ const { fields } = foundry.data;
  */
 export default class ResistAutomation extends mixClasses(ThresholdAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Resist"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.resist"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "resist" });
@@ -19,7 +19,7 @@ export default class ResistAutomation extends mixClasses(ThresholdAutomation, Tr
   /** @inheritDoc */
   static defineSchema() {
     return omit(
-      Object.assign(super.defineSchema(), { hex: new fields.BooleanField({ label: "TERIOCK.COMMON.Hexproof" }) }),
+      Object.assign(super.defineSchema(), { hex: new fields.BooleanField({ label: "TYPES.Affinity.hexproof" }) }),
       ["threshold"],
     );
   }

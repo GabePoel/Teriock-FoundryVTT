@@ -11,7 +11,7 @@ const { BooleanField } = foundry.data.fields;
 
 class RefreshOptions extends BaseDataModel {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.DIALOGS.SourceRefresh"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SOURCE_REFRESH"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -68,7 +68,7 @@ export default class SourceRefresher extends DocumentDialog {
 
   /** @inheritDoc */
   get _titlePrefix() {
-    return "TERIOCK.SYSTEMS.Common.MENU.sourceRefresh";
+    return "TERIOCK.SOURCE_REFRESH.Refresh";
   }
 
   /** @inheritDoc */
@@ -83,9 +83,7 @@ export default class SourceRefresher extends DocumentDialog {
       choiceName: "state.selected",
       documents: refreshSourceMap,
       fields: this._prepareModelFields("refreshOptions"),
-      hint: _loc(
-        refreshSourceNodes.length ? "TERIOCK.DIALOGS.SourceRefresh.hint" : "TERIOCK.DIALOGS.SourceRefresh.noSources",
-      ),
+      hint: _loc(refreshSourceNodes.length ? "TERIOCK.SOURCE_REFRESH.Hint" : "TERIOCK.SOURCE_REFRESH.NoSources"),
       state: this.state,
       tooltip: true,
       unchecked: true,

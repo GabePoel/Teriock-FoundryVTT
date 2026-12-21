@@ -3,7 +3,7 @@ import executableContext from "./executable-context.mjs";
 
 const archetypeContext = {
   ...executableContext,
-  "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",
+  "av.max": "TERIOCK.ITEM.FIELDS.maxAv.label",
   "type.archetype": "TYPES.Item.archetype",
 };
 

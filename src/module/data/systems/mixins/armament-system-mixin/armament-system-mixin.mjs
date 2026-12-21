@@ -34,7 +34,7 @@ export default function ArmamentSystemMixin(Base) {
     )
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Armament"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ARMAMENT"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, {
@@ -64,8 +64,8 @@ export default function ArmamentSystemMixin(Base) {
           { initial: () => ["damage"] },
         ),
         damage: new MultiChangeField({
-          base: rollableFormulaField({ info: "core:base-damage", placeholder: _loc("TERIOCK.COMMON.None") }),
-          twoHanded: rollableFormulaField({ info: "property:two-handed", placeholder: _loc("TERIOCK.COMMON.None") }),
+          base: rollableFormulaField({ info: "core:base-damage", placeholder: _loc("COMMON.None") }),
+          twoHanded: rollableFormulaField({ info: "property:two-handed", placeholder: _loc("COMMON.None") }),
           types: new ExtendedSetField(new SlugField(), { info: "core:damage" }),
         }, { multiChangePaths: ["base", "twoHanded"] }),
         range: new MultiChangeField({
@@ -80,7 +80,7 @@ export default function ArmamentSystemMixin(Base) {
           info: "core:style-bonus",
           initial: null,
           nullable: true,
-          placeholder: _loc("TERIOCK.COMMON.None"),
+          placeholder: _loc("COMMON.None"),
           types: ["style"],
           validateChoices: false,
           choices: () =>
@@ -113,7 +113,7 @@ export default function ArmamentSystemMixin(Base) {
     get _classificationChips() {
       return Panel.toChips(
         TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
-        "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
+        "TERIOCK.ARMAMENT.FIELDS.classifications.label",
         this._classificationTags,
       );
     }
@@ -126,7 +126,7 @@ export default function ArmamentSystemMixin(Base) {
       return Array.from(this.classifications).map(t => {
         return {
           label: TERIOCK.CONFIG.equipment.classifications[t]?.label ?? getName(`classification:${t}`),
-          tooltip: "TERIOCK.SYSTEMS.Armament.FIELDS.classifications.label",
+          tooltip: "TERIOCK.ARMAMENT.FIELDS.classifications.label",
         };
       });
     }
@@ -134,11 +134,10 @@ export default function ArmamentSystemMixin(Base) {
     /** @returns {Teriock.Panels.PanelChip[]} */
     get _defenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      return Panel.toChips(icons.interaction.block, "TERIOCK.SYSTEMS.Armament.PANELS.defense", [
-        this.av.value
-        && { icon: icons.armament.av, label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.av", { value: this.av.value }) },
+      return Panel.toChips(icons.interaction.block, "TERIOCK.ARMAMENT.Defense", [
+        this.av.value && { icon: icons.armament.av, label: _loc("TERIOCK.ARMAMENT.AV", { value: this.av.value }) },
         this.bv.value && { icon: icons.armament.bv, label: this.summarizedBlock },
-        this.spellTurning && _loc("TERIOCK.TERMS.Properties.spellTurning"),
+        this.spellTurning && _loc("TERIOCK.ARMAMENT.FIELDS.spellTurning.label"),
       ]);
     }
 
@@ -162,7 +161,7 @@ export default function ArmamentSystemMixin(Base) {
         range.push({
           fieldset: "range",
           hint: "",
-          label: _loc("TERIOCK.SYSTEMS.Armament.FIELDS.range.short.raw.label"),
+          label: _loc("TERIOCK.ARMAMENT.FIELDS.range.short.raw.label"),
           path: "system.range.short.raw",
         });
       }
@@ -172,7 +171,7 @@ export default function ArmamentSystemMixin(Base) {
         {
           fieldset: "damage",
           path: "system.damage.twoHanded",
-          placeholder: this._source.damage.base || _loc("TERIOCK.COMMON.None"),
+          placeholder: this._source.damage.base || _loc("COMMON.None"),
         },
         { fieldset: "damage", path: "system.damage.types" },
         { fieldset: "damage", path: "system.commands" },
@@ -185,30 +184,23 @@ export default function ArmamentSystemMixin(Base) {
     /** @returns {Teriock.Panels.PanelChip[]} */
     get _offenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      return Panel.toChips(icons.interaction.attack, "TERIOCK.SYSTEMS.Armament.PANELS.offense", [
+      return Panel.toChips(icons.interaction.attack, "TERIOCK.ARMAMENT.Offense", [
         this.piercing.value && { icon: this.piercing.icon, label: this.piercing.label },
         this.damageTag && { icon: icons.ui.damage, label: this.damageTag },
         FormulaField.exists(this.hitBonus)
-        && {
-          icon: icons.armament.hitBonus,
-          label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.hitBonus", { value: this.hitBonus }),
-        },
+        && { icon: icons.armament.hitBonus, label: _loc("TERIOCK.ARMAMENT.HitBonus", { value: this.hitBonus }) },
         this.attackPenalty
-        && {
-          icon: icons.armament.ap,
-          label: _loc("TERIOCK.SYSTEMS.Armament.PANELS.attackPenalty", { value: this.attackPenalty }),
-        },
-        this.warded && _loc("TERIOCK.TERMS.Properties.warded"),
+        && { icon: icons.armament.ap, label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }) },
+        this.warded && _loc("TERIOCK.ATTACK.FIELDS.warded.label"),
       ]);
     }
 
     /** @returns {Teriock.Panels.PanelChip[]} */
     get _rangeChips() {
-      return Panel.toChips(
-        TERIOCK.DISPLAY.icons.manifest.ability.range,
-        "TERIOCK.SYSTEMS.Armament.FIELDS.range.label",
-        [{ icon: TERIOCK.DISPLAY.icons.manifest.armament.reach, label: this.meleeTag }, this.rangedTag],
-      );
+      return Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.range, "TERIOCK.ARMAMENT.FIELDS.range.label", [{
+        icon: TERIOCK.DISPLAY.icons.manifest.armament.reach,
+        label: this.meleeTag,
+      }, this.rangedTag]);
     }
 
     /**
@@ -219,7 +211,7 @@ export default function ArmamentSystemMixin(Base) {
       if (!this.hasAttack) { return ""; }
       const value = secondaryFormat(this.damage.base, this.damage.twoHanded, { secondFilter: FormulaField.exists });
       const types = ["damage", "drain"].filter(c => this.commands.has(c)).map(c =>
-        _loc(`TERIOCK.SYSTEMS.Armament.PANELS.${c}`)
+        _loc(`TERIOCK.ARMAMENT.PANELS.${c}`)
       );
       return [value, listFormat(types, { style: "short" })].filterJoin(" ");
     }
@@ -282,9 +274,9 @@ export default function ArmamentSystemMixin(Base) {
       if (!this.isMelee) { return ""; }
       const reach = this.range.reach;
       return [
-        _loc("TERIOCK.SYSTEMS.Armament.PANELS.melee"),
+        _loc("TERIOCK.RANGE.Melee"),
         reach.unitType === "finite" && FormulaField.exists(reach.raw)
-          ? _loc("TERIOCK.MODELS.BaseUnit.FORMAT", {
+          ? _loc("TERIOCK.UNIT.Format", {
             number: Number.isNumeric(reach.raw) ? Number(reach.raw).signedString() : reach.raw,
             unit: _loc(reach.symbol),
           })
@@ -306,7 +298,7 @@ export default function ArmamentSystemMixin(Base) {
      */
     get rangedTag() {
       if (!this.isRanged) { return ""; }
-      return [_loc("TERIOCK.SYSTEMS.Armament.PANELS.ranged"), this.rangeTag].filterJoin(" ");
+      return [_loc("TERIOCK.RANGE.Ranged"), this.rangeTag].filterJoin(" ");
     }
 
     /**
@@ -318,7 +310,7 @@ export default function ArmamentSystemMixin(Base) {
       if (long.unitType === "zero") { return ""; }
       if (long.unitType === "infinite") { return long.label; }
       if (!FormulaField.exists(long.raw)) { return ""; }
-      return _loc("TERIOCK.MODELS.BaseUnit.FORMAT", {
+      return _loc("TERIOCK.UNIT.Format", {
         number: secondaryFormat(long.raw, this.range.short.raw, { reverse: true, secondFilter: FormulaField.exists }),
         unit: _loc(long.symbol),
       });
@@ -337,7 +329,7 @@ export default function ArmamentSystemMixin(Base) {
      * @returns {string}
      */
     get summarizedBlock() {
-      return _loc("TERIOCK.SYSTEMS.Armament.PANELS.bv", { value: this.bv.value });
+      return _loc("TERIOCK.ARMAMENT.BV", { value: this.bv.value });
     }
 
     /**
@@ -366,7 +358,7 @@ export default function ArmamentSystemMixin(Base) {
       const entries = [{
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.twoHanded, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.USAGE.twoHanded"),
+        label: _loc("TERIOCK.EQUIPMENT.TwoHanded"),
         onClick: this.execute.bind(this, { twoHanded: true }),
         visible: this.parent.isOwner && this.hasTwoHandedAttack,
       }];
@@ -436,7 +428,7 @@ export default function ArmamentSystemMixin(Base) {
         this.appendToDescription(
           "style",
           `<p>@Embed[style:${this.style} description inline]</p>`,
-          _loc("TERIOCK.SYSTEMS.Armament.FIELDS.style.named", { name: getName(`style:${this.style}`) }),
+          _loc("TERIOCK.ARMAMENT.NamedStyle", { name: getName(`style:${this.style}`) }),
         );
       }
     }

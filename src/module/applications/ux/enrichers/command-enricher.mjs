@@ -64,7 +64,7 @@ const commandEnricher = {
         command: key,
         relativeTo: options?.relativeTo?.uuid,
         tooltip: (entry.numeric ? (commandOptions.apply ? entry.numeric.take : entry.numeric.deal) : label)
-          || "TERIOCK.COMMANDS.Run",
+          || "TERIOCK.COMMAND.Run",
         ...objectMap(commandOptions, v => typeof v === "string" ? v : JSON.stringify(v)),
       },
       icon: makeIconClass(commands.getValue(key, "icon", commandOptions), "inline"),

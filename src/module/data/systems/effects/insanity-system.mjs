@@ -12,6 +12,7 @@ export default class InsanitySystem extends ApplicableEffectSystem {
     icon: TERIOCK.DISPLAY.icons.manifest.document.insanity,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.insanity,
     initialKind: "negative",
+    labelPlural: "TYPES.ActiveEffect.insanities",
     type: "insanity",
   });
 

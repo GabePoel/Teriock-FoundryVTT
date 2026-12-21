@@ -13,6 +13,7 @@ export default class ImbuementSystem extends mixClasses(ExecutedEffectSystem, Gr
     icon: TERIOCK.DISPLAY.icons.manifest.document.imbuement,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.imbuement,
     initialKind: "neutral",
+    labelPlural: "TYPES.ActiveEffect.imbuements",
     type: "imbuement",
   });
 }

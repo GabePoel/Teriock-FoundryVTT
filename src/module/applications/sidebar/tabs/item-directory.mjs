@@ -13,7 +13,7 @@ export default class TeriockItemDirectory extends mixClasses(ItemDirectory, Docu
   _getEntryContextOptions() {
     return [{
       icon: makeIconClass(teriock.data.systems.actors.CreatureSystem.metadata.icon, "contextMenu"),
-      label: "TERIOCK.SYSTEMS.Species.EMBED.makeCreature",
+      label: "TERIOCK.SPECIES.MakeCreature",
       onClick: async (_ev, li) => {
         const data = await this._getEntryFromLi(li)?.system.toCreature();
         if (!data) { return; }

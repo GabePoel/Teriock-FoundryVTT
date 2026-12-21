@@ -100,13 +100,11 @@ export default function ChatMessageConnectionMixin(Base) {
     #connectImageContextMenu(root) {
       new TeriockContextMenu(root, "img, video", [{
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.image, "contextMenu"),
-        label: "TERIOCK.SYSTEMS.Child.MENU.openImage",
+        label: "TERIOCK.CHILD.OpenImage",
         onClick: async (_ev, target) => {
           await new ImagePopout({
             src: target.getAttribute("src"),
-            window: {
-              title: target.getAttribute("alt") || target.ariaLabel || "TERIOCK.SYSTEMS.Child.MENU.imagePreview",
-            },
+            window: { title: target.getAttribute("alt") || target.ariaLabel || "TERIOCK.CHILD.ImagePreview" },
           }).render(true);
         },
         visible: target => {

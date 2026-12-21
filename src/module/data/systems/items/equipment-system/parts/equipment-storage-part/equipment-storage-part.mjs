@@ -64,11 +64,11 @@ export default function EquipmentStoragePart(Base) {
       if (stackCandidates.length === 0) { return null; }
       const selected = await DocumentSelector.selectSingle(stackCandidates, {
         auto: false,
-        hint: _loc("TERIOCK.SHEETS.Common.DIALOGS.EquipmentStackConfirmation.hint", { name: this.parent.name }),
+        hint: _loc("TERIOCK.EQUIPMENT.ConfirmStackHint", { name: this.parent.name }),
         openable: true,
         silent: true,
         textKey: "system.remainingString",
-        title: _loc("TERIOCK.SHEETS.Common.DIALOGS.EquipmentStackConfirmation.title"),
+        title: _loc("TERIOCK.EQUIPMENT.ConfirmStackTitle"),
       });
       return selected || null;
     }
@@ -181,7 +181,7 @@ export default function EquipmentStoragePart(Base) {
       entries.push(...[{
         group: "document",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.stack, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.stack.title"),
+        label: _loc("TERIOCK.EQUIPMENT.Stack"),
         onClick: async () => await this.groupStackDialog(),
         visible: () =>
           this.consumption.enabled
@@ -191,7 +191,7 @@ export default function EquipmentStoragePart(Base) {
       }, {
         group: "document",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unstack, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.unstack.title"),
+        label: _loc("TERIOCK.EQUIPMENT.Unstack"),
         onClick: async () => await this.groupUnstackDialog(),
         visible: () =>
           this.consumption.enabled && this.quantity.value > 1 && this.getNearestDocument().isEditable
@@ -225,11 +225,11 @@ export default function EquipmentStoragePart(Base) {
       if (!candidates.length) { return; }
       const chosen = await DocumentSelector.selectSingle(candidates, {
         auto: true,
-        hint: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.stack.hint"),
+        hint: _loc("TERIOCK.EQUIPMENT.StackHint"),
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.equipment.stack, "title"),
         openable: true,
         textKey: "system.remainingString",
-        title: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.stack.title"),
+        title: _loc("TERIOCK.EQUIPMENT.Stack"),
       });
       if (!chosen) { return; }
       const operations = [{
@@ -289,10 +289,10 @@ export default function EquipmentStoragePart(Base) {
       if (!this.consumption.enabled || !this.quantity.value) { return; }
       const content = document.createElement("div");
       const amountField = new fields.NumberField({
-        hint: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.unstack.amount.hint"),
+        hint: _loc("TERIOCK.EQUIPMENT.UnstackHint"),
         initial: 1,
         integer: true,
-        label: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.unstack.amount.label"),
+        label: _loc("TERIOCK.COMMON.Amount"),
         max: this.quantity.value,
         min: 0,
         nullable: false,
@@ -308,7 +308,7 @@ export default function EquipmentStoragePart(Base) {
         },
         window: {
           icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.equipment.unstack, "title"),
-          title: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.unstack.title"),
+          title: _loc("TERIOCK.EQUIPMENT.Unstack"),
         },
       });
     }

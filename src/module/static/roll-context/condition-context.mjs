@@ -3,8 +3,8 @@ import executableContext from "./executable-context.mjs";
 
 const conditionContext = {
   ...executableContext,
-  morph: "TERIOCK.SCHEMA.Morph.enabled.label",
-  "morph.primary": "TERIOCK.ROLL_CONTEXT.Morph.primary",
+  morph: "TERIOCK.MORPH.FIELDS.morph.enabled.label",
+  "morph.primary": "TERIOCK.ROLL_CONTEXT.MORPH.primary",
   "type.condition": "TYPES.ActiveEffect.condition",
 };
 

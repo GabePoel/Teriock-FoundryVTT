@@ -43,7 +43,7 @@ export default class RepositionActivation extends BaseActivation {
       multi: false,
       nullable: true,
       silent: false,
-      title: _loc("TERIOCK.AUTOMATIONS.Move.DIALOGS.SelectToken.title", { name }),
+      title: _loc("TERIOCK.AUTOMATION.TYPES.move.SelectToken", { name }),
     };
     const selected = mode === "target"
       ? await game.canvas.tokens.selectTargeted(options)
@@ -100,7 +100,7 @@ export default class RepositionActivation extends BaseActivation {
   /** @inheritDoc */
   get label() {
     return (this.display.label
-      || _loc("TERIOCK.ACTIVATIONS.Move.BUTTON", { distance: this.distance })
+      || _loc("TERIOCK.ACTIVATION.TYPES.move.Button", { distance: this.distance })
       || _loc(this.constructor.typeLabel));
   }
 

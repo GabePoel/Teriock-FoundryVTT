@@ -8,13 +8,13 @@ export default {
       effectType: "damaging",
       icon: icons.manifest.effect.damage,
       img: thumbnails.manifest.document.damage,
-      label: "TERIOCK.TERMS.HarmSubtypes.damage",
+      label: "TERIOCK.HARM.SUBTYPES.damage",
     },
     drain: {
       effectType: "draining",
       icon: icons.manifest.effect.drain,
       img: thumbnails.manifest.document.drain,
-      label: "TERIOCK.TERMS.HarmSubtypes.drain",
+      label: "TERIOCK.HARM.SUBTYPES.drain",
     },
   },
 };

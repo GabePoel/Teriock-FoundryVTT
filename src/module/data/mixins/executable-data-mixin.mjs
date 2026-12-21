@@ -61,7 +61,7 @@ export default function ExecutableDataMixin(Base) {
      * @returns {string}
      */
     get executionLabel() {
-      return _loc("TERIOCK.MODELS.Executable.USAGE.use");
+      return _loc("TERIOCK.EXECUTION.UseThis");
     }
 
     /**

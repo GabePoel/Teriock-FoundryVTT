@@ -66,11 +66,10 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     const container = document.createElement("div");
     container.className = "teriock-form-container";
     container.append(
-      new UnitField(TimeUnitModel).toFormGroup({
-        label: "TERIOCK.TRIGGERS.SIDEBAR.FIELDS.time.label",
-        localize: true,
-        rootId,
-      }, { name: "time", value: this.#passTime }),
+      new UnitField(TimeUnitModel).toFormGroup({ label: "TERIOCK.WORLD.FIELDS.time.label", localize: true, rootId }, {
+        name: "time",
+        value: this.#passTime,
+      }),
     );
     if (direction === "forwards") { container.append(TeriockWorldTab.#makeAutomaticTimeTriggersGroup(rootId)); }
     const content = document.createElement("div");
@@ -80,7 +79,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       ok: { callback: (_event, button) => foundry.utils.expandObject(new FormDataExtended(button.form).object) },
       window: {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.time[direction], "title"),
-        title: `TERIOCK.TRIGGERS.SIDEBAR.${direction}`,
+        title: `TERIOCK.WORLD.ACTIONS.${direction}`,
       },
     });
     if (!data) { return; }
@@ -90,7 +89,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     await game.time.advance(direction === "backwards" ? -model.value : model.value, {
       teriock: { automaticTimeTriggers: data.automaticTimeTriggers },
     });
-    ui.notifications.info(`TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.${direction}`, {
+    ui.notifications.info(`TERIOCK.WORLD.NOTIFICATIONS.${direction}`, {
       format: { time: model.label.toLocaleLowerCase() },
       localize: true,
     });
@@ -115,7 +114,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     const actors = game.actors.selected;
     if (!checkActors(actors)) { return; }
     const setting = game.settings.get("teriock", "worldEffects", { document: true });
-    const prefix = "TERIOCK.ACTIVATIONS.AddDocuments.NOTIFICATIONS";
+    const prefix = "TERIOCK.ACTIVATION.TYPES.addDocuments.NOTIFICATIONS";
     if ((target.dataset.action === "removeWorldEffects") !== (event.button === 2)) {
       const operations = [];
       for (const actor of actors) {
@@ -127,11 +126,11 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
         }
       }
       if (!operations.length) {
-        ui.notifications.warn(`${prefix}.notRemoved`, { localize: true });
+        ui.notifications.warn(`${prefix}.NotRemoved`, { localize: true });
         return;
       }
       await foundry.documents.modifyBatch(operations);
-      ui.notifications.success(`${prefix}.removed`, { localize: true });
+      ui.notifications.success(`${prefix}.Removed`, { localize: true });
       return;
     }
     const sources = (await Promise.all(Array.from(setting.value).map(uuid => fromUuid(uuid)))).filter(d =>
@@ -140,7 +139,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     const selected = await DocumentSelector.selectMulti(sources, {
       checked: sources.map(d => d.uuid),
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.apply, "title"),
-      title: _loc("TERIOCK.TRIGGERS.SIDEBAR.applyWorldEffects"),
+      title: _loc("TERIOCK.WORLD.ApplyEffects"),
     });
     if (!selected?.length) { return; }
     const operations = [];
@@ -156,7 +155,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       }
     }
     await foundry.documents.modifyBatch(operations);
-    ui.notifications.success(`${prefix}.added`, { localize: true });
+    ui.notifications.success(`${prefix}.Added`, { localize: true });
   }
 
   /** @type {Partial<ApplicationConfiguration>} */
@@ -170,7 +169,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     classes: ["settings-sidebar"],
     form: { closeOnSubmit: false, handler: this.#onSubmit, submitOnChange: true },
     tag: "form",
-    window: { title: "TERIOCK.TRIGGERS.SIDEBAR.label" },
+    window: { title: "TERIOCK.WORLD.World" },
   };
 
   /** @type {Record<string, SidebarTriggerEntry[]>} */
@@ -217,7 +216,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     const { actors, checked, passesTime } = this.GROUPS[group].find(e => e.trigger === trigger);
     let data = {};
     const triggerLabel = TERIOCK.CONFIG.trigger.time.choices[trigger];
-    const prefix = "TERIOCK.TRIGGERS.SIDEBAR.FIELDS";
+    const prefix = "TERIOCK.WORLD.FIELDS";
     const rootId = foundry.utils.randomID();
     const container = document.createElement("div");
     container.className = "teriock-form-container";
@@ -245,9 +244,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       checked: game.actors[checked].map(a => a.uuid),
       content,
       icon: makeIconClass(TERIOCK.CONFIG.command[trigger].icon, "title"),
-      noDocumentsMessage: _loc("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.noActors", {
-        trigger: triggerLabel.toLocaleLowerCase(),
-      }),
+      noDocumentsMessage: _loc("TERIOCK.WORLD.NOTIFICATIONS.noActors", { trigger: triggerLabel.toLocaleLowerCase() }),
       title: triggerLabel,
       onConfirm: (_event, button) => {
         data = foundry.utils.expandObject(new FormDataExtended(button.form).object);
@@ -270,7 +267,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
       const time = new TimeUnitModel(data.time);
       if (time.value > 0) {
         await game.time.advance(time.value, { teriock: { automaticTimeTriggers: data.automaticTimeTriggers } });
-        ui.notifications.info("TERIOCK.TRIGGERS.SIDEBAR.NOTIFICATIONS.forwards", {
+        ui.notifications.info("TERIOCK.WORLD.NOTIFICATIONS.forwards", {
           format: { time: time.label.toLocaleLowerCase() },
           localize: true,
         });
@@ -304,7 +301,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
     return Object.assign(await super._prepareContext(options), {
       nextDawnDusk: {
         icon: makeIconClass(TERIOCK.CONFIG.command[next.trigger].icon, "button"),
-        label: _loc("TERIOCK.TRIGGERS.SIDEBAR.untilTrigger", {
+        label: _loc("TERIOCK.WORLD.UntilTrigger", {
           time: game.time.calendar.format(remaining, "duration", { maxTerms: 2 }),
           trigger: TERIOCK.CONFIG.trigger.time.choices[next.trigger],
         }),
@@ -329,7 +326,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
           buttons: [{
             action: "applyWorldEffects",
             icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.apply, "button"),
-            label: "TERIOCK.ACTIVATIONS.AddDocuments.BUTTON.generic",
+            label: "TERIOCK.COMMON.Apply",
             type: "button",
           }, {
             action: "removeWorldEffects",
@@ -356,7 +353,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
           label: TERIOCK.CONFIG.trigger.time.choices[trigger],
           type: "button",
         })),
-        label: `TERIOCK.TRIGGERS.SIDEBAR.${partId}`,
+        label: `TERIOCK.WORLD.SECTIONS.${partId}`,
       }];
     }
     if (partId === "time") {
@@ -365,7 +362,7 @@ export default class TeriockWorldTab extends HandlebarsApplicationMixin(Abstract
           action: "passTime",
           data: { direction },
           icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.time[direction], "button"),
-          label: `TERIOCK.TRIGGERS.SIDEBAR.${direction}`,
+          label: `TERIOCK.WORLD.ACTIONS.${direction}`,
           type: "button",
         })),
       );

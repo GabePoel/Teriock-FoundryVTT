@@ -81,18 +81,18 @@ export default function EquipmentIdentificationPart(Base) {
       const tags = [];
       if (this.identification.identified) {
         tags.push({
-          label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.label",
-          tooltip: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label",
+          label: "TERIOCK.EQUIPMENT.FIELDS.identification.identified.label",
+          tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
         });
       } else {
         tags.push({
-          label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.identified.inverse",
-          tooltip: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label",
+          label: "TERIOCK.EQUIPMENT.FIELDS.identification.identified.inverse",
+          tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
         });
         if (this.identification.read) {
           tags.push({
-            label: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.read.label",
-            tooltip: "TERIOCK.SYSTEMS.Equipment.FIELDS.identification.label",
+            label: "TERIOCK.EQUIPMENT.FIELDS.identification.read.label",
+            tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
           });
         }
       }
@@ -141,10 +141,10 @@ export default function EquipmentIdentificationPart(Base) {
       if (this.parent.isSecret && !this.attunement) {
         const format = { name: this.parent.fullName };
         if (game.users.activeGM) {
-          ui.notifications.info("TERIOCK.SYSTEMS.Equipment.QUERY.Attune.ask", { format, localize: true });
+          ui.notifications.info("TERIOCK.EQUIPMENT.ATTUNE.Ask", { format, localize: true });
         }
         const content = await TeriockTextEditor.enrichHTML(
-          _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Attune.question", {
+          _loc("TERIOCK.EQUIPMENT.ATTUNE.Question", {
             item: `@UUID[${this.parent.uuid}]{${this.identification.name}}`,
             user: game.user.link,
           }),
@@ -156,11 +156,11 @@ export default function EquipmentIdentificationPart(Base) {
               modal: false,
               window: {
                 icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.attunable.attune, "title"),
-                title: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Attune.title"),
+                title: _loc("TERIOCK.ATTUNABLE.Attune"),
               },
             }));
         if (!doAttune) {
-          ui.notifications.error("TERIOCK.SYSTEMS.Equipment.QUERY.Attune.failure", { format, localize: true });
+          ui.notifications.error("TERIOCK.EQUIPMENT.ATTUNE.Failure", { format, localize: true });
           return null;
         }
       }
@@ -172,19 +172,19 @@ export default function EquipmentIdentificationPart(Base) {
       return [...super.getEmbedContextMenuEntries(doc), {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.identify, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.identify"),
+        label: _loc("TERIOCK.EQUIPMENT.Identify"),
         onClick: this.identify.bind(this),
         visible: this.parent.isEditable && !this.identification.identified,
       }, {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.readMagic, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.readMagic"),
+        label: _loc("TERIOCK.EQUIPMENT.ReadMagic"),
         onClick: this.readMagic.bind(this),
         visible: this.parent.isEditable && !this.identification.identified && !this.identification.read,
       }, {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unidentify, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Equipment.MENU.unidentify"),
+        label: _loc("TERIOCK.EQUIPMENT.Unidentify"),
         onClick: this.unidentify.bind(this),
         visible: this.parent.isEditable && this.identification.identified && game.user.isGM,
       }];
@@ -208,16 +208,16 @@ export default function EquipmentIdentificationPart(Base) {
      */
     async identify() {
       if (!this.identification.identified && game.users.activeGM) {
-        ui.notifications.info("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.ask", {
+        ui.notifications.info("TERIOCK.EQUIPMENT.IDENTIFY.Ask", {
           format: { name: this.parent.fullName },
           localize: true,
         });
         const doIdentify = await game.users.queryGM("teriock.identifyItem", {
           itemUuid: this.parent.uuid,
           userUuid: game.user.uuid,
-        }, { failPrefix: "TERIOCK.SYSTEMS.Equipment.QUERY.Identify.failPrefix", localize: true });
+        }, { failPrefix: "TERIOCK.EQUIPMENT.IDENTIFY.FailPrefix", localize: true });
         if (doIdentify) {
-          ui.notifications.success("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.success", {
+          ui.notifications.success("TERIOCK.EQUIPMENT.IDENTIFY.Success", {
             format: { name: this.parent.fullName },
             localize: true,
           });
@@ -225,7 +225,7 @@ export default function EquipmentIdentificationPart(Base) {
           return;
         }
       }
-      ui.notifications.error("TERIOCK.SYSTEMS.Equipment.QUERY.Identify.failure", {
+      ui.notifications.error("TERIOCK.EQUIPMENT.IDENTIFY.Failure", {
         format: { name: this.parent.fullName },
         localize: true,
       });
@@ -255,13 +255,13 @@ export default function EquipmentIdentificationPart(Base) {
     async readMagic() {
       if (!this.identification.identified && !this.identification.read) {
         if (game.users.activeGM) {
-          ui.notifications.info("TERIOCK.SYSTEMS.Equipment.QUERY.ReadMagic.ask", {
+          ui.notifications.info("TERIOCK.EQUIPMENT.READ_MAGIC.Ask", {
             format: { name: this.parent.fullName },
             localize: true,
           });
         }
         const content = await TeriockTextEditor.enrichHTML(
-          _loc("TERIOCK.SYSTEMS.Equipment.QUERY.ReadMagic.question", {
+          _loc("TERIOCK.EQUIPMENT.READ_MAGIC.Question", {
             item: `@UUID[${this.parent.uuid}]{${this.identification.name}}`,
             user: game.user.link,
           }),
@@ -273,18 +273,18 @@ export default function EquipmentIdentificationPart(Base) {
               modal: false,
               window: {
                 icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.equipment.readMagic, "title"),
-                title: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.ReadMagic.title"),
+                title: _loc("TERIOCK.EQUIPMENT.ReadMagic"),
               },
             }));
         if (doReadMagic) {
           await this.parent.update({ "system.identification.read": true }, { asGM: true });
-          ui.notifications.success("TERIOCK.SYSTEMS.Equipment.QUERY.ReadMagic.success", {
+          ui.notifications.success("TERIOCK.EQUIPMENT.READ_MAGIC.Success", {
             format: { name: this.parent.fullName },
             localize: true,
           });
           await this.parent.fireTrigger("readMagic");
         } else {
-          ui.notifications.error("TERIOCK.SYSTEMS.Equipment.QUERY.ReadMagic.failure", {
+          ui.notifications.error("TERIOCK.EQUIPMENT.READ_MAGIC.Failure", {
             format: { name: this.parent.fullName },
             localize: true,
           });
@@ -319,8 +319,8 @@ export default function EquipmentIdentificationPart(Base) {
           .map(e => e.uuid);
         const toReveal = await DocumentSelector.selectMulti(revealed, {
           checked,
-          hint: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Unidentify.hint"),
-          noDocumentsMessage: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Unidentify.noDocumentsMessage"),
+          hint: _loc("TERIOCK.EQUIPMENT.UNIDENTIFY.Hint"),
+          noDocumentsMessage: _loc("TERIOCK.EQUIPMENT.UNIDENTIFY.NoDocumentsMessage"),
           silent: true,
         });
         if (!toReveal) { return; }
@@ -333,7 +333,7 @@ export default function EquipmentIdentificationPart(Base) {
         const itemOperation = await buildWriteOperation({
           action: "update",
           docData: {
-            name: _loc("TERIOCK.SYSTEMS.Equipment.QUERY.Unidentify.name", {
+            name: _loc("TERIOCK.EQUIPMENT.UNIDENTIFY.Name", {
               type: this.equipmentType ? getName(`equipment:${this.equipmentType}`) : _loc("TYPES.Item.equipment"),
             }),
             "system.identification.identified": false,
@@ -344,7 +344,7 @@ export default function EquipmentIdentificationPart(Base) {
         });
         await foundry.documents.modifyBatch([revealOperation, itemOperation].filter(Boolean));
       } else {
-        ui.notifications.warn("TERIOCK.SYSTEMS.Equipment.QUERY.Unidentify.alreadyUnidentified", { localize: true });
+        ui.notifications.warn("TERIOCK.EQUIPMENT.UNIDENTIFY.AlreadyUnidentified", { localize: true });
       }
     }
   }

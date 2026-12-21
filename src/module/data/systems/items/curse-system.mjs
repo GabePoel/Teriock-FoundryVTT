@@ -11,6 +11,7 @@ export default class CurseSystem extends SimpleItemSystem {
     icon: TERIOCK.DISPLAY.icons.manifest.document.curse,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.curse,
     initialKind: "negative",
+    labelPlural: "TYPES.Item.curses",
     type: "curse",
   });
 

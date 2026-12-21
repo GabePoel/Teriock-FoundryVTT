@@ -13,14 +13,11 @@ export default class ExpirationExecution extends mixClasses(DocumentExecution, T
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      formula: rollableFormulaField({
-        deterministic: false,
-        label: "TERIOCK.EXPIRATIONS.Base.FIELDS.roll.formula.label",
-      }),
+      formula: rollableFormulaField({ deterministic: false, label: "TERIOCK.EXPIRATION.FIELDS.roll.formula.label" }),
       thresholdFormula: rollableFormulaField({
-        hint: "TERIOCK.EXPIRATIONS.Base.FIELDS.roll.threshold.hint",
+        hint: "TERIOCK.EXPIRATION.FIELDS.roll.threshold.hint",
         initial: "2d4kh1",
-        label: "TERIOCK.EXPIRATIONS.Base.FIELDS.roll.threshold.label",
+        label: "TERIOCK.EXPIRATION.FIELDS.roll.threshold.label",
       }),
     });
   }
@@ -34,12 +31,12 @@ export default class ExpirationExecution extends mixClasses(DocumentExecution, T
       action: "confirm",
       default: true,
       icon: TERIOCK.DISPLAY.icons.manifest.ui.dice,
-      label: "TERIOCK.EXPIRATIONS.Base.EXECUTION.roll",
+      label: "TERIOCK.EXPIRATION.Roll",
       name: "roll",
     }, {
       action: "confirm",
       icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.expiration,
-      label: "TERIOCK.EXPIRATIONS.Base.EXECUTION.expire",
+      label: "TERIOCK.EXPIRATION.Expire",
       name: "expire",
       callback: () => (this.autoExpire = true),
     }];
@@ -61,7 +58,7 @@ export default class ExpirationExecution extends mixClasses(DocumentExecution, T
   /** @inheritDoc */
   get name() {
     if (this._expiration.type === BaseExpiration.metadata.type) { return this._expiration.label; }
-    return _loc("TERIOCK.EXPIRATIONS.Base.EXECUTION.name", { label: this._expiration.label });
+    return _loc("TERIOCK.EXPIRATION.Named", { label: this._expiration.label });
   }
 
   /**

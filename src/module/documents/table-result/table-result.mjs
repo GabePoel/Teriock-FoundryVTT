@@ -52,16 +52,14 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
     const activations = [];
     const name = doc.fullName ?? doc.name ?? "";
     if (doc.documentName === "Actor") {
-      const label = _loc("TERIOCK.AUTOMATIONS.Summon.BUTTONS.placeNamed", {
-        name: doc?.name || _loc("TERIOCK.AUTOMATIONS.Summon.BUTTONS.defaultName"),
-      });
+      const label = _loc("TERIOCK.AUTOMATION.TYPES.summon.Place", { name: doc?.name || _loc("DOCUMENT.Token") });
       activations.push(new acts.SummonActivation({ display: { label }, globalUuids: [this.documentUuid] }));
     }
     if (doc.documentName === "Macro") {
       activations.push(new acts.MacroActivation({ display: { label: name }, primaryMacro: this.documentUuid }));
     }
     if (["ActiveEffect", "Item", "RollTable"].includes(doc.documentName)) {
-      const label = _loc("TERIOCK.COMMANDS.UseDocument.useNamed", { name });
+      const label = _loc("TERIOCK.COMMAND.UseDocument.Named", { name });
       const icon = doc.system?.metadata?.icon;
       activations.push(
         new acts.commands.use({ display: { icon, label }, options: { icon, key: this.documentUuid, label } }),
@@ -69,8 +67,8 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
     }
     if (["ActiveEffect", "Item"].includes(doc.documentName) && doc.type !== "ability") {
       const label = name
-        ? _loc("TERIOCK.AUTOMATIONS.AddDocuments.BUTTONS.inferred", { name })
-        : _loc("TERIOCK.AUTOMATIONS.AddDocuments.BUTTONS.default");
+        ? _loc("TERIOCK.COMMON.ApplyNamed", { name })
+        : _loc("TERIOCK.AUTOMATION.TYPES.addDocuments.AddDocument");
       activations.push(
         new acts.AddDocumentsActivation({
           constructionNodes: [{ globalUuids: [this.documentUuid] }],
@@ -87,18 +85,18 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
     /** @type {Teriock.Panels.PanelParts} */
     const parts = await super.getPanelParts();
     parts.icon = TERIOCK.DISPLAY.icons.manifest.document.tableResult;
-    parts.label = _loc("TERIOCK.SYSTEMS.TableResult.PANELS.tableResult");
+    parts.label = _loc("DOCUMENT.TableResult");
     parts.img = this.icon;
-    parts.blocks.push({ text: this.description, title: _loc("TERIOCK.SYSTEMS.Child.FIELDS.description.label") });
+    parts.blocks.push({ text: this.description, title: _loc("TERIOCK.CHILD.FIELDS.description.label") });
     parts.chips.push({
       icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-      label: _loc("TERIOCK.SYSTEMS.TableResult.PANELS.resultType"),
+      label: _loc("TABLE_RESULT.FIELDS.type.label"),
       wrappers: [this.type],
     });
     if (this.documentUuid) {
       const document = await fromUuid(this.documentUuid);
       if (document) {
-        parts.associations = [Panel.toAssociation([document], "TERIOCK.SYSTEMS.TableResult.PANELS.documents")];
+        parts.associations = [Panel.toAssociation([document], "DOCUMENT.Document")];
       }
     }
     return parts;

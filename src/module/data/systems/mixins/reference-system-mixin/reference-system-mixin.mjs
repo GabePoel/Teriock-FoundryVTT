@@ -20,7 +20,7 @@ export default function ReferenceSystemMixin(Base) {
    */
   class ReferenceSystem extends /** @type {InitializedDataModel<T, Teriock.Models.ReferenceSystemData>} */ (Base) {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Reference"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.REFERENCE"];
 
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { tags: { reference: true } });
@@ -54,7 +54,7 @@ export default function ReferenceSystemMixin(Base) {
      * Opens this document's reference in the default browser.
      */
     openReference() {
-      ui.notifications.info("TERIOCK.SYSTEMS.Reference.DIALOG.opening", {
+      ui.notifications.info("TERIOCK.REFERENCE.Opening", {
         format: { value: this.reference.wiki || this.referenceUrl },
         localize: true,
       });
@@ -77,7 +77,7 @@ function addReferenceOpenToHeader(application, controls) {
     controls.push({
       action: "openReference",
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.wiki, "contextMenu"),
-      label: _loc("TERIOCK.SYSTEMS.Reference.MENU.view"),
+      label: _loc("TERIOCK.REFERENCE.View"),
       onClick: () => application.document.system.openReference(),
     });
   }

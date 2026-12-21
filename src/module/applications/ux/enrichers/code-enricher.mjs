@@ -9,13 +9,13 @@ const codeEnricher = {
       ev.stopImmediatePropagation();
       const text = el.textContent.replace(/\p{Cf}/gu, "").trim();
       await game.clipboard.copyPlainText(text);
-      ui.notifications.info("TERIOCK.SHEETS.Common.NOTIFICATIONS.copiedToClipboard", { format: { text } });
+      ui.notifications.info("TERIOCK.SHEETS.CopiedToClipboard", { format: { text } });
     });
   },
   process: async (inputs) => {
     return TeriockTextEditor.createAnchor({
       classes: ["teriock-inline-code"],
-      dataset: { tooltip: "TERIOCK.SHEETS.Common.ENRICHMENT.copyCode" },
+      dataset: { tooltip: "TERIOCK.EDITOR.CopyCode" },
       name: inputs.arguments[0],
     });
   },

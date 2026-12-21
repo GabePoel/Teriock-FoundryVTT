@@ -33,8 +33,8 @@ export default class ChangeMovementActivation extends AutomationActivationFactor
     const movement = ChangeMovementActivation.getLabel(this.movementAction);
     if (result.changed.length) {
       const key = primary
-        ? "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.changed"
-        : "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.reverted";
+        ? "TERIOCK.ACTIVATION.TYPES.changeMovement.NOTIFICATIONS.Changed"
+        : "TERIOCK.ACTIVATION.TYPES.changeMovement.NOTIFICATIONS.Reverted";
       ui.notifications.success(key, {
         format: { movement, tokens: listFormat(result.changed.map(t => t.name)) },
         localize: true,
@@ -42,8 +42,8 @@ export default class ChangeMovementActivation extends AutomationActivationFactor
     }
     if (result.unchanged.length) {
       const key = primary
-        ? "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.already"
-        : "TERIOCK.ACTIVATIONS.ChangeMovement.NOTIFICATIONS.notReverted";
+        ? "TERIOCK.ACTIVATION.TYPES.changeMovement.NOTIFICATIONS.Already"
+        : "TERIOCK.ACTIVATION.TYPES.changeMovement.NOTIFICATIONS.NotReverted";
       ui.notifications.warn(key, {
         format: { movement, tokens: listFormat(result.unchanged.map(t => t.name)) },
         localize: true,

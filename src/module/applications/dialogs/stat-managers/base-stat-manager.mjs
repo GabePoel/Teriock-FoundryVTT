@@ -50,9 +50,9 @@ export default class BaseStatManager extends mixClasses(DocumentDialog, HackStat
     this.state = { consumeStatDice, forHarm, substitution };
     this._substitutionField = new FormulaField({
       deterministic: false,
-      hint: _loc("TERIOCK.DIALOGS.StatManager.FIELDS.substitution.hint"),
+      hint: _loc("TERIOCK.STAT_MANAGER.FIELDS.substitution.hint"),
       initial: "",
-      label: _loc("TERIOCK.DIALOGS.StatManager.FIELDS.substitution.label"),
+      label: _loc("TERIOCK.STAT_MANAGER.FIELDS.substitution.label"),
       placeholder: "@base",
     });
   }

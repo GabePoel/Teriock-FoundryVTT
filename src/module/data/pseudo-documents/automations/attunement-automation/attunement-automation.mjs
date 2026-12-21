@@ -11,7 +11,7 @@ import { TriggerAutomationMixin } from "../mixins/_module.mjs";
  */
 export default class AttunementAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Attunement"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ATTUNEMENT"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "attunement" });
@@ -37,7 +37,7 @@ export default class AttunementAutomation extends mixClasses(BaseAutomation, Tri
         constructionNodes: [{
           data: {
             img: this.getNearestDocument().img,
-            name: _loc("TERIOCK.SYSTEMS.Attunable.USAGE.Attune.defaultName", { name: this.getNearestDocument().name }),
+            name: _loc("TERIOCK.ATTUNEMENT.DefaultName", { name: this.getNearestDocument().name }),
             system: { inheritTier: false, origin: "effect", tier },
             type: "attunement",
           },
@@ -45,7 +45,7 @@ export default class AttunementAutomation extends mixClasses(BaseAutomation, Tri
         }],
         display: {
           icon: TERIOCK.DISPLAY.icons.manifest.attunable.attune,
-          label: _loc("TERIOCK.COMMANDS.Status.applyNamed", { name: _loc("TYPES.ActiveEffect.attunement") }),
+          label: _loc("TERIOCK.COMMON.ApplyNamed", { name: _loc("TYPES.ActiveEffect.attunement") }),
         },
       }),
     ];

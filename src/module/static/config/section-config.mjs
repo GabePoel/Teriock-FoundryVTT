@@ -22,7 +22,7 @@ function interactionResults(interaction) {
 function resultSection(key) {
   return {
     group: "results",
-    label: `TERIOCK.SECTIONS.${key}`,
+    label: `TERIOCK.EDITOR.SECTIONS.${key}`,
     path: `system.results.${key}`,
     types: { ability: s => interactionResults(s.interaction).includes(key), ...executed },
   };
@@ -36,12 +36,12 @@ function resultSection(key) {
 const sectionConfig = {
   elderSorcery: {
     group: "general",
-    label: "TERIOCK.SECTIONS.elderSorcery",
+    label: "TERIOCK.EDITOR.SECTIONS.elderSorcery",
     path: "system.elderSorceryIncant",
     types: { ability: s => s.provisions.has("elderSorcery"), ...executed },
     title: s =>
       s?.elements?.size
-        ? _loc("TERIOCK.SECTIONS.elderSorceryElements", { elements: s.getStringForProperty("elements") })
+        ? _loc("TERIOCK.EDITOR.SECTIONS.elderSorceryElements", { elements: s.getStringForProperty("elements") })
         : "",
   },
   ...Object.fromEntries(
@@ -49,7 +49,7 @@ const sectionConfig = {
       [k, v],
     ) => [`cost${k.capitalize()}`, {
       group: "costs",
-      label: "TERIOCK.COSTS.Long.primary",
+      label: "TERIOCK.COST.Named",
       labelData: { key: v.label },
       path: `system.costs.primary.${k}.description`,
       types: { ability: true, ...executed },
@@ -60,7 +60,7 @@ const sectionConfig = {
       [k, v],
     ) => [`component${k.capitalize()}`, {
       group: "components",
-      label: "TERIOCK.COSTS.Long.component",
+      label: "TERIOCK.COST.NamedComponents",
       labelData: { key: v },
       path: `system.costs.components.${k}.description`,
       types: { ability: s => s.costs.components.has(k), ...executed },
@@ -68,25 +68,25 @@ const sectionConfig = {
   ),
   trigger: {
     group: "execution",
-    label: "TERIOCK.SECTIONS.trigger",
+    label: "TERIOCK.EDITOR.SECTIONS.trigger",
     path: "system.trigger",
     types: { ability: true, ...executed },
   },
   requirements: {
     group: "execution",
-    label: "TERIOCK.SECTIONS.requirements",
+    label: "TERIOCK.EDITOR.SECTIONS.requirements",
     path: "system.requirements",
     types: { ability: true, ...executed },
   },
   improvement: {
     group: "adjustments",
-    label: "TERIOCK.SECTIONS.improvement",
+    label: "TERIOCK.EDITOR.SECTIONS.improvement",
     path: "system.improvement",
     types: { ...executed },
   },
   limitation: {
     group: "adjustments",
-    label: "TERIOCK.SECTIONS.limitation",
+    label: "TERIOCK.EDITOR.SECTIONS.limitation",
     path: "system.limitation",
     types: { ...executed },
   },
@@ -95,7 +95,7 @@ const sectionConfig = {
       [k, v],
     ) => [`${k}Increase`, {
       group: "scaling",
-      label: "TERIOCK.SECTIONS.poolIncrease",
+      label: "TERIOCK.EDITOR.SECTIONS.poolIncrease",
       labelData: { key: v.label },
       path: `system.${k}Increase`,
       types: { species: true },
@@ -103,19 +103,19 @@ const sectionConfig = {
   ),
   attributeIncrease: {
     group: "scaling",
-    label: "TERIOCK.SECTIONS.attributeIncrease",
+    label: "TERIOCK.EDITOR.SECTIONS.attributeIncrease",
     path: "system.attributeIncrease",
     types: { species: true },
   },
   innateRanks: {
     group: "general",
-    label: "TERIOCK.SECTIONS.innateRanks",
+    label: "TERIOCK.EDITOR.SECTIONS.innateRanks",
     path: "system.innateRanks",
     types: { species: true },
   },
   appearance: {
     group: "general",
-    label: "TERIOCK.SECTIONS.appearance",
+    label: "TERIOCK.EDITOR.SECTIONS.appearance",
     path: "system.appearance",
     types: { body: true, equipment: true, mount: true, species: true },
   },
@@ -129,36 +129,36 @@ const sectionConfig = {
   critSave: resultSection("critSave"),
   proficient: {
     group: "competence",
-    label: "TERIOCK.SECTIONS.proficient",
+    label: "TERIOCK.EDITOR.SECTIONS.proficient",
     path: "system.overview.proficient",
     types: { ability: true, ...executed },
   },
   fluent: {
     group: "competence",
-    label: "TERIOCK.SECTIONS.fluent",
+    label: "TERIOCK.EDITOR.SECTIONS.fluent",
     path: "system.overview.fluent",
     types: { ability: true, ...executed },
   },
   heightened: {
     group: "execution",
-    label: "TERIOCK.SECTIONS.heightened",
+    label: "TERIOCK.EDITOR.SECTIONS.heightened",
     path: "system.heightened",
     types: { ability: true, ...executed },
   },
   endCondition: {
     group: "execution",
-    label: "TERIOCK.SECTIONS.endCondition",
+    label: "TERIOCK.EDITOR.SECTIONS.endCondition",
     path: "system.endCondition",
     types: { ability: true, ...executed },
   },
-  flaws: { group: "general", label: "TERIOCK.SECTIONS.flaws", path: "system.flaws", types: { Item: true } },
-  consumeSource: { derived: true, label: "TERIOCK.SYSTEMS.Ability.PANELS.consumeSource.label", types: {} },
-  grantOnly: { derived: true, label: "TERIOCK.SYSTEMS.Ability.PANELS.grantOnly.label", types: {} },
-  grantUse: { derived: true, label: "TERIOCK.SYSTEMS.Ability.PANELS.grantUse.label", types: {} },
-  scoreUpgrade: { derived: true, label: "TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.score.label", types: {} },
-  competenceUpgrade: { derived: true, label: "TERIOCK.SYSTEMS.Ability.FIELDS.upgrades.competence.label", types: {} },
-  style: { derived: true, label: "TERIOCK.SYSTEMS.Armament.FIELDS.style.label", types: {} },
-  tradecraft: { derived: true, label: "TERIOCK.SYSTEMS.Fluency.FIELDS.tradecraft.label", types: {} },
+  flaws: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.flaws", path: "system.flaws", types: { Item: true } },
+  consumeSource: { derived: true, label: "TERIOCK.ABILITY.PANELS.consumeSource.label", types: {} },
+  grantOnly: { derived: true, label: "TERIOCK.ABILITY.FIELDS.grantOnly.label", types: {} },
+  grantUse: { derived: true, label: "TERIOCK.ABILITY.FIELDS.grantUse.label", types: {} },
+  scoreUpgrade: { derived: true, label: "TERIOCK.ABILITY.FIELDS.upgrades.score.label", types: {} },
+  competenceUpgrade: { derived: true, label: "TERIOCK.ABILITY.FIELDS.upgrades.competence.label", types: {} },
+  style: { derived: true, label: "TERIOCK.ARMAMENT.FIELDS.style.label", types: {} },
+  tradecraft: { derived: true, label: "TERIOCK.FLUENCY.FIELDS.tradecraft.label", types: {} },
 };
 
 export default sectionConfig;

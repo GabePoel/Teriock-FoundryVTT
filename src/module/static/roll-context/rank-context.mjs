@@ -7,8 +7,8 @@ const rankContext = {
   ...executableContext,
   "type.rank": "TYPES.Item.rank",
 
-  "av.max": "TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label",
-  number: "TERIOCK.SYSTEMS.Rank.FIELDS.number.label",
+  "av.max": "TERIOCK.ITEM.FIELDS.maxAv.label",
+  number: "TERIOCK.RANK.FIELDS.number.label",
 
   ...stattedContext,
 };
@@ -18,10 +18,10 @@ export default rankContext;
 preLocalizeObject("ROLL_CONTEXT.rank");
 Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.class.classes).forEach(([k, v]) => {
-    rankContext[`class.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Rank.class", { name: v.label });
+    rankContext[`class.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.RANK.class", { name: v.label });
   });
   Object.entries(TERIOCK.CONFIG.class.archetypes).forEach(([k, v]) => {
-    rankContext[`archetype.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.Rank.archetype", { name: v.label });
+    rankContext[`archetype.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.RANK.archetype", { name: v.label });
   });
 });
 Hooks.once("teriock.affiliationContextInit", () => {

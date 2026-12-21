@@ -29,16 +29,16 @@ export default class IdentifierField extends SuggestionField {
     if (value == null || value === "") { return true; }
     if (!validateIdentifier(value, { types: this.types })) {
       const parsed = value.includes(":") ? value.split(":")[0] : null;
-      if (!parsed) { throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorRequireType")); }
+      if (!parsed) { throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorRequireType")); }
       if (this.types?.length) {
         throw new Error(
-          _loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorWrongType", {
+          _loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorWrongType", {
             provided: parsed,
             required: this.types.join(", "),
           }),
         );
       }
-      throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.errorRequireType"));
+      throw new Error(_loc("TERIOCK.ELEMENTS.IDENTIFIER_TAGS.ErrorRequireType"));
     }
   }
 

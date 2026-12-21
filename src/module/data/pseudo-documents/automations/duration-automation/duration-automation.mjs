@@ -6,7 +6,7 @@ import { BaseAutomation } from "../abstract/_module.mjs";
 
 export default class DurationAutomation extends BaseAutomation {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Duration"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.duration"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { tags: { ability: true, harm: true }, type: "duration" });

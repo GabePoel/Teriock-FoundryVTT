@@ -40,7 +40,7 @@ export default function CommonSystemMixin(Base) {
     )
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.SYSTEMS.Common"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.DOCUMENT"];
 
     /**
      * @inheritDoc
@@ -49,6 +49,7 @@ export default function CommonSystemMixin(Base) {
     static metadata = mergeMetadata(super.metadata, {
       childTypes: [],
       importable: false,
+      labelPlural: "",
       preserveOnRefresh: ["system.slug", ...super.metadata.preserveOnRefresh],
     });
 
@@ -153,26 +154,17 @@ export default function CommonSystemMixin(Base) {
      */
     get widgetToggles() {
       if (!this.competence) { return super.widgetToggles; }
-      const { levels } = TERIOCK.CONFIG.competence;
-      return [{
-        group: "competence",
-        icon: levels[0].icon,
-        id: levels[0].toggle,
-        off: "TERIOCK.WIDGET_TOGGLES.Competence.none.off",
-        on: "TERIOCK.WIDGET_TOGGLES.Competence.none.on",
-      }, {
-        group: "competence",
-        icon: levels[1].icon,
-        id: levels[1].toggle,
-        off: "TERIOCK.WIDGET_TOGGLES.Competence.proficient.off",
-        on: "TERIOCK.WIDGET_TOGGLES.Competence.proficient.on",
-      }, {
-        group: "competence",
-        icon: levels[2].icon,
-        id: levels[2].toggle,
-        off: "TERIOCK.WIDGET_TOGGLES.Competence.fluent.off",
-        on: "TERIOCK.WIDGET_TOGGLES.Competence.fluent.on",
-      }, ...super.widgetToggles];
+      const competenceToggles = Object.values(TERIOCK.CONFIG.competence.levels).map(({ icon, label, toggle }, i) => {
+        const condition = i ? label : _loc("TERIOCK.COMPETENCE.NotProficient");
+        return {
+          group: "competence",
+          icon,
+          id: toggle,
+          off: _loc("TERIOCK.WIDGET.DoesNotApplyIf", { condition }),
+          on: _loc("TERIOCK.WIDGET.AppliesIf", { condition }),
+        };
+      });
+      return [...competenceToggles, ...super.widgetToggles];
     }
 
     /**
@@ -184,7 +176,7 @@ export default function CommonSystemMixin(Base) {
         action: "openPanelDoc",
         group: "share",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.panel),
-        label: _loc("TERIOCK.SHEETS.Panel.OPEN"),
+        label: _loc("TERIOCK.PANEL.Open"),
         onClick: async () => await this.getNearestDocument().openPanelSheet(),
         visible: () => game.settings.get("teriock", "openPanelContextMenuEntry") && this.getNearestDocument().isViewer,
       };
@@ -244,13 +236,7 @@ export default function CommonSystemMixin(Base) {
             docs = docs.filter(e => !foundry.utils.hasProperty(e, "system.revealed") || e.system.revealed);
           }
           docs = docs.sort(pathSorterFactory(...model.metadata.sortPaths));
-          parts.associations.push(
-            Panel.toAssociation(
-              docs,
-              _loc(`TERIOCK.DOCUMENTS.${model.metadata.documentName}.${type}.plural`),
-              model.metadata.icon,
-            ),
-          );
+          parts.associations.push(Panel.toAssociation(docs, _loc(model.metadata.labelPlural), model.metadata.icon));
         }
       }
       return parts;

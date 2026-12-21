@@ -44,11 +44,9 @@ export default function ArmorSuppressionSystemMixin(Base) {
     get _maxAvChip() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.armament.av,
-        label: _loc("TERIOCK.SYSTEMS.BaseItem.FIELDS.maxAv.label"),
+        label: _loc("TERIOCK.ITEM.FIELDS.maxAv.label"),
         wrappers: [
-          this.maxAv === 0
-            ? _loc("TERIOCK.SYSTEMS.Power.PANELS.noArmor")
-            : _loc("TERIOCK.SYSTEMS.Power.PANELS.maxAv", { value: asInf(this.maxAv) }),
+          this.maxAv === 0 ? _loc("TERIOCK.POWER.NoArmor") : _loc("TERIOCK.POWER.MaxAV", { value: asInf(this.maxAv) }),
         ],
       };
     }

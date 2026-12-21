@@ -24,7 +24,7 @@ export default class TeriockRegionConfig extends RegionConfig {
       tabs: [...super.TABS.sheet.tabs, {
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.time, "solid"),
         id: "duration",
-        label: "TERIOCK.SHEETS.Region.TABS.duration",
+        label: "TERIOCK.REGION.TABS.duration",
       }],
     },
   };
@@ -36,9 +36,7 @@ export default class TeriockRegionConfig extends RegionConfig {
     const startTime = this.document.getFlag("teriock", "startTime");
     const remaining = this.document.secondsRemaining;
     return Object.assign(context, {
-      durationField: new UnitField(UnlimitedTimeUnitModel, {
-        label: _loc("TERIOCK.SHEETS.Region.FIELDS.duration.label"),
-      }),
+      durationField: new UnitField(UnlimitedTimeUnitModel, { label: _loc("TERIOCK.REGION.FIELDS.duration.label") }),
       durationValue: this.document.duration.toObject(),
       remaining: Number.isFinite(remaining) ? game.time.calendar.format(Math.max(remaining, 0), "duration") : null,
       start: Number.isFinite(startTime) ? game.time.calendar.format(game.time.worldTime - startTime, "ago") : null,

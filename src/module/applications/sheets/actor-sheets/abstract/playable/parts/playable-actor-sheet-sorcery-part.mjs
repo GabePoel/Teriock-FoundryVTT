@@ -20,17 +20,17 @@ export default function PlayableActorSheetSorceryPart(Base) {
       const rotators = this.document.system.rotatorDocuments;
       return [{
         docs: rotators,
-        empty: _loc("TERIOCK.SHEETS.Actor.Sorcery.rotators").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TERIOCK.ACTOR.FIELDS.rotators.label").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
         docs: this.document.previewed.getTypeSync("ability").filter(a =>
           a.system.provisions.has("spell") && a.system.provisions.has("elderSorcery") && !rotators.includes(a)
         ),
-        empty: _loc("TERIOCK.SHEETS.Actor.Sorcery.spells").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TERIOCK.ELDER_SORCERY.Spells").toLocaleLowerCase(game.i18n.lang),
         optional: true,
       }, {
         docs: this.document.previewed.getTypeSync("sorcery"),
-        empty: _loc("TERIOCK.DOCUMENTS.Item.sorcery.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.Item.sorceries").toLocaleLowerCase(game.i18n.lang),
       }];
     }
 

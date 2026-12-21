@@ -20,12 +20,8 @@ function getRootAffinity(config) {
  * @returns {typeof BaseAffinity}
  */
 export default function AffinityFactory(type) {
-  const name = type.capitalize();
   const config = TERIOCK.CONFIG.affinity.types[type];
   class Affinity extends getRootAffinity(TERIOCK.CONFIG.affinity.types[type]) {
-    /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, `TERIOCK.AFFINITIES.${name}`];
-
     /** @inheritDoc */
     static metadata = mergeMetadata(super.metadata, { type });
 

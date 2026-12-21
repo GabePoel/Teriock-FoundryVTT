@@ -13,7 +13,7 @@ const { fields } = foundry.data;
  */
 export default class ArmamentExecution extends mixClasses(DocumentExecution, CommandsExecutionMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Armament"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.armament"];
 
   /** @inheritDoc */
   static defineSchema() {
@@ -62,7 +62,7 @@ export default class ArmamentExecution extends mixClasses(DocumentExecution, Com
         blocks: [],
         icon: this.source.system.metadata.icon,
         img: this.source.img,
-        name: _loc("TERIOCK.SYSTEMS.Armament.PANELS.unknown", { type: _loc(`TYPES.Item.${this.source.type}`) }),
+        name: _loc("TERIOCK.ARMAMENT.Unknown", { type: _loc(`TYPES.Item.${this.source.type}`) }),
       };
     }
     return this.source.getPanelParts();
@@ -121,8 +121,8 @@ export default class ArmamentExecution extends mixClasses(DocumentExecution, Com
     const onUseAbilities = this.source.system.onUseAbilities;
     if (this.useAbilities && onUseAbilities.length > 0) {
       const usedAbilities = await DocumentSelector.selectMulti(onUseAbilities, {
-        hint: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.onUse.hint", { name: this.source.name }),
-        title: _loc("TERIOCK.SYSTEMS.Equipment.DIALOG.onUse.title"),
+        hint: _loc("TERIOCK.EQUIPMENT.OnUseHint", { name: this.source.name }),
+        title: _loc("TERIOCK.EQUIPMENT.OnUseTitle"),
       });
       for (const ability of usedAbilities || []) { await ability.use({ ...this.options, armament: this.source }); }
     }

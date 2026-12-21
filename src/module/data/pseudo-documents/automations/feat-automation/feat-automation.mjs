@@ -19,7 +19,7 @@ export default class FeatAutomation extends mixClasses(ThresholdAutomation, Trig
       attribute: new fields.StringField({
         choices: TERIOCK.CONFIG.attribute,
         initial: "int",
-        label: "TERIOCK.COMMON.Attribute",
+        label: "TERIOCK.ATTRIBUTE.Attribute",
         required: true,
       }),
     });

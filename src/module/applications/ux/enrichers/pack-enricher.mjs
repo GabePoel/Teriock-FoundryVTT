@@ -19,7 +19,7 @@ const packEnricher = {
       dataset: {
         action: "openPack",
         pack: parsed.arguments[0],
-        tooltip: _loc("TERIOCK.COMMANDS.OpenPack", { title: pack?.title }),
+        tooltip: _loc("TERIOCK.COMMAND.OpenPack", { title: pack?.title }),
       },
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.compendium, "inline"),
       name: _loc(parsed.label ?? pack?.title),

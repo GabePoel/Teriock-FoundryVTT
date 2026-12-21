@@ -32,7 +32,7 @@ export default class CombatantGroupConfig extends TeriockDocumentSheet {
     return Object.assign(context, {
       buttons: [{
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.save),
-        label: "TERIOCK.COMBAT.Group.ACTIONS.update",
+        label: "TERIOCK.COMBATANT_GROUP.ACTIONS.Update",
         type: "submit",
       }],
       fields: ["name", "img", "initiative"].map(key => ({

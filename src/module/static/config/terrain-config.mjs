@@ -11,7 +11,7 @@ const terrainConfig = {
   },
   /** @type {Record<Slug, string>} */
   movementActions: { aquatic: "swim", sky: "fly" },
-  terrains: wikiIndexToConfig("terrain", "TERIOCK.TERMS.Terrains"),
+  terrains: wikiIndexToConfig("terrain", "TERIOCK.TERRAIN.TYPES"),
 };
 
 export default terrainConfig;

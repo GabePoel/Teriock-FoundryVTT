@@ -71,7 +71,7 @@ export default function AbilityInfoPart(Base) {
       };
       return Object.keys(shown).filter(k => shown[k]).map(k => ({
         icon: TERIOCK.DISPLAY.icons.manifest.provision[k],
-        label: _loc("TERIOCK.COMMON.Provisions"),
+        label: _loc("TERIOCK.ABILITY.FIELDS.provisions.label"),
         wrappers: [_loc(labels[k])],
       }));
     }

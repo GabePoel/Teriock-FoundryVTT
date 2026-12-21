@@ -31,15 +31,15 @@ export default class RollDataViewer extends DocumentDialog {
     let name = "";
     if (head === "parent") {
       const parent = RollDataViewer.#describe(tail.join("."), true);
-      name = parent && _loc("TERIOCK.DIALOGS.RollDataViewer.parent", { name: parent });
+      name = parent && _loc("TERIOCK.ROLL_DATA.Parent", { name: parent });
     } else if (head === "identifier" && tail.length === 2) {
-      name = _loc("TERIOCK.DIALOGS.RollDataViewer.identifier");
+      name = _loc("TERIOCK.COMMON.Identifier");
     } else if (head === "slug" && tail.length === 1) {
-      name = _loc("TERIOCK.DIALOGS.RollDataViewer.slug");
+      name = _loc("TERIOCK.COMMON.Slug");
     } else if (head === "type" && tail.length === 1) {
       name = getTypeLabel(tail[0]) ?? "";
     }
-    return name && !namespaced ? _loc("TERIOCK.DIALOGS.RollDataViewer.actor", { name }) : name;
+    return name && !namespaced ? _loc("TERIOCK.ROLL_DATA.Actor", { name }) : name;
   }
 
   /** @type {Partial<ApplicationConfiguration & Teriock.Application._ApplicationConfiguration>} */
@@ -68,7 +68,7 @@ export default class RollDataViewer extends DocumentDialog {
 
   /** @inheritDoc */
   get _titlePrefix() {
-    return "TERIOCK.DIALOGS.RollDataViewer.title";
+    return "TERIOCK.ROLL_DATA.Title";
   }
 
   /** @inheritDoc */
@@ -114,7 +114,7 @@ function addRollDataViewerToHeader(application, controls) {
   controls.push({
     action: "viewRollData",
     icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.formula, "contextMenu"),
-    label: _loc("TERIOCK.SYSTEMS.Common.MENU.viewRollData"),
+    label: _loc("TERIOCK.DOCUMENT.ViewRollData"),
     ownership: "OBSERVER",
     onClick: () => RollDataViewer.create({ document: application.document }),
   });

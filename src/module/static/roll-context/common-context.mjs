@@ -1,9 +1,6 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 
-const commonContext = {
-  name: "TERIOCK.ROLL_CONTEXT.Common.name",
-  "parent.name": "TERIOCK.ROLL_CONTEXT.Common.parentName",
-};
+const commonContext = { name: "DOCUMENT.FIELDS.name.label", "parent.name": "TERIOCK.ROLL_CONTEXT.COMMON.parentName" };
 
 export default commonContext;
 

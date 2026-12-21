@@ -18,14 +18,14 @@ export default function PlayableActorSheetInventoryPart(Base) {
     static async #previewGroupEquipment() {
       return [{
         docs: this.document.previewed.getTypeSync("equipment").filter(e => !e?.sup || e.sup.type !== "equipment"),
-        empty: _loc("TERIOCK.DOCUMENTS.Item.equipment.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.Item.equipment").toLocaleLowerCase(game.i18n.lang),
       }, {
         docs: this.document.previewed.getTypeSync("body"),
-        empty: _loc("TERIOCK.DOCUMENTS.Item.body.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.Item.bodies").toLocaleLowerCase(game.i18n.lang),
         optional: !this.document.metadata.childTypes.includes("body"),
       }, {
         docs: this.document.previewed.getTypeSync("mount"),
-        empty: _loc("TERIOCK.DOCUMENTS.Item.mount.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.Item.mounts").toLocaleLowerCase(game.i18n.lang),
         optional: !this.document.metadata.childTypes.includes("mount"),
       }];
     }

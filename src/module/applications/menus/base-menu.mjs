@@ -126,7 +126,7 @@ export default class BaseMenu extends TeriockApplication {
     context.buttons = [{
       action: "reset",
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.reset, "button"),
-      label: "TERIOCK.MENUS.Common.resetAll",
+      label: "TERIOCK.SETTINGS.ResetAll",
       type: "button",
     }, {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.save, "button"),

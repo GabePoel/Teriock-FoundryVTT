@@ -220,7 +220,7 @@ export default class HTMLSuggestionTagsElement extends AbstractSuggestionElement
    */
   _resolveTag(key) {
     key = key.trim();
-    if (!key) { throw new Error(_loc("TERIOCK.ELEMENTS.SUGGESTION_TAGS.errorBlank")); }
+    if (!key) { throw new Error(_loc("TERIOCK.ELEMENTS.SUGGESTION_TAGS.ErrorBlank")); }
     return [key, this._getSuggestionLabel(key) ?? key];
   }
 

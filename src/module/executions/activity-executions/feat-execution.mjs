@@ -25,9 +25,9 @@ export default class FeatExecution extends mixClasses(BaseExecution, ThresholdEx
   get flavor() {
     const value = TERIOCK.CONFIG.attribute[this.attribute]?.abbreviation;
     if (["number", "string"].includes(typeof this.threshold)) {
-      return _loc("TERIOCK.ROLLS.Feat.thresholded", { threshold: this.threshold, value });
+      return _loc("TERIOCK.DICE.ThresholdedFeatSave", { threshold: this.threshold, value });
     }
-    return _loc("TERIOCK.ROLLS.Feat.unthresholded", { value });
+    return _loc("TERIOCK.DICE.NamedFeatSave", { value });
   }
 
   /** @inheritDoc */

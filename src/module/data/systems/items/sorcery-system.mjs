@@ -24,6 +24,7 @@ export default class SorcerySystem
     importable: true,
     initialCompetence: 1,
     initialKind: "wondrous",
+    labelPlural: "TYPES.Item.sorceries",
     tags: { simple: true },
     type: "sorcery",
   });

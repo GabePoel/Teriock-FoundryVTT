@@ -16,12 +16,12 @@ const DEFAULT_SELECT_OPTIONS = {
   imgKey: "img",
   locked: [],
   multi: true,
-  noDocumentsMessage: "TERIOCK.DIALOGS.SelectDocument.noOptions",
+  noDocumentsMessage: "TERIOCK.SELECT.NoOptions",
   nullable: false,
   openable: false,
   silent: false,
   textKey: null,
-  title: "TERIOCK.DIALOGS.SelectDocument.defaults.title",
+  title: "TERIOCK.SELECT.Documents",
   tooltip: true,
 };
 
@@ -51,7 +51,7 @@ export default class DocumentSelector extends ResolvableDialog {
     tag: "form",
     window: {
       icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.select, "title"),
-      title: "TERIOCK.DIALOGS.Select.Document.title",
+      title: "TERIOCK.SELECT.Document",
     },
   };
 
@@ -353,7 +353,7 @@ export default class DocumentSelector extends ResolvableDialog {
       context.buttons.push({
         action: "none",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.remove, "button"),
-        label: "TERIOCK.COMMON.None",
+        label: "COMMON.None",
       });
     }
     return Object.assign(context, {

@@ -32,8 +32,8 @@ export default class MorphAutomation
         }),
       ),
       transformationLevel: levelField(TERIOCK.CONFIG.metaphysics.transformationLevels, {
-        hint: "TERIOCK.SCHEMA.Morph.transformationLevel.hint",
-        label: "TERIOCK.SCHEMA.Morph.transformationLevel.label",
+        hint: "TERIOCK.MORPH.FIELDS.morph.transformationLevel.hint",
+        label: "TERIOCK.MORPH.FIELDS.morph.transformationLevel.label",
       }),
     });
   }
@@ -92,9 +92,9 @@ export default class MorphAutomation
     );
     const group = createElement("div", { className: "form-group" });
     group.append(
-      createElement("label", { textContent: _loc("TERIOCK.SCHEMA.Morph.presets.label") }),
+      createElement("label", { textContent: _loc("TERIOCK.MORPH.FIELDS.morph.presets.label") }),
       buttons,
-      createElement("p", { className: "hint", textContent: _loc("TERIOCK.SCHEMA.Morph.presets.hint") }),
+      createElement("p", { className: "hint", textContent: _loc("TERIOCK.MORPH.FIELDS.morph.presets.hint") }),
     );
     editor.querySelector(`[name="${this.localPath}.transformationLevel"]`)?.closest(".form-group")?.before(group);
     return editor;

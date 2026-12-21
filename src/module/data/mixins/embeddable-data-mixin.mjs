@@ -105,7 +105,7 @@ export default function EmbeddableDataMixin(Base) {
       entries.push(...[{
         group: "open",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.openWindow, "contextMenu"),
-        label: _loc("TERIOCK.SYSTEMS.Common.MENU.openSource"),
+        label: _loc("TERIOCK.DOCUMENT.OpenSource"),
         onClick: async () => {
           const resolved = await this.getMaster?.();
           if (resolved) { await resolved.sheet?.render(true); }

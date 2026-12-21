@@ -1,106 +1,64 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 
 const suppression = {
-  armor: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.armor",
-    message: "TERIOCK.SYSTEMS.Rank.MESSAGES.suppression.armor",
-  },
-  consumed: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.consumed",
-    message: "TERIOCK.SYSTEMS.Consumable.MESSAGES.suppression.consumed",
-  },
-  dampened: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.dampened",
-    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.dampened",
-  },
-  deattuned: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.deattuned",
-    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.deattuned",
-  },
-  dependee: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.dependee",
-    message: "TERIOCK.SYSTEMS.BaseItem.MESSAGES.suppression.dependee",
-  },
-  destroyed: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.destroyed",
-    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.destroyed",
-  },
-  disabled: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.disabled",
-    message: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.disabled",
-  },
+  armor: { label: "TERIOCK.SUPPRESSION.armor.label", message: "TERIOCK.SUPPRESSION.armor.message" },
+  consumed: { label: "TERIOCK.SUPPRESSION.consumed.label", message: "TERIOCK.SUPPRESSION.consumed.message" },
+  dampened: { label: "TERIOCK.SUPPRESSION.dampened.label", message: "TERIOCK.SUPPRESSION.dampened.message" },
+  deattuned: { label: "TERIOCK.SUPPRESSION.deattuned.label", message: "TERIOCK.SUPPRESSION.deattuned.message" },
+  dependee: { label: "TERIOCK.SUPPRESSION.dependee.label", message: "TERIOCK.SUPPRESSION.dependee.message" },
+  destroyed: { label: "TERIOCK.SUPPRESSION.destroyed.label", message: "TERIOCK.SUPPRESSION.destroyed.message" },
+  disabled: { label: "TERIOCK.SUPPRESSION.disabled.label", message: "TERIOCK.SUPPRESSION.disabled.message" },
   elderInactive: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.elderInactive",
-    message: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.elderInactive",
+    label: "TERIOCK.SUPPRESSION.elderInactive.label",
+    message: "TERIOCK.SUPPRESSION.elderInactive.message",
   },
-  forced: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.forced",
-    message: "TERIOCK.SYSTEMS.Child.MESSAGES.suppression.forced",
-  },
+  forced: { label: "TERIOCK.SUPPRESSION.forced.label", message: "TERIOCK.SUPPRESSION.forced.message" },
   inactiveMorph: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.inactiveMorph",
-    message: "TERIOCK.SYSTEMS.Species.MESSAGES.suppression.inactiveMorph",
+    label: "TERIOCK.SUPPRESSION.inactiveMorph.label",
+    message: "TERIOCK.SUPPRESSION.inactiveMorph.message",
   },
   inactiveRanks: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.inactiveRanks",
-    message: "TERIOCK.SYSTEMS.Archetype.MESSAGES.suppression.inactiveRanks",
+    label: "TERIOCK.SUPPRESSION.inactiveRanks.label",
+    message: "TERIOCK.SUPPRESSION.inactiveRanks.message",
   },
-  notPrimary: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.notPrimary",
-    message: "TERIOCK.SYSTEMS.Morph.MESSAGES.suppression.notPrimary",
-  },
+  notPrimary: { label: "TERIOCK.SUPPRESSION.notPrimary.label", message: "TERIOCK.SUPPRESSION.notPrimary.message" },
   parentDestroyed: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.parentDestroyed",
-    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.destroyed",
+    label: "TERIOCK.SUPPRESSION.parentDestroyed.label",
+    message: "TERIOCK.SUPPRESSION.parentDestroyed.message",
   },
   parentStashed: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.parentStashed",
-    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.stashed",
+    label: "TERIOCK.SUPPRESSION.parentStashed.label",
+    message: "TERIOCK.SUPPRESSION.parentStashed.message",
   },
   parentUnequipped: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.parentUnequipped",
-    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.unequipped",
+    label: "TERIOCK.SUPPRESSION.parentUnequipped.label",
+    message: "TERIOCK.SUPPRESSION.parentUnequipped.message",
   },
-  shattered: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.shattered",
-    message: "TERIOCK.SYSTEMS.BaseEffect.MESSAGES.suppression.shattered",
-  },
-  stashed: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.stashed",
-    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.stashed",
-  },
-  unequipped: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.unequipped",
-    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.suppression.unequipped",
-  },
-  unmounted: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.unmounted",
-    message: "TERIOCK.SYSTEMS.Mount.MESSAGES.suppression.unmounted",
-  },
-  unsustained: {
-    label: "TERIOCK.SYSTEMS.Child.SUPPRESSIONS.unsustained",
-    message: "TERIOCK.SYSTEMS.Executed.MESSAGES.suppression.unsustained",
-  },
+  shattered: { label: "TERIOCK.SUPPRESSION.shattered.label", message: "TERIOCK.SUPPRESSION.shattered.message" },
+  stashed: { label: "TERIOCK.SUPPRESSION.stashed.label", message: "TERIOCK.SUPPRESSION.stashed.message" },
+  unequipped: { label: "TERIOCK.SUPPRESSION.unequipped.label", message: "TERIOCK.SUPPRESSION.unequipped.message" },
+  unmounted: { label: "TERIOCK.SUPPRESSION.unmounted.label", message: "TERIOCK.SUPPRESSION.unmounted.message" },
+  unsustained: { label: "TERIOCK.SUPPRESSION.unsustained.label", message: "TERIOCK.SUPPRESSION.unsustained.message" },
 };
 
 const error = {
   overCarriedCount: {
-    label: "TERIOCK.SYSTEMS.Child.ERRORS.overCarriedCount",
-    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.error.overCarriedCount",
+    label: "TERIOCK.ERROR.overCarriedCount.label",
+    message: "TERIOCK.ERROR.overCarriedCount.message",
   },
   overCarriedWeight: {
-    label: "TERIOCK.SYSTEMS.Child.ERRORS.overCarriedWeight",
-    message: "TERIOCK.SYSTEMS.Equipment.MESSAGES.error.overCarriedWeight",
+    label: "TERIOCK.ERROR.overCarriedWeight.label",
+    message: "TERIOCK.ERROR.overCarriedWeight.message",
   },
 };
 
 const drop = {
-  cyclic: { message: "TERIOCK.OPERATIONS.cyclic" },
-  documentName: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropDocumentName" },
-  move: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropMove" },
-  notEditable: { message: "TERIOCK.DIALOGS.Common.ERRORS.notEditable" },
-  viewer: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropViewer" },
-  widget: { message: "TERIOCK.SHEETS.Common.NOTIFICATIONS.cantDropWidget" },
+  cyclic: { message: "TERIOCK.WARNING.Cyclic" },
+  documentName: { message: "TERIOCK.WARNING.CantDropDocumentName" },
+  move: { message: "TERIOCK.WARNING.CantDropMove" },
+  notEditable: { message: "TERIOCK.WARNING.NotEditable" },
+  viewer: { message: "TERIOCK.WARNING.CantDropViewer" },
+  widget: { message: "TERIOCK.WARNING.CantDropWidget" },
 };
 
 const settings = {

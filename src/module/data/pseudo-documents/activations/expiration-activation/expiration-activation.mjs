@@ -30,11 +30,7 @@ export default class ExpirationActivation extends BaseActivation {
   /** @inheritDoc */
   get label() {
     return this.display.label
-      || _loc(
-        this.expirationDocument?.method === "roll"
-          ? "TERIOCK.EXPIRATIONS.Base.EXECUTION.roll"
-          : "TERIOCK.EXPIRATIONS.Base.EXECUTION.expire",
-      );
+      || _loc(this.expirationDocument?.method === "roll" ? "TERIOCK.EXPIRATION.Roll" : "TERIOCK.EXPIRATION.Expire");
   }
 
   /** @inheritDoc */

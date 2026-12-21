@@ -12,7 +12,7 @@ const { fields } = foundry.data;
  */
 export default class HacksAutomation extends mixClasses(BaseAutomation, TriggerAutomationMixin) {
   /** @inheritDoc */
-  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATIONS.Hacks"];
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.AUTOMATION.TYPES.hacks"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "hacks" });
@@ -22,7 +22,7 @@ export default class HacksAutomation extends mixClasses(BaseAutomation, TriggerA
     return Object.assign(super.defineSchema(), {
       hacks: new fields.SetField(
         new fields.StringField({ choices: objectMap(TERIOCK.CONFIG.hack, h => h.part, { localize: true }) }),
-        { label: "TERIOCK.COMMON.Hacks" },
+        { label: "TYPES.ActiveEffect.hacks" },
       ),
       reverse: new fields.BooleanField(),
     });

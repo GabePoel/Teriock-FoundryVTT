@@ -29,7 +29,7 @@ export default function PlayableActorSheetTradecraftsPart(Base) {
     static async #previewGroupFluency() {
       return [{
         docs: this.document.previewed.getTypeSync("fluency"),
-        empty: _loc("TERIOCK.DOCUMENTS.ActiveEffect.fluency.plural").toLocaleLowerCase(game.i18n.lang),
+        empty: _loc("TYPES.ActiveEffect.fluencies").toLocaleLowerCase(game.i18n.lang),
       }];
     }
 
@@ -80,7 +80,7 @@ export default function PlayableActorSheetTradecraftsPart(Base) {
             macro: index.getName(`Make ${key.capitalize()} Check`)?.uuid,
             modifier,
             score: modifier.score,
-            scoreLabel: _loc(`TERIOCK.SHEETS.Actor.Tradecrafts.score.levels.${Math.clamp(modifier.score ?? 0, -3, 4)}`),
+            scoreLabel: _loc(`TERIOCK.TRADECRAFT.LEVELS.${Math.clamp(modifier.score ?? 0, -3, 4)}`),
             source: { competenceIconClass: competenceIconClass(source?.competence?.raw), score: source?.score },
           };
         }),

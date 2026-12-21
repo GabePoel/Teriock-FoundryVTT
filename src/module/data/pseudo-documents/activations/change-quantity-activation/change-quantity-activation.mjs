@@ -40,21 +40,21 @@ export default class ChangeQuantityActivation extends BaseActivation {
     ) {
       return;
     }
-    const roll = new BaseRoll(formula, rollData, { flavor: _loc("TERIOCK.AUTOMATIONS.ChangeQuantity.USAGE.roll") });
+    const roll = new BaseRoll(formula, rollData, { flavor: _loc("TERIOCK.AUTOMATION.TYPES.changeQuantity.Roll") });
     await roll.evaluate();
     const wrappers = [_loc("DOCUMENT.Automation")];
     if (this.triggerLabel) { wrappers.push(this.triggerLabel); }
     const panelData = {
       blocks: [{
-        text: _loc("TERIOCK.AUTOMATIONS.ChangeQuantity.USAGE.description", {
+        text: _loc("TERIOCK.AUTOMATION.TYPES.changeQuantity.Changed", {
           amount: roll.total.toString(),
           name: consumable.fullName,
         }),
-        title: _loc("TERIOCK.SYSTEMS.Child.FIELDS.description.label"),
+        title: _loc("TERIOCK.CHILD.FIELDS.description.label"),
       }],
       chips: wrappers.map(w => ({
         icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.automation,
-        label: _loc("TERIOCK.SYSTEMS.Ability.PANELS.info"),
+        label: _loc("TERIOCK.ABILITY.BasicInformation"),
         wrappers: [w],
       })),
       icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.automation,

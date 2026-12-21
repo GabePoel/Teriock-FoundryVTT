@@ -24,7 +24,7 @@ export default function ThresholdExecutionMixin(Base) {
     extends /** @type {InitializedDataModel<T, Teriock.Execution.ThresholdExecutionData>} */ (Base)
   {
     /** @inheritDoc */
-    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTIONS.Threshold"];
+    static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.EXECUTION.TYPES.threshold"];
 
     /** @inheritDoc */
     static defineSchema() {
@@ -36,7 +36,7 @@ export default function ThresholdExecutionMixin(Base) {
           blank: false,
           choices: objectMap(TERIOCK.CONFIG.math.comparisons, (c) => c.label, { localize: true }),
           initial: "gte",
-          label: "TERIOCK.EXPIRATIONS.Base.FIELDS.roll.comparison.label",
+          label: "TERIOCK.EXPIRATION.FIELDS.roll.comparison.label",
           required: true,
         }),
         die: rollableFormulaField({ initial: BaseModifierModel.metadata.initialDie }),
@@ -59,7 +59,7 @@ export default function ThresholdExecutionMixin(Base) {
         cssClass: "mini-button",
         default: this.edge < -1,
         icon: "fas fa-minus",
-        label: "TERIOCK.DIALOGS.ThresholdExecutionOptions.BUTTONS.DoubleBane.label",
+        label: "TERIOCK.DICE.DoubleBane",
         name: "double-bane",
         type: "button",
         callback: () => this.updateSource({ edge: -2 }),
@@ -67,7 +67,7 @@ export default function ThresholdExecutionMixin(Base) {
         action: "confirm",
         default: this.edge === -1,
         icon: "fas fa-minus",
-        label: "TERIOCK.DIALOGS.ThresholdExecutionOptions.BUTTONS.Bane.label",
+        label: "TERIOCK.DICE.Bane",
         name: "bane",
         type: "button",
         callback: () => this.updateSource({ edge: -1 }),
@@ -75,14 +75,14 @@ export default function ThresholdExecutionMixin(Base) {
         action: "confirm",
         default: this.edge === 0,
         icon: "fas fa-dice-d20",
-        label: "TERIOCK.DIALOGS.ThresholdExecutionOptions.BUTTONS.Normal.label",
+        label: "TERIOCK.COMMON.Normal",
         name: "normal",
         callback: () => this.updateSource({ edge: 0 }),
       }, {
         action: "confirm",
         default: this.edge === 1,
         icon: "fas fa-plus",
-        label: "TERIOCK.DIALOGS.ThresholdExecutionOptions.BUTTONS.Boon.label",
+        label: "TERIOCK.DICE.Boon",
         name: "boon",
         type: "button",
         callback: () => this.updateSource({ edge: 1 }),
@@ -91,7 +91,7 @@ export default function ThresholdExecutionMixin(Base) {
         cssClass: "mini-button",
         default: this.edge > 1,
         icon: "fas fa-plus",
-        label: "TERIOCK.DIALOGS.ThresholdExecutionOptions.BUTTONS.DoubleBoon.label",
+        label: "TERIOCK.DICE.DoubleBoon",
         name: "double-boon",
         type: "button",
         callback: () => this.updateSource({ edge: 2 }),
@@ -105,13 +105,13 @@ export default function ThresholdExecutionMixin(Base) {
         docs.push({
           document: this.combatant.group,
           editable: true,
-          label: _loc("TERIOCK.EXECUTIONS.Threshold.FIELDS.participants.label"),
+          label: _loc("TERIOCK.EXECUTION.TYPES.threshold.FIELDS.participants.label"),
           locked: [this.combatant],
           multi: true,
           priority: -1,
           selected: this.mobMembers,
-          selectHint: "TERIOCK.DIALOGS.Select.MobMembers.hint",
-          selectTitle: "TERIOCK.DIALOGS.Select.MobMembers.title",
+          selectHint: _loc("TERIOCK.COMBATANT_GROUP.SelectMobHint"),
+          selectTitle: _loc("TERIOCK.COMBATANT_GROUP.SelectMobTitle"),
           getChoices: () => [...this.combatant.group.members],
           update: members => {
             this.mobMembers = members;

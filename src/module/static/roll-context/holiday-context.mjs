@@ -4,8 +4,8 @@ import metaphysicsContext from "./metaphysics-context.mjs";
 
 const holidayContext = {
   ...executableContext,
-  morph: "TERIOCK.SCHEMA.Morph.enabled.label",
-  "morph.primary": "TERIOCK.ROLL_CONTEXT.Morph.primary",
+  morph: "TERIOCK.MORPH.FIELDS.morph.enabled.label",
+  "morph.primary": "TERIOCK.ROLL_CONTEXT.MORPH.primary",
   "type.holiday": "TYPES.ActiveEffect.holiday",
 };
 
