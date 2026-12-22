@@ -22,7 +22,7 @@ export default function PriceSystemMixin(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         price: new UnitField(MoneyUnitModel, { info: "core:price", secret: true }),
-        rarity: nullLevelField(TERIOCK.CONFIG.rarity.levels, { secret: true }),
+        rarity: nullLevelField(TERIOCK.CONFIG.rarity.levels, { info: "core:rarity", secret: true }),
       });
     }
 
