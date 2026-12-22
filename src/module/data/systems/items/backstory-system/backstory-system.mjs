@@ -1,6 +1,8 @@
-import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { AffiliationSystemMixin, ArmorSuppressionSystemMixin } from "../mixins/_module.mjs";
-import { SimpleItemSystem } from "./abstract/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { socialStatusField } from "../../../fields/tools/builders.mjs";
+import { Panel } from "../../../pseudo-documents/_module.mjs";
+import { AffiliationSystemMixin, ArmorSuppressionSystemMixin } from "../../mixins/_module.mjs";
+import { SimpleItemSystem } from "../abstract/_module.mjs";
 
 /**
  * Backstory-specific item data model.
@@ -20,6 +22,28 @@ export default class BackstorySystem
     labelPlural: "TYPES.Item.backstories",
     type: "backstory",
   });
+
+  /** @inheritDoc */
+  static defineSchema() {
+    return Object.assign(super.defineSchema(), { socialStatus: socialStatusField() });
+  }
+
+  /** @inheritDoc */
+  get _displayInputs() {
+    return [...super._displayInputs, "system.socialStatus"];
+  }
+
+  /** @inheritDoc */
+  get _panelChips() {
+    return [
+      ...super._panelChips,
+      ...Panel.toChips(
+        TERIOCK.DISPLAY.icons.manifest.socialStatus.level,
+        "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
+        [TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]],
+      ),
+    ];
+  }
 
   /** @inheritDoc */
   async _preCreate(data, options, user) {

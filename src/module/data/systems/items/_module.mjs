@@ -1,6 +1,6 @@
 export * from "./abstract/_module.mjs";
 export { default as ArchetypeSystem } from "./archetype-system.mjs";
-export { default as BackstorySystem } from "./backstory-system.mjs";
+export { default as BackstorySystem } from "./backstory-system/backstory-system.mjs";
 export { default as BlessingSystem } from "./blessing-system.mjs";
 export { default as BodySystem } from "./body-system.mjs";
 export { default as CurseSystem } from "./curse-system.mjs";

@@ -271,6 +271,21 @@
             </div>
           </div>
           <div class="teriock-block-display-divider"></div>
+          <div class="actor-stats">
+            <div class="actor-stat">
+              <div class="tsubtle">{{localize "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label"}}</div>
+              {{formHover
+                document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                icon=TERIOCK.DISPLAY.icons.manifest.socialStatus.level
+                path="system.socialStatus"
+                selected=socialStatus.source
+                unselected=socialStatus.data
+              }}
+            </div>
+          </div>
+          <div class="teriock-block-display-divider"></div>
           <div class="details-taxonomy">
             {{#each taxonomy as |tag|}}
               <span class="details-tag" data-tooltip="{{ tag.tooltip }}">

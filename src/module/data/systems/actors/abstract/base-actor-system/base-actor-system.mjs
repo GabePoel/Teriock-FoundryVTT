@@ -171,6 +171,11 @@ export default class BaseActorSystem
           "TERIOCK.ATTRIBUTE.Attributes",
           this._attributeTags,
         ),
+        ...Panel.toChips(
+          TERIOCK.DISPLAY.icons.manifest.socialStatus.level,
+          "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
+          [TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]],
+        ),
         ...this._affiliationChips,
       ],
     });

@@ -476,6 +476,24 @@ export function factionsField(options = {}) {
 }
 
 /**
+ * Field for selecting a social status.
+ * @param {NumberFieldOptions & { blankLabel?: string }} [options]
+ * @returns {NumberField}
+ */
+export function socialStatusField(options = {}) {
+  return new NumberField({
+    blankLabel: "COMMON.None",
+    choices: TERIOCK.CONFIG.socialStatus.levels,
+    initial: null,
+    integer: true,
+    label: _sloc("TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label"),
+    nullable: true,
+    required: false,
+    ...options,
+  });
+}
+
+/**
  * Schema fields for taxonomy tags.
  * @returns {Record<"families" | "traits", ExtendedSetField>}
  */

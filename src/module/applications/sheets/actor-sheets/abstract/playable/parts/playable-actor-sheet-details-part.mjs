@@ -83,6 +83,11 @@ export default function PlayableActorSheetDetailsPart(Base) {
         t => TERIOCK.CONFIG.terrain.terrains[t]?.label ?? getName(`terrain:${t}`),
       );
       context.factions = this.document.system._affiliationTags.map(t => ({ ...t, tooltip: _loc(t.tooltip) }));
+      const socialStatuses = TERIOCK.CONFIG.socialStatus.levels;
+      context.socialStatus = {
+        data: socialStatuses[this.document.system.socialStatus]?.label ?? _loc("COMMON.None"),
+        source: socialStatuses[this.document.system._source.socialStatus]?.label ?? null,
+      };
       context.taxonomy = this.document.system._taxonomyTags.map(t => ({ ...t, tooltip: _loc(t.tooltip) }));
       const sourceWeight = this.document.system.weight.self.clone();
       context.weight = {

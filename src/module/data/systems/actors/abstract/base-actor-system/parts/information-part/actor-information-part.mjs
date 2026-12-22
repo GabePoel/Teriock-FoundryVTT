@@ -1,3 +1,5 @@
+import { socialStatusField } from "../../../../../../fields/tools/builders.mjs";
+
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */
@@ -20,7 +22,10 @@ export default function ActorInformationPart(Base) {
   {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), { description: new fields.HTMLField() });
+      return Object.assign(super.defineSchema(), {
+        description: new fields.HTMLField(),
+        socialStatus: socialStatusField({ blankLabel: "TERIOCK.SOCIAL_STATUS.Inherit" }),
+      });
     }
 
     /** @inheritDoc */
@@ -41,6 +46,15 @@ export default function ActorInformationPart(Base) {
         (set, d) => set.union(d.system.factions),
         super.affiliations,
       );
+    }
+
+    /** @inheritDoc */
+    prepareBaseData() {
+      const socialStatuses = this.parent.previewedTypes.backstory.map(b => b.system.socialStatus).filter(s =>
+        s !== null
+      );
+      this.socialStatus ??= socialStatuses.length ? Math.max(...socialStatuses) : null;
+      super.prepareBaseData();
     }
   }
 

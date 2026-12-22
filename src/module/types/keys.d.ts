@@ -65,6 +65,9 @@ declare global {
     // Rarity Keys
     export type RarityLevel = keyof typeof CONFIG.rarity.levels;
 
+    // Social Status Keys
+    export type SocialStatus = keyof typeof CONFIG.socialStatus.levels;
+
     // Species Keys
     export type Family = keyof typeof CONFIG.reference.wiki.family;
     export type Trait = keyof typeof CONFIG.reference.wiki.trait;

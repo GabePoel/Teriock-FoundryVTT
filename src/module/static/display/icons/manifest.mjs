@@ -313,6 +313,7 @@ export default {
     paths: "ms-route",
     tips: "ms-chat-info",
   },
+  socialStatus: { level: "ms-chess-king" },
   species: {
     adulthood: "ms-account-child-invert",
     br: "ms-rubric",
