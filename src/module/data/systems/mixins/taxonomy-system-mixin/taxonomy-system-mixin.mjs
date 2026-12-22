@@ -43,7 +43,7 @@ export default function TaxonomySystemMixin(Base) {
         this._taxonomyTags,
         t => t.tooltip.endsWith("families.label") ? "families" : "traits",
       );
-      return ["traits", "families"].flatMap(k =>
+      return ["families", "traits"].flatMap(k =>
         Panel.toChips(TERIOCK.DISPLAY.icons.manifest.species[k], `TERIOCK.TAXONOMY.FIELDS.${k}.label`, tags[k] ?? [])
       );
     }
@@ -55,6 +55,13 @@ export default function TaxonomySystemMixin(Base) {
     get _taxonomyTags() {
       const { families, traits, undeadLevel } = this.taxonomy;
       return [
+        ...Array.from(
+          families,
+          f => ({
+            label: TERIOCK.CONFIG.species.families[f]?.label ?? getName(`family:${f}`),
+            tooltip: "TERIOCK.TAXONOMY.FIELDS.families.label",
+          }),
+        ),
         ...Array.from(
           traits,
           t => ({
@@ -68,13 +75,6 @@ export default function TaxonomySystemMixin(Base) {
             tooltip: "TERIOCK.TAXONOMY.FIELDS.undeadLevel.label",
           }]
           : []),
-        ...Array.from(
-          families,
-          f => ({
-            label: TERIOCK.CONFIG.species.families[f]?.label ?? getName(`family:${f}`),
-            tooltip: "TERIOCK.TAXONOMY.FIELDS.families.label",
-          }),
-        ),
       ];
     }
 

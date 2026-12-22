@@ -1,4 +1,5 @@
 import { socialStatusField } from "../../../../../../fields/tools/builders.mjs";
+import { Panel } from "../../../../../../pseudo-documents/_module.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
@@ -35,6 +36,18 @@ export default function ActorInformationPart(Base) {
         delete source.notes;
       }
       return super.migrateData(source, options);
+    }
+
+    /**
+     * Social status panel chips.
+     * @returns {Teriock.Panels.PanelChip[]}
+     */
+    get _socialStatusChips() {
+      return Panel.toChips(
+        TERIOCK.DISPLAY.icons.manifest.socialStatus.level,
+        "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
+        [TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]],
+      );
     }
 
     /**

@@ -75,15 +75,11 @@
               </button>
             {{/each}}
           </div>
-          {{#if terrains.length}}
+          {{#if (exists terrainChips)}}
             <div class="teriock-block-display-divider"></div>
-            <div class="details-terrains">
-              {{#each terrains as |terrain|}}
-                <span class="details-terrain" data-tooltip="TERIOCK.TERRAIN.FIELDS.terrains.label">
-                  {{ terrain }}
-                </span>
-              {{/each}}
-            </div>
+            {{> "teriock/ui/panel-chips"
+              chips=terrainChips
+            }}
           {{/if}}
         </div>
         <div class="details-right-column">
@@ -271,65 +267,26 @@
             </div>
           </div>
           <div class="teriock-block-display-divider"></div>
-          <div class="actor-stats">
-            <div class="actor-stat">
-              <div class="tsubtle">{{localize "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label"}}</div>
-              {{formHover
-                document
-                cssClass="actor-stat-value updatable"
-                action="updatePaths"
-                icon=TERIOCK.DISPLAY.icons.manifest.socialStatus.level
-                path="system.socialStatus"
-                selected=socialStatus.source
-                unselected=socialStatus.data
+          <div class="details-chips">
+            {{#if (exists detailsChips)}}
+              {{> "teriock/ui/panel-chips"
+                chips=detailsChips
               }}
-            </div>
-          </div>
-          <div class="teriock-block-display-divider"></div>
-          <div class="details-taxonomy">
-            {{#each taxonomy as |tag|}}
-              <span class="details-tag" data-tooltip="{{ tag.tooltip }}">
-                {{ tag.label }}
-              </span>
             {{else}}
               <span class="tsubtle">
-                {{localize "TERIOCK.TAXONOMY.Empty"}}
+                {{localize "TERIOCK.ACTOR.NoIdentityTags"}}
               </span>
-            {{/each}}
+            {{/if}}
             {{!-- prettier-ignore --}}
             <button
-              id="{{ appId }}-taxonomy"
+              id="{{ appId }}-identity"
               class="details-edit tbutton"
               type="button"
               data-action="updatePaths"
-              data-icon="{{ TERIOCK.DISPLAY.icons.manifest.species.traits }}"
-              data-paths="system.traits system.families system.undeadLevel"
-              data-tooltip="TERIOCK.TAXONOMY.Edit"
-              {{disabled (not editable)}}
-            >
-              {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.edit "button"}}
-            </button>
-          </div>
-          <div class="teriock-block-display-divider"></div>
-          <div class="details-taxonomy">
-            {{#each factions as |tag|}}
-              <span class="details-tag" data-tooltip="{{ tag.tooltip }}">
-                {{ tag.label }}
-              </span>
-            {{else}}
-              <span class="tsubtle">
-                {{localize "TERIOCK.ACTOR.NoFactions"}}
-              </span>
-            {{/each}}
-            {{!-- prettier-ignore --}}
-            <button
-              id="{{ appId }}-factions"
-              class="details-edit tbutton"
-              type="button"
-              data-action="updatePaths"
-              data-icon="{{ TERIOCK.DISPLAY.icons.manifest.document.faction }}"
-              data-paths="system.factions"
-              data-tooltip="TERIOCK.ACTOR.EditFactions"
+              data-icon="{{ TERIOCK.DISPLAY.icons.manifest.socialStatus.level }}"
+              data-paths="system.socialStatus system.factions system.families system.traits system.undeadLevel"
+              data-title="TERIOCK.ACTOR.Identity"
+              data-tooltip="CONTROLS.CommonEdit"
               {{disabled (not editable)}}
             >
               {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.edit "button"}}

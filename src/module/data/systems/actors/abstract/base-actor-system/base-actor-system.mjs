@@ -141,10 +141,12 @@ export default class BaseActorSystem
    */
   get _scalingTags() {
     const icons = TERIOCK.DISPLAY.icons.manifest;
-    return [{ icon: icons.ui.level, label: _loc("TERIOCK.ACTOR.SCALED.lvl", { number: this.scaling.lvl }) }, {
-      icon: icons.species.br,
-      label: _loc("TERIOCK.ACTOR.SCALED.br", { number: this.scaling.br }),
-    }, { icon: icons.species.size, label: _loc("TERIOCK.ACTOR.SCALED.size", { number: this.size.value }) }];
+    return [
+      { icon: icons.ui.level, label: _loc("TERIOCK.ACTOR.SCALED.lvl", { number: this.scaling.lvl }) },
+      this.scaling.basis === "br"
+      && { icon: icons.species.br, label: _loc("TERIOCK.ACTOR.SCALED.br", { number: this.scaling.br }) },
+      { icon: icons.species.size, label: _loc("TERIOCK.ACTOR.SCALED.size", { number: this.size.value }) },
+    ].filter(Boolean);
   }
 
   /** @inheritDoc */
@@ -171,11 +173,7 @@ export default class BaseActorSystem
           "TERIOCK.ATTRIBUTE.Attributes",
           this._attributeTags,
         ),
-        ...Panel.toChips(
-          TERIOCK.DISPLAY.icons.manifest.socialStatus.level,
-          "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
-          [TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]],
-        ),
+        ...this._socialStatusChips,
         ...this._affiliationChips,
       ],
     });

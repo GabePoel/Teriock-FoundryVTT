@@ -1,6 +1,7 @@
-import { objectMap } from "../../../../../../../utils/_module.mjs";
+import { getName, objectMap } from "../../../../../../../utils/_module.mjs";
 import { MultiChangeField } from "../../../../../../fields/_module.mjs";
 import { terrainsField } from "../../../../../../fields/tools/builders.mjs";
+import { Panel } from "../../../../../../pseudo-documents/_module.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
@@ -68,6 +69,21 @@ export default function ActorMovementPart(Base) {
         suppressBehaviors: new Set(tokens.flatMap(t => t.getQualifiedBehaviors("suppress"))),
         terrains: new Set(tokens.flatMap(t => Array.from(t.terrains))),
       };
+    }
+
+    /**
+     * Terrain panel chips, one per terrain.
+     * @returns {Teriock.Panels.PanelChip[]}
+     */
+    get _terrainChips() {
+      return Panel.toChips(
+        TERIOCK.DISPLAY.icons.manifest.ui.terrain,
+        "TERIOCK.TERRAIN.FIELDS.terrains.label",
+        Array.from(
+          this.terrains,
+          t => ({ label: TERIOCK.CONFIG.terrain.terrains[t]?.label ?? getName(`terrain:${t}`) }),
+        ),
+      );
     }
 
     /**

@@ -500,6 +500,7 @@ export function factionsField(options = {}) {
  */
 export function socialStatusField(options = {}) {
   return nullLevelField(TERIOCK.CONFIG.socialStatus.levels, {
+    info: "core:social-status",
     label: _sloc("TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label"),
     ...options,
   });

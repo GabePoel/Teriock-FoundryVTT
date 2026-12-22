@@ -1,4 +1,4 @@
-import { asInf, checkEditable, createElement, getName } from "../../../../../../utils/_module.mjs";
+import { asInf, checkEditable, createElement } from "../../../../../../utils/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
@@ -78,17 +78,12 @@ export default function PlayableActorSheetDetailsPart(Base) {
           }];
         }),
       );
-      context.terrains = Array.from(
-        this.document.system.terrains,
-        t => TERIOCK.CONFIG.terrain.terrains[t]?.label ?? getName(`terrain:${t}`),
-      );
-      context.factions = this.document.system._affiliationTags.map(t => ({ ...t, tooltip: _loc(t.tooltip) }));
-      const socialStatuses = TERIOCK.CONFIG.socialStatus.levels;
-      context.socialStatus = {
-        data: socialStatuses[this.document.system.socialStatus]?.label ?? _loc("COMMON.None"),
-        source: socialStatuses[this.document.system._source.socialStatus]?.label ?? null,
-      };
-      context.taxonomy = this.document.system._taxonomyTags.map(t => ({ ...t, tooltip: _loc(t.tooltip) }));
+      context.terrainChips = this.document.system._terrainChips;
+      context.detailsChips = [
+        ...this.document.system._socialStatusChips,
+        ...this.document.system._affiliationChips,
+        ...this.document.system._taxonomyChips,
+      ];
       const sourceWeight = this.document.system.weight.self.clone();
       context.weight = {
         data: this.document.system.weight.self.tag,
