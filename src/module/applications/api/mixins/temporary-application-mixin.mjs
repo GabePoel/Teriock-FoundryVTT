@@ -35,7 +35,7 @@ export default function TemporaryApplicationMixin(Base) {
       const row = /** @type {HTMLElement|null} */ (target.closest("[data-uuid]") ?? target);
       if (!row?.dataset.uuid) { return; }
       const doc = await fromUuid(row.dataset.uuid);
-      await doc?.sheet?.render(true);
+      await doc?.display();
     }
 
     /**

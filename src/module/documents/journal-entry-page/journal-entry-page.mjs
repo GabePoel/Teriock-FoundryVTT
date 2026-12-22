@@ -92,6 +92,16 @@ export default class TeriockJournalEntryPage
     return out;
   }
 
+  /** @inheritDoc */
+  async display() {
+    const sheet = this.parent?.sheet;
+    if (!sheet) { return; }
+    this.revealedSubpage = true;
+    const out = sheet.render({ force: true, pageId: this.id });
+    this.revealedSubpage = false;
+    await out;
+  }
+
   /**
    * Roll data.
    * @returns {object}

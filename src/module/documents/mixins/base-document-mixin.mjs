@@ -521,6 +521,14 @@ export default function BaseDocumentMixin(Base) {
     }
 
     /**
+     * Open an application to view this.
+     * @returns {Promise<void>}
+     */
+    async display() {
+      await this.sheet?.render(true);
+    }
+
+    /**
      * Duplicates the document within its parent.
      * @param {object} [data]
      * @returns {Promise<ChildDocument>}

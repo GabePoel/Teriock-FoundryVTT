@@ -234,6 +234,6 @@ export default class TrackedCondition
       openable: true,
       title: _loc("TERIOCK.SELECT.Source"),
     });
-    await source?.sheet?.render(true);
+    await source?.display();
   }
 }

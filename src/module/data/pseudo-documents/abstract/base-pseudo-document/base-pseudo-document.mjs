@@ -374,6 +374,14 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
   }
 
   /**
+   * Open an application to view this.
+   * @returns {Promise<void>}
+   */
+  async display() {
+    await this.sheet?.render(true);
+  }
+
+  /**
    * Duplicate this pseudo-document.
    * @returns {Promise<BasePseudoDocument>}
    */

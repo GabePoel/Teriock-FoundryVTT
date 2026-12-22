@@ -85,9 +85,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       onClick: async (_ev, li) => {
         const message = game.messages.get(li.dataset.messageId);
         const doc = await fromUuid(message?.system?.origin);
-        if (!doc) { return; }
-        if (doc.documentName === "JournalEntryPage") { await doc.parent.sheet.render({ force: true, pageId: doc.id }); }
-        else { await doc.sheet?.render({ force: true, mode: "view" }); }
+        await doc?.display();
       },
       visible: li => {
         const message = game.messages.get(li.dataset.messageId);

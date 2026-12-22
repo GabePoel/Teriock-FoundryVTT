@@ -29,10 +29,7 @@ export default class ConditionSheet extends DependeeSheet {
     if (this.document.isStatus && game.settings.get("teriock", "openConditionsAsJournalEntryPages")) {
       const journal = await fromUuid(TERIOCK.CONST.CONDITIONS_JOURNAL_UUID);
       const page = journal?.pages.find((p) => p.system.slug === this.document.system.slug);
-      if (journal && page) {
-        await journal.sheet.render(true);
-        journal.sheet.goToPage(page.id);
-      }
+      await page?.display();
     }
     return super.render(options);
   }

@@ -302,7 +302,7 @@ export default class BaseAffinity
       label: _loc("TERIOCK.DOCUMENT.OpenSource"),
       onClick: async () => {
         const source = await this.sourceCondition?.getCondition() ?? this.getNearestDocument();
-        await source.sheet.render(true);
+        await source.display();
       },
     }];
   }

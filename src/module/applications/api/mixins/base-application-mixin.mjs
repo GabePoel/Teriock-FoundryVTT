@@ -40,7 +40,7 @@ export default function BaseApplicationMixin(Base) {
       if (target.dataset.uuid) {
         const uuid = target.dataset.uuid;
         const document = await (this.document?.fetchFromUuid?.(uuid) ?? foundry.utils.fromUuid(uuid));
-        await document?.sheet?.render(true);
+        await document?.display();
       }
     }
 

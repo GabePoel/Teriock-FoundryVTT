@@ -21,7 +21,7 @@ export default function EmbeddableDataMixin(Base) {
   class EmbeddableData extends Base {
     /** @inheritDoc */
     get _embedActions() {
-      const actions = { openDoc: { primary: async () => this.sheet.render(true) } };
+      const actions = { openDoc: { primary: async () => this.display() } };
       for (const embedIcon of this._embedIcons) {
         if (embedIcon.action && embedIcon.onClick) { actions[embedIcon.action] = { primary: embedIcon.onClick }; }
       }
@@ -108,7 +108,7 @@ export default function EmbeddableDataMixin(Base) {
         label: _loc("TERIOCK.DOCUMENT.OpenSource"),
         onClick: async () => {
           const resolved = await this.getMaster?.();
-          if (resolved) { await resolved.sheet?.render(true); }
+          if (resolved) { await resolved.display(); }
         },
         visible: () => this.master?.isViewer && relative?.uuid !== this.master?.uuid,
       }, {
@@ -127,7 +127,7 @@ export default function EmbeddableDataMixin(Base) {
     onEmbed(element) {
       element.querySelector(`.teriock-block[data-uuid="${this.uuid}"]`)?.addEventListener(
         "click",
-        () => this.sheet.render(true),
+        () => this.display(),
       );
       super.onEmbed?.(element);
     }

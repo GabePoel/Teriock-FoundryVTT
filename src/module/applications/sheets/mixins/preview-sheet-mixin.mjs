@@ -60,13 +60,7 @@ export default function PreviewSheetMixin(Base) {
      */
     static async _onOpenIdentifier(_event, target) {
       const doc = await fromIdentifier(target.dataset.identifier);
-      if (doc?.documentName === "JournalEntryPage") {
-        const journal = doc.parent;
-        await journal?.sheet?.render(true);
-        journal?.sheet?.goToPage(doc.id);
-      } else {
-        doc?.sheet?.render(true);
-      }
+      await doc?.display();
     }
 
     /** @type {Record<string, BasePreviewModel>} */
