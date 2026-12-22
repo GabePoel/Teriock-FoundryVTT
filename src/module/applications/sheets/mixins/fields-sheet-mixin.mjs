@@ -19,12 +19,13 @@ export default function FieldsSheetMixin(Base) {
    */
   class FieldsSheet extends Base {
     /**
-     * Open a text field's editor.
+     * Toggle a text field's editor, saving it when closed.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
      */
     static #onEditField(_event, target) {
-      target.closest(":has(prose-mirror)").querySelector("prose-mirror").open = true;
+      const editor = target.closest(":has(prose-mirror)").querySelector("prose-mirror");
+      editor.open = !editor.open;
     }
 
     /**

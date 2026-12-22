@@ -92,16 +92,12 @@
       display: none;
     }
 
-    :has(+ table),
-    :has(+ .teriock-panel-table) {
+    :has(+ :is(table, .teriock-panel-table):last-child) {
       margin-bottom: 0;
-      padding-bottom: 0;
     }
 
-    table + *,
-    .teriock-panel-table + * {
+    :is(table, .teriock-panel-table):first-child + * {
       margin-top: 0;
-      padding-top: 0;
     }
   }
 }
