@@ -107,9 +107,7 @@ export default class AbstractSuggestionElement extends AbstractFormInputElement 
   /** @inheritDoc */
   _buildElements() {
     this._primaryInput = createElement("input", { placeholder: this.getAttribute("placeholder") ?? "", type: "text" });
-    const group = createElement("div", { className: "input-group" });
-    group.append(this._primaryInput);
-    return [group];
+    return [createElement("div", { childNodes: [this._primaryInput], className: "input-group" })];
   }
 
   /** @inheritDoc */

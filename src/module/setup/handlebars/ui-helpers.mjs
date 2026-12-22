@@ -12,6 +12,7 @@ function infoIcon(identifier, options = { hash: {} }) {
   const { dataset = {}, noImg, noTable } = options.hash;
   const tooltipClass = toClass([noImg && "teriock-no-img", noTable && "teriock-no-table"]);
   const anchor = createElement("a", {
+    childNodes: [makeIconElement(TERIOCK.DISPLAY.icons.manifest.ui.info, "light")],
     className: "teriock-info-icon",
     dataset: {
       action: "openInfo",
@@ -22,7 +23,6 @@ function infoIcon(identifier, options = { hash: {} }) {
       ...dataset,
     },
   });
-  anchor.append(makeIconElement(TERIOCK.DISPLAY.icons.manifest.ui.info, "light"));
   return new Handlebars.SafeString(anchor.outerHTML);
 }
 

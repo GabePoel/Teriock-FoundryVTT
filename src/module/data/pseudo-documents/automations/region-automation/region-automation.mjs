@@ -135,9 +135,13 @@ export default class RegionAutomation
       canCreateBehavior: editable,
       tab: { cssClass: "active", group: "regionBehaviors", id: "behaviors" },
     });
-    const container = createElement("div", { className: "region-config teriock-full-width" });
-    container.append(foundry.utils.parseHTML(html));
-    editor.append(document.createElement("hr"), container);
+    editor.append(
+      document.createElement("hr"),
+      createElement("div", {
+        childNodes: [foundry.utils.parseHTML(html)],
+        className: "region-config teriock-full-width",
+      }),
+    );
     return editor;
   }
 

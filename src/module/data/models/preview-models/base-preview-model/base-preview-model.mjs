@@ -262,16 +262,11 @@ export default class BasePreviewModel extends BaseDataModel {
 
   /** @inheritDoc */
   _getEditorFormsSync(config = {}) {
-    const container = createElement("div", { className: "teriock-form-container" });
-    for (
-      const pathsArrays of [this._formPathsSelect.sort(this.fieldSorter), this._formPathsTernary.sort(this.fieldSorter)]
-    ) {
-      if (!pathsArrays.length) { continue; }
-      const group = createElement("div", { className: "ttable" });
-      this._makeFormGroups(pathsArrays, config).forEach(fg => group.append(fg));
-      container.append(group);
-    }
-    return container;
+    const pathsArrays = [this._formPathsSelect.sort(this.fieldSorter), this._formPathsTernary.sort(this.fieldSorter)];
+    const groups = pathsArrays.filter(paths => paths.length).map(paths =>
+      createElement("div", { childNodes: this._makeFormGroups(paths, config), className: "ttable" })
+    );
+    return createElement("div", { childNodes: groups, className: "teriock-form-container" });
   }
 
   /** @inheritDoc */
@@ -290,9 +285,7 @@ export default class BasePreviewModel extends BaseDataModel {
       const label = group.querySelector("label");
       if (label) { label.className = "tsubtle"; }
     }
-    const outerContainer = createElement("div", { className: "tgrid-item" });
-    outerContainer.append(group);
-    return outerContainer;
+    return createElement("div", { childNodes: [group], className: "tgrid-item" });
   }
 
   /**

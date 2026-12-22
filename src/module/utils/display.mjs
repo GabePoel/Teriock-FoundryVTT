@@ -14,15 +14,16 @@ import { toSlug } from "./string.mjs";
  * Create an element with pre-defined attributes. These can use the normal foundry "." notation.
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tagName
- * @param {Partial<HTMLElementTagNameMap[K]> & object} [attributes]
+ * @param {Partial<HTMLElementTagNameMap[K]> & { childNodes?: (Node|string)[] } & object} [attributes]
  * @returns {HTMLElementTagNameMap[K]}
  */
-export function createElement(tagName, attributes = {}) {
+export function createElement(tagName, { childNodes = [], ...attributes } = {}) {
   const element = document.createElement(tagName);
   for (const [k, v] of Object.entries(foundry.utils.flattenObject(attributes))) {
     if (k.includes(".")) { foundry.utils.setProperty(element, k, v); }
     else { element[k] = v; }
   }
+  element.append(...childNodes);
   return element;
 }
 

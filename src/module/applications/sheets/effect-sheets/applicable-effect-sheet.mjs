@@ -93,11 +93,17 @@ export default class ApplicableEffectSheet
   _replaceHTML(result, content, options) {
     super._replaceHTML(result, content, options);
     if (!result.duration) { return; }
-    const container = createElement("ul", { className: "notification-container" });
-    const li = createElement("li", { className: "notification info" });
-    li.append(createElement("span", { innerText: _loc("TERIOCK.EFFECT.DurationTip") }));
-    container.append(li);
-    result.duration.prepend(container);
+    result.duration.prepend(
+      createElement("ul", {
+        childNodes: [
+          createElement("li", {
+            childNodes: [createElement("span", { innerText: _loc("TERIOCK.EFFECT.DurationTip") })],
+            className: "notification info",
+          }),
+        ],
+        className: "notification-container",
+      }),
+    );
   }
 }
 

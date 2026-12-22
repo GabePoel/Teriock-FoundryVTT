@@ -116,24 +116,25 @@ function formUpdater(model, options = { hash: {} }) {
     Object.assign(displayElement.dataset, { tooltipClass: "teriock-updater-tooltip", tooltipHtml: tooltip });
   }
   if (icon) {
-    const iconContainerElement = createElement("span", {
-      className: "teriock-updater-icon",
-      dataset: { tooltip: label, tooltipClass: "" },
-    });
     const iconElement = createElement("i", { className: makeIconClass(icon, "light") });
     if (color) { iconElement.style.color = color; }
-    iconContainerElement.append(iconElement);
-    displayElement.append(iconContainerElement);
+    displayElement.append(
+      createElement("span", {
+        childNodes: [iconElement],
+        className: "teriock-updater-icon",
+        dataset: { tooltip: label, tooltipClass: "" },
+      }),
+    );
   }
   const valueElement = createElement("span", {
+    childNodes: [
+      createElement("span", {
+        className: toClass(["teriock-updater-data", isPlaceholder && "teriock-form-placeholder"]),
+        innerHTML: data,
+      }),
+    ],
     className: formClasses(model, { hash: { changed, cssClass: "teriock-updater-value", fixed, path } }),
   });
-  valueElement.append(
-    createElement("span", {
-      className: toClass(["teriock-updater-data", isPlaceholder && "teriock-form-placeholder"]),
-      innerHTML: data,
-    }),
-  );
   if (String(data) !== String(source) || isChanged) {
     valueElement.append(
       createElement("span", {
@@ -149,7 +150,7 @@ function formUpdater(model, options = { hash: {} }) {
       abbreviationElement.append(
         createElement("span", {
           className: "teriock-updater-abbreviation-text",
-          dataset: { tooltip: _loc(abbreviationTooltip), tooltipClass: "" },
+          dataset: { tooltip: abbreviationTooltip, tooltipClass: "" },
           textContent: _loc(abbreviation),
         }),
       );
@@ -193,17 +194,18 @@ function formUpdaterTooltip(model, options = { hash: {} }) {
   const tooltipElement = createElement("div", { className: "teriock-updater-tooltip-container" });
   for (const [key, value] of Object.entries(entries)) {
     if (value == null || value === "") { continue; }
-    const entryElement = createElement("div", {
-      className: `teriock-updater-tooltip-entry teriock-updater-tooltip-${key}`,
-    });
-    entryElement.append(
-      createElement("label", {
-        className: "teriock-updater-tooltip-label",
-        textContent: _loc(`TERIOCK.SHEETS.UPDATE.${key}`),
+    tooltipElement.append(
+      createElement("div", {
+        childNodes: [
+          createElement("label", {
+            className: "teriock-updater-tooltip-label",
+            textContent: _loc(`TERIOCK.SHEETS.UPDATE.${key}`),
+          }),
+          createElement("span", { className: "teriock-updater-tooltip-value", innerHTML: value }),
+        ],
+        className: `teriock-updater-tooltip-entry teriock-updater-tooltip-${key}`,
       }),
-      createElement("span", { className: "teriock-updater-tooltip-value", innerHTML: value }),
     );
-    tooltipElement.append(entryElement);
   }
   if (!tooltipElement.childElementCount) { return new Handlebars.SafeString(""); }
   if (options.hash.label) {
@@ -220,12 +222,12 @@ function formUpdaterTooltip(model, options = { hash: {} }) {
  * @returns {Handlebars.SafeString}
  */
 function formIcon(field, options = {}) {
-  const group = createElement("label", { className: "teriock-icon-input-group" });
-  const input = field.toInput(options.hash);
   const icon = makeIconElement(options.hash.icon, "solid");
-  icon.dataset.tooltip = _loc(field.label);
-  group.append(...[icon, input]);
-  return new Handlebars.SafeString(group.outerHTML);
+  icon.dataset.tooltip = field.label;
+  return new Handlebars.SafeString(
+    createElement("label", { childNodes: [icon, field.toInput(options.hash)], className: "teriock-icon-input-group" })
+      .outerHTML,
+  );
 }
 
 /**

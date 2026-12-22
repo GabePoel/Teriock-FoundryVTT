@@ -80,22 +80,23 @@ export default class MorphAutomation
   async getEditor(config = {}) {
     const editor = await super.getEditor(config);
     if (!this.sheet?.isEditable) { return editor; }
-    const buttons = createElement("div", { className: "form-fields teriock-button-row" });
-    buttons.append(
-      ...Object.entries(TERIOCK.CONFIG.morph.presets).map(([preset, { label }]) =>
-        createElement("button", {
-          dataset: { action: "applyMorphPreset", preset, uuid: this.uuid },
-          textContent: label,
-          type: "button",
-        })
-      ),
-    );
-    const group = createElement("div", { className: "form-group" });
-    group.append(
-      createElement("label", { textContent: _loc("TERIOCK.MORPH.FIELDS.morph.presets.label") }),
-      buttons,
-      createElement("p", { className: "hint", textContent: _loc("TERIOCK.MORPH.FIELDS.morph.presets.hint") }),
-    );
+    const group = createElement("div", {
+      childNodes: [
+        createElement("label", { textContent: _loc("TERIOCK.MORPH.FIELDS.morph.presets.label") }),
+        createElement("div", {
+          childNodes: Object.entries(TERIOCK.CONFIG.morph.presets).map(([preset, { label }]) =>
+            createElement("button", {
+              dataset: { action: "applyMorphPreset", preset, uuid: this.uuid },
+              textContent: label,
+              type: "button",
+            })
+          ),
+          className: "form-fields teriock-button-row",
+        }),
+        createElement("p", { className: "hint", textContent: _loc("TERIOCK.MORPH.FIELDS.morph.presets.hint") }),
+      ],
+      className: "form-group",
+    });
     editor.querySelector(`[name="${this.localPath}.transformationLevel"]`)?.closest(".form-group")?.before(group);
     return editor;
   }

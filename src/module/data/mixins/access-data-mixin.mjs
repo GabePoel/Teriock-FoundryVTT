@@ -66,9 +66,10 @@ export default function AccessDataMixin(Base) {
      * @returns {HTMLDivElement}
      */
     _getEditorFormsSync(config = {}) {
-      const group = createElement("div", { className: "teriock-form-container standard-form" });
-      this._makeFormGroups(this._formPaths, config).forEach(fg => group.append(fg));
-      return group;
+      return createElement("div", {
+        childNodes: this._makeFormGroups(this._formPaths, config),
+        className: "teriock-form-container standard-form",
+      });
     }
 
     /**
@@ -112,12 +113,13 @@ export default function AccessDataMixin(Base) {
       return cleanedPaths.map(p => {
         if (p === "hr") { return document.createElement("hr"); }
         if (typeof p === "string") { return this._makeFormGroup(p, {}, {}, config); }
-        const fieldset = createElement("fieldset", { className: "teriock-full-width teriock-form-container" });
-        fieldset.append(
-          createElement("legend", { textContent: _loc(p.legend) }),
-          ...this._makeFormGroups(p.paths, config),
-        );
-        return fieldset;
+        return createElement("fieldset", {
+          childNodes: [
+            createElement("legend", { textContent: _loc(p.legend) }),
+            ...this._makeFormGroups(p.paths, config),
+          ],
+          className: "teriock-full-width teriock-form-container",
+        });
       });
     }
 

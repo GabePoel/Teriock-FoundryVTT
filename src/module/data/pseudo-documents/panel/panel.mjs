@@ -1,5 +1,5 @@
 import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
-import { createElement, makeIcon, mergeMetadata, toClass, toId } from "../../../utils/_module.mjs";
+import { createElement, makeIconElement, mergeMetadata, toClass, toId } from "../../../utils/_module.mjs";
 import { associationsField, nullStringField } from "../../fields/tools/builders.mjs";
 import { BasePseudoDocument } from "../abstract/_module.mjs";
 
@@ -27,31 +27,34 @@ export default class Panel extends BasePseudoDocument {
     for (const table of container.querySelectorAll("table")) {
       if (table.closest(".teriock-panel-table")) { continue; }
       const tableId = `${rootId}-table-${index++}`;
-      const wrap = createElement("div", {
-        className: toClass(["teriock-panel-subsection teriock-panel-table collapsible", collapsed && "collapsed"]),
-        dataset: { collapsibleId: tableId },
-      });
-      const title = createElement("div", {
-        className: "teriock-panel-subsection-title",
-        dataset: { action: "toggleCollapse" },
-        innerHTML: `
-        <div class="teriock-panel-subsection-icon">${
-          makeIcon(TERIOCK.DISPLAY.icons.manifest.document.table, "light")
-        }</div>
-        <div class="teriock-panel-subsection-name">${_loc("EDITOR.Table")}</div>
-        <div class="teriock-panel-subsection-expander">${
-          makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.menuOpen, "light")
-        }</div>`,
-      });
-      const content = createElement("div", { className: "teriock-panel-subsection-content" });
       const spacer = createElement("div", {
         className: "teriock-panel-subsection-spacer",
         dataset: { scrollableId: tableId },
       });
+      const wrap = createElement("div", {
+        childNodes: [
+          createElement("div", {
+            childNodes: [
+              createElement("div", {
+                childNodes: [makeIconElement(TERIOCK.DISPLAY.icons.manifest.document.table, "light")],
+                className: "teriock-panel-subsection-icon",
+              }),
+              createElement("div", { className: "teriock-panel-subsection-name", textContent: _loc("EDITOR.Table") }),
+              createElement("div", {
+                childNodes: [makeIconElement(TERIOCK.DISPLAY.icons.manifest.ui.menuOpen, "light")],
+                className: "teriock-panel-subsection-expander",
+              }),
+            ],
+            className: "teriock-panel-subsection-title",
+            dataset: { action: "toggleCollapse" },
+          }),
+          createElement("div", { childNodes: [spacer], className: "teriock-panel-subsection-content" }),
+        ],
+        className: toClass(["teriock-panel-subsection teriock-panel-table collapsible", collapsed && "collapsed"]),
+        dataset: { collapsibleId: tableId },
+      });
       table.replaceWith(wrap);
       spacer.append(table);
-      content.append(spacer);
-      wrap.append(title, content);
     }
     return container.innerHTML;
   }

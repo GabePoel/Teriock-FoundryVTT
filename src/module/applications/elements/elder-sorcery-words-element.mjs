@@ -1,5 +1,5 @@
 import ElderSorceryWordsModel from "../../data/models/elder-sorcery-words-model/elder-sorcery-words-model.mjs";
-import { makeIconClass } from "../../utils/_module.mjs";
+import { createElement, makeIconClass } from "../../utils/_module.mjs";
 import { TeriockDialog } from "../api/_module.mjs";
 
 const { AbstractFormInputElement } = foundry.applications.elements;
@@ -79,19 +79,18 @@ export default class HTMLElderSorceryWordsElement extends AbstractFormInputEleme
       word: new StringField({ blank: false, required: true }),
     };
     const rootId = foundry.utils.randomID();
-    const container = document.createElement("div");
-    container.className = "teriock-form-container";
-    for (const [name, field] of Object.entries(fields)) {
-      container.append(
-        field.toFormGroup({ label: `${prefix}.${name}`, localize: true, rootId }, {
-          autofocus: name === "word",
-          name,
-          value: name === "word" ? "" : HTMLElderSorceryWordsElement.#lastAdded[name],
-        }),
-      );
-    }
-    const content = document.createElement("div");
-    content.append(container);
+    const content = createElement("div", {
+      childNodes: [createElement("div", {
+        childNodes: Object.entries(fields).map(([name, field]) =>
+          field.toFormGroup({ label: `${prefix}.${name}`, localize: true, rootId }, {
+            autofocus: name === "word",
+            name,
+            value: name === "word" ? "" : HTMLElderSorceryWordsElement.#lastAdded[name],
+          })
+        ),
+        className: "teriock-form-container",
+      })],
+    });
     const data = await TeriockDialog.input({
       content,
       window: {
