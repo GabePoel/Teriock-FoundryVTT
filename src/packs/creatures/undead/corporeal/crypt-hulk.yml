@@ -23,7 +23,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -75,7 +75,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -106,7 +106,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -134,12 +133,13 @@ items:
           <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-          increased to 1 if they were less than that value. However, the target's maximum
+          increased to 1 if they were less than that value. However, the @Identifier[core:targets]{target}'s maximum
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-          halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
-          @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a
-          @Identifier[effect:revival]{revival effect} although it acts as one. These effects apply at the start of the
-          target's next @Identifier[core:turns]{turn}.</p><section class="teriock-section"
+          halved to a minimum of 1. This @Identifier[core:effects]{effect} lasts until the
+          @Identifier[core:targets]{target} completes a @Identifier[core:short-rest]{short rest}. This does not
+          <em>count</em> as a @Identifier[effect:revival]{revival effect} although it acts as one. These
+          @Identifier[core:effects]{effects} apply at the start of the @Identifier[core:targets]{target}'s next
+          @Identifier[core:turns]{turn}.</p><section class="teriock-section"
           data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section
           class="teriock-section" data-section="proficient"><p>@Identifier[core:targets]{Target} has all
@@ -147,9 +147,9 @@ items:
           restored, but its maximum @Identifier[core:hit-points-and-mana-points]{HP} and
           @Identifier[core:hit-points-and-mana-points]{MP} are still halved. This does not count as a
           @Identifier[effect:healing]{healing effect} or a @Identifier[effect:revival]{revival
-          effect}.</p></section><section class="teriock-section" data-section="fluent"><p>Target's
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are no
-          longer halved.}.</p></section>
+          effect}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>@Identifier[core:targets]{Target}'s @Identifier[core:hit-points-and-mana-points]{HP}
+          and @Identifier[core:hit-points-and-mana-points]{MP} are no longer halved.}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/jumpstart-animate-dead.webp
         name: Jumpstart Animate Dead
         system:
@@ -222,7 +222,6 @@ items:
               triggers:
                 - shortRest
               type: trigger
-          kind: normal
           limitation: <p>Allies only.</p>
           powerSources:
             - magical
@@ -248,7 +247,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -280,7 +279,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -311,7 +310,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -412,7 +411,6 @@ items:
             - reanimation
           elements:
             - necromancy
-          kind: normal
           piercing:
             raw: 2
           powerSources:
@@ -432,9 +430,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -447,7 +446,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -471,7 +469,9 @@ items:
         _key: "!actors.items.effects!24d635e2d6a39d07.24d635e2d6a39d07.wNNL6MHg98m63m7E"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-        description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+        description: >-
+          <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} within 120 feet.</p>
         img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
         name: Ethereal Senses
         system:
@@ -495,7 +495,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -515,12 +514,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
         description: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+          @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are
+          doing so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+          @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+          @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This
+          does not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
           @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
         img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
         name: Healing Sensitivity
@@ -536,7 +535,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - magical
@@ -554,8 +553,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -568,7 +567,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -610,7 +608,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -629,12 +627,13 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.778a406e64cdfa53
         description: >-
           <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-          @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-          @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-          @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-          data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-          this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
+          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+          @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
           only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/mana-drain-grasp.webp
@@ -656,7 +655,7 @@ items:
             - revitalization
           executionTime:
             base: a2
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           reference:
@@ -670,8 +669,8 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
         description: >-
           <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-          @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-          @Identifier[keyword:transformed]{transformed}.</p>
+          @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]]
+          are maintained even if @Identifier[keyword:transformed]{transformed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
         name: Undead Mind
         system:
@@ -697,7 +696,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -750,7 +749,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -770,11 +769,10 @@ items:
       br: 7
       description: >-
         <p>These beings seem to be created from protective mother @Identifier[creature:gorilla]{gorillas} twisted to
-        view allied undead as their babies. They are very healing focused and will even
-        @Identifier[ability:first-aid]{First Aid} allied living troops.</p><section class="teriock-section"
-        data-section="appearance"><p>@Identifier[creature:gorilla]{Gorillas} with no heads and empty
-        @Identifier[equipment:helm]{helmets} instead.</p></section>
-      kind: normal
+        view allied @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} as their babies. They are very
+        healing focused and will even @Identifier[ability:first-aid]{First Aid} allied living troops.</p><section
+        class="teriock-section" data-section="appearance"><p>@Identifier[creature:gorilla]{Gorillas} with no heads and
+        empty @Identifier[equipment:helm]{helmets} instead.</p></section>
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/crypt-hulk.webp
         ring: true
@@ -817,7 +815,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -839,7 +837,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -854,7 +852,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -906,7 +903,6 @@ items:
         - body-parts
         - natural-armor
         - skin
-      kind: intrinsic
       powerSources:
         - martial
       range:
@@ -937,7 +933,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -960,7 +956,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -978,7 +974,6 @@ items:
         - claws
       damage:
         base: 1d6
-      kind: intrinsic
       powerSources:
         - martial
       reference:

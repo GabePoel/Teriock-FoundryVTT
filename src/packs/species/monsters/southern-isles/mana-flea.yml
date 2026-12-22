@@ -184,17 +184,17 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.18371c254c379643
     description: >-
-      <section class="teriock-section" data-section="hit"><p>You bury yourself into the body of the creature you're
-      infesting. On your own, this does nothing. But if many creatures are infested in someone, they start taking
-      negative consequences. For every 25 creatures [[lookup @this.doc.name]]ed into the target, they lose 1
-      @Identifier[core:hit-points-and-mana-points]{mana die}. If they have no
+      <section class="teriock-section" data-section="hit"><p>You bury yourself into the body of the
+      @Pack[teriock.creatures]{creature} you're infesting. On your own, this does nothing. But if many
+      @Pack[teriock.creatures]{creatures} are infested in someone, they start taking negative consequences. For every 25
+      @Pack[teriock.creatures]{creatures} [[lookup @this.doc.name]]ed into the @Identifier[core:targets]{target}, they
+      lose 1 @Identifier[core:hit-points-and-mana-points]{mana die}. If they have no
       @Identifier[core:hit-points-and-mana-points]{mana dice} remaining, they become
       @Identifier[condition:paralyzed]{paralyzed}. At that point, if 25 additional infestations occur, the
       @Identifier[core:targets]{target} is dealt enough @Identifier[drain:mana]{mana drain} to
-      @Identifier[condition:dead]{dead} kill them the next time they fall
-      @Identifier[condition:unconscious]{unconscious}. While infested in someone, you cannot be
-      @Identifier[core:targets]{target} by @Identifier[interaction:attack]{attacks}, but you are
-      @Identifier[condition:paralyzed]{paralyzed}.</p></section>
+      @Identifier[condition:dead]{kill} them the next time they fall @Identifier[condition:unconscious]{unconscious}.
+      While infested in someone, you cannot be @Identifier[core:targets]{target} by
+      @Identifier[interaction:attack]{attacks}, but you are @Identifier[condition:paralyzed]{paralyzed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/mana-flea-infest.webp
     name: Mana Flea Infest
     system:
@@ -266,6 +266,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -296,6 +297,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -317,9 +319,10 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.aabfb819467784f3
     description: >-
       <p>Deal [[/drain 1d4[mana]]]{1d4 mana} @UUID[Compendium.teriock.rules.JournalEntry.drain00000000000]{drain} to the
-      target. If this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-      @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only part
-      of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
+      @Identifier[core:targets]{target}. If this @Identifier[condition:dead]{kills} the
+      @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
+      @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
+      @Identifier[effect:revitalization]{revitalization effect}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/very-slow-mana-drain.webp
     name: Very Slow Mana Drain
     system:

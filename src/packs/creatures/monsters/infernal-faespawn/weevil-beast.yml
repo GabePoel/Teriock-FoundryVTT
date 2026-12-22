@@ -23,7 +23,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -55,7 +55,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -90,7 +90,6 @@ items:
           delivery: bite
           executionTime:
             base: a2
-          kind: normal
           powerSources:
             - martial
           reference:
@@ -114,7 +113,6 @@ items:
           competence:
             raw: 1
           delivery: bite
-          kind: normal
           limitation: <p>@Wiki[Category:Plant trait creatures]{Plant creatures} only.</p>
           powerSources:
             - martial
@@ -143,7 +141,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -181,7 +178,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -209,7 +205,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -240,7 +236,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -265,14 +261,15 @@ items:
           @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or revert a
           @Identifier[keyword:transformed]{minor transformation}. The @Identifier[core:size]{size} of the tree is equal
           to the @Identifier[core:targets]{target's} @Identifier[core:size]{size} prior to being
-          @Identifier[keyword:transformed]{transformed}. If a treeformed creature is reduced to 0
-          @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
+          @Identifier[keyword:transformed]{transformed}. If a treeformed @Pack[teriock.creatures]{creature} is reduced
+          to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
           @Identifier[core:damage]{damage} carries over to their reverted state.</p></section><section
-          class="teriock-section" data-section="critHit"><p>If you want, the target must spend 1
-          @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
+          class="teriock-section" data-section="critHit"><p>If you want, the @Identifier[core:targets]{target} must
+          spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
           Revert}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
-          @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition turn without the target
-          being able to @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, this @Identifier[core:effects]{effect} lasts an
+          addition turn without the @Identifier[core:targets]{target} being able to
+          @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
           data-section="endCondition"><p>The break of dawn.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/treeform-ball.webp
         name: Treeform Ball
@@ -321,7 +318,6 @@ items:
               triggers:
                 - dawn
               type: trigger
-          kind: normal
           piercing:
             raw: 2
           powerSources:
@@ -344,9 +340,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -359,7 +356,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -384,8 +380,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -398,7 +394,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -420,13 +415,12 @@ items:
     system:
       br: 6
       description: >-
-        <p>These creatures are believed to been created by
+        <p>These @Pack[teriock.creatures]{creatures} are believed to been created by
         @UUID[Compendium.teriock.tables.RollTable.c602ce7a824494c1]{demon}-@UUID[Compendium.teriock.tables.RollTable.f2c29b199c990ab7]{fae}
         crossbreeds.</p>
       families:
         - infernal-faespawn
         - insect
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/weevil-beast.webp
         ring: true
@@ -474,7 +468,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Armor Voiding
@@ -495,7 +489,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -518,7 +512,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -536,7 +530,6 @@ items:
         - jaws
       damage:
         base: 1d8
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -566,7 +559,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -588,7 +581,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -603,7 +596,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -631,7 +623,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -654,7 +646,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -672,7 +664,6 @@ items:
         - claws
       damage:
         base: 1d6
-      kind: intrinsic
       powerSources:
         - martial
       reference:

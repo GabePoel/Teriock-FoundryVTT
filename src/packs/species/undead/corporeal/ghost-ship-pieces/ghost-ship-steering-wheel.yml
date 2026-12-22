@@ -6,15 +6,16 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6c02f2ec8c3f52a4
     description: >-
-      <p>You aim your weapon with deadly precision, causing @Identifier[delivery:weapon]{weapon attacks} you make to be
-      @Identifier[keyword:warded]{warded}.</p><section class="teriock-section" data-section="requirements"><p>You must
-      remain stationary until you make the @Identifier[keyword:warded]{warded}
-      @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
-      data-section="proficient"><p>If the @Identifier[delivery:weapon]{weapon attack} is
-      @Identifier[keyword:ranged]{ranged} then its range is doubled.</p></section><section class="teriock-section"
-      data-section="fluent"><p>If the @Identifier[delivery:weapon]{weapon attack} is @Identifier[keyword:ranged]{ranged}
-      then its range is instead tripled.</p></section><section class="teriock-section"
-      data-section="endCondition"><p>You move or are moved.</p></section>
+      <p>You aim your @Identifier[property:weapon]{weapon} with deadly precision, causing
+      @Identifier[delivery:weapon]{weapon attacks} you make to be @Identifier[keyword:warded]{warded}.</p><section
+      class="teriock-section" data-section="requirements"><p>You must remain stationary until you make the
+      @Identifier[keyword:warded]{warded} @Identifier[interaction:attack]{attack}.</p></section><section
+      class="teriock-section" data-section="proficient"><p>If the @Identifier[delivery:weapon]{weapon attack} is
+      @Identifier[keyword:ranged]{ranged} then its @Identifier[core:range]{range} is doubled.</p></section><section
+      class="teriock-section" data-section="fluent"><p>If the @Identifier[delivery:weapon]{weapon attack} is
+      @Identifier[keyword:ranged]{ranged} then its @Identifier[core:range]{range} is instead
+      tripled.</p></section><section class="teriock-section" data-section="endCondition"><p>You move or are
+      moved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/accuracy.webp
     name: Accuracy
     system:
@@ -140,13 +141,13 @@ effects:
       <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
       @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities} are
       those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-      @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
+      @Pack[teriock.equipment]{equipment}. You take the @Identifier[core:effects]{effect} listed below instead. If the
       @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
       @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
       @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the @Identifier[target:armament]{ability}
-      was delivered by a @Identifier[delivery:weapon]{weapon}, then the @Identifier[core:damage]{damage} has all the
-      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-      @Identifier[property:weapon]{weapon} would deal in addition to its other
+      was @Identifier[core:deliveries]{delivered} by a @Identifier[delivery:weapon]{weapon}, then the
+      @Identifier[core:damage]{damage} has all the @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage
+      types} that @Identifier[property:weapon]{weapon} would deal in addition to its other
       @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
       Take [[/damage 1d10]]{1d10} @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}:
       Take a @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
@@ -175,6 +176,7 @@ effects:
         @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with it as
         though it were a @Identifier[property:weapon]{weapon}.</p>
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -196,8 +198,8 @@ effects:
     description: >-
       <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles at
       @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the ground
-      and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30 feet per 5
-      seconds).</p>
+      and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per
+      @Identifier[core:rounds]{round} (30 feet per 5 seconds).</p>
     img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
     name: Gliding
     system:
@@ -316,6 +318,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -346,6 +349,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -376,6 +380,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -406,6 +411,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -453,6 +459,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: mixed
       maneuver: passive
       powerSources:
         - magical
@@ -471,14 +478,15 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.2e216f53b653a40d
     description: >-
       <p>[[lookup @this.doc.name]] only counts as a @Identifier[effect:mental]{mental effect} on your enemies and a
-      @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's} duration is
-      @Identifier[core:duration]{instant}.</p><aside class="notification info"><p>People may choose to fail
-      @Identifier[interaction:feat]{feat saves}.</p></aside><section class="teriock-section" data-section="fail"><p>If
-      you consider the @Identifier[core:targets]{targeted} creature to be an ally of yours, they
-      @Identifier[core:healing]{heal}. If you consider the @Identifier[core:targets]{targeted} creature to be an enemy,
-      they become @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
-      data-section="endCondition"><p>At the start of each of the enemy target's turns, they roll [[/roll 2d4]]{2d4}. On
-      a 4, this effect ends.</p></section>
+      @Identifier[effect:healing]{healing effect} on your allies. The @Identifier[core:healing]{healing's}
+      @Identifier[core:duration]{duration} is @Identifier[core:duration]{instant}.</p><aside class="notification
+      info"><p>People may choose to fail @Identifier[interaction:feat]{feat saves}.</p></aside><section
+      class="teriock-section" data-section="fail"><p>If you consider the @Identifier[core:targets]{targeted}
+      @Pack[teriock.creatures]{creature} to be an ally of yours, they @Identifier[core:healing]{heal}. If you consider
+      the @Identifier[core:targets]{targeted} @Pack[teriock.creatures]{creature} to be an enemy, they become
+      @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
+      data-section="endCondition"><p>At the start of each of the enemy @Identifier[core:targets]{target}'s turns, they
+      roll [[/roll 2d4]]{2d4}. On a 4, this @Identifier[core:effects]{effect} ends.</p></section>
     img: systems/teriock/src/assets/thumbnails/class/knight.webp
     name: Rallying Cry
     system:
@@ -642,13 +650,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
     description: >-
-      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
-      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-      @Identifier[core:healing]{healing} effect. This does not consume any of your
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and the @Identifier[core:hit-points-and-mana-points]{hit
-      die} can be rolled even if it has already been used.</p>
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+      @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are doing
+      so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+      @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+      @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This does
+      not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+      @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -719,10 +727,10 @@ effects:
       @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities that
       target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
       @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-      @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p><section
-      class="teriock-section" data-section="proficient"><p>The damage die is instead [[/damage
-      1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is instead
-      [[/damage 1d8]]{1d8}.</p></section>
+      @Identifier[interaction:attack]{attack} with them and their @Identifier[core:damage]{damage} die is now [[/damage
+      1d4]]{1d4}.</p><section class="teriock-section" data-section="proficient"><p>The @Identifier[core:damage]{damage}
+      die is instead [[/damage 1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      @Identifier[core:damage]{damage} die is instead [[/damage 1d8]]{1d8}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
     name: Offensive Martial Arts
     system:

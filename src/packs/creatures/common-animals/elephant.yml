@@ -14,15 +14,17 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf50ff94a38d2e1
         description: >-
           <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
-          @this.doc.name]] can still provoke reactions like @Identifier[ability:opportunity-attack]{Opportunity
-          Attack}.</p></aside><aside class="notification info"><p>This ability can trigger in the middle of
-          @Identifier[ability:move]{moving}. You could approach an enemy, trigger this ability, take an
-          @Identifier[ability:opportunity-attack]{Opportunity Attack} against them, keep moving towards them, and
-          trigger this ability again.</p></aside><section class="teriock-section" data-section="trigger"><p>Moving at
-          least 10 feet in a straight line towards the @Identifier[core:targets]{target} and becoming adjacent to
-          them.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
-          moves 10 feet away from you.</p></section><section class="teriock-section"
-          data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from you.</p></section>
+          @this.doc.name]] can still provoke @Identifier[maneuver:reactive]{reactions} like
+          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><aside class="notification
+          info"><p>This @Pack[teriock.abilities]{ability} can trigger in the middle of
+          @Identifier[ability:move]{moving}. You could approach an enemy, trigger this
+          @Pack[teriock.abilities]{ability}, take an @Identifier[ability:opportunity-attack]{Opportunity Attack} against
+          them, keep moving towards them, and trigger this @Pack[teriock.abilities]{ability} again.</p></aside><section
+          class="teriock-section" data-section="trigger"><p>Moving at least 10 feet in a straight line towards the
+          @Identifier[core:targets]{target} and becoming adjacent to them.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+          class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+          you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-charge.webp
         name: Battle Charge
         system:
@@ -30,7 +32,6 @@ items:
             raw: 1
           executionTime:
             base: r0
-          kind: normal
           maneuver: reactive
           piercing:
             raw: 2
@@ -62,7 +63,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -93,7 +93,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -135,7 +135,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -160,11 +159,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
         description: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section
-          class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from
-          you.</p></section><section class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target}
-          moves 20 feet away from you.</p></section>
+          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
+          @this.doc.name]] can still provoke @Identifier[maneuver:reactive]{reactions} like
+          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+          class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+          you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
         name: Knockback
         system:
@@ -179,7 +179,6 @@ items:
               type: move
           competence:
             raw: 1
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -206,7 +205,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -234,7 +233,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -265,7 +264,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -296,7 +295,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -341,7 +340,6 @@ items:
             raw: 1
           executionTime:
             base: r0
-          kind: normal
           maneuver: reactive
           piercing:
             raw: 2
@@ -397,7 +395,6 @@ items:
               type: combat
           featSaveAttribute: int
           interaction: feat
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -418,7 +415,8 @@ items:
         description: >-
           <p>You @Identifier[keyword:resistance]{resist} being
           @Identifier[condition:frightened]{frightened}.</p><section class="teriock-section"
-          data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
+          data-section="endCondition"><p>You @Identifier[condition:dead]{die} or 1 minute passes without
+          @Identifier[core:combat]{combat}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
         name: Battle Cry Resistance
         system:
@@ -439,7 +437,6 @@ items:
           executionTime:
             base: a0
           interaction: manifest
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -459,9 +456,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -474,7 +472,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -499,8 +496,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -513,7 +510,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -548,7 +544,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -575,11 +570,11 @@ items:
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
-          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
-          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
-          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
-          @Identifier[core:damage]{damage} again.</p></section>
+          have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+          @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+          @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -592,7 +587,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -612,7 +606,6 @@ items:
       families:
         - elephant
         - mammal
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/elephant.webp
         ring: true
@@ -652,7 +645,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -674,7 +667,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -689,7 +682,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -713,7 +705,6 @@ items:
         - body-parts
         - natural-armor
         - skin
-      kind: intrinsic
       powerSources:
         - martial
       range:
@@ -745,7 +736,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -766,7 +757,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -790,7 +781,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -806,7 +797,6 @@ items:
         - jaws
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -843,7 +833,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Armor Voiding
@@ -864,7 +854,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -882,7 +872,6 @@ items:
         - horns
       damage:
         base: 1d8
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -912,7 +901,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -933,7 +922,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -956,7 +945,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -974,7 +963,6 @@ items:
         - trunks
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:

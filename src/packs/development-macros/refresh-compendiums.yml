@@ -3,8 +3,8 @@ _key: "!macros!phivbIVxHRzZJm8N"
 command: >-
   const packIds = scope?.packIds ?? []; let packs; if (packIds.length) packs = packIds.map((p) => game.packs.get(p));
   else packs = await teriock.applications.dialogs.selectCompendiumsDialog(); await teriock.utils.progressBar(packs,
-  _loc("TERIOCK.COMPENDIUM.RefreshingAll"), /** @param {CompendiumCollection<TeriockDocument>} p */
-  async (p) => { if (!p.locked) { await p.getIndex(); const indexes = p.index.contents.filter((d) =>
+  _loc("TERIOCK.COMPENDIUM.RefreshingAll"), /** @param {CompendiumCollection<TeriockDocument>} p */ async (p) => { if
+  (!p.locked) { await p.getIndex(); const indexes = p.index.contents.filter((d) =>
   !d?.system?._sup).sort(teriock.utils.pathSorterFactory("name")); await teriock.utils.progressBar(indexes,
   _loc("TERIOCK.COMPENDIUM.Refreshing", { name: _loc(p.title) }), async (i) => { const doc = await
   teriock.utils.resolveDocument(i); if (doc?.defaultIdentifier) { const identifier = doc.defaultIdentifier; await

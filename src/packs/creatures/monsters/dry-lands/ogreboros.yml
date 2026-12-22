@@ -30,7 +30,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - alchemical
@@ -77,7 +76,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -108,7 +106,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -143,7 +140,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -192,7 +189,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - unknown
@@ -220,7 +217,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -251,7 +248,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -328,7 +325,6 @@ items:
             unit: hour
           effectTypes:
             - poison
-          kind: normal
           powerSources:
             - alchemical
           provisions:
@@ -353,7 +349,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -397,7 +392,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -431,7 +425,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -468,7 +461,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -512,7 +504,6 @@ items:
             base: r0
           featSaveAttribute: str
           interaction: feat
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -547,7 +538,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - unknown
@@ -565,9 +556,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -580,7 +572,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -605,8 +596,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -619,7 +610,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -678,21 +668,20 @@ items:
           type: toggleChildren
       br: 14
       description: >-
-        <p>These creatures haven't been seen in Teriock in hundreds of years and are sometimes thought to just be little
-        more than a legend. [[lookup @this.doc.name]] may have other @Pack[teriock.abilities]{abilities} in addition to
-        the ones listed here.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for
-        every 1 additional size.</p></section><section class="teriock-section"
-        data-section="attributeIncrease"><p>@Identifier[ability:giant-strength]{Giant Strength} if at least
-        @Identifier[core:size]{size} 7. @Identifier[ability:supernatural-strength]{Supernatural Strength} if at least
-        @Identifier[core:size]{size} 9. @Identifier[ability:monstrous-strength]{Monstrous Strength} if at least
+        <p>These @Pack[teriock.creatures]{creatures} haven't been seen in Teriock in hundreds of years and are sometimes
+        thought to just be little more than a legend. [[lookup @this.doc.name]] may have other
+        @Pack[teriock.abilities]{abilities} in addition to the ones listed here.</p><section class="teriock-section"
+        data-section="hpIncrease"><p>Gain another hit die for every 1 additional size.</p></section><section
+        class="teriock-section" data-section="attributeIncrease"><p>@Identifier[ability:giant-strength]{Giant Strength}
+        if at least @Identifier[core:size]{size} 7. @Identifier[ability:supernatural-strength]{Supernatural Strength} if
+        at least @Identifier[core:size]{size} 9. @Identifier[ability:monstrous-strength]{Monstrous Strength} if at least
         @Identifier[core:size]{size} 10.</p></section><section class="teriock-section"
-        data-section="appearance"><p>Weird black and white creatures that are part ogre and part snake. Some have the
-        heads of ogres and the bodies of snakes. Others have this reversed.</p></section>
+        data-section="appearance"><p>Weird black and white @Pack[teriock.creatures]{creatures} that are part ogre and
+        part snake. Some have the heads of ogres and the bodies of snakes. Others have this reversed.</p></section>
       families:
         - ogre
         - reptile
         - snake
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/ogreboros.webp
         ring: true
@@ -735,7 +724,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -756,7 +745,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -779,7 +768,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -803,7 +792,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -818,7 +807,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -847,7 +835,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -868,7 +856,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -892,7 +880,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -908,7 +896,6 @@ items:
         - jaws
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -933,7 +920,6 @@ items:
         - body-parts
         - natural-armor
         - scales
-      kind: intrinsic
       powerSources:
         - martial
       range:

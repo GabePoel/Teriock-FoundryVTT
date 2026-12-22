@@ -368,6 +368,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -398,6 +399,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -420,20 +422,17 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
       @Identifier[core:revitalizing]{revitalize} and regain that many @Identifier[core:hit-points-and-mana-points]{MP}.
-      This does <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{mana die}. If you were
-      @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you
-      @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{MP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully regenerating @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+      This does <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{mana die}. You may do this even
+      if you are @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back to life}.
+      You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{MP} loss if you
+      started your last @Identifier[core:turns]{turn} without successfully @Identifier[core:revitalizing]{revitalizing}
+      from this ability. Otherwise, you are left with just enough @Identifier[core:hit-points-and-mana-points]{MP} to be
+      @Identifier[condition:critically-wounded]{critically wounded} instead of @Identifier[condition:dead]{dead}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/outsider-mana-regenerating.webp
     name: Outsider Mana Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: HwNcGwWCMHKZtKra
           activeQualifier: not(@condition.frozen)
           consumeStatDice: false
@@ -476,8 +475,9 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.b3289ba0b913ea82
     description: >-
       <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[effect:control]{control effects} as well as being
-      @Identifier[condition:frightened]{frightened} or @Identifier[condition:charmed]{charmed}. The effects of [[lookup
-      @this.doc.name]] are maintained even if @Identifier[keyword:transformed]{transformed}.</p>
+      @Identifier[condition:frightened]{frightened} or @Identifier[condition:charmed]{charmed}. The
+      @Identifier[core:effects]{effects} of [[lookup @this.doc.name]] are maintained even if
+      @Identifier[keyword:transformed]{transformed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/outsider-mind.webp
     name: Outsider Mind
     system:
@@ -524,21 +524,18 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
       @Identifier[core:healing]{heal} and regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does
-      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. If you were
-      @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you
-      @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully regenerating @Identifier[core:hit-points-and-mana-points]{HP}. You may do this <em>even if you are
-      @Identifier[condition:burned]{burned}</em>.</p>
+      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
+      You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{HP} loss if you
+      started your last @Identifier[core:turns]{turn} without successfully @Identifier[core:healing]{healing} from this
+      ability. Otherwise, you are left with just enough @Identifier[core:hit-points-and-mana-points]{HP} to be
+      @Identifier[condition:critically-wounded]{critically wounded} instead of @Identifier[condition:dead]{dead}. You
+      may do this <em>even if you are @Identifier[condition:burned]{burned}</em>.</p>
     img: systems/teriock/src/assets/thumbnails/ability/outsider-regenerating.webp
     name: Outsider Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: HMVJizUXvyQ9mtt9
           activeQualifier: not(@condition.frozen)
           consumeStatDice: false
@@ -606,9 +603,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
     description: >-
-      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
-      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -689,7 +687,9 @@ effects:
     _key: "!items.effects!d7a45eb9c172ad2c.RfBOY3yi4I9DCsB8"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
-    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+    description: >-
+      <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+      @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -762,11 +762,11 @@ effects:
     description: >-
       <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
       triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
-      have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
-      class="teriock-section" data-section="proficient"><p>You may spend an additional unused
-      @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
-      @Identifier[core:damage]{damage} again.</p></section>
+      have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+      @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+      @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+      @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
     name: Mêlée Damage Boost
     showIcon: 0
@@ -796,7 +796,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.DYr6GrWagYhH1EZW
     description: >-
       <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p><section
-      class="teriock-section" data-section="requirements"><p>You are holding the target.</p></section>
+      class="teriock-section" data-section="requirements"><p>You are holding the
+      @Identifier[core:targets]{target}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/shattering-grip.webp
     name: Shattering Grip
     system:

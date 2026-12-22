@@ -83,20 +83,17 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:revitalizing]{revitalize} and
       regain that many @Identifier[core:hit-points-and-mana-points]{MP}. This does <em>not</em> consume your
-      @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{mana die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
       @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back to life}.
-      You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP} loss if you
-      start your @Identifier[core:turns]{turn} without successfully regenerating
-      @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+      You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{MP} loss if you
+      started your last @Identifier[core:turns]{turn} without successfully @Identifier[core:revitalizing]{revitalizing}
+      from this ability. Otherwise, you are left with just enough @Identifier[core:hit-points-and-mana-points]{MP} to be
+      @Identifier[condition:critically-wounded]{critically wounded} instead of @Identifier[condition:dead]{dead}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/mana-regenerating.webp
     name: Mana Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: 7OuG6efyOs2VWpp3
           activeQualifier: not(@condition.frozen)
           consumeStatDice: false
@@ -148,6 +145,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -178,6 +176,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -208,6 +207,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -238,6 +238,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial

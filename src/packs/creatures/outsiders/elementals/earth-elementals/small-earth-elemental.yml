@@ -34,7 +34,6 @@ items:
             - damaging
           elements:
             - celestial
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -60,14 +59,15 @@ items:
           they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
           @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient} nor
           @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-          @Identifier[property:magelore]{magelore} armaments.</p><section class="teriock-section"
-          data-section="proficient"><p>If you are @Identifier[core:proficiency-bonus]{proficient} with an
-          @Pack[teriock.abilities]{ability} you use through your @Identifier[property:magelore]{magelore} armaments, you
-          regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}.</p><section
+          class="teriock-section" data-section="proficient"><p>If you are
+          @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability} you use through your
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:proficiency-bonus]{proficiency bonus} for that
           @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="fluent"><p>If
           you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use through your
-          @Identifier[property:magelore]{magelore} armaments, you regain the @Identifier[core:fluency-bonus]{fluency
-          bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/staff-touch.webp
         name: Staff Touch
         system:
@@ -79,7 +79,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -104,7 +103,6 @@ items:
         are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
         back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
         melees.</p>
-      kind: normal
       slug: mage
     type: archetype
   - _id: d97476a394378a45
@@ -137,7 +135,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -175,7 +172,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -195,20 +192,18 @@ items:
         description: >-
           <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:revitalizing]{revitalize}
           and regain that many @Identifier[core:hit-points-and-mana-points]{MP}. This does <em>not</em> consume your
-          @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due to
+          @Identifier[core:hit-points-and-mana-points]{mana die}. You may do this even if you are
+          @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
           @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back to
-          life}. You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP} loss
-          if you start your @Identifier[core:turns]{turn} without successfully regenerating
-          @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+          life}. You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{MP}
+          loss if you started your last @Identifier[core:turns]{turn} without successfully
+          @Identifier[core:revitalizing]{revitalizing} from this ability. Otherwise, you are left with just enough
+          @Identifier[core:hit-points-and-mana-points]{MP} to be @Identifier[condition:critically-wounded]{critically
+          wounded} instead of @Identifier[condition:dead]{dead}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/mana-regenerating.webp
         name: Mana Regenerating
         system:
           automations:
-            - _id: 1728b3a84ea27844
-              common:
-                - bag
-                - revive
-              type: common
             - _id: 7OuG6efyOs2VWpp3
               activeQualifier: not(@condition.frozen)
               consumeStatDice: false
@@ -227,7 +222,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           limitation: >-
             <p>Can only @Identifier[core:revitalizing]{revitalize} @Identifier[core:hit-points-and-mana-points]{MP}
             spent on @Identifier[element:nature]{nature element abilities}.</p>
@@ -274,7 +269,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -302,7 +297,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -333,7 +328,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -364,7 +359,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -395,7 +390,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -434,7 +429,7 @@ items:
           effectTypes:
             - transformation
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           range:
@@ -467,7 +462,7 @@ items:
           effectTypes:
             - transformation
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           range:
@@ -504,7 +499,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -533,7 +527,6 @@ items:
         - nature
       families:
         - elemental
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/small-earth-elemental.webp
         ring: true
@@ -577,9 +570,9 @@ items:
             - nature
           ignoredSuppressions:
             - dampened
+            - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
           reference:
             license: teriock-tabletop
             wiki: Property:Entangling
@@ -600,7 +593,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -623,7 +616,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -643,7 +636,6 @@ items:
         base: 1d6
       elements:
         - nature
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -721,7 +713,6 @@ items:
             - regeneration
           elements:
             - nature
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -743,21 +734,22 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.40562e31a7f1563f
         description: >-
-          <p>[[lookup @this.doc.name]] is a ritual that allows you to bond with an animal companion. As part of this
-          ritual, you call an animal to you and it chooses whether or not to become your <strong>familiar</strong>. If
-          it chooses to be your familiar, you and it are @Identifier[effect:spiritual]{spiritually} bonded. You can
-          sense feelings and emotions from your familiar and speak to other animals of the same species. Your familiar
-          can sense your feelings and emotions as well. You also gain an @Identifier[tradecraft:tamer]{animal tamer}
-          @Identifier[core:fluency-bonus]{fluency} for your familiar's species. This does not grant you
-          @Identifier[core:proficiency-bonus]{proficiency} with @Identifier[tradecraft:tamer]{animal tamer} in general.
-          If your familiar is in combat with you, treat it as a @Identifier[core:minions]{minion} under your
+          <p>[[lookup @this.doc.name]] is a @Wiki[Category:Ritual abilities]{ritual} that allows you to bond with an
+          animal companion. As part of this @Wiki[Category:Ritual abilities]{ritual}, you call an animal to you and it
+          chooses whether or not to become your <strong>familiar</strong>. If it chooses to be your familiar, you and it
+          are @Identifier[effect:spiritual]{spiritually} bonded. You can sense feelings and emotions from your familiar
+          and speak to other animals of the same species. Your familiar can sense your feelings and emotions as well.
+          You also gain an @Identifier[tradecraft:tamer]{animal tamer} @Identifier[core:fluency-bonus]{fluency} for your
+          familiar's species. This does not grant you @Identifier[core:proficiency-bonus]{proficiency} with
+          @Identifier[tradecraft:tamer]{animal tamer} in general. If your familiar is in
+          @Identifier[core:combat]{combat} with you, treat it as a @Identifier[core:minions]{minion} under your
           command.</p><section class="teriock-section" data-section="componentMaterial"><p>Something symbolic of the
           animal you wish to bond with and the relationship you wish to have with it.</p></section><section
-          class="teriock-section" data-section="requirements"><p>This ritual can typically be used only
-          once.</p></section><section class="teriock-section" data-section="proficient"><p>You also gain an
-          @Pack[teriock.abilities]{ability} chosen by the @Identifier[core:game-master]{GM} when your familiar is within
-          100 feet of you. The @Pack[teriock.abilities]{ability} is something your familiar can do naturally, is
-          symbolic of, or that is related to your relationship with it.</p></section>
+          class="teriock-section" data-section="requirements"><p>This @Wiki[Category:Ritual abilities]{ritual} can
+          typically be used only once.</p></section><section class="teriock-section" data-section="proficient"><p>You
+          also gain an @Pack[teriock.abilities]{ability} chosen by the @Identifier[core:game-master]{GM} when your
+          familiar is within 100 feet of you. The @Pack[teriock.abilities]{ability} is something your familiar can do
+          naturally, is symbolic of, or that is related to your relationship with it.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/familiar-bond.webp
         name: Familiar Bond
         system:
@@ -795,7 +787,6 @@ items:
             slow:
               unit: shortRest
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - magical
@@ -872,7 +863,6 @@ items:
               raw: "10"
               unit: minute
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - divine
@@ -899,14 +889,15 @@ items:
           @Identifier[keyword:transformed]{minorly transformed} into a @Identifier[creature:tree]{tree} or revert a
           @Identifier[keyword:transformed]{minor transformation}. The @Identifier[core:size]{size} of the tree is equal
           to the @Identifier[core:targets]{target's} @Identifier[core:size]{size} prior to being
-          @Identifier[keyword:transformed]{transformed}. If a treeformed creature is reduced to 0
-          @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
+          @Identifier[keyword:transformed]{transformed}. If a treeformed @Pack[teriock.creatures]{creature} is reduced
+          to 0 @Identifier[core:hit-points-and-mana-points]{HP}, then they revert and any remaining
           @Identifier[core:damage]{damage} carries over to their reverted state.</p></section><section
-          class="teriock-section" data-section="critHit"><p>If you want, the target must spend 1
-          @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
+          class="teriock-section" data-section="critHit"><p>If you want, the @Identifier[core:targets]{target} must
+          spend 1 @Identifier[core:hit-points-and-mana-points]{MP} to be able to @Identifier[ability:self-revert]{Self
           Revert}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
-          @Identifier[core:hit-points-and-mana-points]{MP} spent, this effect lasts an addition turn without the target
-          being able to @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, this @Identifier[core:effects]{effect} lasts an
+          addition turn without the @Identifier[core:targets]{target} being able to
+          @Identifier[ability:self-revert]{Self Revert}.</p></section><section class="teriock-section"
           data-section="endCondition"><p>The break of dawn.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/treeform-ball.webp
         name: Treeform Ball
@@ -955,7 +946,6 @@ items:
               triggers:
                 - dawn
               type: trigger
-          kind: normal
           piercing:
             raw: 2
           powerSources:
@@ -981,7 +971,6 @@ items:
       archetype: mage
       class: nature-mage
       description: <p>@Embed[class:nature-mage description inline]</p>
-      kind: learned
       maxAv: 0
       number: 1
       reference:

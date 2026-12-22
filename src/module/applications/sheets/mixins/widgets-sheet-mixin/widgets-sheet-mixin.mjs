@@ -152,6 +152,7 @@ export default function WidgetsSheetMixin(Base) {
      * @returns {Record<string, Teriock.Sheet.WidgetCollectionConfig>}
      */
     get _widgetCollections() {
+      if (this.document.isSecret) { return {}; }
       return Object.fromEntries(
         Object.entries(this.document.pseudoCollections).filter(([_documentName, collection]) =>
           collection.documentClass?.metadata?.tags?.widget && collection.types.length

@@ -45,11 +45,11 @@ effects:
     description: >-
       <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:light-ray]{Light Ray} or
       @Identifier[ability:medicine-ball]{Medicine Ball}, you may @Identifier[core:targets]{target} an additional
-      creature or the same creature twice. Any costs you pay must be paid twice and be the same for both
-      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
-      they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
-      data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
-      repeated targets.</p></section>
+      @Pack[teriock.creatures]{creature} or the same @Pack[teriock.creatures]{creature} twice. Any costs you pay must be
+      paid twice and be the same for both @Identifier[interaction:attack]{attacks}. These incur
+      @Identifier[interaction:attack]{attack penalties} as though they were two separate
+      @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section" data-section="fluent"><p>You may
+      instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
     flags:
       teriock:
         category: combat
@@ -372,9 +372,9 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f68fe7471c02cad3
     description: >-
-      <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering creature.</p><section
-      class="teriock-section" data-section="trigger"><p>You are being @Identifier[interaction:attack]{attacked} by
-      another creature.</p></section>
+      <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering
+      @Pack[teriock.creatures]{creature}.</p><section class="teriock-section" data-section="trigger"><p>You are being
+      @Identifier[interaction:attack]{attacked} by another @Pack[teriock.creatures]{creature}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/emergency-casting.webp
     name: Emergency Casting
     system:
@@ -453,10 +453,11 @@ effects:
     description: >-
       <p>@Identifier[core:targets]{Target} @Pack[teriock.equipment]{equipment} is enchanted to be
       @Identifier[property:magelore]{magelore} and @Identifier[property:granting]{grant} a
-      @Identifier[keyword:conjured]{conjured} @Identifier[package:ray]{ray spell} that you know. Except, the spell is
-      @Identifier[keyword:gifted]{gifted} and must be @Identifier[keyword:invoke]{invoked} for. The enchanted equipment
-      is @Identifier[core:presence]{tier 1}. If the equipment is @Identifier[property:shattered]{shattered}, this
-      enchantment fades.</p><section class="teriock-section"
+      @Identifier[keyword:conjured]{conjured} @Identifier[package:ray]{ray spell} that you know. Except, the
+      @Identifier[keyword:spell]{spell} is @Identifier[keyword:gifted]{gifted} and must be
+      @Identifier[keyword:invoke]{invoked} for. The enchanted @Pack[teriock.equipment]{equipment} is
+      @Identifier[core:presence]{tier 1}. If the @Pack[teriock.equipment]{equipment} is
+      @Identifier[property:shattered]{shattered}, this enchantment fades.</p><section class="teriock-section"
       data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[core:presence]{tier 0}, not
       @Identifier[property:magic]{magic}, and is not a @Identifier[property:weapon]{weapon}.</p></section><section
       class="teriock-section" data-section="heightened"><p>For each additional
@@ -565,7 +566,7 @@ effects:
     description: >-
       <p>You may keep the triggering @Identifier[keyword:spell]{spell} from @Identifier[core:targets]{targeting} up to
       @Identifier[core:proficiency-bonus]{P} @Identifier[core:targets]{targets} of your choice that it would otherwise
-      target.</p><section class="teriock-section" data-section="trigger"><p>You are casting a
+      @Identifier[core:targets]{target}.</p><section class="teriock-section" data-section="trigger"><p>You are casting a
       @Identifier[keyword:spell]{spell}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/sheltered-casting.webp
     name: Sheltered Casting
@@ -602,12 +603,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.HXidffXqZoxo8wog
     description: >-
-      <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile spell}
-      that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical hit, then
-      the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p><section
-      class="teriock-section" data-section="trigger"><p>You have just landed a hit with a
-      @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite} @Identifier[interaction:attack]{attack}
-      on another creature, the effect has successfully applied, and you have not used any other
+      <p>@Identifier[core:targets]{Target} takes the "on hit" @Identifier[core:effects]{effect} of a
+      @Identifier[delivery:missile]{missile spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If
+      the triggering hit was a critical hit, then the @Identifier[core:targets]{target} takes the "on critical hit"
+      @Identifier[core:effects]{effect} instead.</p><section class="teriock-section" data-section="trigger"><p>You have
+      just landed a hit with a @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite}
+      @Identifier[interaction:attack]{attack} on another @Pack[teriock.creatures]{creature}, the
+      @Identifier[core:effects]{effect} has successfully applied, and you have not used any other
       @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-strike.webp
     name: Spell Strike
@@ -654,9 +656,10 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7060a27da46df3f2
     description: >-
       <p>A hypnotizing shimmer spreads through the air around you. Roll [[/sleep 1d8]]{1d8} to determine the strength of
-      this effect.</p><section class="teriock-section" data-section="fail"><p>Any creatures who have fewer
-      @Identifier[core:hit-points-and-mana-points]{HP} than the result of the die roll are rendered
-      @Identifier[condition:asleep]{asleep} until this effect ends.</p></section><section class="teriock-section"
+      this @Identifier[core:effects]{effect}.</p><section class="teriock-section" data-section="fail"><p>Any
+      @Pack[teriock.creatures]{creatures} who have fewer @Identifier[core:hit-points-and-mana-points]{HP} than the
+      result of the die roll are rendered @Identifier[condition:asleep]{asleep} until this
+      @Identifier[core:effects]{effect} ends.</p></section><section class="teriock-section"
       data-section="proficient"><p>Instead roll [[/sleep 1d8 + (@p)d8]]{1d8 + Pd8}.</p></section><section
       class="teriock-section" data-section="fluent"><p>Instead roll [[/sleep 1d8 + (@f)d8]]{1d8 +
       Fd8}.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional

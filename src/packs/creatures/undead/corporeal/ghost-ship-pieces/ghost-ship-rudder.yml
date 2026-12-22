@@ -46,7 +46,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -67,12 +67,12 @@ items:
           <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
           @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities}
           are those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-          @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-          @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
+          @Pack[teriock.equipment]{equipment}. You take the @Identifier[core:effects]{effect} listed below instead. If
+          the @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
           @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-          @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
-          @Identifier[core:damage]{damage} has all the
+          @Identifier[target:armament]{ability} was @Identifier[core:deliveries]{delivered} by a
+          @Identifier[delivery:weapon]{weapon}, then the @Identifier[core:damage]{damage} has all the
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
           @Identifier[property:weapon]{weapon} would deal in addition to its other
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
@@ -104,7 +104,7 @@ items:
             @Identifier[core:strength]{strength} requirement, and you may @Identifier[interaction:attack]{attack} with
             it as though it were a @Identifier[property:weapon]{weapon}.</p>
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -134,7 +134,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -181,7 +181,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -204,8 +203,8 @@ items:
         description: >-
           <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles
           at @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the
-          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30
-          feet per 5 seconds).</p>
+          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per
+          @Identifier[core:rounds]{round} (30 feet per 5 seconds).</p>
         img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
         name: Gliding
         system:
@@ -229,7 +228,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -247,11 +245,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
         description: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section
-          class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from
-          you.</p></section><section class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target}
-          moves 20 feet away from you.</p></section>
+          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
+          @this.doc.name]] can still provoke @Identifier[maneuver:reactive]{reactions} like
+          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+          class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+          you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
         name: Knockback
         system:
@@ -266,7 +265,6 @@ items:
               type: move
           competence:
             raw: 1
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -292,7 +290,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -323,7 +321,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -354,7 +352,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -385,7 +383,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -433,7 +431,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: mixed
           maneuver: passive
           powerSources:
             - magical
@@ -473,7 +471,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -520,7 +517,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -559,7 +555,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -577,12 +572,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
         description: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+          @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are
+          doing so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+          @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+          @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This
+          does not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
           @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
         img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
         name: Healing Sensitivity
@@ -598,7 +593,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - magical
@@ -622,7 +617,6 @@ items:
         data-section="appearance"><p>Animated pieces of old ships.</p></section>
       families:
         - ghost-ship-piece
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/ghost-ship-rudder.webp
         ring: true
@@ -675,7 +669,7 @@ items:
           ignoredSuppressions:
             - dampened
             - deattuned
-          kind: flaw
+          kind: negative
           reference:
             license: teriock-tabletop
             wiki: Property:Cumbersome
@@ -696,7 +690,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -740,7 +734,6 @@ items:
         - body-parts
         - natural-armor
         - plating
-      kind: intrinsic
       powerSources:
         - martial
       range:

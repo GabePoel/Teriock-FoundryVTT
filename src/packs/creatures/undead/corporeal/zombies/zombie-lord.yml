@@ -23,7 +23,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -55,7 +55,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -106,7 +106,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -134,7 +133,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -165,7 +164,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -196,7 +195,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -253,7 +252,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -269,7 +268,9 @@ items:
         _key: "!actors.items.effects!5284d973f4af48c2.5284d973f4af48c2.GuYBp0kA88fQNgQ1"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-        description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+        description: >-
+          <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} within 120 feet.</p>
         img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
         name: Ethereal Senses
         system:
@@ -293,7 +294,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -313,12 +313,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
         description: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+          @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are
+          doing so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+          @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+          @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This
+          does not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
           @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
         img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
         name: Healing Sensitivity
@@ -334,7 +334,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - magical
@@ -352,9 +352,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0xeUItY3xpmcwjmG
         description: >-
-          <p>Deal enough @Identifier[drain:mana]{mana drain} to @Identifier[condition:dead]{kill} the target. If this
-          successfully @Identifier[condition:dead]{kills} the target, you
-          @Identifier[core:revitalizing]{revitalize}.</p>
+          <p>Deal enough @Identifier[drain:mana]{mana drain} to @Identifier[condition:dead]{kill} the
+          @Identifier[core:targets]{target}. If this successfully @Identifier[condition:dead]{kills} the
+          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/slow-mana-drain.webp
         name: Slow Mana Drain
         system:
@@ -378,7 +378,6 @@ items:
               raw: "10"
               unit: minute
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - magical
@@ -393,8 +392,8 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
         description: >-
           <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-          @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-          @Identifier[keyword:transformed]{transformed}.</p>
+          @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]]
+          are maintained even if @Identifier[keyword:transformed]{transformed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
         name: Undead Mind
         system:
@@ -420,7 +419,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -473,7 +472,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -493,12 +492,11 @@ items:
       br: 6
       description: >-
         <p>Zombie lords augment @UUID[Compendium.teriock.tables.RollTable.249fb1db4a91e504]{zombie} hordes and make even
-        the most basic undead become a threat.</p><section class="teriock-section"
-        data-section="appearance"><p>@Wiki[Category:Humanoid trait creatures]{Humanoid} corpses, often rotting or
-        otherwise falling apart.</p></section>
+        the most basic @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} become a threat.</p><section
+        class="teriock-section" data-section="appearance"><p>@Wiki[Category:Humanoid trait creatures]{Humanoid} corpses,
+        often rotting or otherwise falling apart.</p></section>
       families:
         - zombie
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/zombie.webp
         ring: true
@@ -540,7 +538,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -562,7 +560,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -577,7 +575,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -606,7 +603,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -627,7 +624,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -650,7 +647,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -674,7 +671,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -689,7 +686,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -718,7 +714,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -739,7 +735,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -763,7 +759,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -779,7 +775,6 @@ items:
         - jaws
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:

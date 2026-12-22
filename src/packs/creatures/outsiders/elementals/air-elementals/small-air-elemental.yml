@@ -34,7 +34,6 @@ items:
             - damaging
           elements:
             - celestial
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -60,14 +59,15 @@ items:
           they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
           @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient} nor
           @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-          @Identifier[property:magelore]{magelore} armaments.</p><section class="teriock-section"
-          data-section="proficient"><p>If you are @Identifier[core:proficiency-bonus]{proficient} with an
-          @Pack[teriock.abilities]{ability} you use through your @Identifier[property:magelore]{magelore} armaments, you
-          regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}.</p><section
+          class="teriock-section" data-section="proficient"><p>If you are
+          @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability} you use through your
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:proficiency-bonus]{proficiency bonus} for that
           @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="fluent"><p>If
           you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use through your
-          @Identifier[property:magelore]{magelore} armaments, you regain the @Identifier[core:fluency-bonus]{fluency
-          bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/staff-touch.webp
         name: Staff Touch
         system:
@@ -79,7 +79,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -104,7 +103,6 @@ items:
         are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
         back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
         melees.</p>
-      kind: normal
       slug: mage
     type: archetype
   - _id: 64ffc5237b943e35
@@ -137,7 +135,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -179,7 +176,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -217,7 +214,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -237,20 +234,18 @@ items:
         description: >-
           <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:revitalizing]{revitalize}
           and regain that many @Identifier[core:hit-points-and-mana-points]{MP}. This does <em>not</em> consume your
-          @Identifier[core:hit-points-and-mana-points]{mana die}. If you were @Identifier[condition:dead]{dead} due to
+          @Identifier[core:hit-points-and-mana-points]{mana die}. You may do this even if you are
+          @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
           @Identifier[core:hit-points-and-mana-points]{MP} loss, this brings you @Identifier[keyword:alive]{back to
-          life}. You only @Identifier[condition:dead]{die} due to @Identifier[core:hit-points-and-mana-points]{MP} loss
-          if you start your @Identifier[core:turns]{turn} without successfully regenerating
-          @Identifier[core:hit-points-and-mana-points]{MP}.</p>
+          life}. You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{MP}
+          loss if you started your last @Identifier[core:turns]{turn} without successfully
+          @Identifier[core:revitalizing]{revitalizing} from this ability. Otherwise, you are left with just enough
+          @Identifier[core:hit-points-and-mana-points]{MP} to be @Identifier[condition:critically-wounded]{critically
+          wounded} instead of @Identifier[condition:dead]{dead}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/mana-regenerating.webp
         name: Mana Regenerating
         system:
           automations:
-            - _id: 1728b3a84ea27844
-              common:
-                - bag
-                - revive
-              type: common
             - _id: 7OuG6efyOs2VWpp3
               activeQualifier: not(@condition.frozen)
               consumeStatDice: false
@@ -269,7 +264,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           limitation: >-
             <p>Can only @Identifier[core:revitalizing]{revitalize} @Identifier[core:hit-points-and-mana-points]{MP}
             spent on @Identifier[element:life]{life element abilities}.</p>
@@ -302,7 +297,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -333,7 +328,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -364,7 +359,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -395,7 +390,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -434,7 +429,7 @@ items:
           effectTypes:
             - transformation
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           range:
@@ -467,7 +462,7 @@ items:
           effectTypes:
             - transformation
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           range:
@@ -504,7 +499,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -533,7 +527,6 @@ items:
         - life
       families:
         - elemental
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/small-air-elemental.webp
         ring: true
@@ -577,7 +570,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -600,9 +593,9 @@ items:
             - life
           ignoredSuppressions:
             - dampened
+            - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
           powerSources:
             - divine
           reference:
@@ -625,7 +618,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -645,7 +638,6 @@ items:
         base: 1d6
       elements:
         - life
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -664,16 +656,18 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.dccbed24e9bf8cf1
         description: >-
-          <p>@Identifier[core:targets]{Target} gains @Identifier[ability:hibernation]{Hibernation}. You may target
-          yourself with this as you go @Identifier[condition:down]{down}.</p><section class="teriock-section"
-          data-section="trigger"><p>You go @Identifier[condition:down]{down}.</p></section><section
-          class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} must be
+          <p>@Identifier[core:targets]{Target} gains @Identifier[ability:hibernation]{Hibernation}. You may
+          @Identifier[core:targets]{target} yourself with this as you go @Identifier[condition:down]{down}.</p><section
+          class="teriock-section" data-section="trigger"><p>You go
           @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
-          data-section="proficient"><p>You may target up to @Identifier[core:proficiency-bonus]{P}
-          creatures.</p></section><section class="teriock-section" data-section="fluent"><p>You may target up to
-          @Identifier[core:fluency-bonus]{F} creatures.</p></section><section class="teriock-section"
-          data-section="endCondition"><p>The break of dawn or the @Identifier[core:targets]{target} is no longer
-          @Identifier[condition:down]{down}.</p></section>
+          data-section="requirements"><p>@Identifier[core:targets]{Target} must be
+          @Identifier[condition:down]{down}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may @Identifier[core:targets]{target} up to
+          @Identifier[core:proficiency-bonus]{P} @Pack[teriock.creatures]{creatures}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>You may @Identifier[core:targets]{target} up to
+          @Identifier[core:fluency-bonus]{F} @Pack[teriock.creatures]{creatures}.</p></section><section
+          class="teriock-section" data-section="endCondition"><p>The break of dawn or the
+          @Identifier[core:targets]{target} is no longer @Identifier[condition:down]{down}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hibernation-shield.webp
         name: Hibernation Shield
         system:
@@ -709,7 +703,6 @@ items:
                 - dawn
               type: trigger
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - magical
@@ -730,9 +723,10 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3dea135aaa9525d7
         description: >-
           <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
-          @Identifier[condition:lighted]{lighted} to a creature of your choice until the end of their next
-          @Identifier[core:turns]{turn}.</p></section><section class="teriock-section" data-section="critHit"><p>If you
-          want, @Identifier[core:targets]{target} is @Identifier[condition:lighted]{lighted} until the end of your next
+          @Identifier[condition:lighted]{lighted} to a @Pack[teriock.creatures]{creature} of your choice until the end
+          of their next @Identifier[core:turns]{turn}.</p></section><section class="teriock-section"
+          data-section="critHit"><p>If you want, @Identifier[core:targets]{target} is
+          @Identifier[condition:lighted]{lighted} until the end of your next
           @Identifier[core:turns]{turn}.</p></section><section class="teriock-section" data-section="heightened"><p>For
           each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 1d4[magic
           holy]]]{1d4 holy magic} @Identifier[core:damage]{damage} as well.</p></section>
@@ -776,7 +770,6 @@ items:
               relation: executor
               timing: end
               type: combat
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -800,7 +793,7 @@ items:
         description: >-
           <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
           @Identifier[core:healing]{heals}.</p></section><section class="teriock-section"
-          data-section="critHit"><p>Double the amount of times target
+          data-section="critHit"><p>Double the amount of times @Identifier[core:targets]{target}
           @Identifier[core:healing]{heals}.</p></section><section class="teriock-section"
           data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent,
           @Identifier[core:healing]{heal} the @Identifier[core:targets]{target} again. This does not consume their
@@ -831,7 +824,6 @@ items:
             - healing
           elements:
             - life
-          kind: normal
           piercing:
             raw: 2
           powerSources:
@@ -868,8 +860,8 @@ items:
           @Identifier[core:targets]{target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they
           are @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F}
           times.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
-          @Identifier[core:hit-points-and-mana-points]{MP} spent, target can have been @Identifier[condition:dead]{dead}
-          for an additional 24 hours. If @Identifier[core:targets]{target} is
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:targets]{target} can have been
+          @Identifier[condition:dead]{dead} for an additional 24 hours. If @Identifier[core:targets]{target} is
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
           @Identifier[core:healing]{healed} an additional time.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/resurrect.webp
@@ -899,7 +891,6 @@ items:
               raw: "10"
               unit: minute
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - magical
@@ -924,7 +915,6 @@ items:
       archetype: mage
       class: life-mage
       description: <p>@Embed[class:life-mage description inline]</p>
-      kind: learned
       maxAv: 0
       number: 1
       reference:

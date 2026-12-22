@@ -45,11 +45,11 @@ effects:
     description: >-
       <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:empathic-ray]{Empathic Ray} or
       @Identifier[ability:treeform-ball]{Treeform Ball}, you may @Identifier[core:targets]{target} an additional
-      creature or the same creature twice. Any costs you pay must be paid twice and be the same for both
-      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
-      they were two separate @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section"
-      data-section="fluent"><p>You may instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or
-      repeated targets.</p></section>
+      @Pack[teriock.creatures]{creature} or the same @Pack[teriock.creatures]{creature} twice. Any costs you pay must be
+      paid twice and be the same for both @Identifier[interaction:attack]{attacks}. These incur
+      @Identifier[interaction:attack]{attack penalties} as though they were two separate
+      @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section" data-section="fluent"><p>You may
+      instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
     flags:
       teriock:
         category: combat
@@ -428,8 +428,8 @@ effects:
       @Identifier[keyword:spell]{spell} @Identifier[core:targets]{targets} them as well. Any
       @Identifier[interaction:attack]{attack rolls}, @Identifier[interaction:feat]{feat saves}, or other necessary rolls
       must be made for the new @Identifier[core:targets]{target} as well.</p><section class="teriock-section"
-      data-section="trigger"><p>A @Identifier[keyword:spell]{spell} you cast affects at least one target other than
-      @Identifier[target:self]{yourself}.</p></section>
+      data-section="trigger"><p>A @Identifier[keyword:spell]{spell} you cast affects at least one
+      @Identifier[core:targets]{target} other than @Identifier[target:self]{yourself}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/branching-casting.webp
     name: Branching Casting
     system:
@@ -500,12 +500,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.HXidffXqZoxo8wog
     description: >-
-      <p>@Identifier[core:targets]{Target} takes the "on hit" effect of a @Identifier[delivery:missile]{missile spell}
-      that you are @Identifier[core:proficiency-bonus]{proficient} in. If the triggering hit was a critical hit, then
-      the @Identifier[core:targets]{target} takes the "on critical hit" effect instead.</p><section
-      class="teriock-section" data-section="trigger"><p>You have just landed a hit with a
-      @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite} @Identifier[interaction:attack]{attack}
-      on another creature, the effect has successfully applied, and you have not used any other
+      <p>@Identifier[core:targets]{Target} takes the "on hit" @Identifier[core:effects]{effect} of a
+      @Identifier[delivery:missile]{missile spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If
+      the triggering hit was a critical hit, then the @Identifier[core:targets]{target} takes the "on critical hit"
+      @Identifier[core:effects]{effect} instead.</p><section class="teriock-section" data-section="trigger"><p>You have
+      just landed a hit with a @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite}
+      @Identifier[interaction:attack]{attack} on another @Pack[teriock.creatures]{creature}, the
+      @Identifier[core:effects]{effect} has successfully applied, and you have not used any other
       @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spell-strike.webp
     name: Spell Strike
@@ -551,8 +552,9 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.8d90fdbbec5b331d
     description: >-
-      <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering creature.</p><section
-      class="teriock-section" data-section="trigger"><p>Another creature moves within 5 feet of you.</p></section>
+      <p>You cast a @Identifier[maneuver:active]{single action spell} at the triggering
+      @Pack[teriock.creatures]{creature}.</p><section class="teriock-section" data-section="trigger"><p>Another
+      @Pack[teriock.creatures]{creature} moves within 5 feet of you.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/territorial-casting.webp
     name: Territorial Casting
     system:
@@ -595,18 +597,19 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.11a9a31c8fe1cb60
     description: >-
       <p>The triggering @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} is "transformed" into a
-      @Identifier[damage:hack]{hack} instead of its normal effect. The type of the @Identifier[damage:hack]{hack} is
-      determined by the target of the triggering ability.</p><dl><dt>@Identifier[target:creature]{Creature target
+      @Identifier[damage:hack]{hack} instead of its normal @Identifier[core:effects]{effect}. The type of the
+      @Identifier[damage:hack]{hack} is determined by the @Identifier[core:targets]{target} of the triggering
+      @Pack[teriock.abilities]{ability}.</p><dl><dt>@Identifier[target:creature]{Creature target
       abilities}</dt><dd>Transformed into a body hack.</dd><dt>@Identifier[target:vitals]{Vitals target
       abilities}</dt><dd>Transformed into a vitals hack of your choice.</dd><dt>@Identifier[target:limb]{Arm target
       abilities}</dt><dd>Transformed into an arm hack.</dd><dt>@Identifier[target:limb]{Leg target
       abilities}</dt><dd>Transformed into a leg hack.</dd><dt>@Identifier[target:limb]{Limb target abilities}</dt><dd>If
-      no limb is specified in either the target or the effect, it is transformed into a limb hack of your
-      choice.</dd></dl><p>If the triggering @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} was
-      @Identifier[keyword:unblockable]{UB}, but you otherwise would have been able to
-      @Identifier[ability:basic-block]{Block} it, you may treat it as though it @Identifier[core:targets]{targeted} your
-      arm.</p><section class="teriock-section" data-section="trigger"><p>You would take a
-      @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{standard ability}.</p></section>
+      no limb is specified in either the @Identifier[core:targets]{target} or the @Identifier[core:effects]{effect}, it
+      is transformed into a limb hack of your choice.</dd></dl><p>If the triggering
+      @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{ability} was @Identifier[keyword:unblockable]{UB},
+      but you otherwise would have been able to @Identifier[ability:basic-block]{Block} it, you may treat it as though
+      it @Identifier[core:targets]{targeted} your arm.</p><section class="teriock-section" data-section="trigger"><p>You
+      would take a @UUID[Compendium.teriock.rules.JournalEntry.class00000000000]{standard ability}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/transmute.webp
     name: Transmute
     system:

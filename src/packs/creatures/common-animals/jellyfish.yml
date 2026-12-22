@@ -38,7 +38,6 @@ items:
           delivery: self
           featSaveAttribute: snk
           interaction: feat
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -75,7 +74,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -103,7 +102,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -135,7 +134,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -166,7 +165,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -243,7 +242,6 @@ items:
             unit: hour
           effectTypes:
             - poison
-          kind: normal
           limitation: <p>@Wiki[Category:Tentacle classification armaments]{Tentacle classification armaments} only.</p>
           powerSources:
             - alchemical
@@ -271,7 +269,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -294,20 +292,24 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3f51dd55670cbe99
         description: >-
           <p>Once every 10 minutes, you @Identifier[core:healing]{heal} and regain that many
-          @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume the
-          @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead}, this
-          brings you back to live with the number of @Identifier[core:hit-points-and-mana-points]{HP} you rolled.</p>
+          @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
+          @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+          @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+          @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to
+          life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
+          @Identifier[core:turns]{turn}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/slow-regenerating.webp
         name: Slow Regenerating
         system:
           automations:
-            - _id: 1728b3a84ea27844
-              common:
-                - bag
-                - revive
-              type: common
             - _id: fssE9eYY29PbhNon
+              activeQualifier: and(not(@condition.burned), not(@condition.frozen))
               consumeStatDice: false
+              triggerTimeInterval:
+                raw: 10
+                unit: minute
+              triggers:
+                - timeInterval
               type: heal
           competence:
             raw: 1
@@ -321,7 +323,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -349,7 +350,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -391,7 +392,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -435,7 +436,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -486,7 +486,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -512,7 +511,6 @@ items:
         above 1.</p></section>
       families:
         - cnidarian
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/jellyfish.webp
         ring: true
@@ -555,7 +553,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -576,7 +574,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -600,7 +598,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -616,7 +614,6 @@ items:
         - tentacles
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:

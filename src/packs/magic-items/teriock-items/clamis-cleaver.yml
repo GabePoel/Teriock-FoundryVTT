@@ -62,10 +62,12 @@ effects:
       compendiumSource: Compendium.teriock.properties.ActiveEffect.38f0a8d0a4e3298e
     description: >-
       <p><strong>[[lookup @this.doc.name]]</strong> @Pack[teriock.equipment]{armaments} [[/repair]]{repair} themselves.
-      If a [[lookup @this.doc.name style=lower]] armament is also @Identifier[property:shattered]{shattered}, it retains
-      the [[lookup @this.doc.name style=lower]] property. When a creature is @Identifier[core:presence]{attuned} to a
-      @Identifier[property:shattered]{shattered} [[lookup @this.doc.name style=lower]] armament, they roll [[/roll
-      2d4]]{2d4} at the end of each of their turns. If at least 1 die rolls a 4, the armament is no longer
+      If a [[lookup @this.doc.name style=lower]] @Pack[teriock.equipment]{armament} is also
+      @Identifier[property:shattered]{shattered}, it retains the [[lookup @this.doc.name style=lower]] property. When a
+      @Pack[teriock.creatures]{creature} is @Identifier[core:presence]{attuned} to a
+      @Identifier[property:shattered]{shattered} [[lookup @this.doc.name style=lower]]
+      @Pack[teriock.equipment]{armament}, they roll [[/roll 2d4]]{2d4} at the end of each of their
+      @Identifier[core:turns]{turns}. If at least 1 die rolls a 4, the @Pack[teriock.equipment]{armament} is no longer
       @Identifier[property:shattered]{shattered}. This is a @Identifier[effect:construction]{construction effect}.</p>
     img: systems/teriock/src/assets/thumbnails/property/runic.webp
     name: Runic
@@ -113,8 +115,8 @@ effects:
       @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
       @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a critical
       hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
-      data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that dealt
-      them @Identifier[core:damage]{damage} from it.</p></section>
+      data-section="trigger"><p>You have just hit a @Pack[teriock.creatures]{creature} with an
+      @Identifier[interaction:attack]{attack} that dealt them @Identifier[core:damage]{damage} from it.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/slay.webp
     name: Slay
     system:
@@ -180,10 +182,11 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c7c6d2ea32608e7b
     description: >-
-      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These weapons are
-      @Identifier[keyword:armor-voiding]{AV0} for you. You may change which classification you choose during a
-      @Identifier[core:long-rest]{long rest}. Whenever you attempt a @Identifier[maneuver:active]{single action}
-      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack} with a weapon of the chosen
+      <p>Pick a @Wiki[Category:Armaments by classification]{weapon classification}. These
+      @Identifier[property:weapon]{weapons} are @Identifier[keyword:armor-voiding]{AV0} for you. You may change which
+      classification you choose during a @Identifier[core:long-rest]{long rest}. Whenever you attempt a
+      @Identifier[maneuver:active]{single action} @Identifier[delivery:weapon]{weapon}
+      @Identifier[interaction:attack]{attack} with a @Identifier[property:weapon]{weapon} of the chosen
       @Wiki[Category:Armaments by classification]{classification}, you may trigger a @Identifier[maneuver:active]{single
       action} non-attack @Identifier[power:basic-abilities]{basic ability} as a @Identifier[maneuver:reactive]{free
       reaction} as well.</p><section class="teriock-section" data-section="proficient"><p>You may also trigger
@@ -289,7 +292,6 @@ system:
   minStr: -2
   powerSources:
     - magical
-  rarity: 2
   reference:
     license: teriock-content-chris
     url: https://wiki.teriock.com/index.php?title=File:Historical_Teriock_Items.pdf

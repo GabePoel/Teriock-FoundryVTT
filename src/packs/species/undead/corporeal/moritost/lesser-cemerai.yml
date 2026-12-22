@@ -9,11 +9,11 @@ effects:
       <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
       @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
       @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-      increased to 1 if they were less than that value. However, the target's maximum
+      increased to 1 if they were less than that value. However, the @Identifier[core:targets]{target}'s maximum
       @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-      halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
-      @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a @Identifier[effect:revival]{revival
-      effect} although it acts as one.</p><section class="teriock-section"
+      halved to a minimum of 1. This @Identifier[core:effects]{effect} lasts until the @Identifier[core:targets]{target}
+      completes a @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a
+      @Identifier[effect:revival]{revival effect} although it acts as one.</p><section class="teriock-section"
       data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
       @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section class="teriock-section"
       data-section="proficient"><p>@Identifier[core:targets]{Target} has all
@@ -21,9 +21,9 @@ effects:
       but its maximum @Identifier[core:hit-points-and-mana-points]{HP} and
       @Identifier[core:hit-points-and-mana-points]{MP} are still halved. This does not count as a
       @Identifier[effect:healing]{healing effect} or a @Identifier[effect:revival]{revival
-      effect}.</p></section><section class="teriock-section" data-section="fluent"><p>Target's
-      @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are no
-      longer halved.</p></section>
+      effect}.</p></section><section class="teriock-section"
+      data-section="fluent"><p>@Identifier[core:targets]{Target}'s @Identifier[core:hit-points-and-mana-points]{HP} and
+      @Identifier[core:hit-points-and-mana-points]{MP} are no longer halved.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/animate-dead.webp
     name: Animate Dead
     system:
@@ -124,13 +124,13 @@ effects:
       <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
       @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities} are
       those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-      @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
+      @Pack[teriock.equipment]{equipment}. You take the @Identifier[core:effects]{effect} listed below instead. If the
       @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
       @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
       @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the @Identifier[target:armament]{ability}
-      was delivered by a @Identifier[delivery:weapon]{weapon}, then the @Identifier[core:damage]{damage} has all the
-      @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
-      @Identifier[property:weapon]{weapon} would deal in addition to its other
+      was @Identifier[core:deliveries]{delivered} by a @Identifier[delivery:weapon]{weapon}, then the
+      @Identifier[core:damage]{damage} has all the @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage
+      types} that @Identifier[property:weapon]{weapon} would deal in addition to its other
       @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
       Take [[/damage 1d10]]{1d10} @Identifier[core:damage]{damage}.</li><li>@Identifier[property:shattered]{Shattered}:
       Take a @Identifier[damage:hack]{hack} of your choice.</li><li>@Identifier[property:warded]{Warded}: The next
@@ -155,6 +155,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -172,8 +173,9 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.EZt37ToLutUxjQ2r
     description: >-
-      <p>You execute one @Identifier[maneuver:active]{single action ability} you have.</p><section
-      class="teriock-section" data-section="trigger"><p>You @Identifier[condition:dead]{die}.</p></section>
+      <p>You @Identifier[core:executor]{execute} one @Identifier[maneuver:active]{single action ability} you
+      have.</p><section class="teriock-section" data-section="trigger"><p>You
+      @Identifier[condition:dead]{die}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/death-rattle.webp
     name: Death Rattle
     system:
@@ -277,6 +279,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -307,6 +310,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -337,6 +341,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -367,6 +372,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -397,6 +403,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -416,7 +423,9 @@ effects:
     _key: "!items.effects!cc923cf5e6bd82b1.6lA7qY5ZMn4WlTSZ"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-    description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+    description: >-
+      <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} @Pack[teriock.creatures]{creatures}
+      within 120 feet.</p>
     img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
     name: Ethereal Senses
     system:
@@ -459,13 +468,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
     description: >-
-      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
-      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-      @Identifier[core:healing]{healing} effect. This does not consume any of your
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and the @Identifier[core:hit-points-and-mana-points]{hit
-      die} can be rolled even if it has already been used.</p>
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+      @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are doing
+      so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+      @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+      @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This does
+      not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+      @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -538,12 +547,13 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.267a2993fd42e843
     description: >-
       <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-      @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-      @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-      @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-      @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-      data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-      this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only part
+      of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
       @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the only
       part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/mana-drain-touch.webp
@@ -579,8 +589,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
     description: >-
       <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-      @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-      @Identifier[keyword:transformed]{transformed}.</p>
+      @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]] are
+      maintained even if @Identifier[keyword:transformed]{transformed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
     name: Undead Mind
     system:
@@ -678,10 +688,10 @@ name: Lesser Cemerai
 system:
   br: 15
   description: >-
-    <p>Usually used as military commanders or guardians, these dangerous creatures are believed to be a form of haunt or
-    haunted armor that is created when a @Identifier[class:duelist]{Duelist} is killed in a particular way.</p><section
-    class="teriock-section" data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1
-    @Identifier[class:duelist]{Duelist}.</p></section><section class="teriock-section"
+    <p>Usually used as military commanders or guardians, these dangerous @Pack[teriock.creatures]{creatures} are
+    believed to be a form of haunt or haunted armor that is created when a @Identifier[class:duelist]{Duelist} is killed
+    in a particular way.</p><section class="teriock-section" data-section="innateRanks"><p>Innately
+    @Pack[teriock.classes]{rank} 1 @Identifier[class:duelist]{Duelist}.</p></section><section class="teriock-section"
     data-section="appearance"><p>Complete suits of @Identifier[equipment:half-plate]{armor} with
     @Identifier[equipment:helm]{full helm}, walking around, with empty black voids where a face should be.</p></section>
   families:

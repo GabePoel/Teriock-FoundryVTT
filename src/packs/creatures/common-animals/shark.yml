@@ -13,11 +13,14 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
         description: >-
-          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+          <p>You can passively smell the types of all living @Pack[teriock.creatures]{creatures} within 30 feet. You can
+          detect @Identifier[condition:dead]{dead} and
+          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} @Pack[teriock.creatures]{creatures} as
+          well, but you cannot distinguish within or between them. They all smell like death. You also gain
           @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-          creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
-          @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
+          @Pack[teriock.creatures]{creatures} in this way.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:up]{up}. You are not
+          @Identifier[condition:anosmatic]{anosmatic}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
         name: Advanced Smell
         system:
@@ -31,7 +34,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -64,7 +66,8 @@ items:
           instead gain an additional 5 × @Identifier[core:fluency-bonus]{F}
           @Identifier[core:temporary-hit-points]{temporary HP} and gain
           @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
-          data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
+          data-section="endCondition"><p>You @Identifier[condition:dead]{die} or 1 minute passes without
+          @Identifier[core:combat]{combat}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
         name: Berserk
         system:
@@ -113,7 +116,6 @@ items:
                   - dead
               type: status
           interaction: manifest
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -143,7 +145,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -178,7 +180,6 @@ items:
           delivery: bite
           executionTime:
             base: a2
-          kind: normal
           powerSources:
             - martial
           reference:
@@ -191,11 +192,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
         description: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section
-          class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from
-          you.</p></section><section class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target}
-          moves 20 feet away from you.</p></section>
+          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
+          @this.doc.name]] can still provoke @Identifier[maneuver:reactive]{reactions} like
+          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+          class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+          you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
         name: Knockback
         system:
@@ -210,7 +212,6 @@ items:
               type: move
           competence:
             raw: 1
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -236,7 +237,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -269,7 +270,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -297,7 +298,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -328,7 +329,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -359,7 +360,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -400,7 +401,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -444,7 +445,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -492,7 +492,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -543,7 +542,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -625,7 +623,6 @@ items:
         @Identifier[core:size]{size} 5.</p></section>
       families:
         - fish
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/shark.webp
         ring: true
@@ -675,7 +672,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Armor Voiding
@@ -696,7 +693,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -719,7 +716,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -737,7 +734,6 @@ items:
         - jaws
       damage:
         base: 1d8
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -762,7 +758,6 @@ items:
         - body-parts
         - natural-armor
         - scales
-      kind: intrinsic
       powerSources:
         - martial
       range:

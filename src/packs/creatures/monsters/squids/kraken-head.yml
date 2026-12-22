@@ -26,7 +26,6 @@ items:
           delivery: bite
           executionTime:
             base: a2
-          kind: normal
           powerSources:
             - martial
           reference:
@@ -59,7 +58,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -94,7 +92,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -126,7 +124,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -157,7 +155,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -188,7 +186,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -235,7 +233,6 @@ items:
           executionTime:
             base: r1
           interaction: block
-          kind: normal
           maneuver: reactive
           powerSources:
             - magical
@@ -264,7 +261,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -282,9 +279,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -297,7 +295,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -348,7 +345,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -369,8 +365,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -383,7 +379,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -418,7 +413,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -445,11 +439,11 @@ items:
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
-          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
-          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
-          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
-          @Identifier[core:damage]{damage} again.</p></section>
+          have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+          @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+          @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -462,7 +456,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -509,7 +502,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -531,10 +523,11 @@ items:
     system:
       br: 18
       description: >-
-        <p>A single kraken is represented by multiple different creatures at once. There is one [[lookup @this.doc.name
-        style=lower]] and at least one @Identifier[creature:kraken-arm]{kraken arm}. If the [[lookup @this.doc.name
-        style=lower]] @Identifier[condition:dead]{dies} then each @Identifier[creature:kraken-arm]{kraken arm} does as
-        well. Otherwise, each @Identifier[creature:kraken-arm]{kraken arm} acts independently. No
+        <p>A single kraken is represented by multiple different @Pack[teriock.creatures]{creatures} at once. There is
+        one [[lookup @this.doc.name style=lower]] and at least one @Identifier[creature:kraken-arm]{kraken arm}. If the
+        [[lookup @this.doc.name style=lower]] @Identifier[condition:dead]{dies} then each
+        @Identifier[creature:kraken-arm]{kraken arm} does as well. Otherwise, each
+        @Identifier[creature:kraken-arm]{kraken arm} acts independently. No
         @UUID[Compendium.teriock.rules.JournalEntry.condition0000000]{conditions} other than
         @Identifier[condition:dead]{death} are shared. However, each @Identifier[creature:kraken-arm]{kraken arm} cannot
         go more than the [[lookup @this.doc.name style=lower]]'s @Identifier[core:size]{size} × 5 feet away from the
@@ -546,7 +539,6 @@ items:
         - cephalopod
         - kraken
         - mollusk
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/kraken-head.webp
         ring: true
@@ -595,7 +587,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Armor Voiding
@@ -616,7 +608,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -639,7 +631,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -657,7 +649,6 @@ items:
         - body-parts
       damage:
         base: 1d10
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -682,7 +673,6 @@ items:
         - body-parts
         - natural-armor
         - scales
-      kind: intrinsic
       powerSources:
         - martial
       range:

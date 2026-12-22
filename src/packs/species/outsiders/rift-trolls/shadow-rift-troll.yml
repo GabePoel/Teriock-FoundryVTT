@@ -198,18 +198,18 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.f7745e39ef20e21c
     description: >-
       <p>You have immense control over @Identifier[element:necromancy]{elemental necromancy} around you. Any time a
-      @Identifier[element:necromancy]{necromancy element ability} is executed within range, you and the creature that
-      executed it may both make @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat saves}. If you roll
-      at least as high as the creature that executed the @Identifier[element:necromancy]{ability}, you take control over
-      it. This lets you choose a new valid @Identifier[core:targets]{target} with its range determined from a point of
-      your choosing within the area affected by [[lookup @this.doc.name]]. You may also choose to
-      @Identifier[core:heightening]{heighten} the @Identifier[element:necromancy]{ability} up to
-      @Identifier[core:proficiency-bonus]{P} additional times, so long as you pay the additional
-      @Identifier[core:hit-points-and-mana-points]{MP} to do so. Alternatively, you may choose to have the
-      @Identifier[element:necromancy]{ability} fizzle. If there was no creature that executed the
-      @Identifier[element:necromancy]{ability} or you were the one that did so, you take control over it without needing
-      to make any @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat save}. You also gain
-      @Identifier[keyword:limited]{Limited} @Identifier[ability:command-elite]{Command Elite} over
+      @Identifier[element:necromancy]{necromancy element ability} is executed within range, you and the
+      @Pack[teriock.creatures]{creature} that executed it may both make @Identifier[core:presence]{UNP}
+      @Identifier[interaction:feat]{feat saves}. If you roll at least as high as the @Pack[teriock.creatures]{creature}
+      that executed the @Identifier[element:necromancy]{ability}, you take control over it. This lets you choose a new
+      valid @Identifier[core:targets]{target} with its range determined from a point of your choosing within the area
+      affected by [[lookup @this.doc.name]]. You may also choose to @Identifier[core:heightening]{heighten} the
+      @Identifier[element:necromancy]{ability} up to @Identifier[core:proficiency-bonus]{P} additional times, so long as
+      you pay the additional @Identifier[core:hit-points-and-mana-points]{MP} to do so. Alternatively, you may choose to
+      have the @Identifier[element:necromancy]{ability} fizzle. If there was no @Pack[teriock.creatures]{creature} that
+      executed the @Identifier[element:necromancy]{ability} or you were the one that did so, you take control over it
+      without needing to make any @Identifier[core:presence]{UNP} @Identifier[interaction:feat]{feat save}. You also
+      gain @Identifier[keyword:limited]{Limited} @Identifier[ability:command-elite]{Command Elite} over
       @Wiki[Category:Necromancy element creatures]{shadow elementals}. They remain under your command only while they
       are within range of [[lookup @this.doc.name]].</p><section class="teriock-section"
       data-section="proficient"><p>The range of this ability increases to 10 × (1 +
@@ -333,6 +333,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -363,6 +364,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -393,6 +395,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -415,21 +418,18 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
       @Identifier[core:healing]{heal} and regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does
-      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. If you were
-      @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you
-      @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully regenerating @Identifier[core:hit-points-and-mana-points]{HP}. You may do this <em>even if you are
-      @Identifier[condition:burned]{burned}</em>.</p>
+      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
+      You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{HP} loss if you
+      started your last @Identifier[core:turns]{turn} without successfully @Identifier[core:healing]{healing} from this
+      ability. Otherwise, you are left with just enough @Identifier[core:hit-points-and-mana-points]{HP} to be
+      @Identifier[condition:critically-wounded]{critically wounded} instead of @Identifier[condition:dead]{dead}. You
+      may do this <em>even if you are @Identifier[condition:burned]{burned}</em>.</p>
     img: systems/teriock/src/assets/thumbnails/ability/outsider-regenerating.webp
     name: Outsider Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: HMVJizUXvyQ9mtt9
           activeQualifier: not(@condition.frozen)
           consumeStatDice: false
@@ -501,9 +501,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
     description: >-
-      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
-      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -541,11 +542,11 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.5kiWISOrId6roSdR
     description: >-
       <section class="teriock-section" data-section="fail"><p>Give a command of up to 3 words in length. The
-      @Identifier[core:targets]{target} must follow this command for the duration of this effect.</p></section><section
-      class="teriock-section" data-section="proficient"><p>The command may be up to 3 × (1 +
-      @Identifier[core:proficiency-bonus]{P}) words in length.</p></section><section class="teriock-section"
-      data-section="fluent"><p>The command may be up to 3 × (1 + @Identifier[core:fluency-bonus]{F}) words in
-      length.</p></section>
+      @Identifier[core:targets]{target} must follow this command for the @Identifier[core:duration]{duration} of this
+      @Identifier[core:effects]{effect}.</p></section><section class="teriock-section" data-section="proficient"><p>The
+      command may be up to 3 × (1 + @Identifier[core:proficiency-bonus]{P}) words in length.</p></section><section
+      class="teriock-section" data-section="fluent"><p>The command may be up to 3 × (1 +
+      @Identifier[core:fluency-bonus]{F}) words in length.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/command-elite.webp
     name: Command Elite
     system:
@@ -631,7 +632,9 @@ effects:
     _key: "!items.effects!70dfb1dc9e6c9db3.gMyDkz40w93t7Bkp"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
-    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+    description: >-
+      <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+      @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -704,11 +707,11 @@ effects:
     description: >-
       <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
       triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
-      have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-      @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
-      class="teriock-section" data-section="proficient"><p>You may spend an additional unused
-      @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
-      @Identifier[core:damage]{damage} again.</p></section>
+      have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+      @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+      @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+      data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+      @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
     name: Mêlée Damage Boost
     showIcon: 0
@@ -738,7 +741,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.DYr6GrWagYhH1EZW
     description: >-
       <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p><section
-      class="teriock-section" data-section="requirements"><p>You are holding the target.</p></section>
+      class="teriock-section" data-section="requirements"><p>You are holding the
+      @Identifier[core:targets]{target}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/shattering-grip.webp
     name: Shattering Grip
     system:

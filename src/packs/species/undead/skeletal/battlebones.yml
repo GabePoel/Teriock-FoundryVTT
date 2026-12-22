@@ -106,6 +106,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -136,6 +137,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -166,6 +168,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -196,6 +199,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -226,6 +230,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -248,21 +253,19 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
       that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
-      @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
       @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
       If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
-      @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully [[lookup @this.doc.name style=lower]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
+      @Identifier[core:turns]{turn}. You can only @Identifier[condition:dead]{die} from
+      @Identifier[core:hit-points-and-mana-points]{HP} loss if you started your last @Identifier[core:turns]{turn}
+      without successfully @Identifier[core:healing]{healing} from this ability. Otherwise, you are left with just
+      enough @Identifier[core:hit-points-and-mana-points]{HP} to be @Identifier[condition:critically-wounded]{critically
+      wounded} instead of @Identifier[condition:dead]{dead}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/regenerating.webp
     name: Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: iCn9pFDIGFJWxm6H
           activeQualifier: and(not(@condition.burned), not(@condition.frozen))
           consumeStatDice: false
@@ -339,7 +342,9 @@ effects:
     _key: "!items.effects!a6b7a035edd0bb8a.ZjtmTqLZfKRgtsSg"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-    description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+    description: >-
+      <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} @Pack[teriock.creatures]{creatures}
+      within 120 feet.</p>
     img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
     name: Ethereal Senses
     system:
@@ -382,13 +387,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
     description: >-
-      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
-      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-      @Identifier[core:healing]{healing} effect. This does not consume any of your
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and the @Identifier[core:hit-points-and-mana-points]{hit
-      die} can be rolled even if it has already been used.</p>
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+      @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are doing
+      so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+      @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+      @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This does
+      not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+      @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -461,12 +466,13 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.778a406e64cdfa53
     description: >-
       <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-      @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-      @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-      @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-      @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-      data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-      this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only part
+      of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
       @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the only
       part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/mana-drain-grasp.webp
@@ -502,8 +508,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
     description: >-
       <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-      @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-      @Identifier[keyword:transformed]{transformed}.</p>
+      @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]] are
+      maintained even if @Identifier[keyword:transformed]{transformed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
     name: Undead Mind
     system:

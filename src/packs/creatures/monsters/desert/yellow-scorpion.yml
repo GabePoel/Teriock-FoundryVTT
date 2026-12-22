@@ -13,8 +13,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c71fdb57374ade38
         description: >-
-          <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
-          have @Identifier[property:prehensile]{prehensile body parts}.</p>
+          <p>You can drag and carry other @Pack[teriock.creatures]{creatures} and @Pack[teriock.equipment]{equipment}
+          around even if you don't have @Identifier[property:prehensile]{prehensile body parts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/carrying.webp
         name: Carrying
         system:
@@ -26,7 +26,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -54,7 +53,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -89,7 +88,6 @@ items:
           delivery: bite
           executionTime:
             base: a2
-          kind: normal
           powerSources:
             - martial
           reference:
@@ -112,7 +110,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -143,7 +141,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -174,7 +172,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -205,7 +203,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -226,11 +224,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.d2e17acc87d63790
         description: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The damage gets dealt accordingly.</p><section
-          class="teriock-section" data-section="hit"><p>The target takes 1 @Identifier[damage:hack]{hack damage} on
+          <p>As you @Identifier[interaction:attack]{attack}, choose either <em>arm</em> or <em>leg</em>. The
+          @Identifier[damage:hack]{damage} gets dealt accordingly.</p><section class="teriock-section"
+          data-section="hit"><p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on
           either an arm or leg, depending on what you chose.</p></section><section class="teriock-section"
-          data-section="critHit"><p>The target takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p></section>
+          data-section="critHit"><p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage}
+          on either arms or legs, depending on what you chose.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/pince.webp
         name: Pince
         system:
@@ -242,7 +241,6 @@ items:
               type: hacks
           competence:
             raw: 1
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -319,7 +317,6 @@ items:
             unit: hour
           effectTypes:
             - poison
-          kind: normal
           limitation: <p>@Wiki[Category:Stinger classification armaments]{Stinger classification armaments} only.</p>
           powerSources:
             - alchemical
@@ -367,7 +364,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -395,7 +391,6 @@ items:
       families:
         - arachnid
         - scorpion
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/yellow-scorpion.webp
         ring: true
@@ -426,7 +421,6 @@ items:
         - body-parts
         - exoskeletons
         - natural-armor
-      kind: intrinsic
       powerSources:
         - martial
       range:
@@ -458,7 +452,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -480,7 +474,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -495,7 +489,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -524,7 +517,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -545,7 +538,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -569,7 +562,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -585,7 +578,6 @@ items:
         - jaws
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -614,7 +606,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -637,7 +629,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -655,7 +647,6 @@ items:
         - pincers
       damage:
         base: 1d6
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -684,7 +675,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -710,7 +701,6 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
           powerSources:
             - alchemical
           reference:
@@ -733,7 +723,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -749,7 +739,6 @@ items:
         - stingers
       damage:
         base: 1d4
-      kind: intrinsic
       powerSources:
         - martial
       reference:

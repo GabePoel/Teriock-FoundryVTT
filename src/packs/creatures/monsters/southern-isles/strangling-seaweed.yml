@@ -38,7 +38,6 @@ items:
               type: trigger
           featSaveAttribute: str
           interaction: feat
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -73,7 +72,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -108,7 +106,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -131,21 +129,20 @@ items:
         description: >-
           <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
           that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
-          @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due to
+          @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+          @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
           @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to
           life}. If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
-          @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
-          @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-          successfully [[lookup @this.doc.name style=lower]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
+          @Identifier[core:turns]{turn}. You can only @Identifier[condition:dead]{die} from
+          @Identifier[core:hit-points-and-mana-points]{HP} loss if you started your last @Identifier[core:turns]{turn}
+          without successfully @Identifier[core:healing]{healing} from this ability. Otherwise, you are left with just
+          enough @Identifier[core:hit-points-and-mana-points]{HP} to be
+          @Identifier[condition:critically-wounded]{critically wounded} instead of
+          @Identifier[condition:dead]{dead}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/regenerating.webp
         name: Regenerating
         system:
           automations:
-            - _id: 1728b3a84ea27844
-              common:
-                - bag
-                - revive
-              type: common
             - _id: iCn9pFDIGFJWxm6H
               activeQualifier: and(not(@condition.burned), not(@condition.frozen))
               consumeStatDice: false
@@ -164,7 +161,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           limitation: <p>While wet.</p>
           maneuver: passive
           powerSources:
@@ -220,7 +217,6 @@ items:
               skip: 1
               timing: end
               type: combat
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -248,7 +244,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -280,7 +275,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -331,7 +326,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -372,7 +366,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -400,7 +393,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -435,7 +428,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -453,9 +446,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -468,7 +462,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -519,7 +512,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -540,8 +532,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -554,7 +546,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -589,7 +580,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -616,11 +606,11 @@ items:
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
-          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
-          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
-          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
-          @Identifier[core:damage]{damage} again.</p></section>
+          have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+          @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+          @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -633,7 +623,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -680,7 +669,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -702,7 +690,6 @@ items:
     system:
       br: 7
       description: <section class="teriock-section" data-section="appearance"><p>Large clumps of animated seaweed.</p></section>
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/strangling-seaweed.webp
         ring: true
@@ -741,9 +728,9 @@ items:
             - nature
           ignoredSuppressions:
             - dampened
+            - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
           reference:
             license: teriock-tabletop
             wiki: Property:Entangling
@@ -764,7 +751,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -787,7 +774,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -805,7 +792,6 @@ items:
         - vines
       damage:
         base: 1d6
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -830,7 +816,6 @@ items:
         - bark
         - body-parts
         - natural-armor
-      kind: intrinsic
       powerSources:
         - martial
       range:

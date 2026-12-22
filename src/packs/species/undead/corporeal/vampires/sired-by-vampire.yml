@@ -6,10 +6,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.66f276dcbe210dd0
     description: >-
-      <section class="teriock-section" data-section="requirements"><p>A creature may only have up to
-      @Identifier[core:presence]{PRES} creatures @Identifier[condition:charmed]{charmed} at a
-      time.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
-      @Identifier[condition:charmed]{charmed}.</p></section>
+      <section class="teriock-section" data-section="requirements"><p>A @Pack[teriock.creatures]{creature} may only have
+      up to @Identifier[core:presence]{PRES} @Pack[teriock.creatures]{creatures} @Identifier[condition:charmed]{charmed}
+      at a time.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      is @Identifier[condition:charmed]{charmed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/condition/charmed.webp
     name: Charm
     system:
@@ -43,16 +43,17 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.55db54d205333a5b
     description: >-
-      <p>You must @Identifier[drain:mana]{mana drain} at least 3 creatures to @Identifier[condition:dead]{death} every
-      day 24 hours or you start taking penalties. If 24 hours pass and you have not fed, you lose your your largest
+      <p>You must @Identifier[drain:mana]{mana drain} at least 3 @Pack[teriock.creatures]{creatures} to
+      @Identifier[condition:dead]{death} every day 24 hours or you start taking penalties. If 24 hours pass and you have
+      not fed, you lose your your largest @Identifier[core:hit-points-and-mana-points]{hit die} and
+      @Identifier[core:hit-points-and-mana-points]{mana die}. Your @Identifier[core:hit-points-and-mana-points]{HP} and
+      @Identifier[core:hit-points-and-mana-points]{MP} maximums decrease by the value of those dice. For each additional
+      24 hours you go without [[lookup @this.doc.name style=lower]], you lose your next largest
       @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana die}.
-      Your @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP}
-      maximums decrease by the value of those dice. For each additional 24 hours you go without [[lookup @this.doc.name
-      style=lower]], you lose your next largest @Identifier[core:hit-points-and-mana-points]{hit die} and
-      @Identifier[core:hit-points-and-mana-points]{mana die}. To restore lost
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and @Identifier[core:hit-points-and-mana-points]{mana
-      dice}, you must feed more than normal. If you feed on at least 6 creatures within a 24 hour period, you restore 1
-      lost @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana
+      To restore lost @Identifier[core:hit-points-and-mana-points]{hit dice} and
+      @Identifier[core:hit-points-and-mana-points]{mana dice}, you must feed more than normal. If you feed on at least 6
+      @Pack[teriock.creatures]{creatures} within a 24 hour period, you restore 1 lost
+      @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana
       die}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/feeding.webp
     name: Feeding
@@ -112,6 +113,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: mixed
       maneuver: passive
       powerSources:
         - magical
@@ -205,13 +207,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
     description: >-
-      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
-      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-      @Identifier[core:healing]{healing} effect. This does not consume any of your
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and the @Identifier[core:hit-points-and-mana-points]{hit
-      die} can be rolled even if it has already been used.</p>
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+      @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are doing
+      so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+      @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+      @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This does
+      not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+      @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -245,11 +247,12 @@ name: Sired-by Vampire
 system:
   br: 5
   description: >-
-    <aside class="notification instructions"><p>This does not describe all of a creature's
+    <aside class="notification instructions"><p>This does not describe all of a @Pack[teriock.creatures]{creature's}
     @Pack[teriock.abilities]{abilities}. It should always be paired with another @Pack[teriock.creatures]{creature type}
-    which it modifies.</p></aside><p>Running water is painful to these creatures.</p><section class="teriock-section"
-    data-section="appearance"><p>These creatures look exactly like their original species and often do not even seem
-    undead! They usually have slightly pale skin and more pronounced fangs.</p></section>
+    which it modifies.</p></aside><p>Running water is painful to these @Pack[teriock.creatures]{creatures}.</p><section
+    class="teriock-section" data-section="appearance"><p>These @Pack[teriock.creatures]{creatures} look exactly like
+    their original species and often do not even seem undead! They usually have slightly pale skin and more pronounced
+    fangs.</p></section>
   effectTypes:
     - disease
   families:

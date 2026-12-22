@@ -26,7 +26,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -44,8 +43,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c71fdb57374ade38
         description: >-
-          <p>You can drag and carry other creatures and @Pack[teriock.equipment]{equipment} around even if you don't
-          have @Identifier[property:prehensile]{prehensile body parts}.</p>
+          <p>You can drag and carry other @Pack[teriock.creatures]{creatures} and @Pack[teriock.equipment]{equipment}
+          around even if you don't have @Identifier[property:prehensile]{prehensile body parts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/carrying.webp
         name: Carrying
         system:
@@ -57,7 +56,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -85,7 +83,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -113,11 +111,11 @@ items:
           @Identifier[interaction:block]{block} the triggering @Identifier[interaction:attack]{attack}, then a limb that
           @Identifier[keyword:using]{used} whatever @Pack[teriock.equipment]{armament} you
           @Identifier[interaction:block]{blocked} with is the one that's @Identifier[damage:hack]{hacked}. Otherwise, if
-          the @Identifier[core:damage]{damage} was dealt by a creature, they choose which limb is affected. If not, it
-          is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If that's not possible, you
-          take the @Identifier[core:damage]{damage} normally.</p><section class="teriock-section"
-          data-section="trigger"><p>You are hit by an @Identifier[interaction:attack]{attack} that would
-          @Identifier[core:damage]{damage} you.</p></section>
+          the @Identifier[core:damage]{damage} was dealt by a @Pack[teriock.creatures]{creature}, they choose which limb
+          is affected. If not, it is random. Only an un-@Identifier[damage:hack]{hacked} limb can be used for this. If
+          that's not possible, you take the @Identifier[core:damage]{damage} normally.</p><section
+          class="teriock-section" data-section="trigger"><p>You are hit by an @Identifier[interaction:attack]{attack}
+          that would @Identifier[core:damage]{damage} you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/endure.webp
         name: Endure
         system:
@@ -138,7 +136,6 @@ items:
           executionTime:
             base: r1
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -161,8 +158,8 @@ items:
         description: >-
           <p>You fly at @Identifier[core:movement-speed]{quarter speed} and can glide over terrain and other obstacles
           at @Identifier[core:movement-speed]{normal speed}. However, you cannot move more than a couple feet above the
-          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per round (30
-          feet per 5 seconds).</p>
+          ground and cannot become @Identifier[keyword:soaring]{soaring}. You fall at the rate of 30 feet per
+          @Identifier[core:rounds]{round} (30 feet per 5 seconds).</p>
         img: systems/teriock/src/assets/thumbnails/ability/gliding.webp
         name: Gliding
         system:
@@ -186,7 +183,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -233,7 +229,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - martial
@@ -265,7 +261,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -296,7 +292,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -327,7 +323,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -368,7 +364,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -421,7 +416,6 @@ items:
               skip: 1
               timing: end
               type: combat
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -439,9 +433,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -454,7 +449,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -500,7 +494,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -525,8 +518,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -539,7 +532,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -574,7 +566,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -601,11 +592,11 @@ items:
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
-          have hit a creature with a @Identifier[effect:damaging]{damaging} @Identifier[keyword:melee]{mêlée}
-          @Identifier[delivery:weapon]{weapon} @Identifier[interaction:attack]{attack}.</p></section><section
-          class="teriock-section" data-section="proficient"><p>You may spend an additional unused
-          @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the triggering
-          @Identifier[core:damage]{damage} again.</p></section>
+          have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+          @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+          @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
         name: Mêlée Damage Boost
         showIcon: 0
@@ -618,7 +609,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -636,7 +626,8 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.DYr6GrWagYhH1EZW
         description: >-
           <p>@Identifier[core:targets]{Target} is @Identifier[property:shattered]{shattered}.</p><section
-          class="teriock-section" data-section="requirements"><p>You are holding the target.</p></section>
+          class="teriock-section" data-section="requirements"><p>You are holding the
+          @Identifier[core:targets]{target}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/shattering-grip.webp
         name: Shattering Grip
         system:
@@ -657,7 +648,6 @@ items:
           executionTime:
             base: a2
           interaction: manifest
-          kind: normal
           powerSources:
             - martial
           reference:
@@ -689,7 +679,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - martial
@@ -712,9 +702,9 @@ items:
     system:
       br: 11
       description: >-
-        <p>A single greater kraken is represented by multiple different creatures at once. There is one
-        @Identifier[creature:greater-kraken-head]{greater kraken head} and at least one [[lookup @this.doc.name
-        style=lower]]. If the @Identifier[creature:greater-kraken-head]{greater kraken head}
+        <p>A single greater kraken is represented by multiple different @Pack[teriock.creatures]{creatures} at once.
+        There is one @Identifier[creature:greater-kraken-head]{greater kraken head} and at least one [[lookup
+        @this.doc.name style=lower]]. If the @Identifier[creature:greater-kraken-head]{greater kraken head}
         @Identifier[condition:dead]{dies} then each [[lookup @this.doc.name style=lower]] does as well. Otherwise, each
         [[lookup @this.doc.name style=lower]] acts independently. No
         @UUID[Compendium.teriock.rules.JournalEntry.condition0000000]{conditions} other than
@@ -726,7 +716,6 @@ items:
         - cephalopod
         - kraken
         - mollusk
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/greater-kraken-arm.webp
         ring: true
@@ -759,7 +748,6 @@ items:
         - body-parts
         - natural-armor
         - scales
-      kind: intrinsic
       powerSources:
         - martial
       range:
@@ -790,7 +778,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -821,7 +809,6 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
           reference:
             license: teriock-tabletop
             wiki: Property:Unblockable
@@ -842,7 +829,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -860,7 +847,6 @@ items:
         - tentacles
       damage:
         base: 1d12
-      kind: intrinsic
       powerSources:
         - martial
       reference:

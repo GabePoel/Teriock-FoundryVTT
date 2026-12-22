@@ -1,0 +1,163 @@
+_id: bMIKUVRqzjrrsknS
+_key: "!items!bMIKUVRqzjrrsknS"
+_stats:
+  compendiumSource: Compendium.teriock.bodyParts.Item.4413f6556eb8a79f
+effects:
+  - _id: FR3cTWfdGgDh2PFY
+    _key: "!items.effects!bMIKUVRqzjrrsknS.FR3cTWfdGgDh2PFY"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.12e9b70930bc7182
+    description: >-
+      <p>An <strong>[[lookup @this.doc.name style=lower]]</strong> @Pack[teriock.equipment]{armament} is always
+      @Identifier[keyword:armor-voiding]{AV0}.</p>
+    img: systems/teriock/src/assets/thumbnails/property/armor-voiding.webp
+    name: Armor Voiding
+    system:
+      automations:
+        - _id: parameterChanges
+          changeType: upgrade
+          key: system.piercing.raw
+          priority: 10
+          target: item
+          type: change
+          value: "1"
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mundane
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Armor Voiding
+      slug: armor-voiding
+    type: property
+  - _id: jqeUzgLtaGsdzJLf
+    _key: "!items.effects!bMIKUVRqzjrrsknS.jqeUzgLtaGsdzJLf"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
+    description: >-
+      <p>An <strong>[[lookup @this.doc.name style=lower]]</strong> @Pack[teriock.equipment]{armament} can be
+      @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
+    img: systems/teriock/src/assets/thumbnails/property/handy.webp
+    name: Handy
+    system:
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mundane
+      powerSources:
+        - martial
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Handy
+      slug: handy
+    type: property
+  - _id: JOiYbutSTabT12Y2
+    _key: "!items.effects!bMIKUVRqzjrrsknS.JOiYbutSTabT12Y2"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.0b0471571af56982
+    description: >-
+      <p><strong>[[lookup @this.doc.name]]</strong> @Pack[teriock.equipment]{armaments} are black in color. They deal
+      @Identifier[damage:morganti]{morganti damage} and @Identifier[drain:morganti]{drain}. People feel when they are
+      near a [[lookup @this.doc.name style=lower]] @Pack[teriock.equipment]{armament} through an unnerving sense of
+      existential fear that's beyond anything in their normal lives. People who have experienced this often say that
+      their "soul was afraid". If a [[lookup @this.doc.name style=lower]] @Pack[teriock.equipment]{armament} is encased
+      in @Identifier[property:silver]{silver}, then this feeling is greatly reduced.</p>
+    img: systems/teriock/src/assets/thumbnails/property/morganti.webp
+    name: Morganti
+    system:
+      automations:
+        - _id: q5WWulwwrR8favPl
+          applyIfSuppressed: true
+          changeType: multiply
+          key: system.price
+          priority: 10
+          target: item
+          type: change
+          value: "300"
+      damageType: morganti
+      effectTypes:
+        - morganti
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mixed
+      powerSources:
+        - material
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Morganti
+      slug: morganti
+    type: property
+  - _id: LmPmkmBTegeWrf4K
+    _key: "!items.effects!bMIKUVRqzjrrsknS.LmPmkmBTegeWrf4K"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.9e0c23ad80fe566a
+    description: >-
+      <p>A <strong>[[lookup @this.doc.name style=lower]]</strong> @Pack[teriock.equipment]{armament} can be used to
+      grasp, hold, or manipulate objects, such as while using @Identifier[ability:interact]{Interact}.</p>
+    img: systems/teriock/src/assets/thumbnails/property/prehensile.webp
+    name: Prehensile
+    system:
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mundane
+      powerSources:
+        - martial
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Prehensile
+      slug: prehensile
+    type: property
+  - _id: BUhnEPbh7OvIKRJ5
+    _key: "!items.effects!bMIKUVRqzjrrsknS.BUhnEPbh7OvIKRJ5"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
+    description: >-
+      <p>A <strong>[[lookup @this.doc.name style=lower]]</strong> is an @Pack[teriock.equipment]{armament} that can be
+      used to @Identifier[interaction:attack]{attack}.</p>
+    img: systems/teriock/src/assets/thumbnails/property/weapon.webp
+    name: Weapon
+    system:
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mundane
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Weapon
+      slug: weapon
+    type: property
+folder: bd7120d756dc6f4f
+img: systems/teriock/src/assets/thumbnails/body/morganti-prehensile-claw.webp
+name: Morganti Prehensile Rending Claw
+system:
+  _sup: b1c33155f61cf279
+  bv:
+    raw: 1
+  classifications:
+    - body-parts
+    - claws
+  damage:
+    base: 1d8
+  effectTypes:
+    - morganti
+  powerSources:
+    - martial
+    - unknown
+  reference:
+    license: teriock-tabletop
+    wiki: Body:Morganti Prehensile Rending Claw
+  slug: morganti-prehensile-rending-claw
+  style: savage
+type: body

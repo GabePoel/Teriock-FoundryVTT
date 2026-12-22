@@ -36,7 +36,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -64,7 +64,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -96,7 +96,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - martial
@@ -171,7 +171,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -192,14 +191,15 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.18371c254c379643
         description: >-
-          <section class="teriock-section" data-section="hit"><p>You bury yourself into the body of the creature you're
-          infesting. On your own, this does nothing. But if many creatures are infested in someone, they start taking
-          negative consequences. For every 25 creatures [[lookup @this.doc.name]]ed into the target, they lose 1
-          @Identifier[core:hit-points-and-mana-points]{mana die}. If they have no
-          @Identifier[core:hit-points-and-mana-points]{mana dice} remaining, they become
+          <section class="teriock-section" data-section="hit"><p>You bury yourself into the body of the
+          @Pack[teriock.creatures]{creature} you're infesting. On your own, this does nothing. But if many
+          @Pack[teriock.creatures]{creatures} are infested in someone, they start taking negative consequences. For
+          every 25 @Pack[teriock.creatures]{creatures} [[lookup @this.doc.name]]ed into the
+          @Identifier[core:targets]{target}, they lose 1 @Identifier[core:hit-points-and-mana-points]{mana die}. If they
+          have no @Identifier[core:hit-points-and-mana-points]{mana dice} remaining, they become
           @Identifier[condition:paralyzed]{paralyzed}. At that point, if 25 additional infestations occur, the
           @Identifier[core:targets]{target} is dealt enough @Identifier[drain:mana]{mana drain} to
-          @Identifier[condition:dead]{dead} kill them the next time they fall
+          @Identifier[condition:dead]{kill} them the next time they fall
           @Identifier[condition:unconscious]{unconscious}. While infested in someone, you cannot be
           @Identifier[core:targets]{target} by @Identifier[interaction:attack]{attacks}, but you are
           @Identifier[condition:paralyzed]{paralyzed}.</p></section>
@@ -218,7 +218,6 @@ items:
             unit: unlimited
           effectTypes:
             - draining
-          kind: normal
           powerSources:
             - martial
           range:
@@ -243,7 +242,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -275,7 +274,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -306,7 +305,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -328,9 +327,10 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.aabfb819467784f3
         description: >-
           <p>Deal [[/drain 1d4[mana]]]{1d4 mana} @UUID[Compendium.teriock.rules.JournalEntry.drain00000000000]{drain} to
-          the target. If this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
-          @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
-          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p>
+          the @Identifier[core:targets]{target}. If this @Identifier[condition:dead]{kills} the
+          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
+          @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
+          @Identifier[effect:revitalization]{revitalization effect}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/very-slow-mana-drain.webp
         name: Very Slow Mana Drain
         system:
@@ -352,7 +352,6 @@ items:
             slow:
               unit: shortRest
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - martial
@@ -375,7 +374,6 @@ items:
         class="teriock-section" data-section="appearance"><p>Tiny colorful ticks.</p></section>
       families:
         - arachnid
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/mana-flea.webp
         ring: true
@@ -410,7 +408,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -431,7 +429,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -455,7 +453,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -471,7 +469,6 @@ items:
         - jaws
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:

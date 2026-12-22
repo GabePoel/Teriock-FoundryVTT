@@ -16,17 +16,18 @@ items:
           <p>Gain @Identifier[ability:haunt-escalation]{Haunt Escalation} and
           @Identifier[ability:haunt-deescalation]{Haunt Deescalation}.</p><p>You are spiritually tied to a specific
           object, place, person or deed and have some "unresolved business" involving this. Until this business is
-          "resolved", you cannot be truly killed. Instead of @Identifier[condition:dead]{dying}, you escalate,
-          dissipating into a spectral mist and remanifesting as a more threatening being at the point your [[lookup
-          @this.doc.name style=lower]] originates from.</p><p>It is also possible for you to be "solved" if someone
-          addresses whatever it is that is causing you to haunt. This typically involves making you come to terms with
-          something and could be as simple as convincing you that you are dead and telling you how it happened. But it
-          could also be providing some sort of justice or revenge or something much more arcane. The details differ from
-          @Identifier[creature:haunt]{haunt} to @Identifier[creature:haunt]{haunt}, but there are often hints in the
-          @Identifier[creature:haunt]{haunt's} behavior and surroundings.</p><p>If a creature makes progress towards
-          solving you, that reflects in your behavior. You may be less aggressive towards them, appear to be listening
-          to what they say, or even deescalate.</p><section class="teriock-section" data-section="requirements"><p>You
-          are a @Identifier[creature:haunt]{haunt}.</p></section>
+          "resolved", you cannot be truly @Identifier[condition:dead]{killed}. Instead of
+          @Identifier[condition:dead]{dying}, you escalate, dissipating into a spectral mist and remanifesting as a more
+          threatening being at the point your [[lookup @this.doc.name style=lower]] originates from.</p><p>It is also
+          possible for you to be "solved" if someone addresses whatever it is that is causing you to haunt. This
+          typically involves making you come to terms with something and could be as simple as convincing you that you
+          are dead and telling you how it happened. But it could also be providing some sort of justice or revenge or
+          something much more arcane. The details differ from @Identifier[creature:haunt]{haunt} to
+          @Identifier[creature:haunt]{haunt}, but there are often hints in the @Identifier[creature:haunt]{haunt's}
+          behavior and surroundings.</p><p>If a @Pack[teriock.creatures]{creature} makes progress towards solving you,
+          that reflects in your behavior. You may be less aggressive towards them, appear to be listening to what they
+          say, or even deescalate.</p><section class="teriock-section" data-section="requirements"><p>You are a
+          @Identifier[creature:haunt]{haunt}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/haunting.webp
         name: Haunting
         system:
@@ -38,7 +39,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - unknown
@@ -78,7 +79,7 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: reactive
           powerSources:
             - unknown
@@ -96,13 +97,13 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1abfbe0001d304a0
         description: >-
-          <p>You remanifest at the start of your next turn as an angrier and more powerful
+          <p>You remanifest at the start of your next @Identifier[core:turns]{turn} as an angrier and more powerful
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} being, lashing out at whatever
           @Identifier[condition:dead]{killed} you as well as anything else in your way. This resets all
           @Identifier[core:hit-points-and-mana-points]{HP}, @Identifier[core:hit-points-and-mana-points]{MP}, and
-          temporary effects that may be present on you. Every time you escalate, you move one step forward on the
-          following track. For instance, if you were already a @Identifier[creature:phantom]{phantom}, you would
-          escalate into being a
+          temporary @Identifier[core:effects]{effects} that may be present on you. Every time you escalate, you move one
+          step forward on the following track. For instance, if you were already a
+          @Identifier[creature:phantom]{phantom}, you would escalate into being a
           @Identifier[creature:specter]{specter}.</p><p>@Embed[Compendium.teriock.tables.RollTable.1abfbe0001d304a0
           caption=false]</p><p>Most @Identifier[creature:haunt]{haunts} do not escalate past
           @Identifier[creature:wraith]{wraith}. But the @Identifier[core:game-master]{GM} may rule that certain
@@ -110,10 +111,11 @@ items:
           you escalate while already fully escalated, you do not change @Wiki[Category:Spectral undead trait
           creatures]{species} or gain additional @Pack[teriock.abilities]{abilities}, but you still become more
           aggressive, harder to solve, and reset all @Identifier[core:hit-points-and-mana-points]{HP},
-          @Identifier[core:hit-points-and-mana-points]{MP}, and temporary effects.</p><section class="teriock-section"
-          data-section="trigger"><p>You would @Identifier[condition:dead]{die}. This triggers automatically. You cannot
-          choose to not use it if you are able to.</p></section><section class="teriock-section"
-          data-section="requirements"><p>You are a @Identifier[creature:haunt]{haunt}.</p></section>
+          @Identifier[core:hit-points-and-mana-points]{MP}, and temporary
+          @Identifier[core:effects]{effects}.</p><section class="teriock-section" data-section="trigger"><p>You would
+          @Identifier[condition:dead]{die}. This triggers automatically. You cannot choose to not use it if you are able
+          to.</p></section><section class="teriock-section" data-section="requirements"><p>You are a
+          @Identifier[creature:haunt]{haunt}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/haunt-escalation.webp
         name: Haunt Escalation
         system:
@@ -128,7 +130,7 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: reactive
           powerSources:
             - unknown
@@ -157,7 +159,6 @@ items:
         creatures]{spectral undead}. But, if powerful enough, they may also shape the world around them in a way that
         reflects the time in which they lived or the circumstances of their
         @Identifier[condition:dead]{death}.</p></section>
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/haunt.webp
         ring: true

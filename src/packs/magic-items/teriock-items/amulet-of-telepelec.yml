@@ -7,20 +7,22 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c019c97359a678b9
     description: >-
       <p>You enchant an area no larger than 30 feet in any direction. This area is surrounded by a barrier of light that
-      creatures cannot easily pass into or out of this area by any means, including
+      @Pack[teriock.creatures]{creatures} cannot easily pass into or out of this area by any means, including
       @Identifier[effect:displacement]{displacement effects}. However, @Wiki[Category:Ranged armaments]{ranged
       armaments} can move in and out. @Identifier[delivery:missile]{missile abilities} and other ones with a
-      sufficiently large @Identifier[core:range]{range} can cross this barrier so long as their executor remains on one
-      side and makes a @Identifier[core:strength]{STR} @Identifier[interaction:feat]{feat save}. A creature that's
-      higher @Identifier[core:leveling-up]{level} than you may pass across this barrier without issue. Any other
-      creature may attempt to pass by making a @Identifier[tradecraft:priest]{priest check} with a
-      @Identifier[core:difficulty-class]{DC} equal to the difference between @Identifier[core:leveling-up]{your level}
-      and theirs.</p><section class="teriock-section" data-section="proficient"><p>You may select up to 2 ×
-      @Identifier[core:proficiency-bonus]{P} creatures that can pass through this barrier without issue. You may also
-      select up to 2 × @Identifier[core:proficiency-bonus]{P} creatures that cannot pass through this barrier at
-      all.</p></section><section class="teriock-section" data-section="fluent"><p>You may select up to 2 ×
-      @Identifier[core:fluency-bonus]{F} creatures that can pass through this barrier without issue. You may also select
-      up to 2 × @Identifier[core:fluency-bonus]{F} creatures that cannot pass through this barrier at
+      sufficiently large @Identifier[core:range]{range} can cross this barrier so long as their
+      @Identifier[core:executor]{executor} remains on one side and makes a @Identifier[core:strength]{STR}
+      @Identifier[interaction:feat]{feat save}. A @Pack[teriock.creatures]{creature} that's higher
+      @Identifier[core:leveling-up]{level} than you may pass across this barrier without issue. Any other
+      @Pack[teriock.creatures]{creature} may attempt to pass by making a @Identifier[tradecraft:priest]{priest check}
+      with a @Identifier[core:difficulty-class]{DC} equal to the difference between @Identifier[core:leveling-up]{your
+      level} and theirs.</p><section class="teriock-section" data-section="proficient"><p>You may select up to 2 ×
+      @Identifier[core:proficiency-bonus]{P} @Pack[teriock.creatures]{creatures} that can pass through this barrier
+      without issue. You may also select up to 2 × @Identifier[core:proficiency-bonus]{P}
+      @Pack[teriock.creatures]{creatures} that cannot pass through this barrier at all.</p></section><section
+      class="teriock-section" data-section="fluent"><p>You may select up to 2 × @Identifier[core:fluency-bonus]{F}
+      @Pack[teriock.creatures]{creatures} that can pass through this barrier without issue. You may also select up to 2
+      × @Identifier[core:fluency-bonus]{F} @Pack[teriock.creatures]{creatures} that cannot pass through this barrier at
       all.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
       @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
       increases by 24 hours.</p></section>
@@ -132,14 +134,17 @@ effects:
       compendiumSource: Compendium.teriock.properties.ActiveEffect.faf4afc8f41e5518
     description: >-
       <p>A <strong>[[lookup @this.doc.name style=lower]]</strong> @Pack[teriock.equipment]{armament} has some latent
-      energy held within it that creatures can use to power their own @Pack[teriock.abilities]{abilities}. Mana storing
-      armaments will always have a number N associated with them (1, by default, if no number is listed). This number
-      refers to a "mana die" analogous to those that creatures have. It is always [[/roll 1d4]]{1d4} (3 MP), which means
-      the armament stores a maximum of N × 4 @Identifier[core:hit-points-and-mana-points]{MP}. At dawn, if
-      @Identifier[ability:attune]{attuned} to the [[lookup @this.doc.name style=lower]] armament, roll [[/roll
-      1d4]]{Nd4}. The armament regains up to this much spent @Identifier[core:hit-points-and-mana-points]{MP}. If dawn
-      comes and nobody is @Identifier[ability:attune]{attuned} to a [[lookup @this.doc.name style=lower]] armament, it
-      releases all @Identifier[core:hit-points-and-mana-points]{MP} it had stored.</p>
+      energy held within it that @Pack[teriock.creatures]{creatures} can use to power their own
+      @Pack[teriock.abilities]{abilities}. Mana storing @Pack[teriock.equipment]{armaments} will always have a number N
+      associated with them (1, by default, if no number is listed). This number refers to a "mana die" analogous to
+      those that @Pack[teriock.creatures]{creatures} have. It is always [[/roll 1d4]]{1d4} (3 MP), which means the
+      @Pack[teriock.equipment]{armament} stores a maximum of N × 4 @Identifier[core:hit-points-and-mana-points]{MP}. At
+      dawn, if @Identifier[ability:attune]{attuned} to the [[lookup @this.doc.name style=lower]]
+      @Pack[teriock.equipment]{armament}, roll [[/roll 1d4]]{Nd4}. The @Pack[teriock.equipment]{armament} regains up to
+      this much spent @Identifier[core:hit-points-and-mana-points]{MP}. If dawn comes and nobody is
+      @Identifier[ability:attune]{attuned} to a [[lookup @this.doc.name style=lower]]
+      @Pack[teriock.equipment]{armament}, it releases all @Identifier[core:hit-points-and-mana-points]{MP} it had
+      stored.</p>
     img: systems/teriock/src/assets/thumbnails/property/mana-storing.webp
     name: Mana Storing
     system:
@@ -226,8 +231,8 @@ effects:
       @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
       data-section="hit"><p>@Identifier[core:targets]{Target} cannot become
       @Identifier[condition:wisping]{wisping}.</p></section><section class="teriock-section"
-      data-section="proficient"><p>This effect lasts 10 minutes instead of 1.</p></section><section
-      class="teriock-section" data-section="heightened"><p>For each additional
+      data-section="proficient"><p>This @Identifier[core:effects]{effect} lasts 10 minutes instead of
+      1.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
       @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
       increases by 1 hour.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spirit-bury.webp
@@ -296,7 +301,6 @@ system:
   range:
     reach:
       unit: none
-  rarity: 3
   reference:
     license: teriock-content-chris
     url: https://wiki.teriock.com/index.php?title=File:Historical_Teriock_Items.pdf

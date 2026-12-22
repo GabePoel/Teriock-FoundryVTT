@@ -6,10 +6,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.66f276dcbe210dd0
     description: >-
-      <section class="teriock-section" data-section="requirements"><p>A creature may only have up to
-      @Identifier[core:presence]{PRES} creatures @Identifier[condition:charmed]{charmed} at a
-      time.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
-      @Identifier[condition:charmed]{charmed}.</p></section>
+      <section class="teriock-section" data-section="requirements"><p>A @Pack[teriock.creatures]{creature} may only have
+      up to @Identifier[core:presence]{PRES} @Pack[teriock.creatures]{creatures} @Identifier[condition:charmed]{charmed}
+      at a time.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target}
+      is @Identifier[condition:charmed]{charmed}.</p></section>
     img: systems/teriock/src/assets/thumbnails/condition/charmed.webp
     name: Charm
     system:
@@ -289,6 +289,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -319,6 +320,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -434,21 +436,19 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[core:healing]{heal} and regain
       that many @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
-      @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
       @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
       If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
-      @Identifier[core:turns]{turn}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully [[lookup @this.doc.name style=lower]] @Identifier[core:hit-points-and-mana-points]{HP}.</p>
+      @Identifier[core:turns]{turn}. You can only @Identifier[condition:dead]{die} from
+      @Identifier[core:hit-points-and-mana-points]{HP} loss if you started your last @Identifier[core:turns]{turn}
+      without successfully @Identifier[core:healing]{healing} from this ability. Otherwise, you are left with just
+      enough @Identifier[core:hit-points-and-mana-points]{HP} to be @Identifier[condition:critically-wounded]{critically
+      wounded} instead of @Identifier[condition:dead]{dead}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/regenerating.webp
     name: Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: iCn9pFDIGFJWxm6H
           activeQualifier: and(not(@condition.burned), not(@condition.frozen))
           consumeStatDice: false
@@ -520,15 +520,15 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.7804465b7b54f258
     description: >-
       <section class="teriock-section" data-section="fail"><p>@Identifier[core:targets]{Target} cannot deal
-      @Identifier[core:damage]{damage} and is @Identifier[condition:lighted]{lighted} to a creature of your
-      choice.</p></section><section class="teriock-section" data-section="save"><p>@Identifier[core:targets]{Target} is
-      @Identifier[condition:lighted]{lighted} to a creature of your choice and takes half as much
-      @Identifier[core:damage]{damage} from this as they would otherwise. This is calculated after any
-      @Identifier[keyword:boosted]{boosts} or @Identifier[keyword:deboosted]{deboosts}.</p></section><section
-      class="teriock-section" data-section="heightened"><p>For each additional
-      @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an additional [[/damage 2d10[magic holy]]]{2d10 holy
-      magic} @Identifier[core:damage]{damage}. Additionally, the @Identifier[core:range]{range} of this increases by 5
-      feet.</p></section>
+      @Identifier[core:damage]{damage} and is @Identifier[condition:lighted]{lighted} to a
+      @Pack[teriock.creatures]{creature} of your choice.</p></section><section class="teriock-section"
+      data-section="save"><p>@Identifier[core:targets]{Target} is @Identifier[condition:lighted]{lighted} to a
+      @Pack[teriock.creatures]{creature} of your choice and takes half as much @Identifier[core:damage]{damage} from
+      this as they would otherwise. This is calculated after any @Identifier[keyword:boosted]{boosts} or
+      @Identifier[keyword:deboosted]{deboosts}.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal an
+      additional [[/damage 2d10[magic holy]]]{2d10 holy magic} @Identifier[core:damage]{damage}. Additionally, the
+      @Identifier[core:range]{range} of this increases by 5 feet.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/white-dragonfly-breath.webp
     name: White Dragonfly Breath
     system:
@@ -664,10 +664,10 @@ effects:
       @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities that
       target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
       @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-      @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p><section
-      class="teriock-section" data-section="proficient"><p>The damage die is instead [[/damage
-      1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is instead
-      [[/damage 1d8]]{1d8}.</p></section>
+      @Identifier[interaction:attack]{attack} with them and their @Identifier[core:damage]{damage} die is now [[/damage
+      1d4]]{1d4}.</p><section class="teriock-section" data-section="proficient"><p>The @Identifier[core:damage]{damage}
+      die is instead [[/damage 1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      @Identifier[core:damage]{damage} die is instead [[/damage 1d8]]{1d8}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
     name: Offensive Martial Arts
     system:
@@ -762,12 +762,12 @@ name: White Dragonfly
 system:
   br: 21
   description: >-
-    <p>Dragonflies are usually found in the Oni Isles, although some have left their native grounds. These creatures are
-    highly intelligent and are often @Identifier[archetype:mage]{mages} of one or more types. Every dragonfly has their
-    own pond, swamp, or small body of water that it treats as its lair.</p><section class="teriock-section"
-    data-section="appearance"><p>Large hybrids of @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons}
-    and mundane dragonflies. They appear as small @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons}
-    with dragonfly wings.</p></section>
+    <p>Dragonflies are usually found in the Oni Isles, although some have left their native grounds. These
+    @Pack[teriock.creatures]{creatures} are highly intelligent and are often @Identifier[archetype:mage]{mages} of one
+    or more types. Every dragonfly has their own pond, swamp, or small body of water that it treats as its
+    lair.</p><section class="teriock-section" data-section="appearance"><p>Large hybrids of
+    @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons} and mundane dragonflies. They appear as small
+    @UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{dragons} with dragonfly wings.</p></section>
   families:
     - dragonfly
     - insect

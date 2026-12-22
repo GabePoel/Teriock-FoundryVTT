@@ -1,0 +1,107 @@
+_id: 80bf0a676c236451
+_key: "!items!80bf0a676c236451"
+effects:
+  - _id: UGLJXbkMU99xkRPE
+    _key: "!items.effects!80bf0a676c236451.UGLJXbkMU99xkRPE"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.417457cfa2643f5b
+    description: >-
+      <p>An <strong>[[lookup @this.doc.name style=lower]]</strong> @Pack[teriock.equipment]{armament} can be
+      @Identifier[keyword:using]{used} to deliver @Identifier[delivery:hand]{hand delivery abilities}.</p>
+    img: systems/teriock/src/assets/thumbnails/property/handy.webp
+    name: Handy
+    system:
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mundane
+      powerSources:
+        - martial
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Handy
+      slug: handy
+    type: property
+  - _id: ZbUC2tB5VkGL9C5v
+    _key: "!items.effects!80bf0a676c236451.ZbUC2tB5VkGL9C5v"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.0b0471571af56982
+    description: >-
+      <p><strong>[[lookup @this.doc.name]]</strong> @Pack[teriock.equipment]{armaments} are black in color. They deal
+      @Identifier[damage:morganti]{morganti damage} and @Identifier[drain:morganti]{drain}. People feel when they are
+      near a [[lookup @this.doc.name style=lower]] @Pack[teriock.equipment]{armament} through an unnerving sense of
+      existential fear that's beyond anything in their normal lives. People who have experienced this often say that
+      their "soul was afraid". If a [[lookup @this.doc.name style=lower]] @Pack[teriock.equipment]{armament} is encased
+      in @Identifier[property:silver]{silver}, then this feeling is greatly reduced.</p>
+    img: systems/teriock/src/assets/thumbnails/property/morganti.webp
+    name: Morganti
+    system:
+      automations:
+        - _id: q5WWulwwrR8favPl
+          applyIfSuppressed: true
+          changeType: multiply
+          key: system.price
+          priority: 10
+          target: item
+          type: change
+          value: "300"
+      damageType: morganti
+      effectTypes:
+        - morganti
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mixed
+      powerSources:
+        - material
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Morganti
+      slug: morganti
+    type: property
+  - _id: de0sYYF4eIwdLpQ0
+    _key: "!items.effects!80bf0a676c236451.de0sYYF4eIwdLpQ0"
+    _stats:
+      compendiumSource: Compendium.teriock.properties.ActiveEffect.891de334396620e1
+    description: >-
+      <p>A <strong>[[lookup @this.doc.name style=lower]]</strong> is an @Pack[teriock.equipment]{armament} that can be
+      used to @Identifier[interaction:attack]{attack}.</p>
+    img: systems/teriock/src/assets/thumbnails/property/weapon.webp
+    name: Weapon
+    system:
+      ignoredSuppressions:
+        - dampened
+        - deattuned
+        - elderInactive
+        - parentUnequipped
+      kind: mundane
+      reference:
+        license: teriock-tabletop
+        wiki: Property:Weapon
+      slug: weapon
+    type: property
+img: systems/teriock/src/assets/thumbnails/body/morganti-claw.webp
+name: Morganti Sharp Claw
+system:
+  bv:
+    raw: 1
+  classifications:
+    - body-parts
+    - claws
+  damage:
+    base: 1d6
+  effectTypes:
+    - morganti
+  powerSources:
+    - martial
+    - unknown
+  reference:
+    license: teriock-tabletop
+    wiki: Body:Morganti Sharp Claw
+  slug: morganti-sharp-claw
+  style: savage
+type: body

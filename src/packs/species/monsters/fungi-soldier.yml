@@ -6,11 +6,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
     description: >-
-      <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-      creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
-      @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-      creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
-      @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
+      <p>You can passively smell the types of all living @Pack[teriock.creatures]{creatures} within 30 feet. You can
+      detect @Identifier[condition:dead]{dead} and @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}
+      @Pack[teriock.creatures]{creatures} as well, but you cannot distinguish within or between them. They all smell
+      like death. You also gain @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect
+      @Identifier[condition:odorless]{odorless} @Pack[teriock.creatures]{creatures} in this way.</p><section
+      class="teriock-section" data-section="requirements"><p>You are @Identifier[keyword:up]{up}. You are not
+      @Identifier[condition:anosmatic]{anosmatic}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
     name: Advanced Smell
     system:
@@ -325,6 +327,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -421,6 +424,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -451,6 +455,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -563,20 +568,24 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.3f51dd55670cbe99
     description: >-
       <p>Once every 10 minutes, you @Identifier[core:healing]{heal} and regain that many
-      @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume the
-      @Identifier[core:hit-points-and-mana-points]{hit die}. If you were @Identifier[condition:dead]{dead}, this brings
-      you back to live with the number of @Identifier[core:hit-points-and-mana-points]{HP} you rolled.</p>
+      @Identifier[core:hit-points-and-mana-points]{HP}. This does <em>not</em> consume your
+      @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
+      If you take @Identifier[damage:fire]{fire damage}, this effect doesn't apply on your next
+      @Identifier[core:turns]{turn}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/slow-regenerating.webp
     name: Slow Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: fssE9eYY29PbhNon
+          activeQualifier: and(not(@condition.burned), not(@condition.frozen))
           consumeStatDice: false
+          triggerTimeInterval:
+            raw: 10
+            unit: minute
+          triggers:
+            - timeInterval
           type: heal
       competence:
         raw: 1
@@ -683,9 +692,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
     description: >-
-      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
-      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -721,7 +731,9 @@ effects:
     _key: "!items.effects!0f8308c8019717dc.SblkQr8zeEBdIHas"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
-    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+    description: >-
+      <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+      @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -802,11 +814,11 @@ system:
   br: 8
   description: >-
     <p>These beings lumber around in groups and strict formation as though they have some sort of mission. They don't
-    talk to each other, but seem to have no trouble coordinating. [[lookup @this.doc.name]]s are usually first rank (or
-    sometimes higher) in some @Identifier[archetype:warrior]{warrior} or @Identifier[archetype:semi]{semi
-    class}.</p><section class="teriock-section" data-section="appearance"><p>Humanoid fungus with many orifices on their
-    heads. They often wear armor and other equipment. They do not have hands. Rather, they have stubby rubbery limbs
-    that weapons are often stuck through.</p></section>
+    talk to each other, but seem to have no trouble coordinating. [[lookup @this.doc.name]]s are usually first
+    @Pack[teriock.classes]{rank} (or sometimes higher) in some @Identifier[archetype:warrior]{warrior} or
+    @Identifier[archetype:semi]{semi class}.</p><section class="teriock-section" data-section="appearance"><p>Humanoid
+    fungus with many orifices on their heads. They often wear armor and other equipment. They do not have hands. Rather,
+    they have stubby rubbery limbs that weapons are often stuck through.</p></section>
   morph:
     img: systems/teriock/src/assets/thumbnails/creature/fungi-soldier.webp
     ring: true

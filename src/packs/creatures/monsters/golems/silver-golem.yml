@@ -14,10 +14,10 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.a5c8b1816b2d0dc2
         description: >-
           <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:thunderbolt]{Thunderbolt}, you
-          may @Identifier[core:targets]{target} an additional creature or the same creature twice. Any costs you pay
-          must be paid twice and be the same for both @Identifier[interaction:attack]{attacks}. These incur
-          @Identifier[interaction:attack]{attack penalties} as though they were two separate
-          @Identifier[interaction:attack]{attacks}.</p>
+          may @Identifier[core:targets]{target} an additional @Pack[teriock.creatures]{creature} or the same
+          @Pack[teriock.creatures]{creature} twice. Any costs you pay must be paid twice and be the same for both
+          @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as
+          though they were two separate @Identifier[interaction:attack]{attacks}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/amplify-thunderbolt.webp
         name: Amplify Thunderbolt
         system:
@@ -29,7 +29,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -47,9 +46,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -61,7 +61,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -96,7 +95,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -151,7 +150,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -175,11 +174,11 @@ items:
           and @Identifier[core:revitalizing]{revitalize} once for each of your
           @Identifier[core:hit-points-and-mana-points]{mana dice}. This does not consume any
           @Identifier[core:hit-points-and-mana-points]{hit dice} or @Identifier[core:hit-points-and-mana-points]{mana
-          dice}.</p><section class="teriock-section" data-section="trigger"><p>Another creatures
-          @Identifier[ability:pay-mana]{spends} 1 or more @Identifier[core:hit-points-and-mana-points]{MP} into you.
-          This triggers automatically. You cannot choose to not use it if you are able to.</p></section><section
-          class="teriock-section" data-section="requirements"><p>You are
-          @Identifier[condition:down]{down}.</p></section>
+          dice}.</p><section class="teriock-section" data-section="trigger"><p>Another
+          @Pack[teriock.creatures]{creatures} @Identifier[ability:pay-mana]{spends} 1 or more
+          @Identifier[core:hit-points-and-mana-points]{MP} into you. This triggers automatically. You cannot choose to
+          not use it if you are able to.</p></section><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[condition:down]{down}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/golem-reactivation.webp
         name: Golem Reactivation
         system:
@@ -211,7 +210,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -249,7 +247,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -277,7 +275,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -308,7 +306,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -355,7 +353,6 @@ items:
           executionTime:
             base: r1
           interaction: block
-          kind: normal
           maneuver: reactive
           powerSources:
             - magical
@@ -394,7 +391,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - material
@@ -434,7 +430,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -477,7 +472,6 @@ items:
             - loud
           elements:
             - storm
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -519,7 +513,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -547,7 +540,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - martial
@@ -636,7 +629,6 @@ items:
         made of @Identifier[property:silver]{silver}.</p></section>
       families:
         - golem
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/silver-golem.webp
         ring: true
@@ -682,7 +674,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -704,7 +696,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -719,7 +711,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -748,7 +739,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -769,7 +760,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -792,7 +783,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -816,7 +807,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -831,7 +822,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -855,8 +845,8 @@ items:
           wearing [[lookup @this.doc.name style=lower]]
           @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}, then @Identifier[drain:mana]{mana
           draining} @Identifier[interaction:attack]{attacks} made against you are not
-          @Identifier[keyword:armor-voiding]{AV0}. [[lookup @this.doc.name]] armaments also deal
-          @Identifier[damage:silver]{silver damage}.</p>
+          @Identifier[keyword:armor-voiding]{AV0}. [[lookup @this.doc.name]] @Pack[teriock.equipment]{armaments} also
+          deal @Identifier[damage:silver]{silver damage}.</p>
         img: systems/teriock/src/assets/thumbnails/property/silver.webp
         name: Silver
         system:
@@ -875,7 +865,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - material
           reference:
@@ -895,7 +885,6 @@ items:
         - body-parts
         - natural-armor
         - plating
-      kind: intrinsic
       powerSources:
         - martial
       range:

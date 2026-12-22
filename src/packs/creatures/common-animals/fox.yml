@@ -13,9 +13,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.4b64f37f4f6bc9e7
         description: >-
-          <p>You can hear all moving creatures within 30 feet. If the creature is breathing, you can hear it even if it
-          is not moving. You can not detect @Identifier[condition:silent]{silent} creatures in this way. The ranges for
-          all @Identifier[core:sounds]{sounds} are doubled.</p><section class="teriock-section"
+          <p>You can hear all moving @Pack[teriock.creatures]{creatures} within 30 feet. If the
+          @Pack[teriock.creatures]{creature} is breathing, you can hear it even if it is not moving. You can not detect
+          @Identifier[condition:silent]{silent} @Pack[teriock.creatures]{creatures} in this way. The ranges for all
+          @Identifier[core:sounds]{sounds} are doubled.</p><section class="teriock-section"
           data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/advanced-hearing.webp
         name: Advanced Hearing
@@ -38,7 +39,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -60,11 +60,14 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.6f6aa56d2e5c27c4
         description: >-
-          <p>You can passively smell the types of all living creatures within 30 feet. You can detect dead and undead
-          creatures as well, but you cannot distinguish within or between them. They all smell like death. You also gain
+          <p>You can passively smell the types of all living @Pack[teriock.creatures]{creatures} within 30 feet. You can
+          detect @Identifier[condition:dead]{dead} and
+          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} @Pack[teriock.creatures]{creatures} as
+          well, but you cannot distinguish within or between them. They all smell like death. You also gain
           @Identifier[ability:scent-seeing]{Scent Seeing}. You can not detect @Identifier[condition:odorless]{odorless}
-          creatures in this way.</p><section class="teriock-section" data-section="requirements"><p>You are
-          @Identifier[keyword:up]{up}. You are not @Identifier[condition:anosmatic]{anosmatic}.</p></section>
+          @Pack[teriock.creatures]{creatures} in this way.</p><section class="teriock-section"
+          data-section="requirements"><p>You are @Identifier[keyword:up]{up}. You are not
+          @Identifier[condition:anosmatic]{anosmatic}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/advanced-smell.webp
         name: Advanced Smell
         system:
@@ -78,7 +81,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -113,7 +115,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -135,12 +137,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.5894bcd8755bdac8
         description: >-
-          <p>As you attack, choose either <em>arm</em> or <em>leg</em>. The @Identifier[damage:hack]{damage} gets dealt
-          accordingly.</p><section class="teriock-section" data-section="hit"><p>The @Identifier[core:targets]{target}
-          takes 1 @Identifier[damage:hack]{hack damage} on either an arm or leg, depending on what you
-          chose.</p></section><section class="teriock-section" data-section="critHit"><p>The
-          @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage} on either arms or legs,
-          depending on what you chose.</p></section>
+          <p>As you @Identifier[interaction:attack]{attack}, choose either <em>arm</em> or <em>leg</em>. The
+          @Identifier[damage:hack]{damage} gets dealt accordingly.</p><section class="teriock-section"
+          data-section="hit"><p>The @Identifier[core:targets]{target} takes 1 @Identifier[damage:hack]{hack damage} on
+          either an arm or leg, depending on what you chose.</p></section><section class="teriock-section"
+          data-section="critHit"><p>The @Identifier[core:targets]{target} takes 2 @Identifier[damage:hack]{hack damage}
+          on either arms or legs, depending on what you chose.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/hack.webp
         name: Hack
         system:
@@ -152,7 +154,6 @@ items:
               type: hacks
           competence:
             raw: 1
-          kind: normal
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
           powerSources:
             - martial
@@ -199,7 +200,6 @@ items:
           delivery: self
           featSaveAttribute: snk
           interaction: feat
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -243,7 +243,6 @@ items:
               type: hacks
           competence:
             raw: 1
-          kind: normal
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
           powerSources:
             - martial
@@ -274,7 +273,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -307,7 +306,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -335,7 +334,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -387,7 +386,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -417,8 +415,8 @@ items:
         description: >-
           <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} takes a
           @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
-          data-section="critHit"><p>If you want, target takes @Identifier[core:standard-and-critical-damage]{standard
-          damage} as well.</p></section>
+          data-section="critHit"><p>If you want, @Identifier[core:targets]{target} takes
+          @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
         name: Vitals Hack
         system:
@@ -437,7 +435,6 @@ items:
             raw: 1
           effectTypes:
             - damaging
-          kind: normal
           limitation: <p>@Identifier[property:biting]{Biting armaments} only.</p>
           powerSources:
             - martial
@@ -485,7 +482,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -509,7 +505,6 @@ items:
       families:
         - dog
         - mammal
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/fox.webp
         ring: true
@@ -548,7 +543,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -571,7 +566,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -587,7 +582,6 @@ items:
         - claws
       damage:
         base: 1d4
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -616,7 +610,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -639,7 +633,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -657,7 +651,6 @@ items:
         - jaws
       damage:
         base: 1d6
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -687,7 +680,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -709,7 +702,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -724,7 +717,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:

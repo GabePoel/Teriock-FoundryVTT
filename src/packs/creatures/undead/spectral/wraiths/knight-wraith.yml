@@ -13,9 +13,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.66f276dcbe210dd0
         description: >-
-          <section class="teriock-section" data-section="requirements"><p>A creature may only have up to
-          @Identifier[core:presence]{PRES} creatures @Identifier[condition:charmed]{charmed} at a
-          time.</p></section><section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
+          <section class="teriock-section" data-section="requirements"><p>A @Pack[teriock.creatures]{creature} may only
+          have up to @Identifier[core:presence]{PRES} @Pack[teriock.creatures]{creatures}
+          @Identifier[condition:charmed]{charmed} at a time.</p></section><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} is
           @Identifier[condition:charmed]{charmed}.</p></section>
         img: systems/teriock/src/assets/thumbnails/condition/charmed.webp
         name: Charm
@@ -36,7 +37,6 @@ items:
           effectTypes:
             - control
             - mental
-          kind: normal
           piercing:
             raw: 2
           powerSources:
@@ -75,7 +75,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -93,17 +92,18 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.55db54d205333a5b
         description: >-
-          <p>You must @Identifier[drain:mana]{mana drain} at least 3 creatures to @Identifier[condition:dead]{death}
-          every day 24 hours or you start taking penalties. If 24 hours pass and you have not fed, you lose your your
-          largest @Identifier[core:hit-points-and-mana-points]{hit die} and
+          <p>You must @Identifier[drain:mana]{mana drain} at least 3 @Pack[teriock.creatures]{creatures} to
+          @Identifier[condition:dead]{death} every day 24 hours or you start taking penalties. If 24 hours pass and you
+          have not fed, you lose your your largest @Identifier[core:hit-points-and-mana-points]{hit die} and
           @Identifier[core:hit-points-and-mana-points]{mana die}. Your @Identifier[core:hit-points-and-mana-points]{HP}
           and @Identifier[core:hit-points-and-mana-points]{MP} maximums decrease by the value of those dice. For each
           additional 24 hours you go without [[lookup @this.doc.name style=lower]], you lose your next largest
           @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana
           die}. To restore lost @Identifier[core:hit-points-and-mana-points]{hit dice} and
           @Identifier[core:hit-points-and-mana-points]{mana dice}, you must feed more than normal. If you feed on at
-          least 6 creatures within a 24 hour period, you restore 1 lost @Identifier[core:hit-points-and-mana-points]{hit
-          die} and @Identifier[core:hit-points-and-mana-points]{mana die}.</p>
+          least 6 @Pack[teriock.creatures]{creatures} within a 24 hour period, you restore 1 lost
+          @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana
+          die}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/feeding.webp
         name: Feeding
         system:
@@ -117,7 +117,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -170,7 +170,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -201,7 +200,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - martial
@@ -253,7 +252,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -281,7 +280,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -326,7 +324,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -360,7 +357,7 @@ items:
           elements:
             - necromancy
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           range:
@@ -387,7 +384,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -418,7 +415,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -449,7 +446,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -475,8 +472,9 @@ items:
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} of the triggering
           @Identifier[interaction:attack]{attack}. If the triggering @Identifier[interaction:attack]{attack} was a
           critical hit, this deals 10 @Identifier[core:damage]{damage} instead.</p><section class="teriock-section"
-          data-section="trigger"><p>You have just hit a creature with an @Identifier[interaction:attack]{attack} that
-          dealt them @Identifier[core:damage]{damage} from it.</p></section>
+          data-section="trigger"><p>You have just hit a @Pack[teriock.creatures]{creature} with an
+          @Identifier[interaction:attack]{attack} that dealt them @Identifier[core:damage]{damage} from
+          it.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/slay.webp
         name: Slay
         system:
@@ -504,7 +502,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -520,7 +517,9 @@ items:
         _key: "!actors.items.effects!d3f88e17342546ef.d3f88e17342546ef.Ni0pqt9n2moEldm4"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-        description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+        description: >-
+          <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} within 120 feet.</p>
         img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
         name: Ethereal Senses
         system:
@@ -544,7 +543,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -564,12 +562,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
         description: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+          @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are
+          doing so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+          @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+          @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This
+          does not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
           @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
         img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
         name: Healing Sensitivity
@@ -585,7 +583,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - magical
@@ -624,7 +622,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -643,12 +641,13 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.267a2993fd42e843
         description: >-
           <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-          @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-          @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-          @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-          data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-          this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
+          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+          @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
           only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/mana-drain-touch.webp
@@ -668,7 +667,7 @@ items:
           effectTypes:
             - draining
             - revitalization
-          kind: special
+          kind: wondrous
           piercing:
             raw: 2
           powerSources:
@@ -684,8 +683,8 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
         description: >-
           <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-          @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-          @Identifier[keyword:transformed]{transformed}.</p>
+          @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]]
+          are maintained even if @Identifier[keyword:transformed]{transformed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
         name: Undead Mind
         system:
@@ -711,7 +710,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -764,7 +763,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -791,7 +790,6 @@ items:
         @Identifier[condition:ethereal]{Ethereal plane}.</p></section>
       families:
         - wraith
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/knight-wraith.webp
         ring: true
@@ -843,7 +841,6 @@ items:
             - damaging
           elements:
             - celestial
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -869,14 +866,15 @@ items:
           they were your @Identifier[body:hand]{hand}. This makes them @Identifier[property:handy]{handy} and
           @Identifier[property:prehensile]{prehensile}. You are not @Identifier[core:proficiency-bonus]{proficient} nor
           @Identifier[core:fluency-bonus]{fluent} with @Pack[teriock.abilities]{abilities} you use through your
-          @Identifier[property:magelore]{magelore} armaments.</p><section class="teriock-section"
-          data-section="proficient"><p>If you are @Identifier[core:proficiency-bonus]{proficient} with an
-          @Pack[teriock.abilities]{ability} you use through your @Identifier[property:magelore]{magelore} armaments, you
-          regain the @Identifier[core:proficiency-bonus]{proficiency bonus} for that
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}.</p><section
+          class="teriock-section" data-section="proficient"><p>If you are
+          @Identifier[core:proficiency-bonus]{proficient} with an @Pack[teriock.abilities]{ability} you use through your
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:proficiency-bonus]{proficiency bonus} for that
           @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section" data-section="fluent"><p>If
           you are @Identifier[core:fluency-bonus]{fluent} with an @Pack[teriock.abilities]{ability} you use through your
-          @Identifier[property:magelore]{magelore} armaments, you regain the @Identifier[core:fluency-bonus]{fluency
-          bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
+          @Identifier[property:magelore]{magelore} @Pack[teriock.equipment]{armaments}, you regain the
+          @Identifier[core:fluency-bonus]{fluency bonus} for that @Pack[teriock.abilities]{ability}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/staff-touch.webp
         name: Staff Touch
         system:
@@ -888,7 +886,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -913,7 +910,6 @@ items:
         are generally all quite vulnerable in direct @Identifier[core:combat]{combat}. Thus most mages prefer to hang
         back and cast at their enemies from afar or use their magic to control the flow of a battle while avoiding messy
         melees.</p>
-      kind: normal
       slug: mage
     type: archetype
   - _id: 380dac2710b593e9
@@ -926,9 +922,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.d97a0e2c8e3d8730
         description: >-
-          <p>For every 2 ranks you train in @Identifier[archetype:warrior]{warrior classes}, you gain a
-          @Wiki[Category:Warrior guildmaster abilities]{warrior guildmaster ability} of your choice. You also gain
-          @Identifier[keyword:limited]{Limited} @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
+          <p>For every 2 @Pack[teriock.classes]{ranks} you train in @Identifier[archetype:warrior]{warrior classes}, you
+          gain a @Wiki[Category:Warrior guildmaster abilities]{warrior guildmaster ability} of your choice. You also
+          gain @Identifier[keyword:limited]{Limited} @Identifier[ability:defensive-martial-arts]{Defensive Martial
+          Arts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/warrior-techniques.webp
         name: Warrior Techniques
         system:
@@ -940,7 +937,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1018,7 +1014,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           limitation: <p>While wearing @Wiki[Category:Armor]{armor} only.</p>
           maneuver: passive
           powerSources:
@@ -1047,7 +1042,6 @@ items:
         and can handle themselves well in heavy @Identifier[keyword:melee]{mêlée} @Identifier[core:combat]{combat}.
         Though they all have similar combat strength, they achieve different goals in battle in order to win their
         objective.</p>
-      kind: normal
       slug: warrior
     type: archetype
   - _id: ltR3lBqCobGesY8j
@@ -1078,7 +1072,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Armor Voiding
@@ -1099,7 +1093,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -1122,7 +1116,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -1145,7 +1139,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -1163,7 +1157,6 @@ items:
         - claws
       damage:
         base: 1d8
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -1195,7 +1188,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1226,8 +1218,9 @@ items:
           @Pack[teriock.equipment]{equipment} can typically be made in this way, but the
           @Identifier[core:game-master]{GM} may specify if other options are available to you.</p><section
           class="teriock-section" data-section="proficient"><p>You can instead make up to
-          @Identifier[core:proficiency-bonus]{P} weapons.</p></section><section class="teriock-section"
-          data-section="fluent"><p>You can instead make up to @Identifier[core:fluency-bonus]{F} weapons.</p></section>
+          @Identifier[core:proficiency-bonus]{P} @Identifier[property:weapon]{weapons}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>You can instead make up to @Identifier[core:fluency-bonus]{F}
+          @Identifier[property:weapon]{weapons}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/improvised-weapons.webp
         name: Improvised Weapons
         system:
@@ -1272,7 +1265,6 @@ items:
             slow:
               unit: shortRest
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - martial
@@ -1293,11 +1285,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.3af18a0eefea2af8
         description: >-
-          <aside class="notification info"><p>A target moving due to [[lookup @this.doc.name]] can still provoke
-          reactions like @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section
-          class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from
-          you.</p></section><section class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target}
-          moves 20 feet away from you.</p></section>
+          <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup
+          @this.doc.name]] can still provoke @Identifier[maneuver:reactive]{reactions} like
+          @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><section class="teriock-section"
+          data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
+          class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
+          you.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/knockback.webp
         name: Knockback
         system:
@@ -1312,7 +1305,6 @@ items:
               type: move
           competence:
             raw: 1
-          kind: normal
           powerSources:
             - martial
           provisions:
@@ -1328,9 +1320,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
         description: >-
-          <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside
-          class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-          @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
         img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
         name: Beastly Strength
         system:
@@ -1343,7 +1336,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1368,8 +1360,8 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
         description: >-
-          <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor
-          piercing}.</p>
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
         name: Improved Armor Piercing
         system:
@@ -1382,7 +1374,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1406,7 +1397,6 @@ items:
       archetype: warrior
       class: knight
       description: <p>@Embed[class:knight description inline]</p>
-      kind: learned
       maxAv: 4
       number: 1
       reference:
@@ -1453,7 +1443,6 @@ items:
             - killing
           elements:
             - necromancy
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -1475,17 +1464,20 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.cb297af126bd9530
         description: >-
-          <p>You can see, hear, and speak to spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120
-          feet.</p><section class="teriock-section" data-section="requirements"><p>Unless
-          @Identifier[core:proficiency-bonus]{proficient}, you may only target yourself.</p></section><section
-          class="teriock-section" data-section="proficient"><p>You can target @Identifier[condition:ethereal]{Ethereal}
-          creatures with @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells}
-          such as @Identifier[ability:summon-the-dead]{Summon the Dead}.</p></section><section class="teriock-section"
-          data-section="fluent"><p>You can target @Identifier[condition:ethereal]{Ethereal} creatures with
-          @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual abilities]{ritual spells} such as
-          @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p></section><section class="teriock-section"
-          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, you
-          may target an additional creature.</p></section>
+          <p>You can see, hear, and speak to spirits and @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} within 120 feet.</p><section class="teriock-section"
+          data-section="requirements"><p>Unless @Identifier[core:proficiency-bonus]{proficient}, you may only
+          @Identifier[core:targets]{target} yourself.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You can @Identifier[core:targets]{target}
+          @Identifier[condition:ethereal]{Ethereal} @Pack[teriock.creatures]{creatures} with
+          @Identifier[element:necromancy]{necromancy} @Wiki[Category:Ritual abilities]{ritual spells} such as
+          @Identifier[ability:summon-the-dead]{Summon the Dead}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>You can @Identifier[core:targets]{target} @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} with @Identifier[source:spiritual]{spiritual} @Wiki[Category:Ritual
+          abilities]{ritual spells} such as @Identifier[ability:tea-ceremony]{Tea Ceremony}.</p></section><section
+          class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, you may @Identifier[core:targets]{target} an
+          additional @Pack[teriock.creatures]{creature}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/spirit-guide.webp
         name: Spirit Guide
         system:
@@ -1516,7 +1508,6 @@ items:
               raw: "10"
               unit: minute
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - magical
@@ -1541,9 +1532,10 @@ items:
         description: >-
           <p>If you have the body of the @Identifier[core:targets]{target} in your possession, you can put the spirit
           back into its body such that it is no longer @Identifier[condition:wisping]{wisping}. The body maintains all
-          damage it had when it died.</p><section class="teriock-section" data-section="costHp"><p>[[lookup
-          @this.doc.name]] costs 0 @Identifier[core:hit-points-and-mana-points]{HP} if the body is in your possession.
-          Otherwise, it costs 3 @Identifier[core:hit-points-and-mana-points]{HP} per @Identifier[core:size]{size} of the
+          @Identifier[core:damage]{damage} it had when it @Identifier[condition:dead]{died}.</p><section
+          class="teriock-section" data-section="costHp"><p>[[lookup @this.doc.name]] costs 0
+          @Identifier[core:hit-points-and-mana-points]{HP} if the body is in your possession. Otherwise, it costs 3
+          @Identifier[core:hit-points-and-mana-points]{HP} per @Identifier[core:size]{size} of the
           body.</p></section><section class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] costs 0
           @Identifier[core:hit-points-and-mana-points]{MP} if the body is in your possession. Otherwise, it costs 2
           @Identifier[core:hit-points-and-mana-points]{MP} per @Identifier[core:size]{size} of the
@@ -1553,8 +1545,8 @@ items:
           data-section="proficient"><p>If the body is thoroughly damaged (such as if it's
           @Identifier[condition:ruined]{ruined}) or missing entirely, you can expend some of your own life force to
           recreate the body from the spirit for additional @Identifier[core:hit-points-and-mana-points]{MP} and
-          @Identifier[core:hit-points-and-mana-points]{HP}. The creature is still dead, but the body is now
-          intact.</p></section>
+          @Identifier[core:hit-points-and-mana-points]{HP}. The @Pack[teriock.creatures]{creature} is still
+          @Identifier[condition:dead]{dead}, but the body is now intact.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/summon-the-dead.webp
         name: Summon the Dead
         system:
@@ -1571,7 +1563,6 @@ items:
               raw: "10"
               unit: minute
           interaction: manifest
-          kind: normal
           maneuver: slow
           powerSources:
             - magical
@@ -1595,9 +1586,9 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.c86ef5877a48d710
         description: >-
           <section class="teriock-section" data-section="hit"><p>Deal [[/damage 1d4[terror magic]]]{1d4 magic terror}
-          @Identifier[core:damage]{damage} to target.</p></section><section class="teriock-section"
-          data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by this
-          @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
+          @Identifier[core:damage]{damage} to @Identifier[core:targets]{target}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Double the @Identifier[core:damage]{damage dice} dealt by
+          this @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
           data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, deal
           an additional [[/damage 1d4[magic terror]]]{1d4 magic terror} @Identifier[core:damage]{damage}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/terror-ball.webp
@@ -1615,7 +1606,6 @@ items:
             - damaging
           elements:
             - necromancy
-          kind: normal
           piercing:
             raw: 2
           powerSources:
@@ -1640,7 +1630,6 @@ items:
       archetype: mage
       class: necromancer
       description: <p>@Embed[class:necromancer description inline]</p>
-      kind: learned
       maxAv: 0
       number: 1
       reference:
@@ -1677,7 +1666,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1760,7 +1748,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1832,7 +1819,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -1893,7 +1880,7 @@ items:
           elements:
             - necromancy
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           provisions:
@@ -1916,8 +1903,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.EZt37ToLutUxjQ2r
         description: >-
-          <p>You execute one @Identifier[maneuver:active]{single action ability} you have.</p><section
-          class="teriock-section" data-section="trigger"><p>You @Identifier[condition:dead]{die}.</p></section>
+          <p>You @Identifier[core:executor]{execute} one @Identifier[maneuver:active]{single action ability} you
+          have.</p><section class="teriock-section" data-section="trigger"><p>You
+          @Identifier[condition:dead]{die}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/death-rattle.webp
         name: Death Rattle
         system:
@@ -1939,7 +1927,7 @@ items:
           executionTime:
             base: r1
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: reactive
           powerSources:
             - magical
@@ -1962,28 +1950,30 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.0q5khIx32nw3ihVe
         description: >-
-          <p>You may create 1 custom "rotator" @Identifier[keyword:spell]{spell} using
-          @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
+          <p>You may create 1 custom "@Wiki[Category:Rotator abilities]{rotator}" @Identifier[keyword:spell]{spell}
+          using @Identifier[table:common-elder-sorcery-words]{elder sorcery words} that you know using whatever
           @Identifier[core:elder-sorcery]{Elder Sorcery} creation rules are dictated to you by your
-          @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this spell is
-          not always available to you. You have to "rotate" into having it prepared. This spell may have a maximum
-          number of @Identifier[table:common-elder-sorcery-words]{words} equal to your
-          @Identifier[core:leveling-up]{level}. Your @Identifier[core:game-master]{GM} may allow you to "improvise"
-          @Identifier[keyword:spell]{spells} as well, using whatever rules they wish.</p><section
-          class="teriock-section" data-section="costHp"><p>Creation cost is at least 3 ×
-          @Identifier[core:hit-points-and-mana-points]{HP} of the spell itself.</p></section><section
-          class="teriock-section" data-section="costMp"><p>Creation cost is at least 1
+          @Identifier[core:game-master]{GM}. As with other @Wiki[Category:Rotator abilities]{rotators}, this
+          @Identifier[keyword:spell]{spell} is not always available to you. You have to "rotate" into having it
+          prepared. This @Identifier[keyword:spell]{spell} may have a maximum number of
+          @Identifier[table:common-elder-sorcery-words]{words} equal to your @Identifier[core:leveling-up]{level}. Your
+          @Identifier[core:game-master]{GM} may allow you to "improvise" @Identifier[keyword:spell]{spells} as well,
+          using whatever rules they wish.</p><section class="teriock-section" data-section="costHp"><p>Creation cost is
+          at least 3 × @Identifier[core:hit-points-and-mana-points]{HP} of the @Identifier[keyword:spell]{spell}
+          itself.</p></section><section class="teriock-section" data-section="costMp"><p>Creation cost is at least 1
           @Identifier[core:hit-points-and-mana-points]{MP} per @Identifier[core:elder-sorcery]{OP} of <em>each</em>
           @Identifier[table:common-elder-sorcery-words]{word} in the spell plus 3 ×
           @Identifier[core:hit-points-and-mana-points]{MP} of the spell itself.</p></section><section
           class="teriock-section" data-section="componentMaterial"><p>Creation cost is at least 3 × the material
-          components of the spell itself.</p></section><section class="teriock-section" data-section="proficient"><p>You
-          may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom "rotator" @Identifier[keyword:spell]{spells}
-          where @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
+          components of the @Identifier[keyword:spell]{spell} itself.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom
+          "@Wiki[Category:Rotator abilities]{rotator}" @Identifier[keyword:spell]{spells} where
+          @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
           @Identifier[archetype:mage]{mage classes}.</p></section><section class="teriock-section"
-          data-section="fluent"><p>In addition to the spells that you create, you can learn
-          @Identifier[core:proficiency-bonus]{P} additional spells from other @Identifier[core:elder-sorcery]{Elder
-          Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for more information.</p></section>
+          data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that you create, you can learn
+          @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells} from other
+          @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for
+          more information.</p></section>
         img: systems/teriock/src/assets/thumbnails/power/created-elder-sorceries.webp
         name: Elder Sorcery Creation
         system:
@@ -2025,7 +2015,7 @@ items:
             slow:
               unit: longRest
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: slow
           powerSources:
             - magical
@@ -2067,7 +2057,7 @@ items:
           executionTime:
             base: a3
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           provisions:
@@ -2140,7 +2130,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -2165,8 +2155,8 @@ items:
           @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
           data-section="hit"><p>@Identifier[core:targets]{Target} cannot become
           @Identifier[condition:wisping]{wisping}.</p></section><section class="teriock-section"
-          data-section="proficient"><p>This effect lasts 10 minutes instead of 1.</p></section><section
-          class="teriock-section" data-section="heightened"><p>For each additional
+          data-section="proficient"><p>This @Identifier[core:effects]{effect} lasts 10 minutes instead of
+          1.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
           @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this
           effect increases by 1 hour.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/spirit-bury.webp
@@ -2204,7 +2194,7 @@ items:
             unit: minute
           elements:
             - necromancy
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           provisions:
@@ -2252,7 +2242,7 @@ items:
           elements:
             - necromancy
           interaction: manifest
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           provisions:
@@ -2277,7 +2267,6 @@ items:
       archetype: mage
       class: necromancer
       description: <p>@Embed[class:necromancer description inline]</p>
-      kind: learned
       maxAv: 0
       number: 2
       reference:

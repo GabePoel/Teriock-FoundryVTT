@@ -36,7 +36,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -64,7 +63,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -96,7 +95,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -127,7 +126,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -158,7 +157,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -181,25 +180,27 @@ items:
         description: >-
           <section class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead} or has @Identifier[condition:dead]{died}
-          within the last 10 minutes.</p></section><section class="teriock-section" data-section="hit"><p>If target is
-          @Identifier[condition:dead]{dead}, they are brought back to life. If they had less than 1
-          @Identifier[core:hit-points-and-mana-points]{HP}, they have 1
+          within the last 10 minutes.</p></section><section class="teriock-section" data-section="hit"><p>If
+          @Identifier[core:targets]{target} is @Identifier[condition:dead]{dead}, they are brought back to life. If they
+          had less than 1 @Identifier[core:hit-points-and-mana-points]{HP}, they have 1
           @Identifier[core:hit-points-and-mana-points]{HP}. If they had less than 1
           @Identifier[core:hit-points-and-mana-points]{MP}, they have 1
           @Identifier[core:hit-points-and-mana-points]{MP}. Otherwise, their
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} do not
-          change. If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to
-          have them be @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]]
-          does not count as a @Identifier[effect:healing]{healing effect} unless you choose to
-          @Identifier[core:healing]{heal} with it.</p></section><section class="teriock-section"
-          data-section="proficient"><p>If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead},
-          they are @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}
+          change. If @Identifier[core:targets]{target} is
+          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, you can choose to have them be
+          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}. [[lookup @this.doc.name]] does not
+          count as a @Identifier[effect:healing]{healing effect} unless you choose to @Identifier[core:healing]{heal}
+          with it.</p></section><section class="teriock-section" data-section="proficient"><p>If
+          @Identifier[core:targets]{target} is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they
+          are @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}
           @Identifier[core:proficiency-bonus]{P} times.</p></section><section class="teriock-section"
-          data-section="fluent"><p>If target is @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead},
-          they are @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage}
-          @Identifier[core:fluency-bonus]{F} times.</p></section><section class="teriock-section"
-          data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent,
-          target can have been @Identifier[condition:dead]{dead} for an additional 10 minutes. If target is
+          data-section="fluent"><p>If @Identifier[core:targets]{target} is
+          @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
+          @Identifier[core:healing]{healed} for @Identifier[core:damage]{damage} @Identifier[core:fluency-bonus]{F}
+          times.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
+          @Identifier[core:hit-points-and-mana-points]{MP} spent, @Identifier[core:targets]{target} can have been
+          @Identifier[condition:dead]{dead} for an additional 10 minutes. If @Identifier[core:targets]{target} is
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}, they are
           @Identifier[core:healing]{healed} an additional time.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/rebirth.webp
@@ -229,7 +230,7 @@ items:
             - revival
           elements:
             - life
-          kind: special
+          kind: wondrous
           powerSources:
             - magical
           provisions:
@@ -258,7 +259,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -287,7 +288,6 @@ items:
       families:
         - goblin
         - mammal
-      kind: normal
       lifespan:
         adulthood: 1
         enabled: true
@@ -331,7 +331,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -353,7 +353,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -368,7 +368,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -397,7 +396,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -418,7 +417,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -441,7 +440,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -465,7 +464,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -480,7 +479,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -509,7 +507,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -530,7 +528,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -554,7 +552,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -570,7 +568,6 @@ items:
         - jaws
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:

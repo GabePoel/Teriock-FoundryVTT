@@ -37,7 +37,6 @@ items:
             - killing
           elements:
             - necromancy
-          kind: normal
           piercing:
             raw: 1
           powerSources:
@@ -63,12 +62,13 @@ items:
           @Identifier[core:hit-points-and-mana-points]{MP} if the triggering @Pack[teriock.abilities]{ability} was used
           on you or some @Pack[teriock.equipment]{equipment} you @Identifier[keyword:bearing]{bear}. It costs 1
           @Identifier[core:hit-points-and-mana-points]{MP} otherwise.</p></section><section class="teriock-section"
-          data-section="trigger"><p>Another creature uses a non-@Identifier[power:basic-abilities]{basic}
-          @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive ability} that isn't a
-          @Identifier[keyword:spell]{spell} against a different creature or some @Pack[teriock.equipment]{equipment}
-          that different creature @Identifier[keyword:bearing]{bares}.</p></section><section class="teriock-section"
-          data-section="requirements"><p>You may only @Identifier[core:targets]{target} the triggering
-          creature.</p></section><section class="teriock-section"
+          data-section="trigger"><p>Another @Pack[teriock.creatures]{creature} uses a
+          non-@Identifier[power:basic-abilities]{basic} @Identifier[maneuver:active]{active} or
+          @Identifier[maneuver:reactive]{reactive ability} that isn't a @Identifier[keyword:spell]{spell} against a
+          different @Pack[teriock.creatures]{creature} or some @Pack[teriock.equipment]{equipment} that different
+          @Pack[teriock.creatures]{creature} @Identifier[keyword:bearing]{bares}.</p></section><section
+          class="teriock-section" data-section="requirements"><p>You may only @Identifier[core:targets]{target} the
+          triggering @Pack[teriock.creatures]{creature}.</p></section><section class="teriock-section"
           data-section="hit"><p>@Identifier[core:targets]{Target} becomes @Identifier[keyword:incapable]{incapable} of
           the @Pack[teriock.abilities]{ability} they were using.</p></section><section class="teriock-section"
           data-section="proficient"><p>This also makes the effect of that @Pack[teriock.abilities]{ability}
@@ -97,7 +97,6 @@ items:
               method: roll
               timing: end
               type: combat
-          kind: normal
           maneuver: reactive
           piercing:
             raw: 1
@@ -154,7 +153,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           limitation: <p>Cannot go more than 5 feet above the ground.</p>
           maneuver: passive
           powerSources:
@@ -188,7 +186,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -220,7 +218,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - martial
@@ -252,7 +250,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -283,7 +281,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -335,7 +333,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -363,7 +360,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -386,14 +382,13 @@ items:
     system:
       br: 3
       description: >-
-        <p>These creatures tend to travel alone but often skirmish in small groups of four or five. These cephalopods
-        are strategic and competitive, throwing spells at each other to activate their detonation, thus taking out
-        competition and prey simultaneously.</p><section class="teriock-section" data-section="appearance"><p>Flying
-        greyscale squid that swim through the air.</p></section>
+        <p>These @Pack[teriock.creatures]{creatures} tend to travel alone but often skirmish in small groups of four or
+        five. These cephalopods are strategic and competitive, throwing spells at each other to activate their
+        detonation, thus taking out competition and prey simultaneously.</p><section class="teriock-section"
+        data-section="appearance"><p>Flying greyscale squid that swim through the air.</p></section>
       families:
         - cephalopod
         - mollusk
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/charcalamari.webp
         ring: true
@@ -432,7 +427,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -455,7 +450,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Weapon
@@ -471,7 +466,6 @@ items:
         - tentacles
       damage:
         base: 1d4
-      kind: intrinsic
       powerSources:
         - martial
       reference:

@@ -16,21 +16,22 @@ items:
           <p>@Identifier[core:targets]{Target} is @Identifier[keyword:alive]{alive} (but still
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}). It's
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-          increased to 1 if they were less than that value. However, the target's maximum
+          increased to 1 if they were less than that value. However, the @Identifier[core:targets]{target}'s maximum
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are both
-          halved to a minimum of 1. This effect lasts until the @Identifier[core:targets]{target} completes a
-          @Identifier[core:short-rest]{short rest}. This does not <em>count</em> as a
-          @Identifier[effect:revival]{revival effect} although it acts as one.</p><section class="teriock-section"
-          data-section="requirements"><p>@Identifier[core:targets]{Target} is @Identifier[condition:dead]{dead} and
+          halved to a minimum of 1. This @Identifier[core:effects]{effect} lasts until the
+          @Identifier[core:targets]{target} completes a @Identifier[core:short-rest]{short rest}. This does not
+          <em>count</em> as a @Identifier[effect:revival]{revival effect} although it acts as one.</p><section
+          class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target} is
+          @Identifier[condition:dead]{dead} and
           @UUID[Compendium.teriock.tables.RollTable.d79e65e12c44614e]{undead}.</p></section><section
           class="teriock-section" data-section="proficient"><p>@Identifier[core:targets]{Target} has all
           @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP}
           restored, but its maximum @Identifier[core:hit-points-and-mana-points]{HP} and
           @Identifier[core:hit-points-and-mana-points]{MP} are still halved. This does not count as a
           @Identifier[effect:healing]{healing effect} or a @Identifier[effect:revival]{revival
-          effect}.</p></section><section class="teriock-section" data-section="fluent"><p>Target's
-          @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP} are no
-          longer halved.</p></section>
+          effect}.</p></section><section class="teriock-section"
+          data-section="fluent"><p>@Identifier[core:targets]{Target}'s @Identifier[core:hit-points-and-mana-points]{HP}
+          and @Identifier[core:hit-points-and-mana-points]{MP} are no longer halved.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/animate-dead.webp
         name: Animate Dead
         system:
@@ -106,7 +107,6 @@ items:
               triggers:
                 - shortRest
               type: trigger
-          kind: normal
           limitation: <p>Self only.</p>
           piercing:
             raw: 2
@@ -132,12 +132,12 @@ items:
           <p>You count as an @Pack[teriock.equipment]{armament} for the purposes of certain
           @Identifier[target:armament]{abilities that target them}. The relevant @Identifier[target:armament]{abilities}
           are those would apply one of the following @Pack[teriock.properties]{properties} to a piece of
-          @Pack[teriock.equipment]{equipment}. You take the effect listed below instead. If the
-          @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
+          @Pack[teriock.equipment]{equipment}. You take the @Identifier[core:effects]{effect} listed below instead. If
+          the @Identifier[target:armament]{ability} was @Identifier[source:magical]{magically powered}, then any
           @Identifier[core:damage]{damage} dealt is @Identifier[damage:magic]{magic} in addition to its other
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}. If the
-          @Identifier[target:armament]{ability} was delivered by a @Identifier[delivery:weapon]{weapon}, then the
-          @Identifier[core:damage]{damage} has all the
+          @Identifier[target:armament]{ability} was @Identifier[core:deliveries]{delivered} by a
+          @Identifier[delivery:weapon]{weapon}, then the @Identifier[core:damage]{damage} has all the
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage types} that
           @Identifier[property:weapon]{weapon} would deal in addition to its other
           @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{types}.</p><ul><li>@Identifier[property:destroyed]{Destroyed}:
@@ -165,7 +165,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -183,8 +183,9 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.EZt37ToLutUxjQ2r
         description: >-
-          <p>You execute one @Identifier[maneuver:active]{single action ability} you have.</p><section
-          class="teriock-section" data-section="trigger"><p>You @Identifier[condition:dead]{die}.</p></section>
+          <p>You @Identifier[core:executor]{execute} one @Identifier[maneuver:active]{single action ability} you
+          have.</p><section class="teriock-section" data-section="trigger"><p>You
+          @Identifier[condition:dead]{die}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/death-rattle.webp
         name: Death Rattle
         system:
@@ -205,7 +206,7 @@ items:
           executionTime:
             base: r1
           interaction: manifest
-          kind: special
+          kind: wondrous
           limitation: <p>@Identifier[ability:animate-dead]{Animate Dead} only.</p>
           maneuver: reactive
           powerSources:
@@ -261,7 +262,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -289,7 +290,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -320,7 +321,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -351,7 +352,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -382,7 +383,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -413,7 +414,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
+          kind: neutral
           maneuver: passive
           powerSources:
             - martial
@@ -433,7 +434,9 @@ items:
         _key: "!actors.items.effects!cc923cf5e6bd82b1.cc923cf5e6bd82b1.6lA7qY5ZMn4WlTSZ"
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-        description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+        description: >-
+          <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} within 120 feet.</p>
         img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
         name: Ethereal Senses
         system:
@@ -457,7 +460,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - magical
@@ -477,12 +479,12 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
         description: >-
-          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-          providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll
-          your <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-          @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-          @Identifier[core:healing]{healing} effect. This does not consume any of your
-          @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+          @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are
+          doing so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+          @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+          @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This
+          does not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
           @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
         img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
         name: Healing Sensitivity
@@ -498,7 +500,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: flaw
+          kind: negative
           maneuver: passive
           powerSources:
             - magical
@@ -537,7 +539,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -556,12 +558,13 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.267a2993fd42e843
         description: >-
           <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-          @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-          @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-          @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-          data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-          this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+          @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only
+          part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+          class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+          @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+          @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
           @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the
           only part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/mana-drain-touch.webp
@@ -581,7 +584,7 @@ items:
           effectTypes:
             - draining
             - revitalization
-          kind: special
+          kind: wondrous
           piercing:
             raw: 2
           powerSources:
@@ -597,8 +600,8 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
         description: >-
           <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-          @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-          @Identifier[keyword:transformed]{transformed}.</p>
+          @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]]
+          are maintained even if @Identifier[keyword:transformed]{transformed}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
         name: Undead Mind
         system:
@@ -624,7 +627,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -677,7 +680,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: special
+          kind: wondrous
           maneuver: passive
           powerSources:
             - magical
@@ -696,17 +699,16 @@ items:
     system:
       br: 15
       description: >-
-        <p>Usually used as military commanders or guardians, these dangerous creatures are believed to be a form of
-        haunt or haunted armor that is created when a @Identifier[class:duelist]{Duelist} is killed in a particular
-        way.</p><section class="teriock-section" data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1
-        @Identifier[class:duelist]{Duelist}.</p></section><section class="teriock-section"
-        data-section="appearance"><p>Complete suits of @Identifier[equipment:half-plate]{armor} with
-        @Identifier[equipment:helm]{full helm}, walking around, with empty black voids where a face should
+        <p>Usually used as military commanders or guardians, these dangerous @Pack[teriock.creatures]{creatures} are
+        believed to be a form of haunt or haunted armor that is created when a @Identifier[class:duelist]{Duelist} is
+        killed in a particular way.</p><section class="teriock-section" data-section="innateRanks"><p>Innately
+        @Pack[teriock.classes]{rank} 1 @Identifier[class:duelist]{Duelist}.</p></section><section
+        class="teriock-section" data-section="appearance"><p>Complete suits of @Identifier[equipment:half-plate]{armor}
+        with @Identifier[equipment:helm]{full helm}, walking around, with empty black voids where a face should
         be.</p></section>
       families:
         - cemerai
         - moritost
-      kind: normal
       morph:
         img: systems/teriock/src/assets/thumbnails/creature/lesser-cemerai.webp
         ring: true
@@ -733,9 +735,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.d97a0e2c8e3d8730
         description: >-
-          <p>For every 2 ranks you train in @Identifier[archetype:warrior]{warrior classes}, you gain a
-          @Wiki[Category:Warrior guildmaster abilities]{warrior guildmaster ability} of your choice. You also gain
-          @Identifier[keyword:limited]{Limited} @Identifier[ability:defensive-martial-arts]{Defensive Martial Arts}.</p>
+          <p>For every 2 @Pack[teriock.classes]{ranks} you train in @Identifier[archetype:warrior]{warrior classes}, you
+          gain a @Wiki[Category:Warrior guildmaster abilities]{warrior guildmaster ability} of your choice. You also
+          gain @Identifier[keyword:limited]{Limited} @Identifier[ability:defensive-martial-arts]{Defensive Martial
+          Arts}.</p>
         img: systems/teriock/src/assets/thumbnails/ability/warrior-techniques.webp
         name: Warrior Techniques
         system:
@@ -747,7 +750,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -825,7 +827,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           limitation: <p>While wearing @Wiki[Category:Armor]{armor} only.</p>
           maneuver: passive
           powerSources:
@@ -854,7 +855,6 @@ items:
         and can handle themselves well in heavy @Identifier[keyword:melee]{mêlée} @Identifier[core:combat]{combat}.
         Though they all have similar combat strength, they achieve different goals in battle in order to win their
         objective.</p>
-      kind: normal
       slug: warrior
     type: archetype
   - _id: ds3vggTLNlXKfjzG
@@ -878,7 +878,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -900,7 +900,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -915,7 +915,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -972,7 +971,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Bashing
@@ -993,7 +992,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -1016,7 +1015,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           powerSources:
             - martial
           reference:
@@ -1040,7 +1039,7 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
-          kind: intrinsic
+          kind: mundane
           reference:
             license: teriock-tabletop
             wiki: Property:Small
@@ -1055,7 +1054,6 @@ items:
         - body-parts
       damage:
         base: "1"
-      kind: intrinsic
       powerSources:
         - martial
       reference:
@@ -1119,7 +1117,6 @@ items:
           executionTime:
             base: r1
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - martial
@@ -1144,13 +1141,13 @@ items:
           <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
           @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and
           begin @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then
-          they are considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to
-          have "lost" it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
-          @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
-          style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p><section
-          class="teriock-section" data-section="requirements"><p>You are not @Identifier[condition:dueling]{dueling} and
-          can only use this on an opponent.</p></section><section class="teriock-section"
-          data-section="proficient"><p>You may also @Identifier[ability:move]{Move} or make a
+          they are considered to have "forfeited" the @Identifier[condition:dueling]{duel} (but are not considered to
+          have "lost" it). Any @Pack[teriock.creatures]{creature} that forfeits this
+          @Identifier[condition:dueling]{duel} becomes @Identifier[condition:lighted]{lighted} to each of their would-be
+          opponents in the @Identifier[condition:dueling]{duel} until the end of that opponent's next
+          @Identifier[core:turns]{turn}.</p><section class="teriock-section" data-section="requirements"><p>You are not
+          @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p></section><section
+          class="teriock-section" data-section="proficient"><p>You may also @Identifier[ability:move]{Move} or make a
           @Identifier[maneuver:active]{single action} @Wiki[Category:Duelist class abilities]{Duelist ability} as a
           @Identifier[maneuver:reactive]{free reaction} to the @Identifier[core:targets]{target's} decision and
           subsequent movement.</p></section>
@@ -1178,7 +1175,6 @@ items:
           effectTypes:
             - duel-modifying
           interaction: manifest
-          kind: normal
           powerSources:
             - spiritual
           provisions:
@@ -1217,7 +1213,6 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          kind: normal
           maneuver: passive
           powerSources:
             - martial
@@ -1238,9 +1233,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.BtsHXqEsRV6Snbao
         description: >-
-          <p>You determine if the target believes the statement is technically true. This does not say anything about
-          whether its speaker is attempting to be deceitful.</p><section class="teriock-section"
-          data-section="trigger"><p>Someone makes a statement which could, in principle, be true or false.</p></section>
+          <p>You determine if the @Identifier[core:targets]{target} believes the statement is technically true. This
+          does not say anything about whether its speaker is attempting to be deceitful.</p><section
+          class="teriock-section" data-section="trigger"><p>Someone makes a statement which could, in principle, be true
+          or false.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/detect-lie.webp
         name: Detect Lie
         system:
@@ -1256,7 +1252,6 @@ items:
           executionTime:
             base: r0
           interaction: manifest
-          kind: normal
           maneuver: reactive
           powerSources:
             - spiritual
@@ -1281,7 +1276,6 @@ items:
       description: >-
         <p>@Embed[class:duelist description inline]</p><section class="teriock-section" data-section="flaws"><p>Duelists
         cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
-      kind: learned
       maxAv: 4
       number: 1
       reference:

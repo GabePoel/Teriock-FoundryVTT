@@ -6,9 +6,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
     description: >-
-      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
-      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -111,15 +112,16 @@ effects:
       <p>You challenge the @Identifier[core:targets]{target} to advance and fight you. They may immediately
       @Identifier[ability:move]{Move} towards you as a @Identifier[maneuver:reactive]{free reaction} to this and begin
       @Identifier[condition:dueling]{dueling} with you. If they choose not to or are unable to do so, then they are
-      considered to have "forfeited" the [[lookup @this.doc.name style=lower]] (but are not considered to have "lost"
-      it). Any creature that forfeits this [[lookup @this.doc.name style=lower]] becomes
-      @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the [[lookup @this.doc.name
-      style=lower]] until the end of that opponent's next @Identifier[core:turns]{turn}.</p><section
-      class="teriock-section" data-section="requirements"><p>You are not @Identifier[condition:dueling]{dueling} and can
-      only use this on an opponent.</p></section><section class="teriock-section" data-section="proficient"><p>You may
-      also @Identifier[ability:move]{Move} or make a @Identifier[maneuver:active]{single action} @Wiki[Category:Duelist
-      class abilities]{Duelist ability} as a @Identifier[maneuver:reactive]{free reaction} to the
-      @Identifier[core:targets]{target's} decision and subsequent movement.</p></section>
+      considered to have "forfeited" the @Identifier[condition:dueling]{duel} (but are not considered to have "lost"
+      it). Any @Pack[teriock.creatures]{creature} that forfeits this @Identifier[condition:dueling]{duel} becomes
+      @Identifier[condition:lighted]{lighted} to each of their would-be opponents in the
+      @Identifier[condition:dueling]{duel} until the end of that opponent's next
+      @Identifier[core:turns]{turn}.</p><section class="teriock-section" data-section="requirements"><p>You are not
+      @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p></section><section
+      class="teriock-section" data-section="proficient"><p>You may also @Identifier[ability:move]{Move} or make a
+      @Identifier[maneuver:active]{single action} @Wiki[Category:Duelist class abilities]{Duelist ability} as a
+      @Identifier[maneuver:reactive]{free reaction} to the @Identifier[core:targets]{target's} decision and subsequent
+      movement.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/duel.webp
     name: Duel
     system:
@@ -221,6 +223,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -251,6 +254,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -273,21 +277,18 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
       @Identifier[core:healing]{heal} and regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does
-      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. If you were
-      @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you
-      @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully regenerating @Identifier[core:hit-points-and-mana-points]{HP}. You may do this <em>even if you are
-      @Identifier[condition:burned]{burned}</em>.</p>
+      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
+      You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{HP} loss if you
+      started your last @Identifier[core:turns]{turn} without successfully @Identifier[core:healing]{healing} from this
+      ability. Otherwise, you are left with just enough @Identifier[core:hit-points-and-mana-points]{HP} to be
+      @Identifier[condition:critically-wounded]{critically wounded} instead of @Identifier[condition:dead]{dead}. You
+      may do this <em>even if you are @Identifier[condition:burned]{burned}</em>.</p>
     img: systems/teriock/src/assets/thumbnails/ability/outsider-regenerating.webp
     name: Outsider Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: HMVJizUXvyQ9mtt9
           activeQualifier: not(@condition.frozen)
           consumeStatDice: false
@@ -397,7 +398,7 @@ name: Cockatrice
 system:
   br: 12
   description: >-
-    <p>These creatures are believed to been created by
+    <p>These @Pack[teriock.creatures]{creatures} are believed to been created by
     @UUID[Compendium.teriock.tables.RollTable.c602ce7a824494c1]{demon}-@UUID[Compendium.teriock.tables.RollTable.f2c29b199c990ab7]{fae}
     crossbreeds.</p><section class="teriock-section" data-section="appearance"><p>Brightly raptors with a resemblance to
     chickens.</p></section>

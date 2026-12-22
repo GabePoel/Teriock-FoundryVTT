@@ -39,9 +39,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
     description: >-
-      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
-      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -78,11 +79,11 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.a8e167d299055705
     description: >-
       <p>When you are @Identifier[condition:dead]{killed}, any @Identifier[keyword:blessing]{blessings} on you "invert"
-      and become @Identifier[keyword:curse]{curses} on the creature that @Identifier[condition:dead]{killed} you. For
-      instance, if you have a @Identifier[keyword:blessing]{blessing} of @Identifier[ability:flying]{Flying}, the
-      creature that @Identifier[condition:dead]{killed} you may be cursed to be eternally
-      @Identifier[condition:grounded]{grounded}. The nature and strength of this inversion is determined by the
-      @Identifier[core:game-master]{GM}.</p>
+      and become @Identifier[keyword:curse]{curses} on the @Pack[teriock.creatures]{creature} that
+      @Identifier[condition:dead]{killed} you. For instance, if you have a @Identifier[keyword:blessing]{blessing} of
+      @Identifier[ability:flying]{Flying}, the @Pack[teriock.creatures]{creature} that
+      @Identifier[condition:dead]{killed} you may be cursed to be eternally @Identifier[condition:grounded]{grounded}.
+      The nature and strength of this inversion is determined by the @Identifier[core:game-master]{GM}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/cursed-blessings.webp
     name: Cursed Blessings
     system:
@@ -288,6 +289,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -318,6 +320,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -348,6 +351,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -505,7 +509,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
     description: >-
       <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p><section
-      class="teriock-section" data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
+      class="teriock-section" data-section="endCondition"><p>You @Identifier[condition:dead]{die} or 1 minute passes
+      without @Identifier[core:combat]{combat}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
     name: Battle Cry Resistance
     system:
@@ -620,7 +625,9 @@ effects:
     _key: "!items.effects!266273a260f3effc.v0YMpaiw1GaQOh3T"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-    description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+    description: >-
+      <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} @Pack[teriock.creatures]{creatures}
+      within 120 feet.</p>
     img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
     name: Ethereal Senses
     system:
@@ -663,13 +670,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
     description: >-
-      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
-      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-      @Identifier[core:healing]{healing} effect. This does not consume any of your
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and the @Identifier[core:hit-points-and-mana-points]{hit
-      die} can be rolled even if it has already been used.</p>
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+      @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are doing
+      so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+      @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+      @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This does
+      not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+      @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -742,12 +749,13 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.778a406e64cdfa53
     description: >-
       <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-      @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-      @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-      @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-      @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-      data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-      this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only part
+      of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
       @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the only
       part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/mana-drain-grasp.webp
@@ -786,10 +794,10 @@ effects:
       @Identifier[property:weapon]{weapons} for the purposes of @Wiki[Category:Weapon target abilities]{abilities that
       target} or are @Identifier[delivery:weapon]{delivered by} them (although they cannot be
       @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
-      @Identifier[interaction:attack]{attack} with them and their damage die is now [[/damage 1d4]]{1d4}.</p><section
-      class="teriock-section" data-section="proficient"><p>The damage die is instead [[/damage
-      1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The damage die is instead
-      [[/damage 1d8]]{1d8}.</p></section>
+      @Identifier[interaction:attack]{attack} with them and their @Identifier[core:damage]{damage} die is now [[/damage
+      1d4]]{1d4}.</p><section class="teriock-section" data-section="proficient"><p>The @Identifier[core:damage]{damage}
+      die is instead [[/damage 1d6]]{1d6}.</p></section><section class="teriock-section" data-section="fluent"><p>The
+      @Identifier[core:damage]{damage} die is instead [[/damage 1d8]]{1d8}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/offensive-martial-arts.webp
     name: Offensive Martial Arts
     system:
@@ -884,8 +892,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
     description: >-
       <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-      @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-      @Identifier[keyword:transformed]{transformed}.</p>
+      @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]] are
+      maintained even if @Identifier[keyword:transformed]{transformed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
     name: Undead Mind
     system:

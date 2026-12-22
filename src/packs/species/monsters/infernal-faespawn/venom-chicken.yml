@@ -200,6 +200,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -230,6 +231,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -252,21 +254,18 @@ effects:
     description: >-
       <p>At the start of each of your @Identifier[core:turns]{turns}, you @Identifier[keyword:warded]{warded}
       @Identifier[core:healing]{heal} and regain that many @Identifier[core:hit-points-and-mana-points]{HP}. This does
-      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. If you were
-      @Identifier[condition:dead]{dead} due to @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you
-      @Identifier[keyword:alive]{back to life}. You only @Identifier[condition:dead]{die} due to
-      @Identifier[core:hit-points-and-mana-points]{HP} loss if you start your @Identifier[core:turns]{turn} without
-      successfully regenerating @Identifier[core:hit-points-and-mana-points]{HP}. You may do this <em>even if you are
-      @Identifier[condition:burned]{burned}</em>.</p>
+      <em>not</em> consume your @Identifier[core:hit-points-and-mana-points]{hit die}. You may do this even if you are
+      @Identifier[condition:dead]{dead}. If you were @Identifier[condition:dead]{dead} due to
+      @Identifier[core:hit-points-and-mana-points]{HP} loss, this brings you @Identifier[keyword:alive]{back to life}.
+      You can only @Identifier[condition:dead]{die} from @Identifier[core:hit-points-and-mana-points]{HP} loss if you
+      started your last @Identifier[core:turns]{turn} without successfully @Identifier[core:healing]{healing} from this
+      ability. Otherwise, you are left with just enough @Identifier[core:hit-points-and-mana-points]{HP} to be
+      @Identifier[condition:critically-wounded]{critically wounded} instead of @Identifier[condition:dead]{dead}. You
+      may do this <em>even if you are @Identifier[condition:burned]{burned}</em>.</p>
     img: systems/teriock/src/assets/thumbnails/ability/outsider-regenerating.webp
     name: Outsider Regenerating
     system:
       automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - bag
-            - revive
-          type: common
         - _id: HMVJizUXvyQ9mtt9
           activeQualifier: not(@condition.frozen)
           consumeStatDice: false
@@ -338,7 +337,7 @@ name: Venom Chicken
 system:
   br: 6
   description: >-
-    <p>These creatures are believed to been created by
+    <p>These @Pack[teriock.creatures]{creatures} are believed to been created by
     @UUID[Compendium.teriock.tables.RollTable.c602ce7a824494c1]{demon}-@UUID[Compendium.teriock.tables.RollTable.f2c29b199c990ab7]{fae}
     crossbreeds.</p><section class="teriock-section" data-section="appearance"><p>Terrifying chickens.</p></section>
   families:

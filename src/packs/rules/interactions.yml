@@ -18,41 +18,47 @@ pages:
       subtype: interaction
     text:
       content: >-
-        <p>The most important interaction is the <strong>attack interaction</strong>, which is used whenever a weapon,
-        body part, or missile would come into contact with a target. The attacker first makes an <strong>attack
-        roll</strong> ([[/roll 1d20]]{1d20}) against the target's @Identifier[core:armor-class]{armor class}
+        <p>The most important interaction is the <strong>attack interaction</strong>, which is used whenever a
+        @Identifier[property:weapon]{weapon}, @Pack[teriock.bodyParts]{body part}, or missile would come into contact
+        with a @Identifier[core:targets]{target}. The attacker first makes an <strong>attack roll</strong> ([[/roll
+        1d20]]{1d20}) against the @Identifier[core:targets]{target}'s @Identifier[core:armor-class]{armor class}
         (@Identifier[core:armor-class]{AC}). If the attacker is @Identifier[core:proficiency-bonus]{proficient} with the
         @Pack[teriock.abilities]{ability} they are using, they add their @Identifier[core:proficiency-bonus]{proficiency
         bonus} (@Identifier[core:proficiency-bonus]{P}) to the roll. If they are
         @Identifier[core:fluency-bonus]{fluent}, add their @Identifier[core:fluency-bonus]{fluency bonus}
-        (@Identifier[core:fluency-bonus]{F}) instead. If this roll is equal to or greater than the target's
-        @Identifier[core:armor-class]{AC} (typically 10 + @Identifier[core:armor-class]{AV}), the attack
-        <strong>hits</strong>. If the roll is less than the target's @Identifier[core:armor-class]{AC}, the attack
-        <strong>misses</strong>. A natural 20 on the die is always a hit, and a natural 1 is always a miss. The
-        consequence of a hit is described in the "On hit" section of the @Pack[teriock.abilities]{ability} that's
-        used.</p><p>If the hit is from a natural 20, then the attack is a <strong>critical hit</strong> and the effect
-        of the @Pack[teriock.abilities]{ability} "goes critical". If this changes anything about the effect, then it's
-        described in the @Pack[teriock.abilities]{ability's} "On critical hit" section. Any creature that is
-        @Identifier[keyword:up]{up} may choose to be hit by an attack, even if the attack would normally miss. This is
-        called "Taking the hit". They cannot choose to take a critical hit.</p><p>Shields have special rules regarding
-        if a creature can attack. @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{Shields} always have the
+        (@Identifier[core:fluency-bonus]{F}) instead. If this roll is equal to or greater than the
+        @Identifier[core:targets]{target}'s @Identifier[core:armor-class]{AC} (typically 10 +
+        @Identifier[core:armor-class]{AV}), the @Identifier[interaction:attack]{attack} <strong>hits</strong>. If the
+        roll is less than the @Identifier[core:targets]{target}'s @Identifier[core:armor-class]{AC}, the
+        @Identifier[interaction:attack]{attack} <strong>misses</strong>. A natural 20 on the die is always a hit, and a
+        natural 1 is always a miss. The consequence of a hit is described in the "On hit" section of the
+        @Pack[teriock.abilities]{ability} that's used.</p><p>If the hit is from a natural 20, then the
+        @Identifier[interaction:attack]{attack} is a <strong>critical hit</strong> and the
+        @Identifier[core:effects]{effect} of the @Pack[teriock.abilities]{ability} "goes critical". If this changes
+        anything about the @Identifier[core:effects]{effect}, then it's described in the
+        @Pack[teriock.abilities]{ability's} "On critical hit" section. Any @Pack[teriock.creatures]{creature} that is
+        @Identifier[keyword:up]{up} may choose to be hit by an @Identifier[interaction:attack]{attack}, even if the
+        @Identifier[interaction:attack]{attack} would normally miss. This is called "Taking the hit". They cannot choose
+        to take a critical hit.</p><p>@UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{Shields} have special
+        rules regarding if a @Pack[teriock.creatures]{creature} can @Identifier[interaction:attack]{attack}.
+        @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{Shields} always have the
         @Identifier[property:blocking]{blocking property}. But different types of
         @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} have additional
         @Pack[teriock.properties]{properties} that govern what can be used with them.</p><h2>Multiple Attacks</h2><p>The
         first @Identifier[interaction:attack]{attack} you make in a given @Identifier[core:turns]{turn} has no penalty
         to hit. Each subsequent @Identifier[interaction:attack]{attack} you make accrues some cumulative <strong>attack
-        penalty</strong> (AP) which will apply to future attacks made in the same @Identifier[core:turns]{turn}. The
-        value of the penalty that's added is the AP of the @Pack[teriock.equipment]{equipment} or
-        @Pack[teriock.bodyParts]{body part} you @Identifier[interaction:attack]{attack} with. Unless otherwise noted, an
-        @Identifier[interaction:attack]{attack} has an AP of -3. This is the AP for
-        @Identifier[delivery:missile]{missile attacks} as well as any other @Identifier[interaction:attack]{attack}
-        where an -3 isn't stated. Your attack penalty resets to 0 at the end of each @Identifier[core:turns]{turn} (not
-        just your own).</p><h2>Types of Attacks</h2><p>A <strong>ranged</strong> @Identifier[interaction:attack]{attack}
-        is one that has a @Identifier[delivery:missile]{missile delivery} or that is
-        @Identifier[core:deliveries]{delivered} with a @Identifier[core:armament-range]{ranged armament} that its
-        @Identifier[keyword:using]{user} is no longer @Identifier[keyword:bearing]{bearing}. A <strong>mêlée</strong>
-        @Identifier[interaction:attack]{attack} is one that is not @Identifier[keyword:ranged]{ranged}.</p><p><img
-        class="interaction-routine"
+        penalty</strong> (AP) which will apply to future @Identifier[interaction:attack]{attacks} made in the same
+        @Identifier[core:turns]{turn}. The value of the penalty that's added is the AP of the
+        @Pack[teriock.equipment]{equipment} or @Pack[teriock.bodyParts]{body part} you
+        @Identifier[interaction:attack]{attack} with. Unless otherwise noted, an @Identifier[interaction:attack]{attack}
+        has an AP of -3. This is the AP for @Identifier[delivery:missile]{missile attacks} as well as any other
+        @Identifier[interaction:attack]{attack} where an -3 isn't stated. Your attack penalty resets to 0 at the end of
+        each @Identifier[core:turns]{turn} (not just your own).</p><h2>Types of Attacks</h2><p>A <strong>ranged</strong>
+        @Identifier[interaction:attack]{attack} is one that has a @Identifier[delivery:missile]{missile delivery} or
+        that is @Identifier[core:deliveries]{delivered} with a @Identifier[core:armament-range]{ranged armament} that
+        its @Identifier[keyword:using]{user} is no longer @Identifier[keyword:bearing]{bearing}. A
+        <strong>mêlée</strong> @Identifier[interaction:attack]{attack} is one that is not
+        @Identifier[keyword:ranged]{ranged}.</p><p><img class="interaction-routine"
         src="systems/teriock/src/assets/interaction-routines/complete-attack-block-interaction.svg"></p>
     type: rule
   - _id: block00000000000
@@ -68,16 +74,18 @@ pages:
       subtype: interaction
     text:
       content: >-
-        <p>If an attack hits, but has not gone critical, then the defender has a chance to <strong>block</strong>. In
-        addition to the @Identifier[core:armor-class]{AV} of
+        <p>If an @Identifier[interaction:attack]{attack} hits, but has not gone critical, then the defender has a chance
+        to <strong>block</strong>. In addition to the @Identifier[core:armor-class]{AV} of
         @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor}, every @Pack[teriock.equipment]{other
         armament} has some <strong>block value</strong> (BV). If the defender attempts an
-        @Pack[teriock.abilities]{ability} that uses the <strong>block interaction</strong>, then they add the armament's
-        BV to their @Identifier[core:armor-class]{armor class}. If the new total is <em>greater than</em> the attacker's
-        attack roll, then the block succeeds. If the new total is less than or equal to the attacker's attack roll, then
-        the block fails. The consequence of a successful or unsuccessful block are described in the "On success" and "On
+        @Pack[teriock.abilities]{ability} that uses the <strong>block interaction</strong>, then they add the
+        @Pack[teriock.equipment]{armament's} BV to their @Identifier[core:armor-class]{armor class}. If the new total is
+        <em>greater than</em> the attacker's @Identifier[interaction:attack]{attack roll}, then the block succeeds. If
+        the new total is less than or equal to the attacker's @Identifier[interaction:attack]{attack roll}, then the
+        block fails. The consequence of a successful or unsuccessful block are described in the "On success" and "On
         fail" section of the @Identifier[interaction:block]{ability} that's used. For a
-        @Identifier[ability:basic-block]{Basic Block}, a successful block causes the attacking effect to
+        @Identifier[ability:basic-block]{Basic Block}, a successful block causes the
+        @Identifier[interaction:attack]{attacking} @Identifier[core:effects]{effect} to
         @Identifier[core:fizzles]{fizzle}.</p><p><img class="interaction-routine"
         src="systems/teriock/src/assets/interaction-routines/complete-attack-block-interaction.svg"></p>
     type: rule
@@ -94,23 +102,26 @@ pages:
       subtype: interaction
     text:
       content: >-
-        <p>The <strong>feat interaction</strong> (or "feat save interaction") is used whenever a target would have the
-        chance to respond to an @Pack[teriock.abilities]{ability} that doesn't hit them physically (such as area of
-        effect abilities like @Identifier[delivery:aura]{auras}). Any @Pack[teriock.abilities]{ability} using the feat
-        interaction has a "saving feature" section which describes which @Identifier[core:attributes]{attribute} the
-        target must use to make the save. They then add two times that @Identifier[core:attributes]{attribute}. For
-        instance, if an ability requires a "feat of strength" to make the save, then the target will roll [[/roll
-        1d20]]{1d20} + (2 × @Identifier[core:strength]{STR}). If they are
-        @Identifier[core:proficiency-bonus]{proficient} in the attribute they are saving with, they will add their
+        <p>The <strong>feat interaction</strong> (or "feat save interaction") is used whenever a
+        @Identifier[core:targets]{target} would have the chance to respond to an @Pack[teriock.abilities]{ability} that
+        doesn't hit them physically (such as area of effect @Pack[teriock.abilities]{abilities} like
+        @Identifier[delivery:aura]{auras}). Any @Pack[teriock.abilities]{ability} using the feat interaction has a
+        "saving feature" section which describes which @Identifier[core:attributes]{attribute} the
+        @Identifier[core:targets]{target} must use to make the save. They then add two times that
+        @Identifier[core:attributes]{attribute}. For instance, if an @Pack[teriock.abilities]{ability} requires a "feat
+        of strength" to make the save, then the @Identifier[core:targets]{target} will roll [[/roll 1d20]]{1d20} + (2 ×
+        @Identifier[core:strength]{STR}). If they are @Identifier[core:proficiency-bonus]{proficient} in the
+        @Identifier[core:attributes]{attribute} they are saving with, they will add their
         @Identifier[core:proficiency-bonus]{proficiency bonus} to the roll as well. If the roll is greater than or equal
         to the <strong>save @Identifier[core:difficulty-class]{DC}</strong> then the save <strong>succeeds</strong>. If
         the roll is less than the save @Identifier[core:difficulty-class]{DC} then the save <strong>fails</strong>. The
         consequence of a successful or unsuccessful save are described in the "on success" and "on fail" section of the
         @Pack[teriock.abilities]{ability} that's used. Some feats may also be able to "go critical" if the save is a
-        natural 1.</p><p>The save @Identifier[core:difficulty-class]{DC} depends on the creature using the
-        @Pack[teriock.abilities]{ability}. If they're @Identifier[core:proficiency-bonus]{proficient} in the ability,
-        then the save @Identifier[core:difficulty-class]{DC} is 10 + @Identifier[core:proficiency-bonus]{P}. If not,
-        then it's just 10.</p><p><img class="interaction-routine"
+        natural 1.</p><p>The save @Identifier[core:difficulty-class]{DC} depends on the
+        @Pack[teriock.creatures]{creature} using the @Pack[teriock.abilities]{ability}. If they're
+        @Identifier[core:proficiency-bonus]{proficient} in the @Pack[teriock.abilities]{ability}, then the save
+        @Identifier[core:difficulty-class]{DC} is 10 + @Identifier[core:proficiency-bonus]{P}. If not, then it's just
+        10.</p><p><img class="interaction-routine"
         src="systems/teriock/src/assets/interaction-routines/complete-feat-interaction.svg"></p>
     type: rule
   - _id: manifest00000000
@@ -127,8 +138,8 @@ pages:
     text:
       content: >-
         <p>The final interaction is the <strong>manifest Interaction</strong>. It's by far the simplest and is used
-        whenever an effect "just happens". There's no built in way to deal with a manifest, only responses like
-        @Identifier[keyword:resistance]{resistances} and @Identifier[keyword:immunity]{immunities}.</p><p><img
-        class="interaction-routine"
+        whenever an @Identifier[core:effects]{effect} "just happens". There's no built in way to deal with a manifest,
+        only responses like @Identifier[keyword:resistance]{resistances} and
+        @Identifier[keyword:immunity]{immunities}.</p><p><img class="interaction-routine"
         src="systems/teriock/src/assets/interaction-routines/complete-manifest-interaction.svg"></p>
     type: rule

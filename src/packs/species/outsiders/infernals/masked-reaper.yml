@@ -224,7 +224,7 @@ effects:
       @Identifier[core:movement-speed]{fly speed} or @Identifier[core:movement-speed]{swim speed} then you may move in
       the air or in water accordingly. This movement doesn't trigger @Identifier[maneuver:reactive]{reactive
       abilities}.</p><section class="teriock-section" data-section="trigger"><p>You
-      @Identifier[interaction:attack]{attack} another creature.</p></section>
+      @Identifier[interaction:attack]{attack} another @Pack[teriock.creatures]{creature}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/escape.webp
     name: Escape
     system:
@@ -289,16 +289,17 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.55db54d205333a5b
     description: >-
-      <p>You must @Identifier[drain:mana]{mana drain} at least 3 creatures to @Identifier[condition:dead]{death} every
-      day 24 hours or you start taking penalties. If 24 hours pass and you have not fed, you lose your your largest
+      <p>You must @Identifier[drain:mana]{mana drain} at least 3 @Pack[teriock.creatures]{creatures} to
+      @Identifier[condition:dead]{death} every day 24 hours or you start taking penalties. If 24 hours pass and you have
+      not fed, you lose your your largest @Identifier[core:hit-points-and-mana-points]{hit die} and
+      @Identifier[core:hit-points-and-mana-points]{mana die}. Your @Identifier[core:hit-points-and-mana-points]{HP} and
+      @Identifier[core:hit-points-and-mana-points]{MP} maximums decrease by the value of those dice. For each additional
+      24 hours you go without [[lookup @this.doc.name style=lower]], you lose your next largest
       @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana die}.
-      Your @Identifier[core:hit-points-and-mana-points]{HP} and @Identifier[core:hit-points-and-mana-points]{MP}
-      maximums decrease by the value of those dice. For each additional 24 hours you go without [[lookup @this.doc.name
-      style=lower]], you lose your next largest @Identifier[core:hit-points-and-mana-points]{hit die} and
-      @Identifier[core:hit-points-and-mana-points]{mana die}. To restore lost
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and @Identifier[core:hit-points-and-mana-points]{mana
-      dice}, you must feed more than normal. If you feed on at least 6 creatures within a 24 hour period, you restore 1
-      lost @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana
+      To restore lost @Identifier[core:hit-points-and-mana-points]{hit dice} and
+      @Identifier[core:hit-points-and-mana-points]{mana dice}, you must feed more than normal. If you feed on at least 6
+      @Pack[teriock.creatures]{creatures} within a 24 hour period, you restore 1 lost
+      @Identifier[core:hit-points-and-mana-points]{hit die} and @Identifier[core:hit-points-and-mana-points]{mana
       die}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/feeding.webp
     name: Feeding
@@ -706,6 +707,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: neutral
       maneuver: passive
       powerSources:
         - martial
@@ -803,8 +805,9 @@ effects:
       class="teriock-section" data-section="costMp"><p>[[lookup @this.doc.name]] does not cost any
       @Identifier[core:hit-points-and-mana-points]{MP} when used on @Identifier[property:searchable]{searchable
       equipment}. Otherwise, it costs 1 @Identifier[core:hit-points-and-mana-points]{MP}.</p></section><section
-      class="teriock-section" data-section="requirements"><p>Target's bearer is @Identifier[condition:down]{down} or
-      target it @Identifier[property:searchable]{searchable}.</p></section>
+      class="teriock-section" data-section="requirements"><p>@Identifier[core:targets]{Target}'s bearer is
+      @Identifier[condition:down]{down} or @Identifier[core:targets]{target} it
+      @Identifier[property:searchable]{searchable}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/unglue.webp
     name: Unglue
     system:
@@ -975,7 +978,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.EORCpLPDSV6sGlHv
     description: >-
       <p>You @Identifier[keyword:resistance]{resist} being @Identifier[condition:frightened]{frightened}.</p><section
-      class="teriock-section" data-section="endCondition"><p>You die or 1 minute passes without combat.</p></section>
+      class="teriock-section" data-section="endCondition"><p>You @Identifier[condition:dead]{die} or 1 minute passes
+      without @Identifier[core:combat]{combat}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
     name: Battle Cry Resistance
     system:
@@ -1015,9 +1019,10 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
     description: >-
-      <p>You can wield @Identifier[property:two-handed]{two-handed} weapons in one hand.</p><aside class="notification
-      warning"><p>@Identifier[property:armor-piercing]{Armor piercing} weapons must still be
-      @Identifier[keyword:using]{used} in two hands to be @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
     img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
     name: Beastly Strength
     system:
@@ -1233,8 +1238,9 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.EZt37ToLutUxjQ2r
     description: >-
-      <p>You execute one @Identifier[maneuver:active]{single action ability} you have.</p><section
-      class="teriock-section" data-section="trigger"><p>You @Identifier[condition:dead]{die}.</p></section>
+      <p>You @Identifier[core:executor]{execute} one @Identifier[maneuver:active]{single action ability} you
+      have.</p><section class="teriock-section" data-section="trigger"><p>You
+      @Identifier[condition:dead]{die}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/death-rattle.webp
     name: Death Rattle
     system:
@@ -1278,7 +1284,9 @@ effects:
     _key: "!items.effects!e5859ab03f3eb16f.fbVcuWAyAjpCu14M"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
-    description: <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} creatures within 120 feet.</p>
+    description: >-
+      <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal} @Pack[teriock.creatures]{creatures}
+      within 120 feet.</p>
     img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
     name: Ethereal Senses
     system:
@@ -1364,13 +1372,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
     description: >-
-      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the creature
-      providing you @Identifier[core:healing]{healing} specifies that they are doing so "for damage" then you roll your
-      <em>largest</em> @Identifier[core:hit-points-and-mana-points]{hit die} and take that much
-      @Identifier[damage:holy]{holy} @Identifier[damage:magic]{magic damage} instead of the normal
-      @Identifier[core:healing]{healing} effect. This does not consume any of your
-      @Identifier[core:hit-points-and-mana-points]{hit dice} and the @Identifier[core:hit-points-and-mana-points]{hit
-      die} can be rolled even if it has already been used.</p>
+      <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+      @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are doing
+      so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+      @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+      @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This does
+      not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+      @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
     img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
     name: Healing Sensitivity
     system:
@@ -1402,7 +1410,9 @@ effects:
     _key: "!items.effects!e5859ab03f3eb16f.vvjbbuH0I39yoypm"
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
-    description: <p>@Identifier[keyword:melee]{Mêlée} weapons you use are @Identifier[property:armor-piercing]{armor piercing}.</p>
+    description: >-
+      <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+      @Identifier[property:armor-piercing]{armor piercing}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
     name: Improved Armor Piercing
     system:
@@ -1549,12 +1559,13 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.267a2993fd42e843
     description: >-
       <section class="teriock-section" data-section="hit"><p>Deal [[/drain 1d8[mana]]]{1d8 mana}
-      @Identifier[core:drain]{drain} to the target. If this @Identifier[condition:dead]{kills} the
-      @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}. This
-      @Identifier[core:revitalizing]{revitalization} is the only part of this that is a
-      @Identifier[effect:revitalization]{revitalization effect}.</p></section><section class="teriock-section"
-      data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana} @Identifier[core:drain]{drain} to the target. If
-      this @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
+      @Identifier[core:revitalizing]{revitalize}. This @Identifier[core:revitalizing]{revitalization} is the only part
+      of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section><section
+      class="teriock-section" data-section="critHit"><p>Deal [[/drain 2d8[mana]]]{2d8 mana}
+      @Identifier[core:drain]{drain} to the @Identifier[core:targets]{target}. If this
+      @Identifier[condition:dead]{kills} the @Identifier[core:targets]{target}, you
       @Identifier[core:revitalizing]{revitalize} twice. This @Identifier[core:revitalizing]{revitalization} is the only
       part of this that is a @Identifier[effect:revitalization]{revitalization effect}.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/mana-drain-touch.webp
@@ -1680,12 +1691,13 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.c0042e5fff873fda
     description: >-
-      <p>The effect causing you to enter a @Identifier[condition:dueling]{duel} or that would
+      <p>The @Identifier[core:effects]{effect} causing you to enter a @Identifier[condition:dueling]{duel} or that would
       @Identifier[effect:duel-modifying]{modify} a @Identifier[condition:dueling]{duel} you are in
       @Identifier[core:fizzles]{fizzles}. You do not count as "forfeiting" or "losing" if you use [[lookup
       @this.doc.name]] to stop @Identifier[condition:dueling]{dueling}.</p><section class="teriock-section"
-      data-section="trigger"><p>Some effect would cause you to start @Identifier[condition:dueling]{dueling} or
-      @Identifier[effect:duel-modifying]{modify} a @Identifier[condition:dueling]{duel} you are in.</p></section>
+      data-section="trigger"><p>Some @Identifier[core:effects]{effect} would cause you to start
+      @Identifier[condition:dueling]{dueling} or @Identifier[effect:duel-modifying]{modify} a
+      @Identifier[condition:dueling]{duel} you are in.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/reactive-bow-out.webp
     name: Reactive Bow Out
     system:
@@ -1789,8 +1801,8 @@ effects:
       @Identifier[condition:dead]{dead}.</p></section><section class="teriock-section"
       data-section="hit"><p>@Identifier[core:targets]{Target} cannot become
       @Identifier[condition:wisping]{wisping}.</p></section><section class="teriock-section"
-      data-section="proficient"><p>This effect lasts 10 minutes instead of 1.</p></section><section
-      class="teriock-section" data-section="heightened"><p>For each additional
+      data-section="proficient"><p>This @Identifier[core:effects]{effect} lasts 10 minutes instead of
+      1.</p></section><section class="teriock-section" data-section="heightened"><p>For each additional
       @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
       increases by 1 hour.</p></section>
     img: systems/teriock/src/assets/thumbnails/ability/spirit-bury.webp
@@ -1848,8 +1860,8 @@ effects:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
     description: >-
       <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
-      @Identifier[condition:charmed]{charmed}. The effects of [[lookup @this.doc.name]] are maintained even if
-      @Identifier[keyword:transformed]{transformed}.</p>
+      @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]] are
+      maintained even if @Identifier[keyword:transformed]{transformed}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
     name: Undead Mind
     system:
@@ -2100,8 +2112,8 @@ name: Masked Reaper
 system:
   br: 24
   description: >-
-    <p>These creatures speak in weird broken chattery sounds.</p><section class="teriock-section"
-    data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1
+    <p>These @Pack[teriock.creatures]{creatures} speak in weird broken chattery sounds.</p><section
+    class="teriock-section" data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1
     @Identifier[class:necromancer]{Necromancer}.</p></section><section class="teriock-section"
     data-section="appearance"><p>Small @Wiki[Category:Spectral undead trait creatures]{spectral beings} with fur, tails,
     and odd golden skull @Identifier[equipment:mask]{masks}. Their body seems to blend into a
