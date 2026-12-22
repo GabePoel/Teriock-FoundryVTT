@@ -49,6 +49,11 @@ export default function ActorInformationPart(Base) {
     }
 
     /** @inheritDoc */
+    getRollData() {
+      return Object.assign(super.getRollData(), { social: this.socialStatus ?? 0 });
+    }
+
+    /** @inheritDoc */
     prepareBaseData() {
       const socialStatuses = this.parent.previewedTypes.backstory.map(b => b.system.socialStatus).filter(s =>
         s !== null

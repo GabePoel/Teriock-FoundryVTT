@@ -52,4 +52,9 @@ export default class BackstorySystem
 
     this.parent.updateSource(foundry.utils.mergeObject({ system: { powerSources: ["martial"] } }, data));
   }
+
+  /** @inheritDoc */
+  getLocalRollData() {
+    return Object.assign(super.getLocalRollData(), { social: this.socialStatus ?? 0 });
+  }
 }

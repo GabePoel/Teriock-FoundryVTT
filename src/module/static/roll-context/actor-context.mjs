@@ -83,6 +83,8 @@ const actorContext = {
   "detection.hiding": "TERIOCK.ACTOR.FIELDS.detection.hiding.label",
   "detection.perceiving": "TERIOCK.ACTOR.FIELDS.detection.perceiving.label",
 
+  social: "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
+
   money: "TERIOCK.ACTOR.FIELDS.money.total.label",
   "money.currency": "TERIOCK.ACTOR.FIELDS.money.physical.label",
   "money.debt": "TERIOCK.ACTOR.FIELDS.money.debt.label",
