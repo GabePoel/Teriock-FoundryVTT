@@ -13,8 +13,6 @@ const { Compendium } = foundry.applications.sidebar.apps;
  * @mixes TeriockDocumentDirectory
  */
 export default class TeriockCompendium extends mixClasses(Compendium, DocumentDirectoryMixin) {
-  static _entryPartial = "teriock/sidebar/index-partial";
-
   /**
    * Remove entries with sups from the context tree.
    * @param {object} node

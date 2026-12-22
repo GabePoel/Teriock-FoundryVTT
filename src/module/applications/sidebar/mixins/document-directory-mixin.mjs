@@ -11,8 +11,6 @@ import { makeIcon } from "../../../utils/_module.mjs";
 export default function DocumentDirectoryMixin(Base) {
   /** @mixin */
   class TeriockDocumentDirectory extends Base {
-    static _entryPartial = "teriock/sidebar/document-partial";
-
     /**
      * The settings key for whether this should have tooltips.
      * @returns {string}
@@ -59,10 +57,15 @@ export default function DocumentDirectoryMixin(Base) {
     }
 
     /** @inheritDoc */
-    async _prepareContext(options = {}) {
-      return Object.assign(await super._prepareContext(options), {
-        makeTooltips: game.settings.get("teriock", this._tooltipSettingsKey),
-      });
+    _replaceHTML(result, content, options) {
+      if (result.directory && game.settings.get("teriock", this._tooltipSettingsKey)) {
+        for (const li of result.directory.querySelectorAll(".directory-item.entry[data-entry-id]")) {
+          const id = li.dataset.entryId;
+          li.dataset.tooltipUuid = this.collection.getUuid?.(id) ?? this.collection.get(id)?.uuid;
+          li.dataset.tooltipDirection = "RIGHT";
+        }
+      }
+      super._replaceHTML(result, content, options);
     }
 
     /**
