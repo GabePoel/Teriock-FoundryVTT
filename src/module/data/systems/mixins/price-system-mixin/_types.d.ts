@@ -6,7 +6,7 @@ declare global {
       /** <schema> Price */
       price: MoneyUnitModel;
       /** <schema> Rarity */
-      rarity: Teriock.Keys.RarityLevel;
+      rarity: Teriock.Keys.RarityLevel | null;
     }
   }
 }

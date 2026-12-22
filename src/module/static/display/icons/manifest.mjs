@@ -284,7 +284,7 @@ export default {
     widget: "ms-widgets",
   },
   rank: { combatAbility: "ms-swords", supportAbility: "ms-shield-with-heart" },
-  rarity: { common: "ms-circle", mythic: "ms-star-shine", none: "ms-close", rare: "ms-star", uncommon: "ms-diamond" },
+  rarity: { common: "ms-circle", mythic: "ms-star-shine", rare: "ms-star", uncommon: "ms-diamond" },
   results: {
     alt: "ms-location-disabled",
     altCrit: "ms-crisis-alert",

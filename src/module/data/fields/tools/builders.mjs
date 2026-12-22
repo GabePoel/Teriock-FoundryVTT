@@ -157,6 +157,24 @@ export function levelField(levels, options = {}) {
 }
 
 /**
+ * For things whose levels have no non-`null` none level. The blank label will be displayed for whatever `null` is.
+ * @param {Record<number, { label: string }>} levels
+ * @param {NumberFieldOptions & { blankLabel?: string }} [options]
+ * @returns {NumberField}
+ */
+export function nullLevelField(levels, options = {}) {
+  return new NumberField({
+    blankLabel: "COMMON.None",
+    choices: levels,
+    initial: null,
+    integer: true,
+    nullable: true,
+    required: false,
+    ...options,
+  });
+}
+
+/**
  * Field for selecting a document ownership level.
  * @param {NumberFieldOptions} [options]
  * @returns {NumberField}
@@ -481,14 +499,8 @@ export function factionsField(options = {}) {
  * @returns {NumberField}
  */
 export function socialStatusField(options = {}) {
-  return new NumberField({
-    blankLabel: "COMMON.None",
-    choices: TERIOCK.CONFIG.socialStatus.levels,
-    initial: null,
-    integer: true,
+  return nullLevelField(TERIOCK.CONFIG.socialStatus.levels, {
     label: _sloc("TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label"),
-    nullable: true,
-    required: false,
     ...options,
   });
 }

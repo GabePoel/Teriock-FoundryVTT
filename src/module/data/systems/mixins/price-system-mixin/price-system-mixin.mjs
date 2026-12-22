@@ -1,5 +1,5 @@
 import { UnitField } from "../../../fields/_module.mjs";
-import { levelField } from "../../../fields/tools/builders.mjs";
+import { nullLevelField } from "../../../fields/tools/builders.mjs";
 import { MoneyUnitModel } from "../../../models/_module.mjs";
 
 /**
@@ -22,7 +22,7 @@ export default function PriceSystemMixin(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         price: new UnitField(MoneyUnitModel, { info: "core:price", secret: true }),
-        rarity: levelField(TERIOCK.CONFIG.rarity.levels, { secret: true }),
+        rarity: nullLevelField(TERIOCK.CONFIG.rarity.levels, { secret: true }),
       });
     }
 
@@ -38,11 +38,11 @@ export default function PriceSystemMixin(Base) {
     get _priceChips() {
       if (this.hasSecrets) { return []; }
       const { price, rarity } = this.schema.fields;
-      const { icon, label } = TERIOCK.CONFIG.rarity.levels[this.rarity];
+      const level = TERIOCK.CONFIG.rarity.levels[this.rarity];
       return [
         this.price.unitType === "finite"
         && { icon: TERIOCK.DISPLAY.icons.manifest.stat.gp, label: price.label, wrappers: [this.price.tag] },
-        this.rarity && { icon, label: rarity.label, wrappers: [label] },
+        level && { icon: level.icon, label: rarity.label, wrappers: [level.label] },
       ].filter(Boolean);
     }
 
