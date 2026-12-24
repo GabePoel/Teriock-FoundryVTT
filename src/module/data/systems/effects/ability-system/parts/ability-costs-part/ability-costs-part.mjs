@@ -62,7 +62,7 @@ export default function AbilityCostsPart(Base) {
     get _costTagsComponents() {
       return Object.entries(TERIOCK.CONFIG.cost.components.keys).filter(([k]) => this.costs.components.has(k)).map((
         [, v],
-      ) => ({ label: v, tooltip: _loc("TERIOCK.ABILITY.FIELDS.costs.components.label") }));
+      ) => ({ label: v, tooltip: "TERIOCK.ABILITY.FIELDS.costs.components.label" }));
     }
 
     /**
@@ -78,7 +78,7 @@ export default function AbilityCostsPart(Base) {
             : this.hasSection(`cost${k.capitalize()}`)
             ? _loc("TERIOCK.ABILITY.VariableCost", { cost: v.abbreviation })
             : "",
-          tooltip: _loc("TERIOCK.ABILITY.FIELDS.costs.label"),
+          tooltip: "TERIOCK.ABILITY.FIELDS.costs.label",
         })).filter(t => t.label),
       ];
     }

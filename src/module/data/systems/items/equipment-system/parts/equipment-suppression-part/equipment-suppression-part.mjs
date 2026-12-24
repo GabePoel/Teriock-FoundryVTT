@@ -44,7 +44,7 @@ export default function EquipmentSuppressionPart(Base) {
         icon: this.dampened
           ? TERIOCK.DISPLAY.icons.manifest.equipment.dampen
           : TERIOCK.DISPLAY.icons.manifest.equipment.undampen,
-        tooltip: this.dampened ? _loc("TERIOCK.EQUIPMENT.FIELDS.dampened.label") : _loc("TERIOCK.EQUIPMENT.Undampened"),
+        tooltip: this.dampened ? "TERIOCK.EQUIPMENT.FIELDS.dampened.label" : "TERIOCK.EQUIPMENT.Undampened",
         visible: this.parent.isEditable,
         onClick: async () => {
           if (this.dampened) { await this.undampen(); }
@@ -55,9 +55,7 @@ export default function EquipmentSuppressionPart(Base) {
         icon: this.shattered
           ? TERIOCK.DISPLAY.icons.manifest.break.shatter
           : TERIOCK.DISPLAY.icons.manifest.break.repair,
-        tooltip: this.shattered
-          ? _loc("TERIOCK.EQUIPMENT.FIELDS.shattered.label")
-          : _loc("TERIOCK.EQUIPMENT.Unshattered"),
+        tooltip: this.shattered ? "TERIOCK.EQUIPMENT.FIELDS.shattered.label" : "TERIOCK.EQUIPMENT.Unshattered",
         visible: this.parent.isEditable,
         onClick: async () => {
           if (this.shattered) { await this.repair(); }

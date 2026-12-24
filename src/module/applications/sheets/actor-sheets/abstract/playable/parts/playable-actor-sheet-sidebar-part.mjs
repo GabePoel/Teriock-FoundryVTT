@@ -206,10 +206,8 @@ export default function PlayableActorSheetSidebarPart(Base) {
      * @returns {string}
      */
     get displayedImgTooltip() {
-      if (this.#imageToDisplay === "actor") { return _loc("TERIOCK.ACTOR.SIDEBAR.ActorImage"); }
-      return this.imgToken.ring.enabled
-        ? _loc("TERIOCK.ACTOR.SIDEBAR.TokenRingImage")
-        : _loc("TERIOCK.ACTOR.SIDEBAR.TokenImage");
+      if (this.#imageToDisplay === "actor") { return "TERIOCK.ACTOR.SIDEBAR.ActorImage"; }
+      return this.imgToken.ring.enabled ? "TERIOCK.ACTOR.SIDEBAR.TokenRingImage" : "TERIOCK.ACTOR.SIDEBAR.TokenImage";
     }
 
     /**

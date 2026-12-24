@@ -61,7 +61,7 @@ export default class MountSystem
     return [...super._embedIcons, {
       action: "toggleMountedDoc",
       icon: this.mounted ? TERIOCK.DISPLAY.icons.manifest.ui.enabled : TERIOCK.DISPLAY.icons.manifest.ui.disabled,
-      tooltip: this.mounted ? _loc("TERIOCK.MOUNT.FIELDS.mounted.label") : _loc("TERIOCK.MOUNT.Unmounted"),
+      tooltip: this.mounted ? "TERIOCK.MOUNT.FIELDS.mounted.label" : "TERIOCK.MOUNT.Unmounted",
       visible: this.parent.isEditable,
       onClick: async () => {
         if (this.mounted) { await this.unmount(); }

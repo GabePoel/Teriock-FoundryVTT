@@ -217,7 +217,7 @@ export default function AttackExecutionMixin(Base) {
       if (this.piercing.ub) {
         generalRollOptions.styles.dice.icon = TERIOCK.DISPLAY.icons.manifest.piercing.ub;
         generalRollOptions.styles.dice.classes.push("ub");
-        generalRollOptions.styles.dice.tooltip = _loc("TERIOCK.PIERCING.Unblockable");
+        generalRollOptions.styles.dice.tooltip = "TERIOCK.PIERCING.Unblockable";
       }
       for (const [target, rollIds] of this.targets) {
         const rollOptions = foundry.utils.deepClone(generalRollOptions);

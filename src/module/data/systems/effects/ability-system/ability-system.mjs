@@ -98,7 +98,7 @@ export default class AbilitySystem
       icons.push({
         action: "toggleDisableLocked",
         icon: TERIOCK.DISPLAY.icons.manifest.ui.locked,
-        tooltip: _loc("SIDEBAR.PLACEABLES.ACTIONS.Locked"),
+        tooltip: "SIDEBAR.PLACEABLES.ACTIONS.Locked",
         visible: this.provisions.has("basic"),
         onClick: () => {
           ui.notifications.error("TERIOCK.ABILITY.BasicLocked", { localize: true });

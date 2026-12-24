@@ -96,7 +96,7 @@ export default function AttunableSystemMixin(Base) {
         icon: this.isAttuned
           ? TERIOCK.DISPLAY.icons.manifest.attunable.attune
           : TERIOCK.DISPLAY.icons.manifest.attunable.deattune,
-        tooltip: this.isAttuned ? _loc("TERIOCK.ATTUNEMENT.Attuned") : _loc("TERIOCK.ATTUNEMENT.Deattuned"),
+        tooltip: this.isAttuned ? "TERIOCK.ATTUNEMENT.Attuned" : "TERIOCK.ATTUNEMENT.Deattuned",
         visible: this.parent.isEditable && Boolean(this.actor?.metadata.childTypes.includes("attunement")),
         onClick: async () => {
           if (this.isAttuned) { await this.deattune(); }

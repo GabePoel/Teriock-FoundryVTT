@@ -39,7 +39,7 @@ export default function AbilityEquipmentPart(Base) {
         icon: this.grantUse
           ? TERIOCK.DISPLAY.icons.manifest.ability.onUse
           : TERIOCK.DISPLAY.icons.manifest.ability.notOnUse,
-        tooltip: this.grantUse ? _loc("TERIOCK.ABILITY.OnlyOnUse") : _loc("TERIOCK.DURATION.UNITS.alwaysActive"),
+        tooltip: this.grantUse ? "TERIOCK.ABILITY.OnlyOnUse" : "TERIOCK.DURATION.UNITS.alwaysActive",
         visible: this.parent.isEditable && this.isArmamentChild,
         onClick: async (_ev, doc) => {
           if (doc === this.parent.parent) { await this.parent.update({ "system.grantUse": !this._source.grantUse }); }

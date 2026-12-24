@@ -73,15 +73,9 @@ export default class TrackedCondition
   get _embedIcons() {
     const icons = [];
     if (this.locked) {
-      icons.push({
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.locked,
-        tooltip: _loc("SIDEBAR.PLACEABLES.ACTIONS.Locked"),
-      });
+      icons.push({ icon: TERIOCK.DISPLAY.icons.manifest.ui.locked, tooltip: "SIDEBAR.PLACEABLES.ACTIONS.Locked" });
     } else {
-      icons.push({
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.unlocked,
-        tooltip: _loc("SIDEBAR.PLACEABLES.ACTIONS.Unlocked"),
-      });
+      icons.push({ icon: TERIOCK.DISPLAY.icons.manifest.ui.unlocked, tooltip: "SIDEBAR.PLACEABLES.ACTIONS.Unlocked" });
     }
     return icons;
   }

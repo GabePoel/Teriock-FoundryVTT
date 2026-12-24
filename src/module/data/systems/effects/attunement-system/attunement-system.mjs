@@ -56,7 +56,7 @@ export default class AttunementSystem extends CleanedEffectSystem {
     return [{
       action: "deattuneDoc",
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.deattune,
-      tooltip: _loc("TERIOCK.ATTUNABLE.Deattune"),
+      tooltip: "TERIOCK.ATTUNABLE.Deattune",
       visible: this.parent.isEditable,
       onClick: async () => await this.deattune(),
     }, ...super._embedIcons];

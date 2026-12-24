@@ -150,7 +150,7 @@ export default function ChildSystemMixin(Base) {
       return [...super._embedIcons, {
         action: "chatDoc",
         icon: TERIOCK.DISPLAY.icons.manifest.ui.chat,
-        tooltip: _loc("TERIOCK.CHILD.ShareWriteup"),
+        tooltip: "TERIOCK.CHILD.ShareWriteup",
         visible: this.parent.testUserPermission(game.user, "OBSERVER"),
         onClick: async () => await this.parent.toMessage(),
       }, {
@@ -158,7 +158,7 @@ export default function ChildSystemMixin(Base) {
         icon: this.parent.disabled
           ? TERIOCK.DISPLAY.icons.manifest.ui.disabled
           : TERIOCK.DISPLAY.icons.manifest.ui.enabled,
-        tooltip: this.parent.disabled ? _loc("TERIOCK.CHILD.Disabled") : _loc("TERIOCK.CHILD.Enabled"),
+        tooltip: this.parent.disabled ? "TERIOCK.CHILD.Disabled" : "TERIOCK.CHILD.Enabled",
         visible: this.parent.isEditable && Boolean(this.metadata.disabledPath),
         onClick: () => this.parent.update({ [this.metadata.disabledPath]: !this.parent.disabled }),
       }];

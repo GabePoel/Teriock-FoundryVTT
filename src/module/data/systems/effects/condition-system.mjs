@@ -37,7 +37,7 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
     return [{
       action: "removeConditionDoc",
       icon: "mdi-dice-d4",
-      tooltip: _loc("TERIOCK.CONDITION.RollToRemove"),
+      tooltip: "TERIOCK.CONDITION.RollToRemove",
       visible: true,
       onClick: async () => this.parent.use(),
     }];

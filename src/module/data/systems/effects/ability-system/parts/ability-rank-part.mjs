@@ -18,13 +18,13 @@ export default function AbilityRankPart(Base) {
           return {
             cssClass: "ability-category-tag-icon",
             icon: TERIOCK.DISPLAY.icons.manifest.rank.combatAbility,
-            tooltip: _loc("TERIOCK.ABILITY.Combat"),
+            tooltip: "TERIOCK.ABILITY.Combat",
           };
         } else if (this.parent.getFlag("teriock", "category") === "support") {
           return {
             cssClass: "ability-category-tag-icon",
             icon: TERIOCK.DISPLAY.icons.manifest.rank.supportAbility,
-            tooltip: _loc("TERIOCK.ABILITY.Support"),
+            tooltip: "TERIOCK.ABILITY.Support",
           };
         }
       }

@@ -72,7 +72,7 @@ export default function EquipmentWieldingPart(Base) {
           icon: this.glued
             ? TERIOCK.DISPLAY.icons.manifest.equipment.glue
             : TERIOCK.DISPLAY.icons.manifest.equipment.unglue,
-          tooltip: this.glued ? _loc("TERIOCK.EQUIPMENT.FIELDS.glued.label") : _loc("TERIOCK.EQUIPMENT.Unglued"),
+          tooltip: this.glued ? "TERIOCK.EQUIPMENT.FIELDS.glued.label" : "TERIOCK.EQUIPMENT.Unglued",
           visible: this.parent.isEditable && this.actor && this.actor.type !== "inventory",
           onClick: async () => {
             if (this.glued) {await this.unglue();}
@@ -83,9 +83,7 @@ export default function EquipmentWieldingPart(Base) {
         {
           action: "toggleEquippedDoc",
           icon: this.equipped ? TERIOCK.DISPLAY.icons.manifest.ui.enabled : TERIOCK.DISPLAY.icons.manifest.ui.disabled,
-          tooltip: this.equipped
-            ? _loc("TERIOCK.EQUIPMENT.FIELDS.equipped.label")
-            : _loc("TERIOCK.EQUIPMENT.Unequipped"),
+          tooltip: this.equipped ? "TERIOCK.EQUIPMENT.FIELDS.equipped.label" : "TERIOCK.EQUIPMENT.Unequipped",
           visible: this.parent.isEditable,
           onClick: async () => {
             if (this.equipped) { await this.unequip(); }
