@@ -1,4 +1,4 @@
-import { TeriockMacro } from "../../documents/_module.mjs";
+import { TeriockFolder, TeriockMacro } from "../../documents/_module.mjs";
 import { findBestDocument, fromIdentifier, makeIcon, makeIconClass, toId } from "../../utils/_module.mjs";
 import { TeriockDialog } from "../api/_module.mjs";
 import { TeriockTextEditor } from "../ux/_module.mjs";
@@ -30,19 +30,26 @@ export default class TeriockHotbar extends Hotbar {
   }
 
   /**
-   * Generate a hash id from the flags for a macro this is creating. If a macro with that hash id exists, return it. If not, set the flags so
-   * that they can be added to the macro as it's created.
-   * @param {object} flags
-   * @returns {TeriockMacro|null}
+   * Ensure that the current User has a Folder for their Hotbar Macros.
+   * @returns {Promise<TeriockFolder|undefined>}
    */
-  #getHashedMacro(flags) {
-    flags = foundry.utils.deepClone(flags);
-    delete flags.macroHash;
-    const macroHash = toId(JSON.stringify([game.user.id, ...Object.entries(flags).sort()]), { hash: true });
-    const existing = game.macros.find(m => m.getFlag("teriock", "macroHash") === macroHash);
-    if (existing) { return existing; }
-    this.creatingMacroFlags = { ...flags, macroHash };
-    return null;
+  async #ensureFolder() {
+    if (!game.settings.get("teriock", "sortHotbarDropMacros")) { return; }
+    const { color, id, name } = game.user;
+    const existing = game.folders.find(f => f.type === "Macro" && f.getFlag("teriock", "user") === id);
+    if (existing || !game.users.activeGM) { return existing; }
+    const folder = toId("Hotbar Macros Folder", { hash: true });
+    const folders = await TeriockFolder.createDocuments(
+      [{ _id: folder, name: _loc("TERIOCK.HOTBAR.Folder"), type: "Macro" }, {
+        color: color.css,
+        flags: { teriock: { user: id } },
+        folder,
+        name: _loc("TERIOCK.HOTBAR.UserFolder", { name }),
+        type: "Macro",
+      }].filter(f => !game.folders.has(f._id)),
+      { asGM: true, keepId: true },
+    );
+    return folders.at(-1);
   }
 
   /**
@@ -58,27 +65,34 @@ export default class TeriockHotbar extends Hotbar {
   }
 
   /**
-   * Flags to add to a macro being created due to a hotbar drop.
-   * @type {object|null}
+   * Get the macro the current user already has for some flags or create it if there isn't one.
+   * @param {object} flags
+   * @param {object} data
+   * @returns {Promise<TeriockMacro>}
    */
-  creatingMacroFlags = null;
-
-  /**
-   * Hotbar folder for the current user.
-   * @returns {TeriockFolder|null}
-   */
-  get hotbarFolder() {
-    if (!game.settings.get("teriock", "sortNewPlayerMacros")) { return null; }
-    return game.folders.find(f =>
-      f.getFlag("teriock", "user") === game.user.id && f.getFlag("teriock", "hotbarFolder") && f.type === "Macro"
-    ) ?? null;
+  async #getOrCreateMacro(flags, data) {
+    const macroHash = toId(JSON.stringify([game.user.id, ...Object.entries(flags).sort()]), { hash: true });
+    const existing = game.macros.find(m => m.getFlag("teriock", "macroHash") === macroHash);
+    if (existing) { return existing; }
+    return TeriockMacro.create(
+      foundry.utils.mergeObject({ type: "script", ...data }, {
+        flags: { teriock: { ...flags, macroHash } },
+        folder: (await this.#ensureFolder())?.id,
+      }),
+    );
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @version 371
+   */
   async _createDocumentSheetToggle(doc) {
-    const existing = this.#getHashedMacro({ macroAction: "toggleSheet", macroDocumentUuid: doc.uuid });
-    if (existing) { return existing; }
-    return super._createDocumentSheetToggle(doc);
+    const name = doc.name || `${_loc(doc.constructor.metadata.label)} ${doc.id}`;
+    return this.#getOrCreateMacro({ macroAction: "toggleSheet", macroDocumentUuid: doc.uuid }, {
+      command: `await foundry.applications.ui.Hotbar.toggleDocumentSheet("${doc.uuid}");`,
+      img: "icons/svg/book.svg",
+      name: _loc("HOTBAR.ToggleSheet", { document: name }),
+    });
   }
 
   /**
@@ -87,14 +101,24 @@ export default class TeriockHotbar extends Hotbar {
    * @returns {Promise<TeriockMacro>}
    */
   async _createDocumentUse(document) {
-    const existing = this.#getHashedMacro({ macroAction: "useDocument", macroDocumentUuid: document.uuid });
-    if (existing) { return existing; }
-    return TeriockMacro.create({
+    return this.#getOrCreateMacro({ macroAction: "useDocument", macroDocumentUuid: document.uuid }, {
       command: `const doc = await fromUuid("${document.uuid}");\nawait doc?.use({ actor: doc.actor, event });`,
       img: document.img,
       name: _loc("TERIOCK.CHILD.Use", { value: document.name }),
-      type: "script",
     });
+  }
+
+  /**
+   * Create a world copy of a macro that isn't in the world.
+   * @param {TeriockMacro} macro
+   * @returns {Promise<TeriockMacro>}
+   * @see {@link Hotbar.#onDragDrop}
+   */
+  async _createMacroImport(macro) {
+    return this.#getOrCreateMacro(
+      { macroAction: "importMacro", macroSource: macro.uuid ?? macro.command },
+      game.macros.fromCompendium(macro, { clearFolder: true }),
+    );
   }
 
   /**
@@ -104,21 +128,23 @@ export default class TeriockHotbar extends Hotbar {
    */
   async _createMatchesUse(document) {
     const docToUse = (await fromIdentifier(document.identifier)) ?? document;
-    const existing = this.#getHashedMacro({ macroAction: "useMatches", macroMatchesIdentifier: document.identifier });
-    if (existing) { return existing; }
-    return TeriockMacro.create({
+    return this.#getOrCreateMacro({ macroAction: "useMatches", macroMatchesIdentifier: document.identifier }, {
       command: `await CONFIG.ui.hotbar.useMatches("${document.identifier}", { actor, event });`,
       img: docToUse.img,
       name: _loc("TERIOCK.HOTBAR.UseMatchesName", { value: docToUse.name }),
-      type: "script",
     });
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @version 371
+   */
   async _createRollTableRollMacro(table) {
-    const existing = this.#getHashedMacro({ macroAction: "rollTable", macroDocumentUuid: table.uuid });
-    if (existing) { return existing; }
-    return super._createRollTableRollMacro(table);
+    return this.#getOrCreateMacro({ macroAction: "rollTable", macroDocumentUuid: table.uuid }, {
+      command: `const table = await fromUuid("${table.uuid}");\nawait table.draw();`,
+      img: table.img,
+      name: `${_loc("TABLE.ACTIONS.DrawResult")} ${table.name}`,
+    });
   }
 
   /** @inheritDoc */
@@ -142,22 +168,6 @@ export default class TeriockHotbar extends Hotbar {
       },
     });
     return options;
-  }
-
-  /**
-   * Get the hotbar folder for the current user.
-   * @returns {Promise<TeriockFolder>|null}
-   */
-  async ensureHotbarFolder() {
-    if (!game.settings.get("teriock", "sortNewPlayerMacros")) { return null; }
-    const hotbarFolder = this.hotbarFolder;
-    if (hotbarFolder) { return hotbarFolder; }
-    await game.users.queryGM("teriock.createHotbarFolder", { id: game.user.id, name: game.user.name }, {
-      failPrefix: "TERIOCK.HOTBAR.CreateFolderFailed",
-      localize: true,
-      timeout: TERIOCK.CONST.WRITE_OPERATION_TIMEOUT,
-    });
-    return this.hotbarFolder;
   }
 }
 
@@ -215,3 +225,22 @@ function createChildHotbarDropMacro(hotbar, data, slot) {
   return false;
 }
 Hooks.on("hotbarDrop", createChildHotbarDropMacro);
+
+/**
+ * Assign a Macro dropped on the Hotbar. This replaces some of the default behavior in {@link Hotbar.#onDragDrop}.
+ * @param {TeriockHotbar} hotbar
+ * @param {object} data
+ * @param {string} slot
+ * @returns {false|void}
+ * @see {@link hookEvents.hotbarDrop}
+ */
+function assignHotbarDropMacro(hotbar, data, slot) {
+  if (data.type !== "Macro") { return; }
+  TeriockMacro.fromDropData(data).then(async doc => {
+    if (!doc) { return; }
+    const macro = game.macros.get(doc.id) === doc ? doc : await hotbar._createMacroImport(doc);
+    if (macro) { await game.user.assignHotbarMacro(macro, slot, { fromSlot: data.slot }); }
+  });
+  return false;
+}
+Hooks.on("hotbarDrop", assignHotbarDropMacro);

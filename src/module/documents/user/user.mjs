@@ -1,4 +1,5 @@
 import { mixClasses } from "../../utils/_module.mjs";
+import TeriockFolder from "../folder/folder.mjs";
 import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
 const { User } = foundry.documents;
@@ -19,9 +20,17 @@ export default class TeriockUser extends mixClasses(User, BaseDocumentMixin) {
   }
 
   /** @inheritDoc */
+  _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId);
+    if (game.user.isActiveGM && ("color" in changed || "name" in changed)) { TeriockFolder.syncHotbarFolders(); }
+  }
+
+  /** @inheritDoc */
   async _preUpdate(changes, options, user) {
     const yes = await super._preUpdate(changes, options, user);
     if (yes === false) { return false; }
+
+    // Only playable Actors can be set as characters.
     if (changes.character && !game.actors.get(changes.character)?.system.metadata.playable) { return false; }
   }
 }

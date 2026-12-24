@@ -19,7 +19,7 @@ export default class TeriockChatMessage extends mixClasses(ChatMessage, BaseDocu
   /**
    * @inheritDoc
    * @param {object[]} [data]
-   * @param {Partial<DatabaseCreateOperation & { defaultMode: boolean, triggeredMode: boolean }>} [operation]
+   * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} [operation]
    */
   static async createDocuments(data = [], operation = {}) {
     for (const d of data) {

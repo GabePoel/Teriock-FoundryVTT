@@ -281,7 +281,7 @@ export default function CommonDocumentMixin(Base) {
      * Create multiple child Document instances descendant from a Document using provided input data.
      * @param {ChildDocumentName} embeddedName
      * @param {object[]} data
-     * @param {Partial<DatabaseCreateOperation & Teriock.System._CreateOperation>} operation
+     * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} operation
      * @returns {Promise<(TeriockActiveEffect|TeriockActor|TeriockItem)[]>}
      */
     async createChildDocuments(embeddedName, data = [], operation = {}) {
@@ -322,8 +322,8 @@ export default function CommonDocumentMixin(Base) {
      * Get the operation to create child Documents.
      * @param {ChildDocumentName} embeddedName
      * @param {object[]} data
-     * @param {Partial<DatabaseCreateOperation & Teriock.System._CreateOperation>} operation
-     * @returns {Partial<DatabaseCreateOperation & Teriock.System._CreateOperation>|null}
+     * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} operation
+     * @returns {Partial<DatabaseCreateOperation & Teriock.System._Operation>|null}
      */
     getCreateChildDocumentsOperation(embeddedName, data = [], operation = {}) {
       return { ...operation, action: "create", data, documentName: embeddedName, pack: this.pack, parent: this };

@@ -6,39 +6,58 @@ import triggerConfig from "../static/config/trigger-config.mjs";
 declare global {
   export namespace Teriock.System {
     export type _Operation = {
-      /** Forward this to a GM query which handles the operation instead of the local client. */
-      asGM?: boolean;
-      /** The operation can prompt the user with interactive dialogs. */
-      interactive?: boolean;
-      /** Notify the user if the operation failed. */
-      notifyOnFailure?: boolean;
-      /** Don't track this in registries. */
-      noTrack?: boolean;
-    };
-
-    export type _CreateOperation = {
       /**
-       * Allows subs that would be created by other documents to also be created as their own documents in the same
-       * database call. May cause odd results.
+       * (`ActiveEffect`, `Item`) Allows subs that would be created by other documents to also be created as their own
+       * documents in the same database call. May cause odd results.
        */
       allowDuplicateSubs?: boolean;
+      /** Forward this as a query to the GM. They handle the operation instead of the local client. */
+      asGM?: boolean;
       /**
-       * Since {@link HierarchyDocument._preCreateOperation} manipulates the default `keepId` value, subsequent
-       * operations using the same options object can get messed up. This allows us to reset it in
+       * (`ActiveEffect`, `Item`) Since {@link HierarchyDocument._preCreateOperation} manipulates the default `keepId`
+       * value, subsequent operations using the same options object can get messed up. This allows us to reset it in
        * {@link HierarchyDocument.createDocuments}.
        */
       cachedKeepId?: boolean;
-      /** Skip rendering of sheets for documents with these IDs. */
+      /** (`ChatMessage`) Apply the current user's message mode. */
+      defaultMode?: boolean;
+      /** (`ActiveEffect`) Data for the dependent Items to create for each Active Effect. */
+      dependents?: Record<ID<TeriockActiveEffect>, object[]>;
+      /** (`Actor`) Don't animate stat changes on tokens. */
+      dontDisplayStatChange?: boolean;
+      /** (`ActiveEffect`, `Item`) Skip rendering of sheets for documents with these IDs. */
       dontRenderSheets?: ID<TeriockDocument>[];
-      /** Drop subs that aren't created through their sup. This is for when documents get created in batches. */
+      /**
+       * (`ActiveEffect`, `Item`) Drop subs that aren't created through their sup. This is for when they're created in
+       * batches.
+       */
       dropSubs?: boolean;
-      /** Keep competence instead of inheriting from elder. */
+      /** (`Combatant`) The operation already updates their groups. */
+      groupsUpdated?: boolean;
+      /** (`Item`) The operation can prompt the user with interactive dialogs. */
+      interactive?: boolean;
+      /** (`ActiveEffect`) Keep competence instead of inheriting from elder. */
       keepCompetence?: boolean;
-      /** Whether subs keep their `_id`. Defaults to `keepId`, and only applies when `keepId` is set. */
+      /**
+       * (`ActiveEffect`, `Actor`, `Item`) Whether subs keep their `_id`. Defaults to `keepId` and only applies when it
+       * is set.
+       */
       keepSubIds?: boolean;
-      /** UUIDs of known subs to filter out. */
+      /** (`ActiveEffect`, `Item`) UUIDs of known subs to filter out. */
       knownSubs?: Set<UUID>;
-    } & _Operation;
+      /** (`RollTable`) Give results the identifiers of their documents. */
+      makeResultIdentifiers?: boolean;
+      /** (`ActiveEffect`, `Item`) Notify the user if the operation failed. */
+      notifyOnFailure?: boolean;
+      /** (`Actor`) How much each stat changed by actor ID. */
+      statChanges?: Record<ID<TeriockActor>, Record<string, number>>;
+      /** (`Combatant`) The operation already groups them with their summoners. */
+      summonsGrouped?: boolean;
+      /** (`Folder`) Update Hotbar Folders to match their Users without unlinking them. */
+      syncHotbarFolder?: boolean;
+      /** (`ChatMessage`) Apply the message mode for triggers. */
+      triggeredMode?: boolean;
+    };
 
     export type ActivityTrigger = keyof typeof triggerConfig.activity.choices;
     export type AttunableTrigger = keyof typeof triggerConfig.attunable.choices;

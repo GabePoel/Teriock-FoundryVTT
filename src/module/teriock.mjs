@@ -519,6 +519,10 @@ Hooks.once("ready", () => {
   // -----------------------
   game.teriock.initializeIdentifiers();
 
+  // Hotbar Folders
+  // --------------
+  documents.TeriockFolder.syncHotbarFolders();
+
   // Global Listeners
   // ----------------
   /** @category Groups */

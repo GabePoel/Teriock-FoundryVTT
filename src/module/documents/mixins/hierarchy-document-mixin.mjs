@@ -55,7 +55,7 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {HierarchyDocument[]} documents
-     * @param {DatabaseCreateOperation & Teriock.System._CreateOperation} operation
+     * @param {DatabaseCreateOperation & Teriock.System._Operation} operation
      * @param {TeriockUser} user
      * @returns {Promise<false|void>}
      */
@@ -137,7 +137,7 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {object|HierarchyDocument[]} data
-     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.System._CreateOperation>} operation
+     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.System._Operation>} operation
      * @returns {Promise<HierarchyDocument[]>}
      * @category Delegation
      */
@@ -378,8 +378,8 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * Get the operation to create sub Documents.
      * @param {object[]} [data]
-     * @param {Partial<DatabaseCreateOperation & Teriock.System._CreateOperation>} [operation]
-     * @returns {Partial<DatabaseCreateOperation & Teriock.System._CreateOperation>}
+     * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} [operation]
+     * @returns {Partial<DatabaseCreateOperation & Teriock.System._Operation>}
      */
     getCreateSubDocumentsOperation(data = [], operation = {}) {
       data = deepClone(data);

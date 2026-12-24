@@ -39,8 +39,6 @@ declare global {
       sceneUuid: UUID<TeriockScene> | null;
     };
 
-    export type CreateHotbarFolderData = { id: ID<TeriockUser>, name: string };
-
     export type UseData = { uuid: UUID };
   }
 }

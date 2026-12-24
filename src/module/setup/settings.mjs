@@ -314,9 +314,8 @@ function getMenuSettings() {
                 { initial: TERIOCK.CONFIG.trigger.time.automaticTimeTriggers },
               ),
             },
-            playerMacrosFolderName: { default: "Player Macros", scope: "world", type: String },
             preserveTargetRegions: { default: true, scope: "world", type: Boolean },
-            sortNewPlayerMacros: { default: true, scope: "world", type: Boolean },
+            sortHotbarDropMacros: { default: true, scope: "world", type: Boolean },
             triggerFireScope: {
               choices: {
                 default: "TERIOCK.SETTINGS.triggerFireScope.choices.default",

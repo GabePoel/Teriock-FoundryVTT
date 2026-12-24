@@ -56,7 +56,7 @@ export default function BaseDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {TeriockItem[]} documents
-     * @param {DatabaseCreateOperation & Teriock.System._CreateOperation} operation
+     * @param {DatabaseCreateOperation & Teriock.System._Operation} operation
      * @param {TeriockUser} user
      * @returns {Promise<void>}
      */
@@ -183,7 +183,7 @@ export default function BaseDocumentMixin(Base) {
 
     /**
      * @param {object[]} data
-     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.System._CreateOperation>} operation
+     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.System._Operation>} operation
      * @inheritDoc
      * @category Delegation
      */
