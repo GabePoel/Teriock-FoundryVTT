@@ -33,6 +33,8 @@ Object.assign(globalThis, {
 });
 
 foundry.helpers.Hooks.once("init", function() {
+  Hooks.callAll("teriock.init");
+
   // Register Game Shortcuts
   // =======================
 
@@ -233,7 +235,7 @@ foundry.helpers.Hooks.once("init", function() {
   // Item
   CONFIG.Item.collection = documents.collections.TeriockItems;
   CONFIG.Item.compendiumIndexFields = hierarchyCompendiumIndexFields;
-  CONFIG.Item.defaultType = "power";
+  CONFIG.Item.defaultType = "equipment";
   CONFIG.Item.documentClass = documents.TeriockItem;
   registerSubtypes(data.systems.items, foundry.abstract.TypeDataModel);
 
@@ -251,7 +253,6 @@ foundry.helpers.Hooks.once("init", function() {
   CONFIG.Level.documentClass = documents.TeriockLevel;
 
   // Macro
-  CONFIG.Macro.defaultType = "script";
   CONFIG.Macro.documentClass = documents.TeriockMacro;
 
   // Region
