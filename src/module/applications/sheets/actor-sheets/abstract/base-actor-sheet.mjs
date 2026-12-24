@@ -1,6 +1,7 @@
 import { mixClasses } from "../../../../utils/_module.mjs";
 import { BaseDocumentSheetMixin } from "../../../api/_module.mjs";
 import { HackStatApplicationMixin } from "../../../mixins/_module.mjs";
+import { TeriockDragDrop } from "../../../ux/_module.mjs";
 import { CommonSheetMixin, InventoryManagementSheetMixin } from "../../mixins/_module.mjs";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -38,6 +39,18 @@ export default class BaseActorSheet
     teriock: { startLocked: false, tabHeaders: true },
     window: { contentClasses: ["actor-window"] },
   };
+
+  /** @inheritDoc */
+  async _onDragOver(event) {
+    await super._onDragOver(event);
+    if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
+    const droppedType = TeriockDragDrop.payload?.document?.type;
+    const { PARTS, PREVIEWS, TABS } = this.constructor;
+    const tab = TABS.primary.tabs.find(({ id }) =>
+      (PARTS[id]?.teriock?.previews ?? []).some(preview => PREVIEWS[preview]?.types?.includes(droppedType))
+    );
+    if (tab) { this._revealDragTab(tab.id, "primary"); }
+  }
 
   /** @inheritDoc */
   async _prepareContext(options = {}) {

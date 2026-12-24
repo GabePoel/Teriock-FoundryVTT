@@ -2,6 +2,7 @@ import { FluencyPreviewModel } from "../../../data/models/preview-models/_module
 import { FluencySystem } from "../../../data/systems/effects/_module.mjs";
 import { checkEditable, dotJoin, makeIconClass } from "../../../utils/_module.mjs";
 import { TeriockDialog } from "../../api/_module.mjs";
+import { TeriockDragDrop } from "../../ux/_module.mjs";
 import InventorySheet from "./inventory-sheet.mjs";
 
 /**
@@ -180,6 +181,13 @@ export default class PartySheet extends InventorySheet {
   _onClose(options) {
     super._onClose(options);
     for (const actor of this.document.system.actors) { delete actor.apps[this.id]; }
+  }
+
+  /** @inheritDoc */
+  async _onDragOver(event) {
+    await super._onDragOver(event);
+    if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
+    if (TeriockDragDrop.payload?.document?.documentName === "Actor") { this._revealDragTab("members", "primary"); }
   }
 
   /** @inheritDoc */

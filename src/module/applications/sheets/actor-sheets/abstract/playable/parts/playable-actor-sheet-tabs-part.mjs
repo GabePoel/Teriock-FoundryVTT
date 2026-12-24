@@ -1,5 +1,3 @@
-import { TeriockDragDrop } from "../../../../../ux/_module.mjs";
-
 /**
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
  */
@@ -18,18 +16,6 @@ export default function PlayableActorSheetTabsPart(Base) {
       super(...args);
       const initial = game.settings.get("teriock", "defaultActorTab");
       if (this.constructor.TABS.primary.tabs.some(tab => tab.id === initial)) { this.tabGroups.primary = initial; }
-    }
-
-    /** @inheritDoc */
-    async _onDragOver(event) {
-      await super._onDragOver(event);
-      if (event.dataTransfer.dropEffect === "none" || this._fieldDropTarget(event)) { return; }
-      const droppedType = TeriockDragDrop.payload?.document?.type;
-      const { PARTS, PREVIEWS, TABS } = this.constructor;
-      const tab = TABS.primary.tabs.find(({ id }) =>
-        (PARTS[id]?.teriock?.previews ?? []).some(preview => PREVIEWS[preview]?.types?.includes(droppedType))
-      );
-      if (tab) { this._revealDragTab(tab.id, "primary"); }
     }
   }
 
