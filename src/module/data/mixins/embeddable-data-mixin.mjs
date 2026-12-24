@@ -123,7 +123,7 @@ export default function EmbeddableDataMixin(Base) {
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.delete, "contextMenu"),
         label: _loc("COMMON.Delete"),
         visible: this._checkEmbedEditable(options),
-        onClick: async () => await this.deleteDialog({ modal: true }, { interactive: true }),
+        onClick: async () => await this.deleteDialog({ modal: true }, { teriock: { interactive: true } }),
       }]);
       return entries;
     }

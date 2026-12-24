@@ -166,7 +166,7 @@ export default class BaseEffectSystem
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }
 
-    if (options?.keepCompetence) { return; }
+    if (options?.teriock?.keepCompetence) { return; }
     const competence = (await this.parent.getElder())?._source?.system?.competence?.raw;
     if (typeof competence === "number") {
       this.parent.updateSource({ "system.competence.raw": competence });

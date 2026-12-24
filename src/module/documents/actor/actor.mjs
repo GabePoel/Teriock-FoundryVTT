@@ -46,14 +46,15 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
    * @category Delegation
    */
   static async createDocuments(data = [], operation = {}) {
-    if (operation.asGM && !game.user.isGM && !operation.dryRun) { return super.createDocuments(data, operation); }
+    if (operation.teriock?.asGM && !game.user.isGM && !operation.dryRun) {
+      return super.createDocuments(data, operation);
+    }
     for (const d of data) {
       for (const c of ["effects", "items"]) {
         if (Array.isArray(d[c])) {
-          d[c] = await expandDocumentDataArray(d[c], null, { keepSubIds: operation.keepSubIds ?? operation.keepId }, {
-            inplace: true,
-            keepId: operation.keepEmbeddedIds ?? true,
-          });
+          d[c] = await expandDocumentDataArray(d[c], null, {
+            teriock: { keepSubIds: operation.teriock?.keepSubIds ?? operation.keepId },
+          }, { inplace: true, keepId: operation.keepEmbeddedIds ?? true });
         }
       }
     }
@@ -360,7 +361,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
     }
     if (!data.length) { return; }
     this.triggerUser.query("teriock.modifyBatch", {
-      operations: [{ action: "create", data, documentName: "ChatMessage", triggeredMode: true }],
+      operations: [{ action: "create", data, documentName: "ChatMessage", teriock: { triggeredMode: true } }],
     }, { timeout: TERIOCK.CONST.WRITE_OPERATION_TIMEOUT }).catch(err =>
       console.error(`Failed to create triggered messages for ${this.uuid}.`, err)
     );

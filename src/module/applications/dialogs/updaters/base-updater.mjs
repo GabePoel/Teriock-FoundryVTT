@@ -192,7 +192,7 @@ export default class BaseUpdater extends DocumentDialog {
 
   /** @inheritDoc */
   async _processSubmitData(event, form, submitData, options = {}) {
-    options.interactive ??= true;
+    foundry.utils.mergeObject(options, { teriock: { interactive: true } }, { overwrite: false });
     for (const p of this._formPaths) {
       if (!p.startsWith("flags.")) { continue; }
       const value = foundry.utils.getProperty(submitData, p);

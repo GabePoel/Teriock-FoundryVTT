@@ -42,11 +42,11 @@ export default function BaseDocumentMixin(Base) {
 
     /**
      * Mutate an operation that's being conducted as the GM.
-     * @param {DatabaseWriteOperation & Teriock.System._Operation} operation
+     * @param {DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @category Delegation
      */
     static _cleanGMOperation(operation) {
-      delete operation.asGM;
+      delete operation.teriock.asGM;
       if (operation.parent) {
         operation.parentUuid = operation.parent.uuid;
         delete operation.parent;
@@ -56,7 +56,7 @@ export default function BaseDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {TeriockItem[]} documents
-     * @param {DatabaseCreateOperation & Teriock.System._Operation} operation
+     * @param {DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<void>}
      */
@@ -68,7 +68,7 @@ export default function BaseDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {TeriockItem[]} documents
-     * @param {DatabaseDeleteOperation & Teriock.System._Operation} operation
+     * @param {DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<void>}
      */
@@ -92,7 +92,7 @@ export default function BaseDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {TeriockItem[]} documents
-     * @param {DatabaseUpdateOperation & Teriock.System._Operation} operation
+     * @param {DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<void>}
      */
@@ -105,7 +105,7 @@ export default function BaseDocumentMixin(Base) {
      * Post-process any write operation, reacting to database changes which have occurred. Post-operation events
      * occur for all connected clients. This is up to individual document classes to implement.
      * @param {TeriockDocument[]} _documents
-     * @param {DatabaseWriteOperation & Teriock.System._Operation} _operation
+     * @param {DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation} _operation
      * @param {TeriockUser} _user
      * @returns {Promise<void>}
      */
@@ -114,7 +114,7 @@ export default function BaseDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {object} [data]
-     * @param {DatabaseCreateOperation} [createOptions]
+     * @param {DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation} [createOptions]
      * @param {object} [options={}]
      * @param {{id: string; name: string}[]} [options.folders]
      * @param {string[]} [options.types]
@@ -183,12 +183,13 @@ export default function BaseDocumentMixin(Base) {
 
     /**
      * @param {object[]} data
-     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.System._Operation>} operation
+     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.Database._DatabaseWriteOperation>} operation
      * @inheritDoc
      * @category Delegation
      */
     static async createDocuments(data = [], operation = {}) {
-      if (operation.asGM && !game.user.isGM && !operation.dryRun) {
+      operation.teriock = { ...operation.teriock };
+      if (operation.teriock.asGM && !game.user.isGM && !operation.dryRun) {
         this._cleanGMOperation(operation);
         const [uuids] =
           await game.users.queryGM("teriock.modifyBatch", {
@@ -228,12 +229,13 @@ export default function BaseDocumentMixin(Base) {
 
     /**
      * @param {string[]} ids
-     * @param {Partial<Omit<DatabaseDeleteOperation, "ids"> & Teriock.System._Operation>} operation
+     * @param {Partial<Omit<DatabaseDeleteOperation, "ids"> & Teriock.Database._DatabaseWriteOperation>} operation
      * @inheritDoc
      * @category Delegation
      */
     static async deleteDocuments(ids = [], operation = {}) {
-      if (operation.asGM && !game.user.isGM && !operation.dryRun) {
+      operation.teriock = { ...operation.teriock };
+      if (operation.teriock.asGM && !game.user.isGM && !operation.dryRun) {
         this._cleanGMOperation(operation);
         await game.users.queryGM("teriock.modifyBatch", {
           operations: [{ ...operation, action: "delete", documentName: this.documentName, ids }],
@@ -286,12 +288,13 @@ export default function BaseDocumentMixin(Base) {
 
     /**
      * @param {object[]} updates
-     * @param {Partial<Omit<DatabaseUpdateOperation, "updates"> & Teriock.System._Operation>} operation
+     * @param {Partial<Omit<DatabaseUpdateOperation, "updates"> & Teriock.Database._DatabaseWriteOperation>} operation
      * @inheritDoc
      * @category Delegation
      */
     static async updateDocuments(updates = [], operation = {}) {
-      if (operation.asGM && !game.user.isGM && !operation.dryRun) {
+      operation.teriock = { ...operation.teriock };
+      if (operation.teriock.asGM && !game.user.isGM && !operation.dryRun) {
         this._cleanGMOperation(operation);
         const [uuids] =
           await game.users.queryGM("teriock.modifyBatch", {
@@ -520,7 +523,7 @@ export default function BaseDocumentMixin(Base) {
           name: _loc("DOCUMENT.CopyOf", { name: this._source.name }),
           ...data,
         }),
-        { keepCompetence: true, pack: this.pack, parent: this.parent },
+        { pack: this.pack, parent: this.parent, teriock: { keepCompetence: true } },
       );
     }
 

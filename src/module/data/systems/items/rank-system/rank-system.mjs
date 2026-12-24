@@ -240,7 +240,7 @@ export default class RankSystem
     super._onCreate(data, options, userId);
     if (this.parent.checkEditor(userId)) {
       if (this.actor) { this.#stageArchetypeCreation(); }
-      if (options.interactive) { this.#onCreateSelectAbilities(); }
+      if (options.teriock?.interactive) { this.#onCreateSelectAbilities(); }
     }
   }
 

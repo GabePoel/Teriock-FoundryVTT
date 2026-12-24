@@ -9,6 +9,7 @@ const { fields } = foundry.data;
 /**
  * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
  * @import * as hookEvents from "@client/hooks.mjs";
+ * @import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
  */
 
 /**
@@ -134,7 +135,7 @@ export default function TriggerWidgetMixin(Base) {
  * Fire automatic time triggers when world time moves forwards.
  * @param {number} worldTime
  * @param {number} deltaTime
- * @param {Partial<Teriock.System.TimeAdvancementOptions>} options
+ * @param {Partial<DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation>} options
  * @see {@link hookEvents.updateWorldTime}
  */
 async function fireAutomaticTimeTriggers(worldTime, deltaTime, options) {

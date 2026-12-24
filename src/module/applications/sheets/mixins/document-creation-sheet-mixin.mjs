@@ -28,8 +28,8 @@ export default function DocumentCreationSheetMixin(Base) {
       const types = /** @type {Teriock.Documents.ChildType[]} */ target.dataset.types.split(",");
       const type = /** @type {Teriock.Documents.ChildType} */ target.dataset.type || types[0];
       await foundry.utils.getDocumentClass(getSystemClass(type).metadata.documentName).createDialog({ type }, {
-        interactive: true,
         parent: this.document,
+        teriock: { interactive: true },
       }, { types });
     }
   }

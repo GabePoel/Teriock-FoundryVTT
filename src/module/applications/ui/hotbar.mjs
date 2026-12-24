@@ -47,7 +47,7 @@ export default class TeriockHotbar extends Hotbar {
         name: _loc("TERIOCK.HOTBAR.UserFolder", { name }),
         type: "Macro",
       }].filter(f => !game.folders.has(f._id)),
-      { asGM: true, keepId: true },
+      { keepId: true, teriock: { asGM: true } },
     );
     return folders.at(-1);
   }

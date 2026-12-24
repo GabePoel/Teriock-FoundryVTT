@@ -64,9 +64,9 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
       removed.length && {
         action: "delete",
         documentName: "Combatant",
-        groupsUpdated: true,
         ids: removed.map(c => c.id),
         parent: this,
+        teriock: { groupsUpdated: true },
       },
       create.length && { action: "create", data: create, documentName: "CombatantGroup", keepId: true, parent: this },
       pending.length
@@ -76,7 +76,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
         documentName: "Combatant",
         keepId: true,
         parent: this,
-        summonsGrouped: true,
+        teriock: { summonsGrouped: true },
       },
       updates.length && { action: "update", documentName: "Combatant", parent: this, updates },
       deletes.length && { action: "delete", documentName: "CombatantGroup", ids: deletes, parent: this },
@@ -255,7 +255,9 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
     const prior = this.combatant ? { groupId: this.combatant._source.group, id: this.combatant.id } : null;
     super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
     this.#onModifyGroups(collection, prior);
-    if (collection === "combatants" && game.user.id === userId && game.users.activeGM && !options.summonsGrouped) {
+    if (
+      collection === "combatants" && game.user.id === userId && game.users.activeGM && !options.teriock?.summonsGrouped
+    ) {
       this.#groupSummons(documents);
     }
   }
@@ -274,7 +276,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
     }
     super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     this.#onModifyGroups(collection, prior);
-    if (collection === "combatants" && game.user.isActiveGM && !options.groupsUpdated) {
+    if (collection === "combatants" && game.user.isActiveGM && !options.teriock?.groupsUpdated) {
       const { deletes, groupIds } = this.#leaveChanges(documents);
       for (const id of ids) { delete groupIds[id]; }
       if (deletes.length) { batchWrite(this.#groupOperations({ deletes, groupIds })); }
@@ -528,7 +530,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
     const out = await super.rollInitiative(rollers.map(c => c.id), options);
     await Promise.all(
       rollers.filter(c => c.group && c.isOwner).map(c =>
-        c.group.update({ initiative: c._source.initiative }, { asGM: true })
+        c.group.update({ initiative: c._source.initiative }, { teriock: { asGM: true } })
       ),
     );
     return out;
@@ -552,7 +554,7 @@ export default class TeriockCombat extends mixClasses(Combat, BaseDocumentMixin)
   /** @inheritDoc */
   async setInitiative(id, value) {
     const group = this.combatants.get(id, { strict: true }).group;
-    if (group) { await group.update({ initiative: value }, { asGM: true }); }
+    if (group) { await group.update({ initiative: value }, { teriock: { asGM: true } }); }
     else { await super.setInitiative(id, value); }
   }
 

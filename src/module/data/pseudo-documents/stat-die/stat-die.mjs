@@ -136,7 +136,7 @@ export default class StatDie extends BasePseudoDocument {
         system: { panels: this.parent.panels.filter(Boolean).map(p => new teriock.data.pseudoDocuments.Panel(p)) },
         type: "interactive",
       };
-      await TeriockChatMessage.create(messageData, { defaultMode: true });
+      await TeriockChatMessage.create(messageData, { teriock: { defaultMode: true } });
       if (spend) { await this.toggle(true); }
     }
   }

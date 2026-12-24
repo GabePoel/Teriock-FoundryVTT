@@ -2,13 +2,13 @@ import { fromIdentifier } from "./document.mjs";
 import { omit } from "./object.mjs";
 
 /**
- * @import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
+ * @import { DatabaseCreateOperation, DatabaseWriteOperation } from "@common/abstract/_types.mjs";
  */
 
 /**
  * Builds a single document write operation given its UUID and some document data. Best for simplifying create and
  * delete operation construction.
- * @param {DatabaseWriteOperation & { uuid?: UUID<TeriockDocument>, docData?: object}} operation
+ * @param {DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation & { uuid?: UUID<TeriockDocument>, docData?: object}} operation
  * @returns {Promise<DatabaseWriteOperation | null>}
  */
 export async function buildWriteOperation(operation) {
@@ -43,7 +43,7 @@ function mergeUpdates(updates) {
 
 /**
  * Consolidate operations so that they are more easily batched.
- * @param {DatabaseWriteOperation[]} operations
+ * @param {(DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation)[]} operations
  * @returns {DatabaseWriteOperation[]}
  */
 export function consolidateWriteOperations(operations) {
@@ -67,7 +67,7 @@ export function consolidateWriteOperations(operations) {
 
 /**
  * Build, consolidate, and write a bunch of batched operations.
- * @param {(DatabaseWriteOperation & { uuid?: UUID<TeriockDocument>, docData?: object })[]} operations
+ * @param {(DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation & { uuid?: UUID<TeriockDocument>, docData?: object })[]} operations
  * @param {object} [options]
  * @param {boolean} [options.asGM] - Have the GM make the changes.
  * @returns {Promise<void>}
@@ -137,10 +137,7 @@ function inferChildDocumentName(data) {
  * Expand document data arrays recursively.
  * @param {(object|UUID)[]} [data]
  * @param {string|null} [supId=null] ID of the sup that `data` are subs of.
- * @param {object} [operation]
- * @param {boolean} [operation.keepId] Top-level documents keep their `_id`.
- * @param {boolean} [operation.keepSubIds] Subs keep their `_id`. Defaults to `operation.keepId` and only applies when
- *   top-level documents keep theirs too.
+ * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} [operation]
  * @param {object} [options={}]
  * @param {boolean} [options.inplace] Write `system._sup` directly instead of deferring to `_preCreateOperation`.
  * @param {boolean} [options.keepId] Top-level documents keep their `_id`. Used for embedded arrays.
@@ -149,7 +146,8 @@ function inferChildDocumentName(data) {
  * @category Dependents
  */
 export async function expandDocumentDataArray(data = [], supId = null, operation = {}, options = {}) {
-  operation.knownSubs ??= new Set();
+  operation.teriock ??= {};
+  operation.teriock.knownSubs ??= new Set();
   const resolvedData = await Promise.all(
     data.map(async d => (typeof d === "string" ? (await foundry.utils.fromUuid(d))?.toObject() : d)),
   );
@@ -182,7 +180,7 @@ export async function expandDocumentDataArray(data = [], supId = null, operation
     // Assign the ID. Subs follow `keepSubIds` (defaulting to `keepId`), but never keep theirs when the top level isn't,
     // since that would steal them from whatever sup already owns them.
     const keepTopId = operation.keepId || options.keepId;
-    const keepId = supId ? keepTopId && (operation.keepSubIds ?? operation.keepId) : keepTopId;
+    const keepId = supId ? keepTopId && (operation.teriock.keepSubIds ?? operation.keepId) : keepTopId;
     const newId = keepId && d._id ? d._id : foundry.utils.randomID();
     foundry.utils.setProperty(d, "_id", newId);
     if (supId) {
@@ -191,8 +189,8 @@ export async function expandDocumentDataArray(data = [], supId = null, operation
         inplace: true,
       });
       if (options.inplace) { foundry.utils.setProperty(d, "system._sup", supId); }
-      if (!operation?.allowDuplicateSubs && foundry.utils.getProperty(d, "flags._teriock.ref")) {
-        operation.knownSubs.add(foundry.utils.getProperty(d, "flags._teriock.ref"));
+      if (!operation.teriock.allowDuplicateSubs && foundry.utils.getProperty(d, "flags._teriock.ref")) {
+        operation.teriock.knownSubs.add(foundry.utils.getProperty(d, "flags._teriock.ref"));
       }
     }
     foundry.utils.setProperty(d, "flags._teriock.id", newId);
@@ -200,8 +198,10 @@ export async function expandDocumentDataArray(data = [], supId = null, operation
     // Expand embedded effects array.
     if (masterDocumentName === "Item" && Array.isArray(d.effects) && d.effects.length) {
       d.effects = await expandDocumentDataArray(d.effects, null, {
-        keepSubIds: operation.keepSubIds ?? operation.keepId,
-        knownSubs: operation.knownSubs,
+        teriock: {
+          keepSubIds: operation.teriock.keepSubIds ?? operation.keepId,
+          knownSubs: operation.teriock.knownSubs,
+        },
       }, { inplace: true, keepId: operation.keepEmbeddedIds ?? true });
     }
 

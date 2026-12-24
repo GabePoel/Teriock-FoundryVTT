@@ -41,10 +41,10 @@ export default function HierarchyDocumentMixin(Base) {
     static async _onCreateOperation(documents, operation, user) {
       // Override normal client document sheet rendering behavior so subs don't have their sheets rendered.
       const cachedRenderSheet = operation.renderSheet;
-      if (operation.renderSheet && operation.dontRenderSheets && user.id === game.user.id) {
+      if (operation.renderSheet && operation.teriock?.dontRenderSheets && user.id === game.user.id) {
         operation.renderSheet = false;
         for (const [i, document] of documents.entries()) {
-          if (operation.dontRenderSheets.includes(document.id)) { continue; }
+          if (operation.teriock.dontRenderSheets.includes(document.id)) { continue; }
           document.sheet?.render(true, { renderContext: `create${this.documentName}`, renderData: operation.data[i] });
         }
       }
@@ -55,7 +55,7 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {HierarchyDocument[]} documents
-     * @param {DatabaseCreateOperation & Teriock.System._Operation} operation
+     * @param {DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<false|void>}
      */
@@ -63,9 +63,9 @@ export default function HierarchyDocumentMixin(Base) {
       const yes = await super._preCreateOperation(documents, operation, user);
       if (yes === false) { return false; }
 
-      operation.cachedKeepId = operation.keepId;
+      operation.teriock.cachedKeepId = operation.keepId;
       operation.keepId = true;
-      operation.dontRenderSheets ??= [];
+      operation.teriock.dontRenderSheets ??= [];
       const supDocs = documents.filter(d => hasProperty(d, "flags._teriock.id"));
       const idMap = new Map(supDocs.map(d => [getProperty(d, "flags._teriock.id"), d]));
       for (const d of [...documents]) {
@@ -76,7 +76,7 @@ export default function HierarchyDocumentMixin(Base) {
             continue;
           }
           d.updateSource({ folder: sup?.folder, "system._sup": sup?.id });
-          if (d._id) { operation.dontRenderSheets.push(d._id); }
+          if (d._id) { operation.teriock.dontRenderSheets.push(d._id); }
         }
         d.updateSource({ "flags._teriock": _del });
       }
@@ -85,7 +85,7 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {HierarchyDocument[]} documents
-     * @param {DatabaseDeleteOperation & Teriock.System._Operation} operation
+     * @param {DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<false|void>}
      */
@@ -101,7 +101,7 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {HierarchyDocument[]} documents
-     * @param {DatabaseUpdateOperation & Teriock.System._Operation} operation
+     * @param {DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<false|void>}
      */
@@ -137,24 +137,25 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {object|HierarchyDocument[]} data
-     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.System._Operation>} operation
+     * @param {Partial<Omit<DatabaseCreateOperation, "data"> & Teriock.Database._DatabaseWriteOperation>} operation
      * @returns {Promise<HierarchyDocument[]>}
      * @category Delegation
      */
     static async createDocuments(data = [], operation = {}) {
-      if (typeof operation.cachedKeepId === "boolean") {
-        operation.keepId = operation.cachedKeepId;
-        delete operation.cachedKeepId;
+      operation.teriock = { ...operation.teriock };
+      if (typeof operation.teriock.cachedKeepId === "boolean") {
+        operation.keepId = operation.teriock.cachedKeepId;
+        delete operation.teriock.cachedKeepId;
       }
       const cleanedData = data.map(doc => doc instanceof foundry.abstract.Document ? doc.toObject(true) : doc);
-      if (operation.asGM && !game.user.isGM && !operation.dryRun) {
+      if (operation.teriock.asGM && !game.user.isGM && !operation.dryRun) {
         return super.createDocuments(cleanedData, operation);
       }
       const expandedData = await expandDocumentDataArray(cleanedData, null, operation);
-      const knownSubs = operation.knownSubs ?? new Set();
+      const knownSubs = operation.teriock.knownSubs ?? new Set();
       const filteredData = expandedData.filter(d => {
         if (getProperty(d, "flags._teriock.keep")) { return true; }
-        if (operation.dropSubs && getProperty(d, "system._sup")) { return false; }
+        if (operation.teriock.dropSubs && getProperty(d, "system._sup")) { return false; }
         return !knownSubs.has(getProperty(d, "flags._teriock.ref"));
       });
       return super.createDocuments(filteredData, operation);
@@ -172,12 +173,12 @@ export default function HierarchyDocumentMixin(Base) {
      * Validate if a relationship between a sup and sub is allowed.
      * @param {HierarchyDocument} sup
      * @param {HierarchyDocument} sub
-     * @param {DatabaseWriteOperation & Teriock.System._Operation} operation
+     * @param {DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @returns {Promise<boolean>}
      */
     static async validateRelationship(sup, sub, operation) {
       const out = !this.checkIfCyclic(sup, sub);
-      if (out === false && operation.notifyOnFailure) {
+      if (out === false && operation.teriock?.notifyOnFailure) {
         ui.notifications.error("TERIOCK.WARNING.Cyclic", { format: { sub: sub.name, sup: sup.name }, localize: true });
       }
       return out;
@@ -378,8 +379,8 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * Get the operation to create sub Documents.
      * @param {object[]} [data]
-     * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} [operation]
-     * @returns {Partial<DatabaseCreateOperation & Teriock.System._Operation>}
+     * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} [operation]
+     * @returns {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>}
      */
     getCreateSubDocumentsOperation(data = [], operation = {}) {
       data = deepClone(data);
@@ -406,8 +407,8 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * Get the operation to delete sub Documents.
      * @param {ID<TeriockActiveEffect|TeriockActor|TeriockItem>[]} ids
-     * @param {Partial<DatabaseDeleteOperation & Teriock.System._Operation>} operation
-     * @returns {Partial<DatabaseDeleteOperation & Teriock.System._Operation>}
+     * @param {Partial<DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation>} operation
+     * @returns {Partial<DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation>}
      */
     getDeleteSubDocumentsOperation(ids = [], operation = {}) {
       const subIds = new Set(this.subs.map(s => s._id));
@@ -438,8 +439,8 @@ export default function HierarchyDocumentMixin(Base) {
     /**
      * Get the operation to update sub Documents.
      * @param {object[]} [updates]
-     * @param {Partial<DatabaseUpdateOperation & Teriock.System._Operation>} [operation]
-     * @returns {Partial<DatabaseUpdateOperation & Teriock.System._Operation>}
+     * @param {Partial<DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation>} [operation]
+     * @returns {Partial<DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation>}
      */
     getUpdateSubDocumentsOperation(updates = [], operation = {}) {
       const subIds = new Set(this.subs.map(s => s._id));

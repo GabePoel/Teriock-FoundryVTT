@@ -206,7 +206,7 @@ export default class TeriockCombatTracker
     }, {
       icon: "fa-solid fa-arrow-rotate-left",
       label: "COMBATANT.ACTIONS.Clear",
-      onClick: (_event, li) => getGroup(li)?.update({ initiative: null }, { asGM: true }),
+      onClick: (_event, li) => getGroup(li)?.update({ initiative: null }, { teriock: { asGM: true } }),
       visible: li => game.user.isGM && Number.isFinite(getGroup(li)?.initiative),
     }, {
       icon: "fa-solid fa-dice-d20",
@@ -391,7 +391,7 @@ export default class TeriockCombatTracker
       if (isNaN(delta)) { return; }
       initiative = group.initiative + delta;
     }
-    return group.update({ initiative }, { asGM: true });
+    return group.update({ initiative }, { teriock: { asGM: true } });
   }
 
   /** @inheritDoc */

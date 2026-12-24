@@ -28,7 +28,7 @@ declare global {
 
     export type RunCommandData = { keys: Teriock.Keys.Command[], uuids: UUID<TeriockActor>[] };
 
-    export type ModifyBatchData = { operations: DatabaseWriteOperation[] };
+    export type ModifyBatchData = { operations: (DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation)[] };
 
     export type IdentifyItemData = { itemUuid: UUID<TeriockItem<"equipment">>, userUuid: UUID<TeriockUser> };
 

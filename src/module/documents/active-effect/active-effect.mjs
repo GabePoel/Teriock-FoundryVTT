@@ -64,7 +64,8 @@ export default class TeriockActiveEffect
     await super._onCreateOperation(documents, operation, user);
     const editable = documents.filter(d => d.actor && d.checkEditor(user));
     const operations =
-      (await Promise.all(editable.map(d => d.system.getCreateOperations(operation.dependents?.[d.id])))).flat();
+      (await Promise.all(editable.map(d => d.system.getCreateOperations(operation.teriock?.dependents?.[d.id]))))
+        .flat();
     if (operations.length) { foundry.documents.modifyBatch(consolidateWriteOperations(operations)); }
   }
 
@@ -206,8 +207,8 @@ export default class TeriockActiveEffect
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }
 
-    options.dependents ??= {};
-    options.dependents[this._id] = foundry.utils.getProperty(this, "flags._teriock.dependents") ?? [];
+    const dependents = foundry.utils.getProperty(this, "flags._teriock.dependents") ?? [];
+    foundry.utils.setProperty(options, `teriock.dependents.${this._id}`, dependents);
   }
 
   /** @inheritDoc */
@@ -220,7 +221,7 @@ export default class TeriockActiveEffect
    * created documents will be dependent on this one. The operation fails silently if this does not have an actor.
    * @param {"Item"} embeddedName
    * @param {object[]} data
-   * @param {Partial<DatabaseCreateOperation>} operation
+   * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} operation
    * @returns {Promise<(TeriockActiveEffect|TeriockItem)[]>}
    */
   async createDependentDocuments(embeddedName, data = [], operation = {}) {
@@ -249,8 +250,8 @@ export default class TeriockActiveEffect
    * an actor, so that the operation fails silently.
    * @param {"Item"} embeddedName
    * @param {object[]} data
-   * @param {Partial<DatabaseCreateOperation>} operation
-   * @returns {Partial<DatabaseCreateOperation>|null}
+   * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} operation
+   * @returns {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>|null}
    * @category Dependents
    */
   getCreateDependentDocumentsOperation(embeddedName, data = [], operation = {}) {
@@ -278,8 +279,8 @@ export default class TeriockActiveEffect
    * an actor, so that the operation fails silently.
    * @param {"Item"} embeddedName
    * @param {ID<TeriockActiveEffect|TeriockItem>[]} ids
-   * @param {Partial<DatabaseDeleteOperation & Teriock.System._Operation>} operation
-   * @returns {Partial<DatabaseDeleteOperation & Teriock.System._Operation>|null}
+   * @param {Partial<DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation>} operation
+   * @returns {Partial<DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation>|null}
    */
   getDeleteDependentDocumentsOperation(embeddedName, ids = [], operation = {}) {
     if (!this.actor) { return null; }
@@ -304,8 +305,8 @@ export default class TeriockActiveEffect
    * an actor, so that the operation fails silently.
    * @param {"Item"} embeddedName
    * @param {object[]} updates
-   * @param {Partial<DatabaseUpdateOperation & Teriock.System._Operation>} operation
-   * @returns {Partial<DatabaseUpdateOperation & Teriock.System._Operation>|null}
+   * @param {Partial<DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation>} operation
+   * @returns {Partial<DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation>|null}
    */
   getUpdateDependentDocumentsOperation(embeddedName, updates = [], operation = {}) {
     if (!this.actor) { return null; }

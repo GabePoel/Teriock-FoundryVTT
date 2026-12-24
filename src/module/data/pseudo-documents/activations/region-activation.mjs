@@ -61,7 +61,7 @@ export default class RegionActivation extends mixClasses(BaseActivation, Selecti
       return await canvas.regions.placeRegion(data, {
         allowRotation: true,
         attachToToken: this.attachToToken,
-        createOptions: { asGM: true },
+        createOptions: { teriock: { asGM: true } },
       });
     } finally {
       await game.teriock.minimizeEnd();

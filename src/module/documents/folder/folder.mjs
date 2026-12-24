@@ -56,7 +56,7 @@ export default class TeriockFolder extends mixClasses(Folder, BaseDocumentMixin)
       const { color, name } = game.users.get(f.getFlag("teriock", "user"));
       return { _id: f.id, color: color.css, name: _loc("TERIOCK.HOTBAR.UserFolder", { name }) };
     });
-    if (updates.length) { await this.updateDocuments(updates, { syncHotbarFolder: true }); }
+    if (updates.length) { await this.updateDocuments(updates, { teriock: { syncHotbarFolder: true } }); }
   }
 
   /**
@@ -82,7 +82,7 @@ export default class TeriockFolder extends mixClasses(Folder, BaseDocumentMixin)
     const yes = await super._preUpdate(changes, options, user);
     if (yes === false) { return false; }
 
-    if (options.syncHotbarFolder || !changes.name || changes.name === this._source.name) { return; }
+    if (options.teriock?.syncHotbarFolder || !changes.name || changes.name === this._source.name) { return; }
     if (this.getFlag("teriock", "user")) { foundry.utils.setProperty(changes, "flags.teriock.user", _del); }
   }
 

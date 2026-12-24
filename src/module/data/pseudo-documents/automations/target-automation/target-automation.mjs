@@ -222,7 +222,7 @@ export default class TargetAutomation extends BaseAutomation {
         allowRotation: true,
         attachToToken: this.attachToToken,
         create: game.settings.get("teriock", "preserveTargetRegions") && !game.paused,
-        createOptions: { asGM: true },
+        createOptions: { teriock: { asGM: true } },
         onMove: ({ document }) => getTargets(document, ethereal, exclude),
         onRotate: ({ document }) => getTargets(document, ethereal, exclude),
       });

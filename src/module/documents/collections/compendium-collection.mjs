@@ -6,7 +6,8 @@ const { CompendiumCollection } = foundry.documents.collections;
  */
 const importAll = CompendiumCollection.prototype.importAll;
 CompendiumCollection.prototype.importAll = function(options = {}) {
-  return importAll.call(this, { ...options, dropSubs: true });
+  foundry.utils.setProperty(options, "teriock.dropSubs", true);
+  return importAll.call(this, options);
 };
 
 /**

@@ -138,7 +138,7 @@ export default function EquipmentStoragePart(Base) {
       if (yes === false) { return false; }
 
       const elder = await this.parent.getElder();
-      if (options.interactive) {
+      if (options.teriock?.interactive) {
         // Merging into a stack already present replaces this creation, so nothing new is written.
         const target = await this.#findStackTarget(elder);
         if (target) {
@@ -159,7 +159,7 @@ export default function EquipmentStoragePart(Base) {
       const elder = _sup
         ? await this.parent.fetchFromUuid(this.parent.supCollection?.get(_sup)?.uuid)
         : this.parent.actor;
-      if (options.interactive) {
+      if (options.teriock?.interactive) {
         // Merging into a stack at the destination replaces the move, so original equipment is deleted.
         const target = await this.#findStackTarget(elder);
         if (target) {

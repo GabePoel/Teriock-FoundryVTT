@@ -149,7 +149,7 @@ export default class SpeciesSystem
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     if (
-      this.parent.checkEditor(userId) && this.actor && options.interactive
+      this.parent.checkEditor(userId) && this.actor && options.teriock?.interactive
       && this.parent.master?.documentName === "Actor"
     ) { this.#onChangeSize(); }
   }
@@ -159,7 +159,7 @@ export default class SpeciesSystem
     super._onUpdate(changed, options, userId);
     if (
       this.parent.checkEditor(userId) && foundry.utils.hasProperty(changed, "system.size.value") && this.actor
-      && options.interactive && this.parent.master?.documentName === "Actor"
+      && options.teriock?.interactive && this.parent.master?.documentName === "Actor"
     ) {
       this.#onChangeSize();
     }

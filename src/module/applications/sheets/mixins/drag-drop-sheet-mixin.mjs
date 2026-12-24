@@ -57,10 +57,9 @@ export default function DragDropSheetMixin(Base) {
       await foundry.documents.modifyBatch([{
         action: "update",
         documentName: droppedDocument.documentName,
-        interactive,
-        notifyOnFailure: true,
         pack: droppedDocument.pack,
         parent: droppedDocument.parent,
+        teriock: { interactive, notifyOnFailure: true },
         updates: [{ _id: droppedDocument.id, "system._sup": this.#subMoveTarget(droppedDocument) }],
       }]);
     }
@@ -112,7 +111,9 @@ export default function DragDropSheetMixin(Base) {
         self: () => document === this.document,
         childType: () =>
           child
-          && !this.document?.constructor?.validateChildType?.(this.document, document, { notifyOnFailure: notify }),
+          && !this.document?.constructor?.validateChildType?.(this.document, document, {
+            teriock: { notifyOnFailure: notify },
+          }),
         viewer: () => !document.isViewer,
         move: () => dropEffect === "move" && !document.isOwner,
         cyclic: () =>
@@ -155,16 +156,18 @@ export default function DragDropSheetMixin(Base) {
       foundry.utils.setProperty(obj, "system._sup", null);
       if (doc.inCompendium && !doc._stats.compendiumSource) { obj["_stats.compendiumSource"] = doc.uuid; }
       const operations = [
-        this.document.getCreateChildDocumentsOperation(doc.documentName, [obj], { interactive, notifyOnFailure: true }),
+        this.document.getCreateChildDocumentsOperation(doc.documentName, [obj], {
+          teriock: { interactive, notifyOnFailure: true },
+        }),
       ];
       if (dropEffect === "move" && doc.isOwner && !(doc.inCompendium && doc.pack !== this.document.pack)) {
         operations.push({
           action: "delete",
           documentName: doc.documentName,
           ids: [doc.id],
-          notifyOnFailure: true,
           pack: doc.pack,
           parent: doc.parent,
+          teriock: { notifyOnFailure: true },
         });
       }
       await foundry.documents.modifyBatch(operations.filter(Boolean));

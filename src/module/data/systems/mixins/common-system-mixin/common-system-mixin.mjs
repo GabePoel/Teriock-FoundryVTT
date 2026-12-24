@@ -66,7 +66,7 @@ export default function CommonSystemMixin(Base) {
 
     /**
      * Select an existing document of this type and get the data to create a copy of it.
-     * @param {DatabaseCreateOperation} [_createOptions]
+     * @param {DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation} [_createOptions]
      * @param {Teriock.Select.DocumentSelectionConfig} [config] - Config for the document selector.
      * @returns {Promise<object|null>}
      */

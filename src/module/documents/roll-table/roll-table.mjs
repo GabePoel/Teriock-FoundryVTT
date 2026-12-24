@@ -28,7 +28,8 @@ export default class TeriockRollTable extends mixClasses(RollTable, BaseDocument
 
   /** @inheritDoc */
   static async fromFolder(folder, options = {}) {
-    return super.fromFolder(folder, { ...options, makeResultIdentifiers: true });
+    foundry.utils.setProperty(options, "teriock.makeResultIdentifiers", true);
+    return super.fromFolder(folder, options);
   }
 
   /** @inheritDoc */
@@ -36,7 +37,7 @@ export default class TeriockRollTable extends mixClasses(RollTable, BaseDocument
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }
 
-    if (!options.makeResultIdentifiers) { return; }
+    if (!options.teriock?.makeResultIdentifiers) { return; }
     const clearUuid = game.settings.get("teriock", "dontDropUuidsInTables");
     for (const result of this.results) {
       if (result.type !== "document" || !result.documentUuid) { continue; }

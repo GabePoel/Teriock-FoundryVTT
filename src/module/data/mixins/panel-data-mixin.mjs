@@ -82,7 +82,7 @@ export default function PanelDataMixin(Base) {
         speaker: ChatMessage.implementation.getSpeaker({ actor: options?.actor ?? this.actor }),
         system: { origin: this.uuid, panels: [panel] },
         type: "shared",
-      }, { defaultMode: true });
+      }, { teriock: { defaultMode: true } });
     }
 
     /**

@@ -268,7 +268,7 @@ export default function EquipmentIdentificationPart(Base) {
               },
             }));
         if (doReadMagic) {
-          await this.parent.update({ "system.identification.read": true }, { asGM: true });
+          await this.parent.update({ "system.identification.read": true }, { teriock: { asGM: true } });
           ui.notifications.success("TERIOCK.EQUIPMENT.READ_MAGIC.Success", {
             format: { name: this.parent.fullName },
             localize: true,

@@ -111,7 +111,7 @@ export default function SpeciesMorphPart(Base) {
     /** @inheritDoc */
     _onDelete(options, userId) {
       super._onDelete(options, userId);
-      if (options.interactive && this.morphEffect && this.getNearestDocument().checkEditor(userId)) {
+      if (options.teriock?.interactive && this.morphEffect && this.getNearestDocument().checkEditor(userId)) {
         TeriockDialog.confirm({
           content: _loc("TERIOCK.SPECIES.DeleteEffectContent"),
           modal: true,

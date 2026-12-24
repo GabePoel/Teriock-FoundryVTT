@@ -40,7 +40,7 @@ export default function CommonDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {object} [data]
-     * @param {DatabaseCreateOperation} [createOptions]
+     * @param {DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation} [createOptions]
      * @param {object} [options]
      * @param {DialogV2RenderCallback} [options.render]
      * @param {Teriock.Documents.ChildType[]} [options.types] - The types of other common Documents can be included.
@@ -149,13 +149,13 @@ export default function CommonDocumentMixin(Base) {
      * Validate whether a document supports a certain child type.
      * @param {TeriockActiveEffect|TeriockActor|TeriockItem} parent
      * @param {TeriockActiveEffect|TeriockItem} child
-     * @param {Partial<DatabaseWriteOperation & Teriock.System._Operation>} [operation]
+     * @param {Partial<DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation>} [operation]
      * @returns {boolean}
      */
     static validateChildType(parent, child, operation = {}) {
       if (!parent?.system?.childTypes) { return true; }
       const out = parent.system.childTypes.includes(child?.type);
-      if (!out && operation.notifyOnFailure) {
+      if (!out && operation.teriock?.notifyOnFailure) {
         ui.notifications.error("TERIOCK.WARNING.CantDropType", {
           format: {
             children: _loc(child.system.metadata.labelPlural),
@@ -281,7 +281,7 @@ export default function CommonDocumentMixin(Base) {
      * Create multiple child Document instances descendant from a Document using provided input data.
      * @param {ChildDocumentName} embeddedName
      * @param {object[]} data
-     * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} operation
+     * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} operation
      * @returns {Promise<(TeriockActiveEffect|TeriockActor|TeriockItem)[]>}
      */
     async createChildDocuments(embeddedName, data = [], operation = {}) {
@@ -295,7 +295,7 @@ export default function CommonDocumentMixin(Base) {
      * Delete multiple child Document instances descendant from a Document using provided string ids.
      * @param {ChildDocumentName} embeddedName
      * @param {ID<TeriockActiveEffect|TeriockActor|TeriockItem>[]} ids
-     * @param {DatabaseDeleteOperation & Teriock.System._Operation} operation
+     * @param {DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @returns {Promise<(TeriockActiveEffect|TeriockActor|TeriockItem)[]>}
      */
     async deleteChildDocuments(embeddedName, ids = [], operation = {}) {
@@ -322,8 +322,8 @@ export default function CommonDocumentMixin(Base) {
      * Get the operation to create child Documents.
      * @param {ChildDocumentName} embeddedName
      * @param {object[]} data
-     * @param {Partial<DatabaseCreateOperation & Teriock.System._Operation>} operation
-     * @returns {Partial<DatabaseCreateOperation & Teriock.System._Operation>|null}
+     * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} operation
+     * @returns {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>|null}
      */
     getCreateChildDocumentsOperation(embeddedName, data = [], operation = {}) {
       return { ...operation, action: "create", data, documentName: embeddedName, pack: this.pack, parent: this };
@@ -333,8 +333,8 @@ export default function CommonDocumentMixin(Base) {
      * Get the operation to delete child Documents.
      * @param {ChildDocumentName} embeddedName
      * @param {ID<TeriockActiveEffect|TeriockActor|TeriockItem>[]} ids
-     * @param {Partial<DatabaseDeleteOperation & Teriock.System._Operation>} operation
-     * @returns {Partial<DatabaseDeleteOperation & Teriock.System._Operation>|null}
+     * @param {Partial<DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation>} operation
+     * @returns {Partial<DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation>|null}
      */
     getDeleteChildDocumentsOperation(embeddedName, ids = [], operation = {}) {
       return { ...operation, action: "delete", documentName: embeddedName, ids, pack: this.pack, parent: this };
@@ -352,8 +352,8 @@ export default function CommonDocumentMixin(Base) {
      * Get the operation to update child Documents.
      * @param {ChildDocumentName} embeddedName
      * @param {object[]} updates
-     * @param {Partial<DatabaseUpdateOperation & Teriock.System._Operation>} operation
-     * @returns {Partial<DatabaseUpdateOperation & Teriock.System._Operation>|null}
+     * @param {Partial<DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation>} operation
+     * @returns {Partial<DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation>|null}
      */
     getUpdateChildDocumentsOperation(embeddedName, updates = [], operation = {}) {
       return { ...operation, action: "update", documentName: embeddedName, pack: this.pack, parent: this, updates };
@@ -406,7 +406,7 @@ export default function CommonDocumentMixin(Base) {
      * Update multiple child Document instances descendant from a Document using provided differential data.
      * @param {ChildDocumentName} embeddedName
      * @param {object[]} updates
-     * @param {DatabaseUpdateOperation} operation
+     * @param {DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @returns {Promise<(TeriockActiveEffect|TeriockActor|TeriockItem)[]>}
      */
     async updateChildDocuments(embeddedName, updates = [], operation = {}) {

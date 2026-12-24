@@ -158,7 +158,9 @@ export default class ConstructionNode
     const operations = [];
     targets.forEach(t => {
       Object.entries(record).filter(([_k, v]) => v.length).forEach(([k, v]) =>
-        operations.push(t.getCreateChildDocumentsOperation(k, foundry.utils.deepClone(v), { keepCompetence: true }))
+        operations.push(
+          t.getCreateChildDocumentsOperation(k, foundry.utils.deepClone(v), { teriock: { keepCompetence: true } }),
+        )
       );
     });
     return operations;

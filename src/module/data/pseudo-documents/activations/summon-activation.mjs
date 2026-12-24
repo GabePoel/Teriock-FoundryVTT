@@ -61,7 +61,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
         n.state = "ready";
       }
     }
-    if (toUpdate.length) { await TeriockActor.updateDocuments(toUpdate, { asGM: true }); }
+    if (toUpdate.length) { await TeriockActor.updateDocuments(toUpdate, { teriock: { asGM: true } }); }
   }
 
   /**
@@ -73,7 +73,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
       _id: this.#summonsFolderId,
       name: _loc("TERIOCK.ACTIVATION.TYPES.summon.Folder"),
       type: "Actor",
-    }, { asGM: true, keepId: true });
+    }, { keepId: true, teriock: { asGM: true } });
   }
 
   /**
@@ -122,7 +122,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
         folder: this.#summonsFolderId,
       })
     );
-    const actors = await TeriockActor.createDocuments(toCreate, { asGM: true });
+    const actors = await TeriockActor.createDocuments(toCreate, { teriock: { asGM: true } });
     for (let i = 0; i < packNodes.length; i++) {
       packNodes[i].actor = actors[i];
       packNodes[i].state = "ready";
@@ -158,7 +158,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
         },
       )
     );
-    return canvas.tokens.placeTokens(tokenData, { createOptions: { asGM: true } });
+    return canvas.tokens.placeTokens(tokenData, { createOptions: { teriock: { asGM: true } } });
   }
 
   /**
@@ -221,7 +221,7 @@ export default class SummonActivation extends mixClasses(BaseActivation, Selecti
         && t.getFlag("teriock", "placedBy") === game.user.id
         && t.isOwner
       ).map(t => t.id),
-      { asGM: true },
+      { teriock: { asGM: true } },
     );
   }
 }

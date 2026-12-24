@@ -20,7 +20,7 @@ async function deleteTargets() {
           canvas.scene.regions.filter(t =>
             (t.isOwner || (t.getFlag("teriock", "placedBy") === game.user.id)) && t.getFlag("teriock", "targetRegion")
           ).map(t => t.id),
-          { asGM: true },
+          { teriock: { asGM: true } },
         );
         ui.notifications.info("CONTROLS.DeletedObjects", {
           format: { count: deleted.length, type: _loc(RegionDocument.implementation.metadata.label) },
