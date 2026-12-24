@@ -117,7 +117,7 @@ export default {
     holiday: "ms-celebration",
     imbuement: "ms-graph-3",
     insanity: "ms-neurology",
-    inventory: "ms-luggage",
+    inventory: "ms-business-center",
     keyword: "ms-format-quote",
     lore: "ms-newsstand",
     macro: "ms-code",
