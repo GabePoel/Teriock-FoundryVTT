@@ -136,14 +136,6 @@ export default class EquipmentSystem
   }
 
   /** @inheritDoc */
-  async _preCreate(data, options, user) {
-    const yes = await super._preCreate(data, options, user);
-    if (yes === false) { return false; }
-
-    if (this.actor) { this.updateSource({ equipped: true }); }
-  }
-
-  /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), {
       ...(this.equipmentType

@@ -106,3 +106,34 @@ function toRangeHTML(range) {
     innerText: _loc("TERIOCK.UNIT.Format", { number: range, unit: _loc("TERIOCK.LENGTH.ft.abbr") }),
   }).outerHTML;
 }
+
+/**
+ * Re-render the details of a created token's actor.
+ * @param {TeriockTokenDocument} token
+ * @see {@link hookEvents.createDocument}
+ */
+function renderCreatedTokenDetails(token) {
+  token.actor?.render(false, { parts: ["details"] });
+}
+Hooks.on("createToken", renderCreatedTokenDetails);
+
+/**
+ * Re-render the details of a deleted token's linked actor.
+ * @param {TeriockTokenDocument} token
+ * @see {@link hookEvents.deleteDocument}
+ */
+function renderDeletedTokenDetails(token) {
+  if (token.actorLink) { token.actor?.render(false, { parts: ["details"] }); }
+}
+Hooks.on("deleteToken", renderDeletedTokenDetails);
+
+/**
+ * Re-render the details of a token's actor when its movement action changes.
+ * @param {TeriockTokenDocument} token
+ * @param {object} changed
+ * @see {@link hookEvents.updateDocument}
+ */
+function renderMovementActionDetails(token, changed) {
+  if ("movementAction" in changed) { token.actor?.render(false, { parts: ["details"] }); }
+}
+Hooks.on("updateToken", renderMovementActionDetails);

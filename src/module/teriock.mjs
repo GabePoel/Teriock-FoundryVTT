@@ -521,7 +521,7 @@ Hooks.once("ready", () => {
 
   // Hotbar Folders
   // --------------
-  documents.TeriockFolder.syncHotbarFolders();
+  applications.ui.TeriockHotbar.syncFolders();
 
   // Global Listeners
   // ----------------

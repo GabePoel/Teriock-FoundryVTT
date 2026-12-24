@@ -1,5 +1,4 @@
 import { mixClasses } from "../../utils/_module.mjs";
-import TeriockFolder from "../folder/folder.mjs";
 import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
 const { User } = foundry.documents;
@@ -17,12 +16,6 @@ export default class TeriockUser extends mixClasses(User, BaseDocumentMixin) {
   /** @inheritDoc */
   get typeIcon() {
     return "fas fa-user";
-  }
-
-  /** @inheritDoc */
-  _onUpdate(changed, options, userId) {
-    super._onUpdate(changed, options, userId);
-    if (game.user.isActiveGM && ("color" in changed || "name" in changed)) { TeriockFolder.syncHotbarFolders(); }
   }
 
   /** @inheritDoc */

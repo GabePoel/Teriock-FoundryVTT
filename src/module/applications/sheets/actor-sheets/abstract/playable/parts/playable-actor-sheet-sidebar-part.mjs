@@ -298,3 +298,26 @@ export default function PlayableActorSheetSidebarPart(Base) {
 
   return PlayableActorSheetSidebarPart;
 }
+
+/**
+ * Re-render the sidebar of a combatant's actor.
+ * @param {TeriockCombatant} combatant
+ * @see {@link hookEvents.createDocument}
+ * @see {@link hookEvents.deleteDocument}
+ */
+function renderCombatantSidebar(combatant) {
+  combatant.actor?.render(false, { parts: ["sidebar"] });
+}
+Hooks.on("createCombatant", renderCombatantSidebar);
+Hooks.on("deleteCombatant", renderCombatantSidebar);
+
+/**
+ * Re-render the sidebar of a combatant's actor when its system data changes.
+ * @param {TeriockCombatant} combatant
+ * @param {object} changed
+ * @see {@link hookEvents.updateDocument}
+ */
+function renderChangedCombatantSidebar(combatant, changed) {
+  if ("system" in changed) { renderCombatantSidebar(combatant); }
+}
+Hooks.on("updateCombatant", renderChangedCombatantSidebar);

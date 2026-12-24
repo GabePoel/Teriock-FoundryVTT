@@ -198,7 +198,6 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
     this.actor?.system.checkSurroundings?.();
-    this.actor?.render(false, { parts: ["details"] });
   }
 
   /**
@@ -207,10 +206,7 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
    */
   _onDelete(options, userId) {
     super._onDelete(options, userId);
-    if (this.actorLink) {
-      this.actor?.system.checkSurroundings?.();
-      this.actor?.render(false, { parts: ["details"] });
-    }
+    if (this.actorLink) { this.actor?.system.checkSurroundings?.(); }
   }
 
   /**
@@ -238,7 +234,6 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     if (this.inCombat && "disposition" in changed) { game.combat.debounceSetup(); }
-    if ("movementAction" in changed) { this.actor?.render(false, { parts: ["details"] }); }
     if (["actorId", "actorLink", "level"].some(k => k in changed)) {
       for (const actor of new Set([game.actors.get(options.previousActorId), this.actor, this.baseActor])) {
         actor?.system.checkSurroundings?.();

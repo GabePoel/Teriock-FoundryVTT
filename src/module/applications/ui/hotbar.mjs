@@ -12,6 +12,20 @@ const { Hotbar } = foundry.applications.ui;
 /** @inheritDoc */
 export default class TeriockHotbar extends Hotbar {
   /**
+   * Update the Folders for Hotbar macros to match current User names and colors.
+   * @returns {Promise<void>}
+   */
+  static async syncFolders() {
+    if (!game.user.isGM) { return; }
+    const folders = game.folders.filter(f => f.type === "Macro" && game.users.has(f.getFlag("teriock", "user")));
+    const updates = folders.map(f => {
+      const { color, name } = game.users.get(f.getFlag("teriock", "user"));
+      return { _id: f.id, color: color.css, name: _loc("TERIOCK.HOTBAR.UserFolder", { name }) };
+    });
+    if (updates.length) { await TeriockFolder.updateDocuments(updates, { teriock: { syncHotbarFolder: true } }); }
+  }
+
+  /**
    * Use the documents matching an identifier.
    * @param {string} identifier
    * @param {object} [options]
@@ -244,3 +258,27 @@ function assignHotbarDropMacro(hotbar, data, slot) {
   return false;
 }
 Hooks.on("hotbarDrop", assignHotbarDropMacro);
+
+/**
+ * Unlink a Folder for Hotbar macros from its User when it's manually renamed.
+ * @param {TeriockFolder} folder
+ * @param {object} changes
+ * @param {DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation} options
+ * @see {@link hookEvents.preUpdateDocument}
+ */
+function unlinkRenamedFolder(folder, changes, options) {
+  if (options.teriock?.syncHotbarFolder || !changes.name || changes.name === folder._source.name) { return; }
+  if (folder.getFlag("teriock", "user")) { foundry.utils.setProperty(changes, "flags.teriock.user", _del); }
+}
+Hooks.on("preUpdateFolder", unlinkRenamedFolder);
+
+/**
+ * Keep the Folders for Hotbar macros matching their Users.
+ * @param {TeriockUser} _user
+ * @param {object} changed
+ * @see {@link hookEvents.updateDocument}
+ */
+function syncChangedUserFolders(_user, changed) {
+  if (game.user.isActiveGM && ("color" in changed || "name" in changed)) { TeriockHotbar.syncFolders(); }
+}
+Hooks.on("updateUser", syncChangedUserFolders);
