@@ -187,19 +187,20 @@ export default function AttunableSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      return [...super.getEmbedContextMenuEntries(doc), {
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      return [...super.getEmbedContextMenuEntries(options), {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.attunable.attune, "contextMenu"),
         label: _loc("TERIOCK.ATTUNABLE.Attune"),
         onClick: this.attune.bind(this),
-        visible: !this.isAttuned && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
+        visible: !this.isAttuned && this.actor && editable,
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.attunable.deattune, "contextMenu"),
         label: _loc("TERIOCK.ATTUNABLE.Deattune"),
         onClick: this.deattune.bind(this),
-        visible: this.isAttuned && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
+        visible: this.isAttuned && this.actor && editable,
       }];
     }
 

@@ -121,19 +121,20 @@ export default class MountSystem
   }
 
   /** @inheritDoc */
-  getEmbedContextMenuEntries(doc) {
-    return [...super.getEmbedContextMenuEntries(doc), {
+  getEmbedContextMenuEntries(options) {
+    const editable = this.parent._checkEmbedEditable(options);
+    return [...super.getEmbedContextMenuEntries(options), {
       group: "control",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable, "contextMenu"),
       label: _loc("TERIOCK.MOUNT.Mount"),
       onClick: this.mount.bind(this),
-      visible: !this.mounted && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
+      visible: !this.mounted && this.actor && editable,
     }, {
       group: "control",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable, "contextMenu"),
       label: _loc("TERIOCK.MOUNT.Unmount"),
       onClick: this.unmount.bind(this),
-      visible: this.mounted && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
+      visible: this.mounted && this.actor && editable,
     }];
   }
 

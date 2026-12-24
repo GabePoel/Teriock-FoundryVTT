@@ -136,31 +136,32 @@ export default function EquipmentWieldingPart(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      return [...super.getEmbedContextMenuEntries(doc), {
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      return [...super.getEmbedContextMenuEntries(options), {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Equip"),
         onClick: this.equip.bind(this),
-        visible: this.canEquip && this.parent._checkValidEditorDocument(doc, { self: false }),
+        visible: this.canEquip && editable,
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Unequip"),
         onClick: this.unequip.bind(this),
-        visible: this.canUnequip && this.parent._checkValidEditorDocument(doc, { self: false }),
+        visible: this.canUnequip && editable,
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.glue, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Glue"),
         onClick: this.glue.bind(this),
-        visible: !this.glued && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
+        visible: !this.glued && this.actor && editable,
       }, {
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unglue, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Unglue"),
         onClick: this.unglue.bind(this),
-        visible: this.glued && this.actor && this.parent._checkValidEditorDocument(doc, { self: false }),
+        visible: this.glued && this.actor && editable,
       }];
     }
 

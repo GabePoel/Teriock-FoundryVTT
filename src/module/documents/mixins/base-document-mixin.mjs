@@ -432,26 +432,6 @@ export default function BaseDocumentMixin(Base) {
     }
 
     /**
-     * Check whether it's valid for this document to be edited from another one. This is mainly intended for use
-     * in {@link EmbeddableData.getEmbedContextMenuEntries}. If this document appears as an embedded card (via
-     * `@EMBED`) or otherwise has its context menu entries shown in a sheet for some document, only some of them
-     * should be visible.
-     * @param {TeriockDocument} doc
-     * @param {object} [options]
-     * @param {boolean} [options.editable] - Require the document's sheet to be editable.
-     * @param {boolean} [options.self] - Whether the document must or must not be this one.
-     * @returns {boolean}
-     */
-    _checkValidEditorDocument(doc, options = {}) {
-      const { editable = true, self = undefined } = options;
-      if (self === false && doc === this) { return false; }
-      if (self === true && doc !== this) { return false; }
-      return (this.isOwner
-        && (this.checkAncestor(doc) || this.master === doc || this === doc)
-        && (doc?.sheet?.isEditable || !editable || this.metadata?.tags.applicable));
-    }
-
-    /**
      * Embed the description of this document.
      * @param {DocumentHTMLEmbedConfig & EnrichmentOptions} config
      * @param {EnrichmentOptions} [options]

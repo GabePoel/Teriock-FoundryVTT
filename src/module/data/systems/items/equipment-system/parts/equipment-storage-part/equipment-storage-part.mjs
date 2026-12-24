@@ -176,26 +176,25 @@ export default function EquipmentStoragePart(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      const entries = super.getEmbedContextMenuEntries(doc);
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      const entries = super.getEmbedContextMenuEntries(options);
       entries.push(...[{
         group: "document",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.stack, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Stack"),
         onClick: async () => await this.groupStackDialog(),
         visible: () =>
-          this.consumption.enabled
+          editable
+          && this.consumption.enabled
           && this.quantity.value < this.quantity.max
-          && this._stackingCandidates.length
-          && this.getNearestDocument().isEditable && this.getNearestDocument().checkAncestor(doc),
+          && this._stackingCandidates.length,
       }, {
         group: "document",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unstack, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Unstack"),
         onClick: async () => await this.groupUnstackDialog(),
-        visible: () =>
-          this.consumption.enabled && this.quantity.value > 1 && this.getNearestDocument().isEditable
-          && this.getNearestDocument().checkAncestor(doc),
+        visible: () => editable && this.consumption.enabled && this.quantity.value > 1,
       }]);
       return entries;
     }

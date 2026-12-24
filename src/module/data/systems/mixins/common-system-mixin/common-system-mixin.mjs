@@ -184,10 +184,10 @@ export default function CommonSystemMixin(Base) {
 
     /**
      * Open a panel instead of a full editable sheet.
-     * @param {TeriockDocument} _doc
+     * @param {Teriock.Embeds.EmbedOptions} _options
      * @returns {ContextMenuEntry[]}
      */
-    getEmbedContextMenuEntries(_doc) {
+    getEmbedContextMenuEntries(_options) {
       return [];
     }
 

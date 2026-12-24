@@ -354,7 +354,7 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
+    getEmbedContextMenuEntries(options) {
       const entries = [{
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.twoHanded, "contextMenu"),
@@ -362,7 +362,7 @@ export default function ArmamentSystemMixin(Base) {
         onClick: this.execute.bind(this, { twoHanded: true }),
         visible: this.parent.isOwner && this.hasTwoHandedAttack,
       }];
-      return [...entries, ...super.getEmbedContextMenuEntries(doc)];
+      return [...entries, ...super.getEmbedContextMenuEntries(options)];
     }
 
     /** @inheritDoc */

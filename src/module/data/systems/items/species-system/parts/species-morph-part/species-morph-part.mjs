@@ -127,14 +127,15 @@ export default function SpeciesMorphPart(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
       const isPrimarySpecies = this.morphEffect?.system.primarySpecies === this.parent;
-      return [...super.getEmbedContextMenuEntries(doc), {
-        group: "control",
+      return [...super.getEmbedContextMenuEntries(options), {
+        group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.effect.morph, "contextMenu"),
         label: _loc("TERIOCK.SPECIES.SetPrimaryMorph"),
         onClick: this.setPrimaryMorph.bind(this),
-        visible: this.isMorph && !(this.isPrimaryMorph && isPrimarySpecies),
+        visible: editable && this.isMorph && !(this.isPrimaryMorph && isPrimarySpecies),
       }];
     }
 

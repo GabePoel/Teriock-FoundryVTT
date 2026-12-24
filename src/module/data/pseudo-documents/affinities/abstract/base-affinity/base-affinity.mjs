@@ -295,7 +295,7 @@ export default class BaseAffinity
   }
 
   /** @inheritDoc */
-  getEmbedContextMenuEntries(_relative) {
+  getEmbedContextMenuEntries(_options) {
     return [{
       group: "open",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.openWindow, "contextMenu"),

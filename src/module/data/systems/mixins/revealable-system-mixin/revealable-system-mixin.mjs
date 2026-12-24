@@ -42,18 +42,19 @@ export default function RevealableSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      return [...super.getEmbedContextMenuEntries(doc), {
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      return [...super.getEmbedContextMenuEntries(options), {
         group: "reveal",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.show, "contextMenu"),
         label: _loc("TERIOCK.REVEALABLE.Reveal"),
-        visible: !this.revealed && game.user.isGM && doc?.sheet?.isEditable,
+        visible: !this.revealed && game.user.isGM && editable,
         onClick: async () => this.parent.update({ "system.revealed": true }),
       }, {
         group: "reveal",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.hide, "contextMenu"),
         label: _loc("TERIOCK.REVEALABLE.Unreveal"),
-        visible: this.revealed && game.user.isGM && doc?.sheet?.isEditable,
+        visible: this.revealed && game.user.isGM && editable,
         onClick: async () => this.parent.update({ "system.revealed": false }),
       }];
     }

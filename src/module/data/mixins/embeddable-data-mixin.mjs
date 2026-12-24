@@ -5,7 +5,7 @@ import { checkEditable, makeIcon } from "../../utils/_module.mjs";
  * @import { ApplicationHeaderControlsEntry } from "@client/applications/_types.mjs";
  * @import { DocumentSheetV2 } from "@client/applications/api/_module.mjs";
  * @import { ContextMenuEntry } from "@client/applications/ux/context-menu.mjs";
- * @import { DocumentHTMLEmbedConfig, EnrichmentOptions } from "@client/applications/ux/text-editor.mjs";
+ * @import { DocumentHTMLEmbedConfig } from "@client/applications/ux/text-editor.mjs";
  */
 
 /**
@@ -21,9 +21,11 @@ export default function EmbeddableDataMixin(Base) {
   class EmbeddableData extends Base {
     /** @inheritDoc */
     get _embedActions() {
-      const actions = { openDoc: { primary: async () => this.display() } };
+      const actions = { openDoc: { readonly: true, primary: async () => this.display() } };
       for (const embedIcon of this._embedIcons) {
-        if (embedIcon.action && embedIcon.onClick) { actions[embedIcon.action] = { primary: embedIcon.onClick }; }
+        if (embedIcon.action && embedIcon.onClick) {
+          actions[embedIcon.action] = { primary: embedIcon.onClick, readonly: embedIcon.readonly };
+        }
       }
       return actions;
     }
@@ -49,58 +51,63 @@ export default function EmbeddableDataMixin(Base) {
     /** @inheritDoc */
     async _buildEmbedHTML(config, options = {}) {
       if (config.type === "block") {
-        const out = await this._embedBlock(config, options);
+        const out = await this._embedBlock(config);
         if (out) { return out; }
       }
       return super._buildEmbedHTML(config, options);
     }
 
     /**
+     * Whether this can be edited from the application it's shown on.
+     * @param {Teriock.Embeds.EmbedOptions} options
+     * @returns {boolean}
+     */
+    _checkEmbedEditable({ application, relativeTo }) {
+      return Boolean(
+        application?.isEditable
+          && this.isEditable
+          && (this.checkAncestor(relativeTo) || this.master?.uuid === relativeTo?.uuid),
+      );
+    }
+
+    /**
      * Embed this as a block.
      * @param {DocumentHTMLEmbedConfig} config
-     * @param {EnrichmentOptions} [options]
      * @returns {Promise<HTMLElement|HTMLCollection|null>}
      */
-    async _embedBlock(config, options = {}) {
+    async _embedBlock(config) {
       const embedContext = foundry.utils.mergeObject(this.embedParts, { ...config, executable: false });
-      if (options.relativeTo) { embedContext.relative = options.relativeTo.uuid; }
       const html = await TeriockTextEditor.renderTemplate("teriock/ui/block", embedContext);
       return foundry.utils.parseHTML(html);
     }
 
     /** @inheritDoc */
-    attachEmbedListeners(element) {
-      const relativeUuid = element.dataset.relative;
-      (this.fetchFromUuid?.(relativeUuid) ?? fromUuid(relativeUuid)).then(relative => {
-        for (const [type, callback] of Object.entries({ click: "primary", contextmenu: "secondary" })) {
-          element.addEventListener(type, async ev => {
-            const target = /** @type {HTMLElement} */ ev.target;
-            const action = target.closest("[data-action]")?.dataset.action;
-            // The action may belong to the sheet rather than to this document, in which case leave it alone.
-            const fn = this._embedActions[action]?.[callback];
-            if (!fn) { return; }
-            ev.stopImmediatePropagation();
-            ev.preventDefault();
-            const allowed = ["chatDoc", "executeDoc"].includes(action)
-              ? (this.getNearestDocument?.() ?? this).testUserPermission(game.user, "OBSERVER")
-              : action === "openDoc" || checkEditable(relative);
-            if (allowed) { await fn(ev, relative); }
-          });
-        }
-        new TeriockContextMenu(element, ".teriock-block", this.getEmbedContextMenuEntries(relative), {
-          eventName: "contextmenu",
-          fixed: true,
-          jQuery: false,
+    attachEmbedListeners(element, options) {
+      for (const [type, callback] of Object.entries({ click: "primary", contextmenu: "secondary" })) {
+        element.addEventListener(type, async ev => {
+          const target = /** @type {HTMLElement} */ ev.target;
+          // The action may belong to the sheet rather than to this document, in which case leave it alone.
+          const action = this._embedActions[target.closest("[data-action]")?.dataset.action];
+          if (!action?.[callback]) { return; }
+          ev.stopImmediatePropagation();
+          ev.preventDefault();
+          if (!action.readonly && !checkEditable(options.application)) { return; }
+          await action[callback](ev, options);
         });
+      }
+      new TeriockContextMenu(element, ".teriock-block", this.getEmbedContextMenuEntries(options), {
+        eventName: "contextmenu",
+        fixed: true,
+        jQuery: false,
       });
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(relative) {
+    getEmbedContextMenuEntries(options = {}) {
       /** @type {ContextMenuEntry[]} */
       const entries = [];
       if (typeof this.system?.getEmbedContextMenuEntries === "function") {
-        entries.push(...this.system.getEmbedContextMenuEntries(relative));
+        entries.push(...this.system.getEmbedContextMenuEntries(options));
       }
       entries.push(...[{
         group: "open",
@@ -110,15 +117,13 @@ export default function EmbeddableDataMixin(Base) {
           const resolved = await this.getMaster?.();
           if (resolved) { await resolved.display(); }
         },
-        visible: () => this.master?.isViewer && relative?.uuid !== this.master?.uuid,
+        visible: () => this.master?.isViewer && options.relativeTo?.uuid !== this.master?.uuid,
       }, {
         group: "document",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.delete, "contextMenu"),
         label: _loc("COMMON.Delete"),
+        visible: this._checkEmbedEditable(options),
         onClick: async () => await this.deleteDialog({ modal: true }, { interactive: true }),
-        visible: () =>
-          this._checkValidEditorDocument(relative)
-          || (this.inCompendium && !this.compendium.locked && !this.parent && this.sup?.uuid === relative?.uuid),
       }]);
       return entries;
     }
@@ -149,11 +154,12 @@ function addEmbedContextMenuEntriesToHeader(application, controls) {
     typeof document.getEmbedContextMenuEntries !== "function"
     || !foundry.utils.getProperty(application, "options.teriock.embedEntries")
   ) { return; }
-  const entries = document.getEmbedContextMenuEntries(document);
+  const entries = document.getEmbedContextMenuEntries({ application, relativeTo: document });
   const { PanelSheet } = teriock.applications.sheets.utility;
   controls.push(
     ...entries.filter(e =>
-      e.action !== "duplicateDoc" && (e.action !== "openPanelDoc" || !(application instanceof PanelSheet))
+      e.group !== "control" && e.action !== "duplicateDoc"
+      && (e.action !== "openPanelDoc" || !(application instanceof PanelSheet))
     ),
   );
 }

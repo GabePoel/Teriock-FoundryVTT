@@ -41,8 +41,9 @@ export default function AbilityEquipmentPart(Base) {
           : TERIOCK.DISPLAY.icons.manifest.ability.notOnUse,
         tooltip: this.grantUse ? "TERIOCK.ABILITY.OnlyOnUse" : "TERIOCK.DURATION.UNITS.alwaysActive",
         visible: this.parent.isEditable && this.isArmamentChild,
-        onClick: async (_ev, doc) => {
-          if (doc === this.parent.parent) { await this.parent.update({ "system.grantUse": !this._source.grantUse }); }
+        onClick: async (_ev, { relativeTo }) => {
+          if (relativeTo !== this.parent.parent) { return; }
+          await this.parent.update({ "system.grantUse": !this._source.grantUse });
         },
       };
     }
@@ -67,20 +68,21 @@ export default function AbilityEquipmentPart(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      const entries = super.getEmbedContextMenuEntries(doc);
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      const entries = super.getEmbedContextMenuEntries(options);
+      const { relativeTo } = options;
       entries.push({
         group: "control",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ability.scroll, "contextMenu"),
         label: _loc("TERIOCK.ABILITY.MakeScroll"),
         visible: Boolean(
-          this.parent.parent?.isOwner && this.provisions.has("spell") && doc !== this.parent
-            && (!doc?.actor || doc?.actor?.sheet?.isEditable),
+          this.parent.parent?.isOwner && this.provisions.has("spell") && (editable || !relativeTo?.actor),
         ),
         onClick: async () => {
           const data = await this.toScroll();
           const op = { keepEmbeddedIds: true, renderSheet: true };
-          if (doc?.actor?.documentName === "Actor" && doc?.actor?.uuid === this.actor?.uuid) {
+          if (relativeTo?.actor?.documentName === "Actor" && relativeTo?.actor?.uuid === this.actor?.uuid) {
             this.actor.createEmbeddedDocuments("Item", [data], op);
             if (this.actor.sheet?.rendered) {
               this.actor.sheet.changeTab("inventory", "primary");

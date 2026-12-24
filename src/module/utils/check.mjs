@@ -27,13 +27,12 @@ export function checkActors(actors) {
 }
 
 /**
- * Check if a sheet or document is editable and give a warning if not.
- * @param {ApplicationV2|TeriockDocument} appOrDoc
+ * Check if a sheet is editable and give a warning if not.
+ * @param {ApplicationV2} app
  * @returns {boolean}
  */
-export function checkEditable(appOrDoc) {
-  const sheet = appOrDoc instanceof foundry.abstract.Document ? appOrDoc.sheet : appOrDoc;
-  return checkExists(sheet.isEditable, "TERIOCK.WARNING.NotEditable");
+export function checkEditable(app) {
+  return checkExists(app.isEditable, "TERIOCK.WARNING.NotEditable");
 }
 
 /**

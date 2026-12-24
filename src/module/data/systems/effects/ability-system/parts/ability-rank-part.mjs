@@ -32,9 +32,11 @@ export default function AbilityRankPart(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      const entries = super.getEmbedContextMenuEntries(doc);
-      if (doc?.type === "rank" && doc?.uuid === this.parent.parent?.uuid && doc?.isOwner && doc?.sheet?.isEditable) {
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      const entries = super.getEmbedContextMenuEntries(options);
+      const { relativeTo } = options;
+      if (editable && relativeTo.type === "rank" && relativeTo.uuid === this.parent.parent?.uuid) {
         entries.push({
           group: "edit",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.rank.combatAbility, "contextMenu"),

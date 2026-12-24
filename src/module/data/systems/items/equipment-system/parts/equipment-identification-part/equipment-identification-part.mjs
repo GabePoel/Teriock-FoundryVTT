@@ -168,25 +168,26 @@ export default function EquipmentIdentificationPart(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      return [...super.getEmbedContextMenuEntries(doc), {
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      return [...super.getEmbedContextMenuEntries(options), {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.identify, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Identify"),
         onClick: this.identify.bind(this),
-        visible: this.parent.isEditable && !this.identification.identified,
+        visible: editable && !this.identification.identified,
       }, {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.readMagic, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.ReadMagic"),
         onClick: this.readMagic.bind(this),
-        visible: this.parent.isEditable && !this.identification.identified && !this.identification.read,
+        visible: editable && !this.identification.identified && !this.identification.read,
       }, {
         group: "usage",
         icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.equipment.unidentify, "contextMenu"),
         label: _loc("TERIOCK.EQUIPMENT.Unidentify"),
         onClick: this.unidentify.bind(this),
-        visible: this.parent.isEditable && this.identification.identified && game.user.isGM,
+        visible: editable && this.identification.identified && game.user.isGM,
       }];
     }
 

@@ -97,12 +97,14 @@ export default class AttunementSystem extends CleanedEffectSystem {
   }
 
   /** @inheritDoc */
-  getEmbedContextMenuEntries(doc) {
-    const entries = super.getEmbedContextMenuEntries(doc).filter(e => e.action !== "duplicateDoc");
+  getEmbedContextMenuEntries(options) {
+    const editable = this.parent._checkEmbedEditable(options);
+    const entries = super.getEmbedContextMenuEntries(options).filter(e => e.action !== "duplicateDoc");
     return [...entries, {
       group: "attunement",
       icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.attunable.deattune, "contextMenu"),
       label: _loc("TERIOCK.ATTUNABLE.Deattune"),
+      visible: editable,
       onClick: async () => await this.deattune(),
     }];
   }

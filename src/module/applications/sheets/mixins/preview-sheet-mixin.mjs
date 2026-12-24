@@ -70,7 +70,9 @@ export default function PreviewSheetMixin(Base) {
     _attachPartListeners(partId, htmlElement, options) {
       super._attachPartListeners(partId, htmlElement, options);
       htmlElement.querySelectorAll(".teriock-block[data-uuid]").forEach(/** @param {HTMLElement} el */ el => {
-        this.document.fetchFromUuid(el.dataset.uuid).then(doc => doc?.attachEmbedListeners?.(el));
+        this.document.fetchFromUuid(el.dataset.uuid).then(doc =>
+          doc?.attachEmbedListeners?.(el, { application: this, relativeTo: this.document })
+        );
       });
       for (const id of this.constructor.PARTS[partId]?.teriock?.previews ?? []) {
         this.#previews[id].bind(htmlElement);

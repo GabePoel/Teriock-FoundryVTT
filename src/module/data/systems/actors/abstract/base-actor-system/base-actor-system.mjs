@@ -159,8 +159,8 @@ export default class BaseActorSystem
   }
 
   /** @inheritDoc */
-  getEmbedContextMenuEntries(doc) {
-    return [...super.getEmbedContextMenuEntries(doc), this._getPanelCardContextMenuEntry()];
+  getEmbedContextMenuEntries(options) {
+    return [...super.getEmbedContextMenuEntries(options), this._getPanelCardContextMenuEntry()];
   }
 
   /** @inheritDoc */

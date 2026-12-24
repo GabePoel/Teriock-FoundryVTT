@@ -90,7 +90,7 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
   }
 
   /** @inheritDoc */
-  getEmbedContextMenuEntries(_doc) {
+  getEmbedContextMenuEntries(_options) {
     return /** @type {ContextMenuEntry[]} */ ([{
       group: "usage",
       icon: makeIcon(this.executionIcon, "contextMenu"),

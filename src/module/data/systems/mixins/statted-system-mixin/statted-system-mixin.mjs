@@ -107,9 +107,9 @@ export default function StattedSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      const entries = super.getEmbedContextMenuEntries(doc);
-      if (!doc?.isOwner) { return entries; }
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      const entries = super.getEmbedContextMenuEntries(options);
       for (const stat of POOL_STATS) {
         const canToggle = this._canToggleStatDice(stat) && this.statDice[stat].hasDice;
         const dice = _loc(`TERIOCK.STAT.FIELDS.statDice.${stat}.label`);
@@ -117,20 +117,18 @@ export default function StattedSystemMixin(Base) {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.stat[`${stat}On`], "contextMenu"),
           label: _loc("TERIOCK.STAT.EnableDice", { dice }),
+          visible: this.statDice[stat].disabled && canToggle && editable,
           onClick: async () => {
             await this.parent.update({ [`system.statDice.${stat}.disabled`]: false });
           },
-          visible: () =>
-            this.statDice[stat].disabled && canToggle && this.parent._checkValidEditorDocument(doc, { self: false }),
         }, {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.stat[`${stat}Off`], "contextMenu"),
           label: _loc("TERIOCK.STAT.DisableDice", { dice }),
+          visible: !this.statDice[stat].disabled && canToggle && editable,
           onClick: async () => {
             await this.parent.update({ [`system.statDice.${stat}.disabled`]: true });
           },
-          visible: () =>
-            !this.statDice[stat].disabled && canToggle && this.parent._checkValidEditorDocument(doc, { self: false }),
         });
       }
       return entries;

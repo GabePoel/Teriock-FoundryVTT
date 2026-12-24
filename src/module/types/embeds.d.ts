@@ -1,3 +1,4 @@
+import { ApplicationV2 } from "@client/applications/api/_module.mjs";
 import { ContextMenuEntry } from "@client/applications/ux/context-menu.mjs";
 import { Color } from "@client/utils/_module.mjs";
 
@@ -5,13 +6,14 @@ declare global {
   namespace Teriock.Embeds {
     export type EmbedIcon = {
       action?: string;
-      clickable?: boolean;
       cssClass?: string;
       dataset?: object;
       icon?: Teriock.Embeds.EmbedIcon;
+      /** Whether this can be clicked when the application isn't editable. */
+      readonly?: boolean;
       tooltip?: string;
       visible?: (() => boolean) | boolean;
-      onClick?: (event: PointerEvent, relative: TeriockDocument) => Promise<void>;
+      onClick?: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
     };
 
     export type EmbedParts = {
@@ -28,7 +30,6 @@ declare global {
       makeTooltip?: boolean;
       openable?: boolean;
       parentId?: ID<TeriockActiveEffect | TeriockActor | TeriockItem>;
-      relative?: UUID<TeriockDocument>;
       shattered?: boolean;
       struck?: boolean;
       subtitle?: string;
@@ -41,12 +42,21 @@ declare global {
       uuid?: string | UUID<TeriockActiveEffect | TeriockActor | TeriockItem>;
     };
 
+    export type EmbedOptions = {
+      /** The application this is shown on. */
+      application?: ApplicationV2;
+      /** The document of the application this is shown on. */
+      relativeTo?: TeriockDocument;
+    };
+
     /**
      * @todo Make this more like `DEFAULT_OPTIONS`.
      */
     export type EmbedAction = {
-      primary: (event: PointerEvent, relative: TeriockDocument) => Promise<void>;
-      secondary?: (event: PointerEvent, relative: TeriockDocument) => Promise<void>;
+      primary: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
+      secondary?: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
+      /** Whether this can be used when the application isn't editable. */
+      readonly?: boolean;
     };
 
     /**
@@ -71,12 +81,12 @@ declare global {
       /**
        * Connect listeners to the embedded card when it is rendered on a sheet.
        */
-      attachEmbedListeners(element: HTMLElement): void;
+      attachEmbedListeners(element: HTMLElement, options: Teriock.Embeds.EmbedOptions): void;
 
       /**
        * Context menu entries for right-clicking on the embedded card.
        */
-      getEmbedContextMenuEntries(relative?: TeriockDocument): ContextMenuEntry[];
+      getEmbedContextMenuEntries(options?: Teriock.Embeds.EmbedOptions): ContextMenuEntry[];
 
       /** A name used for searching and sorting. */
       name: string;

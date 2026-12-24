@@ -150,6 +150,7 @@ export default function ChildSystemMixin(Base) {
       return [...super._embedIcons, {
         action: "chatDoc",
         icon: TERIOCK.DISPLAY.icons.manifest.ui.chat,
+        readonly: true,
         tooltip: "TERIOCK.CHILD.ShareWriteup",
         visible: this.parent.testUserPermission(game.user, "OBSERVER"),
         onClick: async () => await this.parent.toMessage(),
@@ -309,8 +310,9 @@ export default function ChildSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    getEmbedContextMenuEntries(doc) {
-      const entries = super.getEmbedContextMenuEntries(doc);
+    getEmbedContextMenuEntries(options) {
+      const editable = this.parent._checkEmbedEditable(options);
+      const entries = super.getEmbedContextMenuEntries(options);
       entries.push(...[
         {
           group: "usage",
@@ -325,21 +327,17 @@ export default function ChildSystemMixin(Base) {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable, "contextMenu"),
           label: _loc("TERIOCK.CHILD.Enable"),
-          visible: this.parent?.isEditable
-            && this.parent.disabled
-            && Boolean(this.metadata.disabledPath)
-            && doc !== this.parent,
+          visible: editable && this.parent.disabled && Boolean(this.metadata.disabledPath),
           onClick: async () => await this.parent.update({ [this.metadata.disabledPath]: false }),
         },
         {
           group: "control",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable, "contextMenu"),
           label: _loc("TERIOCK.CHILD.Disable"),
-          visible: this.parent?.isEditable
+          visible: editable
             && !this.parent.disabled
             && Boolean(this.metadata.disabledPath)
-            && !(this.parent.type === "ability" && this.isVirtual)
-            && doc !== this.parent,
+            && !(this.parent.type === "ability" && this.isVirtual),
           onClick: async () => await this.parent.update({ [this.metadata.disabledPath]: true }),
         },
         {
@@ -373,8 +371,8 @@ export default function ChildSystemMixin(Base) {
           group: "document",
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.duplicate, "contextMenu"),
           label: _loc("SIDEBAR.Duplicate"),
+          visible: editable,
           onClick: async () => await this.parent.duplicate(),
-          visible: () => this.parent._checkValidEditorDocument(doc, { self: false }),
         },
       ]);
       return entries;
