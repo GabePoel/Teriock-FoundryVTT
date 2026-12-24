@@ -390,8 +390,8 @@ export default class BaseRoll extends Roll {
     messageData = foundry.utils.mergeObject({
       system: {
         activations,
+        chips: this.options?.chips,
         panels: panels.filter(Boolean).map(p => new teriock.data.pseudoDocuments.Panel(p)),
-        tags: this.options?.tags,
         targets: [],
       },
       type: "interactive",

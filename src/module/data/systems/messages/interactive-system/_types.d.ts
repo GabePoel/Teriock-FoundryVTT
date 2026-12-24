@@ -6,12 +6,12 @@ declare module "./interactive-system.mjs" {
     activations: PseudoCollection<Activation>;
     ammunition: UUID<TeriockItem<"equipment">> | null;
     armament: UUID<TeriockItem<"body" | "equipment">> | null;
+    chips: Teriock.Display.DisplayChip[];
     img: Teriock.System.ImageString;
     origin: UUID<TeriockDocument> | null;
     panels: PseudoCollection<Panel>;
     restrictVisibility: boolean;
     rollData: object;
-    tags: string[];
     targets: Teriock.Messages.ChatTarget[];
   }
 }

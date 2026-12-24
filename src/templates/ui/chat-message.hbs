@@ -92,16 +92,10 @@
       {{> "teriock/ui/targets"}}
     </div>
   </div>
-  {{#if (or showTags showActivations)}}
+  {{#if (or showChips showActivations)}}
     <footer>
-      {{#if showTags}}
-        <div class="message-tags">
-          {{#each system.tags as |tag|}}
-            <span class="message-tag">
-              {{ tag }}
-            </span>
-          {{/each}}
-        </div>
+      {{#if showChips}}
+        {{chips system.chips}}
       {{/if}}
       {{#if showActivations}}
         <div class="message-activations">

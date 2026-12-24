@@ -118,18 +118,24 @@ export default function CommandsExecutionMixin(Base) {
      * @inheritDoc
      * @returns {Promise<false|void>}
      */
-    async _buildPanels() {
-      await super._buildPanels();
-      for (const roll of this.rolls) { this.panels.push(...(await roll.getPanels())); }
+    async _buildChips() {
+      await super._buildChips();
+      if (this.crit) {
+        this.chips.push({
+          icon: TERIOCK.DISPLAY.icons.manifest.results.baseCrit,
+          label: "TERIOCK.EXECUTED.FIELDS.critical.label",
+          tooltip: "TERIOCK.EXECUTION.Execution",
+        });
+      }
     }
 
     /**
      * @inheritDoc
      * @returns {Promise<false|void>}
      */
-    async _buildTags() {
-      await super._buildTags();
-      if (this.crit) { this.tags.push(_loc("TERIOCK.EXECUTED.FIELDS.critical.label")); }
+    async _buildPanels() {
+      await super._buildPanels();
+      for (const roll of this.rolls) { this.panels.push(...(await roll.getPanels())); }
     }
 
     /**

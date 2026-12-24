@@ -1,6 +1,26 @@
 import { createElement, makeIcon, makeIconClass, makeIconElement, makeMedia, toClass } from "../../utils/_module.mjs";
 
 /**
+ * Render a row of chips as HTML. Chips without an icon or a label are skipped.
+ * @param {Teriock.Display.DisplayChip[]} [chips]
+ * @returns {Handlebars.SafeString}
+ */
+function chipsHelper(chips) {
+  const childNodes = (chips || []).filter(c => c.icon || c.label).map(({ icon, label, tooltip }) =>
+    createElement("div", {
+      childNodes: [
+        icon && createElement("div", { childNodes: [makeIconElement(icon, "light")], className: "teriock-chip-icon" }),
+        label && createElement("div", { className: "teriock-chip-label", innerHTML: _loc(label) }),
+      ].filter(Boolean),
+      className: "teriock-chip",
+      ...(tooltip && { dataset: { tooltip, tooltipDirection: "DOWN" } }),
+    })
+  );
+  if (!childNodes.length) { return new Handlebars.SafeString(""); }
+  return new Handlebars.SafeString(createElement("div", { childNodes, className: "teriock-chips" }).outerHTML);
+}
+
+/**
  * Render an info icon that shows a rules tooltip on hover.
  * @param {string} identifier
  * @param {object} [options]
@@ -49,4 +69,4 @@ function makeMediaHelper(src, options) {
   return new Handlebars.SafeString(makeMedia(src, options.hash));
 }
 
-export default { infoIcon, makeIcon: makeIconHelper, makeIconClass, makeMedia: makeMediaHelper };
+export default { chips: chipsHelper, infoIcon, makeIcon: makeIconHelper, makeIconClass, makeMedia: makeMediaHelper };

@@ -1,4 +1,3 @@
-import { Panel } from "../../../../pseudo-documents/_module.mjs";
 import ApplicableEffectSystem from "../applicable-effect-system.mjs";
 
 const { fields } = foundry.data;
@@ -34,10 +33,16 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _metaphysicsTags() {
-    const tags = super._metaphysicsTags;
-    if (this.sustained) { tags.push(this.getStringForProperty("sustained")); }
-    return tags;
+  get _metaphysicsChips() {
+    const chips = super._metaphysicsChips;
+    if (this.sustained) {
+      chips.push({
+        icon: TERIOCK.DISPLAY.icons.manifest.ability.effectType,
+        label: this.getStringForProperty("sustained"),
+        tooltip: "TERIOCK.METAPHYSICS.FIELDS.effectTypes.label",
+      });
+    }
+    return chips;
   }
 
   /** @inheritDoc */
@@ -49,16 +54,20 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
 
   /** @inheritDoc */
   get _panelChips() {
+    const icon = TERIOCK.DISPLAY.icons.manifest.ability.execution;
+    const tooltip = "TERIOCK.EXECUTION.Execution";
     return [
       ...super._panelChips,
-      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.execution, "TERIOCK.EXECUTION.Execution", [
-        this.critical && _loc("TERIOCK.EXECUTED.FIELDS.critical.label"),
-        this.heightened
-        && _loc(`TERIOCK.EXECUTED.HEIGHTENED.${game.i18n.pluralRules.select(this.heightened)}`, {
+      this.critical && { icon, label: "TERIOCK.EXECUTED.FIELDS.critical.label", tooltip },
+      this.heightened
+      && {
+        icon,
+        label: _loc(`TERIOCK.EXECUTED.HEIGHTENED.${game.i18n.pluralRules.select(this.heightened)}`, {
           value: this.heightened,
         }),
-      ]),
-    ];
+        tooltip,
+      },
+    ].filter(Boolean);
   }
 
   /**

@@ -187,7 +187,7 @@ export default class RankSystem
 
   /** @inheritDoc */
   get _maxAvChip() {
-    return { ...super._maxAvChip, label: _loc("TERIOCK.RANK.Details") };
+    return { ...super._maxAvChip, tooltip: "TERIOCK.RANK.Details" };
   }
 
   /** @inheritDoc */
@@ -195,13 +195,14 @@ export default class RankSystem
     return [
       {
         icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
-        label: _loc("TERIOCK.RANK.FIELDS.archetype.label"),
-        wrappers: [getName(`archetype:${this.archetype}`)],
+        label: getName(`archetype:${this.archetype}`),
+        tooltip: "TERIOCK.RANK.FIELDS.archetype.label",
       },
+      { icon: this.classIcon, label: getName(`class:${this.class}`), tooltip: "TERIOCK.RANK.FIELDS.class.label" },
       {
-        icon: this.classIcon,
-        label: _loc("TERIOCK.RANK.FIELDS.class.label"),
-        wrappers: [getName(`class:${this.class}`), _loc("TERIOCK.RANK.Rank", { value: this.number })],
+        icon: TERIOCK.DISPLAY.icons.manifest.document.rank,
+        label: _loc("TERIOCK.RANK.Rank", { value: this.number }),
+        tooltip: "TERIOCK.RANK.FIELDS.number.label",
       },
       ...this._statChips,
       ...super._panelChips,

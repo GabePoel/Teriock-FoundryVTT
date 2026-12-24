@@ -1,6 +1,5 @@
 import { getName } from "../../../../utils/_module.mjs";
 import { levelField, metaphysicsSchema } from "../../../fields/tools/builders.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 /**
  * Data mixin to support metaphysics tags.
@@ -55,41 +54,28 @@ export default function MetaphysicsSystemMixin(Base) {
 
     /**
      * Metaphysics panel chips, one per tag.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _metaphysicsChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const chips = [["powerSources", icons.document.source], ["domains", icons.document.domain], [
-        "elements",
-        icons.document.element,
-      ], ["effectTypes", icons.ability.effectType]];
-      const tags = Object.groupBy(this._metaphysicsTags, t => {
-        const key = t.tooltip?.split(".").at(-2);
-        return chips.some(([k]) => k === key) ? key : "effectTypes";
-      });
-      return chips.flatMap(([k, icon]) => Panel.toChips(icon, `TERIOCK.METAPHYSICS.FIELDS.${k}.label`, tags[k] ?? []));
-    }
-
-    /**
-     * Metaphysics tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _metaphysicsTags() {
       return [
         ...Array.from(this.powerSources).map(t => {
           return {
+            icon: icons.document.source,
             label: TERIOCK.CONFIG.metaphysics.powerSources[t]?.label ?? getName(`source:${t}`),
             tooltip: "TERIOCK.METAPHYSICS.FIELDS.powerSources.label",
           };
         }),
         ...Array.from(this.domains).map(t => {
           return {
+            icon: icons.document.domain,
             label: TERIOCK.CONFIG.metaphysics.domains[t]?.label ?? getName(`domain:${t}`),
             tooltip: "TERIOCK.METAPHYSICS.FIELDS.domains.label",
           };
         }),
         ...Array.from(this.elements).map(t => {
           return {
+            icon: icons.document.element,
             label: TERIOCK.CONFIG.metaphysics.elements[t]?.label ?? getName(`element:${t}`),
             tooltip: "TERIOCK.METAPHYSICS.FIELDS.elements.label",
           };
@@ -97,6 +83,7 @@ export default function MetaphysicsSystemMixin(Base) {
         ...Array.from(this.effectTypes).map(t => {
           const level = this[`${t}Level`];
           return {
+            icon: icons.ability.effectType,
             label: level
               ? TERIOCK.CONFIG.metaphysics[`${t}Levels`][level].label
               : (TERIOCK.CONFIG.metaphysics.effectTypes[t]?.label ?? getName(`effect:${t}`)),

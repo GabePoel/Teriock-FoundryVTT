@@ -102,16 +102,26 @@ export default class FallExecution extends BaseExecution {
   }
 
   /** @inheritDoc */
-  async _buildPanels() {
-    this.panels = [await this._buildJournalPanel({ icon: this.icon })];
-    for (const roll of this.rolls) { this.panels.push(...(await roll.getPanels())); }
+  async _buildChips() {
+    await super._buildChips();
+    this.chips.push({
+      icon: this.icon,
+      label: _loc("TERIOCK.FALL.Distance", { distance: this.distance ?? 0 }),
+      tooltip: "TERIOCK.EXECUTION.TYPES.fall.FIELDS.distance.label",
+    });
+    if (this.water) {
+      this.chips.push({
+        icon: TERIOCK.DISPLAY.icons.manifest.movement.swim,
+        label: "TERIOCK.EXECUTION.TYPES.fall.FIELDS.water.label",
+        tooltip: "TERIOCK.TERRAIN.Terrain",
+      });
+    }
   }
 
   /** @inheritDoc */
-  async _buildTags() {
-    await super._buildTags();
-    this.tags.push(_loc("TERIOCK.FALL.Distance", { distance: this.distance ?? 0 }));
-    if (this.water) { this.tags.push(_loc("TERIOCK.EXECUTION.TYPES.fall.FIELDS.water.label")); }
+  async _buildPanels() {
+    this.panels = [await this._buildJournalPanel({ icon: this.icon })];
+    for (const roll of this.rolls) { this.panels.push(...(await roll.getPanels())); }
   }
 
   /** @inheritDoc */

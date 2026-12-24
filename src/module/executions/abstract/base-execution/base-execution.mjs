@@ -59,6 +59,9 @@ export default class BaseExecution extends BaseDataModel {
   /** @type {object} */
   actorUpdates = {};
 
+  /** @type {Teriock.Display.DisplayChip[]} */
+  chips = [];
+
   /** @type {Record<string, string>} */
   choices = {};
 
@@ -76,9 +79,6 @@ export default class BaseExecution extends BaseDataModel {
 
   /** @type {BaseRoll[]} */
   rolls = [];
-
-  /** @type {string[]} */
-  tags = [];
 
   /**
    * Targeted tokens and the IDs of corresponding rolls.
@@ -182,10 +182,10 @@ export default class BaseExecution extends BaseDataModel {
       speaker: TeriockChatMessage.getSpeaker({ actor: this.actor }),
       system: {
         activations: this.activations,
+        chips: this.chips,
         origin: this.journalEntryPage?.uuid,
         panels: this.panels.filter(Boolean).map(p => new teriock.data.pseudoDocuments.Panel(p)),
         rollData: this.getLocalRollData(),
-        tags: this.tags,
         targets: Array.from(
           this.targets,
           ([{ actor, document }, rollIds]) => ({
@@ -327,6 +327,29 @@ export default class BaseExecution extends BaseDataModel {
   }
 
   /**
+   * Build chips displayed in this execution's chat message.
+   * @returns {Promise<false|void>}
+   */
+  async _buildChips() {
+    if (this.competence.proficient) {
+      this.chips.push({
+        icon: this.competence.icon,
+        label: this.competence.label,
+        tooltip: "TERIOCK.COMPETENCE.Competence",
+      });
+    }
+    for (const [k, v] of Object.entries(this._boostsResolved)) {
+      if (this._hasBoostForCommand(k)) {
+        this.chips.push({
+          icon: TERIOCK.DISPLAY.icons.manifest.roll.boost,
+          label: _loc(`TERIOCK.DICE.BOOSTS.${game.i18n.pluralRules.select(v)}`, { command: k, formula: v }),
+          tooltip: "TERIOCK.DICE.Boost",
+        });
+      }
+    }
+  }
+
+  /**
    * Build the effect activations to attach to this execution's chat message.
    * @returns {Promise<void>}
    */
@@ -410,19 +433,6 @@ export default class BaseExecution extends BaseDataModel {
       const roll = new this.rollClass(this.formula, this.getRollData(), this.rollOptions);
       for (const rollIds of this.targets.values()) { rollIds.add(roll.id); }
       this.rolls.push(roll);
-    }
-  }
-
-  /**
-   * Build tags displayed in this execution's chat message.
-   * @returns {Promise<false|void>}
-   */
-  async _buildTags() {
-    if (this.competence.proficient) { this.tags.push(this.competence.label); }
-    for (const [k, v] of Object.entries(this._boostsResolved)) {
-      if (this._hasBoostForCommand(k)) {
-        this.tags.push(_loc(`TERIOCK.DICE.BOOSTS.${game.i18n.pluralRules.select(v)}`, { command: k, formula: v }));
-      }
     }
   }
 
@@ -662,7 +672,7 @@ export default class BaseExecution extends BaseDataModel {
       if ((await this._evaluateRolls()) === false) { return false; }
       if ((await this._buildPanels()) === false) { return false; }
       if ((await this._buildActivations()) === false) { return false; }
-      if ((await this._buildTags()) === false) { return false; }
+      if ((await this._buildChips()) === false) { return false; }
       if ((await this._createChatMessage()) === false) { return false; }
       if ((await this._prepareUpdates()) === false) { return false; }
       if ((await this._performUpdates()) === false) { return false; }

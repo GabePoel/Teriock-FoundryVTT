@@ -83,17 +83,15 @@ export default function StattedSystemMixin(Base) {
       ];
     }
 
-    /** @returns {Teriock.Panels.PanelChip[]} */
+    /** @returns {Teriock.Display.DisplayChip[]} */
     get _statChips() {
       return POOL_STATS.filter(k => this.statDice[k].hasDice).map(k => ({
         icon: TERIOCK.CONFIG.stat[k].icon,
-        label: _loc("TERIOCK.STAT.StatDice"),
-        wrappers: [
-          _loc("TERIOCK.STAT.DiceCount", {
-            dice: _loc(`TERIOCK.STAT.FIELDS.statDice.${k}.label`),
-            value: this.statDice[k].formula,
-          }),
-        ],
+        label: _loc("TERIOCK.FORMAT.ValuedName", {
+          name: _loc(`TERIOCK.STAT.FIELDS.statDice.${k}.label`),
+          value: this.statDice[k].formula,
+        }),
+        tooltip: "TERIOCK.STAT.StatDice",
       }));
     }
 

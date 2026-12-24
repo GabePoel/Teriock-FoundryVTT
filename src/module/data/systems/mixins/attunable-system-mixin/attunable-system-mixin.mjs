@@ -41,39 +41,22 @@ export default function AttunableSystemMixin(Base) {
 
     /**
      * Attunable panel chip.
-     * @returns {Teriock.Panels.PanelChip}
+     * @returns {Teriock.Display.DisplayChip}
      */
     get _attunableChip() {
       return {
         icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-        label: _loc("TERIOCK.ATTUNABLE.FIELDS.tier.raw.label"),
-        wrappers: this._attunableWrappers,
+        label: _loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier.raw }),
+        tooltip: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
       };
     }
 
     /**
-     * Attunable tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _attunableTags() {
-      const key = this.needsAttunement.toString();
-      const tags = [{ label: `TERIOCK.ATTUNABLE.FIELDS.needsAttunement.${key}` }];
-      if (this.isAttuned) { tags.push({ label: "TERIOCK.ATTUNEMENT.Attuned" }); }
-      return tags.map(t => {
-        return { label: t.label, tooltip: "TYPES.ActiveEffect.attunement" };
-      });
-    }
-
-    /**
-     * Attunable wrappers.
+     * Attunable labels.
      * @returns {string[]}
      */
-    get _attunableWrappers() {
-      const wrappers = [];
-      if (this._shouldShowTierWrapper) {
-        wrappers.push(_loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier.raw }));
-      }
-      return wrappers;
+    get _attunableLabels() {
+      return this._shouldShowTier ? [this._attunableChip.label] : [];
     }
 
     /** @inheritDoc */
@@ -109,7 +92,7 @@ export default function AttunableSystemMixin(Base) {
      * Whether to show the tier wrapper.
      * @returns {boolean}
      */
-    get _shouldShowTierWrapper() {
+    get _shouldShowTier() {
       return FormulaField.exists(this.tier.raw);
     }
 

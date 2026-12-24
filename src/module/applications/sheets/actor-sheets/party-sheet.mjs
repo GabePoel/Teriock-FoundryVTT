@@ -209,18 +209,18 @@ export default class PartySheet extends InventorySheet {
     context = await super._preparePartContext(partId, context, options);
     if (partId === "members") {
       const actors = this.document.system.getVisibleActors("members");
-      const labels = "TERIOCK.ACTOR.SCALING";
+      const labels = "TERIOCK.ACTOR.SCALED";
       context.members = actors.map(actor => {
         const { scaling } = actor.system;
         return {
           actor,
           bars: context.barStats.map(key => this._prepareBar(key, actor.system)),
           scaling: dotJoin([
-            `${_loc(`${labels}.lvl`)} ${scaling.lvl}`,
-            scaling.basis === "br" && `${_loc("TERIOCK.ACTOR.FIELDS.scaling.br.abbreviation")} ${scaling.br}`,
-            `${_loc(`${labels}.rank`)} ${scaling.rank}`,
-            `${_loc(`${labels}.pro`)} ${scaling.p}`,
-            `${_loc(`${labels}.flu`)} ${scaling.f}`,
+            _loc(`${labels}.lvl`, { number: scaling.lvl }),
+            scaling.basis === "br" && _loc(`${labels}.br`, { number: scaling.br }),
+            _loc(`${labels}.rank`, { number: scaling.rank }),
+            _loc(`${labels}.pro`, { number: scaling.p }),
+            _loc(`${labels}.flu`, { number: scaling.f }),
           ]),
         };
       });

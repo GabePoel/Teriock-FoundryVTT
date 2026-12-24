@@ -1,0 +1,42 @@
+@use "../mixins" as mixins;
+
+.teriock-chips {
+  --teriock-chip-border: color-mix(in srgb, var(--color-text-subtle), transparent 75%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  user-select: none;
+
+  .teriock-chip {
+    @include mixins.text-subtle;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--teriock-chip-border);
+    border-radius: 3px;
+    break-inside: avoid;
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    text-align: start;
+    white-space: normal;
+
+    i:not(.fa-inline) {
+      vertical-align: middle;
+    }
+
+    .teriock-chip-icon {
+      @include mixins.centralize;
+      font-size: smaller;
+      padding-inline: 0.4em;
+
+      & + .teriock-chip-label {
+        border-left: 1px solid var(--teriock-chip-border);
+      }
+    }
+
+    .teriock-chip-label {
+      align-content: center;
+      min-width: 0;
+      padding-inline: 0.3em;
+    }
+  }
+}

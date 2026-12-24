@@ -33,7 +33,7 @@ export default function PriceSystemMixin(Base) {
 
     /**
      * Price and rarity chips.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _priceChips() {
       if (this.hasSecrets) { return []; }
@@ -41,16 +41,16 @@ export default function PriceSystemMixin(Base) {
       const level = TERIOCK.CONFIG.rarity.levels[this.rarity];
       return [
         this.price.unitType === "finite"
-        && { icon: TERIOCK.DISPLAY.icons.manifest.stat.gp, label: price.label, wrappers: [this.price.tag] },
-        level && { icon: level.icon, label: rarity.label, wrappers: [level.label] },
+        && { icon: TERIOCK.DISPLAY.icons.manifest.stat.gp, label: this.price.tag, tooltip: price.label },
+        level && { icon: level.icon, label: level.label, tooltip: rarity.label },
       ].filter(Boolean);
     }
 
     /**
-     * Price wrappers.
+     * Price labels.
      * @returns {string[]}
      */
-    get _priceWrappers() {
+    get _priceLabels() {
       if (this.parent.isSecret || this.price.unitType !== "finite" || this.parent.parent?.type !== "inventory") {
         return [];
       }

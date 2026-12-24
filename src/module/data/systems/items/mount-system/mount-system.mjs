@@ -77,10 +77,10 @@ export default class MountSystem
       this.mountType
       && {
         icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
-        label: _loc("TERIOCK.MOUNT.FIELDS.mountType.label"),
-        wrappers: [getName(`mount:${this.mountType}`)],
+        label: getName(`mount:${this.mountType}`),
+        tooltip: "TERIOCK.MOUNT.FIELDS.mountType.label",
       },
-      this._shouldShowTierWrapper && this._attunableChip,
+      this._shouldShowTier && this._attunableChip,
       ...this._priceChips,
       ...this._taxonomyChips,
       ...this._metaphysicsChips,
@@ -103,7 +103,7 @@ export default class MountSystem
     const parts = super.embedParts;
     return Object.assign(parts, {
       subtitle: this.mountType && getName(`mount:${this.mountType}`),
-      text: dotJoin([...this._attunableWrappers, ...this._priceWrappers, parts.text]),
+      text: dotJoin([...this._attunableLabels, ...this._priceLabels, parts.text]),
     });
   }
 

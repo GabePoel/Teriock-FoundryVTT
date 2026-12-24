@@ -14,10 +14,16 @@ export default function AbilityElderSorceryPart(Base) {
    */
   class AbilityElderSorceryPart extends Base {
     /** @inheritDoc */
-    get _metaphysicsTags() {
-      const tags = super._metaphysicsTags;
-      if (this.warded) { tags.push("TERIOCK.ATTACK.FIELDS.warded.label"); }
-      return tags;
+    get _metaphysicsChips() {
+      const chips = super._metaphysicsChips;
+      if (this.warded) {
+        chips.push({
+          icon: TERIOCK.DISPLAY.icons.manifest.ability.effectType,
+          label: "TERIOCK.ATTACK.FIELDS.warded.label",
+          tooltip: "TERIOCK.METAPHYSICS.FIELDS.effectTypes.label",
+        });
+      }
+      return chips;
     }
 
     /**

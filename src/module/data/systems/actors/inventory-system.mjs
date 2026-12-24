@@ -80,8 +80,8 @@ export default class InventorySystem extends BaseActorSystem {
     return Object.assign(await super.getPanelParts(), {
       chips: [{
         icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-        label: _loc("TERIOCK.ABILITY.BasicInformation"),
-        wrappers: [this.containing],
+        label: this.containing,
+        tooltip: "TERIOCK.ABILITY.BasicInformation",
       }],
     });
   }

@@ -40,13 +40,6 @@ export default class BaseEffectSystem
     }];
   }
 
-  /** @inheritDoc */
-  get _statusTags() {
-    const tags = super._statusTags;
-    if (this.needsAttunement) { tags.push("TERIOCK.ATTUNABLE.FIELDS.needsAttunement.true"); }
-    return tags;
-  }
-
   /**
    * Changes to apply to children.
    * @returns {Teriock.Changes.ChildChangeData[]}

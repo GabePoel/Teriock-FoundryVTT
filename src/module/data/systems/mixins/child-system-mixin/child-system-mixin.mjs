@@ -167,14 +167,10 @@ export default function ChildSystemMixin(Base) {
 
     /**
      * Panel chip that shows only this document's kind.
-     * @returns {Teriock.Panels.PanelChip}
+     * @returns {Teriock.Display.DisplayChip}
      */
     get _kindChip() {
-      return {
-        icon: this._kindEntry.icon,
-        label: this.schema.fields.kind.label,
-        wrappers: [_loc(this._kindEntry.label)],
-      };
+      return { icon: this._kindEntry.icon, label: this._kindEntry.label, tooltip: this.schema.fields.kind.label };
     }
 
     /**
@@ -188,17 +184,6 @@ export default function ChildSystemMixin(Base) {
     /** @inheritDoc */
     get _masterText() {
       return this.parent.master?.documentName === "Actor" ? "" : super._masterText;
-    }
-
-    /**
-     * Status tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _statusTags() {
-      return [{
-        label: this.parent.active ? "TERIOCK.SHEETS.Active" : "TERIOCK.SHEETS.Inactive",
-        tooltip: "TERIOCK.CHILD.States",
-      }];
     }
 
     /** @inheritDoc */
@@ -301,8 +286,8 @@ export default function ChildSystemMixin(Base) {
 
     /**
      * Ensure {@link ChildSystem._kindChip} is the first panel chip.
-     * @param {Teriock.Panels.PanelChip[]} [chips]
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @param {Teriock.Display.DisplayChip[]} [chips]
+     * @returns {Teriock.Display.DisplayChip[]}
      * @todo This is clunky and I should do better. The homies deserve better.
      */
     _withKindChip(chips = []) {

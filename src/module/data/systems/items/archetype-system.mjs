@@ -1,5 +1,4 @@
 import { dotJoin, getName, mergeMetadata, mixClasses, omit } from "../../../utils/_module.mjs";
-import { Panel } from "../../pseudo-documents/_module.mjs";
 import { ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin } from "../mixins/_module.mjs";
 import { BaseItemSystem } from "./abstract/_module.mjs";
 
@@ -29,7 +28,11 @@ export default class ArchetypeSystem
 
   /** @inheritDoc */
   get _panelChips() {
-    return Panel.toChips(teriock.data.systems.items.RankSystem.metadata.icon, "TYPES.Item.ranks", this.classNames);
+    return this.classNames.map(label => ({
+      icon: teriock.data.systems.items.RankSystem.metadata.icon,
+      label,
+      tooltip: "TYPES.Item.ranks",
+    }));
   }
 
   /**

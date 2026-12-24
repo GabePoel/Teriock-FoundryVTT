@@ -71,19 +71,21 @@ export default class PropertySystem
   /** @inheritDoc */
   get _panelChips() {
     return [
-      {
+      this.damageType
+      && {
         icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
-        label: _loc("TERIOCK.PROPERTY.Damage"),
-        wrappers: [
-          this.damageType ? getName(`damage:${this.damageType}`) : "",
-          FormulaField.exists(this.extraDamage)
-            ? _loc("TERIOCK.PROPERTY.ExtraDamage", { value: this.extraDamage })
-            : "",
-        ],
+        label: getName(`damage:${this.damageType}`),
+        tooltip: "TERIOCK.PROPERTY.Damage",
+      },
+      FormulaField.exists(this.extraDamage)
+      && {
+        icon: TERIOCK.DISPLAY.icons.manifest.ui.damage,
+        label: _loc("TERIOCK.PROPERTY.ExtraDamage", { value: this.extraDamage }),
+        tooltip: "TERIOCK.PROPERTY.Damage",
       },
       ...this._consumableChips,
       ...this._metaphysicsChips,
-    ];
+    ].filter(Boolean);
   }
 
   /** @inheritDoc */

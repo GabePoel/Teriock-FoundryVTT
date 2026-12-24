@@ -1,4 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import { icons } from "../display/_module.mjs";
 
 export default {
   attributeChange: {
@@ -169,33 +170,67 @@ export default {
   maneuver: {
     active: /** @type {Teriock.Config.ManeuverEntry} */ {
       executionTimes: {
-        a0: { label: "TERIOCK.ABILITY.EXECUTION_TIME.a0", slug: "a0" },
-        a1: { actions: 1, label: "TERIOCK.ABILITY.EXECUTION_TIME.a1", slug: "a1" },
-        a2: { actions: 2, label: "TERIOCK.ABILITY.EXECUTION_TIME.a2", slug: "a2" },
-        a3: { actions: 3, label: "TERIOCK.ABILITY.EXECUTION_TIME.a3", slug: "a3" },
+        a0: { icon: icons.manifest.executionTime.a0, label: "TERIOCK.ABILITY.EXECUTION_TIME.a0", slug: "a0" },
+        a1: {
+          actions: 1,
+          icon: icons.manifest.executionTime.a1,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.a1",
+          slug: "a1",
+        },
+        a2: {
+          actions: 2,
+          icon: icons.manifest.executionTime.a2,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.a2",
+          slug: "a2",
+        },
+        a3: {
+          actions: 3,
+          icon: icons.manifest.executionTime.a3,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.a3",
+          slug: "a3",
+        },
       },
       identifier: "maneuver:active",
       label: "TERIOCK.ABILITY.MANEUVER.active",
     },
     reactive: /** @type {Teriock.Config.ManeuverEntry} */ {
       executionTimes: {
-        r0: { label: "TERIOCK.ABILITY.EXECUTION_TIME.r0", slug: "r0" },
-        r1: { label: "TERIOCK.ABILITY.EXECUTION_TIME.r1", reactions: 1, slug: "r1" },
+        r0: { icon: icons.manifest.executionTime.r0, label: "TERIOCK.ABILITY.EXECUTION_TIME.r0", slug: "r0" },
+        r1: {
+          icon: icons.manifest.executionTime.r1,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.r1",
+          reactions: 1,
+          slug: "r1",
+        },
       },
       identifier: "maneuver:reactive",
       label: "TERIOCK.ABILITY.MANEUVER.reactive",
     },
     passive: /** @type {Teriock.Config.ManeuverEntry} */ {
-      executionTimes: { passive: { label: "TERIOCK.ABILITY.MANEUVER.passive", slug: "passive" } },
+      executionTimes: {
+        passive: { icon: icons.manifest.maneuver.passive, label: "TERIOCK.ABILITY.MANEUVER.passive", slug: "passive" },
+      },
       identifier: "maneuver:passive",
       label: "TERIOCK.ABILITY.MANEUVER.passive",
     },
     slow: /** @type {Teriock.Config.ManeuverEntry} */ {
       executionTimes: {
-        longRest: { label: "TERIOCK.ABILITY.EXECUTION_TIME.longRest", slug: "long-rest" },
-        shortRest: { label: "TERIOCK.ABILITY.EXECUTION_TIME.shortRest", slug: "short-rest" },
+        longRest: {
+          icon: icons.manifest.execution.longRest,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.longRest",
+          slug: "long-rest",
+        },
+        shortRest: {
+          icon: icons.manifest.execution.shortRest,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.shortRest",
+          slug: "short-rest",
+        },
 
-        custom: { label: "TERIOCK.ABILITY.EXECUTION_TIME.custom", slug: "custom" },
+        custom: {
+          icon: icons.manifest.executionTime.custom,
+          label: "TERIOCK.ABILITY.EXECUTION_TIME.custom",
+          slug: "custom",
+        },
       },
       identifier: "maneuver:slow",
       label: "TERIOCK.ABILITY.MANEUVER.slow",

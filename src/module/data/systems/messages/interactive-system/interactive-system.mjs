@@ -2,6 +2,7 @@ import { AffinityMatcher } from "../../../../applications/dialogs/_module.mjs";
 import { HarmRoll } from "../../../../dice/rolls/_module.mjs";
 import { checkActors, mergeMetadata, prefixObject } from "../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../fields/_module.mjs";
+import { chipsField } from "../../../fields/tools/builders.mjs";
 import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { BaseActivation } from "../../../pseudo-documents/activations/abstract/_module.mjs";
 import BaseMessageSystem from "../base-message-system/base-message-system.mjs";
@@ -31,12 +32,12 @@ export default class InteractiveSystem extends BaseMessageSystem {
       activations: new PseudoCollectionField(BaseActivation),
       ammunition: new fields.DocumentUUIDField({ type: "Item" }),
       armament: new fields.DocumentUUIDField({ type: "Item" }),
+      chips: chipsField(),
       img: new fields.FilePathField({ categories: ["IMAGE", "VIDEO"] }),
       origin: new fields.DocumentUUIDField(),
       panels: new PseudoCollectionField(Panel),
       restrictVisibility: new fields.BooleanField({ initial: true }),
       rollData: new fields.TypedObjectField(new fields.AnyField(), { expandKeys: false }),
-      tags: new fields.ArrayField(new fields.StringField()),
       targets: new fields.ArrayField(
         new fields.SchemaField({
           actorUuid: new fields.DocumentUUIDField({ initial: null, nullable: true, type: "Actor" }),
@@ -51,6 +52,14 @@ export default class InteractiveSystem extends BaseMessageSystem {
         }),
       ),
     });
+  }
+
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.tags && !source.chips) {
+      source.chips = source.tags.map(label => ({ label }));
+    }
+    return super.migrateData(source, options);
   }
 
   /**
@@ -93,19 +102,19 @@ export default class InteractiveSystem extends BaseMessageSystem {
   }
 
   /**
+   * Show chips.
+   * @returns {boolean}
+   */
+  get showChips() {
+    return this.chips.length && this.parent.isContentVisible;
+  }
+
+  /**
    * Show panels.
    * @returns {0|boolean}
    */
   get showPanels() {
     return this.panels.size && (this.parent.isAuthor || this.parent.isContentVisible);
-  }
-
-  /**
-   * Show tags.
-   * @returns {boolean}
-   */
-  get showTags() {
-    return this.tags.length && this.parent.isContentVisible;
   }
 
   /** @inheritDoc */
@@ -144,8 +153,8 @@ export default class InteractiveSystem extends BaseMessageSystem {
       panels: await this.#preparePanelContext(),
       showActivations: this.showActivations,
       showAffinities: this.showAffinities,
+      showChips: this.showChips,
       showPanels: this.showPanels,
-      showTags: this.showTags,
       targets: this.parent.isContentVisible
         ? this.targets.filter(t => !this.parent.rolls.some(r => t.rollIds.has(r.id)))
         : [],

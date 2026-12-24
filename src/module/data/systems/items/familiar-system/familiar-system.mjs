@@ -1,6 +1,5 @@
 import { getName, mergeMetadata } from "../../../../utils/_module.mjs";
 import { SlugField } from "../../../fields/_module.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { ContractItemSystem } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -42,15 +41,18 @@ export default class FamiliarSystem extends ContractItemSystem {
 
   /** @inheritDoc */
   get _panelChips() {
+    const actor = fromUuidSync(this.actorUuid);
+    const icons = TERIOCK.DISPLAY.icons.manifest;
     return [
-      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.document.familiar, "TYPES.Item.familiar", [
-        this.actorUuid
-        && { icon: TERIOCK.DISPLAY.icons.manifest.familiar.actor, label: fromUuidSync(this.actorUuid)?.name },
-        this.creatureType
-        && { icon: TERIOCK.DISPLAY.icons.manifest.document.creature, label: getName(`creature:${this.creatureType}`) },
-      ]),
+      actor && { icon: icons.familiar.actor, label: actor.name, tooltip: "TYPES.Item.familiar" },
+      this.creatureType
+      && {
+        icon: icons.document.creature,
+        label: getName(`creature:${this.creatureType}`),
+        tooltip: "TYPES.Item.familiar",
+      },
       ...super._panelChips,
-    ];
+    ].filter(Boolean);
   }
 
   /** @inheritDoc */

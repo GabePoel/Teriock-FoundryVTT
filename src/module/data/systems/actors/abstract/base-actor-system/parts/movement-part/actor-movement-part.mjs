@@ -1,7 +1,6 @@
 import { getName, objectMap } from "../../../../../../../utils/_module.mjs";
 import { MultiChangeField } from "../../../../../../fields/_module.mjs";
 import { terrainsField } from "../../../../../../fields/tools/builders.mjs";
-import { Panel } from "../../../../../../pseudo-documents/_module.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
@@ -73,16 +72,16 @@ export default function ActorMovementPart(Base) {
 
     /**
      * Terrain panel chips, one per terrain.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _terrainChips() {
-      return Panel.toChips(
-        TERIOCK.DISPLAY.icons.manifest.ui.terrain,
-        "TERIOCK.TERRAIN.FIELDS.terrains.label",
-        Array.from(
-          this.terrains,
-          t => ({ label: TERIOCK.CONFIG.terrain.terrains[t]?.label ?? getName(`terrain:${t}`) }),
-        ),
+      return Array.from(
+        this.terrains,
+        t => ({
+          icon: TERIOCK.DISPLAY.icons.manifest.ui.terrain,
+          label: TERIOCK.CONFIG.terrain.terrains[t]?.label ?? getName(`terrain:${t}`),
+          tooltip: "TERIOCK.TERRAIN.FIELDS.terrains.label",
+        }),
       );
     }
 

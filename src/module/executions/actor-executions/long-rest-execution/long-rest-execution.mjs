@@ -27,14 +27,21 @@ export default class LongRestExecution extends ShortRestExecution {
   }
 
   /** @inheritDoc */
-  async _buildTags() {
+  async _buildChips() {
+    const icons = TERIOCK.DISPLAY.icons.manifest.stat;
     const restored = [
-      this.restoreHp && TERIOCK.CONFIG.stat.hp.abbreviation,
-      this.restoreMp && TERIOCK.CONFIG.stat.mp.abbreviation,
-      this.restoreHpDice && _loc("TERIOCK.STAT.FIELDS.statDice.hp.label"),
-      this.restoreMpDice && _loc("TERIOCK.STAT.FIELDS.statDice.mp.label"),
+      this.restoreHp && { icon: icons.hp, name: TERIOCK.CONFIG.stat.hp.abbreviation },
+      this.restoreMp && { icon: icons.mp, name: TERIOCK.CONFIG.stat.mp.abbreviation },
+      this.restoreHpDice && { icon: icons.hpOn, name: _loc("TERIOCK.STAT.FIELDS.statDice.hp.label") },
+      this.restoreMpDice && { icon: icons.mpOn, name: _loc("TERIOCK.STAT.FIELDS.statDice.mp.label") },
     ].filter(Boolean);
-    this.tags.push(...restored.map(name => _loc("TERIOCK.REST.Restored", { name })));
+    this.chips.push(
+      ...restored.map(({ icon, name }) => ({
+        icon,
+        label: _loc("TERIOCK.REST.Restored", { name }),
+        tooltip: "TERIOCK.ABILITY.EXECUTION_TIME.longRest",
+      })),
+    );
   }
 
   /** @inheritDoc */

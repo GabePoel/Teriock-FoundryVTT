@@ -1,5 +1,3 @@
-import { Panel } from "../../../../pseudo-documents/_module.mjs";
-
 /**
  * Ability panel part.
  * @template {MixinBase} T
@@ -14,53 +12,34 @@ export default function AbilityPanelPart(Base) {
     /** @inheritDoc */
     async getPanelParts() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const fieldChip = (key, icon, wrappers) => ({
-        icon,
-        label: _loc(`TERIOCK.ABILITY.FIELDS.${key}.label`),
-        wrappers,
-      });
-      const time = this.maneuver === "slow"
-        ? this.executionTime.slow.tag
-        : TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime.base]?.label;
+      const fieldChip = (key, icon, label) => ({ icon, label, tooltip: `TERIOCK.ABILITY.FIELDS.${key}.label` });
+      const time = TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime.base];
+      const saveAttribute = TERIOCK.CONFIG.attribute[this.featSaveAttribute];
       const chips = this._withKindChip([
-        {
-          icon: icons.executionTime[this.executionTime.base]
-            ?? icons.execution[this.executionTime.base]
-            ?? icons.maneuver[this.maneuver],
-          label: _loc("TERIOCK.ABILITY.FIELDS.executionTime.base.label"),
-          wrappers: [time],
-        },
-        (this.isRanged || this.range.unitType !== "zero") && fieldChip("range", icons.ability.range, [this.range.tag]),
+        fieldChip(
+          "executionTime.base",
+          time?.icon ?? icons.maneuver[this.maneuver],
+          this.maneuver === "slow" ? this.executionTime.slow.tag : time?.label,
+        ),
+        (this.isRanged || this.range.unitType !== "zero") && fieldChip("range", icons.ability.range, this.range.tag),
         this.piercing.value
-        && {
-          icon: this.piercing.icon,
-          label: _loc("TERIOCK.PIERCING.FIELDS.raw.label"),
-          wrappers: [this.piercing.label],
-        },
-        fieldChip("delivery", icons.ability.delivery, [TERIOCK.CONFIG.ability.delivery[this.delivery]?.label]),
-        fieldChip("interaction", icons.interaction[this.interaction] ?? icons.ability.interaction, [
+        && { icon: this.piercing.icon, label: this.piercing.label, tooltip: "TERIOCK.PIERCING.FIELDS.raw.label" },
+        fieldChip("delivery", icons.ability.delivery, TERIOCK.CONFIG.ability.delivery[this.delivery]?.label),
+        fieldChip(
+          "interaction",
+          icons.interaction[this.interaction] ?? icons.ability.interaction,
           TERIOCK.CONFIG.ability.interaction[this.interaction]?.label,
-          this.interaction === "feat" ? TERIOCK.CONFIG.attribute[this.featSaveAttribute]?.abbreviation : "",
-        ]),
-        ...Panel.toChips(
-          icons.ability.target,
-          "TERIOCK.ABILITY.FIELDS.targets.label",
-          Array.from(this.targets, t => TERIOCK.CONFIG.ability.targets[t]?.label),
         ),
-        fieldChip("duration", icons.ability.duration, [this.duration.tag]),
+        this.interaction === "feat" && fieldChip("featSaveAttribute", saveAttribute?.icon, saveAttribute?.abbreviation),
+        ...Array.from(this.targets, t =>
+          fieldChip("targets", icons.ability.target, TERIOCK.CONFIG.ability.targets[t]?.label)),
+        fieldChip("duration", icons.ability.duration, this.duration.tag),
         ...this._expansionChips,
-        ...Panel.toChips(icons.ability.cost, "TERIOCK.ABILITY.FIELDS.costs.label", [
-          ...this._costTagsPrimary,
-          ...Object.entries(TERIOCK.CONFIG.cost.tweaks).filter(([k]) => this.costs.tweaks[k] > 0).map(([k, v]) => ({
-            icon: v.icon,
-            label: _loc("TERIOCK.ABILITY.CostTweak", { label: v.label, value: this.costs.tweaks[k] }),
-          })),
-        ]),
-        ...Panel.toChips(
-          icons.ability.components,
-          "TERIOCK.ABILITY.FIELDS.costs.components.label",
-          this._costTagsComponents,
+        ...this._costChipsPrimary,
+        ...Object.entries(TERIOCK.CONFIG.cost.tweaks).filter(([k]) => this.costs.tweaks[k] > 0).map(([k, v]) =>
+          fieldChip("costs", v.icon, _loc("TERIOCK.ABILITY.CostTweak", { label: v.label, value: this.costs.tweaks[k] }))
         ),
+        ...this._costChipsComponents,
         ...this._consumableChips,
         ...this._provisionChips,
         ...this._metaphysicsChips,

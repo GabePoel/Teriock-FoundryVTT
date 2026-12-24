@@ -1,6 +1,5 @@
 import { getName, mergeMetadata } from "../../../../utils/_module.mjs";
 import { factionsField } from "../../../fields/tools/builders.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 /**
  * Data mixin to support faction affiliations.
@@ -23,24 +22,16 @@ export default function AffiliationSystemMixin(Base) {
 
     /**
      * Affiliation panel chips, one per faction.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _affiliationChips() {
-      return Panel.toChips(
-        TERIOCK.DISPLAY.icons.manifest.document.faction,
-        "TERIOCK.TAXONOMY.Factions",
-        this._affiliationTags,
-      );
-    }
-
-    /**
-     * Affiliation tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _affiliationTags() {
       return Array.from(
         this.affiliations,
-        f => ({ label: getName(`faction:${f}`), tooltip: "TERIOCK.TAXONOMY.Factions" }),
+        f => ({
+          icon: TERIOCK.DISPLAY.icons.manifest.document.faction,
+          label: getName(`faction:${f}`),
+          tooltip: "TERIOCK.TAXONOMY.Factions",
+        }),
       );
     }
 

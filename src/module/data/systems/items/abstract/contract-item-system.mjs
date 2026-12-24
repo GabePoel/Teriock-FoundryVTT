@@ -19,14 +19,14 @@ export default class ContractItemSystem
   /** @inheritDoc */
   get _panelChips() {
     const chips = super._panelChips;
-    if (this._shouldShowTierWrapper) { chips.push(this._attunableChip); }
+    if (this._shouldShowTier) { chips.push(this._attunableChip); }
     return chips;
   }
 
   /** @inheritDoc */
   get embedParts() {
     const parts = super.embedParts;
-    return Object.assign(parts, { text: dotJoin([...this._attunableWrappers, parts.text]) });
+    return Object.assign(parts, { text: dotJoin([...this._attunableLabels, parts.text]) });
   }
 
   /** @inheritDoc */

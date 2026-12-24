@@ -72,8 +72,8 @@ export default class HarmSystem
   get _panelChips() {
     return [{
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
-      label: _loc("TERIOCK.HARM.FIELDS.duration.label"),
-      wrappers: [this.duration.tag],
+      label: this.duration.tag,
+      tooltip: "TERIOCK.HARM.FIELDS.duration.label",
     }, ...this._metaphysicsChips];
   }
 

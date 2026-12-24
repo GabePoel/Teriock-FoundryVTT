@@ -160,12 +160,12 @@ export default class FluencySystem
       ...(await super.getPanelParts()),
       chips: this._withKindChip([{
         icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
-        label: _loc("TERIOCK.FLUENCY.FIELDS.field.label"),
-        wrappers: [TERIOCK.CONFIG.tradecraft.fields[this.field].label],
+        label: TERIOCK.CONFIG.tradecraft.fields[this.field].label,
+        tooltip: "TERIOCK.FLUENCY.FIELDS.field.label",
       }, {
         icon: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].icon,
-        label: _loc("TERIOCK.TRADECRAFT.Tradecraft"),
-        wrappers: [getName(`tradecraft:${this.tradecraft}`)],
+        label: getName(`tradecraft:${this.tradecraft}`),
+        tooltip: "TERIOCK.TRADECRAFT.Tradecraft",
       }]),
     };
   }

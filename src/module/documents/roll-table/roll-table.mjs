@@ -100,11 +100,7 @@ export default class TeriockRollTable extends mixClasses(RollTable, BaseDocument
       blocks: [{ text: this.description, title: this.getFieldForProperty("description").label }],
       chips: [
         this.formula
-        && {
-          icon: TERIOCK.DISPLAY.icons.manifest.ui.formula,
-          label: _loc("TERIOCK.COMMON.Formula"),
-          wrappers: [this.formula],
-        },
+        && { icon: TERIOCK.DISPLAY.icons.manifest.ui.formula, label: this.formula, tooltip: "TERIOCK.COMMON.Formula" },
       ].filter(Boolean),
       icon: TERIOCK.DISPLAY.icons.manifest.document.table,
     });

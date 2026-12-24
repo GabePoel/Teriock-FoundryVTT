@@ -1,6 +1,5 @@
 import { getName } from "../../../../utils/_module.mjs";
 import { levelField, taxonomySchema } from "../../../fields/tools/builders.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 /**
  * Data mixin to support taxonomy tags.
@@ -36,28 +35,16 @@ export default function TaxonomySystemMixin(Base) {
 
     /**
      * Taxonomy panel chips, one per tag.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _taxonomyChips() {
-      const tags = Object.groupBy(
-        this._taxonomyTags,
-        t => t.tooltip.endsWith("families.label") ? "families" : "traits",
-      );
-      return ["families", "traits"].flatMap(k =>
-        Panel.toChips(TERIOCK.DISPLAY.icons.manifest.species[k], `TERIOCK.TAXONOMY.FIELDS.${k}.label`, tags[k] ?? [])
-      );
-    }
-
-    /**
-     * Taxonomy tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _taxonomyTags() {
+      const icons = TERIOCK.DISPLAY.icons.manifest.species;
       const { families, traits, undeadLevel } = this.taxonomy;
       return [
         ...Array.from(
           families,
           f => ({
+            icon: icons.families,
             label: TERIOCK.CONFIG.species.families[f]?.label ?? getName(`family:${f}`),
             tooltip: "TERIOCK.TAXONOMY.FIELDS.families.label",
           }),
@@ -65,12 +52,14 @@ export default function TaxonomySystemMixin(Base) {
         ...Array.from(
           traits,
           t => ({
+            icon: icons.traits,
             label: TERIOCK.CONFIG.species.traits[t]?.label ?? getName(`trait:${t}`),
             tooltip: "TERIOCK.TAXONOMY.FIELDS.traits.label",
           }),
         ),
         ...(undeadLevel
           ? [{
+            icon: icons.traits,
             label: TERIOCK.CONFIG.species.undeadLevels[undeadLevel],
             tooltip: "TERIOCK.TAXONOMY.FIELDS.undeadLevel.label",
           }]

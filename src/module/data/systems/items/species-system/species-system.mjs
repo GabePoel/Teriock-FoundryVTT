@@ -3,7 +3,6 @@ import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { TeriockActor } from "../../../../documents/_module.mjs";
 import { dotJoin, makeIconClass, mergeMetadata, mixClasses, safeInf } from "../../../../utils/_module.mjs";
 import { validateNonZero } from "../../../fields/tools/validators.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 import {
   CompetenceDisplaySystemMixin,
   MetaphysicsSystemMixin,
@@ -141,7 +140,7 @@ export default class SpeciesSystem
   /** @inheritDoc */
   get embedParts() {
     const parts = super.embedParts;
-    parts.text = dotJoin([...Panel.simplifyTags(this._taxonomyTags), parts.text]);
+    parts.text = dotJoin([...this._taxonomyChips.map(c => c.label), parts.text]);
     parts.subtitle = _loc("TYPES.Item.species");
     return parts;
   }

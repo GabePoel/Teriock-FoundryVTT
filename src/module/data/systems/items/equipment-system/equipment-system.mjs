@@ -127,8 +127,8 @@ export default class EquipmentSystem
         ? parts.subtitle
         : this.equipmentType && getName(`equipment:${this.equipmentType}`),
       text: dotJoin([
-        ...this._attunableWrappers,
-        ...this._priceWrappers,
+        ...this._attunableLabels,
+        ...this._priceLabels,
         _loc("TERIOCK.EQUIPMENT.Weight", { value: this.weight.total }),
         parts.text,
       ]),

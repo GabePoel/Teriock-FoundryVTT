@@ -110,6 +110,17 @@ export function formatDynamicSelectOptions(choices = {}, options = {}) {
 }
 
 /**
+ * Format a stat cost like `2 MP` or `₲10`.
+ * @param {string} stat
+ * @param {number|string} amount
+ * @returns {string}
+ */
+export function formatCost(stat, amount) {
+  if (stat === "gp") { return formatGp(amount); }
+  return _loc("TERIOCK.FORMAT.ValuedName", { name: TERIOCK.CONFIG.stat[stat]?.abbreviation, value: amount });
+}
+
+/**
  * Format an amount of gold pieces like `₲10` or `-₲10`.
  * @param {number|string} amount
  * @returns {string}

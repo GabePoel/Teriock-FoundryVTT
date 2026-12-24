@@ -53,10 +53,10 @@ declare global {
      * @todo Make this more like `DEFAULT_OPTIONS`.
      */
     export type EmbedAction = {
-      primary: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
-      secondary?: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
       /** Whether this can be used when the application isn't editable. */
       readonly?: boolean;
+      primary: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
+      secondary?: (event: PointerEvent, options: Teriock.Embeds.EmbedOptions) => Promise<void>;
     };
 
     /**

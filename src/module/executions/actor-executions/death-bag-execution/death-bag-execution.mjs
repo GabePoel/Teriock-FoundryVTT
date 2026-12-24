@@ -1,6 +1,5 @@
 import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
 import { deathBagSchema } from "../../../data/fields/tools/builders.mjs";
-import { Panel } from "../../../data/pseudo-documents/_module.mjs";
 import { BaseRoll } from "../../../dice/rolls/_module.mjs";
 import { DocumentExecution } from "../../abstract/_module.mjs";
 
@@ -25,11 +24,11 @@ export default class DeathBagExecution extends DocumentExecution {
   /** @type {Record<Teriock.Keys.DeathBagStoneColor, number>} */
   pulledStones;
 
+  /** @type {string[]} */
+  startingStoneLabels = [];
+
   /** @type {number} */
   toPullCount = 0;
-
-  /** @type {string[]} */
-  wrappers = [];
 
   /** @inheritDoc */
   get _dialogButtons() {
@@ -82,6 +81,15 @@ export default class DeathBagExecution extends DocumentExecution {
   }
 
   /** @inheritDoc */
+  async _buildChips() {
+    this.chips.push({
+      icon: teriock.data.systems.cards.StoneSystem.metadata.icon,
+      label: _loc("TERIOCK.DEATH_BAG.PulledStones", { count: this.toPullCount }),
+      tooltip: "TERIOCK.DEATH_BAG.DeathBag",
+    });
+  }
+
+  /** @inheritDoc */
   async _buildPanels() {
     this.panels = [];
     let outcome = "";
@@ -105,11 +113,11 @@ export default class DeathBagExecution extends DocumentExecution {
         text: _loc("TERIOCK.DEATH_BAG.DescriptionText"),
         title: _loc("TERIOCK.COMMON.Description"),
       }, { text: outcome, title: _loc("TERIOCK.DEATH_BAG.Outcome") }],
-      chips: Panel.toChips(
-        teriock.data.systems.cards.StoneSystem.metadata.icon,
-        "TERIOCK.DEATH_BAG.InitialStones",
-        this.wrappers,
-      ),
+      chips: this.startingStoneLabels.map(label => ({
+        icon: teriock.data.systems.cards.StoneSystem.metadata.icon,
+        label,
+        tooltip: "TERIOCK.DEATH_BAG.InitialStones",
+      })),
       icon: TERIOCK.DISPLAY.icons.manifest.execution.deathBag,
       img: TERIOCK.DISPLAY.thumbnails.manifest.misc.deathBag,
       name: _loc("TERIOCK.DEATH_BAG.DeathBag"),
@@ -128,12 +136,17 @@ export default class DeathBagExecution extends DocumentExecution {
     /** @type {Teriock.Keys.DeathBagStoneColor[]} */
     const bag = [];
     let totalStonesCount = 0;
-    this.wrappers = [];
+    this.startingStoneLabels = [];
     for (const color of game.settings.get("teriock", "deathBagStoneColors")) {
       startingStones[color] = Math.floor(Math.max(await BaseRoll.getValue(this.stones[color], rollData), 0));
       totalStonesCount += startingStones[color];
       pulledStones[color] = 0;
-      this.wrappers.push(`${startingStones[color]} ${TERIOCK.CONFIG.deathBag.stones[color]?.label}`);
+      this.startingStoneLabels.push(
+        _loc("TERIOCK.FORMAT.ValuedName", {
+          name: TERIOCK.CONFIG.deathBag.stones[color]?.label,
+          value: startingStones[color],
+        }),
+      );
     }
     if (totalStonesCount > 99) {
       ui.notifications.error("TERIOCK.DEATH_BAG.MaxStones", { format: { count: totalStonesCount }, localize: true });
@@ -142,7 +155,7 @@ export default class DeathBagExecution extends DocumentExecution {
     for (const color of Object.keys(startingStones)) {
       for (let i = 0; i < startingStones[color]; i++) { bag.push(color); }
     }
-    this.wrappers.push(_loc("TERIOCK.DEATH_BAG.Total", { count: bag.length }));
+    this.startingStoneLabels.push(_loc("TERIOCK.DEATH_BAG.Total", { count: bag.length }));
     if (bag.length < this.toPullCount) {
       ui.notifications.error("TERIOCK.DEATH_BAG.CannotPull", {
         format: { bagCount: bag.length, toPullCount: this.toPullCount },
@@ -163,11 +176,6 @@ export default class DeathBagExecution extends DocumentExecution {
       pulledCount: this.pulledCount,
       pulledStones: this.pulledStones,
     });
-  }
-
-  /** @inheritDoc */
-  async _buildTags() {
-    this.tags.push(_loc("TERIOCK.DEATH_BAG.PulledStones", { count: this.toPullCount }));
   }
 
   /**

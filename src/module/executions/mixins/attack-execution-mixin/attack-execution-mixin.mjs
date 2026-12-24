@@ -209,6 +209,45 @@ export default function AttackExecutionMixin(Base) {
      * @inheritDoc
      * @returns {Promise<false|void>}
      */
+    async _buildChips() {
+      await super._buildChips();
+      const icons = TERIOCK.DISPLAY.icons.manifest;
+      if (this.isAttack) {
+        if (this.piercing.av0) {
+          this.chips.push({
+            icon: this.piercing.icon,
+            label: this.piercing.label,
+            tooltip: "TERIOCK.PIERCING.FIELDS.raw.label",
+          });
+        }
+        if (this.sb) {
+          this.chips.push({
+            icon: icons.document.style,
+            label: "TERIOCK.ACTOR.SIDEBAR.SB",
+            tooltip: "TERIOCK.ACTOR.FIELDS.offense.sb.label",
+          });
+        }
+      }
+      if (this.warded) {
+        this.chips.push({
+          icon: icons.interaction.attack,
+          label: "TERIOCK.ATTACK.FIELDS.warded.label",
+          tooltip: "TERIOCK.ARMAMENT.Offense",
+        });
+      }
+      if (this.vitals) {
+        this.chips.push({
+          icon: icons.ability.target,
+          label: "TERIOCK.ABILITY.TARGETS.vitals",
+          tooltip: "TERIOCK.ABILITY.FIELDS.targets.label",
+        });
+      }
+    }
+
+    /**
+     * @inheritDoc
+     * @returns {Promise<false|void>}
+     */
     async _buildRolls() {
       if (!this.isAttack) { return super._buildRolls(); }
       const styles = { dice: { classes: ["attack"] }, total: { classes: ["attack"] } };
@@ -245,20 +284,6 @@ export default function AttackExecutionMixin(Base) {
       if (this.rolls.length === 0) {
         this.rolls.push(new ThresholdRoll(this.formula, this.getRollData(), generalRollOptions));
       }
-    }
-
-    /**
-     * @inheritDoc
-     * @returns {Promise<false|void>}
-     */
-    async _buildTags() {
-      await super._buildTags();
-      if (this.isAttack) {
-        if (this.piercing.av0) { this.tags.push(this.piercing.label); }
-        if (this.sb) { this.tags.push(_loc("TERIOCK.ACTOR.SIDEBAR.SB")); }
-      }
-      if (this.warded) { this.tags.push(_loc("TERIOCK.ATTACK.FIELDS.warded.label")); }
-      if (this.vitals) { this.tags.push(_loc("TERIOCK.ABILITY.TARGETS.vitals")); }
     }
 
     /**

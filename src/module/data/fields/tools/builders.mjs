@@ -95,6 +95,18 @@ export function associationsField(options = {}) {
 }
 
 /**
+ * Field that represents chips.
+ * @param {ArrayFieldOptions} [options]
+ * @returns {ArrayField}
+ */
+export function chipsField(options = {}) {
+  return new ArrayField(
+    new SchemaField({ icon: nullStringField(), label: nullStringField(), tooltip: nullStringField() }),
+    { required: false, initial: () => [], ...options },
+  );
+}
+
+/**
  * A string that is initially null.
  * @param {StringFieldOptions} options
  * @returns {StringField}

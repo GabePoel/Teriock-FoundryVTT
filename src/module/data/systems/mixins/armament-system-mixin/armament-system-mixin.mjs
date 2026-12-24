@@ -9,7 +9,6 @@ import {
   DefenseModel,
   documentSettingsModels,
 } from "../../../models/_module.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -109,36 +108,29 @@ export default function ArmamentSystemMixin(Base) {
       return parsed;
     }
 
-    /** @returns {Teriock.Panels.PanelChip[]} */
+    /** @returns {Teriock.Display.DisplayChip[]} */
     get _classificationChips() {
-      return Panel.toChips(
-        TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
-        "TERIOCK.ARMAMENT.FIELDS.classifications.label",
-        this._classificationTags,
+      return Array.from(
+        this.classifications,
+        t => ({
+          icon: TERIOCK.DISPLAY.icons.manifest.equipment.classifications,
+          label: TERIOCK.CONFIG.equipment.classifications[t]?.label ?? getName(`classification:${t}`),
+          tooltip: "TERIOCK.ARMAMENT.FIELDS.classifications.label",
+        }),
       );
     }
 
-    /**
-     * Classification tags.
-     * @returns {Teriock.Display.DisplayTag[]}
-     */
-    get _classificationTags() {
-      return Array.from(this.classifications).map(t => {
-        return {
-          label: TERIOCK.CONFIG.equipment.classifications[t]?.label ?? getName(`classification:${t}`),
-          tooltip: "TERIOCK.ARMAMENT.FIELDS.classifications.label",
-        };
-      });
-    }
-
-    /** @returns {Teriock.Panels.PanelChip[]} */
+    /** @returns {Teriock.Display.DisplayChip[]} */
     get _defenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      return Panel.toChips(icons.interaction.block, "TERIOCK.ARMAMENT.Defense", [
-        this.av.value && { icon: icons.armament.av, label: _loc("TERIOCK.ARMAMENT.AV", { value: this.av.value }) },
-        this.bv.value && { icon: icons.armament.bv, label: this.summarizedBlock },
-        this.spellTurning && _loc("TERIOCK.ARMAMENT.FIELDS.spellTurning.label"),
-      ]);
+      const tooltip = "TERIOCK.ARMAMENT.Defense";
+      return [
+        this.av.value
+        && { icon: icons.armament.av, label: _loc("TERIOCK.ARMAMENT.AV", { value: this.av.value }), tooltip },
+        this.bv.value && { icon: icons.armament.bv, label: this.summarizedBlock, tooltip },
+        this.spellTurning
+        && { icon: icons.interaction.block, label: "TERIOCK.ARMAMENT.FIELDS.spellTurning.label", tooltip },
+      ].filter(Boolean);
     }
 
     /** @inheritDoc */
@@ -181,26 +173,33 @@ export default function ArmamentSystemMixin(Base) {
       ].map(f => ({ group: "combat", ...f }));
     }
 
-    /** @returns {Teriock.Panels.PanelChip[]} */
+    /** @returns {Teriock.Display.DisplayChip[]} */
     get _offenseChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      return Panel.toChips(icons.interaction.attack, "TERIOCK.ARMAMENT.Offense", [
-        this.piercing.value && { icon: this.piercing.icon, label: this.piercing.label },
-        this.damageTag && { icon: icons.ui.damage, label: this.damageTag },
+      const tooltip = "TERIOCK.ARMAMENT.Offense";
+      return [
+        this.piercing.value && { icon: this.piercing.icon, label: this.piercing.label, tooltip },
+        this.damageTag && { icon: icons.ui.damage, label: this.damageTag, tooltip },
         FormulaField.exists(this.hitBonus)
-        && { icon: icons.armament.hitBonus, label: _loc("TERIOCK.ARMAMENT.HitBonus", { value: this.hitBonus }) },
+        && {
+          icon: icons.armament.hitBonus,
+          label: _loc("TERIOCK.ARMAMENT.HitBonus", { value: this.hitBonus }),
+          tooltip,
+        },
         this.attackPenalty
-        && { icon: icons.armament.ap, label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }) },
-        this.warded && _loc("TERIOCK.ATTACK.FIELDS.warded.label"),
-      ]);
+        && { icon: icons.armament.ap, label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }), tooltip },
+        this.warded && { icon: icons.interaction.attack, label: "TERIOCK.ATTACK.FIELDS.warded.label", tooltip },
+      ].filter(Boolean);
     }
 
-    /** @returns {Teriock.Panels.PanelChip[]} */
+    /** @returns {Teriock.Display.DisplayChip[]} */
     get _rangeChips() {
-      return Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ability.range, "TERIOCK.ARMAMENT.FIELDS.range.label", [{
-        icon: TERIOCK.DISPLAY.icons.manifest.armament.reach,
-        label: this.meleeTag,
-      }, this.rangedTag]);
+      const icons = TERIOCK.DISPLAY.icons.manifest;
+      const tooltip = "TERIOCK.ARMAMENT.FIELDS.range.label";
+      return [
+        this.isMelee && { icon: icons.armament.reach, label: this.meleeTag, tooltip },
+        this.isRanged && { icon: icons.ability.range, label: this.rangedTag, tooltip },
+      ].filter(Boolean);
     }
 
     /**
@@ -220,7 +219,7 @@ export default function ArmamentSystemMixin(Base) {
     get embedParts() {
       const parts = super.embedParts;
       return Object.assign(parts, {
-        text: dotJoin([this.damageTag, ...this._defenseChips.flatMap(b => b.wrappers), parts.text]),
+        text: dotJoin([this.damageTag, ...this._defenseChips.map(c => _loc(c.label)), parts.text]),
       });
     }
 
@@ -321,7 +320,7 @@ export default function ArmamentSystemMixin(Base) {
      * @returns {string}
      */
     get summarizedAttack() {
-      return dotJoin(this._offenseChips.flatMap(b => b.wrappers));
+      return dotJoin(this._offenseChips.map(c => _loc(c.label)));
     }
 
     /**

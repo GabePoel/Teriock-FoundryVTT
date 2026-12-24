@@ -42,15 +42,15 @@ export default function ConsumableSystemMixin(Base) {
       });
     }
 
-    /** @returns {Teriock.Panels.PanelChip[]} */
+    /** @returns {Teriock.Display.DisplayChip[]} */
     get _consumableChips() {
       if (!this.consumption.enabled) { return []; }
       const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
-      const label = _loc("TERIOCK.CONSUMABLE.FIELDS.quantity.value.label");
-      return [{ icon, label, wrappers: [this.remainingString] }, {
+      const tooltip = "TERIOCK.CONSUMABLE.FIELDS.quantity.value.label";
+      return [{ icon, label: this.remainingString, tooltip }, {
         icon,
-        label,
-        wrappers: [_loc("TERIOCK.CONSUMABLE.PerUse", { value: this.consumption.amount })],
+        label: _loc("TERIOCK.CONSUMABLE.PerUse", { value: this.consumption.amount }),
+        tooltip,
       }];
     }
 

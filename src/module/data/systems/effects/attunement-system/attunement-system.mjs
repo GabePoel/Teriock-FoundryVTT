@@ -119,8 +119,8 @@ export default class AttunementSystem extends CleanedEffectSystem {
     const parts = await super.getPanelParts();
     parts.chips = this._withKindChip([{
       icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-      label: _loc("TERIOCK.ATTUNABLE.FIELDS.tier.raw.label"),
-      wrappers: [_loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier || 0 })],
+      label: _loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier || 0 }),
+      tooltip: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
     }]);
     if (this.target) {
       parts.associations = [{

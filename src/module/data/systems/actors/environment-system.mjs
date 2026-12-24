@@ -27,7 +27,7 @@ export default class EnvironmentSystem extends BaseActorSystem {
   });
 
   /** @inheritDoc */
-  get _attributeTags() {
+  get _attributeChips() {
     return [];
   }
 

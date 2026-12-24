@@ -1,6 +1,5 @@
 import { dotJoin, mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { documentSettingsModels } from "../../../../models/settings-models/_module.mjs";
-import { Panel } from "../../../../pseudo-documents/_module.mjs";
 import { AffiliationSystemMixin, GmNotesSystemMixin, TaxonomySystemMixin } from "../../../mixins/_module.mjs";
 import AbstractActorSystem from "./abstract-actor-system.mjs";
 import * as parts from "./parts/_module.mjs";
@@ -125,27 +124,40 @@ export default class BaseActorSystem
   }
 
   /**
-   * Labeled tags that represent this actor's attributes.
-   * @returns {Teriock.Display.DisplayTag[]}
+   * Attribute panel chips.
+   * @returns {Teriock.Display.DisplayChip[]}
    */
-  get _attributeTags() {
+  get _attributeChips() {
     return Object.entries(TERIOCK.CONFIG.attribute).map(([k, v]) => ({
       icon: v.icon,
-      label: `${this.attributes[k].score} ${v.abbreviation}`,
+      label: _loc("TERIOCK.FORMAT.ValuedName", { name: v.abbreviation, value: this.attributes[k].score }),
+      tooltip: "TERIOCK.ATTRIBUTE.Attributes",
     }));
   }
 
   /**
-   * Labeled tags that represent how this scales.
-   * @returns {Teriock.Display.DisplayTag[]}
+   * Panel chips that represent how this scales.
+   * @returns {Teriock.Display.DisplayChip[]}
    */
-  get _scalingTags() {
+  get _scalingChips() {
     const icons = TERIOCK.DISPLAY.icons.manifest;
     return [
-      { icon: icons.ui.level, label: _loc("TERIOCK.ACTOR.SCALED.lvl", { number: this.scaling.lvl }) },
+      {
+        icon: icons.ui.level,
+        label: _loc("TERIOCK.ACTOR.SCALED.lvl", { number: this.scaling.lvl }),
+        tooltip: "TERIOCK.ABILITY.BasicInformation",
+      },
       this.scaling.basis === "br"
-      && { icon: icons.species.br, label: _loc("TERIOCK.ACTOR.SCALED.br", { number: this.scaling.br }) },
-      { icon: icons.species.size, label: _loc("TERIOCK.ACTOR.SCALED.size", { number: this.size.value }) },
+      && {
+        icon: icons.species.br,
+        label: _loc("TERIOCK.ACTOR.SCALED.br", { number: this.scaling.br }),
+        tooltip: "TERIOCK.ABILITY.BasicInformation",
+      },
+      {
+        icon: icons.species.size,
+        label: _loc("TERIOCK.ACTOR.SCALED.size", { number: this.size.value }),
+        tooltip: "TERIOCK.ABILITY.BasicInformation",
+      },
     ].filter(Boolean);
   }
 
@@ -154,7 +166,7 @@ export default class BaseActorSystem
     return Object.assign(super.embedParts, {
       makeTooltip: this.parent.isViewer,
       subtitle: this.parent.typeLabel,
-      text: dotJoin(Panel.simplifyTags(this._scalingTags)),
+      text: dotJoin(this._scalingChips.map(c => c.label)),
     });
   }
 
@@ -166,16 +178,7 @@ export default class BaseActorSystem
   /** @inheritDoc */
   async getPanelParts() {
     return Object.assign(await super.getPanelParts(), {
-      chips: [
-        ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.ui.info, "TERIOCK.ABILITY.BasicInformation", this._scalingTags),
-        ...Panel.toChips(
-          TERIOCK.DISPLAY.icons.manifest.interaction.feat,
-          "TERIOCK.ATTRIBUTE.Attributes",
-          this._attributeTags,
-        ),
-        ...this._socialStatusChips,
-        ...this._affiliationChips,
-      ],
+      chips: [...this._scalingChips, ...this._attributeChips, ...this._socialStatusChips, ...this._affiliationChips],
     });
   }
 

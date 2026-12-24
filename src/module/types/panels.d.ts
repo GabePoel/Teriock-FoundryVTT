@@ -2,16 +2,6 @@ import { Color } from "@common/utils/_module.mjs";
 
 declare global {
   namespace Teriock.Panels {
-    /** Pieces of a chip within a panel. */
-    export type PanelChip = {
-      /** Name of FontAwesome icon to display in the chip. */
-      icon: string;
-      /** The label of the chip. */
-      label: string;
-      /** Strings to wrap within the chip. */
-      wrappers: string[];
-    };
-
     /** Pieces of a block within a panel. */
     export type PanelBlock = {
       /** Additional CSS classes to add */
@@ -53,7 +43,7 @@ declare global {
       /** Panel blocks */
       blocks?: Teriock.Panels.PanelBlock[];
       /** Panel chips */
-      chips?: Teriock.Panels.PanelChip[];
+      chips?: Teriock.Display.DisplayChip[];
       /** Additional CSS classes to add */
       classes?: string[];
       /** Automatically collapse this */

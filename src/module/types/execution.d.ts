@@ -54,7 +54,7 @@ declare global {
 
     export type CommandsExecutionOptions = ExecutionOptions & { document?: TeriockActiveEffect | TeriockItem };
 
-    export type AffinityExecutionOptions = ExecutionOptions & { type?: AffinityType, wrappers?: string[] };
+    export type AffinityExecutionOptions = ExecutionOptions & { labels?: string[], type?: AffinityType };
 
     export type ResistanceExecutionOptions = AffinityExecutionOptions & ThresholdExecutionOptions;
 

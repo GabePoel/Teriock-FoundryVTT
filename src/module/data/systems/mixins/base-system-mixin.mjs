@@ -166,7 +166,7 @@ export default function BaseSystemMixin(Base) {
 
     /**
      * Chips to show in a panel.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _panelChips() {
       return [];

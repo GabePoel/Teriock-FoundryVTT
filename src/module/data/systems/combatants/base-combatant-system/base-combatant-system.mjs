@@ -89,21 +89,29 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
     return Object.assign(await super.getPanelParts(), {
       associations: actor?.isViewer ? [Panel.toAssociation([actor], "DOCUMENT.Actor", actor.typeIcon)] : [],
       chips: [
-        { icon: icons.ui.info, label: _loc("TERIOCK.ABILITY.BasicInformation"), wrappers: [this.parent.typeLabel] },
-        ...Panel.toChips(icons.interaction.attack, "TERIOCK.COMBAT.EVENTS.combat", [
-          {
-            icon: icons.maneuver.active,
-            label: _loc(`TERIOCK.COMBATANT.ACTIONS.${pluralRules.select(this.actions)}`, { value: this.actions }),
-          },
-          {
-            icon: icons.maneuver.reactive,
-            label: _loc(`TERIOCK.COMBATANT.REACTIONS.${pluralRules.select(this.reactions)}`, { value: this.reactions }),
-          },
-          { icon: icons.armament.ap, label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }) },
-          Number.isFinite(initiative)
-          && { icon: icons.roll.initiative, label: _loc("TERIOCK.COMBATANT.Initiative", { value: initiative }) },
-        ]),
-      ],
+        { icon: icons.ui.info, label: this.parent.typeLabel, tooltip: "TERIOCK.ABILITY.BasicInformation" },
+        {
+          icon: icons.maneuver.active,
+          label: _loc(`TERIOCK.COMBATANT.ACTIONS.${pluralRules.select(this.actions)}`, { value: this.actions }),
+          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+        },
+        {
+          icon: icons.maneuver.reactive,
+          label: _loc(`TERIOCK.COMBATANT.REACTIONS.${pluralRules.select(this.reactions)}`, { value: this.reactions }),
+          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+        },
+        {
+          icon: icons.armament.ap,
+          label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }),
+          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+        },
+        Number.isFinite(initiative)
+        && {
+          icon: icons.roll.initiative,
+          label: _loc("TERIOCK.COMBATANT.Initiative", { value: initiative }),
+          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+        },
+      ].filter(Boolean),
       color: this.color,
     });
   }

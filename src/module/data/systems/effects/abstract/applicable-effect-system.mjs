@@ -1,7 +1,6 @@
 import { TeriockActiveEffect } from "../../../../documents/_module.mjs";
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { StatusAutomation } from "../../../pseudo-documents/automations/_module.mjs";
 import {
   AffinableSystemMixin,
@@ -68,13 +67,13 @@ export default class ApplicableEffectSystem
 
   /**
    * A panel chip with duration information.
-   * @returns {Teriock.Panels.PanelChip}
+   * @returns {Teriock.Display.DisplayChip}
    */
   get _durationChip() {
     return {
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
-      label: _loc("EFFECT.DURATION.Label"),
-      wrappers: [this.parent.remainingString],
+      label: this.parent.remainingString,
+      tooltip: "EFFECT.DURATION.Label",
     };
   }
 
@@ -85,13 +84,16 @@ export default class ApplicableEffectSystem
 
   /**
    * Panel chips with status information.
-   * @returns {Teriock.Panels.PanelChip[]}
+   * @returns {Teriock.Display.DisplayChip[]}
    */
   get _statusChips() {
-    return Panel.toChips(
-      teriock.data.systems.effects.ConditionSystem.metadata.icon,
-      "TYPES.ActiveEffect.conditions",
-      Array.from(this.parent.statuses, status => CONFIG.statusEffects[status]?.name ?? status),
+    return Array.from(
+      this.parent.statuses,
+      status => ({
+        icon: teriock.data.systems.effects.ConditionSystem.metadata.icon,
+        label: CONFIG.statusEffects[status]?.name ?? status,
+        tooltip: "TYPES.ActiveEffect.conditions",
+      }),
     );
   }
 

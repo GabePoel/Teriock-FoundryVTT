@@ -51,7 +51,7 @@ export default function AbilityInfoPart(Base) {
 
     /**
      * A chip for each provision.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _provisionChips() {
       const p = this.provisions;
@@ -71,8 +71,8 @@ export default function AbilityInfoPart(Base) {
       };
       return Object.keys(shown).filter(k => shown[k]).map(k => ({
         icon: TERIOCK.DISPLAY.icons.manifest.provision[k],
-        label: _loc("TERIOCK.ABILITY.FIELDS.provisions.label"),
-        wrappers: [_loc(labels[k])],
+        label: labels[k],
+        tooltip: "TERIOCK.ABILITY.FIELDS.provisions.label",
       }));
     }
 

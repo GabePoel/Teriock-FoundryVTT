@@ -1,6 +1,5 @@
 import { ApplicableEffectSystem } from "../_module.mjs";
 import { dotJoin, mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -47,12 +46,15 @@ export default class HackSystem extends ApplicableEffectSystem {
       this.part
       && {
         icon: TERIOCK.CONFIG.hack[this.part]?.icon,
-        label: _loc("TYPES.ActiveEffect.hack"),
-        wrappers: [TERIOCK.CONFIG.hack[this.part]?.part],
+        label: TERIOCK.CONFIG.hack[this.part]?.part,
+        tooltip: "TYPES.ActiveEffect.hack",
       },
-      ...Panel.toChips(TERIOCK.DISPLAY.icons.manifest.effect.morganti, "TERIOCK.HACK.FIELDS.permanent.label", [
-        this.permanent && _loc("TERIOCK.HACK.FIELDS.permanent.label"),
-      ]),
+      this.permanent
+      && {
+        icon: TERIOCK.DISPLAY.icons.manifest.effect.morganti,
+        label: "TERIOCK.HACK.FIELDS.permanent.label",
+        tooltip: "TERIOCK.HACK.FIELDS.permanent.label",
+      },
     ].filter(Boolean);
   }
 

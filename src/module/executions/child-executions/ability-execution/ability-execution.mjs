@@ -2,7 +2,14 @@ import { CostPayer } from "../../../applications/dialogs/_module.mjs";
 import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
 import { FormulaField } from "../../../data/fields/_module.mjs";
 import { BaseRoll } from "../../../dice/rolls/_module.mjs";
-import { formatDynamicSelectOptions, mixClasses, objectMap, omit, prefixObject } from "../../../utils/_module.mjs";
+import {
+  formatCost,
+  formatDynamicSelectOptions,
+  mixClasses,
+  objectMap,
+  omit,
+  prefixObject,
+} from "../../../utils/_module.mjs";
 import { DocumentExecution } from "../../abstract/_module.mjs";
 import { AttackExecutionMixin } from "../../mixins/_module.mjs";
 
@@ -274,6 +281,32 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
   }
 
   /** @inheritDoc */
+  async _buildChips() {
+    if (await super._buildChips() === false) { return false; }
+
+    if (this.heightened > 0) {
+      this.chips.push({
+        icon: TERIOCK.DISPLAY.icons.manifest.ability.heightened,
+        label: _loc(`TERIOCK.EXECUTED.HEIGHTENED.${game.i18n.pluralRules.select(this.heightened)}`, {
+          value: this.heightened,
+        }),
+        tooltip: "TERIOCK.EXECUTION.Execution",
+      });
+    }
+    if (this.executionTime !== this.source.system.executionTime.base) {
+      const { icon, label } = TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime];
+      this.chips.push({ icon, label, tooltip: "TERIOCK.ABILITY.FIELDS.executionTime.base.label" });
+    }
+    for (const c of Object.keys(this.costs).filter(c => this.costs[c] > 0)) {
+      this.chips.push({
+        icon: TERIOCK.CONFIG.command[TERIOCK.CONFIG.stat[c]?.command]?.icon,
+        label: _loc("TERIOCK.EFFECT.Spent", { cost: formatCost(c, this.costs[c]) }),
+        tooltip: "TERIOCK.ABILITY.FIELDS.costs.label",
+      });
+    }
+  }
+
+  /** @inheritDoc */
   async _buildRolls() {
     if (this.isAttack) {
       if (this.preventAttack) { return; }
@@ -306,27 +339,6 @@ export default class AbilityExecution extends mixClasses(DocumentExecution, Atta
       }
     }
     return panel;
-  }
-
-  /** @inheritDoc */
-  async _buildTags() {
-    if (await super._buildTags() === false) { return false; }
-
-    if (this.heightened > 0) {
-      this.tags.push(
-        _loc(`TERIOCK.EXECUTED.HEIGHTENED.${game.i18n.pluralRules.select(this.heightened)}`, {
-          value: this.heightened,
-        }),
-      );
-    }
-    if (this.executionTime !== this.source.system.executionTime.base) {
-      this.tags.push(TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime].label);
-    }
-    for (const c of Object.keys(this.costs).filter(c => this.costs[c] > 0)) {
-      this.tags.push(
-        _loc("TERIOCK.EFFECT.Spent", { amount: this.costs[c], label: TERIOCK.CONFIG.stat[c]?.abbreviation }),
-      );
-    }
   }
 
   /**

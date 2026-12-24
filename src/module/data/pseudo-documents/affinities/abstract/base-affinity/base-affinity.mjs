@@ -254,9 +254,9 @@ export default class BaseAffinity
    * @returns {string}
    */
   get typeLabel() {
-    const label = _loc(this._typeConfig?.label ?? "");
-    if (!this._typeConfig?.stacking) { return label; }
-    return _loc("TERIOCK.AFFINITY.StackingLabel", { amount: this.amount, label });
+    const name = _loc(this._typeConfig?.label ?? "");
+    if (!this._typeConfig?.stacking) { return name; }
+    return _loc("TERIOCK.FORMAT.ValuedName", { name, value: this.amount });
   }
 
   /**
@@ -311,11 +311,11 @@ export default class BaseAffinity
   async getPanelParts() {
     const page = await teriock.fromIdentifier(this.identifier);
     return Object.assign(await page?.getPanelParts?.() ?? {}, {
-      chips: [{
+      chips: [this.typeLabel, this.categoryLabel, this.name].filter(Boolean).map(label => ({
         icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
-        label: this.name,
-        wrappers: [this.typeLabel, this.categoryLabel, this.name].filter(Boolean),
-      }],
+        label,
+        tooltip: this.name,
+      })),
       color: this.color,
       icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
       img: this.img,

@@ -48,8 +48,8 @@ export default class ClassSystem extends mixClasses(BasePageSystem, GmNotesSyste
   get _panelChips() {
     return [{
       icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
-      label: _loc("TERIOCK.RANK.FIELDS.archetype.label"),
-      wrappers: [getName(`archetype:${this.archetype}`)],
+      label: getName(`archetype:${this.archetype}`),
+      tooltip: "TERIOCK.RANK.FIELDS.archetype.label",
     }];
   }
 }

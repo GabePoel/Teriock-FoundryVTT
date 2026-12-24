@@ -74,34 +74,24 @@ export default function EquipmentIdentificationPart(Base) {
     }
 
     /**
-     * Identification tags.
-     * @returns {Teriock.Display.DisplayTag[]}
+     * Identification panel chips.
+     * @returns {Teriock.Display.DisplayChip[]}
      */
-    get _identificationTags() {
-      const tags = [];
-      if (this.identification.identified) {
-        tags.push({
-          label: "TERIOCK.EQUIPMENT.FIELDS.identification.identified.label",
-          tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
-        });
-      } else {
-        tags.push({
-          label: "TERIOCK.EQUIPMENT.FIELDS.identification.identified.inverse",
-          tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
-        });
-        if (this.identification.read) {
-          tags.push({
-            label: "TERIOCK.EQUIPMENT.FIELDS.identification.read.label",
-            tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
-          });
-        }
-      }
-      return tags;
+    get _identificationChips() {
+      const { identified, read } = this.identification;
+      return [
+        `TERIOCK.EQUIPMENT.FIELDS.identification.identified.${identified ? "label" : "inverse"}`,
+        !identified && read && "TERIOCK.EQUIPMENT.FIELDS.identification.read.label",
+      ].filter(Boolean).map(label => ({
+        icon: TERIOCK.DISPLAY.icons.manifest.equipment.identify,
+        label,
+        tooltip: "TERIOCK.EQUIPMENT.FIELDS.identification.label",
+      }));
     }
 
     /** @inheritDoc */
-    get _metaphysicsTags() {
-      return this.parent.isSecret ? [] : super._metaphysicsTags;
+    get _metaphysicsChips() {
+      return this.parent.isSecret ? [] : super._metaphysicsChips;
     }
 
     /** @inheritDoc */

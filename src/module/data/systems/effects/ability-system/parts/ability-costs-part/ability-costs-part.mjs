@@ -1,4 +1,4 @@
-import { objectMap } from "../../../../../../utils/_module.mjs";
+import { formatCost, objectMap } from "../../../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField } from "../../../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../../../fields/tools/builders.mjs";
 
@@ -56,30 +56,34 @@ export default function AbilityCostsPart(Base) {
     }
 
     /**
-     * Component cost tags.
-     * @returns {Teriock.Display.DisplayTag[]}
+     * Component cost panel chips.
+     * @returns {Teriock.Display.DisplayChip[]}
      */
-    get _costTagsComponents() {
+    get _costChipsComponents() {
       return Object.entries(TERIOCK.CONFIG.cost.components.keys).filter(([k]) => this.costs.components.has(k)).map((
         [, v],
-      ) => ({ label: v, tooltip: "TERIOCK.ABILITY.FIELDS.costs.components.label" }));
+      ) => ({
+        icon: TERIOCK.DISPLAY.icons.manifest.ability.components,
+        label: v,
+        tooltip: "TERIOCK.ABILITY.FIELDS.costs.components.label",
+      }));
     }
 
     /**
-     * Primary cost tags.
-     * @returns {Teriock.Display.DisplayTag[]}
+     * Primary cost panel chips.
+     * @returns {Teriock.Display.DisplayChip[]}
      */
-    get _costTagsPrimary() {
+    get _costChipsPrimary() {
       return [
         ...Object.entries(TERIOCK.CONFIG.stat).map(([k, v]) => ({
           icon: TERIOCK.CONFIG.command[v.command].icon,
           label: FormulaField.exists(this.costs.primary[k])
-            ? _loc("TERIOCK.ABILITY.ConstantCost", { cost: v.abbreviation, value: this.costs.primary[k] })
+            ? formatCost(k, this.costs.primary[k])
             : this.hasSection(`cost${k.capitalize()}`)
             ? _loc("TERIOCK.ABILITY.VariableCost", { cost: v.abbreviation })
             : "",
           tooltip: "TERIOCK.ABILITY.FIELDS.costs.label",
-        })).filter(t => t.label),
+        })).filter(c => c.label),
       ];
     }
 

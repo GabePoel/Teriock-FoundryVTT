@@ -8,8 +8,8 @@ import { BaseExecution } from "../abstract/_module.mjs";
  * - [Affinity keywords](https://wiki.teriock.com/index.php?title=Category:Affinity_keywords)
  *
  * @property {Affinity | null} affinity
+ * @property {string[]} labels
  * @property {AffinityType} type
- * @property {string[]} wrappers
  */
 export default class AffinityExecution extends BaseExecution {
   /** @inheritDoc */
@@ -52,15 +52,10 @@ export default class AffinityExecution extends BaseExecution {
     this.panels.push({
       _id: foundry.utils.randomID(),
       blocks: [{ text: this.journalEntryPage?.text?.content, title: this.name }],
-      chips: [{ icon: this.icon, label: this.name, wrappers: this.wrappers }, {
-        icon: this.icon,
-        label: this.name,
-        wrappers: [
-          TERIOCK.CONFIG.affinity.types[this.type]?.hex
-            ? _loc("TERIOCK.COMMON.Chosen")
-            : _loc("TERIOCK.COMMON.Automatic"),
-        ],
-      }],
+      chips: [
+        ...this.labels,
+        TERIOCK.CONFIG.affinity.types[this.type]?.hex ? "TERIOCK.COMMON.Chosen" : "TERIOCK.COMMON.Automatic",
+      ].map(label => ({ icon: this.icon, label, tooltip: this.name })),
       collapsed: true,
       color: this.source?.color
         ?? foundry.utils.Color.from(TERIOCK.CONFIG.kind[TERIOCK.CONFIG.affinity.types[this.type]?.kind]?.color),
@@ -79,7 +74,7 @@ export default class AffinityExecution extends BaseExecution {
   _configure(options = {}) {
     super._configure(options);
     this.type = options.type ?? this.source.type ?? "immunity";
-    this.wrappers = options.wrappers
+    this.labels = options.labels
       ?? [
         this.source?.typeLabel,
         this.source?.categoryLabel,

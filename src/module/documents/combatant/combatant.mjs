@@ -109,8 +109,13 @@ export default class TeriockCombatant
   getInitiativeRoll(formula) {
     formula ||= this._getInitiativeFormula();
     const rollData = this.actor?.getRollData() || {};
-    // Tags match `InitiativeExecution`.
-    const rollOptions = { tags: [this.initiativeModel.competence.label] };
+    const { competence } = this.initiativeModel;
+    // Chips match `InitiativeExecution`.
+    const rollOptions = {
+      chips: competence.proficient
+        ? [{ icon: competence.icon, label: competence.label, tooltip: "TERIOCK.COMPETENCE.Competence" }]
+        : [],
+    };
     return new ThresholdRoll(formula, rollData, rollOptions);
   }
 }

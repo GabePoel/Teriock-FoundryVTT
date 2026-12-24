@@ -1,6 +1,5 @@
 import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { socialStatusField } from "../../../fields/tools/builders.mjs";
-import { Panel } from "../../../pseudo-documents/_module.mjs";
 import { AffiliationSystemMixin, ArmorSuppressionSystemMixin } from "../../mixins/_module.mjs";
 import { SimpleItemSystem } from "../abstract/_module.mjs";
 
@@ -37,12 +36,13 @@ export default class BackstorySystem
   get _panelChips() {
     return [
       ...super._panelChips,
-      ...Panel.toChips(
-        TERIOCK.DISPLAY.icons.manifest.socialStatus.level,
-        "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
-        [TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]],
-      ),
-    ];
+      TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]
+      && {
+        icon: TERIOCK.DISPLAY.icons.manifest.socialStatus.level,
+        label: TERIOCK.CONFIG.socialStatus.levels[this.socialStatus].label,
+        tooltip: "TERIOCK.SOCIAL_STATUS.FIELDS.socialStatus.label",
+      },
+    ].filter(Boolean);
   }
 
   /** @inheritDoc */

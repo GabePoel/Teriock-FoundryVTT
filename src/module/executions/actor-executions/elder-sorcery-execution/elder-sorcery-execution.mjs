@@ -72,6 +72,33 @@ export default class ElderSorceryExecution extends DocumentExecution {
   }
 
   /** @inheritDoc */
+  async _buildChips() {
+    await super._buildChips();
+    const icons = TERIOCK.DISPLAY.icons.manifest;
+    if (this.level) {
+      this.chips.push({
+        icon: icons.ui.level,
+        label: _loc("TERIOCK.ELDER_SORCERY.Level", { value: this.level }),
+        tooltip: "TERIOCK.ELDER_SORCERY.ElderSorcery",
+      });
+    }
+    for (const [group, values] of Object.entries(this.values)) {
+      for (const [key, value] of Object.entries(values)) {
+        if (value) {
+          this.chips.push({
+            icon: group === "bonuses" ? icons.roll.boost : icons.roll.deboost,
+            label: _loc("TERIOCK.FORMAT.ValuedName", {
+              name: _loc(this.schema.getField(`${group}.${key}`).label),
+              value: value.signedString(),
+            }),
+            tooltip: this.schema.getField(group).label,
+          });
+        }
+      }
+    }
+  }
+
+  /** @inheritDoc */
   async _buildPanels() {
     this.panels = [await this._buildJournalPanel({ classes: ["elder-sorcery", "es-multi"], icon: this.icon })];
   }
@@ -90,17 +117,6 @@ export default class ElderSorceryExecution extends DocumentExecution {
         thresholds: this._getThresholds(dc),
       });
       this.rolls.push(roll);
-    }
-  }
-
-  /** @inheritDoc */
-  async _buildTags() {
-    await super._buildTags();
-    if (this.level) { this.tags.push(`${_loc(this.schema.getField("level").label)} ${this.level}`); }
-    for (const [group, values] of Object.entries(this.values)) {
-      for (const [key, value] of Object.entries(values)) {
-        if (value) { this.tags.push(`${value.signedString()} ${_loc(this.schema.getField(`${group}.${key}`).label)}`); }
-      }
     }
   }
 

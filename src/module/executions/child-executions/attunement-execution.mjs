@@ -20,9 +20,15 @@ export default class AttunementExecution extends DocumentExecution {
   }
 
   /** @inheritDoc */
-  async _buildTags() {
-    await super._buildTags();
-    if (this.#deattune) { this.tags.push(_loc("TERIOCK.ATTUNEMENT.Deattuned")); }
+  async _buildChips() {
+    await super._buildChips();
+    if (this.#deattune) {
+      this.chips.push({
+        icon: TERIOCK.DISPLAY.icons.manifest.attunable.deattune,
+        label: "TERIOCK.ATTUNEMENT.Deattuned",
+        tooltip: "TYPES.ActiveEffect.attunement",
+      });
+    }
   }
 
   /** @inheritDoc */

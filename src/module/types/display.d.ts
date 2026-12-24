@@ -19,9 +19,15 @@ declare global {
 
     export type DisplayField = string | FancyDisplayField;
 
-    export type FancyDisplayTag = { icon?: string, label: string, tooltip?: string };
-
-    export type DisplayTag = string | Partial<FancyDisplayTag>;
+    /** Pieces of a chip. */
+    export type DisplayChip = {
+      /** Name of the icon to display in the chip. */
+      icon?: string;
+      /** The text of the chip. */
+      label?: string;
+      /** Tooltip that says what kind of thing the chip represents. */
+      tooltip?: string;
+    };
 
     export type EnrichedDisplayField = { enriched: string, label: string, schema: HTMLField, value: string };
   }

@@ -121,30 +121,32 @@ export default function AbilityUsagePart(Base) {
 
     /**
      * Expansion panel chips.
-     * @returns {Teriock.Panels.PanelChip[]}
+     * @returns {Teriock.Display.DisplayChip[]}
      */
     get _expansionChips() {
       const expansion = TERIOCK.CONFIG.ability.expansion[this.expansion.type];
       if (!expansion) { return []; }
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const label = _loc("TERIOCK.ABILITY.FIELDS.expansion.label");
+      const saveAttribute = TERIOCK.CONFIG.attribute[this.expansion.featSaveAttribute];
+      const tooltip = "TERIOCK.ABILITY.FIELDS.expansion.label";
       return [
         {
           icon: icons.expansionDelivery[this.expansion.type] ?? icons.ability.expansion,
-          label,
-          wrappers: [
-            expansion.label,
-            expansion.needsSaveAttribute
-              ? TERIOCK.CONFIG.attribute[this.expansion.featSaveAttribute]?.abbreviation
-              : "",
-          ],
+          label: expansion.label,
+          tooltip,
         },
-        { icon: icons.ability.expansionRange, label, wrappers: [this.expansion.range.tag] },
+        expansion.needsSaveAttribute
+        && {
+          icon: saveAttribute?.icon,
+          label: saveAttribute?.abbreviation,
+          tooltip: "TERIOCK.ABILITY.FIELDS.expansion.featSaveAttribute.label",
+        },
+        { icon: icons.ability.expansionRange, label: this.expansion.range.tag, tooltip },
         FormulaField.exists(this.expansion.cap)
         && {
           icon: icons.ability.expansionCap,
-          label,
-          wrappers: [_loc("TERIOCK.ABILITY.ExpansionCap", { value: this.expansion.cap })],
+          label: _loc("TERIOCK.ABILITY.ExpansionCap", { value: this.expansion.cap }),
+          tooltip,
         },
       ].filter(Boolean);
     }

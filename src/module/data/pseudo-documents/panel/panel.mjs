@@ -1,6 +1,6 @@
 import { TeriockTextEditor } from "../../../applications/ux/_module.mjs";
 import { createElement, makeIconElement, mergeMetadata, toClass, toId } from "../../../utils/_module.mjs";
-import { associationsField, nullStringField } from "../../fields/tools/builders.mjs";
+import { associationsField, chipsField, nullStringField } from "../../fields/tools/builders.mjs";
 import { BasePseudoDocument } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -75,17 +75,7 @@ export default class Panel extends BasePseudoDocument {
         }),
         { required: false, initial: () => [] },
       ),
-      chips: new fields.ArrayField(
-        new fields.SchemaField({
-          icon: new fields.StringField({ initial: "", required: false }),
-          label: new fields.StringField({ blank: true, nullable: true, required: false }),
-          wrappers: new fields.ArrayField(new fields.StringField({ blank: true, nullable: true }), {
-            required: false,
-            initial: () => [],
-          }),
-        }),
-        { required: false, initial: () => [] },
-      ),
+      chips: chipsField(),
       classes: new fields.SetField(new fields.StringField(), { initial: () => [] }),
       collapsed: new fields.BooleanField({ blank: true }),
       color: new fields.ColorField({ blank: true, initial: null, nullable: true, required: false }),
@@ -103,20 +93,12 @@ export default class Panel extends BasePseudoDocument {
   /** @inheritDoc */
   static migrateData(source, options) {
     if (source.bars && !source.chips) { source.chips = source.bars; }
+    if (source.chips) {
+      source.chips = source.chips.flatMap(({ wrappers, ...chip }) =>
+        wrappers ? wrappers.filter(Boolean).map(label => ({ icon: chip.icon, label, tooltip: chip.label })) : chip
+      );
+    }
     return super.migrateData(source, options);
-  }
-
-  /**
-   * Simplify display tags into the plain strings that panel chips use.
-   * @param {Teriock.Display.DisplayTag[]} tags
-   * @returns {string[]}
-   */
-  static simplifyTags(tags) {
-    return tags.map(tag => {
-      if (typeof tag === "string") { return _loc(tag); }
-      if (typeof tag.label === "string") { return _loc(tag.label); }
-      return "";
-    });
   }
 
   /**
@@ -154,21 +136,6 @@ export default class Panel extends BasePseudoDocument {
   }
 
   /**
-   * Make a separate panel chip for each display tag.
-   * @param {string} icon
-   * @param {string} label
-   * @param {Teriock.Display.DisplayTag[]} tags
-   * @returns {Teriock.Panels.PanelChip[]}
-   */
-  static toChips(icon, label, tags) {
-    return tags.filter(Boolean).map(tag => ({
-      icon: tag.icon ?? icon,
-      label: _loc(label),
-      wrappers: this.simplifyTags([tag]),
-    }));
-  }
-
-  /**
    * Enriched panel context.
    * @param {Teriock.Panels.EnrichmentOptions & EnrichmentOptions} [options]
    * @returns {Promise<Teriock.Panels.PanelParts>}
@@ -183,12 +150,6 @@ export default class Panel extends BasePseudoDocument {
     if (options.associations === false) { context.associations = []; }
     if (options.chips === false) { context.chips = []; }
     if (options.blocks === false) { context.blocks = []; }
-    const chips = [];
-    for (const chip of context.chips) {
-      const wrappers = (chip?.wrappers || []).filter(Boolean);
-      if (!wrappers.length) { continue; }
-      chips.push({ icon: chip?.icon, label: chip?.label, wrappers });
-    }
     await Promise.all(
       context.associations.flatMap(association =>
         association.cards.filter(card => card.documentUuid).map(async card => {
@@ -203,7 +164,6 @@ export default class Panel extends BasePseudoDocument {
         })
       ),
     );
-    context.chips = chips;
     if (!context._id || !keepId) {
       context._id = toId(`${this.documentUuid}-${this.name}-${this.img}-${this.icon}`, { hash: true });
     }
