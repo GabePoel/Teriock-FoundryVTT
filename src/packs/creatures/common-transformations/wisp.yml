@@ -112,6 +112,56 @@ items:
           targets:
             - self
         type: ability
+      - _id: RwjS532k4XVKliaI
+        _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.RwjS532k4XVKliaI"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.ea5fdb566d959db3
+        description: >-
+          <p>You count as being @Identifier[keyword:undead]{undead} for the purposes of
+          @Pack[teriock.abilities]{abilities}, @UUID[Compendium.teriock.rules.JournalEntry.damage0000000000]{damage},
+          and other @Identifier[core:effects]{effects}. You also gain @Identifier[ability:ethereal-senses]{Ethereal
+          Senses}, @Identifier[ability:healing-sensitivity]{Healing Sensitivity},
+          @Identifier[ability:slow-mana-drain]{Slow Mana Drain}, @Identifier[ability:undead-mind]{Undead Mind}, and
+          @Identifier[ability:undying-durability]{Undying Durability}.</p><div class="expandable-table"></div>
+        img: systems/teriock/src/assets/thumbnails/ability/minor-undead.webp
+        name: Minor Undead
+        system:
+          automations:
+            - _id: NsrqwDRkj4jGVFQT
+              changeType: typeAdd
+              key: system.traits
+              target: item
+              type: change
+              value:
+                - undead
+            - _id: a4pnEmFEbZTg8Wy2
+              changeType: upgrade
+              key: system.undeadLevel
+              target: item
+              type: change
+              value: "2"
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          elements:
+            - necromancy
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - magical
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Minor Undead
+          slug: minor-undead
+          targets:
+            - self
+        type: ability
       - _id: Qa1ItJcLPMUYi203
         _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.Qa1ItJcLPMUYi203"
         _stats:
@@ -237,6 +287,227 @@ items:
               attribute: mov
               value: -1
         type: ability
+      - _id: tJZkRmvucs2XsU0L
+        _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.tJZkRmvucs2XsU0L"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.iVgITml3cqPn1n2F
+        description: >-
+          <p>You can see and hear spirits and @Identifier[condition:ethereal]{Ethereal}
+          @Pack[teriock.creatures]{creatures} within 120 feet.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/ethereal-senses.webp
+        name: Ethereal Senses
+        system:
+          _sup: RwjS532k4XVKliaI
+          automations:
+            - _id: e789ed5e109ebd1a
+              changeType: upgrade
+              key: system.senses.ethereal
+              priority: 10
+              type: change
+              value: "120"
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          effectTypes:
+            - sensory
+          elements:
+            - necromancy
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - magical
+            - primal
+            - spiritual
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Ethereal Senses
+          slug: ethereal-senses
+          targets:
+            - self
+        type: ability
+      - _id: aruvbSjb2a7zJipv
+        _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.aruvbSjb2a7zJipv"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.646bdfc53ff71572
+        description: >-
+          <p>@Identifier[core:healing]{Healing} can be used to @Identifier[core:damage]{damage} you. If the
+          @Pack[teriock.creatures]{creature} providing you @Identifier[core:healing]{healing} specifies that they are
+          doing so "for @Identifier[core:damage]{damage}" then you roll your <em>largest</em>
+          @Identifier[core:hit-points-and-mana-points]{hit die} and take that much @Identifier[damage:holy]{holy}
+          @Identifier[damage:magic]{magic damage} instead of the normal @Identifier[core:healing]{healing} effect. This
+          does not consume any of your @Identifier[core:hit-points-and-mana-points]{hit dice} and the
+          @Identifier[core:hit-points-and-mana-points]{hit die} can be rolled even if it has already been used.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/healing-sensitivity.webp
+        name: Healing Sensitivity
+        system:
+          _sup: RwjS532k4XVKliaI
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          elements:
+            - necromancy
+          executionTime:
+            base: passive
+          interaction: manifest
+          kind: negative
+          maneuver: passive
+          powerSources:
+            - magical
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Healing Sensitivity
+          slug: healing-sensitivity
+          targets:
+            - self
+        type: ability
+      - _id: nK57HRxPxY2jD2eo
+        _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.nK57HRxPxY2jD2eo"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.0xeUItY3xpmcwjmG
+        description: >-
+          <p>Deal enough @Identifier[drain:mana]{mana drain} to @Identifier[condition:dead]{kill} the
+          @Identifier[core:targets]{target}. If this successfully @Identifier[condition:dead]{kills} the
+          @Identifier[core:targets]{target}, you @Identifier[core:revitalizing]{revitalize}.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/slow-mana-drain.webp
+        name: Slow Mana Drain
+        system:
+          _sup: RwjS532k4XVKliaI
+          automations:
+            - _id: 8XZ7f1wVBuhfreru
+              type: revitalize
+            - _id: VwMG074x6235laJJ
+              amount: 999999
+              command: drain
+              type: take
+          competence:
+            raw: 1
+          delivery: hand
+          effectTypes:
+            - draining
+            - revitalization
+          executionTime:
+            base: 10 Minutes
+            slow:
+              raw: "10"
+              unit: minute
+          interaction: manifest
+          maneuver: slow
+          powerSources:
+            - magical
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Slow Mana Drain
+          slug: slow-mana-drain
+        type: ability
+      - _id: diELsJvo6l9YDgzO
+        _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.diELsJvo6l9YDgzO"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.1e47c2f1c0cd5428
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to being @Identifier[condition:frightened]{frightened} and
+          @Identifier[condition:charmed]{charmed}. The @Identifier[core:effects]{effects} of [[lookup @this.doc.name]]
+          are maintained even if @Identifier[keyword:transformed]{transformed}.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/undead-mind.webp
+        name: Undead Mind
+        system:
+          _sup: RwjS532k4XVKliaI
+          affinities:
+            - _id: EEiHRIyCxZhUuw07
+              category: condition
+              slug: charmed
+              type: immunity
+            - _id: Glnnr440sVehTfZ5
+              category: condition
+              slug: frightened
+              type: immunity
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          effectTypes:
+            - immunity
+          elements:
+            - necromancy
+          executionTime:
+            base: passive
+          interaction: manifest
+          kind: wondrous
+          maneuver: passive
+          powerSources:
+            - magical
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Undead Mind
+          slug: undead-mind
+          targets:
+            - self
+        type: ability
+      - _id: 8zZRBBAZjYp6PtwB
+        _key: "!actors.items.effects!cda2fe02543abcfe.cda2fe02543abcfe.8zZRBBAZjYp6PtwB"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.3a19d7ff7a1f3b26
+        description: >-
+          <p>You are @Identifier[keyword:immunity]{immune} to @Identifier[condition:unconscious]{unconsciousness},
+          @Identifier[condition:suffocating]{suffocating}, and being @Identifier[condition:poisoned]{poisoned}. You do
+          not @Identifier[condition:down]{drop} due to being at negative
+          @Identifier[core:hit-points-and-mana-points]{HP}. You still @Identifier[condition:dead]{die} when you reach
+          half your maximum @Identifier[core:hit-points-and-mana-points]{HP} below zero. You also do not have to
+          @Identifier[core:drowning]{breathe}.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/undying-durability.webp
+        name: Undying Durability
+        system:
+          _sup: RwjS532k4XVKliaI
+          affinities:
+            - _id: HaVjAr78BgQGd92W
+              category: condition
+              slug: poisoned
+              type: immunity
+            - _id: OlGtbdaImhaj6OiM
+              category: condition
+              slug: suffocating
+              type: immunity
+            - _id: W3eMyYlHd3WnCnAm
+              category: condition
+              slug: unconscious
+              type: immunity
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          effectTypes:
+            - immunity
+          elements:
+            - necromancy
+          executionTime:
+            base: passive
+          interaction: manifest
+          kind: wondrous
+          maneuver: passive
+          powerSources:
+            - magical
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Undying Durability
+          slug: undying-durability
+          targets:
+            - self
+        type: ability
     folder: 1aefd4cb128a84f2
     img: systems/teriock/src/assets/thumbnails/creature/wisp.webp
     name: Wisp
@@ -262,7 +533,7 @@ items:
       traits:
         - spectral
         - undead
-      undeadLevel: 3
+      undeadLevel: 2
     type: species
 name: Wisp
 prototypeToken:
