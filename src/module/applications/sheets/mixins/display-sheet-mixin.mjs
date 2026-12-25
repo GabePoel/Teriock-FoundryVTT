@@ -29,8 +29,8 @@ export default function DisplaySheetMixin(Base) {
         template: "teriock/sheets/shared/overview-tab",
         teriock: { previews: ["children"] },
       },
-      details: { scrollable: [".scrollable"], template: "teriock/sheets/shared/details-tab" },
-      widgets: { scrollable: [".scrollable"], template: "teriock/sheets/shared/widgets-tab" },
+      details: { scrollable: [".scrollable.active"], template: "teriock/sheets/shared/details-tab" },
+      widgets: { scrollable: [".scrollable.active"], template: "teriock/sheets/shared/widgets-tab" },
     };
 
     /** @type {Record<string, Partial<ApplicationTabsConfiguration>>} */
