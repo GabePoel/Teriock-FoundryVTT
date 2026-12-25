@@ -20,7 +20,6 @@ declare global {
 
     export type EmbedParts = {
       action?: string;
-      /** Chips and nothing else. */
       chips?: Teriock.Display.DisplayChip[];
       color?: Color;
       draggable?: boolean;
@@ -35,7 +34,6 @@ declare global {
       openable?: boolean;
       parentId?: ID<TeriockActiveEffect | TeriockActor | TeriockItem>;
       shattered?: boolean;
-      /** Name of the parent or source and nothing else. */
       source?: string;
       struck?: boolean;
       title: string;

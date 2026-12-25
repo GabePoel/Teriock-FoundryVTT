@@ -1,6 +1,6 @@
 import { AutomatableSystemMixin, CommonSystemMixin, HierarchySystemMixin } from "../_module.mjs";
 import { TeriockChatMessage } from "../../../../documents/_module.mjs";
-import { makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
+import { dotJoin, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField, MultiChangeField } from "../../../fields/_module.mjs";
 import { ExecutableDataMixin } from "../../../mixins/_module.mjs";
 import { CommonDocumentSettingsModel } from "../../../models/settings-models/_module.mjs";
@@ -184,7 +184,13 @@ export default function ChildSystemMixin(Base) {
 
     /** @inheritDoc */
     get _masterText() {
-      return this.parent.master?.documentName === "Actor" ? "" : super._masterText;
+      const names = [];
+      let master = this.parent.master;
+      while (master && master !== this.parent.top) {
+        names.push(master.fullName || master.name);
+        master = master.master;
+      }
+      return dotJoin(names);
     }
 
     /** @inheritDoc */
