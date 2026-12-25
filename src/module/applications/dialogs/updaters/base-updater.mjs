@@ -6,6 +6,7 @@ const { FormDataExtended } = foundry.applications.ux;
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
+ * @import { ContextMenuEntry } from "@client/applications/ux/context-menu.mjs";
  */
 
 /**
@@ -15,7 +16,7 @@ const { FormDataExtended } = foundry.applications.ux;
 export default class BaseUpdater extends DocumentDialog {
   /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
   static DEFAULT_OPTIONS = {
-    actions: { reset: this._onReset, togglePath: this._onTogglePath },
+    actions: { reset: this._onReset },
     form: { closeOnSubmit: true, submitOnChange: false },
     position: { width: 450 },
     window: { contentClasses: ["standard-form"], minimizable: false, resizable: false },
@@ -32,30 +33,7 @@ export default class BaseUpdater extends DocumentDialog {
    * @this {BaseUpdater}
    */
   static async _onReset() {
-    for (const p of this._dataPaths) {
-      if (p.startsWith("flags.")) {
-        foundry.utils.setProperty(this._currentData, p, undefined);
-        continue;
-      }
-      const field = this.document.getFieldForProperty(p);
-      if (!field) { continue; }
-      foundry.utils.setProperty(this._currentData, p, field.getInitialValue());
-    }
-    await this.render();
-  }
-
-  /**
-   * Toggle whether a path is in one of the special sets of paths.
-   * @param {MouseEvent} _event
-   * @param {HTMLElement} target
-   * @this {BaseUpdater}
-   */
-  static async _onTogglePath(_event, target) {
-    const { path, pathSet } = target.dataset;
-    const paths = this.getPathSet(pathSet);
-    if (paths.has(path)) { paths.delete(path); }
-    else { paths.add(path); }
-    foundry.utils.setProperty(this._currentData, TERIOCK.CONFIG.path[pathSet].fieldPath, paths.toObject());
+    for (const p of this._dataPaths) { this._resetPath(p); }
     await this.render();
   }
 
@@ -132,6 +110,39 @@ export default class BaseUpdater extends DocumentDialog {
   }
 
   /**
+   * Get the context menu entries for a field's path.
+   * @returns {ContextMenuEntry[]}
+   */
+  _getPathContextOptions() {
+    return [
+      {
+        icon: TERIOCK.DISPLAY.icons.manifest.path.copy,
+        label: "TERIOCK.SHEETS.CopyPath",
+        onClick: async (_event, target) => {
+          const text = target.dataset.path;
+          await game.clipboard.copyPlainText(text);
+          ui.notifications.info("TERIOCK.SHEETS.CopiedToClipboard", { format: { text } });
+        },
+      },
+      {
+        icon: TERIOCK.DISPLAY.icons.manifest.ui.reset,
+        label: "SETTINGS.UI.ACTIONS.Reset",
+        onClick: async (_event, target) => {
+          this._resetPath(target.dataset.path);
+          await this.render();
+        },
+      },
+      ...this._pathSets.flatMap(key =>
+        ["on", "off"].map(state => ({
+          ...TERIOCK.CONFIG.path[key][state],
+          onClick: (_event, target) => this._togglePath(key, target.dataset.path),
+          visible: target => this.getPathSet(key).has(target.dataset.path) === (state === "off"),
+        }))
+      ),
+    ];
+  }
+
+  /**
    * Keep the current data consistent.
    */
   _normalizeCurrentData() {}
@@ -151,6 +162,13 @@ export default class BaseUpdater extends DocumentDialog {
   async _onFirstRender(context, options = {}) {
     await super._onFirstRender(context, options);
     this.element.querySelector("button[type='submit']")?.focus();
+    this._createContextMenu(this._getPathContextOptions, ".updater-controls", {
+      eventName: "click",
+      fixed: true,
+      hookName: "getUpdaterPathContextOptions",
+      parentClassHooks: false,
+      relative: "target",
+    });
   }
 
   /**
@@ -206,20 +224,50 @@ export default class BaseUpdater extends DocumentDialog {
 
   /** @inheritDoc */
   _replaceHTML(result, content, options) {
-    const pathSets = Object.fromEntries(this._pathSets.map(k => [k, this.getPathSet(k)]));
-    result.form?.querySelectorAll(".form-fields").forEach(el => {
-      const path = el.querySelector("[name]")?.getAttribute("name");
-      for (const [pathSet, paths] of Object.entries(pathSets)) {
-        const { icon, label } = TERIOCK.CONFIG.path[pathSet][paths.has(path) ? "on" : "off"];
+    if (this._pathSets.length) {
+      result.form?.querySelectorAll(".form-fields").forEach(el =>
         el.append(
           createElement("button", {
-            className: `icon inline-control updater-toggle ${makeIconClass(icon)}`,
-            dataset: { action: "togglePath", path, pathSet, tooltip: label },
+            className: `icon inline-control updater-controls ${
+              makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.controls)
+            }`,
+            dataset: {
+              path: el.querySelector("[name]")?.getAttribute("name"),
+              tooltip: "APPLICATION.TOOLS.ToggleControls",
+            },
+            type: "button",
           }),
-        );
-      }
-    });
+        )
+      );
+    }
     super._replaceHTML(result, content, options);
+  }
+
+  /**
+   * Reset a path's current value to its initial value from the document's schema.
+   * @param {string} path
+   */
+  _resetPath(path) {
+    if (path.startsWith("flags.")) {
+      foundry.utils.setProperty(this._currentData, path, undefined);
+      return;
+    }
+    const field = this.document.getFieldForProperty(path);
+    if (field) { foundry.utils.setProperty(this._currentData, path, field.getInitialValue()); }
+  }
+
+  /**
+   * Toggle whether a path is in one of the document's path sets.
+   * @param {string} key
+   * @param {string} path
+   * @returns {Promise<void>}
+   */
+  async _togglePath(key, path) {
+    const paths = this.getPathSet(key);
+    if (paths.has(path)) { paths.delete(path); }
+    else { paths.add(path); }
+    foundry.utils.setProperty(this._currentData, TERIOCK.CONFIG.path[key].fieldPath, paths.toObject());
+    await this.render();
   }
 
   /**

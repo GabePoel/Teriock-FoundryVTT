@@ -259,6 +259,7 @@ export default {
     templateItems: "ms-category",
   },
   path: {
+    copy: "ms-content-copy",
     fixed: "ms-conversion-path-off",
     preserved: "ms-file-save-off",
     unfixed: "ms-conversion-path",
@@ -393,6 +394,7 @@ export default {
     compendium: "fa-book-atlas",
     configure: "ms-build",
     confirm: "ms-help",
+    controls: "fa-ellipsis-vertical",
     copyUuid: "fa-passport",
     custom: "ms-dashboard-customize",
     damage: "ms-gavel",
