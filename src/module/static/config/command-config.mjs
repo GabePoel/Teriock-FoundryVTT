@@ -9,6 +9,7 @@ import {
   getIcon,
   resolveDocuments,
 } from "../../utils/_module.mjs";
+import { COMPETENCE_LEVELS, COVER_LEVELS } from "../constants.mjs";
 import { icons } from "../display/_module.mjs";
 import * as STATUSES from "../statuses.mjs";
 import affinityConfig from "./affinity-config.mjs";
@@ -507,7 +508,7 @@ const commandConfig = {
     reverse: "uncover",
     slug: "cover",
     operations: (actor, { amount = 1 }) => {
-      const level = Math.min(3, actor.system.cover + amount);
+      const level = Math.min(COVER_LEVELS.FULL, actor.system.cover + amount);
       return buildStatusOperations(actor, { create: [effectConfig.cover[level - 1]], delete: effectConfig.cover });
     },
   },
@@ -881,7 +882,7 @@ const commandConfig = {
     reverse: "cover",
     slug: "uncover",
     operations: (actor, { amount = 1 }) => {
-      const level = Math.max(0, actor.system.cover - amount);
+      const level = Math.max(COVER_LEVELS.NONE, actor.system.cover - amount);
       return buildStatusOperations(actor, { create: [effectConfig.cover[level - 1]], delete: effectConfig.cover });
     },
   },
@@ -933,8 +934,8 @@ const commandConfig = {
         return;
       }
       if (["number", "string"].includes(typeof options.competence)) {
-        options.proficient = Number(options.competence) >= 1;
-        options.fluent = Number(options.competence) >= 2;
+        options.proficient = Number(options.competence) >= COMPETENCE_LEVELS.PROFICIENT;
+        options.fluent = Number(options.competence) >= COMPETENCE_LEVELS.FLUENT;
       }
       await Promise.all(actors.map(async actor => {
         const local = await findBestDocument(options.key, actor);

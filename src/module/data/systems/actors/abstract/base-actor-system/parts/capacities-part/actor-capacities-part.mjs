@@ -37,7 +37,7 @@ export default function ActorCapacitiesPart(Base) {
           light: new fields.NumberField({ initial: 0 }),
           max: new fields.NumberField({ initial: 0 }),
         }, { persisted: false }),
-        encumbranceLevel: new fields.NumberField({ initial: 0, persisted: false }),
+        encumbranceLevel: new fields.NumberField({ initial: TERIOCK.CONST.ENCUMBRANCE_LEVELS.NONE, persisted: false }),
         size: new fields.SchemaField({
           label: new fields.StringField({ initial: "", persisted: false }),
           length: new fields.NumberField({ initial: 0, persisted: false }),
@@ -66,11 +66,15 @@ export default function ActorCapacitiesPart(Base) {
      * Prepare encumbrance level from current weight carried.
      */
     #prepareEncumbrance() {
-      let el = 0;
-      if (this.weight.carried >= this.carryingCapacity.light) { el = 1; }
-      if (this.weight.carried >= this.carryingCapacity.heavy) { el = 2; }
-      if (this.weight.carried >= this.carryingCapacity.max) { el = 3; }
-      this.encumbranceLevel = Math.clamp(this.encumbranceLevel + el, 0, 3);
+      let el = TERIOCK.CONST.ENCUMBRANCE_LEVELS.NONE;
+      if (this.weight.carried >= this.carryingCapacity.light) { el = TERIOCK.CONST.ENCUMBRANCE_LEVELS.LIGHT; }
+      if (this.weight.carried >= this.carryingCapacity.heavy) { el = TERIOCK.CONST.ENCUMBRANCE_LEVELS.HEAVY; }
+      if (this.weight.carried >= this.carryingCapacity.max) { el = TERIOCK.CONST.ENCUMBRANCE_LEVELS.MAX; }
+      this.encumbranceLevel = Math.clamp(
+        this.encumbranceLevel + el,
+        TERIOCK.CONST.ENCUMBRANCE_LEVELS.NONE,
+        TERIOCK.CONST.ENCUMBRANCE_LEVELS.MAX,
+      );
     }
 
     /**
@@ -136,26 +140,14 @@ export default function ActorCapacitiesPart(Base) {
     prepareVirtualEffects() {
       super.prepareVirtualEffects();
       if (
-        this.encumbranceLevel > 0 && this.settings.getSetting("autoEncumbrance")
+        this.encumbranceLevel > TERIOCK.CONST.ENCUMBRANCE_LEVELS.NONE && this.settings.getSetting("autoEncumbrance")
         && !this.isProtected("condition:encumbered")
       ) {
         this.parent.override({ "system.movementSpeed": Math.max(this.movementSpeed - 10, 0) });
-        if (this.encumbranceLevel >= 2) {
+        if (this.encumbranceLevel >= TERIOCK.CONST.ENCUMBRANCE_LEVELS.HEAVY) {
           this._addTrackedCondition("slowed", "TERIOCK.ACTOR.ENCUMBRANCE.2");
         }
-        switch (this.encumbranceLevel) {
-          case 1:
-            this._addTrackedCondition("encumbered", "TERIOCK.ACTOR.ENCUMBRANCE.1");
-            break;
-          case 2:
-            this._addTrackedCondition("encumbered", "TERIOCK.ACTOR.ENCUMBRANCE.2");
-            break;
-          case 3:
-            this._addTrackedCondition("encumbered", "TERIOCK.ACTOR.ENCUMBRANCE.3");
-            break;
-          default:
-            break;
-        }
+        this._addTrackedCondition("encumbered", `TERIOCK.ACTOR.ENCUMBRANCE.${this.encumbranceLevel}`);
       }
     }
   }

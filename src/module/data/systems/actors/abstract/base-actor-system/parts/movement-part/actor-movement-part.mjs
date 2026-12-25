@@ -159,7 +159,7 @@ export default function ActorMovementPart(Base) {
       const rollData = super.getRollData();
       rollData.speed = this.movementSpeed;
       for (const [k, v] of Object.entries(TERIOCK.CONFIG.actor.movement)) {
-        rollData[`speed.${v.slug}`] = this.speedAdjustments[k] || 0;
+        rollData[`speed.${v.slug}`] = this.speedAdjustments[k] || TERIOCK.CONST.SPEED_ADJUSTMENTS.NONE;
       }
       for (const terrain of this.terrains) { rollData[`terrain.${terrain}`] = 1; }
       return rollData;
@@ -210,8 +210,8 @@ function speedField(initial, label) {
     initial,
     integer: true,
     label: _loc("TERIOCK.ACTOR.FIELDS.speedAdjustments.subLabel", { name: _loc(label) }),
-    max: 4,
-    min: 0,
+    max: TERIOCK.CONST.SPEED_ADJUSTMENTS.DOUBLE,
+    min: TERIOCK.CONST.SPEED_ADJUSTMENTS.NONE,
     step: 1,
   });
 }

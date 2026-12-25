@@ -22,7 +22,7 @@ export default class SorcerySystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.sorcery,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.sorcery,
     importable: true,
-    initialCompetence: 1,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     initialKind: "wondrous",
     labelPlural: "TYPES.Item.sorceries",
     tags: { simple: true },

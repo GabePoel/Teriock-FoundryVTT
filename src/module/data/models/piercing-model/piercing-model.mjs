@@ -15,9 +15,9 @@ export default class PiercingModel extends BaseDataModel {
     return {
       raw: new fields.NumberField({
         choices: TERIOCK.CONFIG.piercing.levels,
-        initial: 0,
-        max: 2,
-        min: 0,
+        initial: TERIOCK.CONST.PIERCING_LEVELS.NONE,
+        max: TERIOCK.CONST.PIERCING_LEVELS.UB,
+        min: TERIOCK.CONST.PIERCING_LEVELS.NONE,
         nullable: false,
         required: false,
       }),
@@ -29,7 +29,7 @@ export default class PiercingModel extends BaseDataModel {
    * @returns {boolean}
    */
   get av0() {
-    return this.raw >= 1;
+    return this.raw >= TERIOCK.CONST.PIERCING_LEVELS.AV0;
   }
 
   /** @inheritDoc */
@@ -39,7 +39,7 @@ export default class PiercingModel extends BaseDataModel {
 
   /** @inheritDoc */
   get label() {
-    return this.value >= 1 ? TERIOCK.CONFIG.piercing.levels[this.value].label : "";
+    return this.value >= TERIOCK.CONST.PIERCING_LEVELS.AV0 ? TERIOCK.CONFIG.piercing.levels[this.value].label : "";
   }
 
   /**
@@ -47,7 +47,7 @@ export default class PiercingModel extends BaseDataModel {
    * @returns {boolean}
    */
   get ub() {
-    return this.raw >= 2;
+    return this.raw >= TERIOCK.CONST.PIERCING_LEVELS.UB;
   }
 
   /**
@@ -55,8 +55,8 @@ export default class PiercingModel extends BaseDataModel {
    * @returns {Teriock.System.PiercingLevel}
    */
   get value() {
-    if (this.ub) { return 2; }
-    if (this.av0) { return 1; }
-    return 0;
+    if (this.ub) { return TERIOCK.CONST.PIERCING_LEVELS.UB; }
+    if (this.av0) { return TERIOCK.CONST.PIERCING_LEVELS.AV0; }
+    return TERIOCK.CONST.PIERCING_LEVELS.NONE;
   }
 }

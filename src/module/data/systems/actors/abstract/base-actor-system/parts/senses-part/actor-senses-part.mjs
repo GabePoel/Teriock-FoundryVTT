@@ -72,11 +72,16 @@ export default function ActorSensesPart(Base) {
       this.detection.perceiving ??= this.attributes.per.passive;
       const cache = this.parent._cache;
       const prior = cache.detection ?? {};
-      const lowestLevels = { illusionLevel: 0, transformationLevel: 0 };
+      const lowestLevels = {
+        illusionLevel: TERIOCK.CONST.METAPHYSICS_LEVELS.NONE,
+        transformationLevel: TERIOCK.CONST.METAPHYSICS_LEVELS.NONE,
+      };
       for (const e of this.parent.appliedEffects) {
         if (!e.system.isPassive) { continue; }
         for (const [k, v] of Object.entries(lowestLevels)) {
-          if (e.system[k] > 0 && (!v || e.system[k] < v)) { lowestLevels[k] = e.system[k]; }
+          if (e.system[k] > TERIOCK.CONST.METAPHYSICS_LEVELS.NONE && (!v || e.system[k] < v)) {
+            lowestLevels[k] = e.system[k];
+          }
         }
       }
       const perceivedChange = prior.hiding !== this.detection.hiding

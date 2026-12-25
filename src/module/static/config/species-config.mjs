@@ -1,15 +1,17 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { wikiIndexToConfig } from "../../utils/_module.mjs";
+import { UNDEAD_LEVELS } from "../constants.mjs";
 
 export default {
   families: wikiIndexToConfig("family", "TERIOCK.TAXONOMY.FAMILIES"),
   traits: wikiIndexToConfig("trait", "TERIOCK.TAXONOMY.TRAITS"),
+  // no sort
   undeadLevels: {
-    0: "COMMON.None",
-    1: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.partial",
-    2: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.minor",
-    3: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.full",
-    4: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.greater",
+    [UNDEAD_LEVELS.NONE]: "COMMON.None",
+    [UNDEAD_LEVELS.PARTIAL]: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.partial",
+    [UNDEAD_LEVELS.MINOR]: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.minor",
+    [UNDEAD_LEVELS.FULL]: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.full",
+    [UNDEAD_LEVELS.GREATER]: "TERIOCK.TAXONOMY.UNDEAD_LEVELS.greater",
   },
 };
 

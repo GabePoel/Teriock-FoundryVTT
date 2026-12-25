@@ -27,7 +27,7 @@ export default function AbilityUpgradesPart(Base) {
         upgrades: new fields.SchemaField({
           competence: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: true }),
-            value: competenceField({ initial: 1 }),
+            value: competenceField({ initial: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT }),
           }, { info: "core:competence" }),
           score: new fields.SchemaField({
             attribute: attributeField({ nullable: true, unp: false }),

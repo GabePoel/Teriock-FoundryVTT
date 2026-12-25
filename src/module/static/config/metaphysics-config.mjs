@@ -1,5 +1,6 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
 import { wikiIndexToConfig } from "../../utils/_module.mjs";
+import { METAPHYSICS_LEVELS } from "../constants.mjs";
 import { thumbnails } from "../display/_module.mjs";
 
 /**
@@ -8,15 +9,14 @@ import { thumbnails } from "../display/_module.mjs";
  * @returns {Record<number, { label: string, short: string }>}
  */
 function levels(type) {
-  const entries = ["minor", "full", "greater"].map((
-    level,
-    i,
-  ) => [i + 1, {
-    label: "TERIOCK.METAPHYSICS.TypedLevel",
-    labelData: { level: `TERIOCK.METAPHYSICS.LEVELS.${level}`, type: `TERIOCK.METAPHYSICS.EFFECT_TYPES.${type}` },
-    short: `TERIOCK.METAPHYSICS.LEVELS.${level}`,
-  }]);
-  return { 0: { label: "COMMON.None", short: "COMMON.None" }, ...Object.fromEntries(entries) };
+  const entries = ["minor", "full", "greater"].map(
+    level => [METAPHYSICS_LEVELS[level.toUpperCase()], {
+      label: "TERIOCK.METAPHYSICS.TypedLevel",
+      labelData: { level: `TERIOCK.METAPHYSICS.LEVELS.${level}`, type: `TERIOCK.METAPHYSICS.EFFECT_TYPES.${type}` },
+      short: `TERIOCK.METAPHYSICS.LEVELS.${level}`,
+    }]
+  );
+  return { [METAPHYSICS_LEVELS.NONE]: { label: "COMMON.None", short: "COMMON.None" }, ...Object.fromEntries(entries) };
 }
 
 export default {

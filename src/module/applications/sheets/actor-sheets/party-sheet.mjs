@@ -239,7 +239,15 @@ export default class PartySheet extends InventorySheet {
           return {
             ...tradecraft.tradecrafts[key],
             actor: actors[index],
-            competenceIconClass: competence.levels[Math.clamp(modifier.competence.raw ?? 0, 0, 2)].simpleIconClass,
+            competenceIconClass:
+              competence
+                .levels[
+                  Math.clamp(
+                    modifier.competence.raw ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+                    TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+                    TERIOCK.CONST.COMPETENCE_LEVELS.FLUENT,
+                  )
+                ].simpleIconClass,
             key,
             modifier,
             score: Math.max(...modifiers.map(m => m.score)),

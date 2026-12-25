@@ -22,7 +22,9 @@ export default class InsanitySystem extends ApplicableEffectSystem {
     if (yes === false) { return false; }
 
     this.parent.updateSource(
-      foundry.utils.mergeObject({ system: { effectTypes: ["insanity"], insanityLevel: 1 } }, data),
+      foundry.utils.mergeObject({
+        system: { effectTypes: ["insanity"], insanityLevel: TERIOCK.CONST.METAPHYSICS_LEVELS.MINOR },
+      }, data),
     );
   }
 }

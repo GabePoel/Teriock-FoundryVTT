@@ -390,7 +390,9 @@ export default class BaseExecution extends BaseDataModel {
             const data = foundry.utils.mergeObject(v.data, { showIcon, type }, { inplace: false });
             return {
               _id: foundry.utils.randomID(),
-              competence: { raw: foundry.utils.getProperty(data, "system.competence.raw") ?? 0 },
+              competence: {
+                raw: foundry.utils.getProperty(data, "system.competence.raw") ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+              },
               data,
               name: v.name,
               overrideData: true,
@@ -482,7 +484,7 @@ export default class BaseExecution extends BaseDataModel {
    * @returns {Teriock.System.CompetenceLevel}
    */
   _determineCompetence(options) {
-    let competence = 0;
+    let competence = TERIOCK.CONST.COMPETENCE_LEVELS.NONE;
     if (foundry.utils.hasProperty(options.source, "system.competence.raw")) {
       competence = foundry.utils.getProperty(options.source, "system.competence.raw");
     }

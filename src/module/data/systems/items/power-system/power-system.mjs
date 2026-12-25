@@ -15,7 +15,7 @@ export default class PowerSystem
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.power,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.power,
-    initialCompetence: 1,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     labelPlural: "TYPES.Item.powers",
     type: "power",
   });

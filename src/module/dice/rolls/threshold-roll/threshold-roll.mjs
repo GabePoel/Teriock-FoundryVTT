@@ -5,10 +5,10 @@ class Threshold {
   constructor(data = {}) {
     Object.assign(this, data);
     if (!this.label) {
-      if (this.level === -2) { this.label = "TERIOCK.DICE.CritFailure"; }
-      if (this.level === -1) { this.label = "TERIOCK.DICE.Failure"; }
-      if (this.level === 1) { this.label = "TERIOCK.DICE.Success"; }
-      if (this.level === 2) { this.label = "TERIOCK.DICE.CritSuccess"; }
+      if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_FAILURE) { this.label = "TERIOCK.DICE.CritFailure"; }
+      if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.FAILURE) { this.label = "TERIOCK.DICE.Failure"; }
+      if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.SUCCESS) { this.label = "TERIOCK.DICE.Success"; }
+      if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_SUCCESS) { this.label = "TERIOCK.DICE.CritSuccess"; }
     }
   }
 
@@ -19,7 +19,7 @@ class Threshold {
   label = "";
 
   /** @type {number} */
-  level = 0;
+  level = TERIOCK.CONST.THRESHOLD_LEVELS.NONE;
 
   /** @type {Teriock.Dice.ThresholdTarget} */
   target;
@@ -32,10 +32,10 @@ class Threshold {
    * @returns {string[]}
    */
   get classes() {
-    if (this.level === -2) { return ["crit-failure", "failure"]; }
-    if (this.level === -1) { return ["failure"]; }
-    if (this.level === 1) { return ["success"]; }
-    if (this.level === 2) { return ["crit-success", "success"]; }
+    if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_FAILURE) { return ["crit-failure", "failure"]; }
+    if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.FAILURE) { return ["failure"]; }
+    if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.SUCCESS) { return ["success"]; }
+    if (this.level === TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_SUCCESS) { return ["crit-success", "success"]; }
     return [];
   }
 
@@ -44,8 +44,8 @@ class Threshold {
    * @returns {string|undefined}
    */
   get icon() {
-    if (this.level <= -1) { return TERIOCK.DISPLAY.icons.manifest.ui.disable; }
-    if (this.level >= 1) { return TERIOCK.DISPLAY.icons.manifest.ui.enable; }
+    if (this.level <= TERIOCK.CONST.THRESHOLD_LEVELS.FAILURE) { return TERIOCK.DISPLAY.icons.manifest.ui.disable; }
+    if (this.level >= TERIOCK.CONST.THRESHOLD_LEVELS.SUCCESS) { return TERIOCK.DISPLAY.icons.manifest.ui.enable; }
   }
 
   /**
@@ -88,9 +88,9 @@ export default class ThresholdRoll extends BaseRoll {
    */
   static get defaultOptions() {
     return Object.assign(super.defaultOptions, {
-      thresholds: [{ comparison: "eq", level: -2, target: 1, type: "die" }, {
+      thresholds: [{ comparison: "eq", level: TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_FAILURE, target: 1, type: "die" }, {
         comparison: "eq",
-        level: 2,
+        level: TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_SUCCESS,
         target: 20,
         type: "die",
       }],
@@ -147,7 +147,7 @@ export default class ThresholdRoll extends BaseRoll {
 
   /** @inheritDoc */
   get product() {
-    return this.metThreshold?.level ?? 0;
+    return this.metThreshold?.level ?? TERIOCK.CONST.THRESHOLD_LEVELS.NONE;
   }
 
   /** @inheritDoc */

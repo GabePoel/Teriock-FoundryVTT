@@ -15,7 +15,7 @@ export default class ArchetypeSystem
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.archetype,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.archetype,
-    initialCompetence: 1,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     labelPlural: "TYPES.Item.archetypes",
     tags: { developer: true },
     type: "archetype",

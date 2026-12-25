@@ -27,7 +27,7 @@ export default class CompetenceModel extends BaseDataModel {
    * @returns {boolean}
    */
   get fluent() {
-    return Boolean(this.raw >= 2);
+    return Boolean(this.raw >= TERIOCK.CONST.COMPETENCE_LEVELS.FLUENT);
   }
 
   /**
@@ -63,7 +63,7 @@ export default class CompetenceModel extends BaseDataModel {
    * @returns {boolean}
    */
   get proficient() {
-    return Boolean(this.raw >= 1);
+    return Boolean(this.raw >= TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT);
   }
 
   /**

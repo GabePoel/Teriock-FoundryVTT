@@ -1,4 +1,5 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import { METAPHYSICS_LEVELS } from "../constants.mjs";
 
 const TRANSFORMATION_PRESETS = {
   attributes: ["mov", "per", "snk", "str", "unp"],
@@ -24,19 +25,34 @@ const config = {
   override: { art: { label: "TERIOCK.MORPH.OVERRIDES.art" }, size: { label: "TERIOCK.MORPH.OVERRIDES.size" } },
   // no sort
   presets: {
-    none: { attributes: [], label: "COMMON.None", override: [], resets: [], suppress: [], transformationLevel: 0 },
-    minor: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.METAPHYSICS.LEVELS.minor", transformationLevel: 1 },
-    full: { ...TRANSFORMATION_PRESETS, label: "TERIOCK.METAPHYSICS.LEVELS.full", transformationLevel: 2 },
+    none: {
+      attributes: [],
+      label: "COMMON.None",
+      override: [],
+      resets: [],
+      suppress: [],
+      transformationLevel: METAPHYSICS_LEVELS.NONE,
+    },
+    minor: {
+      ...TRANSFORMATION_PRESETS,
+      label: "TERIOCK.METAPHYSICS.LEVELS.minor",
+      transformationLevel: METAPHYSICS_LEVELS.MINOR,
+    },
+    full: {
+      ...TRANSFORMATION_PRESETS,
+      label: "TERIOCK.METAPHYSICS.LEVELS.full",
+      transformationLevel: METAPHYSICS_LEVELS.FULL,
+    },
     greater: {
       ...TRANSFORMATION_PRESETS,
       attributes: ["int", ...TRANSFORMATION_PRESETS.attributes],
       label: "TERIOCK.METAPHYSICS.LEVELS.greater",
       resets: ["mp", ...TRANSFORMATION_PRESETS.resets],
-      transformationLevel: 3,
+      transformationLevel: METAPHYSICS_LEVELS.GREATER,
     },
     all: {
       label: "TERIOCK.COMMON.All",
-      transformationLevel: 0,
+      transformationLevel: METAPHYSICS_LEVELS.NONE,
       get attributes() {
         return Object.keys(TERIOCK.CONFIG.attribute);
       },

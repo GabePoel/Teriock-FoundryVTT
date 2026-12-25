@@ -42,7 +42,8 @@ export default function AttackSystemMixin(Base) {
      * @returns {Teriock.Display.DisplayField[]}
      */
     get _displayInputsAttack() {
-      const piercing = TERIOCK.CONFIG.piercing.levels[Math.max(this._source.piercing.raw, 1)];
+      const piercing =
+        TERIOCK.CONFIG.piercing.levels[Math.max(this._source.piercing.raw, TERIOCK.CONST.PIERCING_LEVELS.AV0)];
       return [{ path: "system.hitBonus" }, { path: "system.attackPenalty" }, {
         info: piercing.identifier,
         path: "system.piercing.raw",

@@ -118,7 +118,7 @@ export default class TargetAutomation extends BaseAutomation {
       data.base = {
         height: 1,
         hole: this.excludeToken && this.attachToToken,
-        shape: 0,
+        shape: CONST.TOKEN_SHAPES.ELLIPSE_1,
         type: "token",
         width: 1,
         x: 0,

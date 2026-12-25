@@ -11,15 +11,15 @@ declare global {
       /** <schema> Elements of this */
       elements: Set<Teriock.Keys.Element>;
       /** <schema> Level of illusion this causes */
-      illusionLevel: Teriock.Keys.IllusionLevel;
+      illusionLevel: Teriock.Keys.MetaphysicsLevel;
       /** <schema> Level of insanity this causes */
-      insanityLevel: Teriock.Keys.InsanityLevel;
+      insanityLevel: Teriock.Keys.MetaphysicsLevel;
       /** <schema> Power sources that must be available in order for this to work */
       powerSources: Set<Teriock.Keys.Source>;
       /** <schema> Level of transformation this causes */
-      transformationLevel: Teriock.Keys.TransformationLevel;
+      transformationLevel: Teriock.Keys.MetaphysicsLevel;
       /** <schema> Level of vision this causes */
-      visionLevel: Teriock.Keys.VisionLevel;
+      visionLevel: Teriock.Keys.MetaphysicsLevel;
     }
   }
 }

@@ -172,6 +172,14 @@ export default tseslint.config(
           },
         },
         { type: "unsorted", useConfigurationIf: { declarationMatchesPattern: "^PARTS$" } },
+        // For `Object.freeze`.
+        {
+          type: "unsorted",
+          useConfigurationIf: {
+            matchesAstSelector:
+              "VariableDeclarator[id.name=/^[A-Z_]+$/] > CallExpression[callee.property.name='freeze'] > ObjectExpression",
+          },
+        },
         { groups: ["property", "method", "unknown"], order: "asc", partitionByNewLine: true, type: "alphabetical" },
       ],
       "perfectionist/sort-sets": ["error", { order: "asc", type: "alphabetical" }],

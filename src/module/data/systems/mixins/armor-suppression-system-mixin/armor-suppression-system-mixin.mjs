@@ -87,7 +87,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
       if (game.settings.get("teriock", "armorWeakensRanks") && this.isAboveMaxAv) {
         for (const d of [this.parent, ...this.parent.effects]) {
           if (d.system.fixedPaths?.has("system.competence.raw")) { continue; }
-          foundry.utils.setProperty(d, "system.competence.raw", 0);
+          foundry.utils.setProperty(d, "system.competence.raw", TERIOCK.CONST.COMPETENCE_LEVELS.NONE);
           this.#weakened.push(d);
         }
       }
@@ -97,7 +97,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
     prepareDerivedData() {
       super.prepareDerivedData();
       for (const d of this.#weakened) {
-        foundry.utils.setProperty(d.overrides, "system.competence.raw", 0);
+        foundry.utils.setProperty(d.overrides, "system.competence.raw", TERIOCK.CONST.COMPETENCE_LEVELS.NONE);
       }
     }
   }

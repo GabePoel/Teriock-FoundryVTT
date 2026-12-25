@@ -55,7 +55,7 @@ export default class SpeciesSystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.species,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.species,
     importable: true,
-    initialCompetence: 1,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     labelPlural: "TYPES.Item.species",
     type: "species",
   });
@@ -119,7 +119,12 @@ export default class SpeciesSystem
 
   /** @inheritDoc */
   get _color() {
-    const color = { 1: "blue", 2: "green", 3: "purple" }[this.transformationLevel];
+    const color =
+      {
+        [TERIOCK.CONST.METAPHYSICS_LEVELS.FULL]: "green",
+        [TERIOCK.CONST.METAPHYSICS_LEVELS.GREATER]: "purple",
+        [TERIOCK.CONST.METAPHYSICS_LEVELS.MINOR]: "blue",
+      }[this.transformationLevel];
     return color ? TERIOCK.DISPLAY.colors.palette[color] : super._color;
   }
 
@@ -187,10 +192,12 @@ export default class SpeciesSystem
     super.prepareBaseData();
     // Abilities from minor and full transformations are not proficient.
     this.#unproficientAbilities = [];
-    if ([1, 2].includes(this.transformationLevel)) {
+    if (
+      [TERIOCK.CONST.METAPHYSICS_LEVELS.FULL, TERIOCK.CONST.METAPHYSICS_LEVELS.MINOR].includes(this.transformationLevel)
+    ) {
       for (const a of this.parent.previewed.getTypeSync("ability")) {
         if (a.system.fixedPaths.has("system.competence.raw")) { continue; }
-        a.system.competence.raw = 0;
+        a.system.competence.raw = TERIOCK.CONST.COMPETENCE_LEVELS.NONE;
         this.#unproficientAbilities.push(a);
       }
     }
@@ -200,7 +207,7 @@ export default class SpeciesSystem
   prepareDerivedData() {
     super.prepareDerivedData();
     for (const a of this.#unproficientAbilities) {
-      foundry.utils.setProperty(a.overrides, "system.competence.raw", 0);
+      foundry.utils.setProperty(a.overrides, "system.competence.raw", TERIOCK.CONST.COMPETENCE_LEVELS.NONE);
     }
   }
 

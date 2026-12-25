@@ -66,7 +66,14 @@ export default function PlayableActorSheetTradecraftsPart(Base) {
       const { system } = this.document;
       const index = game.packs.get("teriock.playerMacros").index;
       const competenceIconClass = level =>
-        TERIOCK.CONFIG.competence.levels[Math.clamp(level ?? 0, 0, 2)].simpleIconClass;
+        TERIOCK.CONFIG.competence
+          .levels[
+            Math.clamp(
+              level ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+              TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+              TERIOCK.CONST.COMPETENCE_LEVELS.FLUENT,
+            )
+          ].simpleIconClass;
       context.tradecraftPanels = TERIOCK.CONFIG.display.tradecraftPanels.map((panel, i) => ({
         direction: i % 2 ? "RIGHT" : "LEFT",
         label: fields[panel.field].label,

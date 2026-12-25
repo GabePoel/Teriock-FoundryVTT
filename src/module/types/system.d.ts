@@ -2,6 +2,7 @@ import { BaseAutomation } from "../data/pseudo-documents/automations/abstract/_m
 import BaseExecution from "../executions/abstract/base-execution/base-execution.mjs";
 import { AbilityExecution, ArmamentExecution } from "../executions/child-executions/_module.mjs";
 import triggerConfig from "../static/config/trigger-config.mjs";
+import * as CONST from "../static/constants.mjs";
 
 declare global {
   export namespace Teriock.System {
@@ -68,7 +69,7 @@ declare global {
      * - `1`: Proficient
      * - `2`: Fluent
      */
-    export type CompetenceLevel = 0 | 1 | 2;
+    export type CompetenceLevel = typeof CONST.COMPETENCE_LEVELS[keyof typeof CONST.COMPETENCE_LEVELS];
 
     /**
      * Something's piercing level specifies if it's AV0 or UB.
@@ -76,15 +77,17 @@ declare global {
      * - `1`: AV0
      * - `2`: UB
      */
-    export type PiercingLevel = 0 | 1 | 2;
+    export type PiercingLevel = typeof CONST.PIERCING_LEVELS[keyof typeof CONST.PIERCING_LEVELS];
 
     /**
      * Something's edge level specifies if it has a boon or bane.
+     * - `-2`: Double bane
      * - `-1`: Bane
      * - `0`: Neither boon nor bane
      * - `1`: Boon
+     * - `2`: Double boon
      */
-    export type EdgeLevel = -1 | 0 | 1;
+    export type EdgeLevel = typeof CONST.EDGE_LEVELS[keyof typeof CONST.EDGE_LEVELS];
 
     /**
      * A string that can be used in a roll formula.

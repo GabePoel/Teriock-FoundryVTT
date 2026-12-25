@@ -165,7 +165,7 @@ export default function AbilityUsagePart(Base) {
      * @returns {boolean}
      */
     get isBall() {
-      return this.delivery === "missile" && this.piercing.raw === 2;
+      return this.delivery === "missile" && this.piercing.raw === TERIOCK.CONST.PIERCING_LEVELS.UB;
     }
 
     /**
@@ -189,7 +189,7 @@ export default function AbilityUsagePart(Base) {
      * @returns {boolean}
      */
     get isRay() {
-      return this.delivery === "missile" && this.piercing.raw === 1;
+      return this.delivery === "missile" && this.piercing.raw === TERIOCK.CONST.PIERCING_LEVELS.AV0;
     }
 
     /**
@@ -205,7 +205,7 @@ export default function AbilityUsagePart(Base) {
      * @returns {boolean}
      */
     get isTouch() {
-      return this.delivery === "hand" && this.piercing.raw === 2;
+      return this.delivery === "hand" && this.piercing.raw === TERIOCK.CONST.PIERCING_LEVELS.UB;
     }
 
     /**
@@ -275,7 +275,9 @@ export default function AbilityUsagePart(Base) {
 
     /** @inheritDoc */
     prepareCleanupData() {
-      if (!TERIOCK.CONFIG.ability.delivery[this.delivery].allowPiercing) { this.piercing.raw = 0; }
+      if (!TERIOCK.CONFIG.ability.delivery[this.delivery].allowPiercing) {
+        this.piercing.raw = TERIOCK.CONST.PIERCING_LEVELS.NONE;
+      }
       super.prepareCleanupData();
     }
 

@@ -68,7 +68,10 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
   async _drawEffects() {
     await super._drawEffects();
     const promises = [];
-    if (this.document.hasStatusEffect("encumbered") && this.document?.actor?.system.encumbranceLevel > 0) {
+    if (
+      this.document.hasStatusEffect("encumbered")
+      && this.document?.actor?.system.encumbranceLevel > TERIOCK.CONST.ENCUMBRANCE_LEVELS.NONE
+    ) {
       promises.push(this._drawEffect(TERIOCK.STATUSES.conditions.encumbered.img));
     }
     let overlayImg;

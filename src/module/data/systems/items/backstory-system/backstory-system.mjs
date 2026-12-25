@@ -16,7 +16,7 @@ export default class BackstorySystem
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.backstory,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.backstory,
-    initialCompetence: 1,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     initialKind: "neutral",
     labelPlural: "TYPES.Item.backstories",
     type: "backstory",

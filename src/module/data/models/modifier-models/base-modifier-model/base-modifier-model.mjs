@@ -69,7 +69,7 @@ export default class BaseModifierModel extends mixClasses(BaseDataModel, Executa
       circumstance = "",
       competence = new CompetenceModel({ raw: this.metadata.initialCompetence }),
       die = this.metadata.initialDie,
-      edge = 0,
+      edge = TERIOCK.CONST.EDGE_LEVELS.NONE,
       multiplier = this.metadata.initialMultiplier,
       score = this.metadata.initialScore,
       term = "",
@@ -81,7 +81,7 @@ export default class BaseModifierModel extends mixClasses(BaseDataModel, Executa
     if (type === "mod") { return mod; }
     const formula = FormulaField.sum(mod, bonus, circumstance);
     if (type === "formula" || !die) { return formula; }
-    if (!Number.isInteger(edge)) { edge = 0; }
+    if (!Number.isInteger(edge)) { edge = TERIOCK.CONST.EDGE_LEVELS.NONE; }
     const suffix = edge > 0 ? "kh1" : edge < 0 ? "kl1" : "";
     const number = Math.abs(edge) + 1;
     const dieFormula = `${number}${die}${suffix}`;

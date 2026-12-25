@@ -23,7 +23,7 @@ export default function ExecutableDataMixin(Base) {
     static defineSchema(...args) {
       return Object.assign(super.defineSchema(...args), {
         competence: new fields.EmbeddedDataField(CompetenceModel, {
-          initial: () => ({ raw: this.metadata.initialCompetence ?? 0 }),
+          initial: () => ({ raw: this.metadata.initialCompetence ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE }),
         }),
       });
     }

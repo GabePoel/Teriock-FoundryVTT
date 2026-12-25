@@ -27,7 +27,7 @@ export default class FluencySystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.fluency,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.fluency,
     importable: true,
-    initialCompetence: 2,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.FLUENT,
     labelPlural: "TYPES.ActiveEffect.fluencies",
     tags: { executable: true },
     type: "fluency",

@@ -41,7 +41,7 @@ export default class RankSystem
     icon: TERIOCK.DISPLAY.icons.manifest.document.rank,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.rank,
     importable: true,
-    initialCompetence: 1,
+    initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     initialKind: "positive",
     labelPlural: "TYPES.Item.ranks",
     sortPaths: ["system.kindIndex", "system.archetype", "system.class", "system.number", "name", "_stats.createdTime"],

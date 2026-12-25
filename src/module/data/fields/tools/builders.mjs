@@ -148,10 +148,10 @@ export function defaultJSONField(options = {}) {
 export function competenceField(options = {}) {
   return new NumberField({
     choices: TERIOCK.CONFIG.competence.levels,
-    initial: 0,
+    initial: TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
     label: _sloc("TERIOCK.COMPETENCE.Competence"),
-    max: 2,
-    min: 0,
+    max: TERIOCK.CONST.COMPETENCE_LEVELS.FLUENT,
+    min: TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
     nullable: false,
     required: false,
     ...options,

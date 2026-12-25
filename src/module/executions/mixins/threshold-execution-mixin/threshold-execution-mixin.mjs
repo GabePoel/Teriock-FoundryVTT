@@ -40,7 +40,7 @@ export default function ThresholdExecutionMixin(Base) {
           required: true,
         }),
         die: rollableFormulaField({ initial: BaseModifierModel.metadata.initialDie }),
-        edge: new fields.NumberField({ initial: 0, integer: true, nullable: false }),
+        edge: new fields.NumberField({ initial: TERIOCK.CONST.EDGE_LEVELS.NONE, integer: true, nullable: false }),
         multiplier: new fields.NumberField({
           initial: BaseModifierModel.metadata.initialMultiplier,
           integer: true,
@@ -57,44 +57,44 @@ export default function ThresholdExecutionMixin(Base) {
       return [{
         action: "confirm",
         cssClass: "mini-button",
-        default: this.edge < -1,
+        default: this.edge <= TERIOCK.CONST.EDGE_LEVELS.DOUBLE_BANE,
         icon: "fas fa-minus",
         label: "TERIOCK.DICE.DoubleBane",
         name: "double-bane",
         type: "button",
-        callback: () => this.updateSource({ edge: -2 }),
+        callback: () => this.updateSource({ edge: TERIOCK.CONST.EDGE_LEVELS.DOUBLE_BANE }),
       }, {
         action: "confirm",
-        default: this.edge === -1,
+        default: this.edge === TERIOCK.CONST.EDGE_LEVELS.BANE,
         icon: "fas fa-minus",
         label: "TERIOCK.DICE.Bane",
         name: "bane",
         type: "button",
-        callback: () => this.updateSource({ edge: -1 }),
+        callback: () => this.updateSource({ edge: TERIOCK.CONST.EDGE_LEVELS.BANE }),
       }, {
         action: "confirm",
-        default: this.edge === 0,
+        default: this.edge === TERIOCK.CONST.EDGE_LEVELS.NONE,
         icon: "fas fa-dice-d20",
         label: "TERIOCK.COMMON.Normal",
         name: "normal",
-        callback: () => this.updateSource({ edge: 0 }),
+        callback: () => this.updateSource({ edge: TERIOCK.CONST.EDGE_LEVELS.NONE }),
       }, {
         action: "confirm",
-        default: this.edge === 1,
+        default: this.edge === TERIOCK.CONST.EDGE_LEVELS.BOON,
         icon: "fas fa-plus",
         label: "TERIOCK.DICE.Boon",
         name: "boon",
         type: "button",
-        callback: () => this.updateSource({ edge: 1 }),
+        callback: () => this.updateSource({ edge: TERIOCK.CONST.EDGE_LEVELS.BOON }),
       }, {
         action: "confirm",
         cssClass: "mini-button",
-        default: this.edge > 1,
+        default: this.edge >= TERIOCK.CONST.EDGE_LEVELS.DOUBLE_BOON,
         icon: "fas fa-plus",
         label: "TERIOCK.DICE.DoubleBoon",
         name: "double-boon",
         type: "button",
-        callback: () => this.updateSource({ edge: 2 }),
+        callback: () => this.updateSource({ edge: TERIOCK.CONST.EDGE_LEVELS.DOUBLE_BOON }),
       }];
     }
 
@@ -197,7 +197,13 @@ export default function ThresholdExecutionMixin(Base) {
       return {
         flavor: this.flavor,
         thresholds: typeof this.threshold === "number"
-          ? [{ comparison: this.comparison, inverse: true, level: 1, target: this.threshold, type: "roll" }]
+          ? [{
+            comparison: this.comparison,
+            inverse: true,
+            level: TERIOCK.CONST.THRESHOLD_LEVELS.SUCCESS,
+            target: this.threshold,
+            type: "roll",
+          }]
           : [],
       };
     }

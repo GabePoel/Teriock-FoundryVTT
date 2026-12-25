@@ -369,7 +369,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
 
   /** @inheritDoc */
   async getTokenDocument(data = {}, options = {}) {
-    if (game.canvas?.scene?.grid?.type === 0) { data.shape ??= 0; }
+    if (game.canvas?.scene?.grid?.type === CONST.GRID_TYPES.GRIDLESS) { data.shape ??= CONST.TOKEN_SHAPES.ELLIPSE_1; }
     return super.getTokenDocument(data, options);
   }
 

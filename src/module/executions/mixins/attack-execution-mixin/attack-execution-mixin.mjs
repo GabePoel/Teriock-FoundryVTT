@@ -83,7 +83,7 @@ export default function AttackExecutionMixin(Base) {
      * @returns {Teriock.System.PiercingLevel}
      */
     get _basePiercing() {
-      return this.actor?.system.offense.piercing.raw ?? 0;
+      return this.actor?.system.offense.piercing.raw ?? TERIOCK.CONST.PIERCING_LEVELS.NONE;
     }
 
     /**
@@ -272,7 +272,7 @@ export default function AttackExecutionMixin(Base) {
           rollOptions.thresholds = [...ThresholdRoll.defaultOptions.thresholds, {
             comparison,
             inverse: true,
-            level: 1,
+            level: TERIOCK.CONST.THRESHOLD_LEVELS.SUCCESS,
             target: threshold,
             type: "roll",
           }];

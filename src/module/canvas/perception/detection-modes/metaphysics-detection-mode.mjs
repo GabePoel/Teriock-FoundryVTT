@@ -47,9 +47,14 @@ export default class MetaphysicsDetectionMode extends BaseDetectionMode {
 
   /** @inheritDoc */
   _canDetect(visionSource, target) {
-    const cap = visionSource.object.actor?.system.detection[this.level] ?? 0;
+    const cap = visionSource.object.actor?.system.detection[this.level] ?? TERIOCK.CONST.METAPHYSICS_LEVELS.NONE;
     const effects = target?.actor?.appliedEffects ?? [];
-    if (!effects.some(e => e.system.isPassive && e.system[this.level] > 0 && e.system[this.level] <= cap)) {
+    if (
+      !effects.some(e =>
+        e.system.isPassive && e.system[this.level] > TERIOCK.CONST.METAPHYSICS_LEVELS.NONE
+        && e.system[this.level] <= cap
+      )
+    ) {
       return false;
     }
     return super._canDetect(visionSource, target);

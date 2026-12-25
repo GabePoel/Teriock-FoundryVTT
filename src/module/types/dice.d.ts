@@ -1,5 +1,7 @@
 import { RollOptions } from "@client/dice/_types.mjs";
 
+import * as CONST from "../static/constants.mjs";
+
 declare global {
   namespace Teriock.Dice {
     export type DiePartStyle = { classes?: string[], icon?: string, tooltip?: string };
@@ -12,7 +14,7 @@ declare global {
 
     export type ThresholdTarget = number | "max" | "min";
 
-    export type ThresholdLevel = -1 | -2 | 0 | 1 | 2;
+    export type ThresholdLevel = typeof CONST.THRESHOLD_LEVELS[keyof typeof CONST.THRESHOLD_LEVELS];
 
     export type ThresholdType = "die" | "roll";
 

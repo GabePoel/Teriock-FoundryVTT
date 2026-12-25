@@ -219,7 +219,7 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
    * @returns {Teriock.System.CompetenceLevel|undefined}
    */
   getCompetence(_scope) {
-    return this.getNearestDocument()?.system?.competence?.raw ?? 0;
+    return this.getNearestDocument()?.system?.competence?.raw ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE;
   }
 
   /**

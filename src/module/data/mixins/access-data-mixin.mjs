@@ -17,7 +17,7 @@ export default function AccessDataMixin(Base) {
      * Data model metadata.
      * @type {Teriock.Metadata.ModelMetadata}
      */
-    static metadata = Object.freeze({ initialCompetence: 0, pseudos: {} });
+    static metadata = Object.freeze({ initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.NONE, pseudos: {} });
 
     /**
      * Paths to forms to display in the editor.

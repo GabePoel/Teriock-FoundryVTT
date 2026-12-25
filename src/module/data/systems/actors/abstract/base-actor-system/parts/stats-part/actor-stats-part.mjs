@@ -156,7 +156,7 @@ export default function ActorStatsPart(Base) {
       const tokens = /** @type {TeriockToken[]} */ this.parent.getActiveTokens();
       const displayedDiff = diff.signedString();
       const displayArgs = {
-        direction: diff > 0 ? 2 : 1,
+        direction: diff > 0 ? CONST.TEXT_ANCHOR_POINTS.TOP : CONST.TEXT_ANCHOR_POINTS.BOTTOM,
         fill: color,
         fontSize: 32,
         stroke: 0x000000,

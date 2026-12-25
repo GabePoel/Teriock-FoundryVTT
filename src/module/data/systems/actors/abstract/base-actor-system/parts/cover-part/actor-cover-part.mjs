@@ -24,14 +24,16 @@ export default function ActorCoverPart(Base) {
   class ActorCoverPart extends /** @type {InitializedDataModel<T, Teriock.Models.ActorCoverPartData>} */ (Base) {
     /** @inheritDoc */
     static defineSchema() {
-      return Object.assign(super.defineSchema(), { cover: new fields.NumberField({ initial: 0, persisted: false }) });
+      return Object.assign(super.defineSchema(), {
+        cover: new fields.NumberField({ initial: TERIOCK.CONST.COVER_LEVELS.NONE, persisted: false }),
+      });
     }
 
     /** @inheritDoc */
     prepareDerivedData() {
       super.prepareDerivedData();
-      if (this.cover <= 0) { return; }
-      const bonus = this.cover >= 2 ? 5 : 2;
+      if (this.cover <= TERIOCK.CONST.COVER_LEVELS.NONE) { return; }
+      const bonus = this.cover >= TERIOCK.CONST.COVER_LEVELS.THREE_QUARTERS ? 5 : 2;
       this.parent.override({
         system: {
           attributes: { mov: { bonus: FormulaField.add(this.attributes.mov.bonus, String(bonus)) } },

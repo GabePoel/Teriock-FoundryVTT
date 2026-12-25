@@ -129,13 +129,19 @@ export default class ElderSorceryExecution extends DocumentExecution {
     const labels = "TERIOCK.ELDER_SORCERY.OUTCOMES";
     const minorTarget = Math.max(dc, this.modifier + 3);
     const majorTarget = Math.max(dc - 25, this.modifier + 2);
-    return [{ comparison: "lt", label: `${labels}.major`, level: -2, target: majorTarget, type: "roll" }, {
+    return [{
+      comparison: "lt",
+      label: `${labels}.major`,
+      level: TERIOCK.CONST.THRESHOLD_LEVELS.CRIT_FAILURE,
+      target: majorTarget,
+      type: "roll",
+    }, {
       comparison: "lt",
       label: `${labels}.minor`,
-      level: -1,
+      level: TERIOCK.CONST.THRESHOLD_LEVELS.FAILURE,
       target: minorTarget,
       type: "roll",
-    }, { comparison: "gte", level: 1, target: minorTarget, type: "roll" }];
+    }, { comparison: "gte", level: TERIOCK.CONST.THRESHOLD_LEVELS.SUCCESS, target: minorTarget, type: "roll" }];
   }
 
   /**

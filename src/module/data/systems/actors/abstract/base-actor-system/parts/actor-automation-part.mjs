@@ -23,10 +23,13 @@ export default function ActorAutomationPart(Base) {
         changed = false;
         const levels = new Map();
         for (const a of this.automations.getTypeSync("changeCompetence", { active: true, isPassive: true })) {
-          levels.set(a.identifier, Math.max(levels.get(a.identifier) ?? 0, a.competence.raw));
+          levels.set(
+            a.identifier,
+            Math.max(levels.get(a.identifier) ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE, a.competence.raw),
+          );
         }
         for (const c of this.parent.modifiable?.contents ?? []) {
-          const value = levels.get(c.identifier) ?? 0;
+          const value = levels.get(c.identifier) ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE;
           if (value > c.system.competence.raw && c.override({ "system.competence.raw": value })) { changed = true; }
         }
       }

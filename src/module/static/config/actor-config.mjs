@@ -1,11 +1,12 @@
 import { preLocalizeObject } from "../../helpers/localization.mjs";
+import { COMPETENCE_LEVELS, SPEED_ADJUSTMENTS } from "../constants.mjs";
 import { icons } from "../display/_module.mjs";
 
 export default {
   defaults: {
     ac: 10,
     f: 1,
-    initiative: { base: "@mov.score", competence: 1 },
+    initiative: { base: "@mov.score", competence: COMPETENCE_LEVELS.PROFICIENT },
     maxCurses: 3,
     maxPresence: 1,
     p: 0,
@@ -14,27 +15,27 @@ export default {
   movement: {
     climb: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.climb,
-      initial: 1,
+      initial: SPEED_ADJUSTMENTS.QUARTER,
       label: "TOKEN.MOVEMENT.ACTIONS.climb.label",
       movementAction: "climb",
       slug: "climb",
     },
     crawl: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.crawl,
-      initial: 1,
+      initial: SPEED_ADJUSTMENTS.QUARTER,
       label: "TOKEN.MOVEMENT.ACTIONS.crawl.label",
       movementAction: "crawl",
       slug: "crawl",
     },
     difficultTerrain: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.difficultTerrain,
-      initial: 2,
+      initial: SPEED_ADJUSTMENTS.HALF,
       label: "TERIOCK.ACTOR.MOVEMENT.difficultTerrain",
       slug: "difficult-terrain",
     },
     dig: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.dig,
-      initial: 0,
+      initial: SPEED_ADJUSTMENTS.NONE,
       label: "TOKEN.MOVEMENT.ACTIONS.burrow.label",
       movementAction: "burrow",
       slug: "dig",
@@ -42,21 +43,21 @@ export default {
     dive: /** @type {Teriock.Config.MovementEntry} */ {
       direction: "vertical",
       icon: icons.manifest.movement.dive,
-      initial: 1,
+      initial: SPEED_ADJUSTMENTS.QUARTER,
       label: "TERIOCK.ACTOR.MOVEMENT.dive",
       movementAction: "swim",
       slug: "dive",
     },
     fly: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.fly,
-      initial: 0,
+      initial: SPEED_ADJUSTMENTS.NONE,
       label: "TOKEN.MOVEMENT.ACTIONS.fly.label",
       movementAction: "fly",
       slug: "fly",
     },
     hidden: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.hidden,
-      initial: 1,
+      initial: SPEED_ADJUSTMENTS.QUARTER,
       label: "TERIOCK.ACTOR.MOVEMENT.hidden",
       slug: "hidden",
       status: "hidden",
@@ -64,7 +65,7 @@ export default {
     leapHorizontal: /** @type {Teriock.Config.MovementEntry} */ {
       direction: "horizontal",
       icon: icons.manifest.movement.leapHorizontal,
-      initial: 1,
+      initial: SPEED_ADJUSTMENTS.QUARTER,
       label: "TERIOCK.ACTOR.MOVEMENT.leapHorizontal",
       movementAction: "jump",
       slug: "leap-horizontal",
@@ -72,7 +73,7 @@ export default {
     leapVertical: /** @type {Teriock.Config.MovementEntry} */ {
       direction: "vertical",
       icon: icons.manifest.movement.leapVertical,
-      initial: 0,
+      initial: SPEED_ADJUSTMENTS.NONE,
       label: "TERIOCK.ACTOR.MOVEMENT.leapVertical",
       movementAction: "jump",
       slug: "leap-vertical",
@@ -80,14 +81,14 @@ export default {
     swim: /** @type {Teriock.Config.MovementEntry} */ {
       direction: "horizontal",
       icon: icons.manifest.movement.swim,
-      initial: 2,
+      initial: SPEED_ADJUSTMENTS.HALF,
       label: "TOKEN.MOVEMENT.ACTIONS.swim.label",
       movementAction: "swim",
       slug: "swim",
     },
     walk: /** @type {Teriock.Config.MovementEntry} */ {
       icon: icons.manifest.movement.walk,
-      initial: 3,
+      initial: SPEED_ADJUSTMENTS.NORMAL,
       label: "TOKEN.MOVEMENT.ACTIONS.walk.label",
       movementAction: "walk",
       slug: "walk",
@@ -167,12 +168,13 @@ export default {
     { label: "TERIOCK.ACTOR.SIZES.gargantuan", length: 5, max: 24, reach: 25, slug: "gargantuan" },
     { label: "TERIOCK.ACTOR.SIZES.colossal", length: 6, max: Infinity, reach: 30, slug: "colossal" },
   ],
+  // no sort
   speedAdjustments: {
-    0: { label: "COMMON.None", multiplier: 0 },
-    1: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.1", multiplier: 0.25 },
-    2: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.2", multiplier: 0.5 },
-    3: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.3", multiplier: 1 },
-    4: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.4", multiplier: 2 },
+    [SPEED_ADJUSTMENTS.NONE]: { label: "COMMON.None", multiplier: 0 },
+    [SPEED_ADJUSTMENTS.QUARTER]: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.1", multiplier: 0.25 },
+    [SPEED_ADJUSTMENTS.HALF]: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.2", multiplier: 0.5 },
+    [SPEED_ADJUSTMENTS.NORMAL]: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.3", multiplier: 1 },
+    [SPEED_ADJUSTMENTS.DOUBLE]: { label: "TERIOCK.ACTOR.SPEED_ADJUSTMENTS.4", multiplier: 2 },
   },
 };
 

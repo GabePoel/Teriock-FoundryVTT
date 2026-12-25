@@ -22,11 +22,11 @@ export default function PlayableActorSheetSidebarPart(Base) {
     static async #onIncreaseCover(event) {
       if (!checkEditable(this)) { return; }
       if (event.button === 0) {
-        if (this.document.system.cover < 3) { await this.document.run("cover"); }
-        else { await this.document.run("uncover", { amount: 3 }); }
+        if (this.document.system.cover < TERIOCK.CONST.COVER_LEVELS.FULL) { await this.document.run("cover"); }
+        else { await this.document.run("uncover", { amount: TERIOCK.CONST.COVER_LEVELS.FULL }); }
       } else if (event.button === 2) {
-        if (this.document.system.cover > 0) { await this.document.run("uncover"); }
-        else { await this.document.run("cover", { amount: 3 }); }
+        if (this.document.system.cover > TERIOCK.CONST.COVER_LEVELS.NONE) { await this.document.run("uncover"); }
+        else { await this.document.run("cover", { amount: TERIOCK.CONST.COVER_LEVELS.FULL }); }
       }
     }
 
@@ -283,7 +283,14 @@ export default function PlayableActorSheetSidebarPart(Base) {
         ),
       );
       const competenceIconClass = level =>
-        TERIOCK.CONFIG.competence.levels[Math.clamp(level ?? 0, 0, 2)].simpleIconClass;
+        TERIOCK.CONFIG.competence
+          .levels[
+            Math.clamp(
+              level ?? TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+              TERIOCK.CONST.COMPETENCE_LEVELS.NONE,
+              TERIOCK.CONST.COMPETENCE_LEVELS.FLUENT,
+            )
+          ].simpleIconClass;
       context.attributeDisplay = Object.fromEntries(
         Object.keys(TERIOCK.CONFIG.attribute).map(key => {
           const attribute = this.document.system.attributes[key];
