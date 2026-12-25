@@ -87,7 +87,7 @@ export default function AccessDataMixin(Base) {
       const gc = { localize: true, rootId: [config.rootId, this.localPath].filterJoin("-") };
       const ic = {
         context: this._inputContextKey,
-        dataset: { action: "openFieldUpdater", ...(info && { info }) },
+        dataset: { action: "updatePathsAlt", ...(info && { info }) },
         model: this,
         name: `${this.localPath}.${path}`,
         value: foundry.utils.getProperty(this, `_source.${path}`),

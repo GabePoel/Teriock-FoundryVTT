@@ -38,7 +38,7 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
     if (this.sustained) {
       chips.push({
         icon: TERIOCK.DISPLAY.icons.manifest.ability.effectType,
-        label: this.getStringForProperty("sustained"),
+        label: "TERIOCK.EXECUTED.FIELDS.sustained.label",
         tooltip: "TERIOCK.METAPHYSICS.FIELDS.effectTypes.label",
       });
     }

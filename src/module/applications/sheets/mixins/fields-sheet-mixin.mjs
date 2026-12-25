@@ -29,20 +29,6 @@ export default function FieldsSheetMixin(Base) {
     }
 
     /**
-     * Open an updater for a single field.
-     * @param {PointerEvent} _event
-     * @param {HTMLElement} target
-     * @returns {Promise<void>}
-     * @this {DocumentSheetV2}
-     */
-    static async #onOpenFieldUpdater(_event, target) {
-      if (!checkEditable(this)) { return; }
-      const path = target.dataset.path ?? target.getAttribute("name");
-      if (!this.document.getFieldForProperty(path)) { return; }
-      await updaters.BaseUpdater.create({ document: this.document, parentApp: this, paths: [path] });
-    }
-
-    /**
      * Open the updater named by `data-updater` for this document. This is a little hacky, but it's simple and it works.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
@@ -55,7 +41,7 @@ export default function FieldsSheetMixin(Base) {
     }
 
     /**
-     * Update several paths.
+     * Open an updater for the paths in `data-paths`, or for the element's own field if there are none.
      * @param {PointerEvent} _event
      * @param {HTMLElement} target
      * @returns {Promise<void>}
@@ -63,13 +49,18 @@ export default function FieldsSheetMixin(Base) {
      */
     static async #onUpdatePaths(_event, target) {
       if (!checkEditable(this)) { return; }
-      const paths = target.dataset.paths?.split(/\s+/).filter(Boolean);
-      if (!paths?.length) { return; }
+      const paths = (target.dataset.paths ?? target.getAttribute("name") ?? "").split(/\s+/).filter(p =>
+        p && this.document.getFieldForProperty(p)
+      );
+      if (!paths.length) { return; }
       await updaters.BaseUpdater.create({
         document: this.document,
         parentApp: this,
         paths,
-        window: { icon: makeIconClass(target.dataset.icon, "title"), title: target.dataset.title },
+        window: {
+          ...(target.dataset.icon && { icon: makeIconClass(target.dataset.icon, "title") }),
+          title: target.dataset.title,
+        },
       });
     }
 
@@ -77,9 +68,9 @@ export default function FieldsSheetMixin(Base) {
     static DEFAULT_OPTIONS = {
       actions: {
         editField: this.#onEditField,
-        openFieldUpdater: { buttons: [2], handler: this.#onOpenFieldUpdater },
         openUpdater: this.#onOpenUpdater,
-        updatePaths: this.#onUpdatePaths,
+        updatePaths: { buttons: [0, 2], handler: this.#onUpdatePaths },
+        updatePathsAlt: { buttons: [2], handler: this.#onUpdatePaths },
       },
     };
 
@@ -97,7 +88,7 @@ export default function FieldsSheetMixin(Base) {
         return {
           ...f,
           choices: f.choices || schema?.choices,
-          dataset: { action: "openFieldUpdater", ...(info && { info }), ...f.dataset },
+          dataset: { action: "updatePathsAlt", ...(info && { info }), ...f.dataset },
           label: f.label || _loc(schema?.label),
           model: this.document.system,
           schema,

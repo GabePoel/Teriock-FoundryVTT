@@ -1,4 +1,5 @@
-import { makeIconClass } from "../../../utils/_module.mjs";
+import { makeIconClass, mixClasses, omit } from "../../../utils/_module.mjs";
+import { PathControlsApplicationMixin } from "../../mixins/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration, ApplicationTabsConfiguration } from "@client/applications/_types.mjs";
@@ -12,8 +13,11 @@ import { makeIconClass } from "../../../utils/_module.mjs";
  * @param {T} Base
  */
 export default function DisplaySheetMixin(Base) {
-  /** @mixin */
-  class DisplaySheet extends Base {
+  /**
+   * @mixes PathControlsApplication
+   * @mixin
+   */
+  class DisplaySheet extends mixClasses(Base, PathControlsApplicationMixin) {
     /** @type {Partial<ApplicationConfiguration & Teriock.Sheet._SheetConfiguration>} */
     static DEFAULT_OPTIONS = { classes: ["unpadded"], position: { height: 600, width: 580 } };
 
@@ -50,7 +54,7 @@ export default function DisplaySheetMixin(Base) {
       const toContext = f => ({
         choices: f.choices,
         context: this.document.system._inputContextKey,
-        dataset: f.dataset,
+        dataset: this._pathSets.length ? omit(f.dataset, ["action"]) : f.dataset,
         disabled: f.disabled || !this.isEditable,
         field: f.schema,
         hint: f.hint,
@@ -123,6 +127,13 @@ export default function DisplaySheetMixin(Base) {
       context.tab = context.tabs?.[partId];
       if (partId === "details") { context.detailsSections = this.#prepareDetailsSections(); }
       return context;
+    }
+
+    /** @inheritDoc */
+    _replaceHTML(result, content, options) {
+      // TODO: Find a better way to decide when path controls happen.
+      if (this._pathSets.length) { this._addPathControls(result.details); }
+      super._replaceHTML(result, content, options);
     }
   }
 

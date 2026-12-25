@@ -17,164 +17,21 @@
   }
 }
 
-.teriock-updater-container {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  width: 100%;
-
-  &:focus-visible {
-    box-shadow: none;
-    outline: none;
-
-    .teriock-updater-display {
-      outline-color: var(--color-focus-outline);
-    }
+.standard-form .form-group {
+  &.teriock-form-changed > label,
+  > .teriock-form-live {
+    color: var(--color-text-accent);
   }
 
-  &:not(:disabled) .teriock-updater-display {
-    @include mixins.box-hover;
+  &.teriock-form-fixed > label > i {
+    color: var(--color-text-subtle);
+    margin-left: 0.25em;
   }
+}
 
-  &:disabled .teriock-updater-display {
-    background-color: transparent;
-  }
-
-  .teriock-updater-display {
-    align-items: center;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    display: grid;
-    grid-template-columns: 1fr minmax(0, auto) 1fr;
-    height: calc(100% - 0.5em);
-    margin: 0.25em;
-    max-height: 100%;
-    min-height: var(--input-height);
-    min-width: 0;
-    padding: 0.25em;
-    position: relative;
-
-    @include mixins.editable-background;
-    outline: 2px solid transparent;
-    outline-offset: -2px;
-    transition: outline-color 0.5s;
-
-    &.context {
-      box-shadow: 0 0 5px var(--color-shadow-primary);
-    }
-
-    .teriock-updater-icon {
-      @include mixins.centralize;
-      align-self: stretch;
-      grid-column: 1;
-      justify-self: start;
-      opacity: 0.5;
-      pointer-events: auto;
-      width: 1.5em;
-
-      i {
-        font-size: 1em;
-
-        &.mic,
-        &.mdi {
-          vertical-align: unset;
-        }
-      }
-    }
-
-    .teriock-updater-abbreviation {
-      @include mixins.text-subtle;
-      align-items: center;
-      align-self: stretch;
-      display: flex;
-      grid-column: 3;
-      justify-self: end;
-      text-transform: none;
-
-      &::after {
-        aspect-ratio: 1 / 2;
-        content: "";
-        flex: none;
-        height: calc(100% - 1em);
-      }
-
-      .teriock-info-icon {
-        margin-left: 0.25em;
-        pointer-events: auto;
-        position: static;
-      }
-
-      .teriock-updater-abbreviation-text {
-        align-items: center;
-        display: flex;
-        height: 100%;
-      }
-    }
-
-    .teriock-updater-value {
-      display: grid;
-      grid-column: 2;
-      min-width: 0;
-      padding-inline: 0.25em;
-      text-align: center;
-
-      .teriock-updater-data,
-      .teriock-updater-source {
-        @include mixins.text-cutoff;
-        grid-area: 1 / 1;
-        transition: opacity 50ms;
-
-        i {
-          line-height: 0.2;
-          margin-inline: 0.2em;
-        }
-      }
-
-      .teriock-updater-data {
-        pointer-events: none;
-        user-select: none;
-      }
-
-      .teriock-updater-source {
-        opacity: 0;
-      }
-
-      &.teriock-form-changed .teriock-updater-data {
-        &,
-        * {
-          color: var(--color-text-accent);
-        }
-      }
-
-      &.teriock-form-fixed {
-        opacity: 0.7;
-      }
-
-      .teriock-form-placeholder {
-        color: var(--color-text-subtle);
-      }
-    }
-  }
-
-  &:hover,
-  &:focus-within {
-    .teriock-updater-display .teriock-updater-value:has(.teriock-updater-source) {
-      .teriock-updater-data {
-        opacity: 0;
-      }
-
-      .teriock-updater-source {
-        opacity: 1;
-      }
-    }
-  }
-
-  &[data-action]:not(:disabled) {
-    .teriock-updater-display,
-    .teriock-updater-value {
-      cursor: pointer;
-    }
-  }
+.standard-form .teriock-path-controls {
+  --button-hover-text-color: var(--color-text-primary);
+  --button-text-color: var(--color-text-subtle);
 }
 
 .teriock-button-row > button {

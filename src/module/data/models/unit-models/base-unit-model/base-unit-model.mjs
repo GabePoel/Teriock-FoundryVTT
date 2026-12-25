@@ -248,17 +248,4 @@ export default class BaseUnitModel extends BaseDataModel {
   get value() {
     return this.#evaluate(this.metadata.formula ? this.getRollData() : {});
   }
-
-  /** @inheritDoc */
-  prepareUpdaterContext() {
-    const finite = this.unitType === "finite";
-    const source = this.clone();
-    return {
-      abbreviation: finite ? _loc(this.symbol) : "",
-      abbreviationTooltip: finite ? this.unitLabel : "",
-      data: finite ? String(this.raw ?? "") : this.label,
-      fixed: this.schema.isFixed(this.getNearestDocument()),
-      source: source.unitType === "finite" ? String(source.raw ?? "") : source.label,
-    };
-  }
 }

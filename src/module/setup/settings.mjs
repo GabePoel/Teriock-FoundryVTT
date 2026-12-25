@@ -215,12 +215,6 @@ function getMenuSettings() {
               type: Boolean,
               onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
-            showUpdaterStates: {
-              default: false,
-              scope: "client",
-              type: Boolean,
-              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
-            },
             unlockSheetsByDefault: { default: false, scope: "user", type: Boolean },
           },
         },

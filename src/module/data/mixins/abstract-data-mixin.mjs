@@ -90,12 +90,6 @@ export default function AbstractDataMixin(Base) {
           textContent = value.label;
         }
 
-        // Booleans are displayed as the label or the inversion of the label
-        if (field instanceof fields.BooleanField && field.label) {
-          if (value) { textContent = _loc(field.label); }
-          else { textContent = _loc("TERIOCK.FORMAT.Invert", { value: _loc(field.label) }); }
-        }
-
         // Strings and numbers get converted to their choices if possible
         if (!fetched && field?.choices) {
           // Handling for single-value fields like `NumberField` and `StringField`

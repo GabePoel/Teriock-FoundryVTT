@@ -1,7 +1,7 @@
 import * as previews from "../../../data/models/preview-models/_module.mjs";
 import { mixClasses } from "../../../utils/_module.mjs";
 import { TeriockDocumentSheet } from "../../api/_module.mjs";
-import { CommonSheetMixin, DisplaySheetMixin, StatDiceSheetMixin, WidgetsSheetMixin } from "../mixins/_module.mjs";
+import { CommonSheetMixin, DisplaySheetMixin, WidgetsSheetMixin } from "../mixins/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
@@ -15,10 +15,9 @@ import { CommonSheetMixin, DisplaySheetMixin, StatDiceSheetMixin, WidgetsSheetMi
  * @mixes DisplaySheet
  * @mixes CommonSheet
  * @mixes WidgetsSheet
- * @mixes StatDiceSheet
  */
 export default class ChildSheet
-  extends mixClasses(TeriockDocumentSheet, DisplaySheetMixin, CommonSheetMixin, WidgetsSheetMixin, StatDiceSheetMixin)
+  extends mixClasses(TeriockDocumentSheet, DisplaySheetMixin, CommonSheetMixin, WidgetsSheetMixin)
 {
   /**
    * Open this document's elder if it exists.

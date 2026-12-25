@@ -11,9 +11,4 @@ export default class ExecutedDurationUnitModel extends EffectDurationUnitModel {
   static get zeroChoiceEntries() {
     return [{ id: "instant", label: "TERIOCK.DURATION.UNITS.instant" }];
   }
-
-  /** @inheritDoc */
-  prepareUpdaterContext() {
-    return { ...super.prepareUpdaterContext(), abbreviation: "", data: this.label, source: this.clone().label };
-  }
 }

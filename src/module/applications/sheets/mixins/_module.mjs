@@ -8,6 +8,5 @@ export { default as InventoryManagementSheetMixin } from "./inventory-management
 export { default as LockingSheetMixin } from "./locking-sheet-mixin.mjs";
 export { default as PreviewSheetMixin } from "./preview-sheet-mixin.mjs";
 export { default as SourceRefreshButtonSheetMixin } from "./source-refresh-button-sheet-mixin.mjs";
-export { default as StatDiceSheetMixin } from "./stat-dice-sheet-mixin.mjs";
 export { default as SystemSettingsButtonSheetMixin } from "./system-settings-button-sheet-mixin.mjs";
 export { default as WidgetsSheetMixin } from "./widgets-sheet-mixin/widgets-sheet-mixin.mjs";

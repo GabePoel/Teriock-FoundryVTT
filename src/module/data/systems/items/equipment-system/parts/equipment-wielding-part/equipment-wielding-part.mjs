@@ -130,7 +130,7 @@ export default function EquipmentWieldingPart(Base) {
     async _preCreate(data, options, user) {
       const yes = await super._preCreate(data, options, user);
       if (yes === false) { return false; }
-      
+
       // Newly added equipment is always equipped I guess.
       // TODO: Maybe this is a bad idea or should be a document behavior setting or something.
       if (this.actor) { this.updateSource({ equipped: true }); }
