@@ -139,7 +139,7 @@ export default function ActorCapacitiesPart(Base) {
         this.encumbranceLevel > 0 && this.settings.getSetting("autoEncumbrance")
         && !this.isProtected("condition:encumbered")
       ) {
-        if (this.encumbranceLevel >= 1) { this.movementSpeed = Math.max(this.movementSpeed - 10, 0); }
+        this.parent.override({ "system.movementSpeed": Math.max(this.movementSpeed - 10, 0) });
         if (this.encumbranceLevel >= 2) {
           this._addTrackedCondition("slowed", "TERIOCK.ACTOR.ENCUMBRANCE.2");
         }

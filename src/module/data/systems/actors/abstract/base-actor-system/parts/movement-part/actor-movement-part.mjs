@@ -183,11 +183,12 @@ export default function ActorMovementPart(Base) {
     /** @inheritDoc */
     prepareVirtualEffects() {
       super.prepareVirtualEffects();
-      for (const key of Object.keys(this.speedAdjustments)) {
-        if (this.parent.statuses.has("slowed")) { this.speedAdjustments[key] -= 1; }
-        if (this.parent.statuses.has("immobilized")) { this.speedAdjustments[key] = 0; }
-        this.speedAdjustments[key] = Math.max(this.speedAdjustments[key], 0);
-      }
+      const { statuses } = this.parent;
+      const speedAdjustments = objectMap(
+        this.speedAdjustments,
+        v => statuses.has("immobilized") ? 0 : Math.max(v - Number(statuses.has("slowed")), 0),
+      );
+      this.parent.override({ system: { speedAdjustments } });
     }
   }
 

@@ -9,12 +9,6 @@ export default class TeriockTooltipManager extends TooltipManager {
   static RICH_TOOLTIP_CLASS = "teriock-rich-tooltip";
 
   /**
-   * All rich document tooltips have the same specified width to fit with reasonable panel dimensions.
-   * @type {number}
-   */
-  static RICH_TOOLTIP_WIDTH = 350;
-
-  /**
    * The HTML to display for a tooltip that's loading.
    * @type {string}
    */
@@ -118,9 +112,10 @@ export default class TeriockTooltipManager extends TooltipManager {
       const rect = this.element.getBoundingClientRect();
       const leftSpace = rect.left;
       const rightSpace = window.innerWidth - rect.right;
-      if (direction === DIRECTIONS.LEFT && leftSpace < TeriockTooltipManager.RICH_TOOLTIP_WIDTH) {
+      const width = this.tooltip.offsetWidth + 2 * TeriockTooltipManager.TOOLTIP_MARGIN_PX;
+      if (direction === DIRECTIONS.LEFT && leftSpace < width) {
         direction = DIRECTIONS.RIGHT;
-      } else if (direction === DIRECTIONS.RIGHT && rightSpace < TeriockTooltipManager.RICH_TOOLTIP_WIDTH) {
+      } else if (direction === DIRECTIONS.RIGHT && rightSpace < width) {
         direction = DIRECTIONS.LEFT;
       }
     }

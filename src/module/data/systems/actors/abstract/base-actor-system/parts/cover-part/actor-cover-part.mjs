@@ -30,13 +30,14 @@ export default function ActorCoverPart(Base) {
     /** @inheritDoc */
     prepareDerivedData() {
       super.prepareDerivedData();
-      if (this.cover === 1) {
-        if (!this.fixedPaths.has("system.defense.ac")) { this.defense.ac += 2; }
-        this.attributes.mov.bonus = FormulaField.add(this.attributes.mov.bonus, "2");
-      } else if (this.cover >= 2) {
-        if (!this.fixedPaths.has("system.defense.ac")) { this.defense.ac += 5; }
-        this.attributes.mov.bonus = FormulaField.add(this.attributes.mov.bonus, "5");
-      }
+      if (this.cover <= 0) { return; }
+      const bonus = this.cover >= 2 ? 5 : 2;
+      this.parent.override({
+        system: {
+          attributes: { mov: { bonus: FormulaField.add(this.attributes.mov.bonus, String(bonus)) } },
+          defense: { ac: this.defense.ac + bonus },
+        },
+      });
     }
   }
 

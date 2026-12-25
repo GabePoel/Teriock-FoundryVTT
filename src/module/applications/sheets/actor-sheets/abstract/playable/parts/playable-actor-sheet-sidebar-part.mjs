@@ -252,6 +252,7 @@ export default function PlayableActorSheetSidebarPart(Base) {
       if (partId !== "sidebar") { return context; }
       const style = this.document.system.wielding.attacker?.system?.style;
       Object.assign(context, {
+        baseDefense: this.document.system.getDefense(),
         displayedImg: foundry.utils.getProperty(this.document, this.editableImgPath)
           || foundry.utils.getProperty(this.document, `${this.tokenPrefix}.texture.src`),
         displayedImgDocument: this.#imageToDisplay,

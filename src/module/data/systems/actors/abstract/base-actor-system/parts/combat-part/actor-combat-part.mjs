@@ -122,6 +122,19 @@ export default function ActorCombatPart(Base) {
       );
     }
 
+    /**
+     * Get defense totals.
+     * @param {{ ac?: number, bv?: number }} [initial] - Values to start from.
+     * @returns {{ ac: number, bv: number, cc: number }}
+     */
+    getDefense(initial = {}) {
+      const source = this._source.defense;
+      let { ac = source.ac ?? TERIOCK.CONFIG.actor.defaults.ac, bv = source.bv ?? 0 } = initial;
+      if (source.ac === null) { ac += this.defense.av.value; }
+      if (source.bv === null) { bv += this.wielding.blocker?.system.bv.value || 0; }
+      return { ac, bv, cc: ac + bv };
+    }
+
     /** @inheritDoc */
     getRollData() {
       const rollData = super.getRollData();
@@ -155,9 +168,7 @@ export default function ActorCombatPart(Base) {
       this.defense.av.worn = Math.max(0, ...this.wornArmor.map(a => a.system.av.value));
       this.defense.av.natural = Math.max(0, ...this.naturalArmor.map(a => a.system.av.value));
       this.defense.av.value = Math.max(0, this.defense.av.natural, this.defense.av.worn);
-      if (this._source.defense.ac === null) { this.defense.ac += this.defense.av.value; }
-      if (this._source.defense.bv === null) { this.defense.bv += this.wielding.blocker?.system.bv.value || 0; }
-      this.defense.cc = this.defense.ac + this.defense.bv;
+      Object.assign(this.defense, this.getDefense(this.defense));
     }
 
     /**

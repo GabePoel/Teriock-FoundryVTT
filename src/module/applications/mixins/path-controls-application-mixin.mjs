@@ -128,13 +128,13 @@ export default function PathControlsApplicationMixin(Base) {
      * @returns {Promise<void>}
      */
     async _resetPaths(paths) {
-      await this._changePaths(
-        Object.fromEntries(
-          paths.map(
-            p => [p, p.startsWith("flags.") ? undefined : this.document.getFieldForProperty(p)?.getInitialValue()]
-          ),
-        ),
-      );
+      await this._changePaths(Object.fromEntries(paths.map(p => {
+        if (p.startsWith("flags.")) { return [p, undefined]; }
+        const field = this.document.getFieldForProperty(p);
+        const { name, parent } = field ?? {};
+        // TODO: Fix this kinda sussy two-level initial check that's added for initiative resets to work.
+        return [p, parent?.initial ? parent.getInitialValue()[name] : field?.getInitialValue()];
+      })));
     }
 
     /**

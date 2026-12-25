@@ -359,6 +359,21 @@ export default function CommonDocumentMixin(Base) {
       return { ...operation, action: "update", documentName: embeddedName, pack: this.pack, parent: this, updates };
     }
 
+    /**
+     * Override values if they're not explicitly preserved.
+     * @param {object} changes
+     * @returns {boolean} Whether any value changed.
+     */
+    override(changes) {
+      let changed = false;
+      for (const [path, value] of Object.entries(foundry.utils.flattenObject(changes))) {
+        if (this.system.fixedPaths?.has(path) || !foundry.utils.setProperty(this, path, value)) { continue; }
+        foundry.utils.setProperty(this.overrides, path, value);
+        changed = true;
+      }
+      return changed;
+    }
+
     /** @inheritDoc */
     prepareData() {
       this.resetChildMaps();

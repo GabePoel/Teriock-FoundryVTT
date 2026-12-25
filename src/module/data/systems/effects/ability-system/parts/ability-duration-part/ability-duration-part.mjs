@@ -49,17 +49,9 @@ export default function AbilityDurationPart(Base) {
 
       // Gifted and inept modifications
       if (!(this.costs.tweaks.gifted || this.costs.tweaks.inept) || this.maneuver !== "passive") { return; }
-      const forced = {
-        "system.duration.raw": "1",
-        "system.duration.unit": "minute",
-        "system.executionTime.base": "a1",
-        "system.maneuver": "active",
-      };
-      for (const [path, value] of Object.entries(forced)) {
-        if (this.fixedPaths.has(path)) { continue; }
-        foundry.utils.setProperty(this.parent, path, value);
-        foundry.utils.setProperty(this.parent.overrides, path, value);
-      }
+      this.parent.override({
+        system: { duration: { raw: "1", unit: "minute" }, executionTime: { base: "a1" }, maneuver: "active" },
+      });
     }
   }
 
