@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
+import { ApplicationConfiguration } from "@client/applications/_types.mjs";
+
 declare global {
   namespace Teriock.Application {
     /**

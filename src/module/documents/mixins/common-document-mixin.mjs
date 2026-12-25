@@ -15,6 +15,7 @@ import { IdentifierDocumentMixin } from "./_module.mjs";
  * @import { ApplicationRenderOptions } from "@client/applications/_types.mjs";
  * @import { DialogV2RenderCallback } from "@client/applications/api/dialog.mjs";
  * @import { TeriockActiveEffect, TeriockActor, TeriockItem } from "../_module.mjs";
+ * @import { Actor } from "@client/documents/_module.mjs";
  */
 
 /**

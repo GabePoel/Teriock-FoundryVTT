@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
+import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
+
 declare global {
   namespace Teriock.Database {
     /**
@@ -15,9 +19,9 @@ declare global {
         /** (`Setting`) Override which triggers automatically fire when world time advances. */
         automaticTimeTriggers?: Teriock.System.TimeTrigger[];
         /**
-         * (`ActiveEffect`, `Item`) Since {@link HierarchyDocument._preCreateOperation} manipulates the default `keepId`
+         * (`ActiveEffect`, `Item`) Since `HierarchyDocument._preCreateOperation` manipulates the default `keepId`
          * value, subsequent operations using the same options object can get messed up. This allows us to reset it in
-         * {@link HierarchyDocument.createDocuments}.
+         * `HierarchyDocument.createDocuments`.
          */
         cachedKeepId?: boolean;
         /** (`ChatMessage`) Apply the current user's message mode. */

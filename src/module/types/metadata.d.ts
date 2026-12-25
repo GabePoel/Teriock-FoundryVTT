@@ -1,3 +1,19 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
+import { ApplicableEffectSystem } from "../data/systems/effects/abstract/_module.mjs";
+import { SimpleItemSystem } from "../data/systems/items/abstract/_module.mjs";
+import {
+  AffiliationSystemMixin,
+  ArmamentSystemMixin,
+  AttunableSystemMixin,
+  ConsumableSystemMixin,
+  GrantedSystemMixin,
+  HierarchySystemMixin,
+  MorphSystemMixin,
+  ReferenceSystemMixin,
+  RevealableSystemMixin,
+} from "../data/systems/mixins/_module.mjs";
+
 declare global {
   namespace Teriock.Metadata {
     export type CollectionMetadata = { validate: boolean };

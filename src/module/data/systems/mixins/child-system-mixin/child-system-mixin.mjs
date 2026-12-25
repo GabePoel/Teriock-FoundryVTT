@@ -106,7 +106,7 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Localized error messages for {@link ChildSystem.displayTips}.
+     * Localized error messages for `ChildSystem.displayTips`.
      * @returns {Set<string>}
      */
     #getTipErrorMessages() {
@@ -118,7 +118,7 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Localized suppression messages for {@link ChildSystem.displayTips}.
+     * Localized suppression messages for `ChildSystem.displayTips`.
      * @returns {Set<string>}
      */
     #getTipSuppressionMessages() {

@@ -4,6 +4,10 @@ import { CompetenceModel } from "../../../models/_module.mjs";
 const { fields } = foundry.data;
 
 /**
+ * @import { WidgetPseudoDocument } from "../../abstract/_module.mjs";
+ */
+
+/**
  * Adds an optional competence override to a {@link WidgetPseudoDocument}.
  * @template {MixinBase} T
  * @param {T} Base

@@ -64,7 +64,7 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Update a {@link BaseDocument.createDialog} whenever its form changes while this type is selected. Elements added
+     * Update a `BaseDocument.createDialog` whenever its form changes while this type is selected. Elements added
      * to the form should have a `data-system-field` attribute so they're removed when the type changes.
      * @param {DialogV2} _dialog
      */

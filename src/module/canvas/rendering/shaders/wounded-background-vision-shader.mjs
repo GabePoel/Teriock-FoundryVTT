@@ -1,6 +1,10 @@
 const { BackgroundVisionShader } = foundry.canvas.rendering.shaders;
 
 /**
+ * @import { TeriockTokenDocument } from "../../../documents/_module.mjs";
+ */
+
+/**
  * Wounded vision shader - creates red vignette effect for a down/dead {@link TeriockTokenDocument}
  */
 export default class WoundedBackgroundVisionShader extends BackgroundVisionShader {

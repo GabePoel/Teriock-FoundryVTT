@@ -1,5 +1,6 @@
 /**
  * @import AbstractActorSystem from "../abstract-actor-system.mjs";
+ * @import { BaseAutomation } from "../../../../../pseudo-documents/automations/abstract/_module.mjs";
  */
 
 /**

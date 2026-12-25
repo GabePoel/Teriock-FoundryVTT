@@ -4,6 +4,7 @@ const { fromUuidSync } = foundry.utils;
 
 /**
  * @import { FormInputConfig } from "@common/data/_types.mjs";
+ * @import { DocumentSelector } from "../dialogs/_module.mjs";
  */
 
 /**

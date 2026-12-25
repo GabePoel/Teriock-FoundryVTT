@@ -90,7 +90,7 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
 
   /**
    * Present a Dialog to create a new Pseudo-Document of this type.
-   * Designed to mirror {@link ClientDocument.createDialog}.
+   * Designed to mirror `ClientDocument.createDialog`.
    * @param {object} [data] - Pseudo-Document creation data.
    * @param {Partial<DatabaseCreateOperation>} [createOptions] - Pseudo-Document creation options.
    * @param {object} [options] - Options forwarded to DialogV2.prompt.

@@ -10,6 +10,7 @@ const { fields } = foundry.data;
  * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
  * @import * as hookEvents from "@client/hooks.mjs";
  * @import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
+ * @import { WidgetPseudoDocument } from "../../abstract/_module.mjs";
  */
 
 /**

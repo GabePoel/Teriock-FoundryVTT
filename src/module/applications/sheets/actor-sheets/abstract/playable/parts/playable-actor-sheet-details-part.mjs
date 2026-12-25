@@ -3,6 +3,7 @@ import { asInf, checkEditable, createElement } from "../../../../../../utils/_mo
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
+ * @import * as hookEvents from "@client/hooks.mjs";
  */
 
 /**

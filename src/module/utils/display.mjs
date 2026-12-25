@@ -5,7 +5,7 @@ import { toSlug } from "./string.mjs";
  * @import { ApplicationV2 } from "@client/applications/api/_module.mjs";
  * @import { DataField } from "@client/data/fields.mjs";
  * @import { DataModel } from "@client/abstract/data.mjs";
- * @import { FormSelectOption } from "@client/applications/forms/fields.mjs";
+ * @import { FormSelectOption, SelectInputConfig } from "@client/applications/forms/fields.mjs";
  * @import { CalendarData } from "@client/data/_module.mjs";
  * @import { TimeComponents } from "@client/data/_types.mjs";
  */

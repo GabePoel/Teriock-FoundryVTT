@@ -258,9 +258,9 @@ export default function CommonSystemMixin(Base) {
     }
 
     /**
-     * The {@link getLocalRollData} of this document under `this.doc` and of its nearest effect and item under
+     * The `getLocalRollData` of this document under `this.doc` and of its nearest effect and item under
      * `this.effect` and `this.item`.
-     * This gets merged into {@link getRollData} so that a document's formulas can reference itself and its host.
+     * This gets merged into `getRollData` so that a document's formulas can reference itself and its host.
      * @returns {object}
      */
     getSystemRollData() {

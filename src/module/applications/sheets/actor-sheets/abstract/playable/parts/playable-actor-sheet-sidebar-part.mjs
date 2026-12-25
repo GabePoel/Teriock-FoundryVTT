@@ -4,6 +4,7 @@ import { DocumentSelector } from "../../../../../dialogs/_module.mjs";
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
+ * @import * as hookEvents from "@client/hooks.mjs";
  */
 
 /**

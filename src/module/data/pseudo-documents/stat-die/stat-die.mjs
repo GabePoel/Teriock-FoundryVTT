@@ -8,6 +8,10 @@ import { BasePseudoDocument } from "../abstract/_module.mjs";
 const { fields } = foundry.data;
 
 /**
+ * @import { StatPoolModel } from "../../models/_module.mjs";
+ */
+
+/**
  * Stat dice use the pseudo-document `_id` infrastructure, but are only ever derived inside a {@link StatPoolModel}.
  * They are never saved to the database.
  */

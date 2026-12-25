@@ -1,5 +1,9 @@
 const { DragDrop, TextEditor } = foundry.applications.ux;
 
+/**
+ * @import { CompendiumDirectory } from "@client/applications/sidebar/tabs/_module.mjs";
+ */
+
 /** @inheritDoc */
 export default class TeriockDragDrop extends DragDrop {
   /**

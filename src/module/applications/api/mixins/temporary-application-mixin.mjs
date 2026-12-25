@@ -108,7 +108,7 @@ export default function TemporaryApplicationMixin(Base) {
 
     /**
      * Prepare fields for a registered data model. Only works with flat data models without nested schema. Every model
-     * must be registered using {@link _registerModelFields.}
+     * must be registered using {@link _registerModelFields}.
      * @param {string} id
      * @returns {{field: DataField, name: string, value: *}[]}
      */

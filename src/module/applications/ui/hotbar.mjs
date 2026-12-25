@@ -126,7 +126,7 @@ export default class TeriockHotbar extends Hotbar {
    * Create a world copy of a macro that isn't in the world.
    * @param {TeriockMacro} macro
    * @returns {Promise<TeriockMacro>}
-   * @see {@link Hotbar.#onDragDrop}
+   * @see `Hotbar.#onDragDrop`
    */
   async _createMacroImport(macro) {
     return this.#getOrCreateMacro(
@@ -241,7 +241,7 @@ function createChildHotbarDropMacro(hotbar, data, slot) {
 Hooks.on("hotbarDrop", createChildHotbarDropMacro);
 
 /**
- * Assign a Macro dropped on the Hotbar. This replaces some of the default behavior in {@link Hotbar.#onDragDrop}.
+ * Assign a Macro dropped on the Hotbar. This replaces some of the default behavior in `Hotbar.#onDragDrop`.
  * @param {TeriockHotbar} hotbar
  * @param {object} data
  * @param {string} slot

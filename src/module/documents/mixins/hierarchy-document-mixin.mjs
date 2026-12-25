@@ -6,6 +6,9 @@ const { Collection, deepClone, getProperty, hasProperty, randomID, setProperty }
 /**
  * @import { DatabaseCreateOperation, DatabaseDeleteOperation, DatabaseUpdateOperation, DatabaseWriteOperation } from "@common/abstract/_types.mjs";
  * @import { TeriockActiveEffect, TeriockActor, TeriockItem } from "../_module.mjs";
+ * @import { TeriockCompendium } from "../../applications/sidebar/apps/_module.mjs";
+ * @import { TeriockCompendiumDirectory } from "../../applications/sidebar/tabs/_module.mjs";
+ * @import { HierarchySystemMixin } from "../../data/systems/mixins/_module.mjs";
  */
 
 /**

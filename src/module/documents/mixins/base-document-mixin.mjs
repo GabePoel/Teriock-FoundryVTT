@@ -10,7 +10,7 @@ const { FormDataExtended } = foundry.applications.ux;
  * @import { DialogV2RenderCallback } from "@client/applications/api/dialog.mjs";
  * @import { Document } from "@common/abstract/_module.mjs";
  * @import { DatabaseCreateOperation, DatabaseDeleteOperation, DatabaseUpdateOperation, DatabaseWriteOperation } from "@common/abstract/_types.mjs";
- * @import { TeriockActiveEffect, TeriockActor, TeriockItem } from "../_module.mjs";
+ * @import { TeriockActiveEffect, TeriockActor, TeriockItem, TeriockUser } from "../_module.mjs";
  * @import { DocumentHTMLEmbedConfig, EnrichmentOptions } from "@client/applications/ux/text-editor.mjs";
  */
 

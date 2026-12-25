@@ -4,6 +4,10 @@ import { BaseSystemMixin, CommonSystemMixin, ReferenceSystemMixin } from "../../
 const { TypeDataModel } = foundry.abstract;
 
 /**
+ * @import { TeriockToken } from "../../../../../canvas/placeables/_module.mjs";
+ */
+
+/**
  * @extends {TypeDataModel}
  * @mixes BaseSystem
  * @mixes CommonSystem

@@ -5,6 +5,7 @@ import { PiercingModel } from "../../../../../../models/_module.mjs";
 import InitiativeModifierModel from "../../../../../../models/modifier-models/initiative-modifier-model.mjs";
 
 /**
+ * @import PlayableActorSheetSidebarPart from "../../../../../../../applications/sheets/actor-sheets/abstract/playable/parts/playable-actor-sheet-sidebar-part.mjs";
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */
 
@@ -126,6 +127,8 @@ export default function ActorCombatPart(Base) {
      * Get defense totals.
      * @param {{ ac?: number, bv?: number }} [initial] - Values to start from.
      * @returns {{ ac: number, bv: number, cc: number }}
+     * @remark This is a standalone method because {@link PlayableActorSheetSidebarPart} uses it to determine the raw
+     * defense values before cover or changes modify them. We need this since there's no `_source` data.
      */
     getDefense(initial = {}) {
       const source = this._source.defense;

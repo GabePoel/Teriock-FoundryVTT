@@ -142,7 +142,7 @@ export default function EmbeddableDataMixin(Base) {
 }
 
 /**
- * Add the entries from {@link EmbeddableData.getEmbedContextMenuEntries} to sheet header.
+ * Add the entries from `EmbeddableData.getEmbedContextMenuEntries` to sheet header.
  * @param {DocumentSheetV2 & { document: TeriockDocument }} application
  * @param {ApplicationHeaderControlsEntry[]} controls
  * @see {getHeaderControlsApplicationV2}
