@@ -29,7 +29,7 @@ export default class TeriockTooltipManager extends TooltipManager {
     const { innerHeight } = tooltip.ownerDocument.defaultView;
     const top = tooltip.style.top ? parseFloat(tooltip.style.top) : tooltip.getBoundingClientRect().top;
     if (!Number.isFinite(top)) { return; }
-    tooltip.style.maxHeight = `${Math.max(0, innerHeight - top - pad)}px`;
+    tooltip.style.setProperty("--tooltip-available-height", `${Math.max(0, innerHeight - top - pad)}px`);
     tooltip.style.overflowY = "auto";
   }
 
