@@ -290,6 +290,42 @@
           </div>
         {{/unless}}
       </div>
+      <div class="teriock-block-display gi2">
+        {{infoIcon "core:death-bag"}}
+        <div class="actor-stats">
+          <div class="actor-stat">
+            <div class="tsubtle">{{localize "TERIOCK.ACTOR.FIELDS.deathBag.pull.label"}}</div>
+            {{formHover
+              document
+              cssClass="actor-stat-value updatable"
+              action="updatePaths"
+              icon=TERIOCK.DISPLAY.icons.manifest.execution.deathBag
+              path="system.deathBag.pull"
+              selected=(ifThen system._source.deathBag.pull system._source.deathBag.pull 0)
+              unselected=(ifThen system.deathBag.pull system.deathBag.pull 0)
+            }}
+          </div>
+          {{#each deathBagStoneColors as |color|}}
+            <div class="actor-stat">
+              <div class="tsubtle">
+                {{localize
+                  "TERIOCK.DEATH_BAG.ColorStones"
+                  color=(path @root/TERIOCK.CONFIG.deathBag.stones color "label")
+                }}
+              </div>
+              {{formHover
+                @root/document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                icon=@root/TERIOCK.DISPLAY.icons.manifest.execution.deathBag
+                path=(concat "system.deathBag.stones." color)
+                selected=(ifThen (path @root/system._source.deathBag.stones color) (path @root/system._source.deathBag.stones color) 0)
+                unselected=(ifThen (path @root/system.deathBag.stones color) (path @root/system.deathBag.stones color) 0)
+              }}
+            </div>
+          {{/each}}
+        </div>
+      </div>
     </div>
     {{> "teriock/sheets/actors/parts/description"}}
   </div>

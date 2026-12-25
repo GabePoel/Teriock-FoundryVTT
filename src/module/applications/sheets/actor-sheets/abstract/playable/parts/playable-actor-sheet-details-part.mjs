@@ -40,6 +40,7 @@ export default function PlayableActorSheetDetailsPart(Base) {
     async _preparePartContext(partId, context, options) {
       context = await super._preparePartContext(partId, context, options);
       if (partId !== "details") { return context; }
+      context.deathBagStoneColors = game.settings.get("teriock", "deathBagStoneColors");
       context.senses = {};
       for (const [key, sense] of Object.entries(this.document.system.senses)) {
         context.senses[key] = { source: sense.clone().tag, value: sense.tag };

@@ -1,6 +1,16 @@
+@use "../../mixins" as mixins;
+
 .sorcery-tab {
   .sorcery-top {
     gap: 1em;
+
+    .actor-stat-value.affix .selected,
+    .actor-stat-value.affix .unselected {
+      @include mixins.text-cutoff;
+      display: block;
+      height: auto;
+      position: static;
+    }
   }
 
   .sorcery-buttons {

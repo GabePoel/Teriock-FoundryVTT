@@ -1,3 +1,4 @@
+import { FormulaField } from "../../../../../../data/fields/_module.mjs";
 import * as previews from "../../../../../../data/models/preview-models/_module.mjs";
 
 /**
@@ -61,6 +62,17 @@ export default function PlayableActorSheetSorceryPart(Base) {
       context = await super._preparePartContext(partId, context, options);
       if (partId !== "sorcery") { return context; }
       context.allWords = (await this.document.system.getAllWords()).renderHTML({ searchKey: this.id });
+      const { _source, elderSorceryCreation, schema } = this.document.system;
+      context.elderSorceryModifiers = ["bonuses", "penalties"].map(group => {
+        const path = `system.elderSorceryCreation.${group}`;
+        return {
+          data: FormulaField.sum(...Object.values(elderSorceryCreation[group])) || "0",
+          label: schema.getField(`elderSorceryCreation.${group}`).label,
+          path,
+          paths: Object.keys(elderSorceryCreation[group]).map(key => `${path}.${key}`).join(" "),
+          source: FormulaField.sum(...Object.values(_source.elderSorceryCreation[group])) || "0",
+        };
+      });
       return context;
     }
   }

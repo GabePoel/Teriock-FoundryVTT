@@ -352,8 +352,8 @@ export function deathBagSchema(options = {}) {
  */
 export function elderSorceryCreationSchema() {
   const prefix = "TERIOCK.ACTOR.FIELDS.elderSorceryCreation";
-  const bonusField = key => rollableFormulaField({ label: `${prefix}.bonuses.${key}.label` });
-  const penaltyField = key => rollableFormulaField({ label: `${prefix}.penalties.${key}.label` });
+  const bonusField = key => rollableFormulaField({ label: `${prefix}.bonuses.${key}.label`, units: "±" });
+  const penaltyField = key => rollableFormulaField({ label: `${prefix}.penalties.${key}.label`, units: "±" });
   const ratingField = key =>
     new NumberField({
       hint: `${prefix}.ratings.${key}.hint`,

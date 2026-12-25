@@ -39,26 +39,52 @@
           </div>
         </div>
       </div>
-      <div class="teriock-block-display gi2 sorcery-buttons">
-        {{!-- prettier-ignore --}}
-        <button
-          data-action="openUpdater"
-          data-updater="ElderSorceryWordsUpdater"
-          type="button" {{disabled (not editable)}}
-        >
-          {{makeIcon TERIOCK.DISPLAY.icons.manifest.elderSorcery.words "button"}}
-          {{localize "TERIOCK.ELDER_SORCERY.CustomWords"}}
-        </button>
-        {{!-- prettier-ignore --}}
-        <button
-          data-action="takeCommand"
-          data-command="elderSorcery"
-          data-disable="false"
-          type="button"
-        >
-          {{makeIcon TERIOCK.DISPLAY.icons.manifest.execution.elderSorcery "button"}}
-          {{localize "TERIOCK.ELDER_SORCERY.CreateSpell"}}
-        </button>
+      <div class="teriock-block-display">
+        {{infoIcon "core:elder-sorcery"}}
+        <div class="actor-stats">
+          {{#each elderSorceryModifiers as |modifier|}}
+            <div class="actor-stat">
+              <div class="tsubtle">{{localize modifier.label}}</div>
+              {{formHover
+                @root/document
+                cssClass="actor-stat-value updatable"
+                action="updatePaths"
+                dataset=(object title=modifier.label)
+                icon=@root/TERIOCK.DISPLAY.icons.manifest.execution.elderSorcery
+                path=modifier.path
+                paths=modifier.paths
+                selected=modifier.source
+                unselected=modifier.data
+              }}
+            </div>
+          {{/each}}
+        </div>
+      </div>
+      <div class="teriock-block-display">
+        <div class="actor-stat">
+          <div class="tsubtle">{{localize "TERIOCK.ELDER_SORCERY.Casting"}}</div>
+          <div class="actor-stat-value sorcery-buttons">
+            {{!-- prettier-ignore --}}
+            <button
+              data-action="openUpdater"
+              data-tooltip="TERIOCK.ELDER_SORCERY.CustomWords"
+              data-updater="ElderSorceryWordsUpdater"
+              type="button" {{disabled (not editable)}}
+            >
+              {{makeIcon TERIOCK.DISPLAY.icons.manifest.elderSorcery.words "button"}}
+            </button>
+            {{!-- prettier-ignore --}}
+            <button
+              data-action="takeCommand"
+              data-command="elderSorcery"
+              data-disable="false"
+              data-tooltip="TERIOCK.ELDER_SORCERY.CreateSpell"
+              type="button"
+            >
+              {{makeIcon TERIOCK.DISPLAY.icons.manifest.execution.elderSorcery "button"}}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="teriock-block-display">
