@@ -16,6 +16,7 @@ const { fields } = foundry.data;
  *
  * @template {MixinBase<typeof AbstractActorSystem>} T
  * @param {T} Base
+ * @todo Move all future debt/interest rate handling to a module since a full implementation is prolly too much here.
  */
 export default function ActorMoneyPart(Base) {
   /**
@@ -28,10 +29,11 @@ export default function ActorMoneyPart(Base) {
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
         interestRate: new fields.NumberField({
-          initial: 1,
+          initial: 0,
           integer: false,
           min: 0,
           nullable: false,
+          placeholder: "0",
           units: "TERIOCK.ACTOR.FIELDS.interestRate.units",
         }),
         money: new fields.SchemaField({
@@ -162,15 +164,15 @@ function currencyField(options = {}) {
  */
 async function increaseDebt(_worldTime, dt) {
   if (!game.user.isActiveGM) { return; }
+  const actors = game.actors.relevant.filter(a => a.system.money.debt > 0 && a.system.interestRate > 0);
+  if (!actors.length) { return; }
   const operations = [];
   const days = game.time.calendar.days;
   const secondsPerDay = days.secondsPerMinute * days.minutesPerHour * days.hoursPerDay;
   const daysElapsed = dt / secondsPerDay;
-  for (const actor of game.actors.relevant) {
-    if (actor.system.money.debt > 0 && actor.system.interestRate > 0) {
-      const newDebt = actor.system.money.debt * Math.pow(1 + actor.system.interestRate / 100, daysElapsed);
-      operations.push({ action: "update", docData: { "system.money.debt": newDebt }, uuid: actor.uuid });
-    }
+  for (const a of actors) {
+    const newDebt = a.system.money.debt * Math.pow(1 + a.system.interestRate / 100, daysElapsed);
+    operations.push({ action: "update", docData: { "system.money.debt": newDebt }, uuid: a.uuid });
   }
   await batchWrite(operations);
 }
