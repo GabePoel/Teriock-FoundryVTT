@@ -9,6 +9,8 @@ declare global {
       cssClass?: string;
       dataset?: object;
       icon?: Teriock.Embeds.EmbedIcon;
+      /** Text to show instead of an icon. */
+      label?: string;
       /** Whether this can be clicked when the application isn't editable. */
       readonly?: boolean;
       tooltip?: string;
@@ -18,6 +20,8 @@ declare global {
 
     export type EmbedParts = {
       action?: string;
+      /** Chips and nothing else. */
+      chips?: Teriock.Display.DisplayChip[];
       color?: Color;
       draggable?: boolean;
       executable?: boolean;
@@ -31,11 +35,9 @@ declare global {
       openable?: boolean;
       parentId?: ID<TeriockActiveEffect | TeriockActor | TeriockItem>;
       shattered?: boolean;
+      /** Name of the parent or source and nothing else. */
+      source?: string;
       struck?: boolean;
-      subtitle?: string;
-      subtitleAction?: string;
-      subtitleTooltip?: string;
-      text?: string;
       title: string;
       tooltip?: string;
       tooltipUuid?: UUID<TeriockDocument>;

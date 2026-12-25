@@ -46,17 +46,6 @@ export default function PriceSystemMixin(Base) {
       ].filter(Boolean);
     }
 
-    /**
-     * Price labels.
-     * @returns {string[]}
-     */
-    get _priceLabels() {
-      if (this.parent.isSecret || this.price.unitType !== "finite" || this.parent.parent?.type !== "inventory") {
-        return [];
-      }
-      return [this.price.tag];
-    }
-
     /** @inheritDoc */
     getLocalRollData() {
       return Object.assign(super.getLocalRollData(), { price: this.price.rollValue });

@@ -38,7 +38,7 @@ export default function ActorInformationPart(Base) {
     }
 
     /**
-     * Social status panel chips.
+     * Social status chips.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _socialStatusChips() {

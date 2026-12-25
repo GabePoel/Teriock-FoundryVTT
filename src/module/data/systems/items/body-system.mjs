@@ -24,8 +24,15 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
   });
 
   /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { subtitle: _loc("TYPES.Item.body") });
+  get chips() {
+    return [
+      this._kindChip,
+      ...this._offenseChips,
+      ...this._defenseChips,
+      ...this._rangeChips,
+      ...this._classificationChips,
+      ...this._metaphysicsChips,
+    ];
   }
 
   /**
@@ -49,19 +56,5 @@ export default class BodySystem extends mixClasses(BaseItemSystem, ArmamentSyste
   /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), { attuned: Number(this.isAttuned) });
-  }
-
-  /** @inheritDoc */
-  async getPanelParts() {
-    return {
-      ...(await super.getPanelParts()),
-      chips: this._withKindChip([
-        ...this._offenseChips,
-        ...this._defenseChips,
-        ...this._rangeChips,
-        ...this._classificationChips,
-        ...this._metaphysicsChips,
-      ]),
-    };
   }
 }

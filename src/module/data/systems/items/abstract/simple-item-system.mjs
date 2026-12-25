@@ -21,12 +21,7 @@ export default class SimpleItemSystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
-    return [...this._statChips, ...this._metaphysicsChips];
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { subtitle: _loc(this.constructor.typeLabel) });
+  get chips() {
+    return [this._kindChip, ...this._statChips, ...this._metaphysicsChips];
   }
 }

@@ -166,11 +166,12 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Panel chip that shows only this document's kind.
+     * Chip that shows only this document's kind.
      * @returns {Teriock.Display.DisplayChip}
      */
     get _kindChip() {
-      return { icon: this._kindEntry.icon, label: this._kindEntry.label, tooltip: this.schema.fields.kind.label };
+      const { icon, label } = this._kindEntry;
+      return { icon, label, optional: true, tooltip: this.schema.fields.kind.label };
     }
 
     /**
@@ -184,6 +185,11 @@ export default function ChildSystemMixin(Base) {
     /** @inheritDoc */
     get _masterText() {
       return this.parent.master?.documentName === "Actor" ? "" : super._masterText;
+    }
+
+    /** @inheritDoc */
+    get chips() {
+      return [this._kindChip];
     }
 
     /** @inheritDoc */
@@ -284,16 +290,6 @@ export default function ChildSystemMixin(Base) {
       return this.forceSuppressed;
     }
 
-    /**
-     * Ensure {@link ChildSystem._kindChip} is the first panel chip.
-     * @param {Teriock.Display.DisplayChip[]} [chips]
-     * @returns {Teriock.Display.DisplayChip[]}
-     * @todo This is clunky and I should do better. The homies deserve better.
-     */
-    _withKindChip(chips = []) {
-      return [this._kindChip, ...chips.filter(Boolean)];
-    }
-
     /** @inheritDoc */
     getEmbedContextMenuEntries(options) {
       const editable = this.parent._checkEmbedEditable(options);
@@ -366,13 +362,6 @@ export default function ChildSystemMixin(Base) {
     /** @inheritDoc */
     getLocalRollData() {
       return Object.assign(super.getLocalRollData(), { [`kind.${this.kind}`]: 1 });
-    }
-
-    /** @inheritDoc */
-    async getPanelParts() {
-      const parts = await super.getPanelParts();
-      parts.chips = this._withKindChip(parts.chips);
-      return parts;
     }
   }
 

@@ -72,6 +72,27 @@ export default class BaseGroupSystem extends mixClasses(TypeDataModel, BaseSyste
     return false;
   }
 
+  /** @inheritDoc */
+  get chips() {
+    const icons = TERIOCK.DISPLAY.icons.manifest;
+    const count = this.turnMembers.filter(m => m.visible).length;
+    const { initiative, typeLabel } = this.parent;
+    return [
+      { icon: icons.ui.info, label: typeLabel, tooltip: "TERIOCK.ABILITY.BasicInformation" },
+      {
+        icon: icons.ui.info,
+        label: _loc(`TERIOCK.COMBATANT_GROUP.MEMBERS.${game.i18n.pluralRules.select(count)}`, { value: count }),
+        tooltip: "TERIOCK.ABILITY.BasicInformation",
+      },
+      Number.isFinite(initiative)
+      && {
+        icon: icons.roll.initiative,
+        label: _loc("TERIOCK.COMBATANT.Initiative", { value: initiative }),
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
+    ].filter(Boolean);
+  }
+
   /**
    * The member that commands this CombatantGroup.
    * @returns {TeriockCombatant|null}
@@ -118,26 +139,6 @@ export default class BaseGroupSystem extends mixClasses(TypeDataModel, BaseSyste
         icon: TERIOCK.DISPLAY.icons.manifest.document.combatant,
         title: _loc("TERIOCK.COMBATANT_GROUP.Members"),
       }],
-      chips: [
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-          label: this.parent.typeLabel,
-          tooltip: "TERIOCK.ABILITY.BasicInformation",
-        },
-        {
-          icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-          label: _loc(`TERIOCK.COMBATANT_GROUP.MEMBERS.${game.i18n.pluralRules.select(members.length)}`, {
-            value: members.length,
-          }),
-          tooltip: "TERIOCK.ABILITY.BasicInformation",
-        },
-        Number.isFinite(this.parent.initiative)
-        && {
-          icon: TERIOCK.DISPLAY.icons.manifest.roll.initiative,
-          label: _loc("TERIOCK.COMBATANT.Initiative", { value: this.parent.initiative }),
-          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
-        },
-      ].filter(Boolean),
       color: this.color,
     });
   }

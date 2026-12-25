@@ -99,8 +99,7 @@ export default class TrackedCondition
       identifier: this.identifier,
       img: this.img,
       openable: true,
-      subtitle: _loc("TYPES.ActiveEffect.condition"),
-      text: dotJoin(Array.from(this.sourceNames)),
+      source: dotJoin(Array.from(this.sourceNames)),
       title: this.name,
       uuid: this.uuid,
     };

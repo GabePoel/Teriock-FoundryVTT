@@ -69,8 +69,9 @@ export default class PropertySystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     return [
+      this._kindChip,
       this.damageType
       && {
         icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
@@ -86,13 +87,6 @@ export default class PropertySystem
       ...this._consumableChips,
       ...this._metaphysicsChips,
     ].filter(Boolean);
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    if (!this.consumption.enabled) { parts.subtitle = _loc(this._kindEntry.label); }
-    return parts;
   }
 
   /**

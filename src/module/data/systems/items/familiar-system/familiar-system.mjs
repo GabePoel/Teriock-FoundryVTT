@@ -40,10 +40,12 @@ export default class FamiliarSystem extends ContractItemSystem {
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     const actor = fromUuidSync(this.actorUuid);
     const icons = TERIOCK.DISPLAY.icons.manifest;
+    const [kindChip, ...chips] = super.chips;
     return [
+      kindChip,
       actor && { icon: icons.familiar.actor, label: actor.name, tooltip: "TYPES.Item.familiar" },
       this.creatureType
       && {
@@ -51,15 +53,8 @@ export default class FamiliarSystem extends ContractItemSystem {
         label: getName(`creature:${this.creatureType}`),
         tooltip: "TYPES.Item.familiar",
       },
-      ...super._panelChips,
+      ...chips,
     ].filter(Boolean);
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    if (this.creatureType) { parts.subtitle = getName(`creature:${this.creatureType}`); }
-    return parts;
   }
 
   /** @inheritDoc */

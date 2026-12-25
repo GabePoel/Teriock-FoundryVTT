@@ -53,7 +53,7 @@ export default function MetaphysicsSystemMixin(Base) {
     }
 
     /**
-     * Metaphysics panel chips, one per tag.
+     * Metaphysics chips, one per tag.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _metaphysicsChips() {

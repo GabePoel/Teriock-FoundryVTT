@@ -55,6 +55,45 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
     return this.parent.actor;
   }
 
+  /** @inheritDoc */
+  get chips() {
+    const { hidden, initiative, isDefeated } = this.parent;
+    const icons = TERIOCK.DISPLAY.icons.manifest;
+    const { pluralRules } = game.i18n;
+    return [
+      { icon: icons.ui.info, label: this.parent.typeLabel, tooltip: "TERIOCK.ABILITY.BasicInformation" },
+      {
+        icon: icons.maneuver.active,
+        label: _loc(`TERIOCK.COMBATANT.ACTIONS.${pluralRules.select(this.actions)}`, { value: this.actions }),
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
+      {
+        icon: icons.maneuver.reactive,
+        label: _loc(`TERIOCK.COMBATANT.REACTIONS.${pluralRules.select(this.reactions)}`, { value: this.reactions }),
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
+      {
+        icon: icons.armament.ap,
+        label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }),
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
+      Number.isFinite(initiative)
+      && {
+        icon: icons.roll.initiative,
+        label: _loc("TERIOCK.COMBATANT.Initiative", { value: initiative }),
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
+      isDefeated
+      && { icon: icons.effect.kill, label: "COMBATANT.FIELDS.defeated.label", tooltip: "TERIOCK.COMBAT.EVENTS.combat" },
+      hidden
+      && {
+        icon: icons.movement.hidden,
+        label: "COMBATANT.FIELDS.hidden.label",
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
+    ].filter(Boolean);
+  }
+
   /**
    * The default Combatant that this inherits data from in cases of a shared Actor.
    * @returns {TeriockCombatant}
@@ -65,35 +104,9 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
 
   /** @inheritDoc */
   async getPanelParts() {
-    const { actor, initiative } = this.parent;
-    const icons = TERIOCK.DISPLAY.icons.manifest;
-    const { pluralRules } = game.i18n;
+    const { actor } = this.parent;
     return Object.assign(await super.getPanelParts(), {
       associations: actor?.isViewer ? [Panel.toAssociation([actor], "DOCUMENT.Actor", actor.typeIcon)] : [],
-      chips: [
-        { icon: icons.ui.info, label: this.parent.typeLabel, tooltip: "TERIOCK.ABILITY.BasicInformation" },
-        {
-          icon: icons.maneuver.active,
-          label: _loc(`TERIOCK.COMBATANT.ACTIONS.${pluralRules.select(this.actions)}`, { value: this.actions }),
-          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
-        },
-        {
-          icon: icons.maneuver.reactive,
-          label: _loc(`TERIOCK.COMBATANT.REACTIONS.${pluralRules.select(this.reactions)}`, { value: this.reactions }),
-          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
-        },
-        {
-          icon: icons.armament.ap,
-          label: _loc("TERIOCK.ATTACK.Penalty", { value: this.attackPenalty }),
-          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
-        },
-        Number.isFinite(initiative)
-        && {
-          icon: icons.roll.initiative,
-          label: _loc("TERIOCK.COMBATANT.Initiative", { value: initiative }),
-          tooltip: "TERIOCK.COMBAT.EVENTS.combat",
-        },
-      ].filter(Boolean),
       color: this.color,
     });
   }

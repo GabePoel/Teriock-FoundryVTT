@@ -165,14 +165,6 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Chips to show in a panel.
-     * @returns {Teriock.Display.DisplayChip[]}
-     */
-    get _panelChips() {
-      return [];
-    }
-
-    /**
      * Widget toggles to display on things that hit other things.
      * @returns {Teriock.Widgets.WidgetToggleEntry[]}
      */
@@ -311,7 +303,7 @@ export default function BaseSystemMixin(Base) {
       return {
         associations: /** @type {Teriock.Panels.PanelAssociation[]} */ [],
         blocks: this._panelBlocks,
-        chips: this._panelChips,
+        chips: this.chips ?? [],
       };
     }
 

@@ -1,18 +1,19 @@
 /**
- * Species panel part.
+ * Species chips part.
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function SpeciesPanelPart(Base) {
+export default function SpeciesChipsPart(Base) {
   /**
    * @mixin
    * @property {TeriockItem<"species">} parent
    */
-  class SpeciesPanelPart extends Base {
+  class SpeciesChipsPart extends Base {
     /** @inheritDoc */
-    async getPanelParts() {
+    get chips() {
       const icons = TERIOCK.DISPLAY.icons.manifest.species;
-      const chips = this._withKindChip([
+      return [
+        this._kindChip,
         ...this._statChips,
         { icon: icons.br, label: _loc("TERIOCK.SPECIES.BR", { value: this.br }), tooltip: this.schema.fields.br.label },
         this.lifespan.enabled && this.lifespan.adulthood
@@ -47,10 +48,9 @@ export default function SpeciesPanelPart(Base) {
           : []),
         ...this._taxonomyChips,
         ...this._metaphysicsChips,
-      ]);
-      return { ...(await super.getPanelParts()), chips };
+      ].filter(Boolean);
     }
   }
 
-  return SpeciesPanelPart;
+  return SpeciesChipsPart;
 }

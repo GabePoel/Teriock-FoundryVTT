@@ -216,14 +216,6 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get embedParts() {
-      const parts = super.embedParts;
-      return Object.assign(parts, {
-        text: dotJoin([this.damageTag, ...this._defenseChips.map(c => _loc(c.label)), parts.text]),
-      });
-    }
-
-    /** @inheritDoc */
     get executionIcon() {
       return this.hasAttack ? TERIOCK.DISPLAY.icons.manifest.ui.damage : super.executionIcon;
     }

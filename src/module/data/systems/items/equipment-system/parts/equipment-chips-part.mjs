@@ -1,25 +1,26 @@
 import { getName } from "../../../../../utils/_module.mjs";
 
 /**
- * Equipment panel part.
+ * Equipment chips part.
  * @template {MixinBase} T
  * @param {T} Base
  */
-export default function EquipmentPanelPart(Base) {
+export default function EquipmentChipsPart(Base) {
   /**
    * @mixin
    * @property {TeriockItem<"equipment">} parent
    */
-  class EquipmentPanelPart extends Base {
+  class EquipmentChipsPart extends Base {
     /** @inheritDoc */
     get _shouldShowTier() {
       return !this.isTierSecret && super._shouldShowTier;
     }
 
     /** @inheritDoc */
-    async getPanelParts() {
+    get chips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const chips = this._withKindChip([
+      return [
+        this._kindChip,
         this.equipmentType
         && {
           icon: icons.equipment.equipmentType,
@@ -80,10 +81,9 @@ export default function EquipmentPanelPart(Base) {
             tooltip: "TERIOCK.EQUIPMENT.FIELDS.storage.enabled.label",
           }]
           : []),
-      ]);
-      return { ...(await super.getPanelParts()), chips };
+      ].filter(Boolean);
     }
   }
 
-  return EquipmentPanelPart;
+  return EquipmentChipsPart;
 }

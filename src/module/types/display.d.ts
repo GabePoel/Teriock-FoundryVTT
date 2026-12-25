@@ -25,6 +25,8 @@ declare global {
       icon?: string;
       /** The text of the chip. */
       label?: string;
+      /** Whether this can be left out of embed blocks because they already show it another way. */
+      optional?: boolean;
       /** Tooltip that says what kind of thing the chip represents. */
       tooltip?: string;
     };

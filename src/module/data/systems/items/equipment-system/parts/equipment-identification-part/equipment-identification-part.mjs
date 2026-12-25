@@ -74,7 +74,7 @@ export default function EquipmentIdentificationPart(Base) {
     }
 
     /**
-     * Identification panel chips.
+     * Identification chips.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _identificationChips() {

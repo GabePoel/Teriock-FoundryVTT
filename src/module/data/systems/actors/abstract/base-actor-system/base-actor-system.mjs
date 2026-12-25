@@ -1,4 +1,4 @@
-import { dotJoin, mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../../../utils/_module.mjs";
 import { documentSettingsModels } from "../../../../models/settings-models/_module.mjs";
 import { AffiliationSystemMixin, GmNotesSystemMixin, TaxonomySystemMixin } from "../../../mixins/_module.mjs";
 import AbstractActorSystem from "./abstract-actor-system.mjs";
@@ -124,7 +124,7 @@ export default class BaseActorSystem
   }
 
   /**
-   * Attribute panel chips.
+   * Attribute chips.
    * @returns {Teriock.Display.DisplayChip[]}
    */
   get _attributeChips() {
@@ -136,7 +136,7 @@ export default class BaseActorSystem
   }
 
   /**
-   * Panel chips that represent how this scales.
+   * Chips that represent how this scales.
    * @returns {Teriock.Display.DisplayChip[]}
    */
   get _scalingChips() {
@@ -162,24 +162,18 @@ export default class BaseActorSystem
   }
 
   /** @inheritDoc */
+  get chips() {
+    return [...this._scalingChips, ...this._attributeChips, ...this._socialStatusChips, ...this._affiliationChips];
+  }
+
+  /** @inheritDoc */
   get embedParts() {
-    return Object.assign(super.embedParts, {
-      makeTooltip: this.parent.isViewer,
-      subtitle: this.parent.typeLabel,
-      text: dotJoin(this._scalingChips.map(c => c.label)),
-    });
+    return Object.assign(super.embedParts, { makeTooltip: this.parent.isViewer });
   }
 
   /** @inheritDoc */
   getEmbedContextMenuEntries(options) {
     return [...super.getEmbedContextMenuEntries(options), this._getPanelCardContextMenuEntry()];
-  }
-
-  /** @inheritDoc */
-  async getPanelParts() {
-    return Object.assign(await super.getPanelParts(), {
-      chips: [...this._scalingChips, ...this._attributeChips, ...this._socialStatusChips, ...this._affiliationChips],
-    });
   }
 
   /** @inheritDoc */

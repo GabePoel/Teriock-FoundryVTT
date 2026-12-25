@@ -78,7 +78,7 @@
     />
   </div>
   <div class="teriock-block-body" data-tooltip-class="">
-    <div class="teriock-block-titles">
+    <div class="teriock-block-row">
       <div class="teriock-block-title">
         {{#if (exists title)}}
           {{ title }}
@@ -86,33 +86,25 @@
           {{localize "TERIOCK.COMMON.Undefined"}}
         {{/if}}
       </div>
-      <div
-        class="
-          teriock-block-subtitle
-          {{#if subtitleAction}}
-            teriock-block-clickable
-          {{/if}}
-        "
-        {{#if subtitleAction}}
-          data-action="{{ subtitleAction }}"
-        {{/if}}
-        {{#if subtitleTooltip}}
-          data-tooltip-direction="DOWN"
-          data-tooltip-class="teriock"
-          data-tooltip="{{ subtitleTooltip }}"
-        {{/if}}
-      >
-        {{ subtitle }}
-      </div>
+      <div class="teriock-block-source">{{ source }}</div>
     </div>
-    <div class="teriock-block-content">
-      <div class="teriock-block-text">{{ text }}</div>
+    <div class="teriock-block-row">
+      <div class="teriock-block-chips">
+        {{chips
+          chips
+          tooltips=false
+        }}
+      </div>
       <div class="teriock-block-icons" data-tooltip-direction="DOWN" data-tootip-class="teriock">
         {{#each icons}}
           <i
             class='
-              ticon
-              {{makeIconClass icon (ifThen (exists style) style "light")}}
+              {{#if label}}
+                teriock-block-count
+              {{else}}
+                ticon
+                {{makeIconClass icon (ifThen (exists style) style "light")}}
+              {{/if}}
               {{ cssClass }}
             '
             {{#if (and (or (eq visible undefined) visible) action)}}
@@ -124,7 +116,9 @@
             {{#if dataset}}
               {{#each dataset as |value key|}}data-{{ key }}="{{ value }}"{{/each}}
             {{/if}}
-          ></i>
+          >
+            {{ label }}
+          </i>
         {{/each}}
       </div>
     </div>

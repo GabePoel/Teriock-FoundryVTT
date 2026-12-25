@@ -34,7 +34,7 @@ export default function TaxonomySystemMixin(Base) {
     }
 
     /**
-     * Taxonomy panel chips, one per tag.
+     * Taxonomy chips, one per tag.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _taxonomyChips() {

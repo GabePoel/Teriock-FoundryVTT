@@ -56,7 +56,7 @@ export default function AbilityCostsPart(Base) {
     }
 
     /**
-     * Component cost panel chips.
+     * Component cost chips.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _costChipsComponents() {
@@ -70,7 +70,7 @@ export default function AbilityCostsPart(Base) {
     }
 
     /**
-     * Primary cost panel chips.
+     * Primary cost chips.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _costChipsPrimary() {

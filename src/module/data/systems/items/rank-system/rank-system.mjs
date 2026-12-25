@@ -191,8 +191,15 @@ export default class RankSystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get _refreshCanCreateChildren() {
+    return this.number < 3 || this.parent.previewedTypes.ability.length !== 2;
+  }
+
+  /** @inheritDoc */
+  get chips() {
+    const [kindChip, ...chips] = super.chips;
     return [
+      kindChip,
       {
         icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
         label: getName(`archetype:${this.archetype}`),
@@ -205,13 +212,8 @@ export default class RankSystem
         tooltip: "TERIOCK.RANK.FIELDS.number.label",
       },
       ...this._statChips,
-      ...super._panelChips,
+      ...chips,
     ];
-  }
-
-  /** @inheritDoc */
-  get _refreshCanCreateChildren() {
-    return this.number < 3 || this.parent.previewedTypes.ability.length !== 2;
   }
 
   /**
@@ -220,14 +222,6 @@ export default class RankSystem
    */
   get classIcon() {
     return TERIOCK.CONFIG.class.classes[this.class]?.icon;
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    parts.subtitle = getName(`archetype:${this.archetype}`);
-    parts.text ||= _loc(this._kindEntry.label);
-    return parts;
   }
 
   /** @inheritDoc */

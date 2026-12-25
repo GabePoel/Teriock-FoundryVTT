@@ -30,12 +30,7 @@ export default class SorcerySystem
   });
 
   /** @inheritDoc */
-  get _panelChips() {
-    return [...this._metaphysicsChips];
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { subtitle: _loc(this.constructor.typeLabel) });
+  get chips() {
+    return [this._kindChip, ...this._metaphysicsChips];
   }
 }

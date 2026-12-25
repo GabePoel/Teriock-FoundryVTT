@@ -1,5 +1,5 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
-import { dotJoin, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { fieldField, tradecraftField } from "../../../fields/tools/builders.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
 import { CompetenceDisplaySystemMixin, RevealableSystemMixin } from "../../mixins/_module.mjs";
@@ -91,11 +91,16 @@ export default class FluencySystem
   }
 
   /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    parts.subtitle = TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.label;
-    parts.text = dotJoin([TERIOCK.CONFIG.tradecraft.fields[this.field].label, parts.text]);
-    return parts;
+  get chips() {
+    return [this._kindChip, {
+      icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
+      label: TERIOCK.CONFIG.tradecraft.fields[this.field].label,
+      tooltip: "TERIOCK.FLUENCY.FIELDS.field.label",
+    }, {
+      icon: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].icon,
+      label: getName(`tradecraft:${this.tradecraft}`),
+      tooltip: "TERIOCK.TRADECRAFT.Tradecraft",
+    }];
   }
 
   /** @inheritDoc */
@@ -152,22 +157,6 @@ export default class FluencySystem
       [`field.${this.field}`]: 1,
       [`tradecraft.${this.tradecraft}`]: 1,
     });
-  }
-
-  /** @inheritDoc */
-  async getPanelParts() {
-    return {
-      ...(await super.getPanelParts()),
-      chips: this._withKindChip([{
-        icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
-        label: TERIOCK.CONFIG.tradecraft.fields[this.field].label,
-        tooltip: "TERIOCK.FLUENCY.FIELDS.field.label",
-      }, {
-        icon: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].icon,
-        label: getName(`tradecraft:${this.tradecraft}`),
-        tooltip: "TERIOCK.TRADECRAFT.Tradecraft",
-      }]),
-    };
   }
 
   /** @inheritDoc */

@@ -53,11 +53,11 @@ export default class ExecutedEffectSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     const icon = TERIOCK.DISPLAY.icons.manifest.ability.execution;
     const tooltip = "TERIOCK.EXECUTION.Execution";
     return [
-      ...super._panelChips,
+      ...super.chips,
       this.critical && { icon, label: "TERIOCK.EXECUTED.FIELDS.critical.label", tooltip },
       this.heightened
       && {

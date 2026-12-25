@@ -38,11 +38,11 @@ export default function EmbeddableDataMixin(Base) {
     /** @inheritDoc */
     get embedParts() {
       return {
+        chips: this.system?.chips ?? [],
         img: this.img,
         makeTooltip: false,
         openable: true,
-        subtitle: this.type ? _loc(`TYPES.${this.documentName}.${this.type}`) : _loc(`DOCUMENT.${this.documentName}`),
-        text: this.collectionName,
+        source: this.master?.name ?? "",
         title: this.name,
         uuid: this.uuid,
       };

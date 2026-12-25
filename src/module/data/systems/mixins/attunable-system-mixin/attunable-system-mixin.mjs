@@ -40,7 +40,7 @@ export default function AttunableSystemMixin(Base) {
     }
 
     /**
-     * Attunable panel chip.
+     * Attunable chip.
      * @returns {Teriock.Display.DisplayChip}
      */
     get _attunableChip() {
@@ -49,14 +49,6 @@ export default function AttunableSystemMixin(Base) {
         label: _loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier.raw }),
         tooltip: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
       };
-    }
-
-    /**
-     * Attunable labels.
-     * @returns {string[]}
-     */
-    get _attunableLabels() {
-      return this._shouldShowTier ? [this._attunableChip.label] : [];
     }
 
     /** @inheritDoc */

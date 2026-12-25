@@ -1,4 +1,4 @@
-import { dotJoin, makeIcon, mergeMetadata } from "../../../../utils/_module.mjs";
+import { makeIcon, mergeMetadata } from "../../../../utils/_module.mjs";
 import { LocalDocumentField } from "../../../fields/_module.mjs";
 import { CleanedEffectSystem } from "../abstract/_module.mjs";
 
@@ -63,11 +63,14 @@ export default class AttunementSystem extends CleanedEffectSystem {
   }
 
   /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    parts.subtitle = _loc("TERIOCK.ATTUNEMENT.Subtitle", { tier: this.tier || 0 });
-    parts.text = dotJoin([_loc(this._kindEntry.label), this.usage]);
-    return parts;
+  get chips() {
+    return [this._kindChip, {
+      icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
+      label: _loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier || 0 }),
+      tooltip: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
+    }, this.usage && { icon: this.metadata.icon, label: this.usage, tooltip: "TYPES.ActiveEffect.attunement" }].filter(
+      Boolean,
+    );
   }
 
   /**
@@ -117,11 +120,6 @@ export default class AttunementSystem extends CleanedEffectSystem {
   /** @inheritDoc */
   async getPanelParts() {
     const parts = await super.getPanelParts();
-    parts.chips = this._withKindChip([{
-      icon: TERIOCK.DISPLAY.icons.manifest.attunable.tier,
-      label: _loc("TERIOCK.ATTUNABLE.Tier", { value: this.tier || 0 }),
-      tooltip: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
-    }]);
     if (this.target) {
       parts.associations = [{
         cards: [{

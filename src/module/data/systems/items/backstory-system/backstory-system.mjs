@@ -33,9 +33,9 @@ export default class BackstorySystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     return [
-      ...super._panelChips,
+      ...super.chips,
       TERIOCK.CONFIG.socialStatus.levels[this.socialStatus]
       && {
         icon: TERIOCK.DISPLAY.icons.manifest.socialStatus.level,

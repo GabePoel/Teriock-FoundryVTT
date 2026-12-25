@@ -3,9 +3,11 @@ import { createElement, makeIcon, makeIconClass, makeIconElement, makeMedia, toC
 /**
  * Render a row of chips as HTML. Chips without an icon or a label are skipped.
  * @param {Teriock.Display.DisplayChip[]} [chips]
+ * @param {object} options
+ * @param {{ tooltips?: boolean }} options.hash
  * @returns {Handlebars.SafeString}
  */
-function chipsHelper(chips) {
+function chipsHelper(chips, { hash: { tooltips = true } }) {
   const childNodes = (chips || []).filter(c => c.icon || c.label).map(({ icon, label, tooltip }) =>
     createElement("div", {
       childNodes: [
@@ -13,7 +15,7 @@ function chipsHelper(chips) {
         label && createElement("div", { className: "teriock-chip-label", innerHTML: _loc(label) }),
       ].filter(Boolean),
       className: "teriock-chip",
-      ...(tooltip && { dataset: { tooltip, tooltipDirection: "DOWN" } }),
+      ...(tooltips && tooltip && { dataset: { tooltip, tooltipDirection: "DOWN" } }),
     })
   );
   if (!childNodes.length) { return new Handlebars.SafeString(""); }

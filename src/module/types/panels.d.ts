@@ -42,7 +42,7 @@ declare global {
       associations?: Teriock.Panels.PanelAssociation[];
       /** Panel blocks */
       blocks?: Teriock.Panels.PanelBlock[];
-      /** Panel chips */
+      /** Chips */
       chips?: Teriock.Display.DisplayChip[];
       /** Additional CSS classes to add */
       classes?: string[];

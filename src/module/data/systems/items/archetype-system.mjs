@@ -1,4 +1,4 @@
-import { dotJoin, getName, mergeMetadata, mixClasses, omit } from "../../../utils/_module.mjs";
+import { getName, mergeMetadata, mixClasses, omit } from "../../../utils/_module.mjs";
 import { ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin } from "../mixins/_module.mjs";
 import { BaseItemSystem } from "./abstract/_module.mjs";
 
@@ -27,12 +27,9 @@ export default class ArchetypeSystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
-    return this.classNames.map(label => ({
-      icon: teriock.data.systems.items.RankSystem.metadata.icon,
-      label,
-      tooltip: "TYPES.Item.ranks",
-    }));
+  get chips() {
+    const icon = teriock.data.systems.items.RankSystem.metadata.icon;
+    return [this._kindChip, ...this.classNames.map(label => ({ icon, label, tooltip: "TYPES.Item.ranks" }))];
   }
 
   /**
@@ -50,11 +47,6 @@ export default class ArchetypeSystem
    */
   get classSlugs() {
     return new Set(this.ranks.map(r => r.system.class));
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { text: dotJoin(this.classNames) });
   }
 
   /**

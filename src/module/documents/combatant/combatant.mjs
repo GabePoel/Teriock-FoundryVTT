@@ -1,6 +1,6 @@
 import { EmbeddableDataMixin, PanelDataMixin } from "../../data/mixins/_module.mjs";
 import { ThresholdRoll } from "../../dice/rolls/_module.mjs";
-import { dotJoin, mixClasses } from "../../utils/_module.mjs";
+import { mixClasses } from "../../utils/_module.mjs";
 import { BaseDocumentMixin } from "../mixins/_module.mjs";
 
 /**
@@ -20,17 +20,7 @@ export default class TeriockCombatant
 {
   /** @inheritDoc */
   get embedParts() {
-    const parts = super.embedParts;
-    return Object.assign(parts, {
-      inactive: this.isDefeated,
-      struck: this.isDefeated,
-      subtitle: _loc("DOCUMENT.Combatant"),
-      text: dotJoin([
-        this.isDefeated ? _loc("COMBATANT.FIELDS.defeated.label") : "",
-        this.hidden ? _loc("COMBATANT.FIELDS.hidden.label") : "",
-        parts.text,
-      ]),
-    });
+    return Object.assign(super.embedParts, { inactive: this.isDefeated, struck: this.isDefeated });
   }
 
   /**

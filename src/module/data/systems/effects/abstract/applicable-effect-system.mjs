@@ -66,7 +66,7 @@ export default class ApplicableEffectSystem
   }
 
   /**
-   * A panel chip with duration information.
+   * A chip with duration information.
    * @returns {Teriock.Display.DisplayChip}
    */
   get _durationChip() {
@@ -77,13 +77,8 @@ export default class ApplicableEffectSystem
     };
   }
 
-  /** @inheritDoc */
-  get _panelChips() {
-    return [this._durationChip, ...this._metaphysicsChips, ...this._statusChips];
-  }
-
   /**
-   * Panel chips with status information.
+   * Chips with status information.
    * @returns {Teriock.Display.DisplayChip[]}
    */
   get _statusChips() {
@@ -98,8 +93,8 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { subtitle: this.parent.remainingString });
+  get chips() {
+    return [this._kindChip, this._durationChip, ...this._metaphysicsChips, ...this._statusChips];
   }
 
   /** @inheritDoc */

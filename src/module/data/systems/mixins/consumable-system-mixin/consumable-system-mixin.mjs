@@ -47,7 +47,7 @@ export default function ConsumableSystemMixin(Base) {
       if (!this.consumption.enabled) { return []; }
       const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
       const tooltip = "TERIOCK.CONSUMABLE.FIELDS.quantity.value.label";
-      return [{ icon, label: this.remainingString, tooltip }, {
+      return [{ icon, label: this.remainingString, optional: true, tooltip }, {
         icon,
         label: _loc("TERIOCK.CONSUMABLE.PerUse", { value: this.consumption.amount }),
         tooltip,
@@ -82,14 +82,14 @@ export default function ConsumableSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get embedParts() {
-      const parts = super.embedParts;
-      if (this.consumption.enabled) {
-        parts.subtitleAction = "useOneDoc";
-        parts.subtitleTooltip = _loc("TERIOCK.CONSUMABLE.ConsumeOne");
-        parts.subtitle = this.remainingString;
-      }
-      return parts;
+    get _embedIcons() {
+      const { max, value } = this.quantity;
+      return [{
+        action: "useOneDoc",
+        label: max === Infinity ? `${value}` : `${value}/${max}`,
+        tooltip: "TERIOCK.CONSUMABLE.ConsumeOne",
+        visible: this.consumption.enabled,
+      }, ...super._embedIcons];
     }
 
     /**

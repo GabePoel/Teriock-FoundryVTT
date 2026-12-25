@@ -45,7 +45,7 @@ export default class ClassSystem extends mixClasses(BasePageSystem, GmNotesSyste
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     return [{
       icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
       label: getName(`archetype:${this.archetype}`),

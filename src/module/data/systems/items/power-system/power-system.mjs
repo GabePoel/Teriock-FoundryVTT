@@ -1,4 +1,4 @@
-import { dotJoin, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { AffiliationSystemMixin, ArmorSuppressionSystemMixin } from "../../mixins/_module.mjs";
 import { SimpleItemSystem } from "../abstract/_module.mjs";
 
@@ -19,11 +19,4 @@ export default class PowerSystem
     labelPlural: "TYPES.Item.powers",
     type: "power",
   });
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    parts.text = dotJoin([_loc(this._kindEntry.label), parts.text]);
-    return parts;
-  }
 }

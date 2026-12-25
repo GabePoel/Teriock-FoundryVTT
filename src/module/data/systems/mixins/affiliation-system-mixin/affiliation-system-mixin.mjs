@@ -21,7 +21,7 @@ export default function AffiliationSystemMixin(Base) {
     }
 
     /**
-     * Affiliation panel chips, one per faction.
+     * Affiliation chips, one per faction.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _affiliationChips() {
@@ -40,17 +40,17 @@ export default function AffiliationSystemMixin(Base) {
       return [...super._displayInputs, { fieldset: "affiliation", group: "tags", path: "system.factions" }];
     }
 
-    /** @inheritDoc */
-    get _panelChips() {
-      return [...super._panelChips, ...this._affiliationChips];
-    }
-
     /**
      * The factions this document is affiliated with.
      * @returns {Set<Slug>}
      */
     get affiliations() {
       return this.factions;
+    }
+
+    /** @inheritDoc */
+    get chips() {
+      return [...super.chips, ...this._affiliationChips];
     }
 
     /** @inheritDoc */

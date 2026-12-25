@@ -69,7 +69,7 @@ export default class HarmSystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     return [{
       icon: TERIOCK.DISPLAY.icons.manifest.ability.duration,
       label: this.duration.tag,

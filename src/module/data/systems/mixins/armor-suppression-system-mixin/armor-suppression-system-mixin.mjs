@@ -38,7 +38,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
     }
 
     /**
-     * Maximum armor value panel chip.
+     * Maximum armor value chip.
      * @returns {Teriock.Display.DisplayChip}
      */
     get _maxAvChip() {
@@ -50,8 +50,8 @@ export default function ArmorSuppressionSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    get _panelChips() {
-      return [...super._panelChips, this._maxAvChip];
+    get chips() {
+      return [...super.chips, this._maxAvChip];
     }
 
     /**

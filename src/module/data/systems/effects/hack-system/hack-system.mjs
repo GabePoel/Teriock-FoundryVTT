@@ -1,5 +1,5 @@
 import { ApplicableEffectSystem } from "../_module.mjs";
-import { dotJoin, mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
+import { mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -40,9 +40,9 @@ export default class HackSystem extends ApplicableEffectSystem {
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get chips() {
     return [
-      ...super._panelChips,
+      ...super.chips,
       this.part
       && {
         icon: TERIOCK.CONFIG.hack[this.part]?.icon,
@@ -56,14 +56,6 @@ export default class HackSystem extends ApplicableEffectSystem {
         tooltip: "TERIOCK.HACK.FIELDS.permanent.label",
       },
     ].filter(Boolean);
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const textParts = [];
-    if (this.part) { textParts.push(TERIOCK.CONFIG.hack[this.part]?.part); }
-    if (this.permanent) { textParts.push(_loc("TERIOCK.HACK.FIELDS.permanent.label")); }
-    return Object.assign(super.embedParts, { text: dotJoin(textParts) });
   }
 
   /** @inheritDoc */

@@ -120,7 +120,7 @@ export default function AbilityUsagePart(Base) {
     }
 
     /**
-     * Expansion panel chips.
+     * Expansion chips.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _expansionChips() {

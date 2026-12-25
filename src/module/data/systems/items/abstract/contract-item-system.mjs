@@ -1,4 +1,4 @@
-import { dotJoin, mixClasses } from "../../../../utils/_module.mjs";
+import { mixClasses } from "../../../../utils/_module.mjs";
 import { ArmorSuppressionSystemMixin, AttunableSystemMixin } from "../../mixins/_module.mjs";
 import SimpleItemSystem from "./simple-item-system.mjs";
 
@@ -17,16 +17,10 @@ export default class ContractItemSystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
-    const chips = super._panelChips;
+  get chips() {
+    const chips = super.chips;
     if (this._shouldShowTier) { chips.push(this._attunableChip); }
     return chips;
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    return Object.assign(parts, { text: dotJoin([...this._attunableLabels, parts.text]) });
   }
 
   /** @inheritDoc */

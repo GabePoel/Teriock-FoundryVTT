@@ -1,7 +1,7 @@
 import { TeriockDialog } from "../../../../applications/api/_module.mjs";
 import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { TeriockActor } from "../../../../documents/_module.mjs";
-import { dotJoin, makeIconClass, mergeMetadata, mixClasses, safeInf } from "../../../../utils/_module.mjs";
+import { makeIconClass, mergeMetadata, mixClasses, safeInf } from "../../../../utils/_module.mjs";
 import { validateNonZero } from "../../../fields/tools/validators.mjs";
 import {
   CompetenceDisplaySystemMixin,
@@ -10,7 +10,7 @@ import {
   TaxonomySystemMixin,
 } from "../../mixins/_module.mjs";
 import { BaseItemSystem } from "../abstract/_module.mjs";
-import { SpeciesMorphPart, SpeciesPanelPart } from "./parts/_module.mjs";
+import { SpeciesChipsPart, SpeciesMorphPart } from "./parts/_module.mjs";
 
 const { fields } = foundry.data;
 
@@ -31,7 +31,7 @@ const POOL_STATS = Object.keys(TERIOCK.CONFIG.stat).filter(k => TERIOCK.CONFIG.s
  * @mixes MetaphysicsSystem
  * @mixes TaxonomySystem
  * @mixes StattedSystem
- * @mixes SpeciesPanelPart
+ * @mixes SpeciesChipsPart
  * @mixes SpeciesMorphPart
  */
 export default class SpeciesSystem
@@ -41,7 +41,7 @@ export default class SpeciesSystem
     MetaphysicsSystemMixin,
     TaxonomySystemMixin,
     StattedSystemMixin,
-    SpeciesPanelPart,
+    SpeciesChipsPart,
     SpeciesMorphPart,
   )
 {
@@ -135,14 +135,6 @@ export default class SpeciesSystem
       ...lifespan.map(k => ({ fieldset: "lifespan", group: "biology", path: `system.lifespan.${k}` })),
       ...size.map(k => ({ fieldset: "size", group: "biology", path: `system.size.${k}` })),
     ];
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    parts.text = dotJoin([...this._taxonomyChips.map(c => c.label), parts.text]);
-    parts.subtitle = _loc("TYPES.Item.species");
-    return parts;
   }
 
   /** @inheritDoc */

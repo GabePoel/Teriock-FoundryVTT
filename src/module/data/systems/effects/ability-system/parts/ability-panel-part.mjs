@@ -10,12 +10,13 @@ export default function AbilityPanelPart(Base) {
    */
   class AbilityPanelPart extends Base {
     /** @inheritDoc */
-    async getPanelParts() {
+    get chips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
       const fieldChip = (key, icon, label) => ({ icon, label, tooltip: `TERIOCK.ABILITY.FIELDS.${key}.label` });
       const time = TERIOCK.CONFIG.ability.maneuver[this.maneuver].executionTimes[this.executionTime.base];
       const saveAttribute = TERIOCK.CONFIG.attribute[this.featSaveAttribute];
-      const chips = this._withKindChip([
+      return [
+        this._kindChip,
         fieldChip(
           "executionTime.base",
           time?.icon ?? icons.maneuver[this.maneuver],
@@ -31,8 +32,10 @@ export default function AbilityPanelPart(Base) {
           TERIOCK.CONFIG.ability.interaction[this.interaction]?.label,
         ),
         this.interaction === "feat" && fieldChip("featSaveAttribute", saveAttribute?.icon, saveAttribute?.abbreviation),
-        ...Array.from(this.targets, t =>
-          fieldChip("targets", icons.ability.target, TERIOCK.CONFIG.ability.targets[t]?.label)),
+        ...Array.from(
+          this.targets,
+          t => fieldChip("targets", icons.ability.target, TERIOCK.CONFIG.ability.targets[t]?.label),
+        ),
         fieldChip("duration", icons.ability.duration, this.duration.tag),
         ...this._expansionChips,
         ...this._costChipsPrimary,
@@ -43,10 +46,13 @@ export default function AbilityPanelPart(Base) {
         ...this._consumableChips,
         ...this._provisionChips,
         ...this._metaphysicsChips,
-      ]);
+      ].filter(Boolean);
+    }
+
+    /** @inheritDoc */
+    async getPanelParts() {
       return {
         ...(await super.getPanelParts()),
-        chips,
         classes: this.provisions.has("elderSorcery") ? ["elder-sorcery", this.elementClass] : [],
       };
     }

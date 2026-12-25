@@ -52,11 +52,6 @@ export default class ConditionSystem extends mixClasses(ApplicableEffectSystem, 
   }
 
   /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { subtitle: "" });
-  }
-
-  /** @inheritDoc */
   async _preCreate(data, options, user) {
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }

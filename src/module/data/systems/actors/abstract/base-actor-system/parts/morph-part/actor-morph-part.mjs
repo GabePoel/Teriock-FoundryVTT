@@ -1,7 +1,7 @@
 import { actorMorphFields } from "../../../../../../fields/tools/morph-fields.mjs";
 
 /**
- * @import { SpeciesMorphPart } from "../../../../../items/species-system/parts/species-panel-part.mjs";
+ * @import { SpeciesMorphPart } from "../../../../../items/species-system/parts/species-chips-part.mjs";
  * @import { MorphSystemMixin } from "../../../../../mixins/morph-system-mixin/morph-system-mixin.mjs";
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
  */

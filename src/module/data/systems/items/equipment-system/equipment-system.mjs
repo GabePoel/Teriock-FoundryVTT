@@ -1,4 +1,4 @@
-import { dotJoin, fromIdentifier, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { fromIdentifier, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { equipmentTypeField } from "../../../fields/tools/builders.mjs";
 import { documentSettingsModels } from "../../../models/_module.mjs";
 import {
@@ -9,8 +9,8 @@ import {
 } from "../../mixins/_module.mjs";
 import { BaseItemSystem } from "../abstract/_module.mjs";
 import {
+  EquipmentChipsPart,
   EquipmentIdentificationPart,
-  EquipmentPanelPart,
   EquipmentStoragePart,
   EquipmentSuppressionPart,
   EquipmentWieldingPart,
@@ -30,7 +30,7 @@ const { fields } = foundry.data;
  * @mixes ConsumableSystem
  * @mixes PriceSystem
  * @mixes EquipmentIdentificationPart
- * @mixes EquipmentPanelPart
+ * @mixes EquipmentChipsPart
  * @mixes EquipmentStoragePart
  * @mixes EquipmentSuppressionPart
  * @mixes EquipmentWieldingPart
@@ -43,7 +43,7 @@ export default class EquipmentSystem
     ConsumableSystemMixin,
     PriceSystemMixin,
     EquipmentIdentificationPart,
-    EquipmentPanelPart,
+    EquipmentChipsPart,
     EquipmentStoragePart,
     EquipmentSuppressionPart,
     EquipmentWieldingPart,
@@ -117,22 +117,6 @@ export default class EquipmentSystem
       );
     }
     return promises;
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    return Object.assign(parts, {
-      subtitle: this.consumption.enabled
-        ? parts.subtitle
-        : this.equipmentType && getName(`equipment:${this.equipmentType}`),
-      text: dotJoin([
-        ...this._attunableLabels,
-        ...this._priceLabels,
-        _loc("TERIOCK.EQUIPMENT.Weight", { value: this.weight.total }),
-        parts.text,
-      ]),
-    });
   }
 
   /** @inheritDoc */

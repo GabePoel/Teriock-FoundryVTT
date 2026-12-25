@@ -120,9 +120,18 @@ export default function CommonSystemMixin(Base) {
       return this.metadata.childTypes;
     }
 
+    /**
+     * Chips that describe this wherever it is displayed.
+     * @returns {Teriock.Display.DisplayChip[]}
+     */
+    get chips() {
+      return [];
+    }
+
     /** @returns {Partial<Teriock.Embeds.EmbedParts>} */
     get embedParts() {
       return {
+        chips: this.chips.filter(c => !c.optional),
         color: this.color,
         draggable: this.getNearestDocument().isViewer,
         icons: this._embedIcons.filter(i => this.#checkEmbedIcon(i)),
@@ -132,9 +141,8 @@ export default function CommonSystemMixin(Base) {
         makeTooltip: false,
         openable: true,
         parentId: /** @type {ID<TeriockActiveEffect|TeriockActor|TeriockItem>} */ this.parent.parent?.id,
+        source: this._masterText,
         struck: this.parent.disabled,
-        subtitle: this.parent.typeLabel,
-        text: this._masterText,
         title: this.parent.fullName,
         uuid: this.parent.uuid,
       };

@@ -90,7 +90,7 @@ export default class PartySheet extends InventorySheet {
       parts: doc => ({
         action: doc.actor?.isOwner ? "executeDoc" : null,
         executable: Boolean(doc.actor?.isOwner),
-        text: doc.actor?.name,
+        source: doc.actor?.name,
       }),
     }];
   }

@@ -71,7 +71,7 @@ export default function ActorMovementPart(Base) {
     }
 
     /**
-     * Terrain panel chips, one per terrain.
+     * Terrain chips, one per terrain.
      * @returns {Teriock.Display.DisplayChip[]}
      */
     get _terrainChips() {

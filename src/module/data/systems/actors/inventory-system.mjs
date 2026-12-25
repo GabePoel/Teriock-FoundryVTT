@@ -13,6 +13,15 @@ export default class InventorySystem extends BaseActorSystem {
     type: "inventory",
   });
 
+  /** @inheritDoc */
+  get chips() {
+    return [{
+      icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
+      label: this.containing,
+      tooltip: "TERIOCK.ABILITY.BasicInformation",
+    }];
+  }
+
   /**
    * A string describing what this inventory contains.
    * @returns {string}
@@ -24,11 +33,6 @@ export default class InventorySystem extends BaseActorSystem {
     return _loc(`TERIOCK.INVENTORY.CONTENTS.${game.i18n.pluralRules.select(equipmentAmount)}`, {
       number: equipmentAmount,
     });
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    return Object.assign(super.embedParts, { subtitle: this.containing });
   }
 
   /** @inheritDoc */
@@ -73,16 +77,5 @@ export default class InventorySystem extends BaseActorSystem {
         },
       }, data),
     );
-  }
-
-  /** @inheritDoc */
-  async getPanelParts() {
-    return Object.assign(await super.getPanelParts(), {
-      chips: [{
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-        label: this.containing,
-        tooltip: "TERIOCK.ABILITY.BasicInformation",
-      }],
-    });
   }
 }

@@ -161,6 +161,18 @@ export default class BaseAffinity
   }
 
   /**
+   * Chips that describe this wherever it is displayed.
+   * @returns {Teriock.Display.DisplayChip[]}
+   */
+  get chips() {
+    return [this.typeLabel, this.categoryLabel].filter(Boolean).map(label => ({
+      icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
+      label,
+      tooltip: this.name,
+    }));
+  }
+
+  /**
    * A color for this.
    * @returns {Color}
    */
@@ -172,6 +184,7 @@ export default class BaseAffinity
   get embedParts() {
     return {
       action: "executeDoc",
+      chips: this.chips,
       color: this.color,
       draggable: false,
       executable: true,
@@ -179,8 +192,7 @@ export default class BaseAffinity
       identifier: this.identifier,
       img: this.img,
       openable: true,
-      subtitle: dotJoin([this.typeLabel, this.categoryLabel]),
-      text: this.sourceName,
+      source: this.sourceName,
       title: this.name,
       uuid: this.uuid,
     };
@@ -311,11 +323,7 @@ export default class BaseAffinity
   async getPanelParts() {
     const page = await teriock.fromIdentifier(this.identifier);
     return Object.assign(await page?.getPanelParts?.() ?? {}, {
-      chips: [this.typeLabel, this.categoryLabel, this.name].filter(Boolean).map(label => ({
-        icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
-        label,
-        tooltip: this.name,
-      })),
+      chips: this.chips,
       color: this.color,
       icon: TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity,
       img: this.img,

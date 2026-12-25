@@ -24,8 +24,8 @@ export default class ResourceSystem
   });
 
   /** @inheritDoc */
-  get _panelChips() {
-    return [...this._metaphysicsChips, ...this._consumableChips];
+  get chips() {
+    return [this._kindChip, ...this._metaphysicsChips, ...this._consumableChips];
   }
 
   /** @inheritDoc */

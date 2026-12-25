@@ -1,4 +1,4 @@
-import { dotJoin, fromIdentifier, getName, makeIcon, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { fromIdentifier, getName, makeIcon, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { mountTypeField } from "../../../fields/tools/builders.mjs";
 import {
   AttunableSystemMixin,
@@ -71,8 +71,20 @@ export default class MountSystem
   }
 
   /** @inheritDoc */
-  get _panelChips() {
+  get _refreshPromises() {
+    const promises = super._refreshPromises;
+    if (this.mountType) {
+      promises.push(
+        this._formatRefreshPromise(fromIdentifier(`mount:${this.mountType}`), "TERIOCK.MOUNT.FIELDS.mountType.label"),
+      );
+    }
+    return promises;
+  }
+
+  /** @inheritDoc */
+  get chips() {
     return [
+      this._kindChip,
       ...this._statChips,
       this.mountType
       && {
@@ -85,26 +97,6 @@ export default class MountSystem
       ...this._taxonomyChips,
       ...this._metaphysicsChips,
     ].filter(Boolean);
-  }
-
-  /** @inheritDoc */
-  get _refreshPromises() {
-    const promises = super._refreshPromises;
-    if (this.mountType) {
-      promises.push(
-        this._formatRefreshPromise(fromIdentifier(`mount:${this.mountType}`), "TERIOCK.MOUNT.FIELDS.mountType.label"),
-      );
-    }
-    return promises;
-  }
-
-  /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    return Object.assign(parts, {
-      subtitle: this.mountType && getName(`mount:${this.mountType}`),
-      text: dotJoin([...this._attunableLabels, ...this._priceLabels, parts.text]),
-    });
   }
 
   /** @inheritDoc */

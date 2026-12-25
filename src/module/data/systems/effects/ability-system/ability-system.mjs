@@ -121,17 +121,6 @@ export default class AbilitySystem
   }
 
   /** @inheritDoc */
-  get embedParts() {
-    const parts = super.embedParts;
-    if (!this.consumption.enabled) {
-      parts.subtitle = this.maneuver === "slow"
-        ? this.executionTime.slow.label
-        : TERIOCK.CONFIG.ability.maneuver[this.maneuver]?.executionTimes[this.executionTime.base]?.label;
-    }
-    return parts;
-  }
-
-  /** @inheritDoc */
   get executionIcon() {
     return TERIOCK.DISPLAY.icons.manifest.interaction[this.interaction];
   }
