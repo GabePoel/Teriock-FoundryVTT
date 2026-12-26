@@ -6,15 +6,12 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.13b3d010d6b4a76d
     description: >-
-      <p>You gain @Identifier[ability:battle-roar-aura]{Battle Roar Aura} and @Identifier[keyword:improved]{Improved}
-      @Identifier[ability:battle-cry]{Battle Cry}.</p>
+      <p>You gain @Identifier[ability:battle-roar-aura]{Battle Roar Aura}, @Identifier[keyword:adept]{Adept}
+      @Identifier[ability:battle-cry-aura]{Battle Cry Aura}, and @Identifier[ability:battle-cry-resistance]{Battle Cry
+      Resistance}.</p>
     img: systems/teriock/src/assets/thumbnails/ability/battle-roar.webp
     name: Battle Roar
     system:
-      affinities:
-        - _id: 2brDWbG5yx5xFSWv
-          slug: battle-cry-aura
-          type: adeptitude
       competence:
         raw: 1
       delivery: self
@@ -23,6 +20,7 @@ effects:
       executionTime:
         base: passive
       interaction: manifest
+      kind: wondrous
       maneuver: passive
       powerSources:
         - martial
@@ -710,43 +708,6 @@ effects:
       targets:
         - self
     type: ability
-  - _id: UUUKXwAjzgj2REoa
-    _key: "!items.effects!fdd81e815b614df0.UUUKXwAjzgj2REoa"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.1DpSwqGbKUAvbn3q
-    description: >-
-      <p>You gain @Identifier[ability:battle-cry-aura]{Battle Cry Aura} and
-      @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
-    img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
-    name: Battle Cry
-    system:
-      _sup: BvKFMlOKwMf9JcI5
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      improvement: <p>You are @Identifier[keyword:adept]{adept} at @Identifier[ability:battle-cry-aura]{Battle Cry Aura}.</p>
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - martial
-      preservedPaths:
-        - system.improvement
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Battle Cry
-      slug: battle-cry
-      targets:
-        - self
-    type: ability
   - _id: uJ31MZwSOzzH6noP
     _key: "!items.effects!fdd81e815b614df0.uJ31MZwSOzzH6noP"
     _stats:
@@ -762,7 +723,7 @@ effects:
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-aura.webp
     name: Battle Cry Aura
     system:
-      _sup: UUUKXwAjzgj2REoa
+      _sup: BvKFMlOKwMf9JcI5
       automations:
         - _id: b4960732f0b9ed9f
           status: frightened
@@ -780,6 +741,8 @@ effects:
           - verbal
         primary:
           mp: "1"
+        tweaks:
+          adept: 1
       delivery: aura
       duration:
         raw: "1"
@@ -794,6 +757,8 @@ effects:
       interaction: feat
       powerSources:
         - martial
+      preservedPaths:
+        - system.costs.tweaks.adept
       provisions:
         - skill
         - standard
@@ -816,7 +781,7 @@ effects:
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry-resistance.webp
     name: Battle Cry Resistance
     system:
-      _sup: UUUKXwAjzgj2REoa
+      _sup: BvKFMlOKwMf9JcI5
       affinities:
         - _id: oJH3v7kvIbVGDlBS
           category: condition
@@ -893,6 +858,7 @@ effects:
           type: combat
       featSaveAttribute: int
       interaction: feat
+      kind: wondrous
       powerSources:
         - martial
       range:

@@ -9,18 +9,37 @@ description: >-
 img: systems/teriock/src/assets/thumbnails/ability/silence-duel.webp
 name: Silence Duel
 system:
+  automations:
+    - _id: e4KjUa6HtXq0NvBi
+      makeEffect: true
+      targetsActor: true
+      targetsArmament: false
+      type: override
+    - _id: GNyS8KgoFbrsj2QR
+      status: silenced
+      type: status
   costs:
     primary:
       mp: "1"
+  delivery: self
   duration:
     unit: unlimited
   effectTypes:
     - duel-modifying
   executionTime:
     base: r0
+  expirations:
+    - _id: w1CmOy7SdRg5PlFz
+      triggerQualifier: not(@condition.dueling)
+      triggers:
+        - qualify
+      type: trigger
+  interaction: manifest
   maneuver: reactive
   powerSources:
     - spiritual
+  range:
+    unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Silence Duel

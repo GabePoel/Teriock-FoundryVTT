@@ -561,6 +561,11 @@ items:
         img: systems/teriock/src/assets/thumbnails/ability/incorporeal.webp
         name: Incorporeal
         system:
+          affinities:
+            - _id: kQ3vXbT8mWz1RsLp
+              category: condition
+              slug: snared
+              type: immunity
           automations:
             - _id: e789ed5e109ebd1a
               changeType: override
@@ -1753,6 +1758,16 @@ items:
         name: Throwing Training
         system:
           automations:
+            - _id: Zt8LqN3xEiW6oHcM
+              changeType: multiply
+              disabledToggles:
+                - competenceFluent
+                - competenceNone
+              key: system.range.*.raw
+              qualifier: "@property.thrown"
+              target: armament
+              type: change
+              value: "2"
             - _id: TmSIHG2yJMoWRmZG
               changeType: upgrade
               key: system.piercing.raw
@@ -1761,6 +1776,16 @@ items:
               target: armament
               type: change
               value: "1"
+            - _id: jV5RbD0sKyU2gXfA
+              changeType: multiply
+              disabledToggles:
+                - competenceNone
+                - competenceProficient
+              key: system.range.*.raw
+              qualifier: "@property.thrown"
+              target: armament
+              type: change
+              value: "3"
             - _id: o1rWKhetIxMAFMHm
               data: |-
                 {
@@ -5033,6 +5058,22 @@ items:
               priority: 10
               type: change
               value: "2"
+            - _id: u2Tn8VhQ5kXcAe3J
+              changeType: upgrade
+              disabledToggles:
+                - competenceNone
+              key: system.speedAdjustments.crawl
+              priority: 10
+              type: change
+              value: "3"
+            - _id: b9WzMf1RyLs7GpDo
+              changeType: upgrade
+              disabledToggles:
+                - competenceNone
+              key: system.speedAdjustments.hidden
+              priority: 10
+              type: change
+              value: "3"
           competence:
             raw: 1
           delivery: self
