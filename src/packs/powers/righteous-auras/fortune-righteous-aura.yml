@@ -1,0 +1,64 @@
+_id: aAlTdOb4r9KvUJkz
+_key: "!items!aAlTdOb4r9KvUJkz"
+effects:
+  - _id: yNXxFrb4GYBJcBSr
+    _key: "!items.effects!aAlTdOb4r9KvUJkz.yNXxFrb4GYBJcBSr"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.b0056a7a1a2931f1
+    description: >-
+      <section class="teriock-section" data-section="trigger"><p>One or more @Pack[teriock.creatures]{creature} within
+      @Identifier[core:range]{range} or some @Pack[teriock.equipment]{equipment} they @Identifier[keyword:bearing]{bear}
+      would be hit by an @Identifier[maneuver:active]{active} or @Identifier[maneuver:reactive]{reactive}
+      @Identifier[interaction:attack]{attack} you can see.</p></section><section class="teriock-section"
+      data-section="fail"><p>@Identifier[core:targets]{Target} may @Identifier[ability:stand-up]{Stand Up} or
+      @Identifier[ability:drop-prone]{Drop Prone}. If, after doing this, they would no longer be able to be hit by the
+      triggering @Pack[teriock.abilities]{ability}, it @Identifier[core:fizzles]{fizzles} against them and any
+      @Pack[teriock.equipment]{equipment} they bear.</p></section>
+    img: systems/teriock/src/assets/thumbnails/ability/avoid-aura.webp
+    name: Avoid Aura
+    system:
+      automations:
+        - _id: 7400b41f20d9f100
+          regionType: emanation
+          type: target
+        - _id: u9QnKhzwEZ3zTwBn
+          localIdentifiers:
+            - ability:drop-prone
+            - ability:stand-up
+          type: useDocuments
+      costs:
+        primary:
+          mp: "1"
+      delivery: aura
+      executionTime:
+        base: r1
+      interaction: manifest
+      maneuver: reactive
+      powerSources:
+        - divine
+      provisions:
+        - skill
+        - standard
+      range:
+        raw: "10"
+        unit: ft
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Avoid Aura
+      slug: avoid-aura
+    type: ability
+folder: lY6bGIB4Xs1fc76H
+img: systems/teriock/src/assets/thumbnails/ability/righteous-aura.webp
+name: Fortune Righteous Aura
+system:
+  description: <p>@Embed[ability:righteous-aura tables=false inline description]</p>
+  domains:
+    - fortune
+  effectTypes:
+    - contract
+  maxAv: 4
+  powerSources:
+    - divine
+  rotators: false
+  slug: fortune-righteous-aura
+type: blessing
