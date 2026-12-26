@@ -592,24 +592,6 @@ export function equipmentTypeField(options = {}) {
 }
 
 /**
- * Field for a mount type with reference-based suggestions.
- * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
- * @returns {SlugField}
- */
-export function mountTypeField(options = {}) {
-  return new SlugField({
-    types: ["mount"],
-    suggestions: () =>
-      Object.fromEntries(
-        game.teriock.identifiers.mountTypes.entries().filter(([, e]) => e.name).map((
-          [identifier, e],
-        ) => [identifier, e.name]),
-      ),
-    ...options,
-  });
-}
-
-/**
  * Field for selecting an archetype.
  * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
  * @returns {SlugField}

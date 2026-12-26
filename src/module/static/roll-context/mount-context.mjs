@@ -9,7 +9,7 @@ const mountContext = {
   "type.mount": "TYPES.Item.mount",
 
   attuned: "TERIOCK.ATTUNEMENT.Attuned",
-  "mount.type": "TERIOCK.MOUNT.FIELDS.mountType.label",
+  "mount.type": "TERIOCK.MOUNT.FIELDS.creatureType.label",
   mounted: "TERIOCK.MOUNT.FIELDS.mounted.label",
   price: "TERIOCK.PRICE.FIELDS.price.label",
   tier: "TERIOCK.ATTUNABLE.FIELDS.tier.raw.label",
@@ -28,7 +28,7 @@ Hooks.once("teriock.taxonomyContextInit", () => {
 });
 
 Hooks.once("teriock.identifiersInit", () => {
-  game.teriock.identifiers.mountTypes.entries().filter(([, e]) => e.name).forEach(([k, e]) => {
-    mountContext[`mount.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.MOUNT.mount", { name: e.name });
+  Object.entries(game.teriock.identifiers.getNames("creature", { permission: "LIMITED" })).forEach(([k, name]) => {
+    mountContext[`mount.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.MOUNT.mount", { name });
   });
 });

@@ -1,5 +1,5 @@
-import { fromIdentifier, getName, makeIcon, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { mountTypeField } from "../../../fields/tools/builders.mjs";
+import { getName, makeIcon, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { SlugField } from "../../../fields/_module.mjs";
 import {
   AttunableSystemMixin,
   MetaphysicsSystemMixin,
@@ -45,15 +45,14 @@ export default class MountSystem
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
+      creatureType: new SlugField({ types: ["creature"] }),
       mounted: new fields.BooleanField({ initial: false, required: false }),
-      mountType: mountTypeField(),
     });
   }
 
   /** @inheritDoc */
   get _displayInputs() {
-    const type = this._source.mountType;
-    return [...super._displayInputs, { info: type && `mount:${type}`, path: "system.mountType" }];
+    return [...super._displayInputs, "system.creatureType"];
   }
 
   /** @inheritDoc */
@@ -71,26 +70,15 @@ export default class MountSystem
   }
 
   /** @inheritDoc */
-  get _refreshPromises() {
-    const promises = super._refreshPromises;
-    if (this.mountType) {
-      promises.push(
-        this._formatRefreshPromise(fromIdentifier(`mount:${this.mountType}`), "TERIOCK.MOUNT.FIELDS.mountType.label"),
-      );
-    }
-    return promises;
-  }
-
-  /** @inheritDoc */
   get chips() {
     return [
       this._kindChip,
       ...this._statChips,
-      this.mountType
+      this.creatureType
       && {
-        icon: TERIOCK.DISPLAY.icons.manifest.document.mount,
-        label: getName(`mount:${this.mountType}`),
-        tooltip: "TERIOCK.MOUNT.FIELDS.mountType.label",
+        icon: TERIOCK.DISPLAY.icons.manifest.document.creature,
+        label: getName(`creature:${this.creatureType}`),
+        tooltip: "TERIOCK.MOUNT.FIELDS.creatureType.label",
       },
       this._shouldShowTier && this._attunableChip,
       ...this._priceChips,
@@ -133,7 +121,8 @@ export default class MountSystem
   /** @inheritDoc */
   getLocalRollData() {
     return Object.assign(super.getLocalRollData(), {
-      ...(this.mountType && { [`mount.${this.mountType}`]: 1, "mount.type": getName(`mount:${this.mountType}`) }),
+      ...(this.creatureType
+        && { [`mount.${this.creatureType}`]: 1, "mount.type": getName(`creature:${this.creatureType}`) }),
       mounted: Number(this.mounted),
     });
   }
