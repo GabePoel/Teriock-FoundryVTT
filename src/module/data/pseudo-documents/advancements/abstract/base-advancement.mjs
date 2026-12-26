@@ -1,4 +1,6 @@
+import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { mergeMetadata } from "../../../../utils/_module.mjs";
+import { FormulaField } from "../../../fields/_module.mjs";
 import WidgetPseudoDocument from "../../abstract/widget-pseudo-document/widget-pseudo-document.mjs";
 
 const { fields } = foundry.data;
@@ -6,6 +8,7 @@ const { fields } = foundry.data;
 /**
  * @typedef {object} AdvancementContext
  * @property {TeriockActiveEffect|TeriockActor|TeriockItem} [parent] - What the document is being added to.
+ * @property {object} [rollData] - Roll data for formulas. Defaults to that of the parent.
  * @property {object[]} [siblings] - Creation data of documents being added alongside this one.
  */
 
@@ -27,14 +30,8 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       description: new fields.HTMLField(),
-      max: new fields.NumberField({
-        initial: null,
-        integer: true,
-        min: 1,
-        nullable: true,
-        placeholder: `+ ${TERIOCK.CONST.INF_CODE}`,
-      }),
-      min: new fields.NumberField({ initial: 1, integer: true, min: 0, nullable: false, required: true }),
+      max: new FormulaField({ deterministic: true, initial: "", placeholder: _loc("COMMON.None") }),
+      min: new FormulaField({ deterministic: true, initial: "1", placeholder: "0" }),
       name: new fields.StringField(),
     });
   }
@@ -42,9 +39,7 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
   /** @inheritDoc */
   static validateJoint(data) {
     super.validateJoint(data);
-    if (Number.isFinite(data.min) && Number.isFinite(data.max) && data.min > data.max) {
-      throw new Error(_loc("TERIOCK.WIDGET.MinAboveMax"));
-    }
+    if (data.max && Number(data.min) > Number(data.max)) { throw new Error(_loc("TERIOCK.WIDGET.MinAboveMax")); }
   }
 
   /** @inheritDoc */
@@ -55,6 +50,23 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
   /** @inheritDoc */
   get appliesToActor() {
     return false;
+  }
+
+  /**
+   * The name of this combined with that of the document it belongs to.
+   * @returns {string}
+   */
+  get fullName() {
+    const title = this.getNearestDocument().fullName;
+    return this.name ? _loc("TERIOCK.FORMAT.Subtitle", { subtitle: this.name, title }) : title;
+  }
+
+  /**
+   * The image of the document this belongs to.
+   * @returns {string}
+   */
+  get img() {
+    return this.getNearestDocument().img;
   }
 
   /**
@@ -75,12 +87,6 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
     return {};
   }
 
-  /** @inheritDoc */
-  _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
-    if (path === "max") { inputConfig.classes = "placeholder-fa-solid"; }
-    return super._makeFormGroup(path, groupConfig, inputConfig, config);
-  }
-
   /**
    * Whether a child is one of the options of this choice.
    * @param {TeriockActiveEffect|TeriockItem} _child
@@ -88,6 +94,18 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
    */
   checkIfOption(_child) {
     return false;
+  }
+
+  /**
+   * The most and fewest options that can be picked.
+   * @param {AdvancementContext} [context]
+   * @returns {{ max: number, min: number }}
+   */
+  getLimits({ parent, rollData = parent?.getRollData() ?? this.getRollData() } = {}) {
+    const data = { ...rollData, ...this._getOwnRollData() };
+    const evaluate = formula => Math.max(0, Math.floor(BaseRoll.minValue(formula || "0", data)));
+    const max = this.max ? evaluate(this.max) : Infinity;
+    return { max, min: Math.min(evaluate(this.min), max) };
   }
 
   /**

@@ -279,7 +279,7 @@ export default {
     sustained: "ms-all-inclusive",
   },
   pseudoDocument: {
-    advancement: "ms-checklist",
+    advancement: "ms-play-arrow",
     affinity: "ms-shield-question",
     automation: "ms-automation",
     expiration: "ms-av-timer",

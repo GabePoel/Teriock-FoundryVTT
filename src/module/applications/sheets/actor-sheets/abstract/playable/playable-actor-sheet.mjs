@@ -58,6 +58,25 @@ export default class TeriockPlayableActorSheet
   }
 
   /**
+   * Select advancements to run one after another.
+   * @returns {Promise<void>}
+   */
+  static async #onRunAdvancements() {
+    if (!this.isEditable) { return; }
+    const advancements = this.actor.items.contents.flatMap(i => i.system.advancements.active);
+    const selected = await DocumentSelector.selectMulti(advancements, {
+      checked: advancements.filter(a => a.isOpen).map(a => a.uuid),
+      hint: _loc("TERIOCK.ADVANCEMENT.RunMultipleHint"),
+      title: _loc("TERIOCK.ADVANCEMENT.RunMultiple"),
+      tooltip: false,
+    });
+    for (const { uuid } of selected || []) {
+      const advancement = await fromUuid(uuid);
+      await advancement?.runOnDocument();
+    }
+  }
+
+  /**
    * Take a long rest.
    * @returns {Promise<void>}
    */
@@ -104,6 +123,7 @@ export default class TeriockPlayableActorSheet
   static DEFAULT_OPTIONS = {
     actions: {
       deathBagPull: this.#onDeathBagPull,
+      runAdvancements: this.#onRunAdvancements,
       takeLongRest: this.#onTakeLongRest,
       takeShortRest: this.#onTakeShortRest,
       toggleDocs: this.#onToggleDocs,
@@ -115,6 +135,14 @@ export default class TeriockPlayableActorSheet
         action: "deathBagPull",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.execution.deathBag, "contextMenu"),
         label: "TERIOCK.DEATH_BAG.Pull",
+        ownership: "OWNER",
+        visible() {
+          return this.isEditable;
+        },
+      }, {
+        action: "runAdvancements",
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.run, "contextMenu"),
+        label: "TERIOCK.ADVANCEMENT.RunMultiple",
         ownership: "OWNER",
         visible() {
           return this.isEditable;

@@ -91,12 +91,13 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
     const elsewhere = await this.getSelectableDocuments({ expandTables: false, relativeTo: null });
     const groups = Map.groupBy([...chosen, ...others, ...elsewhere], o => o.identifier);
     const options = Array.from(groups.values(), ([first]) => first);
-    const checked = chosen.length > (this.max ?? Infinity) ? [] : chosen;
-    const min = Math.min(this.min, options.length);
+    const limits = this.getLimits(context);
+    const checked = chosen.length > limits.max ? [] : chosen;
+    const min = Math.min(limits.min, options.length);
     const taken = this.unique ? await this.#getTaken(context) : new Set();
     const untaken = options.filter(o => (!auto && checked.includes(o)) || !taken.has(o.identifier));
     const choices = untaken.length < min ? options : untaken;
-    const max = Math.min(this.max ?? Infinity, choices.length);
+    const max = Math.min(limits.max, choices.length);
     const selected = auto && choices.length <= min
       ? choices
       : await DocumentSelector.selectMulti(choices, {
@@ -106,12 +107,14 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
         max,
         min,
         multi: max > 1,
-        nullable: min === 0,
+        noneLabel: min > 0 ? "TERIOCK.ADVANCEMENT.Skip" : "COMMON.None",
+        nullable: auto || min === 0,
         openable: true,
         title: this._selectionTitle,
       });
     if (selected === false) { return null; }
     const picks = selected ?? [];
+    if (picks.length < min) { return { added: [], removed: [] }; }
 
     const added = [];
     for (const pick of picks.filter(p => !chosen.includes(p))) {
@@ -120,6 +123,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
       if (elsewhere.includes(pick)) { foundry.utils.setProperty(data, "_stats.compendiumSource", pick.uuid); }
       const proceed = await pick.system.runAdvancementsOnData?.(data, {
         parent: this.getNearestDocument(),
+        rollData: context.rollData ?? context.parent?.getRollData(),
         siblings: added,
       });
       if (proceed === false) { return null; }
@@ -140,14 +144,14 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
 
   /** @inheritDoc */
   get _selectionTitle() {
-    if (!this.name) { return super._selectionTitle; }
-    return _loc("TERIOCK.FORMAT.Subtitle", { subtitle: this.name, title: super._selectionTitle });
+    return this.fullName;
   }
 
   /** @inheritDoc */
   get isOpen() {
+    const { max, min } = this.getLimits();
     const number = this.getNearestDocument().children.filter(c => this.checkIfOption(c)).length;
-    return number > (this.max ?? Infinity) || (number < this.min && this.#hasElsewhere);
+    return number > max || (number < min && this.#hasElsewhere);
   }
 
   /** @inheritDoc */
@@ -177,7 +181,8 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
    */
   async runOnData(data, context = {}) {
     const chosen = await this.#getChosen();
-    const couldDiffer = chosen.length > this.min || (chosen.length < (this.max ?? Infinity) && this.#hasElsewhere);
+    const { max, min } = this.getLimits(context);
+    const couldDiffer = chosen.length > min || (chosen.length < max && this.#hasElsewhere);
     if (this.getNearestDocument().elder ? !this.isOpen : !couldDiffer) { return true; }
     const picked = await this.#pickChildren({ auto: true, chosen, context });
     if (!picked) { return false; }

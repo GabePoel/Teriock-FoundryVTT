@@ -1,8 +1,8 @@
 declare module "./base-advancement.mjs" {
   export default interface BaseAdvancement {
     description: string;
-    max: number | null;
-    min: number;
+    max: Teriock.System.FormulaString;
+    min: Teriock.System.FormulaString;
     name: string;
   }
 }

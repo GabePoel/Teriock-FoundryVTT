@@ -20,6 +20,7 @@ const DEFAULT_SELECT_OPTIONS = {
   min: 0,
   multi: true,
   noDocumentsMessage: "TERIOCK.SELECT.NoOptions",
+  noneLabel: "COMMON.None",
   nullable: false,
   openable: false,
   silent: false,
@@ -299,6 +300,7 @@ export default class DocumentSelector extends ResolvableDialog {
       max = Infinity,
       min = 0,
       multi = true,
+      noneLabel = "COMMON.None",
       nullable = false,
       openable = false,
       tooltip = true,
@@ -309,6 +311,7 @@ export default class DocumentSelector extends ResolvableDialog {
     this.max = max;
     this.min = min;
     this.multi = multi;
+    this.noneLabel = noneLabel;
     this.nullable = nullable;
     this.hint = hint;
     this.hintHtml = hintHtml;
@@ -384,7 +387,7 @@ export default class DocumentSelector extends ResolvableDialog {
       context.buttons.push({
         action: "none",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.remove, "button"),
-        label: "COMMON.None",
+        label: this.noneLabel,
       });
     }
     return Object.assign(context, {

@@ -34,6 +34,8 @@ declare global {
       max?: number;
       /** Fewest documents that can be selected */
       min?: number;
+      /** Text for the "None" button */
+      noneLabel?: string;
       /** Whether to include a "None" button that resolves with `null` in single mode or `[]` if multi */
       nullable?: boolean;
       /** Whether document sheets can be opened on double click */

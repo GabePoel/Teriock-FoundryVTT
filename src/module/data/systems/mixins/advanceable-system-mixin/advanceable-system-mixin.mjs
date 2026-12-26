@@ -30,7 +30,9 @@ export default function AdvanceableSystemMixin(Base) {
      * @inheritDoc
      */
     _getRefreshExemptChildren(document, srcChildren, dstChildren) {
-      const made = document.system.advancements.filter(a => a.min === 0 || dstChildren.some(c => a.checkIfOption(c)));
+      const made = document.system.advancements.filter(a =>
+        a.getLimits({ parent: this.parent }).min === 0 || dstChildren.some(c => a.checkIfOption(c))
+      );
       return new Set([...srcChildren, ...dstChildren].filter(c => made.some(a => a.checkIfOption(c))));
     }
 
