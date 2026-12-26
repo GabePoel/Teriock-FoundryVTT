@@ -80,9 +80,9 @@ export default function ChangeableDocumentMixin(Base) {
     }
 
     /** @inheritDoc */
-    prepareBaseData() {
+    prepareData() {
       this._clearData();
-      super.prepareBaseData();
+      super.prepareData();
     }
 
     /** @inheritDoc */

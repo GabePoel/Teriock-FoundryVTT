@@ -10,7 +10,7 @@ import {
 } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { localSelectionSchema } from "../../../fields/tools/builders.mjs";
-import { SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
+import { OverrideCompetencePseudoDocumentMixin, SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
 import { BaseAdvancement } from "../abstract/_module.mjs";
 
 const { fields } = foundry.data;
@@ -23,13 +23,21 @@ const { fields } = foundry.data;
  * Pick some number of children to import or keep on the target document.
  * @extends {BaseAdvancement}
  * @mixes SelectionPseudoDocument
+ * @mixes OverrideCompetencePseudoDocument
  */
-export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, SelectionPseudoDocumentMixin) {
+export default class ChildrenAdvancement
+  extends mixClasses(BaseAdvancement, SelectionPseudoDocumentMixin, OverrideCompetencePseudoDocumentMixin)
+{
   /** @inheritDoc */
   static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ADVANCEMENT.TYPES.children"];
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, { type: "children" });
+
+  /** @inheritDoc */
+  static get _setCompetenceInitial() {
+    return "inherit";
+  }
 
   /** @inheritDoc */
   static defineSchema() {
@@ -71,6 +79,22 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
   async #getChosen() {
     const children = await this.targetDocument.children.getContents();
     return children.filter(c => this.checkIfOption(c));
+  }
+
+  /**
+   * Get the data to create an option and its subs with.
+   * @param {TeriockActiveEffect|TeriockItem} option
+   * @returns {Promise<object>}
+   */
+  async #getOptionData(option) {
+    const data = option.toObject(true);
+    const subs = await option.subs.getContents();
+    data.subs = await Promise.all(subs.map(s => this.#getOptionData(s)));
+    const competence = this.getCompetence();
+    if (this.setCompetence === "override" || (competence !== undefined && !option.metadata.initialCompetence)) {
+      foundry.utils.setProperty(data, "system.competence.raw", competence);
+    }
+    return data;
   }
 
   /**
@@ -132,8 +156,9 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
         min,
         multi: max > 1,
         noneLabel: "TERIOCK.ADVANCEMENT.Skip",
-        nullable: auto || min === 0,
+        nullable: true,
         openable: true,
+        silent: true,
         title: this._selectionTitle,
       });
     if (selected === false) { return null; }
@@ -142,7 +167,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
 
     const added = [];
     for (const pick of picks.filter(p => !chosen.includes(p))) {
-      const data = pick.toObject(true);
+      const data = await this.#getOptionData(pick);
       foundry.utils.setProperty(data, "system._sup", null);
       if (elsewhere.includes(pick)) { foundry.utils.setProperty(data, "_stats.compendiumSource", pick.uuid); }
       if (this.isExternal) { foundry.utils.setProperty(data, "flags.teriock.createdBy", this.#origin); }
@@ -204,6 +229,12 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
     );
   }
 
+  /** @inheritDoc */
+  getCompetence(scope) {
+    if (this.setCompetence === "inherit") { return this.getNearestDocument()._source.system.competence.raw; }
+    return super.getCompetence(scope);
+  }
+
   /**
    * @inheritDoc
    * @remarks Something that isn't on anything yet will get asked about so long as its number of options is allowed
@@ -251,7 +282,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
       ),
       ...Array.from(
         Map.groupBy(picked.added, d => getSystemClass(d.type).metadata.documentName),
-        ([name, data]) => target.getCreateChildDocumentsOperation(name, data),
+        ([name, data]) => target.getCreateChildDocumentsOperation(name, data, { teriock: { keepCompetence: true } }),
       ),
     ];
     if (!operations.length) { return; }

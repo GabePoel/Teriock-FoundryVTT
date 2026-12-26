@@ -52,6 +52,11 @@ const error = {
     message: "TERIOCK.ERROR.missingSpecies.message",
     tab: "powers",
   },
+  missingTradecrafts: {
+    label: "TERIOCK.ERROR.missingTradecrafts.label",
+    message: "TERIOCK.ERROR.missingTradecrafts.message",
+    tab: "tradecrafts",
+  },
   openAdvancement: { label: "TERIOCK.ERROR.openAdvancement.label", message: "TERIOCK.ERROR.openAdvancement.message" },
   overCarriedCount: {
     label: "TERIOCK.ERROR.overCarriedCount.label",

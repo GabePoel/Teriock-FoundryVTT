@@ -1,111 +1,7 @@
-_id: NnFHNoc9A3Dp1ix6
-_key: "!items!NnFHNoc9A3Dp1ix6"
+_id: PDMnneg0on4dPcsx
+_key: "!items!PDMnneg0on4dPcsx"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.4d084b2bd2d58aec
-effects:
-  - _id: QxDyN7VLtCaq1ppD
-    _key: "!items.effects!NnFHNoc9A3Dp1ix6.QxDyN7VLtCaq1ppD"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.03678a933c57b548
-    description: >-
-      <p>You may declare "fealty" 1 group or individual. You are said to have declared fealty to these individuals and
-      members of these groups. They must accept your declaration of fealty and can revoke it at any time. You get
-      bonuses while defending, fighting with, or doing a quest given by something or someone you have declared fealty
-      to, you get various bonuses. They are as follows.</p><ul><li>@Identifier[keyword:adept]{Adept} at
-      @Identifier[ability:duel-swap]{Duel Swap} with @Pack[teriock.creatures]{creatures} you have declared fealty
-      to.</li><li>If you have @Identifier[ability:resolve-conflict]{Resolve Conflict}, it is
-      @Identifier[keyword:warded]{warded} when used in defense of those you have declared fealty to, or when used in the
-      interest of a quest given by them.</li><li>@Identifier[ability:tea-ceremony]{Tea Ceremony} is
-      @Identifier[keyword:warded]{warded} on those you have declared fealty to and costs one less
-      @Identifier[core:hit-points-and-mana-points]{MP} per participant you've declared fealty to.</li></ul><div
-      style="padding:0em"></div><section class="teriock-section" data-section="proficient"><p>You may declare "fealty"
-      to up to @Identifier[core:proficiency-bonus]{P} groups or individuals.</p></section><section
-      class="teriock-section" data-section="fluent"><p>You may declare "fealty" to up to
-      @Identifier[core:fluency-bonus]{F} groups or individuals.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/clan-fealty.webp
-    name: Clan Fealty
-    system:
-      affinities:
-        - _id: fvAU9J3kX3E8SEfk
-          category: other
-          img: systems/teriock/src/assets/thumbnails/ability/duel-swap.webp
-          name: Duel Swap if Fuelty Declared
-          type: adeptitude
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - spiritual
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Clan Fealty
-      slug: clan-fealty
-      targets:
-        - self
-    type: ability
-  - _id: yCLjgtUua4ROR3qi
-    _key: "!items.effects!NnFHNoc9A3Dp1ix6.yCLjgtUua4ROR3qi"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.f59e54740feac012
-    description: >-
-      <p>The @Identifier[core:targets]{target} leaves their @Identifier[condition:dueling]{duel} and you enter in their
-      place. This does not end the @Identifier[condition:dueling]{duel} and the @Identifier[core:targets]{target} is not
-      considered to have "lost" or "forfeited". Any @Identifier[effect:duel-modifying]{duel modifying effects} remain in
-      place.</p><aside class="notification info"><p>This @Pack[teriock.abilities]{ability} costs no
-      @Identifier[core:hit-points-and-mana-points]{MP} to use on @Pack[teriock.creatures]{creatures} you have sworn
-      @Identifier[ability:clan-fealty]{Clan Fealty} with.</p></aside><section class="teriock-section"
-      data-section="requirements"><p>@Identifier[core:targets]{Target} must be an allied
-      @Pack[teriock.creatures]{creature} in a @Identifier[condition:dueling]{duel} within
-      @Identifier[core:range]{range}.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/duel-swap.webp
-    name: Duel Swap
-    system:
-      automations:
-        - _id: 52f4d0b87363b1c1
-          relation: apply
-          status: dueling
-          type: status
-        - _id: 824b5b01e1a4efec
-          relation: remove
-          status: dueling
-          type: status
-      competence:
-        raw: 1
-      costs:
-        primary:
-          mp: "1"
-      delivery: sight
-      interaction: manifest
-      powerSources:
-        - spiritual
-      provisions:
-        - skill
-        - standard
-      range:
-        raw: "15"
-        unit: ft
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Duel Swap
-      slug: duel-swap
-    type: ability
 folder: 0b00935e53673daa
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-duelist.webp
 name: Rank 3 Duelist
@@ -113,7 +9,8 @@ system:
   _sup: 631ee800e7393cd3
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:duel-swap
         - ability:final-fury
         - ability:rebuke
@@ -122,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:clan-fealty
         - ability:hara-kiri
         - ability:iaido

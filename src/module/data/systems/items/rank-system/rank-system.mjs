@@ -112,17 +112,16 @@ export default class RankSystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    const innate = this.parent.sup?.type === "species"
-      ? { disabled: true, hint: _loc("TERIOCK.RANK.SpeciesInnate"), path: "system.innate", value: this.innate }
-      : "system.innate";
     const classes = Object.entries(TERIOCK.CONFIG.class.classes).filter(([, c]) =>
       c.archetype === this._source.archetype
     );
-    return [...super._displayInputs, innate, { info: `archetype:${this.archetype}`, path: "system.archetype" }, {
-      choices: Object.fromEntries(classes),
-      info: `class:${this.class}`,
-      path: "system.class",
-    }, "system.number"];
+    return [
+      ...super._displayInputs,
+      "system.innate",
+      { info: `archetype:${this.archetype}`, path: "system.archetype" },
+      { choices: Object.fromEntries(classes), info: `class:${this.class}`, path: "system.class" },
+      "system.number",
+    ];
   }
 
   /** @inheritDoc */
@@ -218,6 +217,11 @@ export default class RankSystem
     super.prepareBaseData();
     // Enforce matching class/archetype
     this.archetype = TERIOCK.CONFIG.class.classes[this._source.class]?.archetype ?? this._source.archetype;
-    if (this.parent.sup?.type === "species") { this.innate = true; }
+    if (this.parent.sup?.type === "species") { this.parent.override({ "system.innate": true }); }
+    if (this.innate) {
+      this.parent.override({
+        system: { kind: "partial", statDice: { hp: { disabled: true }, mp: { disabled: true } } },
+      });
+    }
   }
 }

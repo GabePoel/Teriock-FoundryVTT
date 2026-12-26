@@ -1,103 +1,7 @@
-_id: hOR5OYFDFEdtXSVA
-_key: "!items!hOR5OYFDFEdtXSVA"
+_id: zrtV5owSYrM8rQt9
+_key: "!items!zrtV5owSYrM8rQt9"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.c248fe3153414320
-effects:
-  - _id: GuY5Z5Ne7TFP7tx6
-    _key: "!items.effects!hOR5OYFDFEdtXSVA.GuY5Z5Ne7TFP7tx6"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.b3b24762a8cde791
-    description: >-
-      <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:innkeeper]{innkeeper}. You have a
-      @Identifier[core:boons-and-banes]{boon} on @Identifier[tradecraft:innkeeper]{innkeeper}
-      @Identifier[core:tradecrafts]{checks} use to locate and learn about @Pack[teriock.creatures]{creatures} in the
-      same town or other @Identifier[terrain:urban]{urban area} as you. It is up to the
-      @Identifier[core:game-master]{GM} to determine the exact nature of the information you receive, but some examples
-      follow.</p><ul><li>The location of the @Pack[teriock.creatures]{creature}.</li><li>What the
-      @Pack[teriock.creatures]{creature} looks like.</li><li>What the @Pack[teriock.creatures]{creature} is
-      doing.</li><li>Places the @Pack[teriock.creatures]{creature} frequents.</li><li>Where the
-      @Pack[teriock.creatures]{creature} is likely to go next.</li></ul>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/informant.webp
-    name: Informant
-    system:
-      automations:
-        - _id: e789ed5e109ebd1a
-          changeType: upgrade
-          key: system.tradecrafts.innkeeper.score
-          priority: 10
-          type: change
-          value: "2"
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Informant
-      slug: informant
-      targets:
-        - self
-    type: ability
-  - _id: in6Jh6JD4Ay5BnMS
-    _key: "!items.effects!hOR5OYFDFEdtXSVA.in6Jh6JD4Ay5BnMS"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.81d3aac90f671fa7
-    description: >-
-      <p>You and the @Identifier[core:targets]{target} begin @Identifier[condition:dueling]{dueling} each other. You
-      gain @Identifier[ability:active-bow-out]{Active Bow Out} while in this
-      @Identifier[condition:dueling]{duel}.</p><section class="teriock-section" data-section="requirements"><p>You are
-      not @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/ninja-duel.webp
-    name: Ninja Duel
-    system:
-      automations:
-        - _id: 11ce8f2e4c143095
-          constructionNodes:
-            - _id: 307072f132a87277
-              all: true
-              globalIdentifiers:
-                - ability:active-bow-out
-              multi: true
-              type: base
-          multi: true
-          type: addDocuments
-      competence:
-        raw: 1
-      delivery: sight
-      effectTypes:
-        - duel-modifying
-      interaction: manifest
-      powerSources:
-        - spiritual
-      provisions:
-        - skill
-        - standard
-      range:
-        raw: "30"
-        unit: ft
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Ninja Duel
-      slug: ninja-duel
-    type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-assassin.webp
 name: Rank 4 Assassin
@@ -105,7 +9,8 @@ system:
   _sup: e575cc2833903bfc
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:escape
         - ability:ninja-duel
         - ability:vitals-silence
@@ -114,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:disguise
         - ability:informant
         - ability:prepare-poison

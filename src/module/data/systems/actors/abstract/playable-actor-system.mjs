@@ -23,6 +23,13 @@ export default class PlayableActorSystem extends BaseActorSystem {
       missingRanks: () =>
         rank.filter(r => !r.system.innate && r.system.archetype !== "everyman").length < this.scaling.rank,
       missingSpecies: () => !species.length,
+      missingTradecrafts: () => {
+        const fluencies = this.parent.children.documentsByType.fluency;
+        const proficiencies = Object.values(this._source.tradecrafts).filter(t =>
+          t.competence.raw >= TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT
+        );
+        return fluencies.length + proficiencies.length < Math.floor((this.scaling.lvl + 2) / 5);
+      },
     });
   }
 

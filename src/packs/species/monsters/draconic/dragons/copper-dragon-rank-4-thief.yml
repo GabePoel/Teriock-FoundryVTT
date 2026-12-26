@@ -1,87 +1,7 @@
-_id: xQ3buz8sEDZ3wHYS
-_key: "!items!xQ3buz8sEDZ3wHYS"
+_id: bMuSbXGEn6IbKdYp
+_key: "!items!bMuSbXGEn6IbKdYp"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.2b0069fa85206177
-effects:
-  - _id: GiCDSyWgjn3UHUgp
-    _key: "!items.effects!xQ3buz8sEDZ3wHYS.GiCDSyWgjn3UHUgp"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.a382258ccd12fac8
-    description: >-
-      <p>Whenever you hit another @Pack[teriock.creatures]{creature} with @Identifier[ability:disarm]{Disarm}, they are
-      also moved 10 feet away from you. If it was a critical hit, they are instead moved 20 feet away from you.</p>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/disarm-knockback.webp
-    name: Disarm Knockback
-    system:
-      automations:
-        - _id: lml8obvQmpiOczg5
-          changeType: override
-          key: flags.rollData.disarmKnockback
-          priority: 1
-          type: change
-          value: "1"
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Disarm Knockback
-      slug: disarm-knockback
-      targets:
-        - self
-    type: ability
-  - _id: Hj6pHa544ganuBR3
-    _key: "!items.effects!xQ3buz8sEDZ3wHYS.Hj6pHa544ganuBR3"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.c00a88b90cd60661
-    description: >-
-      <p>The @Pack[teriock.abilities]{ability} @Identifier[core:fizzles]{fizzles} against you. You may use [[lookup
-      @this.doc.name]] even if there's something in your hand.</p><section class="teriock-section"
-      data-section="trigger"><p>You would take @Identifier[core:damage]{damage} from an
-      @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
-      data-section="requirements"><p>You must be holding at least one @Pack[teriock.equipment]{armament} in your
-      hand.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/discard.webp
-    name: Discard
-    system:
-      competence:
-        raw: 1
-      delivery: hand
-      executionTime:
-        base: r1
-      interaction: manifest
-      maneuver: reactive
-      powerSources:
-        - spiritual
-      provisions:
-        - skill
-        - standard
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Discard
-      slug: discard
-      targets:
-        - ability
-    type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-thief.webp
 name: Rank 4 Thief
@@ -89,7 +9,8 @@ system:
   _sup: f019c5204f9f9ec7
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:combo
         - ability:discard
         - ability:disruption-ball
@@ -98,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:death-grip
         - ability:disarm-knockback
         - ability:hide-other

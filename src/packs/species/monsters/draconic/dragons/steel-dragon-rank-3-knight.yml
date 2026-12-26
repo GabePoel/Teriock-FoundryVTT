@@ -1,108 +1,7 @@
-_id: 9HZjQYuJQ9uAObxC
-_key: "!items!9HZjQYuJQ9uAObxC"
+_id: zaXrvXyZou2ybGin
+_key: "!items!zaXrvXyZou2ybGin"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.dcb02352d66dc55f
-effects:
-  - _id: otmQfm8JwQvgfOUN
-    _key: "!items.effects!9HZjQYuJQ9uAObxC.otmQfm8JwQvgfOUN"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.3bf50ff94a38d2e1
-    description: >-
-      <aside class="notification info"><p>A @Identifier[core:targets]{target} moving due to [[lookup @this.doc.name]]
-      can still provoke @Identifier[maneuver:reactive]{reactions} like
-      @Identifier[ability:opportunity-attack]{Opportunity Attack}.</p></aside><aside class="notification info"><p>This
-      @Pack[teriock.abilities]{ability} can trigger in the middle of @Identifier[ability:move]{moving}. You could
-      approach an enemy, trigger this @Pack[teriock.abilities]{ability}, take an
-      @Identifier[ability:opportunity-attack]{Opportunity Attack} against them, keep moving towards them, and trigger
-      this @Pack[teriock.abilities]{ability} again.</p></aside><section class="teriock-section"
-      data-section="trigger"><p>Moving at least 10 feet in a straight line towards the @Identifier[core:targets]{target}
-      and becoming adjacent to them.</p></section><section class="teriock-section"
-      data-section="hit"><p>@Identifier[core:targets]{Target} moves 10 feet away from you.</p></section><section
-      class="teriock-section" data-section="critHit"><p>@Identifier[core:targets]{Target} moves 20 feet away from
-      you.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/battle-charge.webp
-    name: Battle Charge
-    system:
-      competence:
-        raw: 1
-      executionTime:
-        base: r0
-      maneuver: reactive
-      piercing:
-        raw: 2
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Battle Charge
-      slug: battle-charge
-    type: ability
-  - _id: yhs17sF1okrnhirI
-    _key: "!items.effects!9HZjQYuJQ9uAObxC.yhs17sF1okrnhirI"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.482911f78a64a6c5
-    description: >-
-      <p>You wave your hand over a @Identifier[property:weapon]{weapon} as arcane runes appear on its surface. While you
-      are @Identifier[core:presence]{attuned} to the @Identifier[core:targets]{targeted}
-      @Identifier[property:weapon]{weapon}, it is @Identifier[property:runic]{runic} and
-      @Identifier[core:effects]{effects} that would render it @Identifier[property:destroyed]{destroyed} cause it to be
-      @Identifier[property:shattered]{shattered} instead.</p>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/mystic-weapon-repair.webp
-    name: Mystic Weapon Repair
-    system:
-      automations:
-        - _id: 2DH3QDwvAS8wYiIj
-          constructionNodes:
-            - _id: 7c1c304fb137214d
-              globalIdentifiers:
-                - property:runic
-              type: base
-          type: addDocuments
-      competence:
-        raw: 1
-      costs:
-        components:
-          - somatic
-        primary:
-          mp: "1"
-      delivery: sight
-      duration:
-        raw: "8"
-        unit: hour
-      effectTypes:
-        - construction
-      executionTime:
-        base: 10 Minutes
-        slow:
-          raw: "10"
-          unit: minute
-      interaction: manifest
-      maneuver: slow
-      powerSources:
-        - magical
-      provisions:
-        - ritual
-        - skill
-        - standard
-      range:
-        raw: "5"
-        unit: ft
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Mystic Weapon Repair
-      slug: mystic-weapon-repair
-      targets:
-        - weapon
-    type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-knight.webp
 name: Rank 3 Knight
@@ -110,7 +9,8 @@ system:
   _sup: b1ca5e2d15299df7
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:battle-charge
         - ability:taunt
         - ability:warrior-stance
@@ -119,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:mystic-weapon-repair
         - ability:rallying-cry
         - ability:weapon-master

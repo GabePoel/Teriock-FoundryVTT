@@ -1,118 +1,7 @@
-_id: ARfxPG6f8T9VRsu2
-_key: "!items!ARfxPG6f8T9VRsu2"
+_id: V2smZdUZNPNr5hgb
+_key: "!items!V2smZdUZNPNr5hgb"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.e3a6cb7723204211
-effects:
-  - _id: sirF8AgKotgf1kF7
-    _key: "!items.effects!ARfxPG6f8T9VRsu2.sirF8AgKotgf1kF7"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.1fc80110821d979e
-    description: >-
-      <p>When you @Identifier[interaction:attack]{attack} with @Identifier[ability:wind-shuriken]{Wind Shuriken}, you
-      may @Identifier[core:targets]{target} an additional @Pack[teriock.creatures]{creature} or the same
-      @Pack[teriock.creatures]{creature} twice. Any costs you pay must be paid twice and be the same for both
-      @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
-      they were two separate @Identifier[interaction:attack]{attacks}.</p>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/amplify-wind-shuriken.webp
-    name: Amplify Wind Shuriken
-    system:
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Amplify Wind Shuriken
-      slug: amplify-wind-shuriken
-      targets:
-        - self
-    type: ability
-  - _id: 6bpE8JOjYvNzN5Sd
-    _key: "!items.effects!ARfxPG6f8T9VRsu2.6bpE8JOjYvNzN5Sd"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.0edf94bf33b8d05a
-    description: >-
-      <p>You have @Identifier[keyword:limited]{Limited} @Identifier[ability:instant-awaken]{Instant Awaken} for allies
-      aboard the ship you are captaining.</p><section class="teriock-section" data-section="requirements"><p>You are
-      captaining a ship.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/class/corsair.webp
-    name: Captain Morale Awaken
-    system:
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Captain Morale Awaken
-      slug: captain-morale-awaken
-      targets:
-        - self
-    type: ability
-  - _id: skZPwbfAIcl9fC5o
-    _key: "!items.effects!ARfxPG6f8T9VRsu2.skZPwbfAIcl9fC5o"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.GTwa9EG1h2n986ZO
-    description: >-
-      <section class="teriock-section" data-section="hit"><p>@Identifier[core:targets]{Target} is
-      @Identifier[keyword:awaken]{awakened}.</p></section>
-    img: systems/teriock/src/assets/thumbnails/ability/instant-awaken.webp
-    name: Instant Awaken
-    system:
-      _sup: 6bpE8JOjYvNzN5Sd
-      automations:
-        - _id: 1728b3a84ea27844
-          common:
-            - awaken
-          type: common
-      competence:
-        raw: 1
-      delivery: hand
-      effectTypes:
-        - awakening
-      limitation: <p>Target must be an ally aboard the ship you are captaining.</p>
-      powerSources:
-        - martial
-      preservedPaths:
-        - system.limitation
-      provisions:
-        - skill
-        - standard
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Instant Awaken
-      slug: instant-awaken
-    type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-corsair.webp
 name: Rank 3 Corsair
@@ -120,7 +9,8 @@ system:
   _sup: a999d31d0bd961cf
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:amplify-wind-shuriken
         - ability:combat-shimmering
         - ability:penetrate
@@ -129,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:captain-morale-awaken
         - ability:diving
         - ability:shipwright

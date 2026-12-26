@@ -1,122 +1,7 @@
-_id: 0ApuhDrS0EnQ7cBs
-_key: "!items!0ApuhDrS0EnQ7cBs"
+_id: 69YxggVOIxAXusUQ
+_key: "!items!69YxggVOIxAXusUQ"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.c9ac57bad8e1fbb5
-effects:
-  - _id: ygSqYQJfPOv9a0Fr
-    _key: "!items.effects!0ApuhDrS0EnQ7cBs.ygSqYQJfPOv9a0Fr"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.2979c948c07b8151
-    description: >-
-      <p>While @Identifier[condition:defying-death]{defying death}, your @Identifier[delivery:weapon]{weapon}
-      @Identifier[interaction:attack]{attacks} are @Identifier[keyword:boosted]{boosted} and
-      @Identifier[keyword:unblockable]{UB}. When you stop @Identifier[condition:defying-death]{defying death}, you
-      @Identifier[condition:dead]{die} and your body is @Identifier[condition:ruined]{ruined}.</p><section
-      class="teriock-section" data-section="trigger"><p>You start @Identifier[condition:defying-death]{defying
-      death}.</p></section><section class="teriock-section" data-section="endCondition"><p>You are no longer
-      @Identifier[condition:defying-death]{defying death}.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/final-fury.webp
-    name: Final Fury
-    system:
-      automations:
-        - _id: Axozk1FdcJFFmu6r
-          key: system.boosts.damage
-          qualifier: "@property.weapon"
-          target: armament
-          type: change
-          value: "1"
-        - _id: XAFvURmf8rUSddkm
-          changeType: upgrade
-          key: system.piercing.raw
-          qualifier: "@property.weapon"
-          target: armament
-          type: change
-          value: "2"
-        - _id: 5e9e1d2033fe152a
-          relation: apply
-          status: ruined
-          type: status
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: r0
-      expirations:
-        - _id: 05f6d4dd9db56877
-          triggerQualifier: not(@condition.defying-death)
-          triggers:
-            - qualify
-          type: trigger
-      interaction: manifest
-      maneuver: reactive
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Final Fury
-      slug: final-fury
-      targets:
-        - self
-    type: ability
-  - _id: yZ3N79vChFytd8iT
-    _key: "!items.effects!0ApuhDrS0EnQ7cBs.yZ3N79vChFytd8iT"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.07806fe5345b9727
-    description: >-
-      <p>The next time you would pull from the @Identifier[core:death-bag]{death bag}, you will pull twice with a total
-      number of stones between the two pulls equal to the amount you would have pulled had you not used [[lookup
-      @this.doc.name]]. You declare how many stones are in each group prior to pulling and then do both pulls from the
-      @Identifier[core:death-bag]{death bag}. The pulls are independent and you take the
-      @Identifier[core:effects]{effects} of both pulls. Add one black stone to the @Identifier[core:death-bag]{death
-      bag} prior to making each pull. You may not use [[lookup @this.doc.name]] if you would pull less than 3 stones
-      from the @Identifier[core:death-bag]{death bag}.</p><section class="teriock-section"
-      data-section="proficient"><p>You do not need to add an additional black stone to each pull.</p></section><section
-      class="teriock-section" data-section="fluent"><p>You know all the details of any
-      @Identifier[core:permanent-death]{divine intervention} you are offered if you
-      @Identifier[core:permanent-death]{permanently die} from these pulls.</p></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/hara-kiri.webp
-    name: Hara-Kiri
-    system:
-      competence:
-        raw: 1
-      delivery: sight
-      duration:
-        unit: unlimited
-      executionTime:
-        base: 10 Minutes
-        slow:
-          raw: "10"
-          unit: minute
-      interaction: manifest
-      maneuver: slow
-      powerSources:
-        - spiritual
-      provisions:
-        - ritual
-        - skill
-        - standard
-        - sustained
-      range:
-        raw: "5"
-        unit: ft
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Hara-Kiri
-      slug: hara-kiri
-    type: ability
 folder: 997cd433ccad17d7
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-duelist.webp
 name: Rank 4 Duelist
@@ -124,7 +9,8 @@ system:
   _sup: 71f0c5b445734477
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:duel-swap
         - ability:final-fury
         - ability:rebuke
@@ -133,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:clan-fealty
         - ability:hara-kiri
         - ability:iaido

@@ -1,157 +1,7 @@
-_id: J9Neo0soK6u7LmrU
-_key: "!items!J9Neo0soK6u7LmrU"
+_id: CBC7PH0DaKQl4WaO
+_key: "!items!CBC7PH0DaKQl4WaO"
 _stats:
   compendiumSource: Compendium.teriock.classes.Item.9f64a79ff1b0a15f
-effects:
-  - _id: SIKeU2QEaZhXtXeq
-    _key: "!items.effects!J9Neo0soK6u7LmrU.SIKeU2QEaZhXtXeq"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.fe7bea7b8d14cba3
-    description: >-
-      <p>You may rotate between @Identifier[element:flame]{flame} rotator @Identifier[keyword:spell]{spells} during a
-      @Identifier[core:short-rest]{short rest} instead of a @Identifier[core:long-rest]{long rest}.</p><section
-      class="teriock-section" data-section="proficient"><p>You are @Identifier[core:fluency-bonus]{fluent} in
-      @Identifier[ability:flame-rotators]{Flame Rotators}.</p><aside class="notification info"><p>This does not make you
-      @Identifier[core:fluency-bonus]{fluent} in the @Identifier[keyword:spell]{spells}
-      themselves.</p></aside></section>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/flame-rotator-fluency.webp
-    name: Flame Rotator Fluency
-    system:
-      automations:
-        - _id: CKkMWA9GGDaFRfjY
-          competence:
-            raw: 2
-          disabledToggles:
-            - competenceNone
-            - resultsAlt
-            - resultsAltCrit
-          identifier: ability:flame-rotators
-          type: changeCompetence
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - martial
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Flame Rotator Fluency
-      slug: flame-rotator-fluency
-      targets:
-        - self
-    type: ability
-  - _id: hi6DT2tdldx5HKNj
-    _key: "!items.effects!J9Neo0soK6u7LmrU.hi6DT2tdldx5HKNj"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.74698480298e4de5
-    description: >-
-      <p>You gain @Identifier[keyword:limited]{Limited} @Identifier[ability:spell-strike]{Spell Strike} with
-      @Identifier[ability:flame-ray]{Flame Ray} and @Identifier[ability:fire-ball]{Fire Ball} only.</p>
-    flags:
-      teriock:
-        defaultAbility: true
-    img: systems/teriock/src/assets/thumbnails/ability/flame-spell-strikes.webp
-    name: Flame Spell Strikes
-    system:
-      automations:
-        - _id: pMFd0Bm7jcnG7BdF
-          auto: false
-          data: |-
-            {
-              "attackPenalty": "0"
-            }
-          interactInExecution: true
-          localIdentifiers:
-            - ability:fire-ball
-            - ability:flame-ray
-          overrideData: true
-          type: useDocuments
-      competence:
-        raw: 1
-      delivery: self
-      duration:
-        unit: passive
-      executionTime:
-        base: passive
-      interaction: manifest
-      maneuver: passive
-      powerSources:
-        - magical
-      provisions:
-        - skill
-        - standard
-      range:
-        unit: self
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Flame Spell Strikes
-      slug: flame-spell-strikes
-      targets:
-        - self
-    type: ability
-  - _id: wkE6g3uuOyGtKKCh
-    _key: "!items.effects!J9Neo0soK6u7LmrU.wkE6g3uuOyGtKKCh"
-    _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.HXidffXqZoxo8wog
-    description: >-
-      <p>@Identifier[core:targets]{Target} takes the "on hit" @Identifier[core:effects]{effect} of a
-      @Identifier[delivery:missile]{missile spell} that you are @Identifier[core:proficiency-bonus]{proficient} in. If
-      the triggering hit was a critical hit, then the @Identifier[core:targets]{target} takes the "on critical hit"
-      @Identifier[core:effects]{effect} instead.</p><section class="teriock-section" data-section="trigger"><p>You have
-      just landed a hit with a @Identifier[delivery:weapon]{weapon} or @Identifier[delivery:bite]{bite}
-      @Identifier[interaction:attack]{attack} on another @Pack[teriock.creatures]{creature}, the
-      @Identifier[core:effects]{effect} has successfully applied, and you have not used any other
-      @Identifier[maneuver:reactive]{reactive abilities} from this trigger.</p></section>
-    img: systems/teriock/src/assets/thumbnails/ability/spell-strike.webp
-    name: Spell Strike
-    system:
-      _sup: hi6DT2tdldx5HKNj
-      automations:
-        - _id: bJn9LIvdgJ11S1tr
-          auto: false
-          data: |-
-            {
-              "attackPenalty": "0"
-            }
-          interactInExecution: true
-          localQualifier: and(@spell, @delivery.missile, @proficient)
-          overrideData: true
-          type: useDocuments
-      competence:
-        raw: 1
-      costs:
-        primary:
-          mp: "1"
-      executionTime:
-        base: r0
-      interaction: manifest
-      limitation: <p>Only usable with @Identifier[ability:flame-ray]{Flame Ray} and @Identifier[ability:fire-ball]{Fire Ball}.</p>
-      maneuver: reactive
-      powerSources:
-        - magical
-      preservedPaths:
-        - system.limitation
-      provisions:
-        - skill
-        - standard
-      reference:
-        license: teriock-tabletop
-        wiki: Ability:Spell Strike
-      slug: spell-strike
-    type: ability
 folder: 9eb51b53c8495b9d
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-flame-mage.webp
 name: Rank 5 Flame Mage
@@ -159,7 +9,8 @@ system:
   _sup: 216888b02a1b3a2a
   advancements:
     - _id: 07dcd84c5a58af0f
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:additional-flame-rotators
         - ability:amplify-flame-spells
         - ability:flame-rotator-fluency
@@ -168,7 +19,8 @@ system:
       type: children
       unique: true
     - _id: c0bec121044010ee
-      localIdentifiers:
+      description: <p>@Embed[rule:rank-3-classes-instructions inline]</p>
+      globalIdentifiers:
         - ability:expanded-flame-elder-sorcery
         - ability:flame-disciplines
         - ability:flame-spell-strikes
