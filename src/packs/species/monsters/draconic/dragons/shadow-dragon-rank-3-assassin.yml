@@ -14,7 +14,6 @@ effects:
       @Identifier[ability:check-disguise]{Check Disguise} to discover this.</p></aside>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/disguise.webp
     name: Disguise
@@ -57,7 +56,6 @@ effects:
       @Identifier[interaction:attack]{attack} another @Pack[teriock.creatures]{creature}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/escape.webp
     name: Escape
@@ -92,12 +90,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-assassin.webp
 name: Rank 3 Assassin
 system:
   _sup: e575cc2833903bfc
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:escape
+        - ability:ninja-duel
+        - ability:vitals-silence
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:disguise
+        - ability:informant
+        - ability:prepare-poison
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: assassin
   description: <p>@Embed[class:assassin description inline]</p>
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Assassin

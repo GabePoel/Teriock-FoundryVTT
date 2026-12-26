@@ -6,6 +6,23 @@
   <header class="teriock-widget-header draggable" data-action="toggleCollapse" data-uuid="{{ widget.uuid }}">
     <div class="teriock-widget-header-name">{{localize widget.label}}</div>
     <div class="teriock-widget-header-buttons" data-collapsible-ignore>
+      {{#if (eq widget.documentName "Advancement")}}
+        <div class="teriock-widget-header-button-group">
+          {{!-- prettier-ignore --}}
+          <button
+            data-action="runAdvancement"
+            data-id="{{ widget.id }}"
+            data-tooltip="TERIOCK.ADVANCEMENT.Run"
+            data-uuid="{{ widget.uuid }}"
+            type="button"
+          >
+            {{makeIcon
+              @root/TERIOCK.DISPLAY.icons.manifest.ui.run
+              "button"
+            }}
+          </button>
+        </div>
+      {{/if}}
       {{#each widget.toggles as |toggles|}}
         <div class="teriock-widget-header-button-group">
           {{#each toggles as |toggle|}}

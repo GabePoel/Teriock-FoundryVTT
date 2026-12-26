@@ -13,8 +13,11 @@ const DEFAULT_SELECT_OPTIONS = {
   checked: [],
   content: "",
   hint: "",
+  hintHtml: "",
   imgKey: "img",
   locked: [],
+  max: Infinity,
+  min: 0,
   multi: true,
   noDocumentsMessage: "TERIOCK.SELECT.NoOptions",
   nullable: false,
@@ -104,17 +107,7 @@ export default class DocumentSelector extends ResolvableDialog {
   static async _onGetSelected(event, target) {
     event?.preventDefault();
     if (event) { this.onConfirm?.(event, target, this); }
-    const root = this.element;
-    let ids = [];
-    if (this.multi) {
-      ids = Array.from(root.querySelectorAll(".doc-list-container input[type=\"checkbox\"]:checked")).map(el =>
-        el.name
-      );
-    } else {
-      const radio = root.querySelector(`.doc-list-container input[name]:checked`);
-      if (radio) { ids = [radio?.value].filter(Boolean); }
-    }
-    this._finish(ids);
+    this._finish(this._selectedIds);
     await this.close();
   }
 
@@ -134,6 +127,7 @@ export default class DocumentSelector extends ResolvableDialog {
     this.element.querySelectorAll(".doc-list-container input[type=\"checkbox\"]:not(:disabled)").forEach(el =>
       el.checked = true
     );
+    this._enforceCount();
   }
 
   /**
@@ -143,6 +137,7 @@ export default class DocumentSelector extends ResolvableDialog {
     this.element.querySelectorAll(".doc-list-container input[type=\"checkbox\"]:not(:disabled)").forEach(el =>
       el.checked = false
     );
+    this._enforceCount();
   }
 
   /**
@@ -297,13 +292,26 @@ export default class DocumentSelector extends ResolvableDialog {
    * @param {Partial<ApplicationConfiguration>} [config]
    */
   constructor(documents, options = {}, config = {}) {
-    const { content = "", hint = "", multi = true, nullable = false, openable = false, tooltip = true } = options;
+    const {
+      content = "",
+      hint = "",
+      hintHtml = "",
+      max = Infinity,
+      min = 0,
+      multi = true,
+      nullable = false,
+      openable = false,
+      tooltip = true,
+    } = options;
     super(config);
     this.content = content instanceof HTMLDivElement ? content.innerHTML : foundry.utils.cleanHTML(String(content));
     this.documents = documents;
+    this.max = max;
+    this.min = min;
     this.multi = multi;
     this.nullable = nullable;
     this.hint = hint;
+    this.hintHtml = hintHtml;
     this.tooltip = tooltip;
     this.openable = openable;
     this.onConfirm = options.onConfirm;
@@ -316,6 +324,27 @@ export default class DocumentSelector extends ResolvableDialog {
   /** @inheritDoc */
   get _fallbackFinishValue() {
     return false;
+  }
+
+  /**
+   * The IDs of the selected documents.
+   * @returns {string[]}
+   */
+  get _selectedIds() {
+    if (this.multi) {
+      return Array.from(this.element.querySelectorAll(".doc-list-container input[type=\"checkbox\"]:checked")).map(el =>
+        el.name
+      );
+    }
+    const radio = this.element.querySelector(`.doc-list-container input[value]:checked`);
+    return radio ? [radio.value] : [];
+  }
+
+  /**
+   * Only allow confirming when the right number of documents are selected.
+   */
+  _enforceCount() {
+    this.element.querySelector("[data-action=ok]").disabled = !this._selectedIds.length.between(this.min, this.max);
   }
 
   /**
@@ -343,6 +372,8 @@ export default class DocumentSelector extends ResolvableDialog {
   async _onRender(context, options = {}) {
     await super._onRender(context, options);
     this._initSearchFilter();
+    this.element.querySelector(".doc-list-container")?.addEventListener("change", () => this._enforceCount());
+    this._enforceCount();
   }
 
   /** @inheritDoc */
@@ -360,6 +391,7 @@ export default class DocumentSelector extends ResolvableDialog {
       content: this.content,
       documents: this.documents,
       hint: this.hint,
+      hintHtml: this.hintHtml,
       multi: this.multi,
       tooltip: this.tooltip,
       unchecked: this.unchecked,

@@ -30,7 +30,6 @@ effects:
       only once.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/bless.webp
     name: Bless
@@ -75,7 +74,6 @@ effects:
     description: <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:might-strike]{Might Strike}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/improved-might-strike.webp
     name: Improved Might Strike
@@ -114,13 +112,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-paladin.webp
 name: Rank 3 Paladin
 system:
   _sup: 94e2340ae112dfa8
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:improved-might-strike
+        - ability:miraculous-recovery
+        - ability:righteous-aura
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:bless
+        - ability:motive-discovery
+        - ability:undead-hunter
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: paladin
   description: <p>@Embed[class:paladin description inline]</p>
   maxAv: 3
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Paladin

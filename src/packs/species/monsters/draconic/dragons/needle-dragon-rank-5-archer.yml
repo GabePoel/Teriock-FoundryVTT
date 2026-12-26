@@ -13,7 +13,6 @@ effects:
       @Identifier[keyword:boosted]{boosted}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/precision-shooting.webp
     name: Precision Shooting
@@ -52,7 +51,6 @@ effects:
       @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
     name: Vitals Hack
@@ -89,12 +87,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-5-archer.webp
 name: Rank 5 Archer
 system:
   _sup: d8d9e036f44adc09
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:arcane-archery
+        - ability:misdirect
+        - ability:vitals-hack
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:archery-brigade
+        - ability:gamesman
+        - ability:precision-shooting
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: archer
   description: <p>@Embed[class:archer description inline]</p>
   number: 5
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Archer

@@ -11,7 +11,6 @@ effects:
       spells}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/additional-nature-rotators.webp
     name: Additional Nature Rotators
@@ -50,9 +49,6 @@ effects:
       @Identifier[interaction:attack]{attack penalties} as though they were two separate
       @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section" data-section="fluent"><p>You may
       instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/amplify-nature-spells.webp
     name: Amplify Nature Spells
     system:
@@ -105,7 +101,6 @@ effects:
       @Identifier[ability:nature-elder-sorcery-words]{Nature Elder Sorcery Words}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/expanded-nature-elder-sorcery.webp
     name: Expanded Nature Elder Sorcery
@@ -201,9 +196,6 @@ effects:
       @Identifier[core:proficiency-bonus]{P} times per @Identifier[core:long-rest]{long rest}.</p></section><section
       class="teriock-section" data-section="fluent"><p>You may now use the benefits from [[lookup @this.doc.name]]
       @Identifier[core:fluency-bonus]{F} times per @Identifier[core:short-rest]{short rest}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/nature-disciplines.webp
     name: Nature Disciplines
     system:
@@ -244,9 +236,6 @@ effects:
       @Identifier[ability:nature-rotators]{Nature Rotators}.</p><aside class="notification info"><p>This does not make
       you @Identifier[core:fluency-bonus]{fluent} in the @Identifier[keyword:spell]{spells}
       themselves.</p></aside></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/nature-rotator-fluency.webp
     name: Nature Rotator Fluency
     system:
@@ -290,9 +279,6 @@ effects:
     description: >-
       <p>You gain @Identifier[keyword:limited]{Limited} @Identifier[ability:spell-strike]{Spell Strike} with
       @Identifier[ability:empathic-ray]{Empathic Ray} and @Identifier[ability:treeform-ball]{Treeform Ball} only.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/nature-spell-strikes.webp
     name: Nature Spell Strikes
     system:
@@ -662,11 +648,28 @@ folder: fda2f0e9a683c338
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-nature-mage.webp
 name: Rank 3 Nature Mage
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-nature-rotators
+        - ability:amplify-nature-spells
+        - ability:nature-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-nature-elder-sorcery
+        - ability:nature-disciplines
+        - ability:nature-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: nature-mage
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:nature-mage description inline]</p>
+  description: <p>@Embed[class:nature-mage description inline]</p>
   maxAv: 0
   number: 3
   reference:

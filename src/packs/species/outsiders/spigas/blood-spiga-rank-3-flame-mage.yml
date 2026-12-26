@@ -12,7 +12,6 @@ effects:
       Enchantment} to your list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/additional-flame-rotators.webp
     name: Additional Flame Rotators
@@ -65,7 +64,6 @@ effects:
       @Identifier[ability:flame-elder-sorcery-words]{Flame Elder Sorcery Words}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/expanded-flame-elder-sorcery.webp
     name: Expanded Flame Elder Sorcery
@@ -323,13 +321,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-flame-mage.webp
 name: Rank 3 Flame Mage
 system:
   _sup: 98605fc407a1e54d
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-flame-rotators
+        - ability:amplify-flame-spells
+        - ability:flame-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-flame-elder-sorcery
+        - ability:flame-disciplines
+        - ability:flame-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: flame-mage
   description: <p>@Embed[class:flame-mage description inline]</p>
   maxAv: 0
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Flame Mage

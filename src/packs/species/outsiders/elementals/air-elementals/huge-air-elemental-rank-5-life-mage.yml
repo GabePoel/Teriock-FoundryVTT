@@ -16,7 +16,6 @@ effects:
       themselves.</p></aside></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/life-rotator-fluency.webp
     name: Life Rotator Fluency
@@ -63,7 +62,6 @@ effects:
       @Identifier[ability:light-ray]{Light Ray} and @Identifier[ability:medicine-ball]{Medicine Ball} only.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/life-spell-strikes.webp
     name: Life Spell Strikes
@@ -161,13 +159,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-5-life-mage.webp
 name: Rank 5 Life Mage
 system:
   _sup: 1172d01b078c8a33
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-life-rotators
+        - ability:amplify-life-spells
+        - ability:life-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-life-elder-sorcery
+        - ability:life-disciplines
+        - ability:life-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: life-mage
   description: <p>@Embed[class:life-mage description inline]</p>
   maxAv: 0
   number: 5
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Life Mage

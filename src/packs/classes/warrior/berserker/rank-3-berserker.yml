@@ -10,7 +10,6 @@ effects:
       @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
     name: Battle Cry
@@ -52,9 +51,6 @@ effects:
       @Identifier[ability:swift]{Swift}.</p></section><section class="teriock-section"
       data-section="endCondition"><p>You @Identifier[condition:dead]{die} or 1 minute passes without
       @Identifier[core:combat]{combat}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
     name: Berserk
     system:
@@ -127,7 +123,6 @@ effects:
       data-section="requirements"><p>You are @Identifier[keyword:alive]{alive}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/berserker-healing-factor.webp
     name: Berserker Healing Factor
@@ -173,9 +168,6 @@ effects:
       <p>You @Identifier[keyword:resistance]{resist} all @Identifier[keyword:conjured]{conjured spells} that aren't
       @Identifier[target:self]{self targeted}.</p><section class="teriock-section" data-section="requirements"><p>You
       are @Identifier[keyword:alive]{alive}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/called-magic-resistance.webp
     name: Called Magic Resistance
     system:
@@ -218,9 +210,6 @@ effects:
     description: >-
       <p>You gain @Identifier[ability:intimidating-presence]{Intimidating Presence} and
       @Identifier[ability:terrify]{Terrify}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/intimidate.webp
     name: Intimidate
     system:
@@ -256,9 +245,6 @@ effects:
       @Identifier[keyword:spell]{spells} that would affect them.</p><section class="teriock-section"
       data-section="endCondition"><p>Once the @Identifier[keyword:immunity]{immunity} provided by [[lookup
       @this.doc.name]] is used, this @Identifier[core:effects]{effect} ends.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/throw-the-bones.webp
     name: Throw the Bones
     system:
@@ -479,11 +465,28 @@ folder: 97760b47881c8b1e
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-berserker.webp
 name: Rank 3 Berserker
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:battle-cry
+        - ability:berserk
+        - ability:called-magic-resistance
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:berserker-healing-factor
+        - ability:intimidate
+        - ability:throw-the-bones
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: berserker
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:berserker description inline]</p>
+  description: <p>@Embed[class:berserker description inline]</p>
   number: 3
   reference:
     license: teriock-tabletop

@@ -8,9 +8,6 @@ effects:
     description: >-
       <p>You gain @Identifier[ability:master-armor-smith]{Master Armor Smith} and @Identifier[ability:runic-armor]{Runic
       Armor}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/armor-master.webp
     name: Armor Master
     system:
@@ -47,9 +44,6 @@ effects:
       you have @Identifier[core:armor-class]{AV} from some other source, it cannot be used for [[lookup
       @this.doc.name]].</p></aside><section class="teriock-section" data-section="trigger"><p>You would take
       @Identifier[core:damage]{damage}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/armor-wound.webp
     name: Armor Wound
     system:
@@ -94,9 +88,6 @@ effects:
       critical hit are added before the @Identifier[keyword:deboosted]{deboost} from [[lookup @this.doc.name]] takes
       them away.</p></aside><section class="teriock-section" data-section="requirements"><p>You are
       @Identifier[keyword:up]{up}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/improved-brace.webp
     name: Improved Brace
     system:
@@ -154,7 +145,6 @@ effects:
       @Identifier[condition:down]{down} @Identifier[core:fizzles]{fizzles}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/intercept.webp
     name: Intercept
@@ -190,9 +180,6 @@ effects:
       @Identifier[property:shattered]{shattered} instead.</p><section class="teriock-section"
       data-section="requirements"><p>The @Pack[teriock.equipment]{equipment} must not be a
       @Identifier[property:weapon]{weapon}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/mystic-item-repair.webp
     name: Mystic Item Repair
     system:
@@ -258,7 +245,6 @@ effects:
       data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/sentry.webp
     name: Sentry
@@ -399,11 +385,28 @@ folder: a32988faf943d834
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-veteran.webp
 name: Rank 5 Veteran
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:armor-wound
+        - ability:improved-brace
+        - ability:intercept
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:armor-master
+        - ability:mystic-item-repair
+        - ability:sentry
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: veteran
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:veteran description inline]</p>
+  description: <p>@Embed[class:veteran description inline]</p>
   maxAv: 4
   number: 5
   reference:

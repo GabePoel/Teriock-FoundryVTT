@@ -20,9 +20,6 @@ effects:
       to up to @Identifier[core:proficiency-bonus]{P} groups or individuals.</p></section><section
       class="teriock-section" data-section="fluent"><p>You may declare "fealty" to up to
       @Identifier[core:fluency-bonus]{F} groups or individuals.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/clan-fealty.webp
     name: Clan Fealty
     system:
@@ -69,9 +66,6 @@ effects:
       data-section="requirements"><p>@Identifier[core:targets]{Target} must be an allied
       @Pack[teriock.creatures]{creature} in a @Identifier[condition:dueling]{duel} within
       @Identifier[core:range]{range}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/duel-swap.webp
     name: Duel Swap
     system:
@@ -116,9 +110,6 @@ effects:
       class="teriock-section" data-section="trigger"><p>You start @Identifier[condition:defying-death]{defying
       death}.</p></section><section class="teriock-section" data-section="endCondition"><p>You are no longer
       @Identifier[condition:defying-death]{defying death}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/final-fury.webp
     name: Final Fury
     system:
@@ -185,9 +176,6 @@ effects:
       class="teriock-section" data-section="fluent"><p>You know all the details of any
       @Identifier[core:permanent-death]{divine intervention} you are offered if you
       @Identifier[core:permanent-death]{permanently die} from these pulls.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/hara-kiri.webp
     name: Hara-Kiri
     system:
@@ -229,7 +217,6 @@ effects:
       @Identifier[keyword:up]{up}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/class/duelist.webp
     name: Iaido
@@ -269,7 +256,6 @@ effects:
       class="teriock-section" data-section="endCondition"><p>Your next @Identifier[core:turns]{turn} ends.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/rebuke.webp
     name: Rebuke
@@ -315,13 +301,30 @@ folder: 3743957c10da8991
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-duelist.webp
 name: Rank 5 Duelist
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:duel-swap
+        - ability:final-fury
+        - ability:rebuke
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:clan-fealty
+        - ability:hara-kiri
+        - ability:iaido
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: duelist
   description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:duelist description inline]</p><section class="teriock-section"
-    data-section="flaws"><p>Duelists cannot use
-    @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
+    <p>@Embed[class:duelist description inline]</p><section class="teriock-section" data-section="flaws"><p>Duelists
+    cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 5
   reference:

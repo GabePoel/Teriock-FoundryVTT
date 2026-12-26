@@ -19,7 +19,6 @@ effects:
       @Identifier[core:combat]{combat}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/berserk.webp
     name: Berserk
@@ -92,7 +91,6 @@ effects:
       @Identifier[ability:terrify]{Terrify}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/intimidate.webp
     name: Intimidate
@@ -209,12 +207,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-berserker.webp
 name: Rank 4 Berserker
 system:
   _sup: 637b93dd540194ba
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:battle-cry
+        - ability:berserk
+        - ability:called-magic-resistance
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:berserker-healing-factor
+        - ability:intimidate
+        - ability:throw-the-bones
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: berserker
   description: <p>@Embed[class:berserker description inline]</p>
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Berserker

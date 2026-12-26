@@ -15,7 +15,6 @@ effects:
       they were two separate @Identifier[interaction:attack]{attacks}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/amplify-wind-shuriken.webp
     name: Amplify Wind Shuriken
@@ -53,7 +52,6 @@ effects:
       captaining a ship.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/class/corsair.webp
     name: Captain Morale Awaken
@@ -120,13 +118,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-corsair.webp
 name: Rank 3 Corsair
 system:
   _sup: a999d31d0bd961cf
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:amplify-wind-shuriken
+        - ability:combat-shimmering
+        - ability:penetrate
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:captain-morale-awaken
+        - ability:diving
+        - ability:shipwright
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: corsair
   description: <p>@Embed[class:corsair description inline]</p>
   maxAv: 3
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Corsair

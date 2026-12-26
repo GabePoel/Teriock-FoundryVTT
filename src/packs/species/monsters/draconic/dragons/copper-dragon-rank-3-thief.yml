@@ -28,7 +28,6 @@ effects:
       a @Identifier[core:boons-and-banes]{boon}.</dd></dl></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/combo.webp
     name: Combo
@@ -69,7 +68,6 @@ effects:
       @Identifier[condition:wisping]{wisping}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/death-grip.webp
     name: Death Grip
@@ -112,12 +110,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-thief.webp
 name: Rank 3 Thief
 system:
   _sup: f019c5204f9f9ec7
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:combo
+        - ability:discard
+        - ability:disruption-ball
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:death-grip
+        - ability:disarm-knockback
+        - ability:hide-other
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: thief
   description: <p>@Embed[class:thief description inline]</p>
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Thief

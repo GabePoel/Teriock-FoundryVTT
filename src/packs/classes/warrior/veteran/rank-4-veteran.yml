@@ -8,9 +8,6 @@ effects:
     description: >-
       <p>You gain @Identifier[ability:master-armor-smith]{Master Armor Smith} and @Identifier[ability:runic-armor]{Runic
       Armor}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/armor-master.webp
     name: Armor Master
     system:
@@ -47,9 +44,6 @@ effects:
       you have @Identifier[core:armor-class]{AV} from some other source, it cannot be used for [[lookup
       @this.doc.name]].</p></aside><section class="teriock-section" data-section="trigger"><p>You would take
       @Identifier[core:damage]{damage}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/armor-wound.webp
     name: Armor Wound
     system:
@@ -96,7 +90,6 @@ effects:
       @Identifier[keyword:up]{up}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/improved-brace.webp
     name: Improved Brace
@@ -153,9 +146,6 @@ effects:
       @Identifier[condition:down]{dropped}.</p></section><section class="teriock-section" data-section="hit"><p>The
       @Identifier[core:effects]{effect} causing the @Identifier[core:targets]{target} to become
       @Identifier[condition:down]{down} @Identifier[core:fizzles]{fizzles}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/intercept.webp
     name: Intercept
     system:
@@ -192,7 +182,6 @@ effects:
       @Identifier[property:weapon]{weapon}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/mystic-item-repair.webp
     name: Mystic Item Repair
@@ -257,9 +246,6 @@ effects:
       @Identifier[core:long-rest]{long rest}.</li><li>Standing guard while a @Identifier[archetype:mage]{mage} completes
       a @Wiki[Category:Ritual abilities]{ritual}.</li></ul><section class="teriock-section"
       data-section="requirements"><p>You are @Identifier[keyword:up]{up}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/sentry.webp
     name: Sentry
     system:
@@ -399,11 +385,28 @@ folder: a32988faf943d834
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-veteran.webp
 name: Rank 4 Veteran
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:armor-wound
+        - ability:improved-brace
+        - ability:intercept
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:armor-master
+        - ability:mystic-item-repair
+        - ability:sentry
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: veteran
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:veteran description inline]</p>
+  description: <p>@Embed[class:veteran description inline]</p>
   maxAv: 4
   number: 4
   reference:

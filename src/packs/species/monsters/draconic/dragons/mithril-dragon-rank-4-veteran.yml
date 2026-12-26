@@ -19,7 +19,6 @@ effects:
       @Identifier[keyword:up]{up}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/improved-brace.webp
     name: Improved Brace
@@ -76,7 +75,6 @@ effects:
       @Identifier[property:weapon]{weapon}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/mystic-item-repair.webp
     name: Mystic Item Repair
@@ -130,13 +128,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-veteran.webp
 name: Rank 4 Veteran
 system:
   _sup: 0d8ec10b181b8f31
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:armor-wound
+        - ability:improved-brace
+        - ability:intercept
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:armor-master
+        - ability:mystic-item-repair
+        - ability:sentry
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: veteran
   description: <p>@Embed[class:veteran description inline]</p>
   maxAv: 4
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Veteran

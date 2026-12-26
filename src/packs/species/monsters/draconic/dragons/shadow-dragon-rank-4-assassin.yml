@@ -19,7 +19,6 @@ effects:
       @Pack[teriock.creatures]{creature} is likely to go next.</li></ul>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/informant.webp
     name: Informant
@@ -65,7 +64,6 @@ effects:
       not @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/ninja-duel.webp
     name: Ninja Duel
@@ -105,12 +103,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-assassin.webp
 name: Rank 4 Assassin
 system:
   _sup: e575cc2833903bfc
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:escape
+        - ability:ninja-duel
+        - ability:vitals-silence
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:disguise
+        - ability:informant
+        - ability:prepare-poison
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: assassin
   description: <p>@Embed[class:assassin description inline]</p>
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Assassin

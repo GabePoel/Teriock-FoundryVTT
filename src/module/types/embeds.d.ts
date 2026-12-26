@@ -6,7 +6,6 @@ declare global {
   namespace Teriock.Embeds {
     export type EmbedIcon = {
       action?: string;
-      cssClass?: string;
       dataset?: object;
       icon?: Teriock.Embeds.EmbedIcon;
       /** Text to show instead of an icon. */

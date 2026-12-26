@@ -17,7 +17,6 @@ effects:
       @Identifier[condition:defying-death]{defying death}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/final-fury.webp
     name: Final Fury
@@ -87,7 +86,6 @@ effects:
       @Identifier[core:permanent-death]{permanently die} from these pulls.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/hara-kiri.webp
     name: Hara-Kiri
@@ -124,6 +122,25 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-duelist.webp
 name: Rank 4 Duelist
 system:
   _sup: fe39a707e5e065ad
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:duel-swap
+        - ability:final-fury
+        - ability:rebuke
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:clan-fealty
+        - ability:hara-kiri
+        - ability:iaido
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: duelist
   description: >-
@@ -131,8 +148,6 @@ system:
     cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Duelist

@@ -12,7 +12,6 @@ effects:
       Armor}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/armor-master.webp
     name: Armor Master
@@ -52,7 +51,6 @@ effects:
       @Identifier[core:damage]{damage}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/armor-wound.webp
     name: Armor Wound
@@ -180,13 +178,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-veteran.webp
 name: Rank 3 Veteran
 system:
   _sup: 0d8ec10b181b8f31
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:armor-wound
+        - ability:improved-brace
+        - ability:intercept
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:armor-master
+        - ability:mystic-item-repair
+        - ability:sentry
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: veteran
   description: <p>@Embed[class:veteran description inline]</p>
   maxAv: 4
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Veteran

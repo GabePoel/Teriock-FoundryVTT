@@ -1,5 +1,6 @@
 export * as abstract from "./abstract/_module.mjs";
 export * as activations from "./activations/_module.mjs";
+export * as advancements from "./advancements/_module.mjs";
 export * as affinities from "./affinities/_module.mjs";
 export * as automations from "./automations/_module.mjs";
 export * as collections from "./collections/_module.mjs";

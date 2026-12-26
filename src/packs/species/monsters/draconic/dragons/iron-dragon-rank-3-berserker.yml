@@ -12,7 +12,6 @@ effects:
       @Identifier[ability:battle-cry-resistance]{Battle Cry Resistance}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/battle-cry.webp
     name: Battle Cry
@@ -50,7 +49,6 @@ effects:
       data-section="requirements"><p>You are @Identifier[keyword:alive]{alive}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/berserker-healing-factor.webp
     name: Berserker Healing Factor
@@ -193,12 +191,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-berserker.webp
 name: Rank 3 Berserker
 system:
   _sup: 637b93dd540194ba
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:battle-cry
+        - ability:berserk
+        - ability:called-magic-resistance
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:berserker-healing-factor
+        - ability:intimidate
+        - ability:throw-the-bones
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: berserker
   description: <p>@Embed[class:berserker description inline]</p>
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Berserker

@@ -65,6 +65,7 @@ const FILES = { img: ["IMAGE"], media: ["IMAGE", "VIDEO"] };
 /** @satisfies {Record<string, SanitizationData>} */
 const MIXINS = {
   adjustable: { htmlFields: ["improvement", "limitation"] },
+  advanceable: { htmlFields: ["advancements.*.description"] },
   affinable: { filePathFields: { "affinities.*.img": FILES.img } },
   associations: { filePathFields: { "associations.*.cards.*.img": FILES.media } },
   gmNotes: { htmlFields: ["gmNotes"] },
@@ -78,6 +79,7 @@ const MIXINS = {
 /** @satisfies {Record<string, SanitizationData>} */
 const MERGED = {
   applicable: mergeObjects(MIXINS.affinable, MIXINS.gmNotes),
+  item: mergeObjects(MIXINS.advanceable, MIXINS.gmNotes, { htmlFields: ["description"] }),
   makesEffect: mergeObjects(MIXINS.affinable, {
     filePathFields: { "automations.*.img": FILES.media, "automations.*.ringImg": FILES.img },
     htmlFields: ["automations.*.description"],
@@ -126,20 +128,20 @@ const DOCUMENT_TYPES = {
   ChatMessage: { interactive: MERGED.message, shared: MERGED.message, triggered: MERGED.message },
   CombatantGroup: { commanded: {}, mob: {} },
   Item: {
-    archetype: MERGED.parent,
-    backstory: MERGED.parent,
-    blessing: MERGED.parent,
-    body: mergeObjects(MIXINS.affinable, MERGED.parent),
-    curse: MERGED.parent,
-    equipment: mergeObjects(MIXINS.affinable, MERGED.parent, { htmlFields: ["identification.description"] }),
-    familiar: MERGED.parent,
-    mount: MERGED.parent,
-    pact: MERGED.parent,
-    power: MERGED.parent,
-    rank: MERGED.parent,
-    scar: MERGED.parent,
-    sorcery: MERGED.parent,
-    species: mergeObjects(MERGED.parent, MIXINS.morph),
+    archetype: MERGED.item,
+    backstory: MERGED.item,
+    blessing: MERGED.item,
+    body: mergeObjects(MIXINS.affinable, MERGED.item),
+    curse: MERGED.item,
+    equipment: mergeObjects(MIXINS.affinable, MERGED.item, { htmlFields: ["identification.description"] }),
+    familiar: MERGED.item,
+    mount: MERGED.item,
+    pact: MERGED.item,
+    power: MERGED.item,
+    rank: MERGED.item,
+    scar: MERGED.item,
+    sorcery: MERGED.item,
+    species: mergeObjects(MERGED.item, MIXINS.morph),
   },
   JournalEntryPage: {
     class: MERGED.page,

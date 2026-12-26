@@ -24,9 +24,6 @@ effects:
       save}, you do so with a @Identifier[core:boons-and-banes]{boon}.</dd><dt>Resistance [[lookup
       @this.doc.name]]</dt><dd>The next time you make a @Identifier[effect:resistance]{resistance save}, you do so with
       a @Identifier[core:boons-and-banes]{boon}.</dd></dl></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/combo.webp
     name: Combo
     system:
@@ -64,9 +61,6 @@ effects:
       @Identifier[ability:unglue]{unglued}. All @Pack[teriock.equipment]{armaments} that you
       @Identifier[keyword:bearing]{bear} that are @Identifier[property:glued]{glued} to you, travel with you when you're
       @Identifier[condition:wisping]{wisping}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/death-grip.webp
     name: Death Grip
     system:
@@ -110,9 +104,6 @@ effects:
     description: >-
       <p>Whenever you hit another @Pack[teriock.creatures]{creature} with @Identifier[ability:disarm]{Disarm}, they are
       also moved 10 feet away from you. If it was a critical hit, they are instead moved 20 feet away from you.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/disarm-knockback.webp
     name: Disarm Knockback
     system:
@@ -157,9 +148,6 @@ effects:
       @Pack[teriock.abilities]{ability}.</p></section><section class="teriock-section"
       data-section="requirements"><p>You must be holding at least one @Pack[teriock.equipment]{armament} in your
       hand.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/discard.webp
     name: Discard
     system:
@@ -206,7 +194,6 @@ effects:
       these dice roll a 4, this effect ends.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/disruption-ball.webp
     name: Disruption Ball
@@ -259,7 +246,6 @@ effects:
       dim light, or @Identifier[core:cover]{three-quarters cover}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/hide-other.webp
     name: Hide Other
@@ -292,11 +278,28 @@ folder: ce6e38d8e456cf43
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-thief.webp
 name: Rank 5 Thief
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:combo
+        - ability:discard
+        - ability:disruption-ball
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:death-grip
+        - ability:disarm-knockback
+        - ability:hide-other
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: thief
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:thief description inline]</p>
+  description: <p>@Embed[class:thief description inline]</p>
   number: 5
   reference:
     license: teriock-tabletop

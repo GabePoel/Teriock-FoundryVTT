@@ -23,7 +23,6 @@ effects:
       @Identifier[keyword:spell]{spells} you arrows turn into.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/arcane-archery.webp
     name: Arcane Archery
@@ -75,7 +74,6 @@ effects:
       can @Identifier[core:targets]{target} the same @Pack[teriock.creatures]{creature}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/archery-brigade.webp
     name: Archery Brigade
@@ -108,12 +106,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-archer.webp
 name: Rank 3 Archer
 system:
   _sup: d8d9e036f44adc09
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:arcane-archery
+        - ability:misdirect
+        - ability:vitals-hack
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:archery-brigade
+        - ability:gamesman
+        - ability:precision-shooting
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: archer
   description: <p>@Embed[class:archer description inline]</p>
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Archer

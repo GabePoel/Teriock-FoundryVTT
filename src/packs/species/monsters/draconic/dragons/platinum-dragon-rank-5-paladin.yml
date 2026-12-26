@@ -12,7 +12,6 @@ effects:
       deity.</p><p>@Embed[Compendium.teriock.tables.RollTable.1402a35befc8c8e9 caption=false rollable]</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/righteous-aura.webp
     name: Righteous Aura
@@ -91,7 +90,6 @@ effects:
       @Pack[teriock.creatures]{creatures} you can bring increases to @Identifier[core:fluency-bonus]{F}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/undead-hunter.webp
     name: Undead Hunter
@@ -162,13 +160,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-5-paladin.webp
 name: Rank 5 Paladin
 system:
   _sup: 94e2340ae112dfa8
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:improved-might-strike
+        - ability:miraculous-recovery
+        - ability:righteous-aura
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:bless
+        - ability:motive-discovery
+        - ability:undead-hunter
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: paladin
   description: <p>@Embed[class:paladin description inline]</p>
   maxAv: 3
   number: 5
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Paladin

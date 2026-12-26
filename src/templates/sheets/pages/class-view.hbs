@@ -1,24 +1,24 @@
 <div>
   {{> "teriock/sheets/pages/text-view"}}
   {{#if archetypePanel}}
-    <section class="archetype-class-content">
-      <h2>{{localize "TYPES.Item.archetype"}}</h2>
-      <p>
-        {{localize
-          "TERIOCK.CLASS.ArchetypeDescription"
-          archetype=archetype
-        }}
-      </p>
-      {{> "teriock/ui/panel"
-        archetypePanel
+    <h2>
+      {{localize "TYPES.Item.archetype"}}
+    </h2>
+    <p>
+      {{localize
+        "TERIOCK.CLASS.ArchetypeDescription"
+        archetype=archetype
       }}
-    </section>
+    </p>
+    {{> "teriock/ui/panel"
+      archetypePanel
+    }}
   {{/if}}
   {{#if (exists rankPanels)}}
     <h2>
       {{localize "TYPES.Item.ranks"}}
     </h2>
-    <div class="teriock-text-fields">
+    <div class="teriock-panels">
       {{#each rankPanels as |rankPanel|}}
         {{> "teriock/ui/panel"
           rankPanel

@@ -10,9 +10,6 @@ effects:
       species within 1 @Identifier[core:size]{size} of your own @Identifier[core:size]{size}.</p><aside
       class="notification info"><p>Any @Pack[teriock.creatures]{creature} can attempt to
       @Identifier[ability:check-disguise]{Check Disguise} to discover this.</p></aside>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/disguise.webp
     name: Disguise
     system:
@@ -52,9 +49,6 @@ effects:
       the air or in water accordingly. This movement doesn't trigger @Identifier[maneuver:reactive]{reactive
       abilities}.</p><section class="teriock-section" data-section="trigger"><p>You
       @Identifier[interaction:attack]{attack} another @Pack[teriock.creatures]{creature}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/escape.webp
     name: Escape
     system:
@@ -99,7 +93,6 @@ effects:
       @Pack[teriock.creatures]{creature} is likely to go next.</li></ul>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/informant.webp
     name: Informant
@@ -145,7 +138,6 @@ effects:
       not @Identifier[condition:dueling]{dueling} and can only use this on an opponent.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/ninja-duel.webp
     name: Ninja Duel
@@ -191,9 +183,6 @@ effects:
       @Pack[teriock.equipment]{armament}, which can in turn be applied with @Identifier[ability:poison-item]{Poison
       Item}. Once prepared, the poison only lasts 24 hours before it expires.</p><section class="teriock-section"
       data-section="componentMaterial"><p>A vial of poison or constituent ingredients.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/prepare-poison.webp
     name: Prepare Poison
     system:
@@ -248,9 +237,6 @@ effects:
       data-section="endCondition"><p>At the end of each of the @Identifier[core:targets]{target's}
       @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
       ends.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/vitals-silence.webp
     name: Vitals Silence
     system:
@@ -281,11 +267,28 @@ folder: c00337a27e3585c4
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-assassin.webp
 name: Rank 4 Assassin
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:escape
+        - ability:ninja-duel
+        - ability:vitals-silence
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:disguise
+        - ability:informant
+        - ability:prepare-poison
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: assassin
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:assassin description inline]</p>
+  description: <p>@Embed[class:assassin description inline]</p>
   number: 4
   reference:
     license: teriock-tabletop

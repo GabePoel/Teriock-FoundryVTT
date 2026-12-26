@@ -145,20 +145,6 @@ export default class TeriockTextEditor extends TextEditor {
   }
 
   /**
-   * Remove a note from some HTML.
-   * @param {string} html
-   * @param {string} type
-   * @returns {string}
-   */
-  static removeNote(html, type) {
-    if (!html?.includes("notification")) { return html; }
-    const div = document.createElement("div");
-    div.innerHTML = html;
-    div.querySelectorAll(`:scope > aside.notification.${type}`).forEach(n => n.remove());
-    return div.innerHTML;
-  }
-
-  /**
    * Remove a section from some HTML.
    * @param {string} html
    * @param {string} key

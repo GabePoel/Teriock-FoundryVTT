@@ -20,7 +20,6 @@ effects:
       roll [[/roll 2d4]]{2d4}. On a 4, this @Identifier[core:effects]{effect} ends.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/class/knight.webp
     name: Rallying Cry
@@ -74,7 +73,6 @@ effects:
       @Identifier[ability:withstand]{Withstand}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/warrior-stance.webp
     name: Warrior Stance
@@ -193,13 +191,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-knight.webp
 name: Rank 4 Knight
 system:
   _sup: b1ca5e2d15299df7
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:battle-charge
+        - ability:taunt
+        - ability:warrior-stance
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:mystic-weapon-repair
+        - ability:rallying-cry
+        - ability:weapon-master
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: knight
   description: <p>@Embed[class:knight description inline]</p>
   maxAv: 4
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Knight

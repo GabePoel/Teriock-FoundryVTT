@@ -122,15 +122,19 @@ export default class ConstructionNode
   /**
    * Construct documents for this node.
    * @param {Partial<ConstructionScope>} [scope]
-   * @returns {Promise<object>}
+   * @returns {Promise<object[]>} Empty if canceled
    */
   async constructDocuments(scope = {}) {
     const relativeTo = scope.execution?.actor ?? this._selectionRelativeTo;
-    const data = ((await this.selectDocuments({ relativeTo })) || []).map(d => {
+    const documents = await this.selectDocuments({ relativeTo });
+    if (documents === false) { return []; }
+    const data = [];
+    for (const d of documents ?? []) {
       const obj = d.toObject();
       if (d.pack) { foundry.utils.setProperty(obj, "_stats.compendiumSource", d.uuid); }
-      return obj;
-    });
+      if ((await d.system?.runAdvancementsOnData?.(obj, { parent: relativeTo })) === false) { return []; }
+      data.push(obj);
+    }
     if (!data.length) { data.push({}); }
     const competence = this.getCompetence(scope);
     for (const d of data) {

@@ -87,7 +87,7 @@ The wiki links should be structured like so:
  * Relevant wiki pages:
  * - [Crab](https://wiki.teriock.com/index.php?title=Creature:Crab)
  *
- * @remark Any JSDoc tags normally go below.
+ * @remarks Any JSDoc tags normally go below.
  */
 ```
 

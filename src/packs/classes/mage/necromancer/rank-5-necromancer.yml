@@ -8,9 +8,6 @@ effects:
     description: >-
       <p>Add @Identifier[ability:augment-undead]{Augment Undead} and @Identifier[ability:spirit-pact]{Spirit Pact} to
       your list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/additional-necromancy-rotators.webp
     name: Additional Necromancy Rotators
     system:
@@ -48,9 +45,6 @@ effects:
       @Identifier[interaction:attack]{attack penalties} as though they were two separate
       @Identifier[interaction:attack]{attacks}.</p><section class="teriock-section" data-section="fluent"><p>You may
       instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/amplify-necromancy-spells.webp
     name: Amplify Necromancy Spells
     system:
@@ -101,9 +95,6 @@ effects:
       @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation},
       @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
       @Identifier[ability:necromancy-elder-sorcery-words]{Necromancy Elder Sorcery Words}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/expanded-necromancy-elder-sorcery.webp
     name: Expanded Necromancy Elder Sorcery
     system:
@@ -198,9 +189,6 @@ effects:
       @Identifier[core:proficiency-bonus]{P} times per @Identifier[core:long-rest]{long rest}.</p></section><section
       class="teriock-section" data-section="fluent"><p>You may now use the benefits from [[lookup @this.doc.name]]
       @Identifier[core:fluency-bonus]{F} times per @Identifier[core:short-rest]{short rest}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/necromancy-disciplines.webp
     name: Necromancy Disciplines
     system:
@@ -243,7 +231,6 @@ effects:
       themselves.</p></aside></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/necromancy-rotator-fluency.webp
     name: Necromancy Rotator Fluency
@@ -290,7 +277,6 @@ effects:
       @Identifier[ability:death-ray]{Death Ray} and @Identifier[ability:terror-ball]{Terror Ball} only.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/necromancy-spell-strikes.webp
     name: Necromancy Spell Strikes
@@ -673,11 +659,28 @@ folder: 5776174f35755cf8
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-necromancer.webp
 name: Rank 5 Necromancer
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-necromancy-rotators
+        - ability:amplify-necromancy-spells
+        - ability:necromancy-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-necromancy-elder-sorcery
+        - ability:necromancy-disciplines
+        - ability:necromancy-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: necromancer
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:necromancer description inline]</p>
+  description: <p>@Embed[class:necromancer description inline]</p>
   maxAv: 0
   number: 5
   reference:

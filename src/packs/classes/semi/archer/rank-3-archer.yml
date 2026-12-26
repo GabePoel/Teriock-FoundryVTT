@@ -21,7 +21,6 @@ effects:
       @Identifier[keyword:spell]{spells} you arrows turn into.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/arcane-archery.webp
     name: Arcane Archery
@@ -73,7 +72,6 @@ effects:
       can @Identifier[core:targets]{target} the same @Pack[teriock.creatures]{creature}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/archery-brigade.webp
     name: Archery Brigade
@@ -109,9 +107,6 @@ effects:
       <p>You are an @Identifier[keyword:expertise]{expert} @Identifier[tradecraft:hunter]{hunter}. In addition, you have
       @Identifier[keyword:adept]{adept} @Identifier[ability:slay]{Slay} for one species of your choice. You can change
       the species once per a @Identifier[core:short-rest]{short rest}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/gamesman.webp
     name: Gamesman
     system:
@@ -167,9 +162,6 @@ effects:
       class="teriock-section" data-section="endCondition"><p>At the end of each of the
       @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
       these dice roll a 4, this effect ends.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/misdirect.webp
     name: Misdirect
     system:
@@ -205,9 +197,6 @@ effects:
       <p>Any @Identifier[keyword:warded]{warded} @Identifier[interaction:attack]{attacks} you make with
       @UUID[Compendium.teriock.tables.RollTable.Buc370lBgPVUwFAh]{bows} or arrows are
       @Identifier[keyword:boosted]{boosted}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/precision-shooting.webp
     name: Precision Shooting
     system:
@@ -243,9 +232,6 @@ effects:
       @Identifier[damage:hack]{vitals hack} of your choice.</p></section><section class="teriock-section"
       data-section="critHit"><p>If you want, @Identifier[core:targets]{target} takes
       @Identifier[core:standard-and-critical-damage]{standard damage} as well.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/vitals-hack.webp
     name: Vitals Hack
     system:
@@ -337,11 +323,28 @@ folder: 2066ab65e0fb1342
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-archer.webp
 name: Rank 3 Archer
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:arcane-archery
+        - ability:misdirect
+        - ability:vitals-hack
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:archery-brigade
+        - ability:gamesman
+        - ability:precision-shooting
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: archer
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:archer description inline]</p>
+  description: <p>@Embed[class:archer description inline]</p>
   number: 3
   reference:
     license: teriock-tabletop

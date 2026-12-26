@@ -1868,7 +1868,6 @@ items:
           list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
         flags:
           teriock:
-            category: combat
             defaultAbility: true
         img: systems/teriock/src/assets/thumbnails/ability/additional-storm-rotators.webp
         name: Additional Storm Rotators
@@ -1922,7 +1921,6 @@ items:
           @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p></section>
         flags:
           teriock:
-            category: support
             defaultAbility: true
         img: systems/teriock/src/assets/thumbnails/ability/expanded-storm-elder-sorcery.webp
         name: Expanded Storm Elder Sorcery
@@ -2133,13 +2131,30 @@ items:
     name: Rank 3 Storm Mage
     system:
       _sup: d72c3536460deb83
+      advancements:
+        - _id: 07dcd84c5a58af0f
+          localIdentifiers:
+            - ability:additional-storm-rotators
+            - ability:amplify-storm-spells
+            - ability:storm-rotator-fluency
+          max: 1
+          name: Combat Ability
+          type: children
+          unique: true
+        - _id: c0bec121044010ee
+          localIdentifiers:
+            - ability:expanded-storm-elder-sorcery
+            - ability:storm-disciplines
+            - ability:storm-spell-strikes
+          max: 1
+          name: Support Ability
+          type: children
+          unique: true
       archetype: mage
       class: storm-mage
       description: <p>@Embed[class:storm-mage description inline]</p>
       maxAv: 0
       number: 3
-      preservedPaths:
-        - system.description
       reference:
         license: teriock-tabletop
         wiki: Class:Storm Mage

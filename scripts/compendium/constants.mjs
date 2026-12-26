@@ -6,7 +6,7 @@ export const CORE_VERSION = system.compatibility.minimum.toString();
 export const DOCUMENT_COLLECTION_KEYS = ["cards", "categories", "effects", "items", "pages", "results"];
 export const EXPAND_ADVENTURES = true;
 export const FOLDERS = true;
-export const PSEUDO_COLLECTION_KEYS = ["activations", "affinities", "automations", "expirations"];
+export const PSEUDO_COLLECTION_KEYS = ["activations", "advancements", "affinities", "automations", "expirations"];
 export const SCENE_COLLECTION_KEYS = [
   "drawings",
   "levels",

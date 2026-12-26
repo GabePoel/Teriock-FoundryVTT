@@ -59,14 +59,6 @@ export default function RefreshSystemMixin(Base) {
     }
 
     /**
-     * Whether refreshing from source may create missing children on this document.
-     * @returns {boolean}
-     */
-    get _refreshCanCreateChildren() {
-      return true;
-    }
-
-    /**
      * An array of unresolved promises that resolve to documents this could refresh from.
      * @returns {Promise<RefreshSourceNode>[]}
      */
@@ -112,6 +104,17 @@ export default function RefreshSystemMixin(Base) {
     }
 
     /**
+     * Children that a refresh neither creates nor deletes.
+     * @param {TeriockActiveEffect|TeriockActor|TeriockItem} _document - The document being refreshed from.
+     * @param {(TeriockActiveEffect|TeriockItem)[]} _srcChildren - Children of the document being refreshed from.
+     * @param {(TeriockActiveEffect|TeriockItem)[]} _dstChildren - Children of this document.
+     * @returns {Set<TeriockActiveEffect|TeriockItem>}
+     */
+    _getRefreshExemptChildren(_document, _srcChildren, _dstChildren) {
+      return new Set();
+    }
+
+    /**
      * Recursively gather the database operations needed to refresh this document from a source document.
      * @param {TeriockActiveEffect|TeriockActor|TeriockItem|null} document
      * @param {Partial<Teriock.System.RefreshOptions>} [options]
@@ -152,8 +155,10 @@ export default function RefreshSystemMixin(Base) {
         const dstChildren = await this.#refreshChildren(this.parent, fullOverride);
         const srcKeys = new Set(srcChildren.map(c => c.identifier));
         const dstKeys = new Set(dstChildren.map(c => c.identifier));
-        if (createChildren && this._refreshCanCreateChildren) {
-          const createMap = Object.groupBy(srcChildren.filter(c => !dstKeys.has(c.identifier)), c => c.documentName);
+        const exempt = this._getRefreshExemptChildren(document, srcChildren, dstChildren);
+        if (createChildren) {
+          const toCreate = srcChildren.filter(c => !dstKeys.has(c.identifier) && !exempt.has(c));
+          const createMap = Object.groupBy(toCreate, c => c.documentName);
           for (const [documentName, docs] of Object.entries(createMap)) {
             operations.push(
               this.parent.getCreateChildDocumentsOperation(documentName, docs.map(d => d.toObject(true))),
@@ -161,7 +166,7 @@ export default function RefreshSystemMixin(Base) {
           }
         }
         if (deleteChildren) {
-          const toDelete = dstChildren.filter(c => !srcKeys.has(c.identifier));
+          const toDelete = dstChildren.filter(c => !srcKeys.has(c.identifier) && !exempt.has(c));
           for (const doc of toDelete) { deletedIds.add(doc.id); }
           const deleteMap = Object.groupBy(toDelete, c => c.documentName);
           for (const [documentName, docs] of Object.entries(deleteMap)) {

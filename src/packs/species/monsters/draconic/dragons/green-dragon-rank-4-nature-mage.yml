@@ -17,7 +17,6 @@ effects:
       instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/amplify-nature-spells.webp
     name: Amplify Nature Spells
@@ -61,7 +60,6 @@ effects:
       @Identifier[core:fluency-bonus]{F} times per @Identifier[core:short-rest]{short rest}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/nature-disciplines.webp
     name: Nature Disciplines
@@ -253,13 +251,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-nature-mage.webp
 name: Rank 4 Nature Mage
 system:
   _sup: 76aaa2dca1f8df7f
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-nature-rotators
+        - ability:amplify-nature-spells
+        - ability:nature-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-nature-elder-sorcery
+        - ability:nature-disciplines
+        - ability:nature-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: nature-mage
   description: <p>@Embed[class:nature-mage description inline]</p>
   maxAv: 0
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Nature Mage

@@ -1,6 +1,5 @@
-import { DocumentSelector, selectDocument } from "../../../../applications/dialogs/_module.mjs";
-import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
-import { getName, mergeMetadata, mixClasses, resolveDocuments } from "../../../../utils/_module.mjs";
+import { selectDocument } from "../../../../applications/dialogs/_module.mjs";
+import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
 import { archetypeField, classField } from "../../../fields/tools/builders.mjs";
 import {
   AffiliationSystemMixin,
@@ -72,15 +71,11 @@ export default class RankSystem
       globalTypes: [],
     });
     if (!classDocument) { return null; }
-    const selectedRanks = await DocumentSelector.selectFromConfig({
+    const rank = await super.importDocument(createOptions, {
       globalIdentifiers: Array.from(classDocument.system.ranks ?? []),
-    }, {
-      hint: _loc("TERIOCK.SELECT.NamedHint", { name: _loc("TYPES.Item.rank").toLocaleLowerCase(game.i18n.lang) }),
-      title: _loc("TERIOCK.SELECT.Named", { name: _loc("TYPES.Item.rank") }),
+      globalTypes: [],
     });
-    if (!selectedRanks?.length) { return null; }
-    const rank = game.items.fromCompendium(selectedRanks[0]);
-    if (createOptions.parent) {
+    if (rank && createOptions.parent) {
       foundry.utils.setProperty(rank, "system.innate", createOptions.parent.documentName !== "Actor");
     }
     return rank;
@@ -90,61 +85,6 @@ export default class RankSystem
   static migrateData(source, options) {
     if (source.kind === "innate") { source.innate = true; }
     return super.migrateData(source, options);
-  }
-
-  /**
-   * Prompt to choose which combat and support abilities to keep.
-   * @returns {Promise<void>}
-   */
-  async #onCreateSelectAbilities() {
-    const elder = await this.parent.getElder();
-    const otherRanks = (await resolveDocuments(elder?.previewedTypes.rank ?? [])).filter(r =>
-      r.system.class === this.class && r.id !== this.parent.id
-    );
-    const toDelete = [];
-    for (const category of ["combat", "support"]) {
-      const selectMap = new Map(
-        this.parent.children.getTypeSync("ability").filter(a => a.getFlag("teriock", "category") === category).map(
-          a => [a.identifier, a]
-        ),
-      );
-      for (const rank of otherRanks) {
-        for (const a of rank.children.getTypeSync("ability")) {
-          const key = a.identifier;
-          if (selectMap.has(key)) {
-            toDelete.push(selectMap.get(key).id);
-            selectMap.delete(key);
-          }
-        }
-      }
-      if (selectMap.size) {
-        const chosen = await DocumentSelector.selectSingle(Array.from(selectMap.values()), {
-          hint: _loc("TERIOCK.SELECT.NamedHint", {
-            name: _loc("TYPES.ActiveEffect.ability").toLocaleLowerCase(game.i18n.lang),
-          }),
-          openable: true,
-          title: _loc(`TERIOCK.RANK.Select${category.capitalize()}`),
-        });
-        if (!chosen) { continue; }
-        toDelete.push(...selectMap.values().filter(a => a.id !== chosen.id).map(a => a.id));
-      }
-    }
-    if (toDelete.length) {
-      const description = TeriockTextEditor.removeNote(this._source.description, "instructions");
-      await foundry.documents.modifyBatch([{
-        action: "delete",
-        documentName: "ActiveEffect",
-        ids: toDelete,
-        pack: this.parent.pack,
-        parent: this.parent,
-      }, {
-        action: "update",
-        documentName: "Item",
-        pack: this.parent.pack,
-        parent: this.parent.parent,
-        updates: [{ _id: this.parent.id, system: { description } }],
-      }]);
-    }
   }
 
   /**
@@ -191,11 +131,6 @@ export default class RankSystem
   }
 
   /** @inheritDoc */
-  get _refreshCanCreateChildren() {
-    return this.number < 3 || this.parent.previewedTypes.ability.length !== 2;
-  }
-
-  /** @inheritDoc */
   get chips() {
     const [kindChip, ...chips] = super.chips;
     return [
@@ -232,10 +167,7 @@ export default class RankSystem
   /** @inheritDoc */
   _onCreate(data, options, userId) {
     super._onCreate(data, options, userId);
-    if (this.parent.checkEditor(userId)) {
-      if (this.actor) { this.#stageArchetypeCreation(); }
-      if (options.teriock?.interactive) { this.#onCreateSelectAbilities(); }
-    }
+    if (this.parent.checkEditor(userId) && this.actor) { this.#stageArchetypeCreation(); }
   }
 
   /** @inheritDoc */

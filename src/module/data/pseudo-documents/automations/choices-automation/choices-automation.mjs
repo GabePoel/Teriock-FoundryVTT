@@ -62,7 +62,7 @@ export default class ChoicesAutomation extends BaseAutomation {
   static validateJoint(data) {
     super.validateJoint(data);
     if (Number.isFinite(data.min) && Number.isFinite(data.max) && data.min > data.max) {
-      throw new Error(_loc("TERIOCK.AUTOMATION.TYPES.choices.MinAboveMax"));
+      throw new Error(_loc("TERIOCK.WIDGET.MinAboveMax"));
     }
   }
 

@@ -11,9 +11,6 @@ effects:
       @Pack[teriock.creatures]{creature} twice. Any costs you pay must be paid twice and be the same for both
       @Identifier[interaction:attack]{attacks}. These incur @Identifier[interaction:attack]{attack penalties} as though
       they were two separate @Identifier[interaction:attack]{attacks}.</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/amplify-wind-shuriken.webp
     name: Amplify Wind Shuriken
     system:
@@ -48,9 +45,6 @@ effects:
       <p>You have @Identifier[keyword:limited]{Limited} @Identifier[ability:instant-awaken]{Instant Awaken} for allies
       aboard the ship you are captaining.</p><section class="teriock-section" data-section="requirements"><p>You are
       captaining a ship.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/class/corsair.webp
     name: Captain Morale Awaken
     system:
@@ -86,9 +80,6 @@ effects:
       @Identifier[condition:snared]{snared}, @Identifier[core:effects]{effects} that would make you
       @Identifier[condition:immobilized]{immobile}, and to @Identifier[damage:hack]{hack damage} dealt by other
       @Pack[teriock.creatures]{creatures}. This does not clear any existing @Identifier[core:effects]{effects}.</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/combat-shimmering.webp
     name: Combat Shimmering
     system:
@@ -141,9 +132,6 @@ effects:
       class="teriock-section" data-section="fluent"><p>The @Identifier[core:damage]{damage} you take from
       @Identifier[core:falling]{falling} is instead @Identifier[keyword:deboosted]{deboosted}
       @Identifier[core:fluency-bonus]{F} times.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/diving.webp
     name: Diving
     system:
@@ -188,7 +176,6 @@ effects:
       as well.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/penetrate.webp
     name: Penetrate
@@ -230,7 +217,6 @@ effects:
       Ship Repairs}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/shipwright.webp
     name: Shipwright
@@ -418,11 +404,28 @@ folder: 29f9ddf664c54e20
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-corsair.webp
 name: Rank 5 Corsair
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:amplify-wind-shuriken
+        - ability:combat-shimmering
+        - ability:penetrate
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:captain-morale-awaken
+        - ability:diving
+        - ability:shipwright
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: corsair
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:corsair description inline]</p>
+  description: <p>@Embed[class:corsair description inline]</p>
   maxAv: 3
   number: 5
   reference:

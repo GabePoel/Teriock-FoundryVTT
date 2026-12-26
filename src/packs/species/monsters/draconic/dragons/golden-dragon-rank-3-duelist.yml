@@ -24,7 +24,6 @@ effects:
       @Identifier[core:fluency-bonus]{F} groups or individuals.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/clan-fealty.webp
     name: Clan Fealty
@@ -74,7 +73,6 @@ effects:
       @Identifier[core:range]{range}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/duel-swap.webp
     name: Duel Swap
@@ -113,6 +111,25 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-duelist.webp
 name: Rank 3 Duelist
 system:
   _sup: 71f0c5b445734477
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:duel-swap
+        - ability:final-fury
+        - ability:rebuke
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:clan-fealty
+        - ability:hara-kiri
+        - ability:iaido
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: duelist
   description: >-
@@ -120,8 +137,6 @@ system:
     cannot use @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields}.</p></section>
   maxAv: 4
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Duelist

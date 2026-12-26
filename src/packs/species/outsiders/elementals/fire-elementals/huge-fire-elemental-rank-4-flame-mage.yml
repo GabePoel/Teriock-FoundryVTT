@@ -17,7 +17,6 @@ effects:
       instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/amplify-flame-spells.webp
     name: Amplify Flame Spells
@@ -61,7 +60,6 @@ effects:
       @Identifier[core:fluency-bonus]{F} times per @Identifier[core:short-rest]{short rest}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/flame-disciplines.webp
     name: Flame Disciplines
@@ -260,13 +258,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-flame-mage.webp
 name: Rank 4 Flame Mage
 system:
   _sup: f91791de1bda9b8b
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-flame-rotators
+        - ability:amplify-flame-spells
+        - ability:flame-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-flame-elder-sorcery
+        - ability:flame-disciplines
+        - ability:flame-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: flame-mage
   description: <p>@Embed[class:flame-mage description inline]</p>
   maxAv: 0
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Flame Mage

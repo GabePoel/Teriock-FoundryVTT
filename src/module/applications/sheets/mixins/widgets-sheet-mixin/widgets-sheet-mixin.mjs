@@ -14,6 +14,7 @@ import * as parts from "./parts/_module.mjs";
  */
 export default function WidgetsSheetMixin(Base) {
   /**
+   * @mixes WidgetsSheetAdvancementsPart
    * @mixes WidgetsSheetChoicesPart
    * @mixes WidgetsSheetConstructionNodesPart
    * @mixes WidgetsSheetMorphPart
@@ -24,6 +25,7 @@ export default function WidgetsSheetMixin(Base) {
   class WidgetsSheet
     extends mixClasses(
       Base,
+      parts.WidgetsSheetAdvancementsPart,
       parts.WidgetsSheetChoicesPart,
       parts.WidgetsSheetConstructionNodesPart,
       parts.WidgetsSheetMorphPart,
@@ -67,6 +69,10 @@ export default function WidgetsSheetMixin(Base) {
           { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.automation, "solid"), id: "automations" },
           { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.affinity, "solid"), id: "affinities" },
           { icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.expiration, "solid"), id: "expirations" },
+          {
+            icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.advancement, "solid"),
+            id: "advancements",
+          },
         ],
       },
     };

@@ -42,6 +42,7 @@ const suppression = {
 };
 
 const error = {
+  openAdvancement: { label: "TERIOCK.ERROR.openAdvancement.label", message: "TERIOCK.ERROR.openAdvancement.message" },
   overCarriedCount: {
     label: "TERIOCK.ERROR.overCarriedCount.label",
     message: "TERIOCK.ERROR.overCarriedCount.message",

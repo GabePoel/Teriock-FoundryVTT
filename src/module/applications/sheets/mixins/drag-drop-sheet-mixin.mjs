@@ -155,6 +155,9 @@ export default function DragDropSheetMixin(Base) {
       const obj = doc.toObject(true);
       foundry.utils.setProperty(obj, "system._sup", null);
       if (doc.inCompendium && !doc._stats.compendiumSource) { obj["_stats.compendiumSource"] = doc.uuid; }
+      if (interactive && (await doc.system.runAdvancementsOnData?.(obj, { parent: this.document })) === false) {
+        return;
+      }
       const operations = [
         this.document.getCreateChildDocumentsOperation(doc.documentName, [obj], {
           teriock: { interactive, notifyOnFailure: true },

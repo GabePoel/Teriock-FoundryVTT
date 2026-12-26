@@ -13,7 +13,6 @@ effects:
       are @Identifier[keyword:alive]{alive}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/called-magic-resistance.webp
     name: Called Magic Resistance
@@ -61,7 +60,6 @@ effects:
       @this.doc.name]] is used, this @Identifier[core:effects]{effect} ends.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/throw-the-bones.webp
     name: Throw the Bones
@@ -100,12 +98,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-5-berserker.webp
 name: Rank 5 Berserker
 system:
   _sup: 637b93dd540194ba
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:battle-cry
+        - ability:berserk
+        - ability:called-magic-resistance
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:berserker-healing-factor
+        - ability:intimidate
+        - ability:throw-the-bones
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: berserker
   description: <p>@Embed[class:berserker description inline]</p>
   number: 5
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Berserker

@@ -40,6 +40,8 @@ import tradecraftConfig from "./tradecraft-config.mjs";
 import triggerConfig from "./trigger-config.mjs";
 import weightConfig from "./weight-config.mjs";
 
+const pseudoConfig = () => ({ dataModels: {}, typeHints: {}, typeIcons: {}, typeLabels: {} });
+
 const config = {
   ability: abilityConfig,
   actor: actorConfig,
@@ -83,34 +85,11 @@ const config = {
   trigger: triggerConfig,
   weight: weightConfig,
 
-  Activation:
-    /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseActivation>} */ ({
-      dataModels: {},
-      typeHints: {},
-      typeIcons: {},
-      typeLabels: {},
-    }),
-  Affinity:
-    /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseAffinity>} */ ({
-      dataModels: {},
-      typeHints: {},
-      typeIcons: {},
-      typeLabels: {},
-    }),
-  Automation:
-    /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseAutomation>} */ ({
-      dataModels: {},
-      typeHints: {},
-      typeIcons: {},
-      typeLabels: {},
-    }),
-  Expiration:
-    /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseExpiration>} */ ({
-      dataModels: {},
-      typeHints: {},
-      typeIcons: {},
-      typeLabels: {},
-    }),
+  Activation: /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseActivation>} */ pseudoConfig(),
+  Advancement: /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseAdvancement>} */ pseudoConfig(),
+  Affinity: /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseAffinity>} */ pseudoConfig(),
+  Automation: /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseAutomation>} */ pseudoConfig(),
+  Expiration: /** @type {Teriock.Config.PseudoDocumentEntry<typeof BaseExpiration>} */ pseudoConfig(),
 };
 
 export default config;

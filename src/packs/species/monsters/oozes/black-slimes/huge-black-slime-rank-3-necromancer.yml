@@ -12,7 +12,6 @@ effects:
       your list of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/additional-necromancy-rotators.webp
     name: Additional Necromancy Rotators
@@ -65,7 +64,6 @@ effects:
       @Identifier[ability:necromancy-elder-sorcery-words]{Necromancy Elder Sorcery Words}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/expanded-necromancy-elder-sorcery.webp
     name: Expanded Necromancy Elder Sorcery
@@ -288,13 +286,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-necromancer.webp
 name: Rank 3 Necromancer
 system:
   _sup: 6d7f9b36c6c6bff1
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-necromancy-rotators
+        - ability:amplify-necromancy-spells
+        - ability:necromancy-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-necromancy-elder-sorcery
+        - ability:necromancy-disciplines
+        - ability:necromancy-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: necromancer
   description: <p>@Embed[class:necromancer description inline]</p>
   maxAv: 0
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Necromancer

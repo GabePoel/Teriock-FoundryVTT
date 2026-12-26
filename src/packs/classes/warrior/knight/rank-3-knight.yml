@@ -20,7 +20,6 @@ effects:
       you.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/battle-charge.webp
     name: Battle Charge
@@ -54,7 +53,6 @@ effects:
       @Identifier[property:shattered]{shattered} instead.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/mystic-weapon-repair.webp
     name: Mystic Weapon Repair
@@ -118,9 +116,6 @@ effects:
       @Identifier[condition:frightened]{frightened}.</p></section><section class="teriock-section"
       data-section="endCondition"><p>At the start of each of the enemy @Identifier[core:targets]{target}'s turns, they
       roll [[/roll 2d4]]{2d4}. On a 4, this @Identifier[core:effects]{effect} ends.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/class/knight.webp
     name: Rallying Cry
     system:
@@ -174,9 +169,6 @@ effects:
       data-section="endCondition"><p>At the start of each of the @Identifier[core:targets]{target's}
       @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of these dice roll a 4, this effect
       ends.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/taunt.webp
     name: Taunt
     system:
@@ -218,9 +210,6 @@ effects:
     description: >-
       <p>You gain @Identifier[ability:triumphant-healing-surge]{Triumphant Healing Surge} and
       @Identifier[ability:withstand]{Withstand}.</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/warrior-stance.webp
     name: Warrior Stance
     system:
@@ -258,9 +247,6 @@ effects:
     description: >-
       <p>You gain @Identifier[ability:master-weapon-smith]{Master Weapon Smith} and
       @Identifier[ability:runic-weapons]{Runic Weapons}.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/weapon-master.webp
     name: Weapon Master
     system:
@@ -466,11 +452,28 @@ folder: 00689e4c34a8455c
 img: systems/teriock/src/assets/thumbnails/rank/rank-3-knight.webp
 name: Rank 3 Knight
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:battle-charge
+        - ability:taunt
+        - ability:warrior-stance
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:mystic-weapon-repair
+        - ability:rallying-cry
+        - ability:weapon-master
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: knight
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:knight description inline]</p>
+  description: <p>@Embed[class:knight description inline]</p>
   maxAv: 4
   number: 3
   reference:

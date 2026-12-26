@@ -27,7 +27,6 @@ effects:
       these dice roll a 4, this effect ends.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/disruption-ball.webp
     name: Disruption Ball
@@ -80,7 +79,6 @@ effects:
       dim light, or @Identifier[core:cover]{three-quarters cover}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/hide-other.webp
     name: Hide Other
@@ -114,12 +112,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-5-thief.webp
 name: Rank 5 Thief
 system:
   _sup: f019c5204f9f9ec7
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:combo
+        - ability:discard
+        - ability:disruption-ball
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:death-grip
+        - ability:disarm-knockback
+        - ability:hide-other
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: thief
   description: <p>@Embed[class:thief description inline]</p>
   number: 5
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Thief

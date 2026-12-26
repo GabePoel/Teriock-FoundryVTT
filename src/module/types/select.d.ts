@@ -24,10 +24,16 @@ declare global {
       content?: string | HTMLDivElement;
       /** Text to display on the dialog */
       hint?: string;
+      /** Additional hint with already enriched HTML */
+      hintHtml?: string;
       /** Icon class */
       icon?: string;
       /** Path to an image to display for each document */
       imgKey?: string;
+      /** Most documents that can be selected */
+      max?: number;
+      /** Fewest documents that can be selected */
+      min?: number;
       /** Whether to include a "None" button that resolves with `null` in single mode or `[]` if multi */
       nullable?: boolean;
       /** Whether document sheets can be opened on double click */

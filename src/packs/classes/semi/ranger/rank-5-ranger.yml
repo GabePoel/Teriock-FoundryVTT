@@ -11,9 +11,6 @@ effects:
       class="teriock-section" data-section="proficient"><p>You may choose @Identifier[core:proficiency-bonus]{P}
       additional species.</p></section><section class="teriock-section" data-section="fluent"><p>You may instead choose
       @Identifier[core:fluency-bonus]{F} additional species.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/hunter.webp
     name: Hunter
     system:
@@ -47,9 +44,6 @@ effects:
     description: >-
       <section class="teriock-section" data-section="hit"><p>Item is
       @Identifier[property:shattered]{shattered}.</p></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/shatter.webp
     name: Shatter
     system:
@@ -91,9 +85,6 @@ effects:
       @Identifier[core:fluency-bonus]{fluency} for the @Identifier[core:duration]{duration} of this
       @Pack[teriock.abilities]{ability}.</p><section class="teriock-section" data-section="endCondition"><p>The break of
       dawn.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/storytelling.webp
     name: Storytelling
     system:
@@ -138,9 +129,6 @@ effects:
       @Identifier[property:mana-storing]{mana storing}: @Identifier[core:proficiency-bonus]{P}.</p></section><section
       class="teriock-section" data-section="fluent"><p>The wilderness is instead @Identifier[property:mana-storing]{mana
       storing}: @Identifier[core:fluency-bonus]{F}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/wild-mana.webp
     name: Wild Mana
     system:
@@ -174,7 +162,6 @@ effects:
     description: <p>You gain @Identifier[ability:hibernation]{Hibernation} and @Identifier[ability:stamina]{Stamina}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/wild-tenacity.webp
     name: Wild Tenacity
@@ -212,7 +199,6 @@ effects:
       @Identifier[condition:down]{down}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/wilderness-healing.webp
     name: Wilderness Healing
@@ -401,11 +387,28 @@ folder: 87e8592640700020
 img: systems/teriock/src/assets/thumbnails/rank/rank-5-ranger.webp
 name: Rank 5 Ranger
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:hunter
+        - ability:shatter
+        - ability:wild-tenacity
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:storytelling
+        - ability:wild-mana
+        - ability:wilderness-healing
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: ranger
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:ranger description inline]</p>
+  description: <p>@Embed[class:ranger description inline]</p>
   maxAv: 4
   number: 5
   reference:

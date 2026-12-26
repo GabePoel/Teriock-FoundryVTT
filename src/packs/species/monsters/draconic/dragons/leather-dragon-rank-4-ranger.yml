@@ -12,7 +12,6 @@ effects:
       @Identifier[property:shattered]{shattered}.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/shatter.webp
     name: Shatter
@@ -57,7 +56,6 @@ effects:
       storing}: @Identifier[core:fluency-bonus]{F}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/wild-mana.webp
     name: Wild Mana
@@ -90,13 +88,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-ranger.webp
 name: Rank 4 Ranger
 system:
   _sup: 473f20c17be52eb5
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:hunter
+        - ability:shatter
+        - ability:wild-tenacity
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:storytelling
+        - ability:wild-mana
+        - ability:wilderness-healing
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: ranger
   description: <p>@Embed[class:ranger description inline]</p>
   maxAv: 4
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Ranger

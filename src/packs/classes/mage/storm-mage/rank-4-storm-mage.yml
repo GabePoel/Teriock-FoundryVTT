@@ -8,9 +8,6 @@ effects:
     description: >-
       <p>Add @Identifier[ability:reflect-magic]{Reflect Magic} and @Identifier[ability:teleport]{Teleport} to your list
       of possible @Wiki[Category:Rotator abilities]{rotator spells}.</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/additional-storm-rotators.webp
     name: Additional Storm Rotators
     system:
@@ -50,7 +47,6 @@ effects:
       instead choose up to 1 + @Identifier[core:fluency-bonus]{F} additional or repeated targets.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/amplify-storm-spells.webp
     name: Amplify Storm Spells
@@ -102,9 +98,6 @@ effects:
       @Identifier[ability:elder-sorcery-creation]{Elder Sorcery Creation},
       @Identifier[ability:celestial-elder-sorcery-words]{Celestial Elder Sorcery Words}, and
       @Identifier[ability:storm-elder-sorcery-words]{Storm Elder Sorcery Words}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/expanded-storm-elder-sorcery.webp
     name: Expanded Storm Elder Sorcery
     system:
@@ -201,7 +194,6 @@ effects:
       rest}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/storm-disciplines.webp
     name: Storm Disciplines
@@ -243,9 +235,6 @@ effects:
       @Identifier[ability:storm-rotators]{Storm Rotators}.</p><aside class="notification info"><p>This does not make you
       @Identifier[core:fluency-bonus]{fluent} in the @Identifier[keyword:spell]{spells}
       themselves.</p></aside></section>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/storm-rotator-fluency.webp
     name: Storm Rotator Fluency
     system:
@@ -289,9 +278,6 @@ effects:
     description: >-
       <p>You gain @Identifier[keyword:limited]{Limited} @Identifier[ability:spell-strike]{Spell Strike} with
       @Identifier[ability:lightning-ray]{Lightning Ray} and @Identifier[ability:ice-ball]{Ice Ball} only.</p>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/storm-spell-strikes.webp
     name: Storm Spell Strikes
     system:
@@ -677,11 +663,28 @@ folder: df169041e7e45124
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-storm-mage.webp
 name: Rank 4 Storm Mage
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-storm-rotators
+        - ability:amplify-storm-spells
+        - ability:storm-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-storm-elder-sorcery
+        - ability:storm-disciplines
+        - ability:storm-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: storm-mage
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:storm-mage description inline]</p>
+  description: <p>@Embed[class:storm-mage description inline]</p>
   maxAv: 0
   number: 4
   reference:

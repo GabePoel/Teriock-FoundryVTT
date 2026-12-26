@@ -13,7 +13,6 @@ effects:
       abilities]{rotator spells}.</p>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/additional-life-rotators.webp
     name: Additional Life Rotators
@@ -66,7 +65,6 @@ effects:
       @Identifier[ability:life-elder-sorcery-words]{Life Elder Sorcery Words}.</p></section>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/expanded-life-elder-sorcery.webp
     name: Expanded Life Elder Sorcery
@@ -369,13 +367,30 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-3-life-mage.webp
 name: Rank 3 Life Mage
 system:
   _sup: 34feb9035078a4a4
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:additional-life-rotators
+        - ability:amplify-life-spells
+        - ability:life-rotator-fluency
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:expanded-life-elder-sorcery
+        - ability:life-disciplines
+        - ability:life-spell-strikes
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: mage
   class: life-mage
   description: <p>@Embed[class:life-mage description inline]</p>
   maxAv: 0
   number: 3
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Life Mage

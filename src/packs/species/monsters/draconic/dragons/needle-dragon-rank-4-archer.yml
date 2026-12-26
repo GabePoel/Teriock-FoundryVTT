@@ -13,7 +13,6 @@ effects:
       the species once per a @Identifier[core:short-rest]{short rest}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/gamesman.webp
     name: Gamesman
@@ -72,7 +71,6 @@ effects:
       these dice roll a 4, this effect ends.</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/misdirect.webp
     name: Misdirect
@@ -163,12 +161,29 @@ img: systems/teriock/src/assets/thumbnails/rank/rank-4-archer.webp
 name: Rank 4 Archer
 system:
   _sup: d8d9e036f44adc09
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:arcane-archery
+        - ability:misdirect
+        - ability:vitals-hack
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:archery-brigade
+        - ability:gamesman
+        - ability:precision-shooting
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: semi
   class: archer
   description: <p>@Embed[class:archer description inline]</p>
   number: 4
-  preservedPaths:
-    - system.description
   reference:
     license: teriock-tabletop
     wiki: Class:Archer

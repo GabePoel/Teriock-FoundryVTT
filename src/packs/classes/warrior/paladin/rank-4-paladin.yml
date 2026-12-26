@@ -26,9 +26,6 @@ effects:
       present.</p></section><section class="teriock-section" data-section="requirements"><p>You already have a
       @Identifier[ability:divine-gift]{Divine Gift}. This @Wiki[Category:Ritual abilities]{ritual} can typically be used
       only once.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/bless.webp
     name: Bless
     system:
@@ -70,9 +67,6 @@ effects:
     _stats:
       compendiumSource: Compendium.teriock.abilities.ActiveEffect.cd5b9831ed863bb4
     description: <p>You are @Identifier[core:fluency-bonus]{fluent} in @Identifier[ability:might-strike]{Might Strike}.</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/improved-might-strike.webp
     name: Improved Might Strike
     system:
@@ -121,7 +115,6 @@ effects:
       @Identifier[core:healing]{healing}).</p></section>
     flags:
       teriock:
-        category: combat
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/miraculous-recovery.webp
     name: Miraculous Recovery
@@ -163,7 +156,6 @@ effects:
       Alignment}.</p>
     flags:
       teriock:
-        category: support
         defaultAbility: true
     img: systems/teriock/src/assets/thumbnails/ability/motive-discovery.webp
     name: Motive Discovery
@@ -198,9 +190,6 @@ effects:
     description: >-
       <p>You gain an @Identifier[delivery:aura]{aura} depending on the @Identifier[core:domains]{domain} of your
       deity.</p><p>@Embed[Compendium.teriock.tables.RollTable.1402a35befc8c8e9 caption=false rollable]</p>
-    flags:
-      teriock:
-        category: combat
     img: systems/teriock/src/assets/thumbnails/ability/righteous-aura.webp
     name: Righteous Aura
     system:
@@ -276,9 +265,6 @@ effects:
       @Identifier[condition:dead]{dies}.</p></section><section class="teriock-section" data-section="fluent"><p>The
       range of this ritual becomes 10 × (1 + @Identifier[core:fluency-bonus]{F}) miles and the number of additional
       @Pack[teriock.creatures]{creatures} you can bring increases to @Identifier[core:fluency-bonus]{F}.</p></section>
-    flags:
-      teriock:
-        category: support
     img: systems/teriock/src/assets/thumbnails/ability/undead-hunter.webp
     name: Undead Hunter
     system:
@@ -431,11 +417,28 @@ folder: c3517c4ac8ebe97c
 img: systems/teriock/src/assets/thumbnails/rank/rank-4-paladin.webp
 name: Rank 4 Paladin
 system:
+  advancements:
+    - _id: 07dcd84c5a58af0f
+      localIdentifiers:
+        - ability:improved-might-strike
+        - ability:miraculous-recovery
+        - ability:righteous-aura
+      max: 1
+      name: Combat Ability
+      type: children
+      unique: true
+    - _id: c0bec121044010ee
+      localIdentifiers:
+        - ability:bless
+        - ability:motive-discovery
+        - ability:undead-hunter
+      max: 1
+      name: Support Ability
+      type: children
+      unique: true
   archetype: warrior
   class: paladin
-  description: >-
-    <aside class="notification instructions"><p>@Embed[rule:rank-3-classes-instructions
-    inline]</p></aside><p>@Embed[class:paladin description inline]</p>
+  description: <p>@Embed[class:paladin description inline]</p>
   maxAv: 3
   number: 4
   reference:
