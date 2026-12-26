@@ -629,43 +629,6 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/ogreboros.webp
     name: Ogreboros
     system:
-      automations:
-        - _id: 37634d0e6b2fae07
-          add:
-            - ability:giant-strength
-          qualifier: and(gte(@this.item.size, 7), lt(@this.item.size, 10))
-          remove:
-            - ability:improved-strength
-            - ability:monstrous-strength
-            - ability:supernatural-strength
-          type: toggleChildren
-        - _id: b7dc74afdec1a704
-          add:
-            - ability:improved-strength
-          qualifier: and(gte(@this.item.size, 0), lt(@this.item.size, 7))
-          remove:
-            - ability:giant-strength
-            - ability:monstrous-strength
-            - ability:supernatural-strength
-          type: toggleChildren
-        - _id: ab3de966a8f99c9c
-          add:
-            - ability:supernatural-strength
-          qualifier: and(gte(@this.item.size, 9), lt(@this.item.size, 99))
-          remove:
-            - ability:giant-strength
-            - ability:improved-strength
-            - ability:monstrous-strength
-          type: toggleChildren
-        - _id: 056bba8fd332660a
-          add:
-            - ability:monstrous-strength
-          qualifier: and(gte(@this.item.size, 10), lt(@this.item.size, 99))
-          remove:
-            - ability:giant-strength
-            - ability:improved-strength
-            - ability:supernatural-strength
-          type: toggleChildren
       br: 14
       description: >-
         <p>These @Pack[teriock.creatures]{creatures} haven't been seen in Teriock in hundreds of years and are sometimes
@@ -675,9 +638,11 @@ items:
         class="teriock-section" data-section="attributeIncrease"><p>@Identifier[ability:giant-strength]{Giant Strength}
         if at least @Identifier[core:size]{size} 7. @Identifier[ability:supernatural-strength]{Supernatural Strength} if
         at least @Identifier[core:size]{size} 9. @Identifier[ability:monstrous-strength]{Monstrous Strength} if at least
-        @Identifier[core:size]{size} 10.</p></section><section class="teriock-section"
-        data-section="appearance"><p>Weird black and white @Pack[teriock.creatures]{creatures} that are part ogre and
-        part snake. Some have the heads of ogres and the bodies of snakes. Others have this reversed.</p></section>
+        @Identifier[core:size]{size} 10.</p><aside class="notification instructions"><p>Manually swap these
+        @Pack[teriock.abilities]{abilities} when changing the @Identifier[core:size]{size} of [[lookup
+        @this.doc.name]].</p></aside></section><section class="teriock-section" data-section="appearance"><p>Weird black
+        and white @Pack[teriock.creatures]{creatures} that are part ogre and part snake. Some have the heads of ogres
+        and the bodies of snakes. Others have this reversed.</p></section>
       families:
         - ogre
         - reptile

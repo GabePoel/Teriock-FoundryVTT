@@ -99,16 +99,6 @@ export default class TeriockActiveEffect
   }
 
   /** @inheritDoc */
-  static async _preDeleteOperation(documents, operation, user) {
-    const yes = await super._preDeleteOperation(documents, operation, user);
-    if (yes === false) { return false; }
-
-    const collection = documents[0]?.collection;
-    const effects = operation.ids.map(id => collection?.get(id)).filter(e => e?.metadata.tags.applicable);
-    await Promise.all(effects.map(e => e.fireTrigger("expireEffect")));
-  }
-
-  /** @inheritDoc */
   static applyChange(targetDoc, change, options = {}) {
     const fixedPaths = foundry.utils.getProperty(targetDoc, TERIOCK.CONFIG.path.fixed.fieldPath);
     if (fixedPaths?.some(p => change.key === p || change.key.startsWith(`${p}.`))) { return {}; }

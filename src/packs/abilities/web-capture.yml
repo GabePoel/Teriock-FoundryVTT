@@ -17,10 +17,10 @@ system:
     base: a2
   expirations:
     - _id: 05f6d4dd9db56877
-      statuses:
-        absent:
-          - down
-      type: status
+      triggerQualifier: not(@condition.down)
+      triggers:
+        - qualify
+      type: trigger
   interaction: manifest
   powerSources:
     - martial

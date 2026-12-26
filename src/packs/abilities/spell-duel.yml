@@ -29,10 +29,10 @@ system:
     base: r0
   expirations:
     - _id: qk58ZUfBkF1Ede7j
-      statuses:
-        absent:
-          - dueling
-      type: status
+      triggerQualifier: not(@condition.dueling)
+      triggers:
+        - qualify
+      type: trigger
   interaction: manifest
   maneuver: reactive
   powerSources:

@@ -878,31 +878,6 @@ items:
     img: systems/teriock/src/assets/thumbnails/creature/beast-demon.webp
     name: Beast Demon
     system:
-      automations:
-        - _id: ab3de966a8f99c9c
-          add:
-            - ability:supernatural-strength
-          qualifier: and(gte(@this.item.size, 6), lt(@this.item.size, 12))
-          remove:
-            - ability:giant-strength
-            - ability:monstrous-strength
-          type: toggleChildren
-        - _id: 37634d0e6b2fae07
-          add:
-            - ability:giant-strength
-          qualifier: and(gte(@this.item.size, 0), lt(@this.item.size, 6))
-          remove:
-            - ability:monstrous-strength
-            - ability:supernatural-strength
-          type: toggleChildren
-        - _id: 056bba8fd332660a
-          add:
-            - ability:monstrous-strength
-          qualifier: and(gte(@this.item.size, 12), lt(@this.item.size, 99))
-          remove:
-            - ability:giant-strength
-            - ability:supernatural-strength
-          type: toggleChildren
       br: 25
       description: >-
         <p>[[lookup @this.doc.name]]s are @UUID[Compendium.teriock.tables.RollTable.79f4002c872a73c3]{outsiders} and
@@ -911,8 +886,10 @@ items:
         become sidetracked more easily and can be distracted.</p><section class="teriock-section"
         data-section="attributeIncrease"><p>@Identifier[ability:supernatural-strength]{Supernatural Strength} if at
         least @Identifier[core:size]{size} 6. @Identifier[ability:monstrous-strength]{Monstrous Strength} if at least
-        @Identifier[core:size]{size} 12.</p></section><section class="teriock-section"
-        data-section="appearance"><p>Demonic looking @Wiki[Category:Animal trait creatures]{animals} or
+        @Identifier[core:size]{size} 12.</p><aside class="notification instructions"><p>Manually swap these
+        @Pack[teriock.abilities]{abilities} when changing the @Identifier[core:size]{size} of [[lookup
+        @this.doc.name]].</p></aside></section><section class="teriock-section" data-section="appearance"><p>Demonic
+        looking @Wiki[Category:Animal trait creatures]{animals} or
         @UUID[Compendium.teriock.tables.RollTable.f58e0946f732c09d]{beasts} with a supernatural intelligence in the eyes
         and often characteristic infernal traits such as wings, horns, or claws.</p></section>
       families:

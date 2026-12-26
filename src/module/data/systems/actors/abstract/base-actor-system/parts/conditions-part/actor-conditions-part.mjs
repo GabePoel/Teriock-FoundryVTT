@@ -1,8 +1,6 @@
 import { mergeMetadata, objectMap, toSlug } from "../../../../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../../../../fields/_module.mjs";
 import { TrackedCondition } from "../../../../../../pseudo-documents/_module.mjs";
-import { StatusExpiration } from "../../../../../../pseudo-documents/expirations/_module.mjs";
-import { BaseExpiration } from "../../../../../../pseudo-documents/expirations/abstract/_module.mjs";
 
 /**
  * @import AbstractActorSystem from "../../abstract-actor-system.mjs";
@@ -54,18 +52,6 @@ export default function ActorConditionsPart(Base) {
     }
 
     /**
-     * The statuses that were added or removed since the last time this was called.
-     * @returns {Set<Teriock.Keys.Condition>}
-     */
-    #consumeChangedStatuses() {
-      const statuses = this.parent.statuses;
-      const cached = this.parent._cache.statuses ?? new Set();
-      const changed = statuses.symmetricDifference(cached);
-      this.parent._cache.statuses = new Set(statuses);
-      return changed;
-    }
-
-    /**
      * Add a tracked condition to this actor.
      * @param {Teriock.Keys.Condition} status
      * @param {TeriockDocument|string} source
@@ -92,15 +78,6 @@ export default function ActorConditionsPart(Base) {
       const data = super.getRollData();
       for (const s of this.parent.statuses) { data[`condition.${toSlug(s)}`] = 1; }
       return data;
-    }
-
-    /** @inheritDoc */
-    async postUpdate(userId) {
-      await super.postUpdate(userId);
-      const changedStatuses = this.#consumeChangedStatuses();
-      if (changedStatuses.size && this.parent.checkEditor(userId)) {
-        await BaseExpiration.massExpire([this.parent], StatusExpiration.metadata.type, { changedStatuses });
-      }
     }
 
     /** @inheritDoc */

@@ -125,12 +125,6 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
-  _onCreate(data, options, userId) {
-    super._onCreate(data, options, userId);
-    if (this.parent.checkEditor(userId) && this.actor) { this.parent.fireTrigger("applyEffect"); }
-  }
-
-  /** @inheritDoc */
   async _preCreate(data, options, user) {
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }

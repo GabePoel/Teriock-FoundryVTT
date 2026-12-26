@@ -50,10 +50,10 @@ system:
     unit: passive
   expirations:
     - _id: 05f6d4dd9db56877
-      statuses:
-        absent:
-          - dueling
-      type: status
+      triggerQualifier: not(@condition.dueling)
+      triggers:
+        - qualify
+      type: trigger
   interaction: manifest
   powerSources:
     - spiritual

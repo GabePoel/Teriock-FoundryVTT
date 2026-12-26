@@ -116,9 +116,10 @@ export default function TriggerWidgetMixin(Base) {
      * @returns {boolean}
      */
     validateTrigger(trigger, scope = {}) {
-      if (!this.activeTriggers.has(trigger)) { return false; }
+      if (!this.triggers.has(trigger) || !this.activeTriggers.has(trigger)) { return false; }
       if (!this.active || !this.isPassive || !this.documentAllowsTrigger) { return false; }
       if (getTriggerGroup(trigger)?.self && !this.isOwnDocument(scope.source)) { return false; }
+      if (trigger === "qualify") { return Boolean(scope.qualified?.has(this.uuid)); }
       if (trigger === "timeInterval") {
         const interval = this.triggerTimeInterval.value;
         const elapsed = game.time.worldTime - (this.getNearestDocument("ActiveEffect")?.start?.time ?? 0);

@@ -21,35 +21,18 @@ export default function PropagationDataMixin(Base) {
     }
 
     /**
-     * Stuff that happens after a document this belongs to is updated.
-     * @returns {Promise<void>}
-     */
-    async _onUpdateDocument() {
-      await this._propagateOperation("_onUpdateDocument", true);
-    }
-
-    /**
      * Internal helper to propagate methods through documents and their systems.
      * @param {string} methodName - The method to call.
-     * @param {boolean} isAsync - Whether to await the calls.
-     * @param {Array} [args] - Arguments to pass.
-     * @returns {Promise<void>|void}
      */
-    async _propagateOperation(methodName, isAsync = false, args = []) {
+    _propagateOperation(methodName) {
       // Propagate operation to embedded collections
       for (const collection of this._propagationCollections) {
         for (const doc of collection) {
-          if (typeof doc[methodName] === "function") {
-            if (isAsync) { await doc[methodName](...args); }
-            else { doc[methodName](...args); }
-          }
+          if (typeof doc[methodName] === "function") { doc[methodName](); }
         }
       }
       // Propagate operation to system
-      const systemMethod = this.system?.[methodName];
-      if (typeof systemMethod === "function") {
-        return isAsync ? await systemMethod.apply(this.system, args) : systemMethod.apply(this.system, args);
-      }
+      if (typeof this.system?.[methodName] === "function") { this.system[methodName](); }
     }
 
     /**
@@ -67,14 +50,14 @@ export default function PropagationDataMixin(Base) {
      * constrained by maximum and minimum values.
      */
     prepareCleanupData() {
-      this._propagateOperation("prepareCleanupData", false);
+      this._propagateOperation("prepareCleanupData");
     }
 
     /**
      * The step after `prepareCleanupData()` where derived sections are added to descriptions.
      */
     prepareDescriptionData() {
-      this._propagateOperation("prepareDescriptionData", false);
+      this._propagateOperation("prepareDescriptionData");
     }
 
     /**
@@ -84,7 +67,7 @@ export default function PropagationDataMixin(Base) {
      * if the parent document calls it.
      */
     prepareSpecialData() {
-      this._propagateOperation("prepareSpecialData", false);
+      this._propagateOperation("prepareSpecialData");
     }
   }
 

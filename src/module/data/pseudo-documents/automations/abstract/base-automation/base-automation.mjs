@@ -21,7 +21,6 @@ export default class BaseAutomation extends WidgetPseudoDocument {
       harm: false,
       interactInExecution: false,
       passive: false,
-      species: false,
       triggered: false,
       useInExecution: false,
     },

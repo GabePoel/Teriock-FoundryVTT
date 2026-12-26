@@ -46,16 +46,16 @@ declare global {
       difficultTerrain?: boolean;
       /** Lowest passive illusion and transformation levels the actor's tokens were last refreshed with. */
       lowestLevels?: { illusionLevel: number, transformationLevel: number };
-      /** Previously-prepared roll data. This is retained so qualifier expirations can find what changed. */
-      previousRollData?: object;
+      /** Previously-prepared unqualified widgets. This is retained so `qualify` triggers can find what changed. */
+      previousUnqualified?: Set<string>;
       /** Roll data from the last completed data prep. */
       rollData?: object;
-      /** Previously-prepared statuses. This is retained so status expirations can find what changed. */
-      statuses?: Set<Teriock.Keys.Condition>;
       /** Previously-prepared token suppress behaviors. This is retained so suppress regions can find what changed. */
       suppressBehaviors?: Set<RegionBehavior>;
       /** Previously-prepared token terrains. This is retained so terrain regions can find what changed. */
       terrains?: Set<Slug>;
+      /** UUIDs of widgets with a `qualify` trigger whose trigger qualifier was unmet in the last completed data prep. */
+      unqualified?: Set<string>;
     };
   }
 }

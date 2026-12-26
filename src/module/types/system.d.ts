@@ -9,11 +9,12 @@ declare global {
     export type ActivityTrigger = keyof typeof triggerConfig.activity.choices;
     export type AttunableTrigger = keyof typeof triggerConfig.attunable.choices;
     export type CombatTrigger = keyof typeof triggerConfig.combat.choices;
-    export type ConsequenceTrigger = keyof typeof triggerConfig.consequence.choices;
+    export type DocumentTrigger = keyof typeof triggerConfig.document.choices;
     export type EquipmentTrigger = keyof typeof triggerConfig.equipment.choices;
     export type CommandTrigger = keyof typeof triggerConfig.command.choices;
     export type MountTrigger = keyof typeof triggerConfig.mount.choices;
     export type AffinityTrigger = keyof typeof triggerConfig.affinity.choices;
+    export type StateTrigger = keyof typeof triggerConfig.state.choices;
     export type TimeTrigger = keyof typeof triggerConfig.time.choices;
     export type Trigger =
       | ActivityTrigger
@@ -21,9 +22,10 @@ declare global {
       | AttunableTrigger
       | CombatTrigger
       | CommandTrigger
-      | ConsequenceTrigger
+      | DocumentTrigger
       | EquipmentTrigger
       | MountTrigger
+      | StateTrigger
       | TimeTrigger;
 
     export type TriggerScope = Teriock.Command.MoneyExchangeOptions & {
@@ -51,6 +53,8 @@ declare global {
       item?: TeriockItem;
       /** The body part of a hack or unhack. */
       part?: Teriock.Keys.HackableBodyPart;
+      /** UUIDs of the widgets that started meeting their trigger qualifiers. */
+      qualified?: Set<string>;
       /** The document the trigger originated from. */
       source?: TeriockActiveEffect | TeriockActor | TeriockItem;
       /** The tradecraft of a tradecraft roll. */

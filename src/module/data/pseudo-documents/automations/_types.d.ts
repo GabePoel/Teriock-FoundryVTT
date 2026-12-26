@@ -31,7 +31,6 @@ import {
   SuppressAutomation,
   TakeAutomation,
   TargetAutomation,
-  ToggleChildrenAutomation,
   TradecraftAutomation,
   UseDocumentsAutomation,
 } from "./_module.mjs";
@@ -71,7 +70,6 @@ declare global {
     suppress: SuppressAutomation;
     take: TakeAutomation;
     target: TargetAutomation;
-    toggleChildren: ToggleChildrenAutomation;
     tradecraft: TradecraftAutomation;
     useDocuments: UseDocumentsAutomation;
   }

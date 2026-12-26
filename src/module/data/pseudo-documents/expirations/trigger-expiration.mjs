@@ -1,3 +1,4 @@
+import { listFormat } from "../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
 import { TriggerWidgetMixin } from "../mixins/_module.mjs";
 import { BaseExpiration } from "./abstract/_module.mjs";
@@ -22,6 +23,12 @@ export default class TriggerExpiration extends mixClasses(BaseExpiration, Trigge
   get documentAllowsTrigger() {
     return super.documentAllowsTrigger
       && Boolean(this.actor?.previewedTags.applicable.includes(this.getNearestDocument()));
+  }
+
+  /** @inheritDoc */
+  get subtitle() {
+    const choices = this._triggerChoices;
+    return listFormat(this.activeTriggers.map(t => choices[t].label), { type: "disjunction" });
   }
 
   /** @inheritDoc */

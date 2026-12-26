@@ -434,27 +434,14 @@ folder: 30f4d11e5e53d332
 img: systems/teriock/src/assets/thumbnails/creature/electric-eel.webp
 name: Electric Eel
 system:
-  automations:
-    - _id: 554a612832c648e9
-      add:
-        - ability:normal-strength
-      qualifier: and(gte(@this.item.size, 2), lt(@this.item.size, 99))
-      remove:
-        - ability:low-strength
-      type: toggleChildren
-    - _id: e052984bed228186
-      add:
-        - ability:low-strength
-      qualifier: and(gte(@this.item.size, 0), lt(@this.item.size, 2))
-      remove:
-        - ability:normal-strength
-      type: toggleChildren
   br: 4
   description: >-
     <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
     size.</p></section><section class="teriock-section"
     data-section="attributeIncrease"><p>@Identifier[ability:normal-strength]{Normal Strength} if at least
-    @Identifier[core:size]{size} 2.</p></section>
+    @Identifier[core:size]{size} 2.</p><aside class="notification instructions"><p>Manually swap these
+    @Pack[teriock.abilities]{abilities} when changing the @Identifier[core:size]{size} of [[lookup
+    @this.doc.name]].</p></aside></section>
   families:
     - fish
   morph:

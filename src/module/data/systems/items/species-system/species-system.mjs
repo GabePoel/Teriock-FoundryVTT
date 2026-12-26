@@ -50,7 +50,6 @@ export default class SpeciesSystem
 
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
-    automationTags: { species: true },
     childTypes: ["ability", "body", "equipment", "fluency", "rank", "resource"],
     icon: TERIOCK.DISPLAY.icons.manifest.document.species,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.species,

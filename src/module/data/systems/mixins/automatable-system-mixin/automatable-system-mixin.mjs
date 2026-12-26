@@ -43,10 +43,15 @@ export default function AutomatableSystemMixin(Base) {
 
     /** @inheritDoc */
     static migrateData(source, options) {
-      if (Object.values(source.automations ?? {}).some(a => ["changes", "childChange"].includes(a?.type))) {
+      if (
+        Object.values(source.automations ?? {}).some(a =>
+          ["changes", "childChange", "toggleChildren"].includes(a?.type)
+        )
+      ) {
         source.automations = Object.fromEntries(
           Object.entries(source.automations).flatMap(([id, a]) => {
             if (a?.type === "childChange") { return [[id, { ...a, target: a.target ?? "ability", type: "change" }]]; }
+            if (a?.type === "toggleChildren") { return []; }
             if (a?.type !== "changes") { return [[id, a]]; }
             const { changes, ...rest } = a;
             return (changes?.length ? changes : [{}]).map(({ type: changeType, ...c }, i) => {

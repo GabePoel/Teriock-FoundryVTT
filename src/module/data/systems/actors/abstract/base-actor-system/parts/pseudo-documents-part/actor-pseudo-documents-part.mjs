@@ -1,8 +1,8 @@
+import { BaseRoll } from "../../../../../../../dice/rolls/_module.mjs";
 import { mergeMetadata } from "../../../../../../../utils/_module.mjs";
 import { PseudoCollectionField } from "../../../../../../fields/_module.mjs";
 import { BaseAffinity } from "../../../../../../pseudo-documents/affinities/abstract/_module.mjs";
 import { BaseAutomation } from "../../../../../../pseudo-documents/automations/abstract/_module.mjs";
-import { QualifierExpiration } from "../../../../../../pseudo-documents/expirations/_module.mjs";
 import { BaseExpiration } from "../../../../../../pseudo-documents/expirations/abstract/_module.mjs";
 
 /**
@@ -36,22 +36,34 @@ export default function ActorPseudoDocumentsPart(Base) {
     }
 
     /**
-     * The roll data from the last time this was called.
-     * @returns {object}
+     * UUIDs of the widgets that started meeting their trigger qualifiers since the last time this was called.
+     * @returns {Set<string>}
      */
-    #consumePreviousRollData() {
-      const previous = this.parent._cache.previousRollData;
-      this.parent._cache.previousRollData = this.parent._cache.rollData;
-      return previous;
+    #consumeQualified() {
+      const { previousUnqualified, unqualified } = this.parent._cache;
+      this.parent._cache.previousUnqualified = unqualified;
+      return previousUnqualified.difference(unqualified);
+    }
+
+    /**
+     * UUIDs of the widgets with a `qualify` trigger that don't currently meet their trigger qualifiers.
+     * @returns {Set<string>}
+     */
+    _getUnqualified() {
+      const { rollData } = this.parent._cache;
+      const widgets = [...this.automations, ...this.expirations].filter(w =>
+        w.triggers?.has("qualify")
+        && !BaseRoll.qualify(w.triggerQualifier, () => ({ ...rollData, ...w._getOwnRollData() }))
+      );
+      return new Set(widgets.map(w => w.uuid));
     }
 
     /** @inheritDoc */
     async postUpdate(userId) {
       await super.postUpdate(userId);
-      const previousRollData = this.#consumePreviousRollData();
-      if (previousRollData !== this.parent._cache.rollData && this.parent.checkEditor(userId)) {
-        await BaseExpiration.massExpire([this.parent], QualifierExpiration.metadata.type, { previousRollData });
-      }
+      const qualified = this.#consumeQualified();
+      if (!qualified.size || !this.parent.checkEditor(userId)) { return; }
+      await this.parent.fireTrigger("qualify", { qualified });
     }
   }
 

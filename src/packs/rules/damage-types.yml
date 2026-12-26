@@ -142,10 +142,10 @@ pages:
         - storm
       expirations:
         - _id: 7nadJ9RerwkuruRI
-          statuses:
-            absent:
-              - down
-          type: status
+          triggerQualifier: not(@condition.down)
+          triggers:
+            - qualify
+          type: trigger
       img: systems/teriock/src/assets/thumbnails/damage/ice.webp
       reference:
         license: teriock-tabletop
@@ -180,10 +180,10 @@ pages:
         - flame
       expirations:
         - _id: Cu4jFQqJuQCh3TIT
-          statuses:
-            absent:
-              - down
-          type: status
+          triggerQualifier: not(@condition.down)
+          triggers:
+            - qualify
+          type: trigger
       img: systems/teriock/src/assets/thumbnails/damage/fire.webp
       reference:
         license: teriock-tabletop
@@ -305,10 +305,10 @@ pages:
         - life
       expirations:
         - _id: BZXmLx5fYUHhEsLw
-          statuses:
-            absent:
-              - down
-          type: status
+          triggerQualifier: not(@condition.down)
+          triggers:
+            - qualify
+          type: trigger
       img: systems/teriock/src/assets/thumbnails/damage/holy.webp
       reference:
         license: teriock-tabletop
@@ -512,10 +512,10 @@ pages:
         - necromancy
       expirations:
         - _id: 00d4Vawhrc70YEfy
-          statuses:
-            absent:
-              - down
-          type: status
+          triggerQualifier: not(@condition.down)
+          triggers:
+            - qualify
+          type: trigger
       img: systems/teriock/src/assets/thumbnails/damage/terror.webp
       reference:
         license: teriock-tabletop
@@ -628,8 +628,10 @@ pages:
         - financial
       expirations:
         - _id: fnSGFQp9joXcGcMY
-          qualifier: eq(@money.debt, 0)
-          type: qualifier
+          triggerQualifier: eq(@money.debt, 0)
+          triggers:
+            - qualify
+          type: trigger
       img: icons/commodities/stone/stone-nugget-gold.webp
       reference:
         license: teriock-tabletop
@@ -710,10 +712,10 @@ pages:
         - nature
       expirations:
         - _id: rsm0eEd1msIMEC5s
-          statuses:
-            absent:
-              - down
-          type: status
+          triggerQualifier: not(@condition.down)
+          triggers:
+            - qualify
+          type: trigger
       img: systems/teriock/src/assets/thumbnails/damage/vine.webp
       reference:
         license: teriock-tabletop

@@ -45,10 +45,10 @@ effects:
         base: r1
       expirations:
         - _id: 05f6d4dd9db56877
-          statuses:
-            absent:
-              - down
-          type: status
+          triggerQualifier: not(@condition.down)
+          triggers:
+            - qualify
+          type: trigger
         - _id: d1f6b6eaa581aa10
           triggers:
             - dawn

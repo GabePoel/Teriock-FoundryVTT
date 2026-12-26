@@ -62,7 +62,6 @@ declare global {
       harm: boolean;
       interactInExecution: boolean;
       passive: boolean;
-      species: boolean;
       triggered: boolean;
       useInExecution: boolean;
     };

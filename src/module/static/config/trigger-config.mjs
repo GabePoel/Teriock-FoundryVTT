@@ -50,10 +50,13 @@ const triggerConfig = {
     choices: objectMap(commandConfig, c => c.numeric?.take, { filter: c => c.numeric }),
     label: "TERIOCK.TRIGGER.GROUPS.command",
   },
-  consequence: {
+  document: {
     alwaysAvailable: true,
-    choices: { applyEffect: "TERIOCK.TRIGGER.TYPES.applyEffect", expireEffect: "TERIOCK.TRIGGER.TYPES.expireEffect" },
-    label: "TYPES.ActiveEffect.consequence",
+    choices: {
+      addToParent: "TERIOCK.TRIGGER.TYPES.addToParent",
+      removeFromParent: "TERIOCK.TRIGGER.TYPES.removeFromParent",
+    },
+    label: "TERIOCK.TRIGGER.GROUPS.document",
     self: true,
   },
   equipment: {
@@ -79,6 +82,11 @@ const triggerConfig = {
     choices: { mount: "TERIOCK.MOUNT.Mount", unmount: "TERIOCK.MOUNT.Unmount" },
     label: "TYPES.Item.mount",
     self: true,
+  },
+  state: {
+    alwaysAvailable: true,
+    choices: { qualify: "TERIOCK.TRIGGER.TYPES.qualify" },
+    label: "TERIOCK.TRIGGER.GROUPS.state",
   },
   time: {
     alwaysAvailable: true,
