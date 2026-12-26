@@ -1,7 +1,13 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
-import { getSystemClass, mergeMetadata, mixClasses, omit } from "../../../../utils/_module.mjs";
+import {
+  getSystemClass,
+  mergeMetadata,
+  mixClasses,
+  omit,
+  runExternalAdvancements,
+} from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { localSelectionSchema } from "../../../fields/tools/builders.mjs";
 import { SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
@@ -14,7 +20,7 @@ const { fields } = foundry.data;
  */
 
 /**
- * Pick some number of children to import or keep on the parent document.
+ * Pick some number of children to import or keep on the target document.
  * @extends {BaseAdvancement}
  * @mixes SelectionPseudoDocument
  */
@@ -41,36 +47,55 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
    * @returns {boolean}
    */
   get #hasElsewhere() {
-    return this.globalUuids.size > 0 || this.globalIdentifiers.size > 0;
+    if (!this.unique || !this.isExternal) { return this.globalUuids.size > 0 || this.globalIdentifiers.size > 0; }
+    const { identifiers } = this.targetDocument.children;
+    const { constructor: cls } = this.getNearestDocument();
+    return this.globalIdentifiers.some(i => !identifiers.has(i)) || this.globalUuids.some(uuid => {
+      const document = fromUuidSync(uuid, { strict: false });
+      return (document?.allContents ?? [document]).some(d => !d || !identifiers.has(cls.getIdentifier(d)));
+    });
   }
 
   /**
-   * The options this document already has.
+   * Where this is relative to its target. This stays the same if the target gets copied.
+   * @returns {string}
+   */
+  get #origin() {
+    return foundry.utils.buildRelativeUuid(this.uuid, this.targetDocument);
+  }
+
+  /**
+   * The options the target already has.
    * @returns {Promise<(TeriockActiveEffect|TeriockItem)[]>}
    */
   async #getChosen() {
-    const children = await this.getNearestDocument().children.getContents();
+    const children = await this.targetDocument.children.getContents();
     return children.filter(c => this.checkIfOption(c));
   }
 
   /**
-   * Get the identifiers of children that siblings have. The options of a sibling's open choices don't count.
+   * Get the identifiers of children that siblings or an external target have. The options of a sibling's open choices
+   * don't count.
    * @param {AdvancementContext} context
    * @returns {Promise<Set<Identifier>>}
    */
   async #getTaken({ parent, siblings = [] }) {
+    if (this.isExternal) {
+      const children = await this.targetDocument.children.getContents();
+      return new Set(children.filter(c => !this.checkIfOption(c)).map(c => c.identifier));
+    }
     const document = this.getNearestDocument();
     const existing = (await parent?.children.getType(document.type)) ?? [];
     const taken = await Promise.all(
       existing.filter(s => s.uuid !== document.uuid).map(async s => {
-        const open = s.system.advancements.filter(a => a.isOpen);
+        const open = s.system.receivedAdvancements.filter(a => a.isOpen);
         const children = await s.children.getContents();
         return children.filter(c => !open.some(a => a.checkIfOption(c))).map(c => c.identifier);
       }),
     );
     const added = siblings.filter(s => s.type === document.type).flatMap(
       s => [
-        ...s.effects.filter(e => !e.system._sup),
+        ...(s.effects ?? []).filter(e => !e.system._sup),
         ...s.subs.map(d => typeof d === "string" ? fromUuidSync(d) : d),
         ...(s.children ?? []),
       ]
@@ -81,7 +106,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
   /**
    * Ask which options to pick.
    * @param {object} config
-   * @param {(TeriockActiveEffect|TeriockItem)[]} config.chosen - Options this document already has.
+   * @param {(TeriockActiveEffect|TeriockItem)[]} config.chosen - Options the target already has.
    * @param {AdvancementContext} config.context
    * @param {boolean} [config.auto] - Skip asking if there's nothing to decide.
    * @param {(TeriockActiveEffect|TeriockItem)[]} [config.others] - More options that aren't from elsewhere.
@@ -93,12 +118,11 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
     const options = Array.from(groups.values(), ([first]) => first);
     const limits = this.getLimits(context);
     const checked = chosen.length > limits.max ? [] : chosen;
-    const min = Math.min(limits.min, options.length);
     const taken = this.unique ? await this.#getTaken(context) : new Set();
-    const untaken = options.filter(o => (!auto && checked.includes(o)) || !taken.has(o.identifier));
-    const choices = untaken.length < min ? options : untaken;
+    const choices = options.filter(o => (!auto && checked.includes(o)) || !taken.has(o.identifier));
+    const min = Math.min(limits.min, choices.length);
     const max = Math.min(limits.max, choices.length);
-    const selected = auto && choices.length <= min
+    const selected = auto && choices.length <= min && choices.every(c => chosen.includes(c))
       ? choices
       : await DocumentSelector.selectMulti(choices, {
         checked: checked.map(c => c.uuid),
@@ -107,7 +131,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
         max,
         min,
         multi: max > 1,
-        noneLabel: min > 0 ? "TERIOCK.ADVANCEMENT.Skip" : "COMMON.None",
+        noneLabel: "TERIOCK.ADVANCEMENT.Skip",
         nullable: auto || min === 0,
         openable: true,
         title: this._selectionTitle,
@@ -121,8 +145,9 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
       const data = pick.toObject(true);
       foundry.utils.setProperty(data, "system._sup", null);
       if (elsewhere.includes(pick)) { foundry.utils.setProperty(data, "_stats.compendiumSource", pick.uuid); }
+      if (this.isExternal) { foundry.utils.setProperty(data, "flags.teriock.createdBy", this.#origin); }
       const proceed = await pick.system.runAdvancementsOnData?.(data, {
-        parent: this.getNearestDocument(),
+        parent: this.targetDocument,
         rollData: context.rollData ?? context.parent?.getRollData(),
         siblings: added,
       });
@@ -139,7 +164,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
 
   /** @inheritDoc */
   get _selectionRelativeTo() {
-    return this.getNearestDocument();
+    return this.targetDocument;
   }
 
   /** @inheritDoc */
@@ -149,24 +174,29 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
 
   /** @inheritDoc */
   get isOpen() {
+    const target = this.targetDocument;
+    if (!target) { return false; }
     const { max, min } = this.getLimits();
-    const number = this.getNearestDocument().children.filter(c => this.checkIfOption(c)).length;
+    const number = target.children.filter(c => this.checkIfOption(c)).length;
     return number > max || (number < min && this.#hasElsewhere);
   }
 
   /** @inheritDoc */
   _isSelectable(document) {
-    const parent = this.getNearestDocument();
-    return parent.constructor.validateChildType(parent, document);
+    const target = this.targetDocument;
+    return !target || target.constructor.validateChildType(target, document);
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @remarks Something from elsewhere only counts on an external target if this is what put it there.
+   */
   checkIfOption(child) {
-    if (this.localIdentifiers.has(child.identifier) || this.globalIdentifiers.has(child.identifier)) { return true; }
-    const rollData = child.system?.getLocalRollData?.();
-    if (rollData && FormulaField.exists(this.localQualifier) && BaseRoll.qualify(this.localQualifier, rollData)) {
-      return true;
-    }
+    if (this.localIdentifiers.has(child.identifier)) { return true; }
+    const rollData = FormulaField.exists(this.localQualifier) && child.system?.getLocalRollData?.();
+    if (rollData && BaseRoll.qualify(this.localQualifier, rollData)) { return true; }
+    if (this.isExternal) { return child.flags?.teriock?.createdBy === this.#origin; }
+    if (this.globalIdentifiers.has(child.identifier)) { return true; }
     const source = child._stats?.compendiumSource;
     if (!source) { return false; }
     return this.globalUuids.some(uuid =>
@@ -187,7 +217,7 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
     const picked = await this.#pickChildren({ auto: true, chosen, context });
     if (!picked) { return false; }
     const removedIds = new Set(picked.removed.flatMap(c => [c.id, ...c.allSubs.map(s => s._id)]));
-    for (const key of ["effects", "subs"]) {
+    for (const key of ["effects", "subs"].filter(k => data[k])) {
       data[key] = data[key].filter(d => !removedIds.has(d._id ?? foundry.utils.parseUuid(d).id));
     }
     data.children ??= [];
@@ -196,26 +226,36 @@ export default class ChildrenAdvancement extends mixClasses(BaseAdvancement, Sel
   }
 
   /** @inheritDoc */
-  async runOnDocument() {
-    const document = this.getNearestDocument();
-    const [source] = await document.system.getRefreshSources();
+  async runOnDocument({ auto = false } = {}) {
+    const target = this.targetDocument;
+    if (!target) {
+      ui.notifications.warn("TERIOCK.ADVANCEMENT.NoTarget", { localize: true });
+      return;
+    }
+    const chosen = await this.#getChosen();
+    const isUnmade = !chosen.length && this.#hasElsewhere && this.getLimits().max > 0;
+    if (auto && !isUnmade && !this.isOpen) { return; }
+    const [source] = await target.system.getRefreshSources();
     const sourceChildren = (await source?.document.children.getContents()) ?? [];
     const picked = await this.#pickChildren({
-      chosen: await this.#getChosen(),
-      context: { parent: await document.getElder() },
+      auto,
+      chosen,
+      context: { parent: await this.getNearestDocument().getElder() },
       others: sourceChildren.filter(c => this.checkIfOption(c)),
     });
     if (!picked) { return; }
     const operations = [
       ...Array.from(
         Map.groupBy(picked.removed, c => c.documentName),
-        ([name, docs]) => document.getDeleteChildDocumentsOperation(name, docs.map(d => d.id)),
+        ([name, docs]) => target.getDeleteChildDocumentsOperation(name, docs.map(d => d.id)),
       ),
       ...Array.from(
         Map.groupBy(picked.added, d => getSystemClass(d.type).metadata.documentName),
-        ([name, data]) => document.getCreateChildDocumentsOperation(name, data),
+        ([name, data]) => target.getCreateChildDocumentsOperation(name, data),
       ),
     ];
-    if (operations.length) { await foundry.documents.modifyBatch(operations); }
+    if (!operations.length) { return; }
+    const results = await foundry.documents.modifyBatch(operations);
+    await runExternalAdvancements(results.flat());
   }
 }

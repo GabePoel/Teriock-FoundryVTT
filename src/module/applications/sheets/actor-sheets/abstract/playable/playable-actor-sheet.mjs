@@ -63,7 +63,7 @@ export default class TeriockPlayableActorSheet
    */
   static async #onRunAdvancements() {
     if (!this.isEditable) { return; }
-    const advancements = this.actor.items.contents.flatMap(i => i.system.advancements.active);
+    const advancements = this.actor.system.visibleAdvancements;
     const selected = await DocumentSelector.selectMulti(advancements, {
       checked: advancements.filter(a => a.isOpen).map(a => a.uuid),
       hint: _loc("TERIOCK.ADVANCEMENT.RunMultipleHint"),

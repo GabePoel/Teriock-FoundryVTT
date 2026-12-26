@@ -24,6 +24,9 @@ declare global {
       | Teriock.Keys.SlowExecutionTime;
     export type Expansion = keyof typeof CONFIG.ability.expansion;
 
+    // Advancement Keys
+    export type AdvancementTarget = keyof typeof CONFIG.advancement.targets;
+
     // Elder Sorcery Keys
     export type PartOfSpeech = keyof typeof CONFIG.elderSorcery.partsOfSpeech;
 

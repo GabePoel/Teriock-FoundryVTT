@@ -30,28 +30,31 @@ img: systems/teriock/src/assets/thumbnails/power/created-elder-sorceries.webp
 name: Elder Sorcery Creation
 system:
   _sup: 24ca0fecea593c33
-  automations:
-    - _id: akT2v3Q61GzX1nbh
-      attachToEffect: false
-      constructionNodes:
-        - _id: 4b650ad4b6c61747
-          globalIdentifiers:
-            - sorcery:created-elder-sorceries
-          type: base
-      type: addDocuments
-    - _id: WBvjNFpKtMRAX7Br
-      attachToEffect: false
-      constructionNodes:
-        - _id: 43bec888c0e1e5c5
-          globalIdentifiers:
-            - sorcery:learned-elder-sorceries
-          type: base
+  advancements:
+    - _id: oxz7M6BN8UO5TAfu
+      description: >-
+        <p>Would you like to add a document to store created @Identifier[core:elder-sorcery]
+        @Identifier[keyword:spell]{spells}?</p>
+      globalIdentifiers:
+        - sorcery:created-elder-sorceries
+      name: Created Elder Sorceries
+      target: actor
+      type: children
+      unique: true
+    - _id: Iu9COtyHkTTxBCJs
+      description: >-
+        <p>Would you like to add a document to store learned @Identifier[core:elder-sorcery]
+        @Identifier[keyword:spell]{spells}?</p>
       disabledToggles:
         - competenceNone
         - competenceProficient
-        - resultsAlt
-        - resultsAltCrit
-      type: addDocuments
+      globalIdentifiers:
+        - sorcery:learned-elder-sorceries
+      name: Learned Elder Sorceries
+      target: actor
+      type: children
+      unique: true
+  automations:
     - _id: 6KfNYKPsotBjQs6Z
       common:
         - elderSorcery

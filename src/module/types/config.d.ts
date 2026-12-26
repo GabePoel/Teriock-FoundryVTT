@@ -12,6 +12,8 @@ declare global {
     export type SuppressionMessageKey = keyof typeof tipConfig.suppression;
     export type ErrorMessageKey = keyof typeof tipConfig.error;
 
+    export type AdvancementTargetEntry = { documentName?: "Actor" | "Item", label: string };
+
     export type ChangeTypeEntry = ActiveEffectChangeTypeConfig & {
       group: keyof typeof typeGroups;
       value?: () => DataField;

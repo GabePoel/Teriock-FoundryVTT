@@ -1,5 +1,6 @@
 import abilityConfig from "./ability-config.mjs";
 import actorConfig from "./actor-config.mjs";
+import advancementConfig from "./advancement-config.mjs";
 import affinityConfig from "./affinity-config.mjs";
 import attributeConfig from "./attribute-config.mjs";
 import calendarConfig from "./calendar-config.mjs";
@@ -45,6 +46,7 @@ const pseudoConfig = () => ({ dataModels: {}, typeHints: {}, typeIcons: {}, type
 const config = {
   ability: abilityConfig,
   actor: actorConfig,
+  advancement: advancementConfig,
   affinity: affinityConfig,
   attribute: attributeConfig,
   calendar: calendarConfig,

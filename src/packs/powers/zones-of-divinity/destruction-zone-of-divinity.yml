@@ -1,0 +1,114 @@
+_id: FXq8rjyE1nHqdUV9
+_key: "!items!FXq8rjyE1nHqdUV9"
+effects:
+  - _id: BPylWH8ry05BGIHr
+    _key: "!items.effects!FXq8rjyE1nHqdUV9.BPylWH8ry05BGIHr"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.44f59abe3805e31e
+    description: >-
+      <p>You enchant an area no larger than 30 feet in any direction. Any @Pack[teriock.creatures]{creature} within this
+      area takes [[/damage 1d4[magic fire]]]{1d4 fire magic} @Identifier[core:damage]{damage} at the end of each of
+      their @Identifier[core:turns]{turns}.</p><section class="teriock-section"
+      data-section="proficient"><p>@Pack[teriock.creatures]{Creatures} within this area take [[/damage 1d4[magic
+      fire]]]{1d4 fire magic} @Identifier[core:damage]{damage} at the start of each of their
+      @Identifier[core:turns]{turns} as well.</p></section><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+      @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p></section>
+    img: systems/teriock/src/assets/thumbnails/ability/circle-of-fire.webp
+    name: Circle of Fire
+    system:
+      automations:
+        - _id: 72ce567009179bea
+          disabledToggles:
+            - resultsAlt
+            - resultsAltCrit
+            - unheightened
+          duration:
+            raw: "@h"
+            unit: day
+          type: duration
+        - _id: vg4VWLvf8g6SyqFV
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:circle-of-fire-base-area-effect
+              type: applyActiveEffect
+          deleteOnTurnChange: false
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+        - _id: ZOWyKPGH0LFWp7Dx
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:circle-of-fire-proficient-area-effect
+              type: applyActiveEffect
+          deleteOnTurnChange: false
+          disabledToggles:
+            - competenceNone
+            - resultsAlt
+            - resultsAltCrit
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+      costs:
+        primary:
+          mp: "1"
+      delivery: hand
+      duration:
+        raw: "8"
+        unit: hour
+      effectTypes:
+        - damaging
+      elements:
+        - flame
+      executionTime:
+        base: 10 Minutes
+        slow:
+          raw: "10"
+          unit: minute
+      interaction: manifest
+      kind: wondrous
+      maneuver: slow
+      powerSources:
+        - divine
+      preservedPaths:
+        - system.powerSources
+      provisions:
+        - heightenable
+        - ritual
+        - rotator
+        - spell
+        - standard
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Circle of Fire
+      slug: circle-of-fire
+      targets:
+        - area
+    type: ability
+folder: IBkKKrOK7ZJ6Xgps
+img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
+name: Destruction Zone of Divinity
+system:
+  description: <p>@Embed[ability:zone-of-divinity tables=false inline description]</p>
+  domains:
+    - destruction
+  effectTypes:
+    - contract
+  maxAv: 4
+  powerSources:
+    - divine
+  rotators: false
+  slug: destruction-zone-of-divinity
+type: blessing

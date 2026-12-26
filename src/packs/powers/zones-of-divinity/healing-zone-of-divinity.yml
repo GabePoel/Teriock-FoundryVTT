@@ -1,0 +1,92 @@
+_id: hcCSlZj3rfFVYgb8
+_key: "!items!hcCSlZj3rfFVYgb8"
+effects:
+  - _id: ryc3y7gYowBrUMCs
+    _key: "!items.effects!hcCSlZj3rfFVYgb8.ryc3y7gYowBrUMCs"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.6a8a47ffaed9e67c
+    description: >-
+      <p>You enchant an area no larger than 30 feet in any direction. Any @Pack[teriock.creatures]{creature} within this
+      area @Identifier[core:healing]{heals} at the start of each of their @Identifier[core:turns]{turns}.</p><section
+      class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+      increases by 24 hours.</p></section>
+    img: systems/teriock/src/assets/thumbnails/ability/circle-of-healing.webp
+    name: Circle of Healing
+    system:
+      automations:
+        - _id: 72ce567009179bea
+          disabledToggles:
+            - resultsAlt
+            - resultsAltCrit
+            - unheightened
+          duration:
+            raw: "@h"
+            unit: day
+          type: duration
+        - _id: cMzgi2M35jzsi8Uh
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:circle-of-healing-area-effect
+              type: applyActiveEffect
+          deleteOnTurnChange: false
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+      costs:
+        primary:
+          mp: "1"
+      delivery: hand
+      duration:
+        raw: "8"
+        unit: hour
+      effectTypes:
+        - healing
+      elements:
+        - life
+      executionTime:
+        base: 10 Minutes
+        slow:
+          raw: "10"
+          unit: minute
+      interaction: manifest
+      kind: wondrous
+      maneuver: slow
+      powerSources:
+        - divine
+      preservedPaths:
+        - system.powerSources
+      provisions:
+        - heightenable
+        - ritual
+        - rotator
+        - spell
+        - standard
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Circle of Healing
+      slug: circle-of-healing
+      targets:
+        - area
+    type: ability
+folder: IBkKKrOK7ZJ6Xgps
+img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
+name: Healing Zone of Divinity
+system:
+  description: <p>@Embed[ability:zone-of-divinity tables=false inline description]</p>
+  domains:
+    - healing
+  effectTypes:
+    - contract
+  maxAv: 4
+  powerSources:
+    - divine
+  rotators: false
+  slug: healing-zone-of-divinity
+type: blessing

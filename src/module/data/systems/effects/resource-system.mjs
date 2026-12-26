@@ -1,16 +1,28 @@
 import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
-import { ConsumableSystemMixin, MetaphysicsSystemMixin, RevealableSystemMixin } from "../mixins/_module.mjs";
+import {
+  AdvanceableSystemMixin,
+  ConsumableSystemMixin,
+  MetaphysicsSystemMixin,
+  RevealableSystemMixin,
+} from "../mixins/_module.mjs";
 import { CleanedEffectSystem } from "./abstract/_module.mjs";
 
 /**
  * Resource-specific effect data model.
  * @extends {CleanedEffectSystem}
+ * @mixes AdvanceableSystem
  * @mixes ConsumableSystem
  * @mixes MetaphysicsSystem
  * @mixes RevealableSystem
  */
 export default class ResourceSystem
-  extends mixClasses(CleanedEffectSystem, ConsumableSystemMixin, MetaphysicsSystemMixin, RevealableSystemMixin)
+  extends mixClasses(
+    CleanedEffectSystem,
+    AdvanceableSystemMixin,
+    ConsumableSystemMixin,
+    MetaphysicsSystemMixin,
+    RevealableSystemMixin,
+  )
 {
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {

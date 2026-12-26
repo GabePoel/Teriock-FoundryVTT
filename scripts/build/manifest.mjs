@@ -103,7 +103,7 @@ const MERGED = {
 /** @satisfies {Record<string, Record<string, SanitizationData>>} */
 const DOCUMENT_TYPES = {
   ActiveEffect: {
-    ability: mergeObjects(MIXINS.adjustable, MIXINS.gmNotes, MERGED.makesEffect),
+    ability: mergeObjects(MIXINS.adjustable, MIXINS.advanceable, MIXINS.gmNotes, MERGED.makesEffect),
     attunement: MIXINS.gmNotes,
     condition: mergeObjects(MERGED.applicable, MIXINS.morph),
     consequence: mergeObjects(MERGED.applicable, MIXINS.associations, MIXINS.morph),
@@ -113,8 +113,8 @@ const DOCUMENT_TYPES = {
     holiday: mergeObjects(MERGED.applicable, MIXINS.morph),
     imbuement: MERGED.applicable,
     insanity: MERGED.applicable,
-    property: mergeObjects(MIXINS.adjustable, MERGED.applicable),
-    resource: MIXINS.gmNotes,
+    property: mergeObjects(MIXINS.adjustable, MIXINS.advanceable, MERGED.applicable),
+    resource: mergeObjects(MIXINS.advanceable, MIXINS.gmNotes),
   },
   Actor: {
     creature: MERGED.parent,

@@ -33,6 +33,12 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
       max: new FormulaField({ deterministic: true, initial: "", placeholder: _loc("COMMON.None") }),
       min: new FormulaField({ deterministic: true, initial: "1", placeholder: "0" }),
       name: new fields.StringField(),
+      target: new fields.StringField({
+        blank: false,
+        choices: TERIOCK.CONFIG.advancement.targets,
+        initial: "self",
+        required: true,
+      }),
     });
   }
 
@@ -44,7 +50,7 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
 
   /** @inheritDoc */
   get _formPaths() {
-    return ["name", "description", "min", "max"];
+    return ["name", "description", "target", "min", "max"];
   }
 
   /** @inheritDoc */
@@ -70,6 +76,14 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
   }
 
   /**
+   * Whether options go on something other than the document this belongs to.
+   * @returns {boolean}
+   */
+  get isExternal() {
+    return this.targetDocument !== this.getNearestDocument();
+  }
+
+  /**
    * Whether this still needs a choice to be made.
    * @returns {boolean}
    */
@@ -78,13 +92,28 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
   }
 
   /** @inheritDoc */
+  get isViewer() {
+    const document = this.getNearestDocument();
+    return super.isViewer && !document.isSecret && (document.system.revealed !== false || game.user.isGM);
+  }
+
+  /** @inheritDoc */
   get subtitle() {
     return this.name;
   }
 
+  /**
+   * The document that options go on.
+   * @returns {TeriockActiveEffect|TeriockActor|TeriockItem|null}
+   */
+  get targetDocument() {
+    return this.getNearestDocument(TERIOCK.CONFIG.advancement.targets[this.target].documentName);
+  }
+
   /** @inheritDoc */
   get toggles() {
-    return {};
+    const { competence } = super.toggles;
+    return competence ? { competence } : {};
   }
 
   /**
@@ -120,7 +149,9 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
 
   /**
    * Make this choice again on a document that already exists.
+   * @param {object} [_options]
+   * @param {boolean} [_options.auto] - Skip asking if there's nothing to decide.
    * @returns {Promise<void>}
    */
-  async runOnDocument() {}
+  async runOnDocument(_options = {}) {}
 }

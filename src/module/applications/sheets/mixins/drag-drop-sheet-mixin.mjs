@@ -1,4 +1,4 @@
-import { mixClasses } from "../../../utils/_module.mjs";
+import { mixClasses, runExternalAdvancements } from "../../../utils/_module.mjs";
 import { DragDropApplicationMixin } from "../../api/mixins/_module.mjs";
 import { TeriockDragDrop, TeriockTextEditor } from "../../ux/_module.mjs";
 
@@ -173,7 +173,8 @@ export default function DragDropSheetMixin(Base) {
           teriock: { notifyOnFailure: true },
         });
       }
-      await foundry.documents.modifyBatch(operations.filter(Boolean));
+      const [created] = await foundry.documents.modifyBatch(operations.filter(Boolean));
+      if (interactive) { await runExternalAdvancements(created ?? []); }
     }
 
     /**

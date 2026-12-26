@@ -1,0 +1,131 @@
+_id: BGLXaYV4FEFVnjiD
+_key: "!items!BGLXaYV4FEFVnjiD"
+effects:
+  - _id: 8Tot4TGezv1XsjwC
+    _key: "!items.effects!BGLXaYV4FEFVnjiD.8Tot4TGezv1XsjwC"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.e0a69565292eb4bc
+    description: >-
+      <p>You enchant an area no larger than 30 feet in any direction. As you enchant this area, you must choose whether
+      it is a zone of "light" or "darkness".</p><dl><dt>Light</dt><dd>The zone is fully illuminated with magical light.
+      Within the zone, @Pack[teriock.creatures]{creatures} are @Identifier[keyword:immunity]{immune} to being
+      @Identifier[condition:hidden]{hidden}, cease being @Identifier[condition:hidden]{hidden} if they already were, and
+      no shadows are cast. @Pack[teriock.creatures]{Creatures} are also @Identifier[keyword:immunity]{immune} be
+      becoming @Identifier[condition:blind]{blind} within the zone although this does not clear ongoing
+      @Identifier[condition:blind]{blindness} @Identifier[core:effects]{effects} unless they were caused by darkness.
+      Zones of light are the only cases where [[lookup @this.doc.name]] that counts as an
+      @Identifier[effect:immunity]{immunity effect}.</dd><dt>Darkness</dt><dd>The zone is filled with magical darkness.
+      All @Pack[teriock.creatures]{creatures} within the zone are @Identifier[condition:blind]{blinded} and cannot see
+      anything.</dd></dl><section class="teriock-section" data-section="heightened"><p>For each additional
+      @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of this effect
+      increases by 24 hours.</p></section>
+    img: systems/teriock/src/assets/thumbnails/ability/zone-of-light-or-darkness.webp
+    name: Zone of Light or Darkness
+    system:
+      automations:
+        - _id: 72ce567009179bea
+          disabledToggles:
+            - resultsAlt
+            - resultsAltCrit
+            - unheightened
+          duration:
+            raw: "@h"
+            unit: day
+          type: duration
+        - _id: Iqqb2wxXiTR3uaxQ
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:zone-of-light-or-darkness-light-area-effect
+              type: applyActiveEffect
+            - disabled: false
+              name: Adjust Darkness Level
+              system:
+                mode: 1
+                modifier: 1
+              type: adjustDarknessLevel
+          deleteOnTurnChange: false
+          display:
+            label: Place Light Zone
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+        - _id: vocYU6HJVV7YKixD
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:zone-of-light-or-darkness-dark-area-effect
+              type: applyActiveEffect
+            - disabled: false
+              name: Adjust Darkness Level
+              system:
+                mode: 2
+                modifier: 1
+              type: adjustDarknessLevel
+          deleteOnTurnChange: false
+          display:
+            label: Place Dark Zone
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+      costs:
+        primary:
+          mp: "1"
+      delivery: hand
+      duration:
+        raw: "8"
+        unit: hour
+      effectTypes:
+        - immunity
+      elements:
+        - nature
+      executionTime:
+        base: 10 Minutes
+        slow:
+          raw: "10"
+          unit: minute
+      interaction: manifest
+      kind: wondrous
+      maneuver: slow
+      powerSources:
+        - divine
+      preservedPaths:
+        - system.powerSources
+      provisions:
+        - heightenable
+        - ritual
+        - rotator
+        - spell
+        - standard
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Zone of Light or Darkness
+      slug: zone-of-light-or-darkness
+      targets:
+        - area
+    type: ability
+folder: IBkKKrOK7ZJ6Xgps
+img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
+name: Celestial Zone of Divinity
+system:
+  description: <p>@Embed[ability:zone-of-divinity tables=false inline description]</p>
+  domains:
+    - celestial
+  effectTypes:
+    - contract
+  maxAv: 4
+  powerSources:
+    - divine
+  rotators: false
+  slug: celestial-zone-of-divinity
+type: blessing

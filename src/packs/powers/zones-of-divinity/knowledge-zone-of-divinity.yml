@@ -1,0 +1,96 @@
+_id: DygnED9hfHiiEmkP
+_key: "!items!DygnED9hfHiiEmkP"
+effects:
+  - _id: ahtuxRcW07EvL7Ap
+    _key: "!items.effects!DygnED9hfHiiEmkP.ahtuxRcW07EvL7Ap"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.2df0fe3db5f1d113
+    description: >-
+      <p>You enchant an area no larger than 30 feet in any direction. @Pack[teriock.creatures]{Creatures} within this
+      area that are lower @Identifier[core:leveling-up]{level} than you cannot knowingly lie. Any other
+      @Pack[teriock.creatures]{creature} must make a [[/tc courtier]]{courtier check} with a
+      @Identifier[core:difficulty-class]{DC} equal to the difference between your @Identifier[core:leveling-up]{level}
+      and theirs when they enter. If they fail, they cannot knowingly lie. You do not know the results of the
+      @Identifier[core:tradecrafts]{check}.</p><section class="teriock-section" data-section="heightened"><p>For each
+      additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the @Identifier[core:duration]{duration} of
+      this effect increases by 24 hours.</p></section>
+    img: systems/teriock/src/assets/thumbnails/ability/circle-of-truth.webp
+    name: Circle of Truth
+    system:
+      automations:
+        - _id: 72ce567009179bea
+          disabledToggles:
+            - resultsAlt
+            - resultsAltCrit
+            - unheightened
+          duration:
+            raw: "@h"
+            unit: day
+          type: duration
+        - _id: thCrNraSJvwCoJKW
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:circle-of-truth-area-effect
+              type: applyActiveEffect
+          deleteOnTurnChange: false
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+      costs:
+        primary:
+          mp: "1"
+      delivery: hand
+      duration:
+        raw: "8"
+        unit: hour
+      effectTypes:
+        - truth-detecting
+      elements:
+        - life
+        - storm
+      executionTime:
+        base: 10 Minutes
+        slow:
+          raw: "10"
+          unit: minute
+      interaction: manifest
+      kind: wondrous
+      maneuver: slow
+      powerSources:
+        - divine
+      preservedPaths:
+        - system.powerSources
+      provisions:
+        - heightenable
+        - ritual
+        - rotator
+        - spell
+        - standard
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Circle of Truth
+      slug: circle-of-truth
+      targets:
+        - area
+    type: ability
+folder: IBkKKrOK7ZJ6Xgps
+img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
+name: Knowledge Zone of Divinity
+system:
+  description: <p>@Embed[ability:zone-of-divinity tables=false inline description]</p>
+  domains:
+    - knowledge
+  effectTypes:
+    - contract
+  maxAv: 4
+  powerSources:
+    - divine
+  rotators: false
+  slug: knowledge-zone-of-divinity
+type: blessing

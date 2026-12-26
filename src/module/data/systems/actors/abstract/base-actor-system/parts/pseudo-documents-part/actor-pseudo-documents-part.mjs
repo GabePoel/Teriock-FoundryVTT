@@ -46,6 +46,23 @@ export default function ActorPseudoDocumentsPart(Base) {
     }
 
     /**
+     * Active advancements on this actor's documents that the user is allowed to see.
+     * @returns {Advancement[]}
+     */
+    get visibleAdvancements() {
+      return [...this.parent.items, ...this.parent.allApplicableEffects()].flatMap(d =>
+        d.system.advancements?.active ?? []
+      ).filter(a => a.isViewer);
+    }
+
+    /** @inheritDoc */
+    _getTipErrors() {
+      return Object.assign(super._getTipErrors(), {
+        openAdvancement: () => this.visibleAdvancements.some(a => a.isOpen),
+      });
+    }
+
+    /**
      * UUIDs of the widgets with a `qualify` trigger that don't currently meet their trigger qualifiers.
      * @returns {Set<string>}
      */

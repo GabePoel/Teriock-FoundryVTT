@@ -122,6 +122,23 @@ export async function getEnsureNoChildrenOperations(document, identifiers) {
 }
 
 /**
+ * Run the advancements among added documents that put their options on something else. These have to wait until their
+ * documents exist because that's what determines their targets.
+ * @param {(TeriockActiveEffect|TeriockItem)[]} documents
+ * @returns {Promise<void>}
+ */
+export async function runExternalAdvancements(documents) {
+  const subs = await Promise.all(documents.map(d => d.allSubs.getContents()));
+  const added = new Set([...documents, ...subs.flat()].flatMap(d => [d, ...(d.effects ?? [])]));
+  const advancements = Array.from(added).filter(d => !d.isReference).flatMap(d => d.system.advancements?.active ?? [])
+    .filter(a => a.isViewer && a.isExternal && a.targetDocument);
+  for (const { uuid } of advancements) {
+    const advancement = await fromUuid(uuid);
+    await advancement?.runOnDocument({ auto: true });
+  }
+}
+
+/**
  * Infer the `documentName` for a common document from its UUID or creation data.
  * @param {object|UUID} data
  * @returns {"ActiveEffect" | "Item" | null}

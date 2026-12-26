@@ -106,18 +106,6 @@ export default function ChildSystemMixin(Base) {
     }
 
     /**
-     * Localized error messages for `ChildSystem.displayTips`.
-     * @returns {Set<string>}
-     */
-    #getTipErrorMessages() {
-      return new Set(
-        Object.entries(this._getTipErrors()).filter(([k, v]) =>
-          !game.settings.get("teriock", "hiddenErrorMessages").has(k) && v()
-        ).map(([k, _v]) => k),
-      ).map(k => TERIOCK.CONFIG.tip.error[k].message);
-    }
-
-    /**
      * Localized suppression messages for `ChildSystem.displayTips`.
      * @returns {Set<string>}
      */
@@ -202,7 +190,7 @@ export default function ChildSystemMixin(Base) {
     get displayTips() {
       return [
         ...[...this.#getTipSuppressionMessages()].map(text => ({ level: "warning", text })),
-        ...[...this.#getTipErrorMessages()].map(text => ({ level: "error", text })),
+        ...super.displayTips,
       ];
     }
 
@@ -248,15 +236,6 @@ export default function ChildSystemMixin(Base) {
       options.actor ??= this.actor;
       options.source = this.parent;
       await this.constructor.executionClass.create(data, options);
-    }
-
-    /**
-     * Errors are just messages don't affect functionality. Each one has a notification message registered in the tip
-     * config and a method to call to check if this has an error.
-     * @returns {Record<Teriock.Config.ErrorMessageKey, () => boolean}
-     */
-    _getTipErrors() {
-      return {};
     }
 
     /**

@@ -3,6 +3,7 @@ import { FormulaField, SlugField } from "../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../fields/tools/builders.mjs";
 import {
   AdjustableSystemMixin,
+  AdvanceableSystemMixin,
   AffinableSystemMixin,
   ConsumableSystemMixin,
   GrantedSystemMixin,
@@ -19,6 +20,7 @@ import { CleanedEffectSystem } from "../abstract/_module.mjs";
  *
  * @extends {CleanedEffectSystem}
  * @mixes AdjustableSystem
+ * @mixes AdvanceableSystem
  * @mixes AffinableSystem
  * @mixes ConsumableSystem
  * @mixes GrantedSystem
@@ -29,6 +31,7 @@ export default class PropertySystem
   extends mixClasses(
     CleanedEffectSystem,
     AdjustableSystemMixin,
+    AdvanceableSystemMixin,
     AffinableSystemMixin,
     ConsumableSystemMixin,
     GrantedSystemMixin,

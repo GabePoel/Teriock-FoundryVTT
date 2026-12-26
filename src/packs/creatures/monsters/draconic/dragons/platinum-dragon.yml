@@ -981,28 +981,31 @@ items:
         name: Elder Sorcery Creation
         system:
           _sup: iIUkyxFtzwl6Ylyh
-          automations:
-            - _id: akT2v3Q61GzX1nbh
-              attachToEffect: false
-              constructionNodes:
-                - _id: 4b650ad4b6c61747
-                  globalIdentifiers:
-                    - sorcery:created-elder-sorceries
-                  type: base
-              type: addDocuments
-            - _id: WBvjNFpKtMRAX7Br
-              attachToEffect: false
-              constructionNodes:
-                - _id: 43bec888c0e1e5c5
-                  globalIdentifiers:
-                    - sorcery:learned-elder-sorceries
-                  type: base
+          advancements:
+            - _id: oxz7M6BN8UO5TAfu
+              description: >-
+                <p>Would you like to add a document to store created @Identifier[core:elder-sorcery]
+                @Identifier[keyword:spell]{spells}?</p>
+              globalIdentifiers:
+                - sorcery:created-elder-sorceries
+              name: Created Elder Sorceries
+              target: actor
+              type: children
+              unique: true
+            - _id: Iu9COtyHkTTxBCJs
+              description: >-
+                <p>Would you like to add a document to store learned @Identifier[core:elder-sorcery]
+                @Identifier[keyword:spell]{spells}?</p>
               disabledToggles:
                 - competenceNone
                 - competenceProficient
-                - resultsAlt
-                - resultsAltCrit
-              type: addDocuments
+              globalIdentifiers:
+                - sorcery:learned-elder-sorceries
+              name: Learned Elder Sorceries
+              target: actor
+              type: children
+              unique: true
+          automations:
             - _id: 6KfNYKPsotBjQs6Z
               common:
                 - elderSorcery
@@ -2595,20 +2598,16 @@ items:
         img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
         name: Zone of Divinity
         system:
-          automations:
-            - _id: Uk69rBV0JHltBPrO
-              attachToEffect: false
-              constructionNodes:
-                - _id: ce0162666512d9fe
-                  globalIdentifiers:
-                    - blessing:zone-of-divinity
-                  type: base
-                - _id: f9e25812c8135ef5
-                  all: true
-                  multi: true
-                  parentId: ce0162666512d9fe
-                  type: base
-              type: addDocuments
+          advancements:
+            - _id: wE9NyTZIiw0KzZj2
+              description: <p>Select the blessing corresponding to your divinity's @Identifier[core:domains]{domain}.</p>
+              globalUuids:
+                - Compendium.teriock.powers.Folder.IBkKKrOK7ZJ6Xgps
+              max: "1"
+              name: Zone of Divinity Domain
+              target: actor
+              type: children
+              unique: true
           competence:
             raw: 1
           delivery: self

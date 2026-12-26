@@ -1,0 +1,101 @@
+_id: JDdYnJ1YZZeAWNSw
+_key: "!items!JDdYnJ1YZZeAWNSw"
+effects:
+  - _id: v8JVuJoYBv2zptUZ
+    _key: "!items.effects!JDdYnJ1YZZeAWNSw.v8JVuJoYBv2zptUZ"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.9c8344f3a305d048
+    description: >-
+      <p>You enchant an area no larger than 30 feet in any direction. If desired, this area provides
+      @Identifier[core:cover]{half cover}. Any @Pack[teriock.creatures]{creature} @Identifier[core:movement]{moving} at
+      least 5 feet through this area must make a @Identifier[core:strength]{STR} @Identifier[interaction:feat]{feat
+      save} or become @Identifier[condition:snared]{snared}. At the start of each of the
+      @Identifier[core:targets]{target's} @Identifier[core:turns]{turns}, they roll [[/roll 2d4]]{2d4}. If either of
+      these dice roll a 4, this effect ends. In addition, any @Pack[teriock.creatures]{creature}
+      @Identifier[core:movement]{moving} through this area takes [[/damage 1d4[vine]]]{1d4 vine}
+      @Identifier[core:damage]{damage} for every 5 feet they move through it.</p><section class="teriock-section"
+      data-section="heightened"><p>For each additional @Identifier[core:hit-points-and-mana-points]{MP} spent, the
+      @Identifier[core:duration]{duration} of this effect increases by 24 hours.</p></section>
+    img: systems/teriock/src/assets/thumbnails/ability/tangle-zone.webp
+    name: Tangle Zone
+    system:
+      automations:
+        - _id: HrsTSy1REh3dsvIo
+          type: cover
+        - _id: 72ce567009179bea
+          disabledToggles:
+            - resultsAlt
+            - resultsAltCrit
+            - unheightened
+          duration:
+            raw: "@h"
+            unit: day
+          type: duration
+        - _id: kIuEh8irSpHGyM6y
+          attachToToken: false
+          behaviors:
+            - disabled: false
+              name: Apply Active Effect
+              system:
+                identifiers:
+                  - consequence:tangle-zone-area-effect
+              type: applyActiveEffect
+            - disabled: false
+              name: Difficult Terrain
+              type: difficultTerrain
+          deleteOnTurnChange: false
+          expandWithToken: false
+          radius: "30"
+          restriction:
+            enabled: true
+          type: region
+      costs:
+        primary:
+          mp: "1"
+      delivery: hand
+      duration:
+        raw: "8"
+        unit: hour
+      elements:
+        - nature
+      executionTime:
+        base: 10 Minutes
+        slow:
+          raw: "10"
+          unit: minute
+      interaction: manifest
+      kind: wondrous
+      maneuver: slow
+      powerSources:
+        - divine
+        - primal
+      preservedPaths:
+        - system.powerSources
+      provisions:
+        - heightenable
+        - ritual
+        - rotator
+        - spell
+        - standard
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Tangle Zone
+      slug: tangle-zone
+      targets:
+        - area
+    type: ability
+folder: IBkKKrOK7ZJ6Xgps
+img: systems/teriock/src/assets/thumbnails/ability/zone-of-divinity.webp
+name: Nature Zone of Divinity
+system:
+  description: <p>@Embed[ability:zone-of-divinity tables=false inline description]</p>
+  domains:
+    - nature
+  effectTypes:
+    - contract
+  maxAv: 4
+  powerSources:
+    - divine
+  rotators: false
+  slug: nature-zone-of-divinity
+type: blessing

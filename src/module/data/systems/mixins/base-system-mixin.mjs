@@ -195,7 +195,9 @@ export default function BaseSystemMixin(Base) {
      * @returns {Teriock.UI.Tip[]}
      */
     get displayTips() {
-      return [];
+      return Object.entries(this._getTipErrors()).filter(([k, v]) =>
+        !game.settings.get("teriock", "hiddenErrorMessages").has(k) && v()
+      ).map(([k]) => ({ level: "error", text: TERIOCK.CONFIG.tip.error[k].message }));
     }
 
     /**
@@ -271,6 +273,15 @@ export default function BaseSystemMixin(Base) {
      */
     get widgetToggles() {
       return [];
+    }
+
+    /**
+     * Errors are just messages that don't affect functionality. Each one has a notification message registered in the
+     * tip config and a method to call to check if this has an error.
+     * @returns {Record<Teriock.Config.ErrorMessageKey, () => boolean>}
+     */
+    _getTipErrors() {
+      return {};
     }
 
     /**
