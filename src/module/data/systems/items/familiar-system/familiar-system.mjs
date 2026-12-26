@@ -46,12 +46,12 @@ export default class FamiliarSystem extends ContractItemSystem {
     const [kindChip, ...chips] = super.chips;
     return [
       kindChip,
-      actor && { icon: icons.familiar.actor, label: actor.name, tooltip: "TYPES.Item.familiar" },
+      actor && { icon: icons.familiar.actor, label: actor.name, tooltip: "TERIOCK.FAMILIAR.FIELDS.actorUuid.label" },
       this.creatureType
       && {
         icon: icons.document.creature,
         label: getName(`creature:${this.creatureType}`),
-        tooltip: "TYPES.Item.familiar",
+        tooltip: "TERIOCK.FAMILIAR.FIELDS.creatureType.label",
       },
       ...chips,
     ].filter(Boolean);

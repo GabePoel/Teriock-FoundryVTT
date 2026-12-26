@@ -71,15 +71,16 @@ export default class MountSystem
 
   /** @inheritDoc */
   get chips() {
+    const icons = TERIOCK.DISPLAY.icons.manifest;
     return [
       this._kindChip,
-      ...this._statChips,
       this.creatureType
       && {
-        icon: TERIOCK.DISPLAY.icons.manifest.document.creature,
+        icon: icons.document.creature,
         label: getName(`creature:${this.creatureType}`),
         tooltip: "TERIOCK.MOUNT.FIELDS.creatureType.label",
       },
+      ...this._statChips,
       this._shouldShowTier && this._attunableChip,
       ...this._priceChips,
       ...this._taxonomyChips,
