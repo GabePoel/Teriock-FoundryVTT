@@ -131,7 +131,7 @@ export async function runExternalAdvancements(documents) {
   const subs = await Promise.all(documents.map(d => d.allSubs.getContents()));
   const added = new Set([...documents, ...subs.flat()].flatMap(d => [d, ...(d.effects ?? [])]));
   const advancements = Array.from(added).filter(d => !d.isReference).flatMap(d => d.system.advancements?.active ?? [])
-    .filter(a => a.isViewer && a.isExternal && a.targetDocument);
+    .filter(a => a.isViewer && a.targetDocument && (a.isExternal || added.has(a.getNearestDocument().elder)));
   for (const { uuid } of advancements) {
     const advancement = await fromUuid(uuid);
     await advancement?.runOnDocument({ auto: true });

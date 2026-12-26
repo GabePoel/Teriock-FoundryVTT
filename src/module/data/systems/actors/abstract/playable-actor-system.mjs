@@ -17,6 +17,16 @@ export default class PlayableActorSystem extends BaseActorSystem {
   static metadata = mergeMetadata(super.metadata, { defaultChildIdentifiers: ["rank:journeyman"] });
 
   /** @inheritDoc */
+  _getTipErrors() {
+    const { rank, species } = this.parent.previewedTypes;
+    return Object.assign(super._getTipErrors(), {
+      missingRanks: () =>
+        rank.filter(r => !r.system.innate && r.system.archetype !== "everyman").length < this.scaling.rank,
+      missingSpecies: () => !species.length,
+    });
+  }
+
+  /** @inheritDoc */
   async _preCreate(data, options, user) {
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }

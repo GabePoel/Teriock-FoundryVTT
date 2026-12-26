@@ -42,6 +42,16 @@ const suppression = {
 };
 
 const error = {
+  missingRanks: {
+    label: "TERIOCK.ERROR.missingRanks.label",
+    message: "TERIOCK.ERROR.missingRanks.message",
+    tab: "classes",
+  },
+  missingSpecies: {
+    label: "TERIOCK.ERROR.missingSpecies.label",
+    message: "TERIOCK.ERROR.missingSpecies.message",
+    tab: "powers",
+  },
   openAdvancement: { label: "TERIOCK.ERROR.openAdvancement.label", message: "TERIOCK.ERROR.openAdvancement.message" },
   overCarriedCount: {
     label: "TERIOCK.ERROR.overCarriedCount.label",

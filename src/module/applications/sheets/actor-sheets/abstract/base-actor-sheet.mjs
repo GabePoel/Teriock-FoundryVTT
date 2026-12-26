@@ -66,4 +66,16 @@ export default class BaseActorSheet
     context.tab = context.tabs?.[partId];
     return context;
   }
+
+  /** @inheritDoc */
+  _prepareTabs(group) {
+    const tabs = super._prepareTabs(group);
+    const tips = Object.groupBy(this.document.system.getVisibleTips("sheets"), tip => tip.tab ?? "details");
+    const highlight = game.settings.get("teriock", "highlightTabTips");
+    for (const tab of Object.values(tabs)) {
+      tab.tips = tips[tab.id];
+      if (tab.tips && highlight) { tab.cssClass = [tab.cssClass, "attention"].filterJoin(" "); }
+    }
+    return tabs;
+  }
 }

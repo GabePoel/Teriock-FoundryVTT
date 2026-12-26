@@ -197,7 +197,11 @@ export default function BaseSystemMixin(Base) {
     get displayTips() {
       return Object.entries(this._getTipErrors()).filter(([k, v]) =>
         !game.settings.get("teriock", "hiddenErrorMessages").has(k) && v()
-      ).map(([k]) => ({ level: "error", text: TERIOCK.CONFIG.tip.error[k].message }));
+      ).map(([k]) => ({
+        level: TERIOCK.CONFIG.tip.error[k].level ?? "error",
+        tab: TERIOCK.CONFIG.tip.error[k].tab,
+        text: TERIOCK.CONFIG.tip.error[k].message,
+      }));
     }
 
     /**

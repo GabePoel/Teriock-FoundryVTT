@@ -208,6 +208,12 @@ function getMenuSettings() {
               type: Boolean,
               onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
             },
+            highlightTabTips: {
+              default: true,
+              scope: "client",
+              type: Boolean,
+              onChange: () => renderApplications(foundry.applications.api.DocumentSheetV2),
+            },
             openConditionsAsJournalEntryPages: { default: true, scope: "user", type: Boolean },
             showInfoIcons: {
               default: true,

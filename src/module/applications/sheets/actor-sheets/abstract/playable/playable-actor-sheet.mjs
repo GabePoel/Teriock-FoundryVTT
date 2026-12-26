@@ -188,17 +188,6 @@ export default class TeriockPlayableActorSheet
   };
 
   /** @inheritDoc */
-  async _onFirstRender(context, options) {
-    await super._onFirstRender(context, options);
-    if (this.document.type !== "environment" && this.document.previewedTypes.species.length === 0) {
-      ui.notifications.warn("TERIOCK.ACTOR.NoSpecies", {
-        format: { compendium: _loc(game.packs.get("teriock.species").title), name: this.document.name },
-        localize: true,
-      });
-    }
-  }
-
-  /** @inheritDoc */
   async _prepareContext(options = {}) {
     return Object.assign(await super._prepareContext(options), { environment: this.document.type === "environment" });
   }
