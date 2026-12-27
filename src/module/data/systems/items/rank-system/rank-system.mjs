@@ -69,7 +69,7 @@ export default class RankSystem
         required: true,
       }),
       number: new fields.NumberField({ initial: 0, integer: true, min: 0 }),
-      specialization: new SlugField({ types: ["specialization"] }),
+      specialization: new SlugField({ info: "core:specializations", types: ["specialization"] }),
     });
   }
 
