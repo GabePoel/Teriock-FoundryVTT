@@ -55,10 +55,8 @@ export default class BaseItemSystem
 
   /** @inheritDoc */
   static migrateData(source, options) {
-    const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { types }]) =>
-      types[this.metadata.type] ?? types.Item
-    );
-    if (!options?.partial && sections.some(([, { path }]) => path && path.slice(7) in source)) {
+    const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { path }]) => path);
+    if (!options?.partial && sections.some(([, { path }]) => path.slice(7) in source)) {
       const body = source.description ?? "";
       source.description = sections.reduce((description, [key, { path }]) => {
         const field = path.slice(7);

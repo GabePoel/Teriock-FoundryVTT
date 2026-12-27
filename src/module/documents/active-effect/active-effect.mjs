@@ -110,7 +110,7 @@ export default class TeriockActiveEffect
   /** @inheritDoc */
   static migrateData(source, options) {
     if (source.type === "ability" && source.system && !options?.partial) {
-      const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { types }]) => "ability" in types);
+      const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { path }]) => path);
       const texts = Object.fromEntries(
         sections.map(([key, { path }]) => [key, foundry.utils.getProperty(source, path)]),
       );

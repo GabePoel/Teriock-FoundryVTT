@@ -220,15 +220,14 @@ export default class AbilitySystem
 
   /** @inheritDoc */
   async getEffectData(execution, toggle) {
-    const sections = this.sections;
     const omitted = {
       fluent: !execution.competence.fluent,
       heightened: !execution.heightened,
       proficient: !execution.competence.proficient,
     };
     let description = TeriockTextEditor.cleanSections(this.parent._source.description);
-    for (const key of Object.keys(TERIOCK.CONFIG.section)) {
-      if (omitted[key] || !sections.includes(key)) { description = TeriockTextEditor.removeSection(description, key); }
+    for (const [key, omit] of Object.entries(omitted)) {
+      if (omit) { description = TeriockTextEditor.removeSection(description, key); }
     }
     for (const key of ["improvement", "limitation"]) {
       if (this[key]) { description = TeriockTextEditor.addSection(description, key, this[key]); }

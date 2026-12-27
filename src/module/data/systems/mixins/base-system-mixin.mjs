@@ -260,18 +260,6 @@ export default function BaseSystemMixin(Base) {
     }
 
     /**
-     * Description sections this document can hold.
-     * @returns {string[]}
-     */
-    get sections() {
-      const { documentName, type } = this.metadata;
-      return Object.entries(TERIOCK.CONFIG.section).filter(([, { types }]) => {
-        const allowed = types[type] ?? types[documentName];
-        return typeof allowed === "function" ? allowed(this) : allowed;
-      }).map(([key]) => key);
-    }
-
-    /**
      * The toggles that will be displayed on widget pseudo-documents.
      * @returns {Teriock.Widgets.WidgetToggleEntry[]}
      */

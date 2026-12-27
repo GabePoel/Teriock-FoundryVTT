@@ -235,7 +235,6 @@ declare global {
       label: string;
       labelData?: Record<string, string>;
       path?: string;
-      types: Record<string, ((system: AbilitySystem) => boolean) | boolean>;
       title?: (system?: AbilitySystem) => string;
     };
 
