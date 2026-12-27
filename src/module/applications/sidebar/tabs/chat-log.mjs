@@ -20,13 +20,10 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
         registry[id] = {
           rgx: new RegExp(`^(/${id}(?:\\s+|$))([^]*)`, "i"),
           fn(_commandString, match) {
+            const actor = game.actors.default;
             const payload = match[2] ? match[2].trim() : "";
             const commands = game.teriock.commands;
-            commands.run(
-              key,
-              entry.shared ? game.actors.rollers : game.actors.selected,
-              commands.buildOptions(payload, key),
-            );
+            commands.run(key, actor ? [actor] : [], commands.buildOptions(payload, key));
             return false;
           },
         };
