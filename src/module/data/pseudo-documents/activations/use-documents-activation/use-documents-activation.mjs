@@ -45,7 +45,7 @@ export default class UseDocumentsActivation extends mixClasses(BaseActivation, S
     const documents = await this.selectDocuments();
     if (!documents) { return; }
     for (const actor of this.actors) {
-      await Promise.all(documents.map(d => d.use({ ...this.options, actor, event: this.event })));
+      for (const d of documents) { await d.use({ ...this.options, actor, event: this.event }); }
     }
     return documents;
   }

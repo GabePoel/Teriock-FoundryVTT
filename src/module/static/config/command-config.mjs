@@ -116,7 +116,7 @@ function buildStatusRollData(status) {
  */
 function each(fn) {
   return async (actors, options) => {
-    await Promise.all(actors.map(a => fn(a, options)));
+    for (const a of actors) { await fn(a, options); }
   };
 }
 
@@ -139,7 +139,7 @@ function select(method, filter, title, types = ["equipment"]) {
       },
     );
     if (!chosen) { return; }
-    await Promise.all(chosen.map(d => d.system[method]()));
+    for (const d of chosen) { await d.system[method](); }
   });
 }
 
@@ -610,7 +610,7 @@ const commandConfig = {
     rollData: options => ["damage.hack", ...buildStatusRollData(hackConfig[options?.part || "arm"].statuses[0])],
   },
   heal: {
-    execute: each((a, o) => teriock.applications.dialogs.HealManager.create(a, o)),
+    execute: each((a, o) => teriock.applications.dialogs.HealManager.prompt(a, o)),
     icon: icons.manifest.effect.heal,
     label: "TERIOCK.COMMAND.Heal.label",
     playable: true,
@@ -749,7 +749,7 @@ const commandConfig = {
     label: options => _loc(affinityConfig.types[options?.type ?? "resistance"].button),
   },
   revitalize: {
-    execute: each((a, o) => teriock.applications.dialogs.RevitalizeManager.create(a, o)),
+    execute: each((a, o) => teriock.applications.dialogs.RevitalizeManager.prompt(a, o)),
     icon: icons.manifest.effect.revitalize,
     label: "TERIOCK.COMMAND.Revitalize.label",
     playable: true,
@@ -937,7 +937,7 @@ const commandConfig = {
         options.proficient = Number(options.competence) >= COMPETENCE_LEVELS.PROFICIENT;
         options.fluent = Number(options.competence) >= COMPETENCE_LEVELS.FLUENT;
       }
-      await Promise.all(actors.map(async actor => {
+      for (const actor of actors) {
         const local = await findBestDocument(options.key, actor);
         const documents = local ? [local] : await resolveDocuments([options.key], { ...options, expandFolders: true });
         if (!documents.length) {
@@ -945,14 +945,14 @@ const commandConfig = {
             format: { actor: actor.name, lookup: options.key },
             localize: true,
           });
-          return;
+          continue;
         }
         const chosen = documents.length > 1
           ? await teriock.applications.dialogs.DocumentSelector.selectMulti(documents)
           : documents;
-        if (!chosen) { return; }
-        await Promise.all(chosen.map(d => d.use({ ...options, actor })));
-      }));
+        if (!chosen) { continue; }
+        for (const d of chosen) { await d.use({ ...options, actor }); }
+      }
     },
     icon: options => options?.icon || getIcon(options?.key),
     label: options => {

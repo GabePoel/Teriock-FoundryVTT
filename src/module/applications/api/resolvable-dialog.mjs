@@ -30,11 +30,7 @@ export default class ResolvableDialog extends mixClasses(TeriockApplication, Tem
     await this.close();
   }
 
-  /**
-   * Show the dialog and wait for interaction to complete.
-   * @param {*} args
-   * @returns {Promise<*>}
-   */
+  /** @inheritDoc */
   static async prompt(...args) {
     const app = await this.create(...args);
     return app._result;

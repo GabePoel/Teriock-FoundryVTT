@@ -108,9 +108,7 @@ export default class AddDocumentsAutomation
     const roots = this.interactInExecution ? await this.getNodes() : this.rootNodes;
     if (!roots) { return []; }
     let nodes = roots.flatMap(n => [n, ...n.allChildNodes.contents]);
-    if (this.interactInExecution) {
-      nodes = await Promise.all(nodes.map(n => n.getDeterministicCopy(options)));
-    }
+    if (this.interactInExecution) { nodes = await Array.fromAsync(nodes, n => n.getDeterministicCopy(options)); }
     return [
       new AddDocumentsActivation({
         all: this.all || this.interactInExecution,
@@ -164,7 +162,7 @@ export default class AddDocumentsAutomation
     if (!roots) { return; }
     const rootIds = new Set(roots.map(n => n._id));
     let nodes = roots.flatMap(n => [n, ...n.allChildNodes.contents]);
-    if (this.interactInExecution) { nodes = await Promise.all(nodes.map(n => n.getDeterministicCopy(scope))); }
+    if (this.interactInExecution) { nodes = await Array.fromAsync(nodes, n => n.getDeterministicCopy(scope)); }
     this.#effectNodes = nodes.map(n => {
       const data = n.toObject();
       if (rootIds.has(data._id)) { data.parentId = null; }

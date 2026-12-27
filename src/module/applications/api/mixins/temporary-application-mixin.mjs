@@ -39,6 +39,16 @@ export default function TemporaryApplicationMixin(Base) {
     }
 
     /**
+     * Show the application and wait for interaction to complete.
+     * @param {*} args
+     * @returns {Promise<*>}
+     */
+    static async prompt(...args) {
+      const app = await this.create(...args);
+      await new Promise(resolve => app.addEventListener("close", resolve, { once: true }));
+    }
+
+    /**
      * Record of registered model instances.
      * @type {Record<string, BaseDataModel>}
      */
