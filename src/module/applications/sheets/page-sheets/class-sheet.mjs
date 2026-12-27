@@ -1,16 +1,39 @@
-import { fromIdentifier, getName, pathSorterFactory } from "../../../utils/_module.mjs";
-import BasePageSheet from "./base-page-sheet.mjs";
+import { fromIdentifier, getName, mixClasses, pathSorterFactory } from "../../../utils/_module.mjs";
+import { DragDropApplicationMixin } from "../../api/_module.mjs";
+import RuleSheet from "./rule-sheet.mjs";
 
-export default class ClassSheet extends BasePageSheet {
+/**
+ * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs";
+ */
+
+/**
+ * @extends {RuleSheet}
+ * @mixes DragDropApplication
+ * @property {TeriockJournalEntryPage<"class"|"specialization">} document
+ */
+export default class ClassSheet extends mixClasses(RuleSheet, DragDropApplicationMixin) {
   /** @type {Record<string, HandlebarsTemplatePart>} */
-  static VIEW_PARTS = { content: { template: "teriock/sheets/pages/class-view" } };
+  static VIEW_PARTS = { content: { root: true, template: "teriock/sheets/pages/class-view" } };
 
   /** @inheritDoc */
   async _prepareContext(options = {}) {
     const context = await super._prepareContext(options);
+    if (!this.isView) {
+      const { system } = this.document;
+      const inherited = game.teriock.classes.getInherited(system);
+      context.classInputs = ["archetype", "class"].filter(key => system.schema.has(key)).map(key => ({
+        field: system.schema.get(key),
+        icon: TERIOCK.DISPLAY.icons.manifest.document[key],
+        placeholder: inherited[key] ? getName(`${key}:${inherited[key]}`) : _loc("COMMON.None"),
+        value: system._source[key],
+      }));
+      return context;
+    }
+    const panel = await this.document.toPanel();
+    context.chips = (await panel.prepareContext({ associations: false, blocks: false })).chips;
     const archetype = await fromIdentifier(`archetype:${this.document.system.archetype}`);
     if (archetype) {
-      const archetypePanel = await archetype?.toPanel();
+      const archetypePanel = await archetype.toPanel();
       context.archetypePanel = await archetypePanel.prepareContext({
         chips: false,
         keepId: false,
@@ -19,20 +42,16 @@ export default class ClassSheet extends BasePageSheet {
       });
       context.archetype = getName(`archetype:${this.document.system.archetype}`).toLocaleLowerCase(game.i18n.lang);
     }
-    const ranks = (await Promise.all(Array.from(this.document.system.ranks).map(r => fromIdentifier(r)))).filter(
-      Boolean,
-    ).sort(pathSorterFactory("system.number"));
-    if (ranks.length) {
-      context.rankPanels = await Promise.all(ranks.map(async r => {
-        const panel = await r?.toPanel();
-        return panel.prepareContext({
-          blocks: false,
-          keepId: false,
-          relativeTo: this.document,
-          secrets: this.document.isOwner ?? game.user.isGM,
-        });
-      }));
-    }
+    const ranks = (await this.document.system.getRanks()).sort(pathSorterFactory("system.number"));
+    context.rankPanels = await Promise.all(ranks.map(async r => {
+      const rankPanel = await r.toPanel();
+      return rankPanel.prepareContext({
+        blocks: false,
+        keepId: false,
+        relativeTo: this.document,
+        secrets: this.document.isOwner ?? game.user.isGM,
+      });
+    }));
     return context;
   }
 }

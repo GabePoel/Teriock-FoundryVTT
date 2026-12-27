@@ -47,7 +47,6 @@ function wikiKeys(obj, titleCase = false) {
 
 const WIKI_LANG = {
   ARMAMENT: { CLASSIFICATIONS: wikiKeys(index.classification, true) },
-  CLASS: { TYPES: wikiKeys(index.class) },
   EFFECT: { STATUSES: wikiKeys(index.condition) },
   METAPHYSICS: {
     DOMAINS: wikiKeys(index.domain),

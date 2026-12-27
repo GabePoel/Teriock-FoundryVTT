@@ -31,6 +31,7 @@ export default {
     lifespan: { label: "TERIOCK.SHEETS.SECTIONS.lifespan" },
     size: { label: "TERIOCK.SHEETS.SECTIONS.size" },
     upgrades: { label: "TERIOCK.SHEETS.SECTIONS.upgrades" },
+    class: { label: "TERIOCK.SHEETS.SECTIONS.class" },
     suppression: { label: "TERIOCK.SHEETS.SECTIONS.suppression", sort: true },
     affiliation: { label: "TERIOCK.SHEETS.SECTIONS.affiliation" },
     classification: { label: "TERIOCK.SHEETS.SECTIONS.classification" },

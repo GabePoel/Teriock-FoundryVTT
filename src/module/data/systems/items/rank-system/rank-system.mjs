@@ -1,6 +1,6 @@
 import { selectDocument } from "../../../../applications/dialogs/_module.mjs";
-import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { archetypeField, classField } from "../../../fields/tools/builders.mjs";
+import { fromIdentifierSync, getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
+import { SlugField } from "../../../fields/_module.mjs";
 import {
   AffiliationSystemMixin,
   ArmorSuppressionSystemMixin,
@@ -43,38 +43,53 @@ export default class RankSystem
     initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     initialKind: "positive",
     labelPlural: "TYPES.Item.ranks",
-    sortPaths: ["system.kindIndex", "system.archetype", "system.class", "system.number", "name", "_stats.createdTime"],
+    sortPaths: [
+      "system.kindIndex",
+      "system.archetype",
+      "system.class",
+      "system.specialization",
+      "system.number",
+      "name",
+      "_stats.createdTime",
+    ],
     type: "rank",
   });
 
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      archetype: archetypeField({ blank: false, initial: "everyman", required: true }),
-      class: classField({ blank: false, initial: "journeyman", required: true }),
+      archetype: new SlugField({ info: "core:archetypes", types: ["archetype"] }),
+      class: new SlugField({ info: "core:classes", types: ["class"] }),
       innate: new fields.BooleanField(),
       maxAv: new fields.ExtendedNumberField({
         info: "core:armor-class",
-        initial: TERIOCK.CONFIG.class.defaults.maxAv,
+        initial: 2,
         integer: true,
         min: 0,
         required: true,
       }),
       number: new fields.NumberField({ initial: 0, integer: true, min: 0 }),
+      specialization: new SlugField({ types: ["specialization"] }),
     });
   }
 
   /** @inheritDoc */
   static async importDocument(createOptions = {}) {
-    const classDocument = await selectDocument("class", {
-      globalIdentifiers: Object.keys(TERIOCK.CONFIG.class.classes).map(c => `class:${c}`),
-      globalTypes: [],
-    });
+    const archetype = await selectDocument("archetype");
+    if (!archetype) { return null; }
+    const classes = await archetype.system.getClasses();
+    const classDocument = await selectDocument("class", { globalTypes: [], globalUuids: classes.map(c => c.uuid) });
     if (!classDocument) { return null; }
-    const rank = await super.importDocument(createOptions, {
-      globalIdentifiers: Array.from(classDocument.system.ranks ?? []),
-      globalTypes: [],
-    });
+    const specializations = await classDocument.system.getSpecializations();
+    const host = specializations.length
+      ? await selectDocument("specialization", {
+        globalTypes: [],
+        globalUuids: [classDocument, ...specializations].map(d => d.uuid),
+      })
+      : classDocument;
+    if (!host) { return null; }
+    const ranks = await host.system.getRanks();
+    const rank = await super.importDocument(createOptions, { globalTypes: [], globalUuids: ranks.map(r => r.uuid) });
     if (rank && createOptions.parent) {
       foundry.utils.setProperty(rank, "system.innate", createOptions.parent.documentName !== "Actor");
     }
@@ -91,12 +106,13 @@ export default class RankSystem
    * Stage needed archetypes for creation.
    */
   #stageArchetypeCreation() {
-    const archetypeConfig = TERIOCK.CONFIG.class.archetypes[this.archetype];
+    if (!this.archetype) { return; }
+    const identifier = `archetype:${this.archetype}`;
     if (
-      !archetypeConfig?.dontStage
-      && !this.actor.previewedTypes.archetype.some(a => a.identifier === `archetype:${this.archetype}`)
+      fromIdentifierSync(identifier)?.system?.import !== false
+      && !this.actor.previewedTypes.archetype.some(a => a.identifier === identifier)
     ) {
-      this.actor._staged.itemCreations.add(`archetype:${this.archetype}`);
+      this.actor._staged.itemCreations.add(identifier);
     }
   }
 
@@ -104,6 +120,7 @@ export default class RankSystem
    * Stage unneeded archetypes for deletion.
    */
   #stageArchetypeDeletion() {
+    if (!game.teriock.identifiers.initialized) { return; }
     const neededArchetypes = new Set(this.actor.previewedTypes.rank.map(r => r.system.archetype));
     for (const a of this.actor.previewedTypes.archetype) {
       if (!neededArchetypes.has(a.system.slug)) { this.actor._staged.itemDeletions.add(a.id); }
@@ -112,15 +129,16 @@ export default class RankSystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    const classes = Object.entries(TERIOCK.CONFIG.class.classes).filter(([, c]) =>
-      c.archetype === this._source.archetype
-    );
+    const inherited = game.teriock.classes.getInherited(this);
     return [
       ...super._displayInputs,
-      "system.innate",
-      { info: `archetype:${this.archetype}`, path: "system.archetype" },
-      { choices: Object.fromEntries(classes), info: `class:${this.class}`, path: "system.class" },
-      "system.number",
+      ...["archetype", "class", "specialization"].map(key => ({
+        fieldset: "class",
+        path: `system.${key}`,
+        placeholder: inherited[key] ? getName(`${key}:${inherited[key]}`) : _loc("COMMON.None"),
+      })),
+      { fieldset: "class", path: "system.number" },
+      { fieldset: "class", path: "system.innate" },
     ];
   }
 
@@ -134,12 +152,24 @@ export default class RankSystem
     const [kindChip, ...chips] = super.chips;
     return [
       kindChip,
-      {
-        icon: TERIOCK.CONFIG.class.archetypes[this.archetype]?.icon,
+      this.archetype
+      && {
+        icon: TERIOCK.DISPLAY.icons.manifest.document.archetype,
         label: getName(`archetype:${this.archetype}`),
         tooltip: "TERIOCK.RANK.FIELDS.archetype.label",
       },
-      { icon: this.classIcon, label: getName(`class:${this.class}`), tooltip: "TERIOCK.RANK.FIELDS.class.label" },
+      this.class
+      && {
+        icon: TERIOCK.DISPLAY.icons.manifest.document.class,
+        label: getName(`class:${this.class}`),
+        tooltip: "TERIOCK.RANK.FIELDS.class.label",
+      },
+      this.specialization
+      && {
+        icon: TERIOCK.DISPLAY.icons.manifest.document.specialization,
+        label: getName(`specialization:${this.specialization}`),
+        tooltip: "TERIOCK.RANK.FIELDS.specialization.label",
+      },
       {
         icon: TERIOCK.DISPLAY.icons.manifest.document.rank,
         label: _loc("TERIOCK.RANK.Rank", { value: this.number }),
@@ -147,20 +177,18 @@ export default class RankSystem
       },
       ...this._statChips,
       ...chips,
-    ];
-  }
-
-  /**
-   * The icon for this rank's class.
-   * @returns {string}
-   */
-  get classIcon() {
-    return TERIOCK.CONFIG.class.classes[this.class]?.icon;
+    ].filter(Boolean);
   }
 
   /** @inheritDoc */
   _canToggleStatDice(stat) {
     return super._canToggleStatDice(stat) && !this.innate;
+  }
+
+  /** @inheritDoc */
+  _initialize(options = {}) {
+    super._initialize(options);
+    this.prepareClassData();
   }
 
   /** @inheritDoc */
@@ -178,9 +206,9 @@ export default class RankSystem
   /** @inheritDoc */
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
-    // A class change carries an archetype change with it.
-    const archetypeChanged = foundry.utils.hasProperty(changed, "system.archetype")
-      || foundry.utils.hasProperty(changed, "system.class");
+    const archetypeChanged = ["archetype", "class", "specialization"].some(k =>
+      foundry.utils.hasProperty(changed, `system.${k}`)
+    );
     if (this.parent.checkEditor(userId) && this.actor && archetypeChanged) {
       this.#stageArchetypeCreation();
       this.#stageArchetypeDeletion();
@@ -188,35 +216,17 @@ export default class RankSystem
   }
 
   /** @inheritDoc */
-  async _preUpdate(changes, options, user) {
-    const yes = await super._preUpdate(changes, options, user);
-    if (yes === false) { return false; }
-
-    const archetype = foundry.utils.getProperty(changes, "system.archetype");
-    const classes = TERIOCK.CONFIG.class.classes;
-    const cls = foundry.utils.getProperty(changes, "system.class") ?? this._source.class;
-    if (archetype && classes[cls]?.archetype !== archetype) {
-      foundry.utils.setProperty(
-        changes,
-        "system.class",
-        Object.keys(classes).find(k => classes[k].archetype === archetype),
-      );
-    }
-  }
-
-  /** @inheritDoc */
   getLocalRollData() {
     const data = { ...super.getLocalRollData(), number: this.number };
-    if (this.archetype) { data[`archetype.${this.archetype}`] = 1; }
-    if (this.class) { data[`class.${this.class}`] = 1; }
+    for (const key of ["archetype", "class", "specialization"]) {
+      if (this[key]) { data[`${key}.${this[key]}`] = 1; }
+    }
     return data;
   }
 
   /** @inheritDoc */
   prepareBaseData() {
     super.prepareBaseData();
-    // Enforce matching class/archetype
-    this.archetype = TERIOCK.CONFIG.class.classes[this._source.class]?.archetype ?? this._source.archetype;
     if (this.parent.sup?.type === "species") { this.parent.override({ "system.innate": true }); }
     if (this.innate) {
       this.parent.override({
@@ -224,4 +234,19 @@ export default class RankSystem
       });
     }
   }
+
+  /**
+   * Prepare the class data.
+   */
+  prepareClassData() {
+    const { classes, identifiers } = game.teriock;
+    if (!identifiers.initialized) { return; }
+    const inherited = classes.getInherited(this);
+    this.archetype ??= inherited.archetype;
+    this.class ??= inherited.class;
+  }
 }
+
+Hooks.once("teriock.identifiersInit", () => {
+  for (const i of game.items) { if (i.type === "rank") { i.system.prepareClassData(); } }
+});

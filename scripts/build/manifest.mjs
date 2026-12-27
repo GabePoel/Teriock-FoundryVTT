@@ -93,7 +93,6 @@ const MERGED = {
     },
     htmlFields: ["panels.*.blocks.*.text"],
   },
-  page: mergeObjects(MIXINS.gmNotes, MIXINS.thumbnail),
   parent: mergeObjects(MIXINS.gmNotes, { htmlFields: ["description"] }),
 };
 
@@ -144,9 +143,10 @@ const DOCUMENT_TYPES = {
     species: mergeObjects(MERGED.item, MIXINS.morph),
   },
   JournalEntryPage: {
-    class: MERGED.page,
-    harm: mergeObjects(MERGED.page, MERGED.makesEffect),
+    class: MIXINS.thumbnail,
+    harm: mergeObjects(MIXINS.gmNotes, MIXINS.thumbnail, MERGED.makesEffect),
     rule: MIXINS.thumbnail,
+    specialization: MIXINS.thumbnail,
     table: {},
   },
   RegionBehavior: { difficultTerrain: {}, setTerrain: {}, suppress: {} },

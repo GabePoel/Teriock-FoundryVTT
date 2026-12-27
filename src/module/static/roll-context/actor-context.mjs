@@ -138,12 +138,9 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.hack).forEach(([k, v]) => {
     Object.assign(actorContext, { [`hacks.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.ACTOR.hack", { part: v.part }) });
   });
-  Object.entries(TERIOCK.CONFIG.class.classes).forEach(([k, v]) => {
-    Object.assign(actorContext, { [`ranks.class.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.ACTOR.rank", { name: v.label }) });
-  });
-  Object.entries(TERIOCK.CONFIG.class.archetypes).forEach(([k, v]) => {
-    Object.assign(actorContext, {
-      [`ranks.archetype.${k}`]: _loc("TERIOCK.ROLL_CONTEXT.ACTOR.archetype", { name: v.label }),
+  Object.entries({ archetype: "archetype", class: "rank", specialization: "rank" }).forEach(([type, key]) => {
+    Object.entries(game.teriock.identifiers.getNames(type, { permission: "LIMITED" })).forEach(([k, name]) => {
+      Object.assign(actorContext, { [`ranks.${type}.${k}`]: _loc(`TERIOCK.ROLL_CONTEXT.ACTOR.${key}`, { name }) });
     });
   });
   Object.values(TERIOCK.CONFIG.actor.movement).forEach(v => {

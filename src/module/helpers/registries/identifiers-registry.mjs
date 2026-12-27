@@ -1,4 +1,4 @@
-import { objectMap, parseIdentifier } from "../utils/_module.mjs";
+import { objectMap, parseIdentifier } from "../../utils/_module.mjs";
 
 /**
  * @import { CompendiumCollection } from "@client/documents/collections/_module.mjs";
@@ -10,13 +10,12 @@ import { objectMap, parseIdentifier } from "../utils/_module.mjs";
  */
 
 /**
- * @typedef {{ img?: string, name?: string, pack?: string, priority: number, isEquipmentType?: boolean }} TrackedUuid
+ * @typedef {{ img?: string, name?: string, pack?: string, priority: number }} TrackedUuid
  */
 
 /**
  * @typedef IdentifierEntry
  * @property {UUID<IdentifiableDocument>} uuid
- * @property {boolean} isEquipmentType
  * @property {string} [img]
  * @property {string} [name]
  */
@@ -39,17 +38,15 @@ import { objectMap, parseIdentifier } from "../utils/_module.mjs";
  * @category Identifiers
  */
 export default class IdentifiersRegistry {
-  constructor() {
+  /**
+   * @param {Teriock.Registries.DependentRegistry<Identifier, UUID<IdentifiableDocument>>[]} [registries]
+   */
+  constructor(registries = []) {
+    this.#registries = registries;
     this.#initializing = new Promise(resolve => {
       this.#resolveInitialization = resolve;
     });
   }
-
-  /**
-   * Registration of equipment types.
-   * @type {Map<Slug, IdentifierEntry>}
-   */
-  #equipmentTypes = new Map();
 
   /**
    * Registration of Document UUIDs keyed by type, then by slug. Values are Maps of UUIDs to their
@@ -66,6 +63,12 @@ export default class IdentifiersRegistry {
 
   /** @type {Promise<void>} */
   #initializing;
+
+  /**
+   * Other registries that things get forwarded to.
+   * @type {Teriock.Registries.DependentRegistry<Identifier, UUID<IdentifiableDocument>>[]}
+   */
+  #registries;
 
   /** @type {(value?: PromiseLike<void> | void) => void} */
   #resolveInitialization;
@@ -154,21 +157,6 @@ export default class IdentifiersRegistry {
   }
 
   /**
-   * Refresh the cached equipment type entry for a slug.
-   * @param {Slug} slug
-   */
-  #refreshEquipmentType(slug) {
-    const group = this.#identifiers.get("equipment")?.get(slug);
-    const canonical = group && this.#getCanonical(group);
-    if (canonical?.entry.isEquipmentType) {
-      const { img, name } = canonical.entry;
-      this.#equipmentTypes.set(slug, { img, isEquipmentType: true, name, uuid: canonical.uuid });
-    } else {
-      this.#equipmentTypes.delete(slug);
-    }
-  }
-
-  /**
    * Prepare shared state for a series of canonical lookups.
    * @param {CanonicalLookupOptions} [options]
    * @returns {{ packLevels: Map<string, number>, permission: number|undefined }}
@@ -184,9 +172,9 @@ export default class IdentifiersRegistry {
    * Internally associate an identifier with a Document UUID.
    * @param {Identifier} identifier
    * @param {UUID<IdentifiableDocument>} uuid
-   * @param {{ img?: string, name?: string, isEquipmentType?: boolean }} [data]
+   * @param {IdentifiableDocument|object} [document] - The Document or its index.
    */
-  #track(identifier, uuid, data = {}) {
+  #track(identifier, uuid, document = {}) {
     const parsed = foundry.utils.parseUuid(uuid);
     if (!this.#checkIfTrackable(parsed)) { return; }
     const { slug: id, type } = parseIdentifier(identifier);
@@ -196,22 +184,13 @@ export default class IdentifiersRegistry {
     const group = typeMap.get(id);
     const existing = group.get(uuid);
     group.set(uuid, {
-      img: data.img ?? existing?.img,
-      isEquipmentType: data.isEquipmentType ?? existing?.isEquipmentType ?? false,
-      name: data.name ?? existing?.name,
+      img: document.img ?? existing?.img,
+      name: document.name ?? existing?.name,
       // World UUIDs parse to a collection so the prefix is what distinguishes a pack
       pack: uuid.startsWith("Compendium") ? parsed.collection?.collection : undefined,
       priority: this.#getUuidPriority(parsed),
     });
-    if (type === "equipment") { this.#refreshEquipmentType(id); }
-  }
-
-  /**
-   * Canonical entries of all equipment types.
-   * @returns {ReadonlyMap<Slug, IdentifierEntry>}
-   */
-  get equipmentTypes() {
-    return this.initialized ? this.#equipmentTypes : new Map();
+    for (const registry of this.#registries) { registry.track(identifier, uuid, document); }
   }
 
   /**
@@ -271,7 +250,6 @@ export default class IdentifiersRegistry {
       if (!canonical?.entry.name) { continue; }
       entries[options.typed ? `${type}:${id}` : id] = {
         img: canonical.entry.img,
-        isEquipmentType: canonical.entry.isEquipmentType,
         name: canonical.entry.name,
         uuid: canonical.uuid,
       };
@@ -326,10 +304,10 @@ export default class IdentifiersRegistry {
    * Associate an identifier with a Document UUID.
    * @param {Identifier} identifier
    * @param {UUID<IdentifiableDocument>} uuid
-   * @param {{ img?: string, name?: string, isEquipmentType?: boolean }} [data]
+   * @param {IdentifiableDocument|object} [document] - The Document or its index.
    */
-  track(identifier, uuid, data = {}) {
-    this.#track(identifier, uuid, data);
+  track(identifier, uuid, document = {}) {
+    this.#track(identifier, uuid, document);
   }
 
   /**
@@ -342,16 +320,11 @@ export default class IdentifiersRegistry {
     if (metadata?.trackEmbeds) {
       await pack.getDocuments();
     } else if (metadata?.track) {
-      const fields = ["name", "system.slug", "system._sup"];
-      if (pack.documentName === "Item") { fields.push("system.equipmentType"); }
-      const index = await pack.getIndex({ fields });
+      const index = await pack.getIndex({ fields: ["name", "system.slug", "system._sup"] });
       for (const d of index) {
         const identifier = pack.documentClass.getIdentifier(d);
-        const { type, uuid } = d;
-        if (!identifier || !uuid || d.system?._sup) { continue; }
-        const isEquipmentType = type === "equipment"
-          && d.system?.equipmentType === pack.documentClass.getIdentifierSlug(d);
-        this.#track(identifier, uuid, { img: d.img, isEquipmentType, name: d.name });
+        if (!identifier || !d.uuid || d.system?._sup) { continue; }
+        this.#track(identifier, d.uuid, d);
       }
     }
   }
@@ -378,8 +351,7 @@ export default class IdentifiersRegistry {
     const uuid = document.uuid;
     const identifier = document.identifier;
     if (!uuid || !identifier || document.sup || !document.trackable) { return; }
-    const isEquipmentType = document.type === "equipment" && document.system?.equipmentType === document.system?.slug;
-    this.track(identifier, uuid, { img: document.img, isEquipmentType, name: document.name });
+    this.track(identifier, uuid, document);
   }
 
   /**
@@ -398,7 +370,7 @@ export default class IdentifiersRegistry {
       typeMap.delete(id);
       if (typeMap.size === 0) { this.#identifiers.delete(type); }
     }
-    if (type === "equipment") { this.#refreshEquipmentType(id); }
+    for (const registry of this.#registries) { registry.untrack(identifier, uuid); }
   }
 
   /**

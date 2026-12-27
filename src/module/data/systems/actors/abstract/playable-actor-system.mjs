@@ -20,8 +20,7 @@ export default class PlayableActorSystem extends BaseActorSystem {
   _getTipErrors() {
     const { rank, species } = this.parent.previewedTypes;
     return Object.assign(super._getTipErrors(), {
-      missingRanks: () =>
-        rank.filter(r => !r.system.innate && r.system.archetype !== "everyman").length < this.scaling.rank,
+      missingRanks: () => rank.filter(r => !r.system.innate && r.system.number).length < this.scaling.rank,
       missingSpecies: () => !species.length,
       missingTradecrafts: () => {
         const fluencies = this.parent.children.documentsByType.fluency;

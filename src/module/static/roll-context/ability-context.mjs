@@ -68,12 +68,11 @@ Hooks.once("teriock.identifiersInit", () => {
   Object.entries(TERIOCK.CONFIG.stat).forEach(([k, v]) => {
     abilityContext[`cost.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ABILITY.cost", { name: v.label });
   });
-  Object.entries(TERIOCK.CONFIG.class.archetypes).forEach(([k, v]) => {
-    abilityContext[`rank.archetype.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ABILITY.class", { name: v.label });
-  });
-  Object.entries(TERIOCK.CONFIG.class.classes).forEach(([k, v]) => {
-    abilityContext[`rank.class.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ABILITY.class", { name: v.label });
-  });
+  for (const type of ["archetype", "class", "specialization"]) {
+    Object.entries(game.teriock.identifiers.getNames(type, { permission: "LIMITED" })).forEach(([k, name]) => {
+      abilityContext[`rank.${type}.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ABILITY.class", { name });
+    });
+  }
   abilityContext["rank.number"] = _loc("TERIOCK.ROLL_CONTEXT.ABILITY.rankNumber");
 });
 

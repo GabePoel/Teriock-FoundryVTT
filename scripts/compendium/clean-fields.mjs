@@ -63,7 +63,9 @@ export function cleanDocument(doc) {
     if (["character", "creature"].includes(doc.type)) { cleanActor(doc); }
     stripPseudoDefaults(doc.system);
   }
-  if (doc.text?.content && doc.type === "class") { doc.text.content = doc.text.content.replaceAll("\n", ""); }
+  if (doc.text?.content && ["class", "specialization"].includes(doc.type)) {
+    doc.text.content = doc.text.content.replaceAll("\n", "");
+  }
   stripDefaults(doc, documentDefaults(doc));
   pruneEmpty(doc);
 }

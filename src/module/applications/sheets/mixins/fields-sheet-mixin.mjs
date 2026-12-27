@@ -85,6 +85,7 @@ export default function FieldsSheetMixin(Base) {
         const schema = this.document?.getFieldForProperty(f.path);
         let info = f.info;
         for (let s = schema; s && !info; s = s.parent) { info = s.options?.info; }
+        const source = foundry.utils.hasProperty(this.document._source, f.path) ? this.document._source : this.document;
         return {
           ...f,
           choices: f.choices || schema?.choices,
@@ -92,8 +93,7 @@ export default function FieldsSheetMixin(Base) {
           label: f.label || _loc(schema?.label),
           model: this.document.system,
           schema,
-          value: f.value ?? foundry.utils.getProperty(this.document._source, f.path)
-            ?? foundry.utils.getProperty(this.document, f.path),
+          value: f.value ?? foundry.utils.getProperty(source, f.path),
         };
       }).filter(f => checkFieldVisibility(f.schema, this.document));
     }

@@ -17,12 +17,11 @@ export default rankContext;
 
 preLocalizeObject("ROLL_CONTEXT.rank");
 Hooks.once("teriock.identifiersInit", () => {
-  Object.entries(TERIOCK.CONFIG.class.classes).forEach(([k, v]) => {
-    rankContext[`class.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.RANK.class", { name: v.label });
-  });
-  Object.entries(TERIOCK.CONFIG.class.archetypes).forEach(([k, v]) => {
-    rankContext[`archetype.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.RANK.archetype", { name: v.label });
-  });
+  for (const type of ["archetype", "class", "specialization"]) {
+    Object.entries(game.teriock.identifiers.getNames(type, { permission: "LIMITED" })).forEach(([k, name]) => {
+      rankContext[`${type}.${k}`] = _loc(`TERIOCK.ROLL_CONTEXT.RANK.${type}`, { name });
+    });
+  }
 });
 Hooks.once("teriock.affiliationContextInit", () => {
   Object.assign(rankContext, affiliationContext);

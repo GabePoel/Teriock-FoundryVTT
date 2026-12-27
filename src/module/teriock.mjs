@@ -235,7 +235,14 @@ foundry.helpers.Hooks.once("init", function() {
 
   // Item
   CONFIG.Item.collection = documents.collections.TeriockItems;
-  CONFIG.Item.compendiumIndexFields = hierarchyCompendiumIndexFields;
+  CONFIG.Item.compendiumIndexFields = [
+    ...hierarchyCompendiumIndexFields,
+    "system.archetype",
+    "system.class",
+    "system.equipmentType",
+    "system.import",
+    "system.specialization",
+  ];
   CONFIG.Item.defaultType = "equipment";
   CONFIG.Item.documentClass = documents.TeriockItem;
   registerSubtypes(data.systems.items, foundry.abstract.TypeDataModel);
@@ -356,6 +363,7 @@ foundry.helpers.Hooks.once("init", function() {
   // Journal Entry Page
   rs(d.TeriockJournalEntryPage, sp.RuleSheet, { types: ["rule"] });
   rs(d.TeriockJournalEntryPage, sp.ClassSheet, { types: ["class"] });
+  rs(d.TeriockJournalEntryPage, sp.ClassSheet, { types: ["specialization"] });
   rs(d.TeriockJournalEntryPage, sp.BasePageSheet, { types: ["harm"] });
   rs(d.TeriockJournalEntryPage, sp.TableSheet, { types: ["table"] });
 

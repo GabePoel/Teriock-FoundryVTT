@@ -210,6 +210,7 @@ export default class HTMLSuggestionTagsElement extends AbstractSuggestionElement
     }
     const tags = Object.entries(this._value).map(([k, v]) => this.constructor.renderTag(k, v, this.editable));
     this._tags.replaceChildren(...tags);
+    this._primaryInput.placeholder = this.single && tags.length ? "" : (this.getAttribute("placeholder") ?? "");
   }
 
   /**

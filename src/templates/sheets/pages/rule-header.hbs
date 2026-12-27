@@ -68,4 +68,24 @@
       </label>
     </div>
   </div>
+  {{#if classInputs}}
+    <div class="tgrid g2">
+      {{#each classInputs}}
+        <div class="flexrow">
+          <label
+            class='flex0 {{makeIconClass icon "solid"}}'
+            for="{{ @root.rootId }}-{{ field.fieldPath }}"
+            data-tooltip
+            aria-label="{{ field.label }}"
+          ></label>
+          {{formInput
+            field
+            id=(concat @root.rootId "-" field.fieldPath)
+            placeholder=placeholder
+            value=value
+          }}
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
 </header>

@@ -15,7 +15,7 @@ const categoryConfig = {
   },
   class: {
     label: "TYPES.JournalEntryPage.class",
-    suggestions: "CONFIG.class.classes",
+    suggestions: "registry",
     qualifierBuilder: (slug, exec = "exec.") =>
       exec ? `or(@ranks.class.${slug}, @${exec}rank.class.${slug})` : `@rank.class.${slug}`,
   },
@@ -93,6 +93,12 @@ const categoryConfig = {
     label: "TERIOCK.METAPHYSICS.FIELDS.powerSources.label",
     suggestions: "CONFIG.metaphysics.powerSources",
     qualifierBuilder: (slug, exec = "exec.") => `@${exec}source.${slug}`,
+  },
+  specialization: {
+    label: "TYPES.JournalEntryPage.specialization",
+    suggestions: "registry",
+    qualifierBuilder: (slug, exec = "exec.") =>
+      exec ? `or(@ranks.specialization.${slug}, @${exec}rank.specialization.${slug})` : `@rank.specialization.${slug}`,
   },
   species: {
     imgCategory: "creature",

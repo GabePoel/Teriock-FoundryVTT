@@ -1,6 +1,8 @@
-import { getName, mergeMetadata, mixClasses, omit } from "../../../utils/_module.mjs";
+import { getName, mergeMetadata, mixClasses, omit, resolveDocuments } from "../../../utils/_module.mjs";
 import { ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin } from "../mixins/_module.mjs";
 import { BaseItemSystem } from "./abstract/_module.mjs";
+
+const { fields } = foundry.data;
 
 /**
  * Archetype-specific item data model.
@@ -12,23 +14,30 @@ export default class ArchetypeSystem
   extends mixClasses(BaseItemSystem, ArmorSuppressionSystemMixin, CompetenceDisplaySystemMixin)
 {
   /** @inheritDoc */
+  static LOCALIZATION_PREFIXES = [...super.LOCALIZATION_PREFIXES, "TERIOCK.ARCHETYPE"];
+
+  /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     icon: TERIOCK.DISPLAY.icons.manifest.document.archetype,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.archetype,
     initialCompetence: TERIOCK.CONST.COMPETENCE_LEVELS.PROFICIENT,
     labelPlural: "TYPES.Item.archetypes",
-    tags: { developer: true },
     type: "archetype",
   });
 
   /** @inheritDoc */
   static defineSchema() {
-    return omit(super.defineSchema(), ["maxAv"]);
+    return Object.assign(omit(super.defineSchema(), ["maxAv"]), { import: new fields.BooleanField({ initial: true }) });
+  }
+
+  /** @inheritDoc */
+  get _displayInputs() {
+    return [...super._displayInputs, "system.import"];
   }
 
   /** @inheritDoc */
   get chips() {
-    const icon = teriock.data.systems.items.RankSystem.metadata.icon;
+    const icon = TERIOCK.DISPLAY.icons.manifest.document.class;
     return [this._kindChip, ...this.classNames.map(label => ({ icon, label, tooltip: "TYPES.Item.ranks" }))];
   }
 
@@ -46,7 +55,7 @@ export default class ArchetypeSystem
    * The slugs for the classes that provide this.
    */
   get classSlugs() {
-    return new Set(this.ranks.map(r => r.system.class));
+    return new Set(this.ranks.map(r => r.system.class).filter(Boolean));
   }
 
   /**
@@ -77,5 +86,15 @@ export default class ArchetypeSystem
    */
   _isSuppressedInactiveRanks() {
     return Boolean(this.actor && !this.ranks.some(r => r.active));
+  }
+
+  /**
+   * The classes that belong to this.
+   * @returns {Promise<TeriockJournalEntryPage<"class">[]>}
+   */
+  async getClasses() {
+    return resolveDocuments(
+      game.teriock.classes.getChildren(this.parent.identifier, "class", { permission: "LIMITED" }),
+    );
   }
 }

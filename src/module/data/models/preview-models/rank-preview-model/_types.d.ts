@@ -1,9 +1,10 @@
 declare module "./rank-preview-model.mjs" {
   export default interface RankPreviewModel {
     filters: Teriock.Models.BaseFilters & {
-      archetype: Teriock.Keys.Archetype | null;
-      class: Teriock.Keys.Class | null;
+      archetype: Set<Slug>;
+      class: Set<Slug>;
       innate: boolean | null;
+      specialization: Set<Slug>;
     };
   }
 }

@@ -82,7 +82,7 @@ export default class EquipmentSystem
   /** @inheritDoc */
   static async importDocument(createOptions = {}) {
     return super.importDocument(createOptions, {
-      globalIdentifiers: Array.from(game.teriock.identifiers.equipmentTypes.keys(), e => `equipment:${e}`),
+      globalIdentifiers: Object.keys(game.teriock.equipmentTypes.getNames()).map(e => `equipment:${e}`),
       globalTypes: [],
     });
   }

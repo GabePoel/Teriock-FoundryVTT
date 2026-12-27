@@ -14,7 +14,7 @@
 function compare(aVal, bVal, aField, bField) {
   const aType = foundry.utils.getType(aVal);
   const bType = foundry.utils.getType(bVal);
-  if (aType !== bType) { return 0; }
+  if (aType !== bType) { return Number(aVal !== null) - Number(bVal !== null); }
   if (aType === "Array") {
     if (aVal.length > 0 && bVal.length > 0) { return compare(aVal[0], bVal[0]); }
     return aVal.length - bVal.length;

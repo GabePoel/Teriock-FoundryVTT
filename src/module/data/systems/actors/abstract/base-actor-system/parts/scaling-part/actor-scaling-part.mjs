@@ -53,12 +53,12 @@ export default function ActorScalingPart(Base) {
      */
     #getRankRollData() {
       const data = {};
-      const ranks = this.parent.previewedTypes.rank.filter(r => r.active);
-      for (const c of Object.keys(TERIOCK.CONFIG.class.classes)) {
-        data[`ranks.class.${c}`] = ranks.filter(r => r.system.class === c).length;
-      }
-      for (const a of Object.keys(TERIOCK.CONFIG.class.archetypes)) {
-        data[`ranks.archetype.${a}`] = ranks.filter(r => r.system.archetype === a).length;
+      for (const r of this.parent.previewedTypes.rank.filter(r => r.active)) {
+        for (const key of ["archetype", "class", "specialization"]) {
+          if (!r.system[key]) { continue; }
+          const path = `ranks.${key}.${r.system[key]}`;
+          data[path] = (data[path] ?? 0) + 1;
+        }
       }
       return data;
     }

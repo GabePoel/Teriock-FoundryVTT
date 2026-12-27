@@ -91,10 +91,6 @@ declare global {
     export type Hack = keyof typeof STATUSES.hacks;
     export type Status = Condition | Cover | Hack;
 
-    // Rank Keys
-    export type Archetype = keyof typeof CONFIG.class.archetypes;
-    export type Class = keyof typeof CONFIG.class.classes;
-
     // Cost Keys
     export type Component = keyof typeof CONFIG.cost.components.keys;
     export type PrimaryCost = keyof typeof statConfig;

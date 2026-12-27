@@ -6,7 +6,6 @@ import attributeConfig from "./attribute-config.mjs";
 import calendarConfig from "./calendar-config.mjs";
 import categoryConfig from "./category-config.mjs";
 import changeConfig from "./change-config.mjs";
-import classConfig from "./class-config.mjs";
 import combatConfig from "./combat-config.mjs";
 import commandConfig from "./command-config.mjs";
 import competenceConfig from "./competence-config.mjs";
@@ -52,7 +51,6 @@ const config = {
   calendar: calendarConfig,
   category: categoryConfig,
   change: changeConfig,
-  class: classConfig,
   combat: combatConfig,
   command: commandConfig,
   competence: competenceConfig,

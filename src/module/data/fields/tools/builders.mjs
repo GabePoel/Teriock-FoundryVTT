@@ -42,25 +42,6 @@ function getTradecraftChoices() {
 }
 
 /**
- * Class choices.
- * @returns {Record<string, FormSelectOption>}
- */
-function getClassChoices() {
-  const RAW_CLASS_CHOICES = {};
-  for (const [k, v] of Object.entries(TERIOCK.CONFIG.class.classes)) {
-    const archetypeKey = v.archetype;
-    if (!RAW_CLASS_CHOICES[archetypeKey]) {
-      RAW_CLASS_CHOICES[archetypeKey] = {
-        choices: {},
-        label: _sloc(TERIOCK.CONFIG.class.archetypes[archetypeKey].label),
-      };
-    }
-    RAW_CLASS_CHOICES[archetypeKey].choices[k] = _sloc(v.label);
-  }
-  return formatDynamicSelectOptions(RAW_CLASS_CHOICES);
-}
-
-/**
  * Field that represents panel associations.
  * @todo Find a better way to handle this and do group effect tracking at some point.
  * @param {ArrayFieldOptions} [options]
@@ -548,62 +529,10 @@ export function fieldField(options = {}) {
 }
 
 /**
- * Field for selecting a class.
- * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
- * @returns {SlugField}
- */
-export function classField(options = {}) {
-  return new SlugField({
-    choices: getClassChoices(),
-    initial: Object.keys(TERIOCK.CONFIG.class.classes)[0],
-    label: _sloc("TERIOCK.RANK.FIELDS.class.label"),
-    nullable: false,
-    types: ["class"],
-    validateChoices: false,
-    ...options,
-  });
-}
-
-/**
- * Field for selecting multiple classes.
- * @param {ArrayFieldOptions} [options]
- * @returns {SetField}
- */
-export function classesField(options = {}) {
-  return choiceSetField(getClassChoices, options);
-}
-
-/**
  * Field for an equipment type with reference-based suggestions.
  * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
  * @returns {SlugField}
  */
 export function equipmentTypeField(options = {}) {
-  return new SlugField({
-    types: ["equipment"],
-    suggestions: () =>
-      Object.fromEntries(
-        game.teriock.identifiers.equipmentTypes.entries().filter(([, e]) => e.name).map((
-          [identifier, e],
-        ) => [identifier, e.name]),
-      ),
-    ...options,
-  });
-}
-
-/**
- * Field for selecting an archetype.
- * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
- * @returns {SlugField}
- */
-export function archetypeField(options = {}) {
-  return new SlugField({
-    choices: TERIOCK.CONFIG.class.archetypes,
-    initial: Object.keys(TERIOCK.CONFIG.class.archetypes).find(k => TERIOCK.CONFIG.class.archetypes[k].initial),
-    label: _sloc("TERIOCK.RANK.FIELDS.archetype.label"),
-    nullable: false,
-    types: ["archetype"],
-    validateChoices: false,
-    ...options,
-  });
+  return new SlugField({ types: ["equipment"], suggestions: () => game.teriock.equipmentTypes.getNames(), ...options });
 }

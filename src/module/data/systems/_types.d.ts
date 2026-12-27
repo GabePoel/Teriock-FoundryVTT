@@ -41,7 +41,7 @@ import {
   SpeciesSystem,
 } from "./items/_module.mjs";
 import { BaseMessageSystem, InteractiveSystem, SharedSystem, TriggeredSystem } from "./messages/_module.mjs";
-import { ClassSystem, HarmSystem, RuleSystem, TableSystem } from "./pages/_module.mjs";
+import { ClassSystem, HarmSystem, RuleSystem, SpecializationSystem, TableSystem } from "./pages/_module.mjs";
 
 declare global {
   export interface ActiveEffectSystemMap {
@@ -112,6 +112,7 @@ declare global {
     class: ClassSystem;
     harm: HarmSystem;
     rule: RuleSystem;
+    specialization: SpecializationSystem;
     table: TableSystem;
   }
 
