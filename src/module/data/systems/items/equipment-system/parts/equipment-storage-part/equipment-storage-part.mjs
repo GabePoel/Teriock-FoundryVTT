@@ -143,6 +143,7 @@ export default function EquipmentStoragePart(Base) {
         const target = await this.#findStackTarget(elder);
         if (target) {
           await foundry.documents.modifyBatch([this.#stackOperation(target)]);
+          options.teriock.stacked = true;
           return false;
         }
       }

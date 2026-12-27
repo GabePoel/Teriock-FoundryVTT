@@ -147,7 +147,7 @@ export default class SpeciesSystem
     if (
       this.parent.checkEditor(userId) && this.actor && options.teriock?.interactive
       && this.parent.master?.documentName === "Actor"
-    ) { this.#onChangeSize(); }
+    ) { game.teriock.writeDialogSemaphore.add(() => this.#onChangeSize()); }
   }
 
   /** @inheritDoc */
@@ -157,7 +157,7 @@ export default class SpeciesSystem
       this.parent.checkEditor(userId) && foundry.utils.hasProperty(changed, "system.size.value") && this.actor
       && options.teriock?.interactive && this.parent.master?.documentName === "Actor"
     ) {
-      this.#onChangeSize();
+      game.teriock.writeDialogSemaphore.add(() => this.#onChangeSize());
     }
   }
 

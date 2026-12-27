@@ -112,16 +112,17 @@ export default function SpeciesMorphPart(Base) {
     _onDelete(options, userId) {
       super._onDelete(options, userId);
       if (options.teriock?.interactive && this.morphEffect && this.getNearestDocument().checkEditor(userId)) {
-        TeriockDialog.confirm({
-          content: _loc("TERIOCK.SPECIES.DeleteEffectContent"),
-          modal: true,
-          rejectClose: false,
-          window: {
-            icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.effect.morph, "title"),
-            title: _loc("TERIOCK.SPECIES.DeleteEffectTitle"),
-          },
-        }).then((p) => {
-          if (p) { this.morphEffect.delete(); }
+        game.teriock.writeDialogSemaphore.add(async () => {
+          const proceed = await TeriockDialog.confirm({
+            content: _loc("TERIOCK.SPECIES.DeleteEffectContent"),
+            modal: true,
+            rejectClose: false,
+            window: {
+              icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.effect.morph, "title"),
+              title: _loc("TERIOCK.SPECIES.DeleteEffectTitle"),
+            },
+          });
+          if (proceed) { await this.morphEffect.delete(); }
         });
       }
     }

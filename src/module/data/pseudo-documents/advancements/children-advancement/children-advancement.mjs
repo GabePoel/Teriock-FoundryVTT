@@ -1,13 +1,7 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
-import {
-  getSystemClass,
-  mergeMetadata,
-  mixClasses,
-  omit,
-  runExternalAdvancements,
-} from "../../../../utils/_module.mjs";
+import { getSystemClass, mergeMetadata, mixClasses, omit } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { localSelectionSchema } from "../../../fields/tools/builders.mjs";
 import { OverrideCompetencePseudoDocumentMixin, SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
@@ -282,11 +276,11 @@ export default class ChildrenAdvancement
       ),
       ...Array.from(
         Map.groupBy(picked.added, d => getSystemClass(d.type).metadata.documentName),
-        ([name, data]) => target.getCreateChildDocumentsOperation(name, data, { teriock: { keepCompetence: true } }),
+        ([name, data]) =>
+          target.getCreateChildDocumentsOperation(name, data, { teriock: { interactive: true, keepCompetence: true } }),
       ),
     ];
     if (!operations.length) { return; }
-    const results = await foundry.documents.modifyBatch(operations);
-    await runExternalAdvancements(results.flat());
+    await foundry.documents.modifyBatch(operations);
   }
 }

@@ -63,6 +63,12 @@ export default class TeriockManager {
   templatesReady = Promise.resolve([]);
 
   /**
+   * A queue for dialogs following a write operation.
+   * @type {Semaphore}
+   */
+  writeDialogSemaphore = new foundry.utils.Semaphore(1);
+
+  /**
    * All the basic abilities.
    * @returns {TeriockActiveEffect<"ability">[]}
    */

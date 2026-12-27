@@ -1,5 +1,5 @@
 import { DocumentSelector } from "../../../applications/dialogs/_module.mjs";
-import { mergeMetadata, mixClasses, runExternalAdvancements } from "../../../utils/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../../utils/_module.mjs";
 import AddDocumentsAutomation from "../automations/add-documents-automation/add-documents-automation.mjs";
 import ConstructionNode from "../construction-node/construction-node.mjs";
 import { ConstructNodesPseudoDocumentMixin } from "../mixins/_module.mjs";
@@ -54,11 +54,11 @@ export default class AddDocumentsActivation
     }
     if (!operations.length) { return; }
     const results = await foundry.documents.modifyBatch(operations);
-    if (!results.length || results.some(r => !r?.length)) {
+    const stacked = operations.some(o => o.teriock.stacked);
+    if ((!results.length && !stacked) || results.some(r => !r?.length)) {
       ui.notifications.error("TERIOCK.ACTIVATION.TYPES.addDocuments.NOTIFICATIONS.NotAdded", { localize: true });
       return;
     }
-    await runExternalAdvancements(results.flat());
     return results;
   }
 

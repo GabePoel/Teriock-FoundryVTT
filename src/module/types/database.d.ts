@@ -39,7 +39,7 @@ declare global {
         dropSubs?: boolean;
         /** (`Combatant`) The operation already updates their groups. */
         groupsUpdated?: boolean;
-        /** (`Item`) The operation can prompt the user with interactive dialogs. */
+        /** (`ActiveEffect`, `Item`) The operation can prompt the user with interactive dialogs. */
         interactive?: boolean;
         /** (`ActiveEffect`) Keep competence instead of inheriting from elder. */
         keepCompetence?: boolean;
@@ -54,6 +54,8 @@ declare global {
         makeResultIdentifiers?: boolean;
         /** (`ActiveEffect`, `Item`) Notify the user if the operation failed. */
         notifyOnFailure?: boolean;
+        /** (`Item`) Some created equipment was merged into a stack instead. */
+        stacked?: boolean;
         /** (`Actor`) How much each stat changed by actor ID. */
         statChanges?: Record<ID<TeriockActor>, Record<string, number>>;
         /** (`Combatant`) The operation already groups them with their summoners. */

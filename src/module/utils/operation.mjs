@@ -122,20 +122,31 @@ export async function getEnsureNoChildrenOperations(document, identifiers) {
 }
 
 /**
+ * Run advancements in order.
+ * @param {UUID<Advancement>[]} uuids
+ * @param {object} [options] - Options for `runOnDocument`.
+ * @returns {Promise<void>}
+ */
+export async function runAdvancements(uuids, options = {}) {
+  for (const uuid of uuids) {
+    await game.teriock.writeDialogSemaphore.add(async () => {
+      const advancement = await fromUuid(uuid);
+      await advancement?.runOnDocument(options);
+    });
+  }
+}
+
+/**
  * Run the advancements among added documents that put their options on something else. These have to wait until their
  * documents exist because that's what determines their targets.
  * @param {(TeriockActiveEffect|TeriockItem)[]} documents
  * @returns {Promise<void>}
  */
 export async function runExternalAdvancements(documents) {
-  const subs = await Promise.all(documents.map(d => d.allSubs.getContents()));
-  const added = new Set([...documents, ...subs.flat()].flatMap(d => [d, ...(d.effects ?? [])]));
+  const added = new Set(documents.flatMap(d => [d, ...(d.effects ?? [])]));
   const advancements = Array.from(added).filter(d => !d.isReference).flatMap(d => d.system.advancements?.active ?? [])
     .filter(a => a.isViewer && a.targetDocument && (a.isExternal || added.has(a.getNearestDocument().elder)));
-  for (const { uuid } of advancements) {
-    const advancement = await fromUuid(uuid);
-    await advancement?.runOnDocument({ auto: true });
-  }
+  await runAdvancements(advancements.map(a => a.uuid), { auto: true });
 }
 
 /**

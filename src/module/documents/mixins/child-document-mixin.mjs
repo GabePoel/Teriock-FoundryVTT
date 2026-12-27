@@ -1,4 +1,4 @@
-import { mergeMetadata, mixClasses } from "../../utils/_module.mjs";
+import { mergeMetadata, mixClasses, runExternalAdvancements } from "../../utils/_module.mjs";
 import { ChangeableDocumentMixin, HierarchyDocumentMixin } from "./_module.mjs";
 
 const { hasProperty } = foundry.utils;
@@ -18,6 +18,12 @@ export default function ChildDocumentMixin(Base) {
   class ChildDocument extends mixClasses(Base, HierarchyDocumentMixin, ChangeableDocumentMixin) {
     /** @inheritDoc */
     static documentMetadata = mergeMetadata(super.documentMetadata, { child: true });
+
+    /** @inheritDoc */
+    static async _onCreateOperation(documents, operation, user) {
+      await super._onCreateOperation(documents, operation, user);
+      if (operation.teriock?.interactive && user.id === game.user.id) { runExternalAdvancements(documents); }
+    }
 
     /** @inheritDoc */
     static async _preDeleteOperation(documents, operation, user) {

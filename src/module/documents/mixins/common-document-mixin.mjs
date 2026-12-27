@@ -6,7 +6,6 @@ import {
   getSystemClass,
   makeIconClass,
   mixClasses,
-  runExternalAdvancements,
 } from "../../utils/_module.mjs";
 import { ChildCollection } from "../collections/_module.mjs";
 import { IdentifierDocumentMixin } from "./_module.mjs";
@@ -76,14 +75,10 @@ export default function CommonDocumentMixin(Base) {
             if (!importData) { return null; }
             const formData = new foundry.applications.ux.FormDataExtended(button.form).object;
             const filled = Object.fromEntries(Object.entries(formData).filter(([, v]) => v));
-            const created = await create(foundry.utils.mergeObject({ ...importData, folder: null }, filled), {
+            return create(foundry.utils.mergeObject({ ...importData, folder: null }, filled), {
               ...operation,
               renderSheet: false,
             });
-            if (created && parent) {
-              await runExternalAdvancements([created]);
-            }
-            return created;
           },
         }],
         context: combined
