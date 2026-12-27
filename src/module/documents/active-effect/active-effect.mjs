@@ -110,9 +110,9 @@ export default class TeriockActiveEffect
   /** @inheritDoc */
   static migrateData(source, options) {
     if (source.type === "ability" && source.system && !options?.partial) {
-      const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { path }]) => path);
+      const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { migrationPath }]) => migrationPath);
       const texts = Object.fromEntries(
-        sections.map(([key, { path }]) => [key, foundry.utils.getProperty(source, path)]),
+        sections.map(([key, { migrationPath }]) => [key, foundry.utils.getProperty(source, migrationPath)]),
       );
       const base = source.system.overview?.base;
       if (base !== undefined || Object.values(texts).some(t => t !== undefined)) {
@@ -122,7 +122,7 @@ export default class TeriockActiveEffect
           if (!texts[key] || body.includes(`data-section="${key}"`)) { return description; }
           return TeriockTextEditor.addSection(description, key, texts[key]);
         }, body);
-        for (const [, { path }] of sections) { foundry.utils.deleteProperty(source, path); }
+        for (const [, { migrationPath }] of sections) { foundry.utils.deleteProperty(source, migrationPath); }
         delete source.system.overview;
         delete source.system.results;
       }

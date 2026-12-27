@@ -55,11 +55,11 @@ export default class BaseItemSystem
 
   /** @inheritDoc */
   static migrateData(source, options) {
-    const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { path }]) => path);
-    if (!options?.partial && sections.some(([, { path }]) => path.slice(7) in source)) {
+    const sections = Object.entries(TERIOCK.CONFIG.section).filter(([, { migrationPath }]) => migrationPath);
+    if (!options?.partial && sections.some(([, { migrationPath }]) => migrationPath.slice(7) in source)) {
       const body = source.description ?? "";
-      source.description = sections.reduce((description, [key, { path }]) => {
-        const field = path.slice(7);
+      source.description = sections.reduce((description, [key, { migrationPath }]) => {
+        const field = migrationPath.slice(7);
         const text = source[field];
         delete source[field];
         if (!text || body.includes(`data-section="${key}"`)) { return description; }

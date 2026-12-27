@@ -234,7 +234,7 @@ declare global {
       group?: string;
       label: string;
       labelData?: Record<string, string>;
-      path?: string;
+      migrationPath?: string;
       title?: (system?: AbilitySystem) => string;
     };
 

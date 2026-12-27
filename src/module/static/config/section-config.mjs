@@ -8,7 +8,7 @@ import statConfig from "./stat-config.mjs";
  * @returns {Teriock.Config.SectionEntry}
  */
 function resultSection(key) {
-  return { group: "results", label: `TERIOCK.EDITOR.SECTIONS.${key}`, path: `system.results.${key}` };
+  return { group: "results", label: `TERIOCK.EDITOR.SECTIONS.${key}`, migrationPath: `system.results.${key}` };
 }
 
 /**
@@ -20,7 +20,7 @@ const sectionConfig = {
   elderSorcery: {
     group: "general",
     label: "TERIOCK.EDITOR.SECTIONS.elderSorcery",
-    path: "system.elderSorceryIncant",
+    migrationPath: "system.elderSorceryIncant",
     title: s => s?.elements?.size
       ? _loc("TERIOCK.EDITOR.SECTIONS.elderSorceryElements", { elements: s.getStringForProperty("elements") })
       : "",
@@ -32,7 +32,7 @@ const sectionConfig = {
       group: "costs",
       label: "TERIOCK.COST.Named",
       labelData: { key: v.label },
-      path: `system.costs.primary.${k}.description`,
+      migrationPath: `system.costs.primary.${k}.description`,
     }]),
   ),
   ...Object.fromEntries(
@@ -42,11 +42,15 @@ const sectionConfig = {
       group: "components",
       label: "TERIOCK.COST.NamedComponents",
       labelData: { key: v },
-      path: `system.costs.components.${k}.description`,
+      migrationPath: `system.costs.components.${k}.description`,
     }]),
   ),
-  trigger: { group: "execution", label: "TERIOCK.EDITOR.SECTIONS.trigger", path: "system.trigger" },
-  requirements: { group: "execution", label: "TERIOCK.EDITOR.SECTIONS.requirements", path: "system.requirements" },
+  trigger: { group: "execution", label: "TERIOCK.EDITOR.SECTIONS.trigger", migrationPath: "system.trigger" },
+  requirements: {
+    group: "execution",
+    label: "TERIOCK.EDITOR.SECTIONS.requirements",
+    migrationPath: "system.requirements",
+  },
   improvement: { group: "adjustments", label: "TERIOCK.EDITOR.SECTIONS.improvement" },
   limitation: { group: "adjustments", label: "TERIOCK.EDITOR.SECTIONS.limitation" },
   ...Object.fromEntries(
@@ -56,16 +60,16 @@ const sectionConfig = {
       group: "scaling",
       label: "TERIOCK.EDITOR.SECTIONS.poolIncrease",
       labelData: { key: v.label },
-      path: `system.${k}Increase`,
+      migrationPath: `system.${k}Increase`,
     }]),
   ),
   attributeIncrease: {
     group: "scaling",
     label: "TERIOCK.EDITOR.SECTIONS.attributeIncrease",
-    path: "system.attributeIncrease",
+    migrationPath: "system.attributeIncrease",
   },
-  innateRanks: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.innateRanks", path: "system.innateRanks" },
-  appearance: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.appearance", path: "system.appearance" },
+  innateRanks: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.innateRanks", migrationPath: "system.innateRanks" },
+  appearance: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.appearance", migrationPath: "system.appearance" },
   hit: resultSection("hit"),
   critHit: resultSection("critHit"),
   miss: resultSection("miss"),
@@ -74,11 +78,19 @@ const sectionConfig = {
   critFail: resultSection("critFail"),
   save: resultSection("save"),
   critSave: resultSection("critSave"),
-  proficient: { group: "competence", label: "TERIOCK.EDITOR.SECTIONS.proficient", path: "system.overview.proficient" },
-  fluent: { group: "competence", label: "TERIOCK.EDITOR.SECTIONS.fluent", path: "system.overview.fluent" },
-  heightened: { group: "execution", label: "TERIOCK.EDITOR.SECTIONS.heightened", path: "system.heightened" },
-  endCondition: { group: "execution", label: "TERIOCK.EDITOR.SECTIONS.endCondition", path: "system.endCondition" },
-  flaws: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.flaws", path: "system.flaws" },
+  proficient: {
+    group: "competence",
+    label: "TERIOCK.EDITOR.SECTIONS.proficient",
+    migrationPath: "system.overview.proficient",
+  },
+  fluent: { group: "competence", label: "TERIOCK.EDITOR.SECTIONS.fluent", migrationPath: "system.overview.fluent" },
+  heightened: { group: "execution", label: "TERIOCK.EDITOR.SECTIONS.heightened", migrationPath: "system.heightened" },
+  endCondition: {
+    group: "execution",
+    label: "TERIOCK.EDITOR.SECTIONS.endCondition",
+    migrationPath: "system.endCondition",
+  },
+  flaws: { group: "general", label: "TERIOCK.EDITOR.SECTIONS.flaws", migrationPath: "system.flaws" },
   consumeSource: { derived: true, label: "TERIOCK.ABILITY.PANELS.consumeSource.label" },
   grantOnly: { derived: true, label: "TERIOCK.ABILITY.FIELDS.grantOnly.label" },
   grantUse: { derived: true, label: "TERIOCK.ABILITY.FIELDS.grantUse.label" },
