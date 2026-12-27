@@ -18,6 +18,10 @@ export default class TeriockAutocomplete extends Autocomplete {
    */
   activate(target, entries, options = {}) {
     const flip = options.position?.top === undefined;
+    // Fix for Foundry (I guess it's sort of a core bug?) issue where all fields share the same autocomplete and
+    // listeners are tied to the field that created it instead of changing when the autocomplete changes.
+    // TODO: Remove this if Foundry ever changes that.
+    if (ui.autocomplete !== this) { ui.autocomplete?.dismiss(); }
     super.activate(target, entries, options);
     if (!target || !entries?.length) { return; }
     const width = options.position?.width;
