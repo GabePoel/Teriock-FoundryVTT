@@ -20,6 +20,11 @@ export default function AutomationActivationFactory(Automation) {
       delete automationSchema.display;
       return Object.assign(super.defineSchema(), automationSchema);
     }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      return super.migrateData(Automation.migrateData(source, options), options);
+    }
   }
 
   return AutomationActivation;

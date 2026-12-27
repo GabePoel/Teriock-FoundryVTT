@@ -8,6 +8,7 @@ import {
   getEnsureNoChildrenOperations,
   getIcon,
   resolveDocuments,
+  toCamelCase,
 } from "../../utils/_module.mjs";
 import { COMPETENCE_LEVELS, COVER_LEVELS } from "../constants.mjs";
 import { icons } from "../display/_module.mjs";
@@ -16,6 +17,7 @@ import affinityConfig from "./affinity-config.mjs";
 import attributeConfig from "./attribute-config.mjs";
 import effectConfig from "./effect-config.mjs";
 import hackConfig from "./hack-config.mjs";
+import statConfig from "./stat-config.mjs";
 import tradecraftConfig from "./tradecraft-config.mjs";
 
 /**
@@ -64,6 +66,49 @@ function buildHarmOperations(actor, stat, { amount, morganti }) {
   const docData = { [`system.${stat}.temp`]: temp, [`system.${stat}.value`]: barClamp(sp, -amount) };
   if (morganti) { docData[`system.${stat}.morganti`] = sp.morganti + amount; }
   return [buildUpdateOperation(actor, docData)];
+}
+
+/**
+ * Commands that gain and set a stat's value or temporary value.
+ * @param {Teriock.Keys.Stat} stat
+ * @param {boolean} [temp]
+ * @returns {Record<Teriock.Keys.StatCommand, Teriock.Config.CommandEntry & { numeric: Teriock.Config.CommandNumericEntry }>}
+ */
+function buildStatCommands(stat, temp = false) {
+  const path = temp ? "temp" : "value";
+  const change = (actor, amount) =>
+    temp
+      ? [buildUpdateOperation(actor, { [`system.${stat}.temp`]: Math.max(0, actor.system[stat].temp + amount) })]
+      : buildBarOperations(actor, stat, amount);
+  const buildEntry = (verb, { min, ...entry }) => {
+    const slug = temp ? `${verb}-temp-${stat}` : `${verb}-${stat}`;
+    const key = toCamelCase(slug);
+    const prefix = `TERIOCK.COMMAND.${key.capitalize()}`;
+    return {
+      [key]: {
+        aliases: [`${verb[0]}${temp ? "t" : ""}${stat}`],
+        icon: statConfig[stat][temp ? "tempIcon" : "icon"],
+        label: `${prefix}.label`,
+        numeric: { deal: `${prefix}.apply`, integer: true, min, take: `${prefix}.apply`, tooltip: `${prefix}.tooltip` },
+        playable: true,
+        slug,
+        trigger: true,
+        ...entry,
+      },
+    };
+  };
+  return {
+    ...buildEntry("gain", {
+      min: 0,
+      operations: (actor, { amount }) => change(actor, Math.max(0, amount ?? 0)),
+      reverse: (actor, { amount }) => change(actor, -Math.max(0, amount ?? 0)),
+    }),
+    ...buildEntry("set", {
+      min: temp ? 0 : undefined,
+      reverse: temp ? actor => change(actor, -actor.system[stat].temp) : undefined,
+      operations: (actor, { amount }) => change(actor, (amount ?? 0) - actor.system[stat][path]),
+    }),
+  };
 }
 
 /**
@@ -176,7 +221,7 @@ const commandConfig = {
       tooltip: "TERIOCK.COMMAND.Damage.tooltip",
     },
     playable: true,
-    reverse: "healing",
+    reverse: "gainHp",
     slug: "damage",
     trigger: true,
     operations: (actor, options) => buildHarmOperations(actor, "hp", options),
@@ -194,7 +239,7 @@ const commandConfig = {
       tooltip: "TERIOCK.COMMAND.Drain.tooltip",
     },
     playable: true,
-    reverse: "revitalizing",
+    reverse: "gainMp",
     slug: "drain",
     trigger: true,
     operations: (actor, options) => buildHarmOperations(actor, "mp", options),
@@ -216,117 +261,12 @@ const commandConfig = {
     reverse: (actor, { amount }) => buildBarOperations(actor, "lp", -amount),
   },
 
-  healing: {
-    icon: icons.manifest.effect.heal,
-    label: "TERIOCK.COMMAND.Healing.label",
-    numeric: {
-      deal: "TERIOCK.COMMAND.Healing.apply",
-      integer: true,
-      min: 0,
-      take: "TERIOCK.COMMAND.Healing.apply",
-      tooltip: "TERIOCK.COMMAND.Healing.tooltip",
-    },
-    playable: true,
-    reverse: "damage",
-    slug: "healing",
-    trigger: true,
-    operations: (actor, { amount }) => buildBarOperations(actor, "hp", Math.max(0, amount ?? 0)),
-  },
-  revitalizing: {
-    icon: icons.manifest.effect.revitalize,
-    label: "TERIOCK.COMMAND.Revitalizing.label",
-    numeric: {
-      deal: "TERIOCK.COMMAND.Revitalizing.apply",
-      integer: true,
-      min: 0,
-      take: "TERIOCK.COMMAND.Revitalizing.apply",
-      tooltip: "TERIOCK.COMMAND.Revitalizing.tooltip",
-    },
-    playable: true,
-    reverse: "drain",
-    slug: "revitalizing",
-    trigger: true,
-    operations: (actor, { amount }) => buildBarOperations(actor, "mp", Math.max(0, amount ?? 0)),
-  },
-
-  gainTempHp: {
-    aliases: ["gth"],
-    icon: icons.manifest.command.tempHp,
-    label: "TERIOCK.ACTOR.FIELDS.hp.temp.label",
-    numeric: {
-      deal: "TERIOCK.COMMAND.GainTempHp.apply",
-      integer: true,
-      take: "TERIOCK.COMMAND.GainTempHp.apply",
-      tooltip: "TERIOCK.COMMAND.GainTempHp.tooltip",
-    },
-    playable: true,
-    slug: "gain-temp-hp",
-    trigger: true,
-    operations: (
-      actor,
-      { amount = 0 },
-    ) => [buildUpdateOperation(actor, { "system.hp.temp": Math.max(actor.system.hp.temp + amount, 0) })],
-    reverse: (
-      actor,
-      { amount = 0 },
-    ) => [buildUpdateOperation(actor, { "system.hp.temp": Math.max(actor.system.hp.temp - amount, 0) })],
-  },
-  gainTempMp: {
-    aliases: ["gtm"],
-    icon: icons.manifest.command.tempMp,
-    label: "TERIOCK.ACTOR.FIELDS.mp.temp.label",
-    numeric: {
-      deal: "TERIOCK.COMMAND.GainTempMp.apply",
-      integer: true,
-      take: "TERIOCK.COMMAND.GainTempMp.apply",
-      tooltip: "TERIOCK.COMMAND.GainTempMp.tooltip",
-    },
-    playable: true,
-    slug: "gain-temp-mp",
-    trigger: true,
-    operations: (
-      actor,
-      { amount = 0 },
-    ) => [buildUpdateOperation(actor, { "system.mp.temp": Math.max(actor.system.mp.temp + amount, 0) })],
-    reverse: (
-      actor,
-      { amount = 0 },
-    ) => [buildUpdateOperation(actor, { "system.mp.temp": Math.max(actor.system.mp.temp - amount, 0) })],
-  },
-  setTempHp: {
-    aliases: ["sth"],
-    icon: icons.manifest.command.tempHp,
-    label: "TERIOCK.ACTOR.FIELDS.hp.temp.label",
-    numeric: {
-      deal: "TERIOCK.COMMAND.SetTempHp.apply",
-      integer: true,
-      min: 0,
-      take: "TERIOCK.COMMAND.SetTempHp.apply",
-      tooltip: "TERIOCK.COMMAND.SetTempHp.tooltip",
-    },
-    playable: true,
-    slug: "set-temp-hp",
-    trigger: true,
-    operations: (actor, { amount }) => [buildUpdateOperation(actor, { "system.hp.temp": amount })],
-    reverse: actor => [buildUpdateOperation(actor, { "system.hp.temp": 0 })],
-  },
-  setTempMp: {
-    aliases: ["stm"],
-    icon: icons.manifest.command.tempMp,
-    label: "TERIOCK.ACTOR.FIELDS.mp.temp.label",
-    numeric: {
-      deal: "TERIOCK.COMMAND.SetTempMp.apply",
-      integer: true,
-      min: 0,
-      take: "TERIOCK.COMMAND.SetTempMp.apply",
-      tooltip: "TERIOCK.COMMAND.SetTempMp.tooltip",
-    },
-    playable: true,
-    slug: "set-temp-mp",
-    trigger: true,
-    operations: (actor, { amount }) => [buildUpdateOperation(actor, { "system.mp.temp": amount })],
-    reverse: actor => [buildUpdateOperation(actor, { "system.mp.temp": 0 })],
-  },
+  ...Object.assign(
+    {},
+    ...Object.entries(statConfig).flatMap((
+      [k, { bar }],
+    ) => [bar && buildStatCommands(k), bar?.temp && buildStatCommands(k, true)]),
+  ),
 
   hide: {
     icon: icons.manifest.ui.hide,
@@ -451,7 +391,7 @@ const commandConfig = {
       ? _loc("TERIOCK.COMMON.ApplyNamed", { name: CONFIG.statusEffects[options.status]?.name })
       : _loc("TERIOCK.COMMAND.Status.ApplyUnnamed"),
     operations: (actor, { status }) => {
-      if (!status) { return []; }
+      if (!status) {return [];}
       return validateIdentifier(status, { strict: true })
         ? getEnsureChildrenOperations(actor, [status])
         : buildStatusOperations(actor, { create: [status] });

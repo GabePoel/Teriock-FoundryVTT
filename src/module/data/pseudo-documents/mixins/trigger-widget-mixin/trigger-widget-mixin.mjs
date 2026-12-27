@@ -1,5 +1,10 @@
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
-import { formatDynamicSelectOptions, getTriggerGroup, nextDawnDusk } from "../../../../utils/_module.mjs";
+import {
+  formatDynamicSelectOptions,
+  getTriggerGroup,
+  migrateCommand,
+  nextDawnDusk,
+} from "../../../../utils/_module.mjs";
 import { UnitField } from "../../../fields/_module.mjs";
 import { qualifierField } from "../../../fields/tools/builders.mjs";
 import { TimeUnitModel } from "../../../models/_module.mjs";
@@ -48,6 +53,12 @@ export default function TriggerWidgetMixin(Base) {
         triggers: new fields.SetField(new fields.StringField({ choices: this._getTriggerChoices(true) })),
         triggerTimeInterval: new UnitField(TimeUnitModel, { initial: { raw: 1, unit: "hour" } }),
       });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      if (Array.isArray(source.triggers)) { source.triggers = source.triggers.map(migrateCommand); }
+      return super.migrateData(source, options);
     }
 
     /**

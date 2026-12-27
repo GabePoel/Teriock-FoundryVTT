@@ -53,6 +53,7 @@ declare global {
     export type PayMode = "exact" | "greedy";
     export type DeathBagStoneColor = keyof typeof CONFIG.deathBag.stones;
     export type Command = keyof typeof CONFIG.command;
+    export type StatCommand = `${"gain" | "set"}${"Hp" | "Lp" | "Mp" | "TempHp" | "TempMp"}`;
 
     // Armament Keys
     export type Classification = keyof typeof CONFIG.reference.wiki.classification;

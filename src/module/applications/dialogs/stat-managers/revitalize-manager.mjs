@@ -12,7 +12,7 @@ export default class RevitalizeManager extends BaseStatManager {
   /** @type {Partial<ApplicationConfiguration>} */
   static DEFAULT_OPTIONS = {
     window: {
-      icon: makeIconClass(TERIOCK.CONFIG.command.revitalizing.icon, "title"),
+      icon: makeIconClass(TERIOCK.CONFIG.command.revitalize.icon, "title"),
       title: "TERIOCK.STAT.Revitalizing",
     },
   };

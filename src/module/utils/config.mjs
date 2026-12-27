@@ -31,6 +31,15 @@ export function getTriggerGroup(trigger) {
 }
 
 /**
+ * Migrate a renamed command.
+ * @param {string} key
+ * @returns {Teriock.Keys.Command}
+ */
+export function migrateCommand(key) {
+  return { healing: "gainHp", revitalizing: "gainMp" }[key] ?? key;
+}
+
+/**
  * This spits out entries for the next dawn and dusk after the specified world time in the order they would occur. The
  * time on each entry is the world time it occurs at.
  * @param {number} time

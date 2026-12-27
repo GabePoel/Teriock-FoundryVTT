@@ -25,6 +25,7 @@ export default {
       panel: { name: "TERIOCK.STAT.hp.die", text: "TERIOCK.STAT.hp.dieText" },
     },
     style: { colorset: "red" },
+    tempIcon: icons.manifest.command.tempHp,
   },
 
   mp: {
@@ -47,6 +48,7 @@ export default {
       panel: { name: "TERIOCK.STAT.mp.die", text: "TERIOCK.STAT.mp.dieText" },
     },
     style: { colorset: "blue" },
+    tempIcon: icons.manifest.command.tempMp,
   },
 
   lp: {

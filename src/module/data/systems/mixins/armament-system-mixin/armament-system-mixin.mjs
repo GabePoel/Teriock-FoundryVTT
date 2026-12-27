@@ -1,6 +1,14 @@
 import { AffinableSystemMixin, AttackSystemMixin, MetaphysicsSystemMixin } from "../_module.mjs";
 import { listFormat, secondaryFormat } from "../../../../helpers/localization.mjs";
-import { dotJoin, getName, makeIcon, mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
+import {
+  dotJoin,
+  getName,
+  makeIcon,
+  mergeMetadata,
+  migrateCommand,
+  mixClasses,
+  objectMap,
+} from "../../../../utils/_module.mjs";
 import { ExtendedSetField, FormulaField, MultiChangeField, SlugField, UnitField } from "../../../fields/_module.mjs";
 import { rollableFormulaField, suggestionSlugSetField } from "../../../fields/tools/builders.mjs";
 import {
@@ -89,6 +97,12 @@ export default function ArmamentSystemMixin(Base) {
         }),
         vitals: new fields.BooleanField({ info: "target:vitals" }),
       });
+    }
+
+    /** @inheritDoc */
+    static migrateData(source, options) {
+      if (Array.isArray(source.commands)) { source.commands = source.commands.map(migrateCommand); }
+      return super.migrateData(source, options);
     }
 
     /** @inheritDoc */

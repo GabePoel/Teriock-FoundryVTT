@@ -105,6 +105,8 @@ declare global {
       };
       /** DSN appearance options */
       style?: { colorset: string };
+      /** Icon for this stat's temporary value */
+      tempIcon?: string;
     };
 
     export type SimpleEntry = { img?: string, label: string };

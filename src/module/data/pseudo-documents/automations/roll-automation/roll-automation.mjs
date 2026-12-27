@@ -1,4 +1,4 @@
-import { mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
+import { mergeMetadata, migrateCommand, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import FormulaField from "../../../fields/formula-field/formula-field.mjs";
 import { RollActivation } from "../../activations/_module.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -32,6 +32,12 @@ export default class RollAutomation extends mixClasses(BaseAutomation, TriggerAu
       }),
       formula: new FormulaField({ deterministic: false, nullable: true, placeholder: _loc("COMMON.None") }),
     });
+  }
+
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.command) { source.command = migrateCommand(source.command); }
+    return super.migrateData(source, options);
   }
 
   /** @inheritDoc */

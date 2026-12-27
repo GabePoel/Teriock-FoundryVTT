@@ -1,4 +1,4 @@
-import { mergeMetadata, mixClasses, objectMap } from "../../../../utils/_module.mjs";
+import { mergeMetadata, migrateCommand, mixClasses, objectMap } from "../../../../utils/_module.mjs";
 import { TakeActivation } from "../../activations/_module.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
 import { TriggerAutomationMixin } from "../mixins/_module.mjs";
@@ -30,6 +30,12 @@ export default class TakeAutomation extends mixClasses(BaseAutomation, TriggerAu
       options: new fields.ObjectField(),
       toDebt: new fields.BooleanField(),
     });
+  }
+
+  /** @inheritDoc */
+  static migrateData(source, options) {
+    if (source.command) { source.command = migrateCommand(source.command); }
+    return super.migrateData(source, options);
   }
 
   /** @inheritDoc */

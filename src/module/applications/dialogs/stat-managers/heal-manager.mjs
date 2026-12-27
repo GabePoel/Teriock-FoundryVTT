@@ -11,10 +11,7 @@ const { fields } = foundry.data;
 export default class HealManager extends BaseStatManager {
   /** @type {Partial<ApplicationConfiguration>} */
   static DEFAULT_OPTIONS = {
-    window: {
-      icon: makeIconClass(TERIOCK.CONFIG.command.healing.icon, "title"),
-      title: "TERIOCK.COMMAND.Healing.label",
-    },
+    window: { icon: makeIconClass(TERIOCK.CONFIG.command.heal.icon, "title"), title: "TERIOCK.COMMAND.GainHp.label" },
   };
 
   /** @type {Record<string, HandlebarsTemplatePart>} */

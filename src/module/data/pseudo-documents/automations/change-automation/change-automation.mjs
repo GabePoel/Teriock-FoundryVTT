@@ -1,6 +1,6 @@
 import { TeriockActiveEffect } from "../../../../documents/_module.mjs";
 import { _sloc, localizeChoices } from "../../../../helpers/localization.mjs";
-import { formatDynamicSelectOptions, mergeMetadata, objectMap } from "../../../../utils/_module.mjs";
+import { formatDynamicSelectOptions, mergeMetadata, migrateCommand, objectMap } from "../../../../utils/_module.mjs";
 import { ChangeValueField } from "../../../fields/_module.mjs";
 import { qualifierField } from "../../../fields/tools/builders.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
@@ -72,6 +72,9 @@ export default class ChangeAutomation extends BaseAutomation {
     if (source.target === "actor" && source.key?.startsWith("token.")) {
       source.target = "token";
       source.key = source.key.slice(6);
+    }
+    if (source.key?.startsWith("system.boosts.")) {
+      source.key = `system.boosts.${migrateCommand(source.key.slice(14))}`;
     }
     return super.migrateData(source, options);
   }

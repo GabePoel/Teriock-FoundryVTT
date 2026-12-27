@@ -47,6 +47,11 @@ export default class TakeActivation extends AutomationActivationFactory(TakeAuto
     return Boolean(TERIOCK.CONFIG.command[this.command].playable);
   }
 
+  /** @inheritDoc */
+  get reversible() {
+    return Boolean(TERIOCK.CONFIG.command[this.command].reverse);
+  }
+
   get tooltip() {
     const tooltip = TERIOCK.CONFIG.command[this.command]?.numeric?.tooltip;
     if (typeof this.#amount !== "number" || !tooltip) { return ""; }
