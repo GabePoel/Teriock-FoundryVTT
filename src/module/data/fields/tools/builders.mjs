@@ -512,23 +512,6 @@ export function taxonomySchema() {
 }
 
 /**
- * Field for selecting a field. (Yes, the name is silly. It is what it is.)
- * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
- * @returns {SlugField}
- */
-export function fieldField(options = {}) {
-  return new SlugField({
-    choices: TERIOCK.CONFIG.tradecraft.fields,
-    initial: Object.keys(TERIOCK.CONFIG.tradecraft.fields).find(k => TERIOCK.CONFIG.tradecraft.fields[k].initial),
-    label: _sloc("TERIOCK.TRADECRAFT.Field"),
-    nullable: false,
-    types: ["field"],
-    validateChoices: false,
-    ...options,
-  });
-}
-
-/**
  * Field for an equipment type with reference-based suggestions.
  * @param {StringFieldOptions & Teriock.Fields._SlugFieldOptions} [options]
  * @returns {SlugField}

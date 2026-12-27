@@ -6,7 +6,6 @@ export default {
     artisan: {
       icon: icons.manifest.field.artisan,
       img: thumbnails.manifest.field.artisan,
-      initial: true,
       label: "TERIOCK.TRADECRAFT.FIELDS_OF_STUDY.artisan",
     },
     mediator: {

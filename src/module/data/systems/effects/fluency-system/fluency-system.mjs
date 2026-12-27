@@ -1,6 +1,6 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { getName, mergeMetadata, mixClasses } from "../../../../utils/_module.mjs";
-import { fieldField, tradecraftField } from "../../../fields/tools/builders.mjs";
+import { tradecraftField } from "../../../fields/tools/builders.mjs";
 import { ThresholdDataMixin } from "../../../mixins/_module.mjs";
 import { CompetenceDisplaySystemMixin, RevealableSystemMixin } from "../../mixins/_module.mjs";
 import { CleanedEffectSystem } from "../abstract/_module.mjs";
@@ -50,7 +50,6 @@ export default class FluencySystem
   /** @inheritDoc */
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
-      field: fieldField({ info: "core:tradecrafts", required: true }),
       tradecraft: tradecraftField({ info: "core:tradecrafts", required: true }),
     });
   }
@@ -74,20 +73,14 @@ export default class FluencySystem
         tradecraft: tc.name,
         type: "fluency",
       }),
-      system: { field: tc.system.field, tradecraft: tc.system.slug },
+      system: { tradecraft: tc.system.slug },
       type: "fluency",
     };
   }
 
   /** @inheritDoc */
   get _displayInputs() {
-    const tradecrafts = Object.entries(TERIOCK.CONFIG.tradecraft.tradecrafts).filter(([, c]) =>
-      c.field === this._source.field
-    );
-    return [...super._displayInputs, "system.field", {
-      choices: Object.fromEntries(tradecrafts),
-      path: "system.tradecraft",
-    }];
+    return [...super._displayInputs, "system.tradecraft"];
   }
 
   /** @inheritDoc */
@@ -95,12 +88,20 @@ export default class FluencySystem
     return [this._kindChip, {
       icon: TERIOCK.CONFIG.tradecraft.fields[this.field].icon,
       label: TERIOCK.CONFIG.tradecraft.fields[this.field].label,
-      tooltip: "TERIOCK.FLUENCY.FIELDS.field.label",
+      tooltip: "TERIOCK.TRADECRAFT.Field",
     }, {
       icon: TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft].icon,
       label: getName(`tradecraft:${this.tradecraft}`),
       tooltip: "TERIOCK.TRADECRAFT.Tradecraft",
     }];
+  }
+
+  /**
+   * The field this fluency's tradecraft belongs to.
+   * @returns {Teriock.Keys.Field}
+   */
+  get field() {
+    return TERIOCK.CONFIG.tradecraft.tradecrafts[this.tradecraft]?.field;
   }
 
   /** @inheritDoc */
@@ -128,17 +129,6 @@ export default class FluencySystem
     const yes = await super._preUpdate(changes, options, user);
     if (yes === false) { return false; }
 
-    const field = foundry.utils.getProperty(changes, "system.field");
-    const tradecrafts = TERIOCK.CONFIG.tradecraft.tradecrafts;
-    const tc = foundry.utils.getProperty(changes, "system.tradecraft") ?? this._source.tradecraft;
-    if (field && tradecrafts[tc]?.field !== field) {
-      foundry.utils.setProperty(
-        changes,
-        "system.tradecraft",
-        Object.keys(tradecrafts).find(k => tradecrafts[k].field === field),
-      );
-    }
-
     if (
       Object.values(TERIOCK.DISPLAY.thumbnails.manifest.tradecraft).includes(this.parent.img)
       && !foundry.utils.hasProperty(changes, "img")
@@ -157,13 +147,6 @@ export default class FluencySystem
       [`field.${this.field}`]: 1,
       [`tradecraft.${this.tradecraft}`]: 1,
     });
-  }
-
-  /** @inheritDoc */
-  prepareBaseData() {
-    super.prepareBaseData();
-    // Enforce matching tradecraft/field
-    this.field = TERIOCK.CONFIG.tradecraft.tradecrafts[this._source.tradecraft]?.field ?? this._source.field;
   }
 
   /** @inheritDoc */
