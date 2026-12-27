@@ -1,13 +1,13 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
 
-const conditionContext = {
-  ...executableContext,
-  morph: "TERIOCK.MORPH.FIELDS.morph.enabled.label",
-  "morph.primary": "TERIOCK.ROLL_CONTEXT.MORPH.primary",
-  "type.condition": "TYPES.ActiveEffect.condition",
-};
-
-export default conditionContext;
-
-preLocalizeObject("ROLL_CONTEXT.condition");
+/** @returns {Record<string, string>} */
+export default function conditionContext() {
+  const context = {
+    ...executableContext(),
+    morph: _loc("TERIOCK.MORPH.FIELDS.morph.enabled.label"),
+    "morph.primary": _loc("TERIOCK.ROLL_CONTEXT.MORPH.primary"),
+    "type.condition": _loc("TYPES.ActiveEffect.condition"),
+  };
+  Hooks.callAll("teriock.buildConditionRollContext", context);
+  return context;
+}

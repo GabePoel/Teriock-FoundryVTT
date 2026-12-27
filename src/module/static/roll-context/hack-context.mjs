@@ -1,16 +1,14 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
 
-const hackContext = {
-  ...executableContext,
-  "hack.part": "TERIOCK.HACK.FIELDS.part.label",
-  "type.hack": "TYPES.ActiveEffect.hack",
-};
-
-export default hackContext;
-
-preLocalizeObject("ROLL_CONTEXT.hack");
-Hooks.once("teriock.metaphysicsContextInit", () => {
-  Object.assign(hackContext, metaphysicsContext);
-});
+/** @returns {Record<string, string>} */
+export default function hackContext() {
+  const context = {
+    ...executableContext(),
+    "hack.part": _loc("TERIOCK.HACK.FIELDS.part.label"),
+    "type.hack": _loc("TYPES.ActiveEffect.hack"),
+    ...metaphysicsContext(),
+  };
+  Hooks.callAll("teriock.buildHackRollContext", context);
+  return context;
+}

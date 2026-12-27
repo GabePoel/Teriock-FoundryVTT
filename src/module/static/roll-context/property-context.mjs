@@ -1,23 +1,18 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
 
-const propertyContext = {
-  ...executableContext,
-  "type.property": "TYPES.ActiveEffect.property",
+/** @returns {Record<string, string>} */
+export default function propertyContext() {
+  const context = {
+    ...executableContext(),
+    "type.property": _loc("TYPES.ActiveEffect.property"),
 
-  "dmg.extra": "TERIOCK.PROPERTY.FIELDS.extraDamage.label",
-};
-
-export default propertyContext;
-
-preLocalizeObject("ROLL_CONTEXT.property");
-Hooks.once("teriock.identifiersInit", () => {
+    "dmg.extra": _loc("TERIOCK.PROPERTY.FIELDS.extraDamage.label"),
+    ...metaphysicsContext(),
+  };
   Object.entries(game.teriock.identifiers.getNames("damage", { permission: "LIMITED" })).forEach(([k, name]) => {
-    propertyContext[`dmg.type.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ARMAMENT.damageType", { name });
+    context[`dmg.type.${k}`] = _loc("TERIOCK.ROLL_CONTEXT.ARMAMENT.damageType", { name });
   });
-});
-
-Hooks.once("teriock.metaphysicsContextInit", () => {
-  Object.assign(propertyContext, metaphysicsContext);
-});
+  Hooks.callAll("teriock.buildPropertyRollContext", context);
+  return context;
+}

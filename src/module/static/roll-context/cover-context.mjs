@@ -1,8 +1,8 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
 
-const coverContext = { ...executableContext, "type.cover": "TYPES.ActiveEffect.cover" };
-
-export default coverContext;
-
-preLocalizeObject("ROLL_CONTEXT.cover");
+/** @returns {Record<string, string>} */
+export default function coverContext() {
+  const context = { ...executableContext(), "type.cover": _loc("TYPES.ActiveEffect.cover") };
+  Hooks.callAll("teriock.buildCoverRollContext", context);
+  return context;
+}

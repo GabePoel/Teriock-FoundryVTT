@@ -1,20 +1,19 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
+/** @returns {Record<string, string>} */
+export default function executableContext() {
+  const context = {
+    c: _loc("TERIOCK.ROLL_CONTEXT.COMMON.c"),
+    fluent: _loc("TERIOCK.COMPETENCE.Fluent"),
+    proficient: _loc("TERIOCK.COMPETENCE.Proficient"),
 
-const executableContext = {
-  c: "TERIOCK.ROLL_CONTEXT.COMMON.c",
-  fluent: "TERIOCK.COMPETENCE.Fluent",
-  proficient: "TERIOCK.COMPETENCE.Proficient",
-
-  "kind.bespoke": "TERIOCK.ROLL_CONTEXT.KIND.bespoke",
-  "kind.mixed": "TERIOCK.ROLL_CONTEXT.KIND.mixed",
-  "kind.mundane": "TERIOCK.ROLL_CONTEXT.KIND.mundane",
-  "kind.negative": "TERIOCK.ROLL_CONTEXT.KIND.negative",
-  "kind.neutral": "TERIOCK.ROLL_CONTEXT.KIND.neutral",
-  "kind.partial": "TERIOCK.ROLL_CONTEXT.KIND.partial",
-  "kind.positive": "TERIOCK.ROLL_CONTEXT.KIND.positive",
-  "kind.wondrous": "TERIOCK.ROLL_CONTEXT.KIND.wondrous",
-};
-
-export default executableContext;
-
-preLocalizeObject("ROLL_CONTEXT.executable");
+    "kind.bespoke": _loc("TERIOCK.ROLL_CONTEXT.KIND.bespoke"),
+    "kind.mixed": _loc("TERIOCK.ROLL_CONTEXT.KIND.mixed"),
+    "kind.mundane": _loc("TERIOCK.ROLL_CONTEXT.KIND.mundane"),
+    "kind.negative": _loc("TERIOCK.ROLL_CONTEXT.KIND.negative"),
+    "kind.neutral": _loc("TERIOCK.ROLL_CONTEXT.KIND.neutral"),
+    "kind.partial": _loc("TERIOCK.ROLL_CONTEXT.KIND.partial"),
+    "kind.positive": _loc("TERIOCK.ROLL_CONTEXT.KIND.positive"),
+    "kind.wondrous": _loc("TERIOCK.ROLL_CONTEXT.KIND.wondrous"),
+  };
+  Hooks.callAll("teriock.buildExecutableRollContext", context);
+  return context;
+}

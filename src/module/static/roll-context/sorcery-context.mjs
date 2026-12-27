@@ -1,18 +1,15 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
 
-const sorceryContext = {
-  ...executableContext,
-  "type.sorcery": "TYPES.Item.sorcery",
+/** @returns {Record<string, string>} */
+export default function sorceryContext() {
+  const context = {
+    ...executableContext(),
+    "type.sorcery": _loc("TYPES.Item.sorcery"),
 
-  "av.max": "TERIOCK.ITEM.FIELDS.maxAv.label",
-};
-
-export default sorceryContext;
-
-preLocalizeObject("ROLL_CONTEXT.sorcery");
-
-Hooks.once("teriock.metaphysicsContextInit", () => {
-  Object.assign(sorceryContext, metaphysicsContext);
-});
+    "av.max": _loc("TERIOCK.ITEM.FIELDS.maxAv.label"),
+    ...metaphysicsContext(),
+  };
+  Hooks.callAll("teriock.buildSorceryRollContext", context);
+  return context;
+}

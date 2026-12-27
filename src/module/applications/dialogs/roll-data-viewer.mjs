@@ -17,20 +17,21 @@ export default class RollDataViewer extends DocumentDialog {
   /**
    * Add descriptions to keys the default roll context doesn't know about.
    * @param {string} key
+   * @param {Record<string, string>} labels
    * @param {boolean} [namespaced]
    * @returns {string}
    */
-  static #describe(key, namespaced = false) {
-    if (TERIOCK.ROLL_CONTEXT.document[key]) { return TERIOCK.ROLL_CONTEXT.document[key]; }
+  static #describe(key, labels, namespaced = false) {
+    if (labels[key]) { return labels[key]; }
     for (const [prefix, label] of Object.entries(TERIOCK.CONST.ROLL_DATA_NAMESPACES)) {
       if (!key.startsWith(`${prefix}.`)) { continue; }
-      const name = RollDataViewer.#describe(key.slice(prefix.length + 1), true);
+      const name = RollDataViewer.#describe(key.slice(prefix.length + 1), labels, true);
       return name && _loc(label, { name });
     }
     const [head, ...tail] = key.split(".");
     let name = "";
     if (head === "parent") {
-      const parent = RollDataViewer.#describe(tail.join("."), true);
+      const parent = RollDataViewer.#describe(tail.join("."), labels, true);
       name = parent && _loc("TERIOCK.ROLL_DATA.Parent", { name: parent });
     } else if (head === "identifier" && tail.length === 2) {
       name = _loc("TERIOCK.COMMON.Identifier");
@@ -74,11 +75,12 @@ export default class RollDataViewer extends DocumentDialog {
   /** @inheritDoc */
   async _prepareContext(options = {}) {
     const entries = Object.entries(this.document.getRollData()).sort(([a], [b]) => a.localeCompare(b));
+    const { labels } = CONFIG.formulaEditor.contexts.document;
     return Object.assign(await super._prepareContext(options), {
       rollData: await Promise.all(
         entries.map(async ([key, value]) => ({
           code: await TeriockTextEditor.enrichHTML(`[[code @${key}]]`),
-          description: RollDataViewer.#describe(key),
+          description: RollDataViewer.#describe(key, labels),
           key,
           value,
         })),

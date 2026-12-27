@@ -403,8 +403,12 @@ foundry.helpers.Hooks.once("init", function() {
   // Configure Formula Editor
   // ========================
 
-  Object.entries(TERIOCK.ROLL_CONTEXT).forEach(([k, v]) => {
-    CONFIG.formulaEditor.contexts[k] = { labels: v };
+  Object.entries(TERIOCK.ROLL_CONTEXT).forEach(([k, build]) => {
+    Object.defineProperty(CONFIG.formulaEditor.contexts, k, {
+      configurable: true,
+      enumerable: true,
+      get: () => ({ labels: build() }),
+    });
   });
 
   // Configure Queries
@@ -444,73 +448,6 @@ Hooks.once("i18nInit", () => {
   helpers.localization.performPreLocalization(TERIOCK);
   applications.ux.inserts.addSectionHeadings();
   game.tooltip.initializeLoadingTooltip();
-});
-
-// Formula Editor Context
-// ======================
-
-Hooks.once("teriock.identifiersInit", () => {
-  const rc = TERIOCK.ROLL_CONTEXT;
-  const effectLabels = {
-    ...rc.common,
-    ...rc.ability,
-    ...rc.attunement,
-    ...rc.condition,
-    ...rc.consequence,
-    ...rc.cover,
-    ...rc.fluency,
-    ...rc.hack,
-    ...rc.holiday,
-    ...rc.imbuement,
-    ...rc.insanity,
-    ...rc.property,
-    ...rc.resource,
-  };
-  const itemLabels = {
-    ...rc.common,
-    ...rc.archetype,
-    ...rc.armament,
-    ...rc.backstory,
-    ...rc.blessing,
-    ...rc.curse,
-    ...rc.familiar,
-    ...rc.mount,
-    ...rc.pact,
-    ...rc.power,
-    ...rc.rank,
-    ...rc.scar,
-    ...rc.sorcery,
-    ...rc.species,
-  };
-  const namespaced = (labels, prefix) =>
-    Object.fromEntries(
-      Object.entries(labels).map((
-        [k, name],
-      ) => [`${prefix}.${k}`, _loc(TERIOCK.CONST.ROLL_DATA_NAMESPACES[prefix], { name })]),
-    );
-  // Local qualifiers see a single candidate's local data
-  Object.assign(rc.child, effectLabels, itemLabels);
-  // Executions see the actor and the documents involved in the execution
-  Object.assign(
-    rc.execution,
-    rc.actor,
-    namespaced({ ...effectLabels, ...itemLabels }, "exec"),
-    namespaced({ ...rc.common, ...rc.ability }, "ability"),
-    namespaced({ ...rc.common, ...rc.armament }, "armament"),
-    namespaced({ ...rc.common, ...rc.armament }, "ammunition"),
-  );
-  // Document formulas may run in an execution or against the document itself and its nearest effect and item
-  Object.assign(
-    rc.document,
-    rc.execution,
-    namespaced(effectLabels, "this.effect"),
-    namespaced(itemLabels, "this.item"),
-    namespaced({ ...effectLabels, ...itemLabels }, "this.doc"),
-  );
-  // Widget formulas may also run from a fired trigger
-  Object.assign(rc.trigger, rc.document);
-  // Message qualifiers see the execution that created the message
-  Object.assign(rc.message, rc.execution);
 });
 
 // Final Steps

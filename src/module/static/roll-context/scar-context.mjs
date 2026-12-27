@@ -1,11 +1,8 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import simpleContext from "./simple-context.mjs";
 
-const scarContext = { "type.scar": "TYPES.Item.scar" };
-
-export default scarContext;
-
-preLocalizeObject("ROLL_CONTEXT.scar");
-Hooks.once("teriock.identifiersInit", () => {
-  Object.assign(scarContext, simpleContext);
-});
+/** @returns {Record<string, string>} */
+export default function scarContext() {
+  const context = { "type.scar": _loc("TYPES.Item.scar"), ...simpleContext() };
+  Hooks.callAll("teriock.buildScarRollContext", context);
+  return context;
+}

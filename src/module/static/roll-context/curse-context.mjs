@@ -1,11 +1,8 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import simpleContext from "./simple-context.mjs";
 
-const curseContext = { "type.curse": "TYPES.Item.curse" };
-
-export default curseContext;
-
-preLocalizeObject("ROLL_CONTEXT.curse");
-Hooks.once("teriock.identifiersInit", () => {
-  Object.assign(curseContext, simpleContext);
-});
+/** @returns {Record<string, string>} */
+export default function curseContext() {
+  const context = { "type.curse": _loc("TYPES.Item.curse"), ...simpleContext() };
+  Hooks.callAll("teriock.buildCurseRollContext", context);
+  return context;
+}

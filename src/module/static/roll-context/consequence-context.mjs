@@ -1,18 +1,15 @@
-import { preLocalizeObject } from "../../helpers/localization.mjs";
 import executableContext from "./executable-context.mjs";
 import metaphysicsContext from "./metaphysics-context.mjs";
 
-const consequenceContext = {
-  ...executableContext,
-  morph: "TERIOCK.MORPH.FIELDS.morph.enabled.label",
-  "morph.primary": "TERIOCK.ROLL_CONTEXT.MORPH.primary",
-  "type.consequence": "TYPES.ActiveEffect.consequence",
-};
-
-export default consequenceContext;
-
-Hooks.once("teriock.metaphysicsContextInit", () => {
-  Object.assign(consequenceContext, metaphysicsContext);
-});
-
-preLocalizeObject("ROLL_CONTEXT.consequence");
+/** @returns {Record<string, string>} */
+export default function consequenceContext() {
+  const context = {
+    ...executableContext(),
+    morph: _loc("TERIOCK.MORPH.FIELDS.morph.enabled.label"),
+    "morph.primary": _loc("TERIOCK.ROLL_CONTEXT.MORPH.primary"),
+    "type.consequence": _loc("TYPES.ActiveEffect.consequence"),
+    ...metaphysicsContext(),
+  };
+  Hooks.callAll("teriock.buildConsequenceRollContext", context);
+  return context;
+}
