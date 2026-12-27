@@ -297,7 +297,7 @@ export default class BaseAffinity
 
   /** @inheritDoc */
   _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
-    if (path === "slug") { inputConfig.suggestions = this._suggestions; }
+    if (path === "slug") { Object.assign(inputConfig, { suggestions: this._suggestions, types: [this.category] }); }
     if (path === "img") { inputConfig.placeholder = this._defaultImg; }
     if (path === "name") { inputConfig.placeholder = this._defaultName; }
     if (path === "qualifier") {

@@ -134,6 +134,7 @@ export default class RankSystem
       ...super._displayInputs,
       ...["archetype", "class", "specialization"].map(key => ({
         fieldset: "class",
+        info: inherited[key] && `${key}:${inherited[key]}`,
         path: `system.${key}`,
         placeholder: inherited[key] ? getName(`${key}:${inherited[key]}`) : _loc("COMMON.None"),
       })),

@@ -1,5 +1,5 @@
 import { choicesWithNone } from "../../../../../../helpers/localization.mjs";
-import { FormulaField, UnitField } from "../../../../../fields/_module.mjs";
+import { FormulaField, SlugField, UnitField } from "../../../../../fields/_module.mjs";
 import { rollableFormulaField } from "../../../../../fields/tools/builders.mjs";
 import { RangeUnitModel, SlowExecutionTimeUnitModel } from "../../../../../models/unit-models/_module.mjs";
 
@@ -29,13 +29,14 @@ export default function AbilityUsagePart(Base) {
     /** @inheritDoc */
     static defineSchema() {
       return Object.assign(super.defineSchema(), {
-        delivery: new fields.StringField({
+        delivery: new SlugField({
           blank: false,
           choices: TERIOCK.CONFIG.ability.delivery,
           info: "core:deliveries",
           initial: "weapon",
           nullable: false,
           required: true,
+          types: ["delivery"],
         }),
         executionTime: new fields.SchemaField({
           base: new fields.StringField({ blank: false, initial: "a1", required: true }),
@@ -51,7 +52,7 @@ export default function AbilityUsagePart(Base) {
             required: true,
           }),
           range: new UnitField(RangeUnitModel),
-          type: new fields.StringField({ initial: null, nullable: true }),
+          type: new SlugField({ initial: null, nullable: true, types: ["expansion"] }),
         }, { info: "core:expansions" }),
         featSaveAttribute: new fields.StringField({
           blank: false,
@@ -60,20 +61,22 @@ export default function AbilityUsagePart(Base) {
           initial: "mov",
           required: true,
         }),
-        interaction: new fields.StringField({
+        interaction: new SlugField({
           blank: false,
           choices: TERIOCK.CONFIG.ability.interaction,
           info: "core:interactions",
           initial: "attack",
           required: true,
+          types: ["interaction"],
         }),
-        maneuver: new fields.StringField({
+        maneuver: new SlugField({
           blank: false,
           choices: TERIOCK.CONFIG.ability.maneuver,
           info: "core:maneuvers",
           initial: "active",
           nullable: false,
           required: true,
+          types: ["maneuver"],
         }),
         range: new UnitField(RangeUnitModel, { info: "core:ability-range" }),
         targets: new fields.SetField(new fields.StringField({ choices: TERIOCK.CONFIG.ability.targets }), {

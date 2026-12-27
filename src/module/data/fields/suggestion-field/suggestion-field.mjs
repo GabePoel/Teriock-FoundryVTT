@@ -64,10 +64,13 @@ export default class SuggestionField extends StringField {
    * @param {FormInputConfig & StringFieldInputConfig & StringFieldOptions & Teriock.Fields.SuggestionsInputConfig} config
    */
   _toInput(config) {
+    config.types ??= this.types;
+    const { single, typed, types, value } = config;
+    const info = typed ? value : `${types?.[0]}:${value}`;
+    if (single !== false && game.teriock.identifiers.get(info)) { config.dataset = { ...config.dataset, info }; }
     if (config.choices ?? this.choices) { return super._toInput(config); }
     config.single ??= true;
     config.suggestions ??= this.suggestions;
-    config.types ??= this.types;
     SuggestionField._prepareSuggestionConfig(config);
     const { inputElementClass, tagsElementClass } = this.constructor;
     const labeled = config.options?.some(o => o.label !== o.value);

@@ -1,5 +1,6 @@
 import { localizeChoices } from "../../../../helpers/localization.mjs";
 import { mergeMetadata, mixClasses, objectMap, omit } from "../../../../utils/_module.mjs";
+import { SlugField } from "../../../fields/_module.mjs";
 import commandActivations from "../../activations/command-activations.mjs";
 import { BaseAutomation } from "../abstract/_module.mjs";
 import { TriggerAutomationMixin } from "../mixins/_module.mjs";
@@ -37,10 +38,11 @@ export default class StatusAutomation extends mixClasses(BaseAutomation, Trigger
         nullable: false,
         required: true,
       }),
-      status: new fields.StringField({
+      status: new SlugField({
         initial: Object.keys(TERIOCK.STATUSES.conditions)[0],
         label: "TYPES.ActiveEffect.condition",
         required: true,
+        types: ["condition"],
         choices: () => objectMap(TERIOCK.STATUSES.conditions, c => c.name, { localize: true }),
       }),
       target: new fields.BooleanField(),
