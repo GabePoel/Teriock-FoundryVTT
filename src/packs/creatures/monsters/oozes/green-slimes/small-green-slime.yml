@@ -704,11 +704,13 @@ items:
       br: 7
       description: >-
         <p>Slimes are a conglomeration of semi-sentient ooze.</p><section class="teriock-section"
-        data-section="hpIncrease"><p>Gain another 2 hit dice for every 1 additional size.</p></section><section
-        class="teriock-section" data-section="mpIncrease"><p>Gain another mana die for every 1 additional
-        size.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
-        @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature Mage}.</p></section><section
-        class="teriock-section" data-section="appearance"><p>A pool of thick opaque green liquid.</p></section>
+        data-section="hpIncrease"><p>Gain another 2 @Identifier[core:hit-points-and-mana-points]{hit dice} for every 1
+        additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="mpIncrease"><p>Gain another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1
+        additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>A pool of thick opaque green
+        liquid.</p></section>
       elements:
         - nature
       families:
@@ -729,9 +731,9 @@ items:
       slug: small-green-slime
       statDice:
         hp:
-          formula: (2 * @this.item.size)d6
+          formula: 2d6
         mp:
-          formula: (@this.item.size)d6
+          formula: 1d6
       traits:
         - ooze
     type: species
@@ -963,7 +965,7 @@ items:
           elements:
             - nature
           executionTime:
-            base: Short Rest
+            base: shortRest
             slow:
               unit: shortRest
           interaction: manifest
@@ -995,7 +997,8 @@ items:
           strength of the answer you receive. Once per @Identifier[core:short-rest]{short rest}, you may ask a question
           and get a @Identifier[keyword:visions]{minor vision} in response. If you are at a place of great power or
           significance to the deity or entity you are asking, you will receive a @Identifier[keyword:visions]{full
-          vision} instead.</p><section class="teriock-section" data-section="proficient"><p>Once per
+          vision} instead.</p><section class="teriock-section" data-section="costMp"><p>See ability
+          description.</p></section><section class="teriock-section" data-section="proficient"><p>Once per
           @Identifier[core:long-rest]{long rest}, you may ask a question and get a @Identifier[keyword:visions]{full
           vision} in response. If you are at a place of great power or significance to the deity or entity you are
           asking, you will receive a @Identifier[keyword:visions]{greater vision} instead.</p></section><section
@@ -1028,7 +1031,7 @@ items:
           elements:
             - nature
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute

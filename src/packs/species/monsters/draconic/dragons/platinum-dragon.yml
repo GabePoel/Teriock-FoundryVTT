@@ -1008,7 +1008,7 @@ effects:
           - material
       delivery: sight
       executionTime:
-        base: Long Rest
+        base: longRest
         slow:
           unit: longRest
       interaction: manifest
@@ -1020,6 +1020,8 @@ effects:
         - elderSorcery
         - ritual
         - skill
+      range:
+        unit: self
       reference:
         license: teriock-tabletop
         wiki: Ability:Elder Sorcery Creation
@@ -1341,7 +1343,7 @@ effects:
   - _id: nIX4vkbL2UX41z5j
     _key: "!items.effects!94e2340ae112dfa8.nIX4vkbL2UX41z5j"
     _stats:
-      compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
     description: >-
       <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
       triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
@@ -1558,10 +1560,12 @@ system:
   description: >-
     <p>@UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} are extremely intelligent and natively speak
     the @Identifier[core:elder-sorcery]{language of creation}. They may have other abilities not listed.</p><section
-    class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
-    size.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain another mana die for every 1
-    additional size.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
-    @Pack[teriock.classes]{rank} 5 @Identifier[class:paladin]{Paladin}.</p></section><section class="teriock-section"
+    class="teriock-section" data-section="hpIncrease"><p>Gain another @Identifier[core:hit-points-and-mana-points]{hit
+    die} for every 1 additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+    data-section="mpIncrease"><p>Gain another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1
+    additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+    data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 5
+    @Identifier[class:paladin]{Paladin}.</p></section><section class="teriock-section"
     data-section="appearance"><p>Massive reptilians with wings.</p></section>
   families:
     - dragon
@@ -1582,9 +1586,9 @@ system:
   slug: platinum-dragon
   statDice:
     hp:
-      formula: (@this.item.size)d10
+      formula: 10d10
     mp:
-      formula: (@this.item.size - 6)d12
+      formula: 4d12
   traits:
     - draconic
     - monstrous

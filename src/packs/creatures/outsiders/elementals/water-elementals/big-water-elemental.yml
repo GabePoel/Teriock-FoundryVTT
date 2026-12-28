@@ -495,12 +495,13 @@ items:
     system:
       br: 18
       description: >-
-        <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
-        size.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
-        @Pack[teriock.classes]{rank} 3 @Identifier[class:storm-mage]{Storm Mage}.</p></section><section
-        class="teriock-section" data-section="appearance"><p>Appear as a mass of water. This amorphous state is their
-        default form, but elementals can also take a humanoid form which resembles a human with an odd skin
-        color.</p></section>
+        <section class="teriock-section" data-section="hpIncrease"><p>Gain another
+        @Identifier[core:hit-points-and-mana-points]{hit die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 3 @Identifier[class:storm-mage]{Storm
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Appear as a mass of water.
+        This amorphous state is their default form, but elementals can also take a humanoid form which resembles a human
+        with an odd skin color.</p></section>
       elements:
         - storm
       families:
@@ -521,7 +522,7 @@ items:
       slug: big-water-elemental
       statDice:
         hp:
-          formula: (@this.item.size)d6
+          formula: 5d6
         mp:
           formula: 4d6
       traits:
@@ -736,7 +737,7 @@ items:
           elements:
             - storm
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -1401,7 +1402,7 @@ items:
               - material
           delivery: sight
           executionTime:
-            base: Long Rest
+            base: longRest
             slow:
               unit: longRest
           interaction: manifest
@@ -1413,6 +1414,8 @@ items:
             - elderSorcery
             - ritual
             - skill
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation

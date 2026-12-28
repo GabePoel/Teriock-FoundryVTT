@@ -1,28 +1,33 @@
 _id: bb7fd053ef3aa933
 _key: "!effects!bb7fd053ef3aa933"
 description: >-
-  <section class="teriock-section" data-section="trigger"><p>You @Identifier[condition:down]{drop} another
-  @Pack[teriock.creatures]{creature}. This triggers automatically. You cannot choose to not use it if you are able
-  to.</p></section>
+  <p>Whenever you @Identifier[condition:down]{drop} another @Pack[teriock.creatures]{creature}, you take [[/damage
+  1d12]]{1d12} @Identifier[core:damage]{damage} as a @Identifier[core:costs]{cost}.</p><section class="teriock-section"
+  data-section="trigger"><p>You @Identifier[condition:down]{drop} another @Pack[teriock.creatures]{creature}. This
+  triggers automatically. You cannot choose to not use it if you are able to.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/mirrored-harm.webp
 name: Mirrored Harm
 system:
-  costs:
-    primary:
-      hp: 1d12
+  delivery: self
+  duration:
+    unit: passive
   effectTypes:
     - automatic
   elements:
     - life
   executionTime:
-    base: r0
+    base: passive
   interaction: manifest
   kind: negative
-  maneuver: reactive
+  maneuver: passive
   powerSources:
     - divine
+  range:
+    unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Mirrored Harm
   slug: mirrored-harm
+  targets:
+    - self
 type: ability

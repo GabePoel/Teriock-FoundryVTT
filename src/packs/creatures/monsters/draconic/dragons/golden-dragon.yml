@@ -1015,7 +1015,7 @@ items:
               - material
           delivery: sight
           executionTime:
-            base: Long Rest
+            base: longRest
             slow:
               unit: longRest
           interaction: manifest
@@ -1027,6 +1027,8 @@ items:
             - elderSorcery
             - ritual
             - skill
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation
@@ -1348,7 +1350,7 @@ items:
       - _id: COb7YCzzolwSXBH9
         _key: "!actors.items.effects!71f0c5b445734477.71f0c5b445734477.COb7YCzzolwSXBH9"
         _stats:
-          compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
@@ -1566,9 +1568,11 @@ items:
       description: >-
         <p>@UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} are extremely intelligent and natively
         speak the @Identifier[core:elder-sorcery]{language of creation}. They may have other abilities not
-        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1
-        additional size.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain another mana
-        die for every 1 additional size.</p></section><section class="teriock-section"
+        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another
+        @Identifier[core:hit-points-and-mana-points]{hit die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain
+        another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section"
         data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 5
         @Identifier[class:duelist]{Duelist}.</p></section><section class="teriock-section"
         data-section="appearance"><p>Massive reptilians with wings.</p></section>
@@ -1591,9 +1595,9 @@ items:
       slug: golden-dragon
       statDice:
         hp:
-          formula: (@this.item.size)d10
+          formula: 10d10
         mp:
-          formula: (@this.item.size - 6)d12
+          formula: 4d12
       traits:
         - draconic
         - monstrous
@@ -1644,8 +1648,8 @@ items:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.8axMH45Og1OFpGIu
         description: >-
           <p>Your @Identifier[body:hand]{hands} and other @Identifier[property:handy]{handy body parts} count as
-          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of @Wiki[Category:Weapon
-          target abilities]{abilities that target them} (although they cannot be
+          @UUID[Compendium.teriock.tables.RollTable.f596232e51f64ef9]{shields} for the purposes of
+          @Identifier[target:armament]{abilities that target them} (although they cannot be
           @Identifier[property:shattered]{shattered} or @Identifier[property:destroyed]{destroyed}). You may
           @Identifier[interaction:block]{block} with them and their @Identifier[interaction:block]{BV} is
           +1.</p><section class="teriock-section" data-section="proficient"><p>The @Identifier[interaction:block]{BV} is
@@ -1700,7 +1704,7 @@ items:
           executionTime:
             base: passive
           interaction: manifest
-          limitation: <p>While wearing @Wiki[Category:Armor]{armor} only.</p>
+          limitation: <p>While wearing @UUID[Compendium.teriock.tables.RollTable.ed3267c1d2c3a7f4]{armor} only.</p>
           maneuver: passive
           powerSources:
             - martial
@@ -2389,7 +2393,7 @@ items:
           effectTypes:
             - truth-detecting
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -2672,6 +2676,8 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
+          powerSources:
+            - material
           reference:
             license: teriock-tabletop
             wiki: Property:Dragon Scale

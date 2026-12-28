@@ -1,7 +1,7 @@
 _id: 6dbdf952757e4bca
 _key: "!effects!6dbdf952757e4bca"
 description: >-
-  <p>You become @Identifier[condition:frenzied]{frenzied}.</p><section class="teriock-section"
+  <p>You become @Identifier[condition:frenzied]{frenzied} for 10 minutes.</p><section class="teriock-section"
   data-section="trigger"><p>You are @Identifier[condition:down]{dropped}. This triggers automatically. You cannot choose
   to not use it if you are able to.</p></section>
 img: systems/teriock/src/assets/thumbnails/ability/frenzied-opposition.webp
@@ -11,9 +11,7 @@ system:
     - _id: 05d91a1d40464b4e
       status: frenzied
       type: status
-  duration:
-    raw: "10"
-    unit: minute
+  delivery: self
   effectTypes:
     - automatic
   executionTime:
@@ -23,8 +21,12 @@ system:
   maneuver: reactive
   powerSources:
     - martial
+  range:
+    unit: self
   reference:
     license: teriock-tabletop
     wiki: Ability:Frenzied Opposition
   slug: frenzied-opposition
+  targets:
+    - self
 type: ability

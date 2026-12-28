@@ -715,7 +715,7 @@ items:
       - _id: HYOL5MnjdNszPhaF
         _key: "!actors.items.effects!122380d86962ce4a.122380d86962ce4a.HYOL5MnjdNszPhaF"
         _stats:
-          compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
@@ -801,11 +801,13 @@ items:
       br: 27
       description: >-
         <p>Slimes are a conglomeration of semi-sentient ooze.</p><section class="teriock-section"
-        data-section="hpIncrease"><p>Gain another 2 hit dice for every 1 additional size.</p></section><section
-        class="teriock-section" data-section="mpIncrease"><p>Gain another mana die for every 1 additional
-        size.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
-        @Pack[teriock.classes]{rank} 5 @Identifier[class:storm-mage]{Storm Mage}.</p></section><section
-        class="teriock-section" data-section="appearance"><p>A pool of thick opaque blue liquid.</p></section>
+        data-section="hpIncrease"><p>Gain another 2 @Identifier[core:hit-points-and-mana-points]{hit dice} for every 1
+        additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="mpIncrease"><p>Gain another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1
+        additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 5 @Identifier[class:storm-mage]{Storm
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>A pool of thick opaque blue
+        liquid.</p></section>
       elements:
         - storm
       families:
@@ -826,9 +828,9 @@ items:
       slug: huge-blue-slime
       statDice:
         hp:
-          formula: (2 * @this.item.size)d6
+          formula: 22d6
         mp:
-          formula: (@this.item.size)d6
+          formula: 11d6
       traits:
         - ooze
     type: species
@@ -1129,7 +1131,7 @@ items:
           elements:
             - storm
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -1794,7 +1796,7 @@ items:
               - material
           delivery: sight
           executionTime:
-            base: Long Rest
+            base: longRest
             slow:
               unit: longRest
           interaction: manifest
@@ -1806,6 +1808,8 @@ items:
             - elderSorcery
             - ritual
             - skill
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation

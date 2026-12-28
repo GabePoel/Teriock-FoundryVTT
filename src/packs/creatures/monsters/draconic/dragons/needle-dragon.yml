@@ -1001,7 +1001,7 @@ items:
               - material
           delivery: sight
           executionTime:
-            base: Long Rest
+            base: longRest
             slow:
               unit: longRest
           interaction: manifest
@@ -1013,6 +1013,8 @@ items:
             - elderSorcery
             - ritual
             - skill
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation
@@ -1334,7 +1336,7 @@ items:
       - _id: VVq8NriXmTNyiJJW
         _key: "!actors.items.effects!d8d9e036f44adc09.d8d9e036f44adc09.VVq8NriXmTNyiJJW"
         _stats:
-          compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
@@ -1552,9 +1554,11 @@ items:
       description: >-
         <p>@UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} are extremely intelligent and natively
         speak the @Identifier[core:elder-sorcery]{language of creation}. They may have other abilities not
-        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1
-        additional size.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain another mana
-        die for every 1 additional size.</p></section><section class="teriock-section"
+        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another
+        @Identifier[core:hit-points-and-mana-points]{hit die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain
+        another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section"
         data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 5
         @Identifier[class:archer]{Archer}.</p></section><section class="teriock-section"
         data-section="appearance"><p>Massive reptilians with wings.</p></section>
@@ -1577,9 +1581,9 @@ items:
       slug: needle-dragon
       statDice:
         hp:
-          formula: (@this.item.size)d10
+          formula: 10d10
         mp:
-          formula: (@this.item.size - 6)d12
+          formula: 4d12
       traits:
         - draconic
         - monstrous
@@ -2075,7 +2079,7 @@ items:
           effectTypes:
             - construction
           executionTime:
-            base: Short Rest
+            base: shortRest
             slow:
               unit: shortRest
           interaction: manifest
@@ -2099,9 +2103,10 @@ items:
         _stats:
           compendiumSource: Compendium.teriock.abilities.ActiveEffect.a0c35128baad7e9d
         description: >-
-          <p>When you @Identifier[interaction:attack]{attack} with a @Wiki[Category:Ranged equipment]{ranged weapons},
-          you may @Identifier[interaction:attack]{attack} up to 2 additional @Identifier[core:targets]{targets} as well.
-          You must have enough @Identifier[property:ammunition]{ammunition} or @Identifier[property:thrown]{thrown}
+          <p>When you @Identifier[interaction:attack]{attack} with a
+          @UUID[Compendium.teriock.tables.RollTable.87e86f2640702582]{ranged weapons}, you may
+          @Identifier[interaction:attack]{attack} up to 2 additional @Identifier[core:targets]{targets} as well. You
+          must have enough @Identifier[property:ammunition]{ammunition} or @Identifier[property:thrown]{thrown}
           @Identifier[property:weapon]{weapons} to make these additional @Identifier[interaction:attack]{attacks}. These
           all share the same @Identifier[core:multiple-attacks]{attack penalty} although you roll for the
           @Identifier[interaction:attack]{attacks} against each @Identifier[core:targets]{target} separately. Only the
@@ -2398,7 +2403,7 @@ items:
             raw: "24"
             unit: hour
           executionTime:
-            base: Short Rest
+            base: shortRest
             slow:
               unit: shortRest
           interaction: manifest
@@ -2615,6 +2620,8 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
+          powerSources:
+            - material
           reference:
             license: teriock-tabletop
             wiki: Property:Dragon Scale

@@ -517,12 +517,13 @@ items:
     system:
       br: 10
       description: >-
-        <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
-        size.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
-        @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature Mage}.</p></section><section
-        class="teriock-section" data-section="appearance"><p>Appear as a mass of earth. This amorphous state is their
-        default form, but elementals can also take a humanoid form which resembles a human with an odd skin
-        color.</p></section>
+        <section class="teriock-section" data-section="hpIncrease"><p>Gain another
+        @Identifier[core:hit-points-and-mana-points]{hit die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 1 @Identifier[class:nature-mage]{Nature
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Appear as a mass of earth.
+        This amorphous state is their default form, but elementals can also take a humanoid form which resembles a human
+        with an odd skin color.</p></section>
       elements:
         - nature
       families:
@@ -543,7 +544,7 @@ items:
       slug: small-earth-elemental
       statDice:
         hp:
-          formula: (@this.item.size)d6
+          formula: 1d6
         mp:
           formula: 2d6
       traits:
@@ -784,7 +785,7 @@ items:
           elements:
             - nature
           executionTime:
-            base: Short Rest
+            base: shortRest
             slow:
               unit: shortRest
           interaction: manifest
@@ -816,7 +817,8 @@ items:
           strength of the answer you receive. Once per @Identifier[core:short-rest]{short rest}, you may ask a question
           and get a @Identifier[keyword:visions]{minor vision} in response. If you are at a place of great power or
           significance to the deity or entity you are asking, you will receive a @Identifier[keyword:visions]{full
-          vision} instead.</p><section class="teriock-section" data-section="proficient"><p>Once per
+          vision} instead.</p><section class="teriock-section" data-section="costMp"><p>See ability
+          description.</p></section><section class="teriock-section" data-section="proficient"><p>Once per
           @Identifier[core:long-rest]{long rest}, you may ask a question and get a @Identifier[keyword:visions]{full
           vision} in response. If you are at a place of great power or significance to the deity or entity you are
           asking, you will receive a @Identifier[keyword:visions]{greater vision} instead.</p></section><section
@@ -849,7 +851,7 @@ items:
           elements:
             - nature
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute

@@ -974,7 +974,7 @@ items:
       - _id: RQE72xDdBnGGbO9N
         _key: "!actors.items.effects!726e664ff6fcd882.726e664ff6fcd882.RQE72xDdBnGGbO9N"
         _stats:
-          compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
@@ -1202,12 +1202,13 @@ items:
     system:
       br: 26
       description: >-
-        <section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1 additional
-        size.</p></section><section class="teriock-section" data-section="innateRanks"><p>Innately
-        @Pack[teriock.classes]{rank} 3 @Identifier[class:life-mage]{Life Mage}.</p></section><section
-        class="teriock-section" data-section="appearance"><p>Monstrous metallic gunmetal-grey @Wiki[Category:Spider
-        family creatures]{spider}-like @Pack[teriock.creatures]{creature} with a @Identifier[creature:human]{human}-like
-        face.</p></section>
+        <section class="teriock-section" data-section="hpIncrease"><p>Gain another
+        @Identifier[core:hit-points-and-mana-points]{hit die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section"
+        data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 3 @Identifier[class:life-mage]{Life
+        Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Monstrous metallic
+        gunmetal-grey @Wiki[Category:Spider family creatures]{spider}-like @Pack[teriock.creatures]{creature} with a
+        @Identifier[creature:human]{human}-like face.</p></section>
       families:
         - arachnid
         - spider
@@ -1228,7 +1229,7 @@ items:
       slug: silk-spiga
       statDice:
         hp:
-          formula: (@this.item.size - 2)d10
+          formula: 8d10
         mp:
           formula: 2d10
       traits:
@@ -1636,7 +1637,7 @@ items:
           elements:
             - life
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -1861,7 +1862,7 @@ items:
           elements:
             - life
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -2091,7 +2092,7 @@ items:
               - material
           delivery: sight
           executionTime:
-            base: Long Rest
+            base: longRest
             slow:
               unit: longRest
           interaction: manifest
@@ -2103,6 +2104,8 @@ items:
             - elderSorcery
             - ritual
             - skill
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation
@@ -2148,7 +2151,7 @@ items:
           elements:
             - life
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -2163,6 +2166,8 @@ items:
             - rotator
             - spell
             - standard
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Glow of Healing

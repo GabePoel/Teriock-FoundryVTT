@@ -1014,7 +1014,7 @@ items:
               - material
           delivery: sight
           executionTime:
-            base: Long Rest
+            base: longRest
             slow:
               unit: longRest
           interaction: manifest
@@ -1026,6 +1026,8 @@ items:
             - elderSorcery
             - ritual
             - skill
+          range:
+            unit: self
           reference:
             license: teriock-tabletop
             wiki: Ability:Elder Sorcery Creation
@@ -1347,7 +1349,7 @@ items:
       - _id: uoPMsMEwsn8inBZV
         _key: "!actors.items.effects!f019c5204f9f9ec7.f019c5204f9f9ec7.uoPMsMEwsn8inBZV"
         _stats:
-          compendiumSource: Compendium.teriock.abilities.ActiveEffect.5pnQBaF30VIQrAZO
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
         description: >-
           <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
           triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
@@ -1565,9 +1567,11 @@ items:
       description: >-
         <p>@UUID[Compendium.teriock.tables.RollTable.997cd433ccad17d7]{Dragons} are extremely intelligent and natively
         speak the @Identifier[core:elder-sorcery]{language of creation}. They may have other abilities not
-        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another hit die for every 1
-        additional size.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain another mana
-        die for every 1 additional size.</p></section><section class="teriock-section"
+        listed.</p><section class="teriock-section" data-section="hpIncrease"><p>Gain another
+        @Identifier[core:hit-points-and-mana-points]{hit die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section" data-section="mpIncrease"><p>Gain
+        another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1 additional
+        @Identifier[core:size]{size}.</p></section><section class="teriock-section"
         data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 5
         @Identifier[class:thief]{Thief}.</p></section><section class="teriock-section"
         data-section="appearance"><p>Massive reptilians with wings.</p></section>
@@ -1590,9 +1594,9 @@ items:
       slug: copper-dragon
       statDice:
         hp:
-          formula: (@this.item.size)d10
+          formula: 10d10
         mp:
-          formula: (@this.item.size - 6)d12
+          formula: 4d12
       traits:
         - draconic
         - monstrous
@@ -2025,7 +2029,7 @@ items:
           effectTypes:
             - immunity
           executionTime:
-            base: 10 Minutes
+            base: custom
             slow:
               raw: "10"
               unit: minute
@@ -2636,6 +2640,8 @@ items:
             - deattuned
             - elderInactive
             - parentUnequipped
+          powerSources:
+            - material
           reference:
             license: teriock-tabletop
             wiki: Property:Dragon Scale
