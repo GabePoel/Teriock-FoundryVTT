@@ -273,6 +273,16 @@ export default class TeriockTokenDocument extends mixClasses(TokenDocument, Base
     return [...allTokens];
   }
 
+  /** @inheritDoc */
+  getBarAttribute(barName, options) {
+    const data = super.getBarAttribute(barName, options);
+    if (data?.type === "bar") {
+      const { min = 0, morganti = 0, temp = 0 } = foundry.utils.getProperty(this.actor.system, data.attribute);
+      Object.assign(data, { min, morganti, temp });
+    }
+    return data;
+  }
+
   /**
    * Behaviors that apply to this token.
    * @param {string} type

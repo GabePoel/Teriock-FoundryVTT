@@ -1,14 +1,9 @@
 {{#with (lookup @root/bars stat) as |bar|}}
   <div class="actor-{{ bar.config.bar.class }}-bar-container actor-bar-container">
     <div class="actor-{{ bar.config.bar.class }}-bar actor-bar toutline">
-      <div class="actor-bar-left" style="width:{{ bar.remaining }}%;"></div>
-      {{#if bar.config.bar.temp}}
-        <div class="actor-bar-temp" style="width:{{ bar.temp }}%; {{ bar.tempHide }}"></div>
-      {{/if}}
-      <div class="actor-bar-lost" style="width: {{ bar.lost }}%;"></div>
-      {{#if bar.config.morganti}}
-        <div class="actor-bar-morganti" style="width: {{ bar.morganti }}%;"></div>
-      {{/if}}
+      {{#each bar.segments as |segment|}}
+        <div class="actor-bar-{{ segment.key }}" style="width: {{ segment.width }}%;"></div>
+      {{/each}}
     </div>
     <div
       class="actor-bar-overlay"

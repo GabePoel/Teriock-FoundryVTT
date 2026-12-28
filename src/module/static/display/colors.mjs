@@ -23,7 +23,7 @@ export default {
     transformation: "#33D17A",
   },
 
-  hp: { base: "#e01b24", dark: "#A51D2D", darkest: "#320000", light: "#F66151" },
+  hp: { base: "#e01b24", dark: "#A51D2D", darkest: "#460000", light: "#F66151" },
   lp: { base: "#3d3846", dark: "#241F31", darkest: "#16131d", light: "#5E5C64" },
-  mp: { base: "#3584e4", dark: "#1A5FB4", darkest: "#000032", light: "#99C1F1" },
+  mp: { base: "#3584e4", dark: "#1A5FB4", darkest: "#001064", light: "#99C1F1" },
 };

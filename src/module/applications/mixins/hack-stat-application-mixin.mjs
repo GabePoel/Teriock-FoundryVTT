@@ -1,4 +1,4 @@
-import { checkEditable } from "../../utils/_module.mjs";
+import { checkEditable, getBarSegments } from "../../utils/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration } from "@client/applications/_types.mjs";
@@ -97,7 +97,6 @@ export default function HackStatApplicationMixin(Base) {
       if (data.temp) { text += ` + ${data.temp}`; }
       if (morganti) { text += ` - ${morganti}`; }
       return {
-        ...this._prepareStatContext(data),
         command: config.command,
         config,
         data,
@@ -109,6 +108,7 @@ export default function HackStatApplicationMixin(Base) {
           temp: config.bar.temp ? `TERIOCK.ACTOR.FIELDS.${key}.temp.label` : null,
         },
         paths: { morganti: `system.${key}.morganti`, temp: `system.${key}.temp`, value: `system.${key}.value` },
+        segments: getBarSegments(data),
         source: { ...source, value: Math.clamp(source.value, data.min, data.max) },
         text,
       };
@@ -144,27 +144,6 @@ export default function HackStatApplicationMixin(Base) {
       if (value === 0) { return "mic fa-solid"; }
       if (value === max) { return "mic fa-faint"; }
       return "mic fa-intermediate";
-    }
-
-    /**
-     * Widths and styles for a pooled stat bar.
-     * @param {object} stat
-     * @returns {{ lost: number, morganti: number, remaining: number, temp: number, tempHide: string }}
-     */
-    _prepareStatContext(stat) {
-      const max = Math.max(0, stat.max ?? 0);
-      const value = Math.max(0, stat.value ?? 0);
-      const temp = Math.max(0, stat.temp ?? 0);
-      const morganti = Math.max(0, stat.morganti ?? 0);
-      const total = (max + temp + morganti) || 1;
-      const remaining = Math.round((value / total) * 100);
-      const tempPct = Math.round((temp / total) * 100);
-      const morgantiPct = Math.round((morganti / total) * 100);
-      const lost = 100 - remaining - morgantiPct - tempPct;
-      let tempHide = "";
-      if (!temp) { tempHide = "display: none;"; }
-      else if (max === value && !morganti) { tempHide = "border-right: none;"; }
-      return { lost, morganti: morgantiPct, remaining, temp: tempPct, tempHide };
     }
 
     /** @inheritDoc */

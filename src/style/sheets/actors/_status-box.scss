@@ -57,19 +57,23 @@
     background-color: var(--bar-color);
   }
 
-  .actor-bar-temp,
-  .presence-indicator.used {
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--bar-color) 0,
-      var(--bar-color) 2px,
-      var(--bar-color-dark) 2px,
-      var(--bar-color-dark) 8px
-    );
+  .actor-bar-deficit {
+    @include mixins.stripes(var(--bar-color-darkest), black);
   }
 
-  .actor-bar-temp {
-    border-right: 2px solid var(--bar-color);
+  .actor-bar-temp,
+  .presence-indicator.used {
+    @include mixins.stripes(var(--bar-color), var(--bar-color-dark));
+  }
+
+  * + .actor-bar-deficit,
+  .actor-bar-deficit + * {
+    border-left: 2px solid var(--bar-color-darkest);
+  }
+
+  * + .actor-bar-temp,
+  .actor-bar-temp + * {
+    border-left: 2px solid var(--bar-color);
   }
 
   .actor-bar-lost {

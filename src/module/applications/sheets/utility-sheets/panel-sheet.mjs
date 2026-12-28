@@ -10,6 +10,8 @@ import { DragDropApplicationMixin, TeriockDocumentSheet } from "../../api/_modul
  * A simple sheet for displaying a document as a simple panel.
  * @extends {TeriockDocumentSheet}
  * @mixes DragDropApplication
+ * @remarks This sheet is useful but maybe not needed for the main system functionality. It might be worth
+ * spinning off as its own little module instead of including in the main codebase?
  */
 export default class PanelSheet extends mixClasses(TeriockDocumentSheet, DragDropApplicationMixin) {
   /**

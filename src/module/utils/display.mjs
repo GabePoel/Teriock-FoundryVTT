@@ -148,6 +148,24 @@ export function formatDate(calendar, components) {
 }
 
 /**
+ * Split a stat bar into its visible segments, with widths as percentages. The bar ranges from zero to the maximum while
+ * the value is positive and from the minimum to zero otherwise.
+ * @param {Partial<Teriock.Models.CoreStat>} stat
+ * @returns {{ key: string, width: number }[]}
+ */
+export function getBarSegments({ max = 0, min = 0, morganti = 0, temp = 0, value = 0 }) {
+  const isNegative = value <= 0 && min < 0;
+  const start = isNegative ? min : 0;
+  const end = isNegative ? Math.min(0, max) : max;
+  if (isNegative) { morganti = -end; }
+  const total = end - start + temp + morganti;
+  const filledKey = isNegative ? "lost" : "left";
+  const emptyKey = isNegative ? "deficit" : "lost";
+  const segments = [[filledKey, value - start], ["temp", temp], [emptyKey, end - value], ["morganti", morganti]];
+  return segments.filter(([_key, size]) => size > 0).map(([key, size]) => ({ key, width: (size / total) * 100 }));
+}
+
+/**
  * Iterate through an array with a progress bar using batched processing.
  * @param {Array} arr
  * @param {string} message

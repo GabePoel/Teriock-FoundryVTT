@@ -1,4 +1,4 @@
-import { mixClasses } from "../../utils/_module.mjs";
+import { getBarSegments, mixClasses } from "../../utils/_module.mjs";
 import { MetaphysicsDetectionMode } from "../perception/detection-modes/_module.mjs";
 import EtherealLightPlaceableMixin from "./ethereal-light-placeable-mixin.mjs";
 
@@ -64,6 +64,54 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
     }
   }
 
+  /**
+   * @inheritDoc
+   * @version 371
+   */
+  _drawBar(index, bar, data) {
+    // Special handling only for stat bars to give temp/neg/morganti support
+    if (!TERIOCK.CONFIG.stat[data.attribute]?.bar) { return super._drawBar(index, bar, data); }
+    const segments = getBarSegments(data);
+
+    // Determine sizing
+    const { height, width } = this.document.getSize();
+    const s = canvas.dimensions.uiScale;
+    const bw = width;
+    const bh = 8 * (this.document.height >= 2 ? 1.5 : 1) * s;
+
+    // Determine the colors to use
+    const colors = this._getBarColors(index, data);
+    const fills = { deficit: "#000000", left: colors.full, lost: colors.empty, morganti: "#000000", temp: colors.dark };
+    const stripes = { deficit: colors.empty, temp: colors.full };
+
+    // Draw the bar
+    bar.clear();
+    const h = bh - s;
+    const y = s / 2;
+    let x = s / 2;
+    for (const [i, { key, width: percent }] of segments.entries()) {
+      const w = (bw - s) * (percent / 100);
+      bar.beginFill(fills[key]).drawRect(x, y, w, h);
+      // Backgrounds of temporary stats points and negative half max are styled to match the CSS from sheet bars
+      if (key in stripes) {
+        const rect = new PIXI.Rectangle(x, y, w, h);
+        bar.beginFill(stripes[key]);
+        for (let sx = x - h; sx < x + w; sx += 6 * s) {
+          const stripe = new PIXI.Polygon(sx, y + h, sx + 2 * s, y + h, sx + 2 * s + h, y, sx + h, y);
+          bar.drawShape(rect.intersectPolygon(stripe, { weilerAtherton: false }));
+        }
+      }
+      const divider = stripes[segments[i - 1]?.key] ?? stripes[key];
+      if (i && divider) { bar.beginFill(divider).drawRect(x, y, s, h); }
+      x += w;
+    }
+    bar.endFill().lineStyle(s, 0x000000, 1.0).drawRoundedRect(0, 0, bw, bh, 3 * s);
+
+    // Set position
+    const posY = index === 0 ? height - bh : 0;
+    bar.position.set(0, posY);
+  }
+
   /** @inheritDoc */
   async _drawEffects() {
     await super._drawEffects();
@@ -93,10 +141,24 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
   }
 
   /** @inheritDoc */
+  _getAnimationData() {
+    const data = super._getAnimationData();
+    for (const key of ["bar1", "bar2"]) {
+      const { min = 0, morganti = 0, temp = 0 } = this.document[key];
+      Object.assign(data[key], { min, morganti, temp });
+    }
+    return data;
+  }
+
+  /** @inheritDoc */
   _getBarColors(index, data) {
     const colors = TERIOCK.DISPLAY.colors[data.attribute];
     if (colors?.base && colors?.darkest) {
-      return { empty: Color.fromString(colors.darkest), full: Color.fromString(colors.base) };
+      return {
+        dark: Color.fromString(colors.dark),
+        empty: Color.fromString(colors.darkest),
+        full: Color.fromString(colors.base),
+      };
     }
     return super._getBarColors(index, data);
   }
