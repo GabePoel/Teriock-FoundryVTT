@@ -9,6 +9,13 @@ export default class TeriockTooltipManager extends TooltipManager {
   static RICH_TOOLTIP_CLASS = "teriock-rich-tooltip";
 
   /**
+   * A selector for elements with rich tooltips. Their tooltip class and direction don't apply to elements within them.
+   * @type {string}
+   */
+  static RICH_TOOLTIP_SELECTOR =
+    `[data-tooltip-uuid], [data-tooltip-identifier], [data-tooltip-class~="${this.RICH_TOOLTIP_CLASS}"]`;
+
+  /**
    * The HTML to display for a tooltip that's loading.
    * @type {string}
    */
@@ -124,6 +131,14 @@ export default class TeriockTooltipManager extends TooltipManager {
 
   /** @inheritDoc */
   activate(element, options = {}) {
+    const classSource = element.closest("[data-tooltip-class]");
+    if (classSource !== element && classSource?.matches(TeriockTooltipManager.RICH_TOOLTIP_SELECTOR)) {
+      options = { cssClass: "", ...options };
+    }
+    const directionSource = element.closest("[data-tooltip-direction]");
+    if (directionSource !== element && directionSource?.matches(TeriockTooltipManager.RICH_TOOLTIP_SELECTOR)) {
+      options = { direction: "", ...options };
+    }
     super.activate(element, options);
     this.#synchronizeSpinner(this.tooltip);
   }
