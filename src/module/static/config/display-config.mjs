@@ -27,7 +27,6 @@ export default {
     value: { label: "TERIOCK.SHEETS.SECTIONS.value" },
     attunement: { label: "TERIOCK.SHEETS.SECTIONS.attunement", sort: true },
     statDice: { label: "TERIOCK.SHEETS.SECTIONS.statDice" },
-    restrictions: { label: "TERIOCK.SHEETS.SECTIONS.restrictions" },
     lifespan: { label: "TERIOCK.SHEETS.SECTIONS.lifespan" },
     size: { label: "TERIOCK.SHEETS.SECTIONS.size" },
     upgrades: { label: "TERIOCK.SHEETS.SECTIONS.upgrades" },

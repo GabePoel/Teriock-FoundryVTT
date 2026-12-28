@@ -135,7 +135,7 @@ export default class SpeciesSystem
     if (this._source.size.enabled) { size.push("value", "min", "max"); }
     return [
       ...super._displayInputs,
-      { group: "stats", path: "system.br" },
+      "system.br",
       ...lifespan.map(k => ({ fieldset: "lifespan", group: "biology", path: `system.lifespan.${k}` })),
       ...size.map(k => ({ fieldset: "size", group: "biology", path: `system.size.${k}` })),
     ];

@@ -34,7 +34,7 @@ export default function ArmorSuppressionSystemMixin(Base) {
 
     /** @inheritDoc */
     get _displayInputs() {
-      return [...super._displayInputs, { fieldset: "restrictions", group: "stats", path: "system.maxAv" }];
+      return [...super._displayInputs, "system.maxAv"];
     }
 
     /**
