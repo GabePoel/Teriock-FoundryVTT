@@ -33,6 +33,7 @@ const PROTECTED = new Set(["_id", "_key", "_stats", "img", "name", "type"]);
 export function cleanDocument(doc) {
   delete doc.author;
   delete doc.ownership;
+  if (doc.name === "") { delete doc.name; }
   if (doc.type && !doc._key.startsWith("!journal.pages!")) { delete doc.sort; }
   if (doc.type === "harm") { delete doc.flags; }
   if (doc._stats) {
@@ -66,12 +67,14 @@ export function cleanDocument(doc) {
   if (doc.text?.content && ["class", "specialization"].includes(doc.type)) {
     doc.text.content = doc.text.content.replaceAll("\n", "");
   }
+  stripPseudoDefaults(doc);
   stripDefaults(doc, documentDefaults(doc));
   pruneEmpty(doc);
 }
 
 const COLLECTION_RECORD = {
   actors: "Actor",
+  behaviors: "RegionBehavior",
   drawings: "Drawing",
   effects: "ActiveEffect",
   items: "Item",

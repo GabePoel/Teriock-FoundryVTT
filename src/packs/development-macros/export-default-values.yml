@@ -21,7 +21,7 @@ command: >-
   };
 
   for (const documentName of ["Actor", "Item", "ActiveEffect", "JournalEntryPage", "RollTable", "JournalEntry", "Scene",
-  "TableResult"]) {
+  "TableResult", "RegionBehavior"]) {
     const Cls = foundry.utils.getDocumentClass(documentName);
     const types = Cls.TYPES.filter(t => t !== "base");
     defaults.documents[documentName] = {};
@@ -37,7 +37,9 @@ command: >-
 
   for (const documentName of ["AmbientLight", "AmbientSound", "Drawing", "Level", "Note", "Region", "Tile", "Token",
   "Wall"]) {
-    defaults.documents[documentName] = { base: foundry.utils.getDocumentClass(documentName).schema.getInitialValue({}) };
+    const { schema } = foundry.utils.getDocumentClass(documentName);
+    defaults.documents[documentName] = { base: schema.getInitialValue({}) };
+    traverseSchema(schema);
   }
 
   const pseudoCount = Object.values(defaults.pseudos).reduce((sum, t) => sum + Object.keys(t).length, 0);

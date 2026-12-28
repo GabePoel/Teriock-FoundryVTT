@@ -3,7 +3,7 @@ import { default as system } from "../../system.json" with { type: "json" };
 
 export const BUILDER_NAME = "teriockBuilder00";
 export const CORE_VERSION = system.compatibility.minimum.toString();
-export const DOCUMENT_COLLECTION_KEYS = ["cards", "categories", "effects", "items", "pages", "results"];
+export const DOCUMENT_COLLECTION_KEYS = ["behaviors", "cards", "categories", "effects", "items", "pages", "results"];
 export const EXPAND_ADVENTURES = true;
 export const FOLDERS = true;
 export const PSEUDO_COLLECTION_KEYS = ["activations", "advancements", "affinities", "automations", "expirations"];
