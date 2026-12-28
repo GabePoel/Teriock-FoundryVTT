@@ -111,6 +111,7 @@ export default function FieldsSheetMixin(Base) {
           ...f,
           enriched: await TeriockTextEditor.enrichHTML(foundry.utils.getProperty(this.document, f.path) || f.value, {
             relativeTo: this.document,
+            rootId: `field-${f.path}`,
             secrets: this.document.isOwner,
           }),
         })),

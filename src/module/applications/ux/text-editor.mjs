@@ -1,9 +1,10 @@
 import { validateIdentifier } from "../../data/fields/tools/validators.mjs";
+import { toId } from "../../utils/_module.mjs";
 
 const { TextEditor } = foundry.applications.ux;
 
 /**
- * @import { DocumentHTMLEmbedConfig } from "@client/applications/ux/text-editor.mjs";
+ * @import { DocumentHTMLEmbedConfig, EnrichmentOptions } from "@client/applications/ux/text-editor.mjs";
  */
 
 /** @inheritDoc */
@@ -98,9 +99,13 @@ export default class TeriockTextEditor extends TextEditor {
     return super.createAnchor({ attrs, classes, dataset, icon, name });
   }
 
-  /** @inheritDoc */
+  /**
+   * @inheritDoc
+   * @param {string} content
+   * @param {EnrichmentOptions & { rootId?: string }} [options]
+   */
   static async enrichHTML(content, options = {}) {
-    if (content?.includes("data-section")) {
+    if (/data-section|teriock-collapsible/.test(content)) {
       const html = document.createElement("div");
       html.innerHTML = content;
       // Add localized titles to the sections.
@@ -112,6 +117,18 @@ export default class TeriockTextEditor extends TextEditor {
         title.textContent = section.dataset.title || entry.title?.(options.relativeTo?.system) || entry.label;
         section.prepend(title);
         if (entry.derived) { section.classList.add("derived"); }
+      }
+      // Make collapsibles toggleable.
+      const rootId = [options.relativeTo?.uuid, options.rootId].filterJoin("-");
+      for (const [i, el] of html.querySelectorAll(".teriock-collapsible:not(.collapsible):has(> *)").entries()) {
+        el.classList.add("collapsible", "collapsed");
+        el.dataset.collapsibleId = rootId ? `${rootId}-collapsible-${i}` : toId(el.textContent, { hash: true });
+        const [title, ...children] = el.children;
+        title.dataset.action = "toggleCollapse";
+        const body = document.createElement("div");
+        body.className = "teriock-collapsible-content";
+        body.append(...children);
+        el.append(body);
       }
       content = html.innerHTML;
     }

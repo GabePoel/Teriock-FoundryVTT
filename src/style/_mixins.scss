@@ -105,6 +105,25 @@ $input-elements: list.join((slug-input, suggestion-input, url-input), $tag-eleme
   box-shadow: none;
 }
 
+@mixin panel-header() {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  padding: 8px;
+  position: relative;
+  user-select: none;
+  width: 100%;
+
+  &:hover {
+    background-color: var(--color-panel-header-hover);
+  }
+
+  &:active {
+    background-color: var(--color-panel-header-active);
+  }
+}
+
 @mixin collapsible() {
   @include collapsible-open;
   display: grid;

@@ -1,3 +1,4 @@
+import { default as collapsibleInsert } from "./collapsible-insert.mjs";
 import { default as noteInserts } from "./note-inserts.mjs";
 import { addCleanSectionsItem, default as sectionInserts } from "./section-inserts.mjs";
 
@@ -7,10 +8,10 @@ import { addCleanSectionsItem, default as sectionInserts } from "./section-inser
  * @import * as hookEvents from "@client/hooks.mjs";
  */
 
-const inserts = [noteInserts, sectionInserts];
+const inserts = [collapsibleInsert, noteInserts, sectionInserts];
 
 /**
- * Move Teriock inserts to the top of the format menu.
+ * Move Teriock inserts to better spots.
  * @param {ProseMirrorMenu} _menu
  * @param {Record<string, ProseMirrorDropDownConfig>} menus
  * @see {@link hookEvents.getProseMirrorMenuDropDowns}
@@ -20,7 +21,9 @@ function moveInsertsMenus(_menu, menus) {
   const index = entries.findIndex(e => e.action === "custom-inserts");
   if (index < 0) { return; }
   const custom = entries[index];
-  const moved = inserts.map(i => custom.children.findSplice(c => c.action === i.action)).filter(Boolean);
+  const take = insert => custom.children.findSplice(c => c.action === insert.action);
+  entries.find(e => e.action === "block").children.push(take(collapsibleInsert));
+  const moved = [noteInserts, sectionInserts].map(take).filter(Boolean);
   entries.splice(index, custom.children.length ? 0 : 1, ...moved);
 }
 

@@ -59,6 +59,7 @@ export default class PanelSheet extends mixClasses(TeriockDocumentSheet, DragDro
     return Object.assign(
       await super._prepareContext(options),
       await (await this.document.toPanel()).prepareContext({
+        keepId: false,
         relativeTo: this.document,
         secrets: this.document.isOwner,
       }),

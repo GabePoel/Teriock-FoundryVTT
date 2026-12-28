@@ -1,0 +1,76 @@
+@use "../mixins" as mixins;
+
+.teriock-collapsible {
+  @include mixins.roll-style;
+  margin-block: 8px;
+  overflow: hidden;
+
+  .teriock-panel & {
+    border-radius: 2px;
+  }
+
+  &.collapsed {
+    > .teriock-collapsible-content {
+      block-size: 0;
+      border-width: 0;
+      opacity: 0;
+      padding-block: 0;
+      visibility: hidden;
+    }
+
+    > :first-child::after {
+      transform: rotate(-90deg);
+    }
+  }
+
+  > :first-child {
+    font-family: "Modesto Condensed", serif;
+    font-size: 1.3em;
+    line-height: 1;
+    margin: 0;
+  }
+
+  > [data-action] {
+    @include mixins.panel-header;
+    justify-content: space-between;
+
+    &::after {
+      @include mixins.material-symbol;
+      color: var(--color-panel-icon);
+      content: "keyboard_arrow_down";
+      transition: 100ms;
+    }
+  }
+
+  .ProseMirror & {
+    padding: 8px;
+
+    > :first-child {
+      border-bottom: var(--panel-divider);
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  :is([role="tooltip"], .teriock-rich-tooltip) & > :first-child {
+    pointer-events: none;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.teriock-collapsible-content {
+  @include mixins.strip-edge-margins(1);
+  border-top: var(--panel-divider);
+  interpolate-size: allow-keywords;
+  margin-inline: 8px;
+  overflow: hidden;
+  padding-block: 8px;
+  transition: 250ms;
+}

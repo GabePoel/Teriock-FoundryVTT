@@ -171,8 +171,9 @@ export default class Panel extends BasePseudoDocument {
     options.secrets ??= options.relativeTo?.isOwner;
     context.blocks = await Promise.all(
       context.blocks.filter(b => game.user.isGM || !b.gm).map(async (b, i) => {
-        b.text = await TeriockTextEditor.enrichHTML(b.text, options);
-        b.text = Panel.#wrapPanelTables(b.text, `panel-${context._id}-block-${i}`, { collapsed: collapseTables });
+        const rootId = `panel-${context._id}-block-${i}`;
+        b.text = await TeriockTextEditor.enrichHTML(b.text, { ...options, rootId });
+        b.text = Panel.#wrapPanelTables(b.text, rootId, { collapsed: collapseTables });
         return b;
       }),
     );

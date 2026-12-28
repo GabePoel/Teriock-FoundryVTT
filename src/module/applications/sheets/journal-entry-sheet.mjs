@@ -33,7 +33,7 @@ export default class TeriockJournalEntrySheet extends mixClasses(JournalEntryShe
   /** @inheritDoc */
   async _renderPageViews(context, options) {
     await super._renderPageViews(context, options);
-    this._reapplyScrollPositions();
+    this._reapplyCollapsibleStates();
   }
 
   /** @inheritDoc */
