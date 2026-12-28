@@ -1,4 +1,5 @@
 import uiHelpers from "../../../setup/handlebars/ui-helpers.mjs";
+import { findMatchingElements } from "../../../utils/_module.mjs";
 
 /**
  * @import { ApplicationConfiguration, ApplicationHeaderControlsEntry, ApplicationRenderOptions } from "@client/applications/_types.mjs";
@@ -18,12 +19,7 @@ export default function BaseApplicationMixin(Base) {
   class BaseApplication extends Base {
     /** @type {Partial<ApplicationConfiguration & Teriock.Application._ApplicationConfiguration>} */
     static DEFAULT_OPTIONS = {
-      actions: {
-        openDocument: this._onOpenDocument,
-        openInfo: this._onOpenInfo,
-        toggleCollapse: this._onToggleCollapse,
-        toggleCollapseRightClick: { buttons: [2], handler: this._onToggleCollapse },
-      },
+      actions: { openDocument: this._onOpenDocument, openInfo: this._onOpenInfo },
       classes: ["teriock"],
       teriock: { doubleClickDelay: 250 },
     };
@@ -59,20 +55,6 @@ export default function BaseApplicationMixin(Base) {
     }
 
     /**
-     * Toggle the collapse state of a collapsible element.
-     * @param {PointerEvent} event
-     * @param {HTMLElement} target
-     * @this {BaseApplication}
-     * @returns {Promise<void>}
-     */
-    static async _onToggleCollapse(event, target) {
-      event.stopPropagation();
-      if (event.target instanceof Element && event.target.closest("[data-collapsible-ignore]")) { return; }
-      const collapsibleId = this._getCollapsibleId(target);
-      if (collapsibleId) { this._toggleCollapsed(collapsibleId, undefined, target); }
-    }
-
-    /**
      * Make and immediately show this application.
      * @param {*} args
      * @returns {Promise<InstanceType<this>>}
@@ -91,12 +73,6 @@ export default function BaseApplicationMixin(Base) {
       } else { await app.render(true); }
       return app;
     }
-
-    /**
-     * Internal map of states of collapsible elements to persist between renders.
-     * @type {Map<string, boolean>}
-     */
-    #collapsibleStates = new Map();
 
     /**
      * Internal map of context menus so they can safely be called in `_onRender`.
@@ -121,23 +97,6 @@ export default function BaseApplicationMixin(Base) {
      * @type {Map<string, {left: number, top: number}>}
      */
     #scrollPositions = new Map();
-
-    /**
-     * Apply a tracked collapse to every `.collapsible` element and every toggle control (`[data-collapsible-target]`)
-     * sharing the same `collapsible-id` so they stay in sync.
-     * @param {string} collapsibleId
-     * @param {boolean} collapsed
-     * @param {ParentNode} [root]
-     */
-    #applyCollapsibleState(collapsibleId, collapsed, root = this.element) {
-      this.#collapsibleStates.set(collapsibleId, collapsed);
-      for (const el of findMatchingElements(root, `.collapsible[data-collapsible-id="${collapsibleId}"]`)) {
-        el.classList.toggle("collapsed", collapsed);
-      }
-      for (const control of findMatchingElements(root, `[data-collapsible-target="${collapsibleId}"]`)) {
-        control.classList.toggle("collapse-toggle-open", !collapsed);
-      }
-    }
 
     /** Point vertical tab tooltips away from the screen edge. */
     #applyVerticalTabsDirection() {
@@ -262,16 +221,6 @@ export default function BaseApplicationMixin(Base) {
       return menu;
     }
 
-    /**
-     * Get the collapsible ID from an HTML element.
-     * @param {HTMLElement} htmlElement
-     * @returns {string|null}
-     */
-    _getCollapsibleId(htmlElement) {
-      return htmlElement.dataset.collapsibleTarget
-        ?? htmlElement.closest(".collapsible[data-collapsible-id]")?.dataset.collapsibleId ?? null;
-    }
-
     /** @inheritDoc */
     _onAttach(from, to) {
       super._onAttach(from, to);
@@ -359,9 +308,7 @@ export default function BaseApplicationMixin(Base) {
      * @param {ParentNode} [element]
      */
     _reapplyCollapsibleStates(element = this.element) {
-      for (const [collapsibleId, collapsed] of this.#collapsibleStates) {
-        this.#applyCollapsibleState(collapsibleId, collapsed, element);
-      }
+      game.teriock.collapsibles.reapply(this, element);
       this._reapplyScrollPositions(element);
       this._syncSpinnerAnimations(element);
     }
@@ -384,13 +331,10 @@ export default function BaseApplicationMixin(Base) {
     /** @inheritDoc */
     _replaceHTML(result, content, options) {
       this._captureScrollPositions(content);
-      const roots = result instanceof Element
-        ? [result]
-        : Object.values(result ?? {}).filter(node => node instanceof Element);
-      for (const root of roots) { this._reapplyCollapsibleStates(root); }
       super._replaceHTML(result, content, options);
       this._assignScrollableIds(content);
-      this._reapplyCollapsibleStates(content);
+      this._reapplyScrollPositions(content);
+      this._syncSpinnerAnimations(content);
     }
 
     /**
@@ -409,41 +353,9 @@ export default function BaseApplicationMixin(Base) {
       super._tearDown(options);
       this.#contextMenus.clear();
     }
-
-    /**
-     * Toggle the collapse state of a collapsible element.
-     * @param {string} collapsibleId
-     * @param {boolean} [collapsed]
-     * @param {HTMLElement} [target]
-     * @returns {boolean} - Final collapsed state.
-     */
-    _toggleCollapsed(collapsibleId, collapsed, target) {
-      const root = (target instanceof Element && !this.element.contains(target)) ? target.getRootNode() : this.element;
-      collapsed ??=
-        !(this.#collapsibleStates.has(collapsibleId)
-          ? this.#collapsibleStates.get(collapsibleId)
-          : root.querySelector(`.collapsible[data-collapsible-id="${collapsibleId}"]`)?.classList.contains(
-            "collapsed",
-          ));
-      this.#applyCollapsibleState(collapsibleId, collapsed, root);
-      return collapsed;
-    }
   }
 
   return BaseApplication;
-}
-
-/**
- * Elements matching the selector including the root.
- * @param {ParentNode} root
- * @param {string} selector
- * @returns {HTMLElement[]}
- */
-function findMatchingElements(root, selector) {
-  const matches = [];
-  if (root instanceof Element && root.matches(selector)) { matches.push(root); }
-  matches.push(...root.querySelectorAll(selector));
-  return matches;
 }
 
 /**

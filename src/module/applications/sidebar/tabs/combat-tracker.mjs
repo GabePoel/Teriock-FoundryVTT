@@ -24,7 +24,8 @@ export default class TeriockCombatTracker
    */
   static #onToggleGroup(event, target) {
     if (event.target.closest("button, .token-initiative")) { return; }
-    this._toggleCollapsed(this._getCollapsibleId(target), undefined, target);
+    const { collapsibles } = game.teriock;
+    collapsibles.toggle(this, collapsibles.getId(target), { target });
   }
 
   /**
@@ -539,7 +540,7 @@ export default class TeriockCombatTracker
  */
 function expandCreatedGroup(group) {
   for (const app of [ui.combat, ui.combat.popout].filter(a => a?.rendered)) {
-    app._toggleCollapsed(`group-${group.id}`, false);
+    game.teriock.collapsibles.toggle(app, `group-${group.id}`, { collapsed: false });
   }
 }
 Hooks.on("createCombatantGroup", expandCreatedGroup);

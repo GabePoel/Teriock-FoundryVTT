@@ -1,4 +1,4 @@
-import { CommandManager } from "./interaction/_module.mjs";
+import { CollapsibleManager, CommandManager } from "./interaction/_module.mjs";
 import { ClassRegistry, EquipmentTypeRegistry, IdentifiersRegistry } from "./registries/_module.mjs";
 
 /**
@@ -14,6 +14,7 @@ export default class TeriockManager {
     const equipmentTypes = new EquipmentTypeRegistry();
     Object.defineProperties(this, {
       classes: { configurable: false, value: classes, writable: false },
+      collapsibles: { configurable: false, value: new CollapsibleManager(), writable: false },
       commands: { configurable: false, value: new CommandManager(), writable: false },
       equipmentTypes: { configurable: false, value: equipmentTypes, writable: false },
       identifiers: { configurable: false, value: new IdentifiersRegistry([classes, equipmentTypes]), writable: false },
@@ -37,6 +38,12 @@ export default class TeriockManager {
    * @type {ClassRegistry}
    */
   classes;
+
+  /**
+   * The singleton collapsible manager.
+   * @type {CollapsibleManager}
+   */
+  collapsibles;
 
   /**
    * The singleton command manager.

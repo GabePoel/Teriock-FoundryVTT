@@ -28,6 +28,19 @@ export function createElement(tagName, { childNodes = [], ...attributes } = {}) 
 }
 
 /**
+ * Find elements matching the selector including the root.
+ * @param {ParentNode} root
+ * @param {string} selector
+ * @returns {HTMLElement[]}
+ */
+export function findMatchingElements(root, selector) {
+  const matches = [];
+  if (root instanceof Element && root.matches(selector)) { matches.push(root); }
+  matches.push(...root.querySelectorAll(selector));
+  return matches;
+}
+
+/**
  * Create an HTML image or video depending on the file extension of its source.
  * @param {string} src
  * @param {object} [options]

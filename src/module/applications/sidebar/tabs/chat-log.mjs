@@ -12,6 +12,18 @@ const { ChatLog } = foundry.applications.sidebar.tabs;
  * @mixes ChatMessageConnection
  */
 export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConnectionMixin) {
+  /**
+   * Toggle a collapsible element and stop it from being auto-collapsed.
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   * @this {TeriockChatLog}
+   */
+  static #onToggleCollapse(event, target) {
+    game.teriock.collapsibles.onToggle(this, event, target);
+    const collapsibleId = game.teriock.collapsibles.getId(target);
+    if (collapsibleId) { this.noAutoCollapse.add(collapsibleId); }
+  }
+
   /** @inheritDoc */
   static CHAT_COMMANDS = (() => {
     const registry = { ...super.CHAT_COMMANDS };
@@ -33,17 +45,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
   })();
 
   /** @type {Partial<ApplicationConfiguration & Teriock.Application._ApplicationConfiguration>} */
-  static DEFAULT_OPTIONS = { actions: { toggleCollapse: this._onToggleCollapse } };
-
-  /**
-   * @inheritDoc
-   * @this {TeriockChatLog}
-   */
-  static async _onToggleCollapse(event, target) {
-    await super._onToggleCollapse(event, target);
-    const collapsibleId = this._getCollapsibleId(target);
-    if (collapsibleId) { this.noAutoCollapse.add(collapsibleId); }
-  }
+  static DEFAULT_OPTIONS = { actions: { toggleCollapse: this.#onToggleCollapse } };
 
   /** @type {Set<string>} */
   #noAutoCollapse = new Set();
@@ -63,7 +65,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       label: "TERIOCK.CHAT.ExpandAll",
       onClick: (_ev, li) => {
         li.querySelectorAll(".collapsible[data-collapsible-id]").forEach(el => {
-          this._toggleCollapsed(el.dataset.collapsibleId, false);
+          game.teriock.collapsibles.toggle(this, el.dataset.collapsibleId, { collapsed: false });
         });
       },
       visible: li => Boolean(li.querySelector(".collapsible.collapsed")),
@@ -72,7 +74,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       label: "TERIOCK.CHAT.CollapseAll",
       onClick: (_ev, li) => {
         li.querySelectorAll(".collapsible[data-collapsible-id]").forEach(el => {
-          this._toggleCollapsed(el.dataset.collapsibleId, true);
+          game.teriock.collapsibles.toggle(this, el.dataset.collapsibleId, { collapsed: true });
         });
       },
       visible: li => Boolean(li.querySelector(".collapsible:not(.collapsed)")),
@@ -153,7 +155,7 @@ export default class TeriockChatLog extends mixClasses(ChatLog, ChatMessageConne
       if (message.system?.collapsedByDefault) {
         li.querySelectorAll("[data-collapsible-id]").forEach(el => {
           if (!this.noAutoCollapse.has(el.dataset.collapsibleId)) {
-            this._toggleCollapsed(el.dataset.collapsibleId, true);
+            game.teriock.collapsibles.toggle(this, el.dataset.collapsibleId, { collapsed: true });
           }
         });
       }
