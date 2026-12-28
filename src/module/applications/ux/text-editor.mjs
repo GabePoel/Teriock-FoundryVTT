@@ -95,6 +95,8 @@ export default class TeriockTextEditor extends TextEditor {
   static createAnchor({ attrs = {}, classes = [], dataset = {}, icon, name } = {}) {
     if (dataset.uuid && !dataset.hash && game.settings.get("teriock", "contentLinkTooltips")) {
       dataset.tooltipUuid = dataset.uuid;
+      // Tooltip copying from the aria label is mainly for module compatibility.
+      dataset.tooltip ||= attrs["aria-label"];
     }
     return super.createAnchor({ attrs, classes, dataset, icon, name });
   }
