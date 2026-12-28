@@ -87,7 +87,7 @@ export default class AddDocumentsActivation
       batches.get(key).ids.add(doc.id);
     }
     const operations = Array.from(batches.values()).map(({ documentName, ids, parent }) =>
-      parent.getDeleteChildDocumentsOperation(documentName, Array.from(ids))
+      parent.getDeleteChildDocumentsOperation(documentName, Array.from(ids), { teriock: { interactive: true } })
     ).filter(Boolean);
     if (!operations.length) { return; }
     const results = await foundry.documents.modifyBatch(operations);

@@ -1,4 +1,5 @@
-import { mergeMetadata, mixClasses, runExternalAdvancements } from "../../utils/_module.mjs";
+import { BaseAdvancement } from "../../data/pseudo-documents/advancements/abstract/_module.mjs";
+import { mergeMetadata, mixClasses } from "../../utils/_module.mjs";
 import { ChangeableDocumentMixin, HierarchyDocumentMixin } from "./_module.mjs";
 
 const { hasProperty } = foundry.utils;
@@ -22,7 +23,13 @@ export default function ChildDocumentMixin(Base) {
     /** @inheritDoc */
     static async _onCreateOperation(documents, operation, user) {
       await super._onCreateOperation(documents, operation, user);
-      if (operation.teriock?.interactive && user.id === game.user.id) { runExternalAdvancements(documents); }
+      if (operation.teriock?.interactive && user.id === game.user.id) { BaseAdvancement.runExternal(documents); }
+    }
+
+    /** @inheritDoc */
+    static async _onDeleteOperation(documents, operation, user) {
+      await super._onDeleteOperation(documents, operation, user);
+      if (operation.teriock?.interactive && user.id === game.user.id) { BaseAdvancement.undoExternal(documents); }
     }
 
     /** @inheritDoc */

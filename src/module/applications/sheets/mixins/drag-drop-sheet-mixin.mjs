@@ -170,7 +170,7 @@ export default function DragDropSheetMixin(Base) {
           ids: [doc.id],
           pack: doc.pack,
           parent: doc.parent,
-          teriock: { notifyOnFailure: true },
+          teriock: { interactive, notifyOnFailure: true },
         });
       }
       await foundry.documents.modifyBatch(operations.filter(Boolean));

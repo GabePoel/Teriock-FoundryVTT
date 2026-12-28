@@ -46,6 +46,16 @@ export default function ActorPseudoDocumentsPart(Base) {
     }
 
     /**
+     * Advancements that put their options on this.
+     * @returns {Advancement[]}
+     */
+    get receivedAdvancements() {
+      return [...this.parent.items, ...this.parent.allApplicableEffects()].flatMap(d =>
+        d.system.advancements?.contents ?? []
+      ).filter(a => a.targetDocument === this.parent);
+    }
+
+    /**
      * Active advancements on this actor's documents that the user is allowed to see.
      * @returns {Advancement[]}
      */

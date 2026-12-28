@@ -1,3 +1,4 @@
+import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
 import { mergeMetadata } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
@@ -40,6 +41,73 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
         required: true,
       }),
     });
+  }
+
+  /**
+   * Run the advancements from added documents that put their options on something else. These have to wait until their
+   * documents exist because that's what determines their targets.
+   * @param {(TeriockActiveEffect|TeriockItem)[]} documents
+   * @returns {Promise<void>}
+   */
+  static async runExternal(documents) {
+    const added = new Set(documents.flatMap(d => [d, ...(d.effects ?? [])]));
+    const advancements = Array.from(added).filter(d => !d.isReference).flatMap(d => d.system.advancements?.active ?? [])
+      .filter(a => a.isViewer && a.targetDocument && (a.isExternal || added.has(a.getNearestDocument().elder)));
+    await this.runMultiple(advancements.map(a => a.uuid), { auto: true });
+  }
+
+  /**
+   * Run advancements in order.
+   * @param {UUID<Advancement>[]} uuids
+   * @param {object} [options] - Options for `runOnDocument`.
+   * @returns {Promise<void>}
+   */
+  static async runMultiple(uuids, options = {}) {
+    for (const uuid of uuids) {
+      await game.teriock.writeDialogSemaphore.add(async () => {
+        const advancement = await fromUuid(uuid);
+        await advancement?.runOnDocument(options);
+      });
+    }
+  }
+
+  /**
+   * Ask which documents this created (or could create) should be deleted.
+   * @param {(TeriockActiveEffect|TeriockItem)[]} documents
+   * @returns {Promise<void>}
+   */
+  static async undoExternal(documents) {
+    const deleted = new Set(documents.flatMap(d => [d, ...(d.effects ?? [])]));
+    const advancements = Array.from(deleted).filter(d => !d.isReference).flatMap(d =>
+      d.system.advancements?.contents ?? []
+    ).filter(a => a.isViewer && a.isExternal && a.targetDocument);
+    for (const [uuid, undone] of Map.groupBy(advancements, a => a.targetDocument.uuid)) {
+      await game.teriock.writeDialogSemaphore.add(async () => {
+        const target = await fromUuid(uuid);
+        if (!target) { return; }
+        const remaining = target.system.receivedAdvancements;
+        const children = (await target.children.getContents()).filter(c =>
+          foundry.utils.parseUuid(c.flags?.teriock?.createdBy, { relative: target })?.type === "Advancement"
+          && undone.some(a => a.checkIfProvided(c)) && !remaining.some(a => a.checkIfProvided(c))
+        );
+        const selected = await DocumentSelector.selectMulti(children, {
+          checked: children.map(c => c.uuid),
+          hint: _loc("TERIOCK.ADVANCEMENT.DeleteHint"),
+          icon: "fa-solid fa-trash",
+          openable: true,
+          silent: true,
+          title: _loc("TERIOCK.ADVANCEMENT.DeleteTitle"),
+        });
+        if (!selected?.length) { return; }
+        const operation = { teriock: { interactive: true } };
+        await foundry.documents.modifyBatch(
+          Array.from(
+            Map.groupBy(selected, c => c.documentName),
+            ([name, docs]) => target.getDeleteChildDocumentsOperation(name, docs.map(d => d.id), operation),
+          ),
+        );
+      });
+    }
   }
 
   /** @inheritDoc */
@@ -123,6 +191,16 @@ export default class BaseAdvancement extends WidgetPseudoDocument {
    */
   checkIfOption(_child) {
     return false;
+  }
+
+  /**
+   * Whether a child is one of the options of this choice. This also checks if it would be created by this if it was
+   * missing.
+   * @param {TeriockActiveEffect|TeriockItem} child
+   * @returns {boolean}
+   */
+  checkIfProvided(child) {
+    return this.checkIfOption(child);
   }
 
   /**

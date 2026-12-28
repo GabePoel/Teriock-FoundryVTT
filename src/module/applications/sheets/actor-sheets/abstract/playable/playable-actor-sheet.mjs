@@ -1,3 +1,4 @@
+import { BaseAdvancement } from "../../../../../data/pseudo-documents/advancements/abstract/_module.mjs";
 import { InventorySystem } from "../../../../../data/systems/actors/_module.mjs";
 import {
   AbilitySystem,
@@ -6,13 +7,7 @@ import {
   ResourceSystem,
 } from "../../../../../data/systems/effects/_module.mjs";
 import { PowerSystem, RankSystem, SorcerySystem } from "../../../../../data/systems/items/_module.mjs";
-import {
-  checkEditable,
-  consolidateWriteOperations,
-  makeIconClass,
-  mixClasses,
-  runAdvancements,
-} from "../../../../../utils/_module.mjs";
+import { checkEditable, consolidateWriteOperations, makeIconClass, mixClasses } from "../../../../../utils/_module.mjs";
 import { DocumentSelector } from "../../../../dialogs/_module.mjs";
 import BaseActorSheet from "../base-actor-sheet.mjs";
 import * as parts from "./parts/_module.mjs";
@@ -76,7 +71,7 @@ export default class TeriockPlayableActorSheet
       title: _loc("TERIOCK.ADVANCEMENT.RunMultiple"),
       tooltip: false,
     });
-    await runAdvancements((selected || []).map(a => a.uuid));
+    await BaseAdvancement.runMultiple((selected || []).map(a => a.uuid));
   }
 
   /**

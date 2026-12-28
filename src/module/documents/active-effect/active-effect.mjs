@@ -80,7 +80,11 @@ export default class TeriockActiveEffect
     const operations = editable.flatMap(
       d => [
         ...(d.system.isMorph ? d.system.getMorphOperations(false) : []),
-        d.dependents.size ? d.getDeleteDependentDocumentsOperation("Item", d.dependents.map(i => i.id)) : null,
+        d.dependents.size
+          ? d.getDeleteDependentDocumentsOperation("Item", d.dependents.map(i => i.id), {
+            teriock: { interactive: operation.teriock?.interactive },
+          })
+          : null,
       ]
     );
     if (operations.length) { foundry.documents.modifyBatch(consolidateWriteOperations(operations)); }

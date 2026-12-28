@@ -67,6 +67,20 @@ export default class ChildrenAdvancement
   }
 
   /**
+   * Whether a child matches something this would get from somewhere external to the parent document.
+   * @param {TeriockActiveEffect|TeriockItem} child
+   * @returns {boolean}
+   */
+  #checkIfElsewhere(child) {
+    if (this.globalIdentifiers.has(child.identifier)) { return true; }
+    const source = child._stats?.compendiumSource;
+    if (!source) { return false; }
+    return this.globalUuids.some(uuid =>
+      uuid === source || fromUuidSync(uuid, { strict: false })?.allContents?.some(d => d.uuid === source)
+    );
+  }
+
+  /**
    * The options the target already has.
    * @returns {Promise<(TeriockActiveEffect|TeriockItem)[]>}
    */
@@ -215,12 +229,15 @@ export default class ChildrenAdvancement
     const rollData = FormulaField.exists(this.localQualifier) && child.system?.getLocalRollData?.();
     if (rollData && BaseRoll.qualify(this.localQualifier, rollData)) { return true; }
     if (this.isExternal) { return child.flags?.teriock?.createdBy === this.#origin; }
-    if (this.globalIdentifiers.has(child.identifier)) { return true; }
-    const source = child._stats?.compendiumSource;
-    if (!source) { return false; }
-    return this.globalUuids.some(uuid =>
-      uuid === source || fromUuidSync(uuid, { strict: false })?.allContents?.some(d => d.uuid === source)
-    );
+    return this.#checkIfElsewhere(child);
+  }
+
+  /** @inheritDoc */
+  checkIfProvided(child) {
+    if (super.checkIfProvided(child)) { return true; }
+    if (!this.active || !this.#checkIfElsewhere(child)) { return false; }
+    const chosen = this.targetDocument.children.filter(c => this.checkIfOption(c));
+    return chosen.length < this.getLimits().max && !chosen.some(c => c.identifier === child.identifier);
   }
 
   /** @inheritDoc */
@@ -272,7 +289,12 @@ export default class ChildrenAdvancement
     const operations = [
       ...Array.from(
         Map.groupBy(picked.removed, c => c.documentName),
-        ([name, docs]) => target.getDeleteChildDocumentsOperation(name, docs.map(d => d.id)),
+        ([name, docs]) =>
+          target.getDeleteChildDocumentsOperation(
+            name,
+            docs.map(d => d.id),
+            { teriock: { interactive: true } },
+          ),
       ),
       ...Array.from(
         Map.groupBy(picked.added, d => getSystemClass(d.type).metadata.documentName),
