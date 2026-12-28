@@ -19,26 +19,10 @@ export default function BaseApplicationMixin(Base) {
   class BaseApplication extends Base {
     /** @type {Partial<ApplicationConfiguration & Teriock.Application._ApplicationConfiguration>} */
     static DEFAULT_OPTIONS = {
-      actions: { openDocument: this._onOpenDocument, openInfo: this._onOpenInfo },
+      actions: { openInfo: this._onOpenInfo },
       classes: ["teriock"],
       teriock: { doubleClickDelay: 250 },
     };
-
-    /**
-     * Open a document.
-     * @param {PointerEvent} event
-     * @param {HTMLElement} target
-     * @this {BaseApplication}
-     * @returns {Promise<void>}
-     */
-    static async _onOpenDocument(event, target) {
-      event.stopPropagation();
-      if (target.dataset.uuid) {
-        const uuid = target.dataset.uuid;
-        const document = await (this.document?.fetchFromUuid?.(uuid) ?? foundry.utils.fromUuid(uuid));
-        await document?.display();
-      }
-    }
 
     /**
      * Open the document corresponding to an info icon.
@@ -73,12 +57,6 @@ export default function BaseApplicationMixin(Base) {
       } else { await app.render(true); }
       return app;
     }
-
-    /**
-     * Internal map of context menus so they can safely be called in `_onRender`.
-     * @type {Map<string, {container: HTMLElement, menu: TeriockContextMenu}>}
-     */
-    #contextMenus = new Map();
 
     /**
      * Tokens hovered through an element's `data-uuid`.
@@ -169,8 +147,8 @@ export default function BaseApplicationMixin(Base) {
      * @param {ParentNode} [root]
      */
     _assignScrollableIds(root = this.element) {
-      for (const editor of root.querySelectorAll("prose-mirror[name]")) {
-        editor.dataset.scrollableId ??= editor.getAttribute("name");
+      for (const content of root.querySelectorAll("prose-mirror[name] .editor-content")) {
+        content.dataset.scrollableId ??= content.closest("prose-mirror").getAttribute("name");
       }
     }
 
@@ -204,21 +182,6 @@ export default function BaseApplicationMixin(Base) {
       for (const el of findMatchingElements(root, "[data-scrollable-id]")) {
         this.#scrollPositions.set(el.dataset.scrollableId, { left: el.scrollLeft, top: el.scrollTop });
       }
-    }
-
-    /**
-     * @inheritDoc
-     * @returns {TeriockContextMenu|null}
-     */
-    _createContextMenu(handler, selector, options = {}) {
-      const container = options.container ?? this.element;
-      const key = `${options.eventName ?? "contextmenu"}:${selector}`;
-      const existing = this.#contextMenus.get(key);
-      if (existing?.container === container) { return existing.menu; }
-      const menu = super._createContextMenu(handler, selector, options);
-      if (menu) { this.#contextMenus.set(key, { container, menu }); }
-      else { this.#contextMenus.delete(key); }
-      return menu;
     }
 
     /** @inheritDoc */
@@ -330,6 +293,7 @@ export default function BaseApplicationMixin(Base) {
 
     /** @inheritDoc */
     _replaceHTML(result, content, options) {
+      this._assignScrollableIds(content);
       this._captureScrollPositions(content);
       super._replaceHTML(result, content, options);
       this._assignScrollableIds(content);
@@ -346,12 +310,6 @@ export default function BaseApplicationMixin(Base) {
       for (const animation of root.getAnimations({ subtree: true })) {
         if (animation.animationName === "spin-offset" && animation.startTime !== 0) { animation.startTime = 0; }
       }
-    }
-
-    /** @inheritDoc */
-    _tearDown(options) {
-      super._tearDown(options);
-      this.#contextMenus.clear();
     }
   }
 

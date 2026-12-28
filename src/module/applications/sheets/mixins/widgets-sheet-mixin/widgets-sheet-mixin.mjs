@@ -233,8 +233,8 @@ export default function WidgetsSheetMixin(Base) {
     }
 
     /** @inheritDoc */
-    async _onRender(context, options) {
-      await super._onRender(context, options);
+    async _onFirstRender(context, options) {
+      await super._onFirstRender(context, options);
       this._createContextMenu(
         () => [{
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.duplicate),

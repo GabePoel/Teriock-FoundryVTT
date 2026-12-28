@@ -339,6 +339,15 @@ export default class BasePseudoDocument extends mixClasses(BaseDataModel, Pseudo
   }
 
   /**
+   * Handle clicking on a content link for this pseudo-document.
+   * @param {PointerEvent} _event
+   * @returns {Promise<void>}
+   */
+  _onClickDocumentLink(_event) {
+    return this.display();
+  }
+
+  /**
    * Delete this Pseudo-Document, removing it from the database.
    * @param {Partial<DatabaseDeleteOperation>} operation - Parameters of the deletion operation
    * @returns {Promise<BasePseudoDocument|undefined>} The deleted Pseudo-Document instance, or undefined if not deleted

@@ -71,10 +71,10 @@
                 <div class="teriock-panel-subsection-content">
                   <div class="teriock-panel-subsection-spacer">
                     {{#each cards}}
-                      <div
+                      <a
                         class="
                           teriock-panel-association-card
-                          {{#if (and documentUuid (or draggable @root/user.isGM))}}
+                          {{#if draggable}}
                             draggable
                           {{/if}}
                         "
@@ -84,10 +84,10 @@
                         data-id="{{{ id }}}"
                         data-type="{{{ type }}}"
                         data-pack="{{{ pack }}}"
-                        data-link
                         data-tooltip-direction="LEFT"
-                        {{#if (and documentUuid (or draggable @root/user.isGM))}}
-                          data-action="openDocument"
+                        {{#if draggable}}
+                          data-link
+                          draggable="true"
                         {{/if}}
                         {{#if makeTooltip}}
                           data-tooltip-uuid="{{{ documentUuid }}}"
@@ -120,7 +120,7 @@
                             {{{ badge }}}
                           </div>
                         {{/if}}
-                      </div>
+                      </a>
                     {{/each}}
                   </div>
                 </div>

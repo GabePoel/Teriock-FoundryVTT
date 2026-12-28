@@ -141,7 +141,6 @@ export default class Panel extends BasePseudoDocument {
    * @returns {Promise<Teriock.Panels.PanelParts>}
    */
   async prepareContext(options = {}) {
-    // Todo: Fix draggable handling. Maybe needs a new DragDrop handler?
     const context = Object.assign(this.toObject(), {
       collapsed: Boolean(options.collapsed ?? this.collapsed),
       color: this.color,
