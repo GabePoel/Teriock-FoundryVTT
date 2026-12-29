@@ -4,7 +4,7 @@ import { BaseSystemMixin, ChildSystemMixin, ReferenceSystemMixin } from "../../.
 const { ActiveEffectTypeDataModel } = foundry.data;
 
 /**
- * @import { DatabaseWriteOperation } from "@common/abstract/_types.mjs";
+ * @import { DatabaseCreateOperation, DatabaseWriteOperation } from "@common/abstract/_types.mjs";
  */
 
 /**
@@ -192,11 +192,12 @@ export default class BaseEffectSystem
   /**
    * Operations for when this is added to an actor for the first time.
    * @param {object[]} [data] - Dependents data carried over from create operation.
+   * @param {Partial<DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation>} [operation]
    * @returns {Promise<DatabaseWriteOperation[]>}
    */
-  async getCreateOperations(data = []) {
+  async getCreateOperations(data = [], operation = {}) {
     if (!data.length) { return []; }
-    return [this.parent.getCreateDependentDocumentsOperation("Item", data)];
+    return [this.parent.getCreateDependentDocumentsOperation("Item", data, operation)];
   }
 
   /** @inheritDoc */

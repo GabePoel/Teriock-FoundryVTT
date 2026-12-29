@@ -165,13 +165,15 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
-  async getCreateOperations(data = []) {
+  async getCreateOperations(data = [], operation = {}) {
     const automations = this.automations.getTypeSync("addDocuments").filter(a => a.addsChildrenOnCreation);
     const children = await this.getChildrenData();
-    const operations = await super.getCreateOperations([...data, ...children.Item]);
+    const operations = await super.getCreateOperations([...data, ...children.Item], operation);
     if (children.ActiveEffect.length) {
       operations.push(
-        this.parent.getCreateSubDocumentsOperation(children.ActiveEffect, { teriock: { keepCompetence: true } }),
+        this.parent.getCreateSubDocumentsOperation(children.ActiveEffect, {
+          teriock: { ...operation.teriock, keepCompetence: true },
+        }),
       );
     }
     if (automations.length) {

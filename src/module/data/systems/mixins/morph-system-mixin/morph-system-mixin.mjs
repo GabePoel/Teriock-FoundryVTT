@@ -295,8 +295,8 @@ export default function MorphSystemMixin(Base) {
     }
 
     /** @inheritDoc */
-    async getCreateOperations(data = []) {
-      const operations = await super.getCreateOperations(data);
+    async getCreateOperations(data = [], operation = {}) {
+      const operations = await super.getCreateOperations(data, operation);
       if (!this.isMorph) { return operations; }
       const flags = this._buildMorphFlags();
       operations.push(this.actor.getUpdateChildDocumentsOperation("ActiveEffect", [{ _id: this.parent.id, flags }]));

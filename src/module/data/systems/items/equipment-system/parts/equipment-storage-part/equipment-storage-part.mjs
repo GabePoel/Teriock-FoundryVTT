@@ -138,7 +138,7 @@ export default function EquipmentStoragePart(Base) {
       if (yes === false) { return false; }
 
       const elder = await this.parent.getElder();
-      if (options.teriock?.interactive) {
+      if (options.teriock?.interactive && !this._dep) {
         // Merging into a stack already present replaces this creation, so nothing new is written.
         const target = await this.#findStackTarget(elder);
         if (target) {

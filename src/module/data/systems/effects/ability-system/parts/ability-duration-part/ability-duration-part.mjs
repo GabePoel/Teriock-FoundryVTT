@@ -28,6 +28,11 @@ export default function AbilityDurationPart(Base) {
     }
 
     /** @inheritDoc */
+    get _displayInputs() {
+      return [...super._displayInputs, { fieldset: "duration", group: "execution", path: "system.duration" }];
+    }
+
+    /** @inheritDoc */
     async getEffectData(execution, toggle) {
       const seconds = await BaseRoll.getValue(this.duration.formula, execution.getRollData());
       return foundry.utils.mergeObject(await super.getEffectData(execution, toggle), {

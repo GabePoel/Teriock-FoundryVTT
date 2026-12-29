@@ -65,7 +65,7 @@ export default class HarmSystem
 
   /** @inheritDoc */
   get _displayInputs() {
-    return [...super._displayInputs, { fieldset: "time", group: "execution", path: "system.duration" }];
+    return [...super._displayInputs, { fieldset: "duration", group: "execution", path: "system.duration" }];
   }
 
   /** @inheritDoc */

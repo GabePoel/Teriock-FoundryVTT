@@ -56,24 +56,11 @@ export default function BaseDocumentMixin(Base) {
     /**
      * @inheritDoc
      * @param {TeriockItem[]} documents
-     * @param {DatabaseCreateOperation & Teriock.Database._DatabaseWriteOperation} operation
-     * @param {TeriockUser} user
-     * @returns {Promise<void>}
-     */
-    static async _onCreateOperation(documents, operation, user) {
-      await this._onWriteOperation(documents, operation, user);
-      return super._onCreateOperation(documents, operation, user);
-    }
-
-    /**
-     * @inheritDoc
-     * @param {TeriockItem[]} documents
      * @param {DatabaseDeleteOperation & Teriock.Database._DatabaseWriteOperation} operation
      * @param {TeriockUser} user
      * @returns {Promise<void>}
      */
     static async _onDeleteOperation(documents, operation, user) {
-      await this._onWriteOperation(documents, operation, user);
       // Delete macros created by hotbar drops for this document
       if (game.user.isActiveGM) {
         const uuids = new Set();
@@ -88,28 +75,6 @@ export default function BaseDocumentMixin(Base) {
       }
       return super._onDeleteOperation(documents, operation, user);
     }
-
-    /**
-     * @inheritDoc
-     * @param {TeriockItem[]} documents
-     * @param {DatabaseUpdateOperation & Teriock.Database._DatabaseWriteOperation} operation
-     * @param {TeriockUser} user
-     * @returns {Promise<void>}
-     */
-    static async _onUpdateOperation(documents, operation, user) {
-      await this._onWriteOperation(documents, operation, user);
-      return super._onUpdateOperation(documents, operation, user);
-    }
-
-    /**
-     * Post-process any write operation, reacting to database changes which have occurred. Post-operation events
-     * occur for all connected clients. This is up to individual document classes to implement.
-     * @param {TeriockDocument[]} _documents
-     * @param {DatabaseWriteOperation & Teriock.Database._DatabaseWriteOperation} _operation
-     * @param {TeriockUser} _user
-     * @returns {Promise<void>}
-     */
-    static async _onWriteOperation(_documents, _operation, _user) {}
 
     /**
      * @inheritDoc

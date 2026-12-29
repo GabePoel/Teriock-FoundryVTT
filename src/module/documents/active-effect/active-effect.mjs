@@ -64,8 +64,13 @@ export default class TeriockActiveEffect
     await super._onCreateOperation(documents, operation, user);
     const editable = documents.filter(d => d.actor && d.checkEditor(user));
     const operations =
-      (await Promise.all(editable.map(d => d.system.getCreateOperations(operation.teriock?.dependents?.[d.id]))))
-        .flat();
+      (await Promise.all(
+        editable.map(d =>
+          d.system.getCreateOperations(operation.teriock?.dependents?.[d.id], {
+            teriock: { interactive: operation.teriock?.interactive },
+          })
+        ),
+      )).flat();
     if (operations.length) { foundry.documents.modifyBatch(consolidateWriteOperations(operations)); }
   }
 

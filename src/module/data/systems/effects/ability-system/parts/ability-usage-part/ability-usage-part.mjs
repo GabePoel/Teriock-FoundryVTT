@@ -89,15 +89,14 @@ export default function AbilityUsagePart(Base) {
     /** @inheritDoc */
     get _displayInputs() {
       const source = this._source;
-      const time = ["system.maneuver"];
-      if (source.maneuver === "slow") { time.push("system.executionTime.slow"); }
+      const executionTime = ["system.maneuver"];
+      if (source.maneuver === "slow") { executionTime.push("system.executionTime.slow"); }
       else if (source.maneuver !== "passive") {
-        time.push({
+        executionTime.push({
           choices: TERIOCK.CONFIG.ability.maneuver[source.maneuver].executionTimes,
           path: "system.executionTime.base",
         });
       }
-      time.push("system.duration");
       const interaction = ["system.interaction"];
       if (source.interaction === "feat") { interaction.push("system.featSaveAttribute"); }
       const delivery = ["system.delivery"];
@@ -107,12 +106,12 @@ export default function AbilityUsagePart(Base) {
       if (expansionEntry?.needsSaveAttribute) { expansion.push("system.expansion.featSaveAttribute"); }
       if (expansionEntry) { expansion.push("system.expansion.range", "system.expansion.cap"); }
       const fieldsets = [
-        ["time", time],
+        ["executionTime", executionTime],
         ["interaction", interaction],
         ["delivery", delivery],
         ["targeting", ["system.targets"]],
         ["expansion", expansion],
-        ["granting", ["system.consumeSource", "system.grantOnly", "system.grantUse"]],
+        ["granter", ["system.consumeSource", "system.grantOnly", "system.grantUse"]],
       ];
       return [
         ...super._displayInputs,

@@ -53,8 +53,12 @@ export default function ActorScalingPart(Base) {
      */
     #getRankRollData() {
       const data = {};
+      const keys = ["archetype", "class", "specialization"];
+      for (const key of keys) {
+        for (const slug of Object.keys(game.teriock.identifiers.getEntries(key))) { data[`ranks.${key}.${slug}`] = 0; }
+      }
       for (const r of this.parent.previewedTypes.rank.filter(r => r.active)) {
-        for (const key of ["archetype", "class", "specialization"]) {
+        for (const key of keys) {
           if (!r.system[key]) { continue; }
           const path = `ranks.${key}.${r.system[key]}`;
           data[path] = (data[path] ?? 0) + 1;

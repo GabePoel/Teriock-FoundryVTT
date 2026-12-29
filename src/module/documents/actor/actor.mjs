@@ -1,19 +1,9 @@
-import {
-  expandDocumentDataArray,
-  findBestDocument,
-  fromKey,
-  getTriggerGroup,
-  mixClasses,
-} from "../../utils/_module.mjs";
+import { expandDocumentDataArray, findBestDocument, getTriggerGroup, mixClasses } from "../../utils/_module.mjs";
 import TeriockChatMessage from "../chat-message/chat-message.mjs";
 import { ChildCollection } from "../collections/_module.mjs";
 import { BaseDocumentMixin, CommonDocumentMixin } from "../mixins/_module.mjs";
 
 const { Actor } = foundry.documents;
-
-/**
- * @import { DatabaseCreateOperation, DatabaseDeleteOperation, DatabaseWriteOperation } from "@common/abstract/_types.mjs";
- */
 
 /**
  * The Teriock Actor implementation.
@@ -126,14 +116,6 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
   /** @inheritDoc */
   get _propagationCollections() {
     return Object.values(this.collections);
-  }
-
-  /**
-   * Store of pending item operations staged for the next database write.
-   * @returns {{itemCreations: Set<UUID<TeriockItem>|Identifier>, itemDeletions: Set<ID<TeriockItem>>}}
-   */
-  get _staged() {
-    return (this.__staged ??= { itemCreations: new Set(), itemDeletions: new Set() });
   }
 
   /**
@@ -267,41 +249,6 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
     return changeMap;
   }
 
-  /**
-   * Generate an operation for creating staged items.
-   * @returns {Promise<Partial<DatabaseCreateOperation>|null>}
-   */
-  async _getStagedCreateOperation() {
-    if (!this._staged.itemCreations.size) { return null; }
-    const items = await Promise.all(this._staged.itemCreations.map(uuid => fromKey(uuid)));
-    const data = items.filter(Boolean).map(i => game.items.fromCompendium(i, { clearSort: true, keepId: true }));
-    if (!data.length) { return null; }
-    return { action: "create", data, documentName: "Item", pack: this.pack, parent: this };
-  }
-
-  /**
-   * Generate an operation for deleting staged items.
-   * @returns {Promise<Partial<DatabaseDeleteOperation>|null>}
-   */
-  async _getStagedDeleteOperation() {
-    if (!this._staged.itemDeletions.size) { return null; }
-    const ids = Array.from(this._staged.itemDeletions);
-    return { action: "delete", documentName: "Item", ids, pack: this.pack, parent: this };
-  }
-
-  /**
-   * Generate an array of staged operations. This also resets any operations so they're no longer staged. The operation
-   * returned by this must be immediately used or dismissed.
-   * @returns {Promise<DatabaseWriteOperation[]>}
-   */
-  async _getStagedOperations() {
-    const operations = (await Promise.all([this._getStagedCreateOperation(), this._getStagedDeleteOperation()])).filter(
-      Boolean,
-    );
-    this._resetStagedOperations();
-    return operations;
-  }
-
   /** @inheritDoc */
   _initialize(options = {}) {
     /**
@@ -312,14 +259,6 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
       types: [...ActiveEffect.implementation.TYPES, ...Item.implementation.TYPES],
     });
     super._initialize(options);
-  }
-
-  /**
-   * Clear and initialize all staged operations.
-   */
-  _resetStagedOperations() {
-    this._staged.itemCreations.clear();
-    this._staged.itemDeletions.clear();
   }
 
   /**

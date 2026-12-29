@@ -11,17 +11,6 @@ const { Item } = foundry.documents;
  * @mixes ChildDocument
  */
 export default class TeriockItem extends mixClasses(Item, BaseDocumentMixin, CommonDocumentMixin, ChildDocumentMixin) {
-  /** @inheritDoc */
-  static async _onWriteOperation(documents, operation, user) {
-    const actors = new Set();
-    for (const d of documents) { if (d.actor && d.checkEditor(user)) { actors.add(d.actor); } }
-    if (actors.size) {
-      const operations = (await Promise.all(actors.map(a => a._getStagedOperations()))).flat();
-      await foundry.documents.modifyBatch(operations);
-    }
-    await super._onWriteOperation(documents, operation, user);
-  }
-
   /**
    * This document's dependee.
    * @type {TeriockActiveEffect|null}

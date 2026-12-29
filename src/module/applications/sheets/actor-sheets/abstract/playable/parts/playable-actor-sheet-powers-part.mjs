@@ -45,7 +45,7 @@ export default function PlayableActorSheetPowersPart(Base) {
     static PREVIEWS = {
       ...super.PREVIEWS,
       powers: {
-        addButton: { type: "power" },
+        addButton: { type: "species" },
         groups: this.#previewGroupPower,
         types: ["power", "species", "backstory", "blessing", "curse", "familiar", "pact", "scar"],
       },

@@ -8,7 +8,7 @@ const { tradecrafts } = tradecraftConfig;
 export default {
   // no sort
   fieldsets: {
-    time: { label: "TERIOCK.SHEETS.SECTIONS.time" },
+    executionTime: { label: "TERIOCK.SHEETS.SECTIONS.executionTime" },
     interaction: { label: "TERIOCK.SHEETS.SECTIONS.interaction" },
     delivery: { label: "TERIOCK.SHEETS.SECTIONS.delivery" },
     attack: { label: "TERIOCK.SHEETS.SECTIONS.attack", sort: true },
@@ -16,8 +16,9 @@ export default {
     range: { label: "TERIOCK.SHEETS.SECTIONS.range" },
     defense: { label: "TERIOCK.SHEETS.SECTIONS.defense", sort: true },
     targeting: { label: "TERIOCK.SHEETS.SECTIONS.targeting", sort: true },
+    duration: { label: "TERIOCK.SHEETS.SECTIONS.duration" },
     expansion: { label: "TERIOCK.SHEETS.SECTIONS.expansion" },
-    granting: { label: "TERIOCK.SHEETS.SECTIONS.granting", sort: true },
+    granter: { label: "TERIOCK.SHEETS.SECTIONS.granter", sort: true },
     primary: { label: "TERIOCK.SHEETS.SECTIONS.primary" },
     tweaks: { label: "TERIOCK.SHEETS.SECTIONS.tweaks", sort: true },
     quantity: { label: "TERIOCK.SHEETS.SECTIONS.quantity" },

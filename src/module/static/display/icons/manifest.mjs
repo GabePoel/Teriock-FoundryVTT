@@ -380,7 +380,7 @@ export default {
     copyUuid: "fa-passport",
     custom: "ms-dashboard-customize",
     damage: "ms-gavel",
-    delete: "ms-delete",
+    delete: "fa-trash",
     description: "fa-book",
     details: "ms-format-list-bulleted",
     developer: "ms-code",

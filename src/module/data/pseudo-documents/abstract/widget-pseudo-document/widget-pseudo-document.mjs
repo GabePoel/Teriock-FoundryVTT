@@ -100,6 +100,14 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
   }
 
   /**
+   * Whether this was derived.
+   * @returns {boolean}
+   */
+  get isDerived() {
+    return !foundry.utils.hasProperty(this.getNearestDocument()._source, this.localPath);
+  }
+
+  /**
    * Whether this applies passively rather than only when its document is used.
    * @returns {boolean}
    */
@@ -197,6 +205,11 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
   _getOwnRollData() {
     const doc = this.getNearestDocument();
     return doc && doc.documentName !== "Actor" ? doc.system.getSystemRollData() : {};
+  }
+
+  /** @inheritDoc */
+  _makeFormGroup(path, groupConfig = {}, inputConfig = {}, config = {}) {
+    return super._makeFormGroup(path, groupConfig, { disabled: this.isDerived, ...inputConfig }, config);
   }
 
   /**
