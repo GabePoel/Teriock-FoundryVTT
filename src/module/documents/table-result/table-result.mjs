@@ -90,7 +90,7 @@ export default class TeriockTableResult extends mixClasses(TableResult, BaseDocu
     parts.blocks.push({ text: this.description, title: _loc("TERIOCK.CHILD.FIELDS.description.label") });
     parts.chips.push({
       icon: TERIOCK.DISPLAY.icons.manifest.ui.info,
-      label: this.type,
+      label: this.typeLabel,
       tooltip: "TABLE_RESULT.FIELDS.type.label",
     });
     if (this.documentUuid) {
