@@ -123,24 +123,26 @@ export default class RegionAutomation
     const editor = await super.getEditor(config);
     const editable = this.sheet?.isEditable;
     const html = await TeriockTextEditor.renderTemplate("templates/scene/parts/region-behaviors.hbs", {
-      behaviors: this.behaviors.map((b, i) => ({
-        canDelete: editable,
-        canUpdate: editable,
-        disabled: b.disabled,
-        id: i,
-        name: b.name,
-        typeIcon: CONFIG.RegionBehavior.typeIcons[b.type] || "fas fa-notdef",
-        typeLabel: _loc(CONFIG.RegionBehavior.typeLabels[b.type]),
-      })),
+      behaviors: this.behaviors.map((b, i) => {
+        const typeLabel = _loc(CONFIG.RegionBehavior.typeLabels[b.type]);
+        return {
+          canDelete: editable,
+          canUpdate: editable,
+          disabled: b.disabled,
+          id: i,
+          name: b.name || typeLabel,
+          typeIcon: CONFIG.RegionBehavior.typeIcons[b.type] || "fas fa-notdef",
+          typeLabel,
+        };
+      }).sort((a, b) => (a.disabled - b.disabled) || a.name.localeCompare(b.name, game.i18n.lang)),
       canCreateBehavior: editable,
       tab: { cssClass: "active", group: "regionBehaviors", id: "behaviors" },
     });
+    const behaviors = foundry.utils.parseHTML(html);
+    behaviors.querySelectorAll(".draggable").forEach(el => el.classList.remove("draggable"));
     editor.append(
       document.createElement("hr"),
-      createElement("div", {
-        childNodes: [foundry.utils.parseHTML(html)],
-        className: "region-config teriock-full-width",
-      }),
+      createElement("div", { childNodes: [behaviors], className: "region-config teriock-full-width" }),
     );
     return editor;
   }
