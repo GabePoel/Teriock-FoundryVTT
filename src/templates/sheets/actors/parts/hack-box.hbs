@@ -2,13 +2,21 @@
   {{#each @root/hackParts as |hack|}}
     <button
       id="{{ @root/appId }}-hack-{{ hack.part }}"
-      class="tbutton thover hack-marker-box grid-fill"
+      class="
+        tbutton
+        thover
+        hack-marker-box
+        grid-fill
+        {{#if hack.spent}}
+          spent
+        {{/if}}
+      "
       type="button"
       data-action="takeHack"
       data-part="{{ hack.part }}"
       data-tooltip="{{ hack.label }}"
     >
-      <i class="fa-fw {{ hack.fill }} {{ hack.icon }}"></i>
+      {{makeIcon hack.icon hack.style}}
     </button>
   {{/each}}
 </div>

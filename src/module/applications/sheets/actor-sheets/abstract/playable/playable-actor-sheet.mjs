@@ -139,7 +139,7 @@ export default class TeriockPlayableActorSheet
         },
       }, {
         action: "runAdvancements",
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.run, "contextMenu"),
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.pseudoDocument.advancement, "contextMenu"),
         label: "TERIOCK.ADVANCEMENT.RunMultiple",
         ownership: "OWNER",
         visible() {

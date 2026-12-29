@@ -1,65 +1,52 @@
 @use "mixins" as mixins;
 
+// Icons are scaled and vertically centered to match full width Font Awesome icons.
+$icon-scale: 125%;
+
 //noinspection CssUnknownTarget
 @font-face {
+  ascent-override: 100%;
+  descent-override: 0%;
   font-display: block;
   font-family: "Material Symbols Rounded";
   font-style: normal;
   font-weight: 100 700;
+  size-adjust: $icon-scale;
   src: url("../src/assets/icons/fonts/material-symbols-rounded.woff2") format("woff2");
 }
 
-.mic {
-  @include mixins.material-symbol();
-  font-feature-settings: "liga";
-  vertical-align: -0.25em;
+//noinspection CssUnknownTarget
+@font-face {
+  ascent-override: 77.5%;
+  descent-override: 2.5%;
+  font-display: block;
+  font-family: "Material Design Icons";
+  font-style: normal;
+  font-weight: normal;
+  size-adjust: $icon-scale;
+  src: url("../src/assets/icons/fonts/material-design-icons.woff2") format("woff2");
+}
 
-  &.fa-light {
-    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+.mic {
+  &::before {
+    @include mixins.material-symbol;
   }
 
-  &.fa-intermediate,
-  &.fa-faint {
+  &.fa-regular::before {
     font-variation-settings: "FILL" 0, "wght" 700, "GRAD" 200, "opsz" 48;
   }
 
-  &.fa-faint:not(:hover) {
-    color: var(--color-text-subtle);
+  &.fa-light::before {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   }
 }
 
-.mdi {
-  @include mixins.icon-format();
-  font-family: "Material Design Icons", sans-serif;
+.mdi::before,
+.mic::before {
+  vertical-align: top;
 }
 
 .tfont {
   font-family:
     var(--font-h1), serif;
-}
-
-.mdi,
-.mic {
-  // Icons are scaled to match full width Font Awesome icons.
-  font-size: 125%;
-  width: 1em;
-
-  &.ui-control {
-    width: var(--control-size);
-  }
-}
-
-.fa-inline {
-  @include mixins.inline-icon-sizing;
-
-  &.mdi,
-  &.mic {
-    width: auto;
-  }
-}
-
-.fa-solid.fa-inline {
-  font-size: 0.8em;
-  line-height: 1;
-  width: auto;
 }

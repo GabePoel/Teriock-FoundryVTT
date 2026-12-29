@@ -121,29 +121,18 @@ export default function HackStatApplicationMixin(Base) {
       return Object.assign(context, {
         bars: Object.fromEntries(BAR_STATS.map(k => [k, this._prepareBar(k, system)])),
         barStats: BAR_STATS,
-        hackFills: Object.fromEntries(
-          Object.entries(system.hacks ?? {}).map(([part, bar]) => [part, this._prepareHackFill(bar)]),
-        ),
-        hackParts: Object.entries(TERIOCK.CONFIG.hack).map(([part, options]) => ({
-          fill: this._prepareHackFill(system.hacks?.[part]),
-          icon: options.icon,
-          label: options.label,
-          part,
-        })),
+        hackParts: Object.entries(TERIOCK.CONFIG.hack).map(([part, options]) => {
+          const max = system.hacks?.[part]?.max || 0;
+          const value = system.hacks?.[part]?.value || 0;
+          return {
+            icon: options.icon,
+            label: options.label,
+            part,
+            spent: value !== 0 && value === max,
+            style: value === 0 ? "solid" : "regular",
+          };
+        }),
       });
-    }
-
-    /**
-     * CSS fill class for a hacked body-part bar.
-     * @param {Teriock.Fields.BarField} [bar]
-     * @returns {string}
-     */
-    _prepareHackFill(bar) {
-      const max = bar?.max || 0;
-      const value = bar?.value || 0;
-      if (value === 0) { return "mic fa-solid"; }
-      if (value === max) { return "mic fa-faint"; }
-      return "mic fa-intermediate";
     }
 
     /** @inheritDoc */

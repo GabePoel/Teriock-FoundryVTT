@@ -78,7 +78,7 @@ export default class TeriockCompendium extends mixClasses(Compendium, DocumentDi
         createElement("i", {
           className: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.infoFoundry, "title"),
           dataset: { tooltip },
-          style: { cursor: "default", width: "1.5rem" },
+          style: { cursor: "default" },
         }),
       );
     }

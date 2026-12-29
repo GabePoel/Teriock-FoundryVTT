@@ -59,8 +59,9 @@
       data-paths="system.competence.raw"
       data-tooltip="{{ system.competence.description }}"
     >
-      <i class="unselected mic fa-light {{ system.competence.icon }}"></i>
-      <i class='selected mic fa-light {{path TERIOCK.CONFIG.competence.levels source.system.competence.raw "icon"}}'
+      <i class='unselected {{makeIconClass system.competence.icon "light"}}'></i>
+      <i
+        class='selected {{makeIconClass (path TERIOCK.CONFIG.competence.levels source.system.competence.raw "icon") "light"}}'
       ></i>
     </button>
   {{/if}}

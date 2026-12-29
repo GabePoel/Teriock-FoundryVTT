@@ -15,14 +15,5 @@
   data-tooltip-direction="DOWN"
   data-tooltip-html="<div class='die-tooltip'><div>{{localize 'TERIOCK.FORMAT.ValuedName' name=name value=polyhedral}}</div>{{#if sourceName}}<div>({{ sourceName }})</div>{{/if}}</div>"
 >
-  <i
-    class='
-      {{#if spent}}
-        {{makeIconClass icon "regular"}}
-        fa-faint
-      {{else}}
-        {{makeIconClass icon "solid"}}
-      {{/if}}
-    '
-  ></i>
+  <i class='{{makeIconClass icon (ifThen spent "regular" "solid")}}'></i>
 </button>

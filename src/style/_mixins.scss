@@ -197,32 +197,16 @@ $input-elements: list.join((slug-input, suggestion-input, url-input), $tag-eleme
   }
 }
 
-@mixin inline-icon-sizing() {
-  &.mdi,
-  &.mic {
-    font-size: 1em;
-  }
-
-  &.mic {
-    vertical-align: -0.1875em;
-  }
-}
-
-@mixin icon-format() {
+@mixin material-symbol() {
   direction: ltr;
+  font-family: "Material Symbols Rounded", sans-serif;
+  font-feature-settings: "liga";
   font-style: normal;
+  font-variation-settings: "FILL" 1, "wght" 700, "GRAD" 200, "opsz" 48;
   letter-spacing: normal;
-  line-height: 1;
   text-transform: none;
-  vertical-align: middle;
   white-space: nowrap;
   word-wrap: normal;
-}
-
-@mixin material-symbol() {
-  @include icon-format;
-  font-family: "Material Symbols Rounded", sans-serif;
-  font-variation-settings: "FILL" 1, "wght" 700, "GRAD" 200, "opsz" 48;
 }
 
 @mixin shatter-background() {

@@ -2,7 +2,6 @@ export default {
   button: "solid",
   contextMenu: "solid",
   duotone: "duotone",
-  fullWidth: "fw",
   inline: "solid",
   light: "light",
   message: "solid",
@@ -12,7 +11,7 @@ export default {
   sheet: "solid",
   sheetForm: "solid",
   solid: "solid",
-  text: "inline",
+  text: "solid",
   thin: "solid",
   title: "solid",
 };
