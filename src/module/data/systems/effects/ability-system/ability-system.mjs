@@ -123,6 +123,11 @@ export default class AbilitySystem
   }
 
   /** @inheritDoc */
+  get embedParts() {
+    return Object.assign(super.embedParts, this.isBasic && { action: "executeDoc", executable: true });
+  }
+
+  /** @inheritDoc */
   get executionIcon() {
     return TERIOCK.DISPLAY.icons.manifest.interaction[this.interaction];
   }
