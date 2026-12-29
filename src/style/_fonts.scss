@@ -17,8 +17,8 @@ $icon-scale: 125%;
 
 //noinspection CssUnknownTarget
 @font-face {
-  ascent-override: 77.5%;
-  descent-override: 2.5%;
+  ascent-override: 75%;
+  descent-override: 0%;
   font-display: block;
   font-family: "Material Design Icons";
   font-style: normal;
@@ -30,6 +30,7 @@ $icon-scale: 125%;
 .mic {
   &::before {
     @include mixins.material-symbol;
+    margin-block: -0.125em;
   }
 
   &.fa-regular::before {
@@ -41,8 +42,14 @@ $icon-scale: 125%;
   }
 }
 
+.mdi::before {
+  margin-block: 0.03125em;
+}
+
 .mdi::before,
 .mic::before {
+  display: inline-block;
+  line-height: normal;
   vertical-align: top;
 }
 

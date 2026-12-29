@@ -6,13 +6,13 @@ export default {
   subtypes: {
     damage: {
       effectType: "damaging",
-      icon: icons.manifest.effect.damage,
+      icon: icons.manifest.command.damage,
       img: thumbnails.manifest.document.damage,
       label: "TERIOCK.HARM.SUBTYPES.damage",
     },
     drain: {
       effectType: "draining",
-      icon: icons.manifest.effect.drain,
+      icon: icons.manifest.command.drain,
       img: thumbnails.manifest.document.drain,
       label: "TERIOCK.HARM.SUBTYPES.drain",
     },

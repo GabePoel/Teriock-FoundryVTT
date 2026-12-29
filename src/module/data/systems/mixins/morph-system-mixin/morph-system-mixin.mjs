@@ -310,7 +310,7 @@ export default function MorphSystemMixin(Base) {
       const editable = this.parent._checkEmbedEditable(options);
       return [...super.getEmbedContextMenuEntries(options), {
         group: "usage",
-        icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.effect.morph, "contextMenu"),
+        icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.morph, "contextMenu"),
         label: _loc("TERIOCK.SPECIES.SetPrimaryMorph"),
         onClick: this.setPrimaryMorph.bind(this),
         visible: editable && this.isMorph && !this.isPrimaryMorph,

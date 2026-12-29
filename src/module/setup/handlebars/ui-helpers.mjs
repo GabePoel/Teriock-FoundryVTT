@@ -19,7 +19,9 @@ function chipsHelper(chips, { hash: { tooltips = true } }) {
     })
   );
   if (!childNodes.length) { return new Handlebars.SafeString(""); }
-  return new Handlebars.SafeString(createElement("div", { childNodes, className: "teriock-chips" }).outerHTML);
+  return new Handlebars.SafeString(
+    createElement("div", { childNodes: childNodes.flatMap(c => [c, " "]), className: "teriock-chips" }).outerHTML,
+  );
 }
 
 /**

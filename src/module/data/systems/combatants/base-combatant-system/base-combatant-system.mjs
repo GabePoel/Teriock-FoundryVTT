@@ -84,7 +84,11 @@ export default class BaseCombatantSystem extends mixClasses(TypeDataModel, BaseS
         tooltip: "TERIOCK.COMBAT.EVENTS.combat",
       },
       isDefeated
-      && { icon: icons.effect.kill, label: "COMBATANT.FIELDS.defeated.label", tooltip: "TERIOCK.COMBAT.EVENTS.combat" },
+      && {
+        icon: icons.command.kill,
+        label: "COMBATANT.FIELDS.defeated.label",
+        tooltip: "TERIOCK.COMBAT.EVENTS.combat",
+      },
       hidden
       && {
         icon: icons.movement.hidden,

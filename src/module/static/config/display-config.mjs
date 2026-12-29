@@ -57,7 +57,7 @@ export default {
     biology: { icon: manifest.species.lifespan, label: "TERIOCK.SHEETS.SECTIONS.biology" },
     effect: { icon: manifest.document.effect, label: "TERIOCK.SHEETS.SECTIONS.effect" },
     tags: { icon: manifest.ui.tags, label: "TERIOCK.SHEETS.SECTIONS.tags" },
-    morph: { icon: manifest.effect.morph, label: "TERIOCK.SHEETS.SECTIONS.morph" },
+    morph: { icon: manifest.ui.morph, label: "TERIOCK.SHEETS.SECTIONS.morph" },
   },
   // no sort
   sizes: {

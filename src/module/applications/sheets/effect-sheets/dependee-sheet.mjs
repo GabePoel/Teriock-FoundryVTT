@@ -25,7 +25,7 @@ export default class DependeeSheet extends ApplicableEffectSheet {
       initial: super.TABS.sheet.initial,
       labelPrefix: super.TABS.sheet.labelPrefix,
       tabs: [...super.TABS.sheet.tabs, {
-        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.effect.morph, "solid"),
+        icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.morph, "solid"),
         id: "morph",
       }],
     },

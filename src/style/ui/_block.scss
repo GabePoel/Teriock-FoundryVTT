@@ -155,21 +155,23 @@
     flex-shrink: 1000000000000;
     -webkit-line-clamp: var(--teriock-block-chips-lines);
     line-clamp: var(--teriock-block-chips-lines);
-    line-height: calc(var(--font-size-12) * 1.25 + 6px);
-    margin-block: -2px;
+    line-height: 1;
+    margin-bottom: -4px;
     min-width: 0;
     order: 1;
     overflow: hidden;
 
     .teriock-chips {
       display: block;
+      word-spacing: -0.25em;
     }
 
     .teriock-chip {
       display: inline-flex;
-      margin-right: 4px;
+      margin: 0 4px 4px 0;
       max-width: 100%;
-      vertical-align: middle;
+      vertical-align: top;
+      word-spacing: normal;
     }
 
     .teriock-chip-label {
@@ -303,7 +305,29 @@
 
 .teriock-panel {
   .teriock-block-chips {
-    text-align: end;
+    --teriock-block-chips-height: calc(var(--font-size-12) * 1.25 + 2px);
+    display: block;
+    margin-bottom: 0;
+    max-height: var(--teriock-block-chips-height);
+
+    .teriock-chips {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 1.25em;
+      position: relative;
+
+      &::after {
+        content: "…";
+        line-height: var(--teriock-block-chips-height);
+        position: absolute;
+        right: 0;
+        top: max(0px, (var(--teriock-block-chips-height) + 4px - 100%) * 100);
+      }
+    }
+
+    .teriock-chip {
+      margin: 0;
+    }
   }
 
   .teriock-block-icons,

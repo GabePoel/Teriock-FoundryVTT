@@ -51,7 +51,7 @@ export default class HackSystem extends ApplicableEffectSystem {
       },
       this.permanent
       && {
-        icon: TERIOCK.DISPLAY.icons.manifest.effect.morganti,
+        icon: TERIOCK.DISPLAY.icons.manifest.command.morganti,
         label: "TERIOCK.HACK.FIELDS.permanent.label",
         tooltip: "TERIOCK.HACK.FIELDS.permanent.label",
       },

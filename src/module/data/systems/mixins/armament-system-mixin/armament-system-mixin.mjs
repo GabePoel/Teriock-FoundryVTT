@@ -193,7 +193,7 @@ export default function ArmamentSystemMixin(Base) {
       const tooltip = "TERIOCK.ARMAMENT.Offense";
       return [
         this.piercing.value && { icon: this.piercing.icon, label: this.piercing.label, tooltip },
-        this.damageTag && { icon: icons.ui.damage, label: this.damageTag, tooltip },
+        this.damageTag && { icon: this.commandIcon, label: this.damageTag, tooltip: this.commandLabel },
         FormulaField.exists(this.hitBonus)
         && {
           icon: icons.armament.hitBonus,
@@ -217,21 +217,34 @@ export default function ArmamentSystemMixin(Base) {
     }
 
     /**
+     * An icon for the commands this deals.
+     * @returns {string}
+     */
+    get commandIcon() {
+      return TERIOCK.CONFIG.command[this.commands.first() ?? "damage"].icon;
+    }
+
+    /**
+     * The names of the commands this deals.
+     * @returns {string}
+     */
+    get commandLabel() {
+      const commands = this.commands.size ? this.commands : ["damage"];
+      return listFormat(Array.from(commands, c => TERIOCK.CONFIG.command[c].label), { sort: false });
+    }
+
+    /**
      * Formatted damage.
      * @returns {string}
      */
     get damageTag() {
       if (!this.hasAttack) { return ""; }
-      const value = secondaryFormat(this.damage.base, this.damage.twoHanded, { secondFilter: FormulaField.exists });
-      const types = ["damage", "drain"].filter(c => this.commands.has(c)).map(c =>
-        _loc(`TERIOCK.ARMAMENT.PANELS.${c}`)
-      );
-      return [value, listFormat(types, { style: "short" })].filterJoin(" ");
+      return secondaryFormat(this.damage.base, this.damage.twoHanded, { secondFilter: FormulaField.exists });
     }
 
     /** @inheritDoc */
     get executionIcon() {
-      return this.hasAttack ? TERIOCK.DISPLAY.icons.manifest.ui.damage : super.executionIcon;
+      return this.hasAttack ? this.commandIcon : super.executionIcon;
     }
 
     /**

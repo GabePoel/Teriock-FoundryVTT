@@ -122,7 +122,7 @@ export default class StatPoolModel extends BaseDataModel {
       panels.push({
         blocks: [{ text: "@Embed[keyword:awaken description inline]", title: _loc("TERIOCK.COMMON.Description") }],
         chips: [],
-        icon: TERIOCK.DISPLAY.icons.manifest.effect.awaken,
+        icon: TERIOCK.DISPLAY.icons.manifest.command.awaken,
         img: TERIOCK.DISPLAY.thumbnails.manifest.effect.awakening,
         name: _loc("TERIOCK.COMMAND.Awaken.label"),
       });

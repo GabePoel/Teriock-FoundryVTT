@@ -35,7 +35,7 @@ export default class HarmSystem
   /** @inheritDoc */
   static metadata = mergeMetadata(super.metadata, {
     automationTags: { harm: true, passive: true, triggered: true },
-    icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
+    icon: TERIOCK.DISPLAY.icons.manifest.command.damage,
     img: TERIOCK.DISPLAY.thumbnails.manifest.document.damage,
     tags: { triggerable: true },
     type: "harm",

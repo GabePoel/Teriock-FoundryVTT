@@ -77,13 +77,13 @@ export default class PropertySystem
       this._kindChip,
       this.damageType
       && {
-        icon: TERIOCK.DISPLAY.icons.manifest.effect.damage,
+        icon: TERIOCK.DISPLAY.icons.manifest.command.damage,
         label: getName(`damage:${this.damageType}`),
         tooltip: "TERIOCK.PROPERTY.Damage",
       },
       FormulaField.exists(this.extraDamage)
       && {
-        icon: TERIOCK.DISPLAY.icons.manifest.ui.damage,
+        icon: TERIOCK.DISPLAY.icons.manifest.command.damage,
         label: _loc("TERIOCK.PROPERTY.ExtraDamage", { value: this.extraDamage }),
         tooltip: "TERIOCK.PROPERTY.Damage",
       },

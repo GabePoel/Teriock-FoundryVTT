@@ -210,7 +210,7 @@ function rest(name) {
 const commandConfig = {
   damage: {
     aliases: ["dmg"],
-    icon: icons.manifest.effect.damage,
+    icon: icons.manifest.command.damage,
     label: "TERIOCK.COMMAND.Damage.label",
     numeric: {
       deal: "TERIOCK.COMMAND.Damage.deal",
@@ -228,7 +228,7 @@ const commandConfig = {
   },
   drain: {
     aliases: ["drn"],
-    icon: icons.manifest.effect.drain,
+    icon: icons.manifest.command.drain,
     label: "TERIOCK.COMMAND.Drain.label",
     numeric: {
       deal: "TERIOCK.COMMAND.Drain.deal",
@@ -245,7 +245,7 @@ const commandConfig = {
     operations: (actor, options) => buildHarmOperations(actor, "mp", options),
   },
   wither: {
-    icon: icons.manifest.effect.wither,
+    icon: icons.manifest.command.wither,
     label: "TERIOCK.COMMAND.Wither.label",
     numeric: {
       deal: "TERIOCK.COMMAND.Wither.deal",
@@ -325,7 +325,7 @@ const commandConfig = {
     ],
   },
   kill: {
-    icon: icons.manifest.effect.kill,
+    icon: icons.manifest.command.kill,
     label: "TERIOCK.COMMAND.Kill.label",
     numeric: {
       deal: "TERIOCK.COMMAND.Kill.apply",
@@ -365,7 +365,7 @@ const commandConfig = {
     ],
   },
   sleep: {
-    icon: icons.manifest.effect.sleep,
+    icon: icons.manifest.command.sleep,
     label: "TERIOCK.COMMAND.Sleep.label",
     numeric: {
       deal: "TERIOCK.COMMAND.Sleep.apply",
@@ -418,7 +418,7 @@ const commandConfig = {
   },
   awaken: {
     common: true,
-    icon: icons.manifest.effect.awaken,
+    icon: icons.manifest.command.awaken,
     label: "TERIOCK.COMMAND.Awaken.label",
     playable: true,
     slug: "awaken",
@@ -551,7 +551,7 @@ const commandConfig = {
   },
   heal: {
     execute: each((a, o) => teriock.applications.dialogs.HealManager.prompt(a, o)),
-    icon: icons.manifest.effect.heal,
+    icon: icons.manifest.command.heal,
     label: "TERIOCK.COMMAND.Heal.label",
     playable: true,
     slug: "heal",
@@ -681,7 +681,7 @@ const commandConfig = {
       const execution = await (config.threshold ? ResistanceExecution : AffinityExecution).create(data, options);
       if (config.hook && execution.message) { await a.fireTrigger(config.hook); }
     }),
-    icon: icons.manifest.effect.resist,
+    icon: icons.manifest.command.resist,
     playable: true,
     reverse: "resist",
     shared: true,
@@ -690,7 +690,7 @@ const commandConfig = {
   },
   revitalize: {
     execute: each((a, o) => teriock.applications.dialogs.RevitalizeManager.prompt(a, o)),
-    icon: icons.manifest.effect.revitalize,
+    icon: icons.manifest.command.revitalize,
     label: "TERIOCK.COMMAND.Revitalize.label",
     playable: true,
     slug: "revitalize",
@@ -698,7 +698,7 @@ const commandConfig = {
   },
   revive: {
     common: true,
-    icon: icons.manifest.effect.revive,
+    icon: icons.manifest.command.revive,
     label: "TERIOCK.COMMAND.Revive.label",
     playable: true,
     slug: "revive",
@@ -775,7 +775,7 @@ const commandConfig = {
       }
       await attacker.use(options);
     }),
-    icon: icons.manifest.effect.dealDamage,
+    icon: icons.manifest.command.damage,
     label: "TERIOCK.COMMAND.StandardDamage.label",
     playable: true,
     reverse: "standardDamage",
