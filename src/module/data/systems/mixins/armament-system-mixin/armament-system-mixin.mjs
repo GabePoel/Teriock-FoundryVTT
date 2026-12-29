@@ -209,10 +209,11 @@ export default function ArmamentSystemMixin(Base) {
     /** @returns {Teriock.Display.DisplayChip[]} */
     get _rangeChips() {
       const icons = TERIOCK.DISPLAY.icons.manifest;
-      const tooltip = "TERIOCK.ARMAMENT.FIELDS.range.label";
       return [
-        this.isMelee && { icon: icons.armament.reach, label: this.meleeTag, tooltip },
-        this.isRanged && { icon: icons.ability.range, label: this.rangedTag, tooltip },
+        this.isMelee
+        && { icon: icons.armament.reach, label: this.meleeTag, tooltip: "TERIOCK.ARMAMENT.FIELDS.range.reach.label" },
+        this.isRanged
+        && { icon: icons.ability.range, label: this.rangedTag, tooltip: "TERIOCK.ARMAMENT.FIELDS.range.label" },
       ].filter(Boolean);
     }
 
