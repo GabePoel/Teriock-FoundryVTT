@@ -42,7 +42,6 @@ export default {
   },
   attunable: { attune: "ms-approval-delegation", deattune: "ms-approval-delegation-off", tier: "ms-trophy" },
   break: { destroy: "ms-destruction", reforge: "ms-hardware", repair: "ms-local-bar", shatter: "ms-no-drinks" },
-  change: { value: "ms-subdirectory-arrow-right" },
   combat: {
     commander: "ms-crown",
     disbandGroup: "ms-group-off",
@@ -369,7 +368,6 @@ export default {
     amount: "mdi-plus-minus",
     apply: "ms-forward",
     back: "ms-arrow-back",
-    badge: "ms-label",
     chat: "ms-chat",
     clearTargets: "ms-location-disabled",
     collapse: "ms-collapse-all",

@@ -1,38 +1,51 @@
-<ol class="change-config-container">
+<div class="teriock-form-container teriock-full-width">
   {{#each choices as |choice|}}
-    <li class="change-container">
-      <div class="change-entry">
-        {{formIcon
-          @root/fields.label
-          name=(concat @root/path "." choice.id ".label")
-          value=choice.label
-          disabled=(not @root/editable)
-          icon=@root/TERIOCK.DISPLAY.icons.manifest.ui.badge
-          id=(concat @root/rootId "-" choice.id "-label")
-        }}
-        {{formIcon
-          @root/fields.value
-          name=(concat @root/path "." choice.id ".value")
-          value=choice.value
-          disabled=(not @root/editable)
-          icon=@root/TERIOCK.DISPLAY.icons.manifest.change.value
-          id=(concat @root/rootId "-" choice.id "-value")
-        }}
+    <div class="teriock-widget-container collapsible" data-collapsible-id="choice-{{ @root/rootId }}-{{ choice.id }}">
+      <header class="teriock-widget-header" data-action="toggleCollapse">
+        <div class="teriock-widget-header-name">{{ choice.name }}</div>
+        <div class="teriock-widget-header-buttons" data-collapsible-ignore>
+          <div class="teriock-widget-header-button-group">
+            {{!-- prettier-ignore --}}
+            <button
+              type="button"
+              data-tooltip="COMMON.Delete"
+              data-action="deleteChoice"
+              data-choice-id="{{ choice.id }}"
+              data-uuid="{{ @root/uuid }}"
+            >
+              {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.delete "button"}}
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="teriock-widget-collapse-target">
+        <div class="teriock-widget-spacer">
+          <div class="teriock-widget-content teriock-form-container">
+            {{formGroup
+              @root/fields.label
+              disabled=(not @root/editable)
+              localize=true
+              name=(concat @root/path "." choice.id ".label")
+              rootId=@root/rootId
+              value=choice.label
+            }}
+            {{formGroup
+              @root/fields.value
+              disabled=(not @root/editable)
+              hint=""
+              localize=true
+              name=(concat @root/path "." choice.id ".value")
+              rootId=@root/rootId
+              value=choice.value
+            }}
+          </div>
+        </div>
       </div>
-      <div class="change-controls">
-        {{!-- prettier-ignore --}}
-        <button
-          class="change-delete"
-          type="button"
-          data-action="deleteChoice"
-          data-tooltip="COMMON.Delete"
-          data-choice-id="{{ choice.id }}"
-          data-uuid="{{ @root/uuid }}"
-        >
-          {{makeIcon @root/TERIOCK.DISPLAY.icons.manifest.ui.delete "button"}}
-        </button>
-      </div>
-    </li>
+    </div>
   {{/each}}
-  <button class="add-change-button" type="button" data-action="createChoice" data-uuid="{{ uuid }}">{{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.add "button"}} {{localize "TERIOCK.AUTOMATION.TYPES.choices.Add"}}</button>
-</ol>
+  {{!-- prettier-ignore --}}
+  <button class="teriock-full-width" type="button" data-action="createChoice" data-uuid="{{ uuid }}">
+    {{makeIcon TERIOCK.DISPLAY.icons.manifest.ui.add "button"}}
+    {{localize "TERIOCK.AUTOMATION.TYPES.choices.Add"}}
+  </button>
+</div>

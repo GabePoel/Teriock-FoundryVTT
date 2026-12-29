@@ -1,9 +1,4 @@
-import { createElement, makeIconElement, toClass, toSlug } from "../../utils/_module.mjs";
-
-/**
- * @import { FormInputConfig } from "@common/data/_types.mjs";
- * @import { DataField } from "@common/data/fields.mjs";
- */
+import { toClass, toSlug } from "../../utils/_module.mjs";
 
 /**
  * Make a unique element ID.
@@ -31,25 +26,10 @@ function formClasses(model, options = { hash: {} }) {
 }
 
 /**
- * @param {DataField} field
- * @param {{ hash: FormInputConfig & { icon: string } }} options
- * @returns {Handlebars.SafeString}
- */
-function formIcon(field, options = {}) {
-  const icon = makeIconElement(options.hash.icon, "solid");
-  icon.dataset.tooltip = field.label;
-  return new Handlebars.SafeString(
-    createElement("label", { childNodes: [icon, field.toInput(options.hash)], className: "teriock-icon-input-group" })
-      .outerHTML,
-  );
-}
-
-/**
  * Make a box that changes value on hover.
  * @param {AbstractData} model
  * @param {object} [options]
  * @returns {Handlebars.SafeString}
- * @deprecated
  * @todo Find a way to replace this with block helpers?
  */
 function formHover(model, options = { hash: {} }) {
@@ -88,4 +68,4 @@ function formHover(model, options = { hash: {} }) {
   `);
 }
 
-export default { formClasses, formHover, formIcon };
+export default { formClasses, formHover };

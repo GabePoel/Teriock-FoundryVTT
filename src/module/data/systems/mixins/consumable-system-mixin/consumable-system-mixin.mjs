@@ -46,11 +46,15 @@ export default function ConsumableSystemMixin(Base) {
     get _consumableChips() {
       if (!this.consumption.enabled) { return []; }
       const icon = TERIOCK.DISPLAY.icons.manifest.ui.quantity;
-      const tooltip = "TERIOCK.CONSUMABLE.FIELDS.quantity.value.label";
-      return [{ icon, label: this.remainingString, optional: true, tooltip }, {
+      return [{
+        icon,
+        label: this.remainingString,
+        optional: true,
+        tooltip: "TERIOCK.CONSUMABLE.FIELDS.quantity.value.label",
+      }, {
         icon,
         label: _loc("TERIOCK.CONSUMABLE.PerUse", { value: this.consumption.amount }),
-        tooltip,
+        tooltip: "TERIOCK.SHEETS.SECTIONS.consumption",
       }];
     }
 
