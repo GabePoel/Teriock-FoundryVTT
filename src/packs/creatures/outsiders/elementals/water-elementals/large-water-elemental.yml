@@ -89,6 +89,37 @@ items:
               attribute: str
               value: 3
         type: ability
+      - _id: Ge8y7vrpfKnY4HIg
+        _key: "!actors.items.effects!415297883dceb7fe.415297883dceb7fe.Ge8y7vrpfKnY4HIg"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.792914f7c1cb14cc
+        img: systems/teriock/src/assets/thumbnails/ability/bright.webp
+        name: High Intelligence
+        system:
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - martial
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:High Intelligence
+          slug: high-intelligence
+          targets:
+            - self
+          upgrades:
+            score:
+              attribute: int
+              value: 3
+        type: ability
       - _id: Ze9p6KNZjLr86A4q
         _key: "!actors.items.effects!415297883dceb7fe.415297883dceb7fe.Ze9p6KNZjLr86A4q"
         _stats:
@@ -326,10 +357,9 @@ items:
           @Pack[teriock.abilities]{abilities} and @Pack[teriock.classes]{ranks} of your
           @UUID[Compendium.teriock.tables.RollTable.515508e582a2a4db]{creature type}. However, you have no
           @Identifier[body:hand]{hands}, @Identifier[body:foot]{feet}, @Identifier[body:mouth]{mouth}, nor any other
-          @Pack[teriock.bodyParts]{body parts}. The one exception to this are the
-          @UUID[Compendium.teriock.tables.RollTable.1AsIvEE39D9t0hkp]{tendrils} of your
-          @UUID[Compendium.teriock.tables.RollTable.515508e582a2a4db]{creature type}.</p><section
-          class="teriock-section" data-section="requirements"><p>You are in a
+          @Pack[teriock.bodyParts]{body parts}. The one exception to this are the @Wiki[Category:Tendril classification
+          body parts]{tendrils} of your @UUID[Compendium.teriock.tables.RollTable.515508e582a2a4db]{creature
+          type}.</p><section class="teriock-section" data-section="requirements"><p>You are in a
           @Identifier[ability:take-humanoid-elemental-form]{humanoid elemental form}.</p></section>
         img: systems/teriock/src/assets/thumbnails/ability/take-amorphous-elemental-form.webp
         name: Take Amorphous Elemental Form
@@ -580,8 +610,9 @@ items:
         @Identifier[core:size]{size}.</p></section><section class="teriock-section"
         data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 4 @Identifier[class:storm-mage]{Storm
         Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Appear as a mass of water.
-        This amorphous state is their default form, but elementals can also take a humanoid form which resembles a human
-        with an odd skin color.</p></section>
+        This amorphous state is their default form, but @Wiki[Category:Elemental family creatures]{elementals} can also
+        take a @Wiki[Category:Humanoid trait creatures]{humanoid} form which resembles a
+        @Identifier[creature:human]{human} with an odd skin color.</p></section>
       elements:
         - storm
       families:
@@ -602,7 +633,7 @@ items:
       slug: large-water-elemental
       statDice:
         hp:
-          formula: 7d6
+          formula: (@this.item.size)d6
         mp:
           formula: 5d6
       traits:
@@ -970,14 +1001,14 @@ items:
           @Identifier[keyword:spell]{spells}. If you create any @Identifier[core:elder-sorcery]{Elder Sorcery}
           @Identifier[keyword:spell]{spells} of your own, they get added to this list. However, just because you "know"
           how to cast these spells, doesn't mean you are always prepared to. Although all
-          @Identifier[archetype:mage]{mage classes} grant their own @Identifier[core:elder-sorcery]{Elder Sorcery} and
-          @Wiki[Category:Rotator abilities]{rotator spells}, you may only have a maximum of
-          @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any given time across
-          <em>all</em> classes. @Identifier[archetype:mage]{MR} refers to the number of
-          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}. During a
-          @Identifier[core:long-rest]{long rest}, you can "rotate" which spells you have prepared. The
-          @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you are
-          @Identifier[ability:crown-of-ice]{Crown of Ice}, @Identifier[ability:dispel-magic]{Dispel Magic},
+          @Identifier[archetype:mage]{mage} @Identifier[core:classes]{classes} grant their own
+          @Identifier[core:elder-sorcery]{Elder Sorcery} and @Wiki[Category:Rotator abilities]{rotator spells}, you may
+          only have a maximum of @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any
+          given time across <em>all</em> classes. @Identifier[archetype:mage]{MR} refers to the number of
+          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage}
+          @Identifier[core:classes]{classes}. During a @Identifier[core:long-rest]{long rest}, you can "rotate" which
+          spells you have prepared. The @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you
+          are @Identifier[ability:crown-of-ice]{Crown of Ice}, @Identifier[ability:dispel-magic]{Dispel Magic},
           @Identifier[ability:displace]{Displace}, @Identifier[ability:resist-effects]{Resist Effects}, and
           @Identifier[ability:spell-trigger]{Spell Trigger}.</p><section class="teriock-section"
           data-section="proficient"><p>You may instead prepare 2 × (MR - 1) of these
@@ -1335,11 +1366,11 @@ items:
           data-section="proficient"><p>You may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom
           "@Wiki[Category:Rotator abilities]{rotator}" @Identifier[keyword:spell]{spells} where
           @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
-          @Identifier[archetype:mage]{mage classes}.</p></section><section class="teriock-section"
-          data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that you create, you can learn
-          @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells} from other
-          @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for
-          more information.</p></section>
+          @Identifier[archetype:mage]{mage} @Identifier[core:classes]{classes}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that
+          you create, you can learn @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells}
+          from other @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder
+          Sorcery} for more information.</p></section>
         img: systems/teriock/src/assets/thumbnails/power/created-elder-sorceries.webp
         name: Elder Sorcery Creation
         system:
@@ -1378,7 +1409,7 @@ items:
           costs:
             components:
               - material
-          delivery: sight
+          delivery: self
           executionTime:
             base: longRest
             slow:

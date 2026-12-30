@@ -500,6 +500,38 @@ items:
               attribute: mov
               value: -1
         type: ability
+      - _id: sMPBhXV5Ifds3op2
+        _key: "!actors.items.effects!f2af1b10dce17eb3.f2af1b10dce17eb3.sMPBhXV5Ifds3op2"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.dbd0be0b5f33cdfd
+        img: systems/teriock/src/assets/thumbnails/ability/low-intelligence.webp
+        name: Stupid Intelligence
+        system:
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          kind: negative
+          maneuver: passive
+          powerSources:
+            - martial
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Stupid Intelligence
+          slug: stupid-intelligence
+          targets:
+            - self
+          upgrades:
+            score:
+              attribute: int
+              value: -3
+        type: ability
       - _id: 9Jmr6KMRpAJz6akC
         _key: "!actors.items.effects!f2af1b10dce17eb3.f2af1b10dce17eb3.9Jmr6KMRpAJz6akC"
         _stats:
@@ -631,7 +663,8 @@ items:
     system:
       br: 11
       description: >-
-        <p>Slimes are a conglomeration of semi-sentient ooze.</p><section class="teriock-section"
+        <p>@Wiki[Category:Slime family creatures]{Slimes} are a conglomeration of semi-sentient
+        @UUID[Compendium.teriock.tables.RollTable.2d94c403230d7aeb]{ooze}.</p><section class="teriock-section"
         data-section="hpIncrease"><p>Gain another 2 @Identifier[core:hit-points-and-mana-points]{hit dice} for every 1
         additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
         data-section="mpIncrease"><p>Gain another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1
@@ -658,9 +691,9 @@ items:
       slug: medium-white-slime
       statDice:
         hp:
-          formula: 6d6
+          formula: (2 * @this.item.size)d6
         mp:
-          formula: 3d6
+          formula: (@this.item.size)d6
       traits:
         - ooze
     type: species
@@ -1080,14 +1113,14 @@ items:
           @Identifier[keyword:spell]{spells}. If you create any @Identifier[core:elder-sorcery]{Elder Sorcery}
           @Identifier[keyword:spell]{spells} of your own, they get added to this list. However, just because you "know"
           how to cast these spells, doesn't mean you are always prepared to. Although all
-          @Identifier[archetype:mage]{mage classes} grant their own @Identifier[core:elder-sorcery]{Elder Sorcery} and
-          @Wiki[Category:Rotator abilities]{rotator spells}, you may only have a maximum of
-          @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any given time across
-          <em>all</em> classes. @Identifier[archetype:mage]{MR} refers to the number of
-          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}. During a
-          @Identifier[core:long-rest]{long rest}, you can "rotate" which spells you have prepared. The
-          @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you are
-          @Identifier[ability:blessing]{Blessing}, @Identifier[ability:crown-of-light]{Crown of Light},
+          @Identifier[archetype:mage]{mage} @Identifier[core:classes]{classes} grant their own
+          @Identifier[core:elder-sorcery]{Elder Sorcery} and @Wiki[Category:Rotator abilities]{rotator spells}, you may
+          only have a maximum of @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any
+          given time across <em>all</em> classes. @Identifier[archetype:mage]{MR} refers to the number of
+          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage}
+          @Identifier[core:classes]{classes}. During a @Identifier[core:long-rest]{long rest}, you can "rotate" which
+          spells you have prepared. The @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you
+          are @Identifier[ability:blessing]{Blessing}, @Identifier[ability:crown-of-light]{Crown of Light},
           @Identifier[ability:glow-of-healing]{Glow of Healing}, @Identifier[ability:rebirth]{Rebirth}, and
           @Identifier[ability:ward]{Ward}.</p><section class="teriock-section" data-section="proficient"><p>You may
           instead prepare 2 × (MR - 1) of these @Identifier[keyword:spell]{spells}.</p></section><section
@@ -1403,11 +1436,11 @@ items:
           data-section="proficient"><p>You may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom
           "@Wiki[Category:Rotator abilities]{rotator}" @Identifier[keyword:spell]{spells} where
           @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
-          @Identifier[archetype:mage]{mage classes}.</p></section><section class="teriock-section"
-          data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that you create, you can learn
-          @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells} from other
-          @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for
-          more information.</p></section>
+          @Identifier[archetype:mage]{mage} @Identifier[core:classes]{classes}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that
+          you create, you can learn @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells}
+          from other @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder
+          Sorcery} for more information.</p></section>
         img: systems/teriock/src/assets/thumbnails/power/created-elder-sorceries.webp
         name: Elder Sorcery Creation
         system:
@@ -1446,7 +1479,7 @@ items:
           costs:
             components:
               - material
-          delivery: sight
+          delivery: self
           executionTime:
             base: longRest
             slow:
@@ -1500,7 +1533,7 @@ items:
               - verbal
             primary:
               mp: "1"
-          delivery: sight
+          delivery: self
           duration:
             raw: "8"
             unit: hour

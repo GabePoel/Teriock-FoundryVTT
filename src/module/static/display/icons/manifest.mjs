@@ -24,6 +24,7 @@ export default {
     unheightened: "ms-equal",
   },
   activation: { placeRegion: "mdi-checkerboard-plus" },
+  affinity: { protection: "mdi-shield-half-full" },
   armament: {
     ap: "ms-expand-circle-down",
     av: "mdi-shield-account",

@@ -11,7 +11,12 @@ const DST = path.join(DIR, "en.json");
 
 if (!fs.existsSync(DIR)) { fs.mkdirSync(DIR); }
 
-const WIKI_TITLE_SUFFIXES = [" classification armaments", " family creatures", " trait creatures", " effects"];
+const WIKI_TITLE_SUFFIXES = [
+  " classification armaments",
+  " family creatures",
+  " trait creatures",
+  " effect type effects",
+];
 
 /**
  * Capitalize each word.

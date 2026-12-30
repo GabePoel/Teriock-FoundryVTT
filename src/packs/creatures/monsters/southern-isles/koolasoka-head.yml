@@ -38,6 +38,38 @@ items:
           targets:
             - self
         type: ability
+      - _id: I1DiWGF8rrETbe4w
+        _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.I1DiWGF8rrETbe4w"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.2463fd01df79572f
+        img: systems/teriock/src/assets/thumbnails/ability/low-intelligence.webp
+        name: Dense Intelligence
+        system:
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          kind: negative
+          maneuver: passive
+          powerSources:
+            - martial
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Dense Intelligence
+          slug: dense-intelligence
+          targets:
+            - self
+          upgrades:
+            score:
+              attribute: int
+              value: -2
+        type: ability
       - _id: UrKgyBGCpE4gq4su
         _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.UrKgyBGCpE4gq4su"
         _stats:
@@ -62,6 +94,50 @@ items:
             license: teriock-tabletop
             wiki: Ability:Devour
           slug: devour
+        type: ability
+      - _id: DibyTXgUkhgxf130
+        _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.DibyTXgUkhgxf130"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.ElgNURrH9OTECkbk
+        description: >-
+          <p>You gain @Identifier[ability:improved-strength]{Improved Strength} and
+          @Identifier[ability:melee-damage-boost]{Mêlée Damage Boost}. In addition, you are no longer suffer the
+          consequences of @Identifier[property:cumbersome]{cumbersome} @Pack[teriock.equipment]{armaments}.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/giant-strength.webp
+        name: Giant Strength
+        system:
+          automations:
+            - _id: tS17fIFj24KkwiGX
+              suppression:
+                identifiers:
+                  - property:cumbersome
+              type: suppress
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - martial
+          provisions:
+            - skill
+            - standard
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Giant Strength
+          slug: giant-strength
+          targets:
+            - self
+          upgrades:
+            score:
+              attribute: str
+              value: 3
         type: ability
       - _id: V329jxR4svGItiob
         _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.V329jxR4svGItiob"
@@ -208,14 +284,162 @@ items:
           targets:
             - leg
         type: ability
+      - _id: cgiupNckZRZknVIr
+        _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.cgiupNckZRZknVIr"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+        description: >-
+          <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+          hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+          @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+          @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+        img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
+        name: Beastly Strength
+        system:
+          _sup: YhiC8bLDyzrncGxm
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - martial
+          provisions:
+            - skill
+            - standard
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Beastly Strength
+          slug: beastly-strength
+          targets:
+            - self
+          upgrades:
+            score:
+              attribute: str
+              value: 1
+        type: ability
+      - _id: 2k79O2oYGqgiOEaD
+        _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.2k79O2oYGqgiOEaD"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+        description: >-
+          <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+          @Identifier[property:armor-piercing]{armor piercing}.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
+        name: Improved Armor Piercing
+        system:
+          _sup: YhiC8bLDyzrncGxm
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - martial
+          provisions:
+            - skill
+            - standard
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Improved Armor Piercing
+          slug: improved-armor-piercing
+          targets:
+            - self
+        type: ability
+      - _id: YhiC8bLDyzrncGxm
+        _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.YhiC8bLDyzrncGxm"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+        description: >-
+          <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+          @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
+        img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
+        name: Improved Strength
+        system:
+          _sup: DibyTXgUkhgxf130
+          competence:
+            raw: 1
+          delivery: self
+          duration:
+            unit: passive
+          executionTime:
+            base: passive
+          interaction: manifest
+          maneuver: passive
+          powerSources:
+            - martial
+          provisions:
+            - skill
+            - standard
+          range:
+            unit: self
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Improved Strength
+          slug: improved-strength
+          targets:
+            - self
+          upgrades:
+            score:
+              attribute: str
+              value: 2
+        type: ability
+      - _id: bGxl0tljXJ0zo5te
+        _key: "!actors.items.effects!1387fb59c0c1828d.1387fb59c0c1828d.bGxl0tljXJ0zo5te"
+        _stats:
+          compendiumSource: Compendium.teriock.abilities.ActiveEffect.f70d04dee9ace206
+        description: >-
+          <p>You may spend an unused @Identifier[maneuver:active]{action} to @Identifier[keyword:boosted]{boost} the
+          triggering @Identifier[core:damage]{damage}.</p><section class="teriock-section" data-section="trigger"><p>You
+          have hit a @Pack[teriock.creatures]{creature} with a @Identifier[effect:damaging]{damaging}
+          @Identifier[keyword:melee]{mêlée} @Identifier[delivery:weapon]{weapon}
+          @Identifier[interaction:attack]{attack}.</p></section><section class="teriock-section"
+          data-section="proficient"><p>You may spend an additional unused @Identifier[maneuver:active]{action} to
+          @Identifier[keyword:boosted]{boost} the triggering @Identifier[core:damage]{damage} again.</p></section>
+        img: systems/teriock/src/assets/thumbnails/ability/melee-damage-boost.webp
+        name: Mêlée Damage Boost
+        showIcon: 0
+        system:
+          _sup: DibyTXgUkhgxf130
+          competence:
+            raw: 1
+          effectTypes:
+            - damaging
+          executionTime:
+            base: r0
+          interaction: manifest
+          maneuver: reactive
+          powerSources:
+            - martial
+          provisions:
+            - skill
+            - standard
+          reference:
+            license: teriock-tabletop
+            wiki: Ability:Mêlée Damage Boost
+          slug: melee-damage-boost
+        type: ability
     folder: dbf885a327caa735
     img: systems/teriock/src/assets/thumbnails/creature/koolasoka-head.webp
     name: Koolasoka Head
     system:
       br: 11
       description: >-
-        <p>Koolasokas are found throughout the seas of Teriock in coastal caves they always have four legs. A single
-        koolasoka is represented by multiple different @Pack[teriock.creatures]{creatures} at once. There is one
+        <p>Koolasokas are found throughout the @Identifier[terrain:ocean]{seas} of Teriock in
+        @Identifier[terrain:coastal]{coastal} @Identifier[terrain:underground]{caves} they always have four legs. A
+        single koolasoka is represented by multiple different @Pack[teriock.creatures]{creatures} at once. There is one
         [[lookup @this.doc.name style=lower]] and at least one @Identifier[creature:koolasoka-leg]{koolasoka leg}. If
         the [[lookup @this.doc.name style=lower]] @Identifier[condition:dead]{dies} then each
         @Identifier[creature:koolasoka-leg]{koolasoka leg} does as well. Otherwise, each
@@ -224,8 +448,8 @@ items:
         @Identifier[condition:dead]{death} are shared. However, each @Identifier[creature:koolasoka-leg]{koolasoka leg}
         cannot go more than the [[lookup @this.doc.name style=lower]]'s @Identifier[core:size]{size} × 5 feet away from
         the [[lookup @this.doc.name style=lower]].</p><section class="teriock-section"
-        data-section="appearance"><p>Koolasokas look like giant sea-faring amphibians with striking tongues and
-        limbs.</p></section>
+        data-section="appearance"><p>Koolasokas look like giant sea-faring @Wiki[Category:Amphibian family
+        creatures]{amphibians} with striking tongues and limbs.</p></section>
       families:
         - amphibian
       morph:

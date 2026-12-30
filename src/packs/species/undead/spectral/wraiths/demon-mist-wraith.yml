@@ -538,6 +538,43 @@ effects:
         - arm
         - leg
     type: ability
+  - _id: LsbIGKOsTwG7tvs5
+    _key: "!items.effects!fdec3f206b747460.LsbIGKOsTwG7tvs5"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.8aa8167e9f40cbb2
+    description: >-
+      <p>You gain @Identifier[ability:beastly-strength]{Beastly Strength} and
+      @Identifier[ability:improved-armor-piercing]{Improved Armor Piercing}.</p>
+    img: systems/teriock/src/assets/thumbnails/ability/improved-strength.webp
+    name: Improved Strength
+    system:
+      competence:
+        raw: 1
+      delivery: self
+      duration:
+        unit: passive
+      executionTime:
+        base: passive
+      interaction: manifest
+      maneuver: passive
+      powerSources:
+        - martial
+      provisions:
+        - skill
+        - standard
+      range:
+        unit: self
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Improved Strength
+      slug: improved-strength
+      targets:
+        - self
+      upgrades:
+        score:
+          attribute: str
+          value: 2
+    type: ability
   - _id: 84UkmO3gSDbtKLfH
     _key: "!items.effects!fdec3f206b747460.84UkmO3gSDbtKLfH"
     _stats:
@@ -826,6 +863,46 @@ effects:
           attribute: int
           value: 4
     type: ability
+  - _id: fBt1FuPfYVqfNCyA
+    _key: "!items.effects!fdec3f206b747460.fBt1FuPfYVqfNCyA"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.07a0880b230cdb14
+    description: >-
+      <p>You can wield @Identifier[property:two-handed]{two-handed} @Identifier[property:weapon]{weapons} in one
+      hand.</p><aside class="notification warning"><p>@Identifier[property:armor-piercing]{Armor piercing}
+      @Identifier[property:weapon]{weapons} must still be @Identifier[keyword:using]{used} in two hands to be
+      @Identifier[keyword:armor-voiding]{AV0}.</p></aside>
+    img: systems/teriock/src/assets/thumbnails/ability/beastly-strength.webp
+    name: Beastly Strength
+    system:
+      _sup: LsbIGKOsTwG7tvs5
+      competence:
+        raw: 1
+      delivery: self
+      duration:
+        unit: passive
+      executionTime:
+        base: passive
+      interaction: manifest
+      maneuver: passive
+      powerSources:
+        - martial
+      provisions:
+        - skill
+        - standard
+      range:
+        unit: self
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Beastly Strength
+      slug: beastly-strength
+      targets:
+        - self
+      upgrades:
+        score:
+          attribute: str
+          value: 1
+    type: ability
   - _id: TVxLNTRFblKoMnjG
     _key: "!items.effects!fdec3f206b747460.TVxLNTRFblKoMnjG"
     _stats:
@@ -906,6 +983,40 @@ effects:
         license: teriock-tabletop
         wiki: Ability:Healing Sensitivity
       slug: healing-sensitivity
+      targets:
+        - self
+    type: ability
+  - _id: CTfl6qOfnYomZ7Po
+    _key: "!items.effects!fdec3f206b747460.CTfl6qOfnYomZ7Po"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.54f63d63ae4376a9
+    description: >-
+      <p>@Identifier[keyword:melee]{Mêlée} @Identifier[property:weapon]{weapons} you use are
+      @Identifier[property:armor-piercing]{armor piercing}.</p>
+    img: systems/teriock/src/assets/thumbnails/ability/improved-armor-piercing.webp
+    name: Improved Armor Piercing
+    system:
+      _sup: LsbIGKOsTwG7tvs5
+      competence:
+        raw: 1
+      delivery: self
+      duration:
+        unit: passive
+      executionTime:
+        base: passive
+      interaction: manifest
+      maneuver: passive
+      powerSources:
+        - martial
+      provisions:
+        - skill
+        - standard
+      range:
+        unit: self
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Improved Armor Piercing
+      slug: improved-armor-piercing
       targets:
         - self
     type: ability
@@ -1095,15 +1206,17 @@ name: Demon Mist Wraith
 system:
   br: 50
   description: >-
-    <p>Demon mist wraiths are the most common type of mist wraith found in heavy mists. Most types of mist wraith have a
-    [[lookup @this.doc.name style=lower]] variant as well.</p><section class="teriock-section"
-    data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 2 @Identifier[class:knight]{Knight}. Innately
-    @Pack[teriock.classes]{rank} 2 @Identifier[class:necromancer]{Necromancer}. Innately @Pack[teriock.classes]{rank} 2
+    <p>Demon mist wraiths are the most common type of @Wiki[Category:Mist wraith family creatures]{mist wraith} found in
+    heavy mists. Most types of @Wiki[Category:Mist wraith family creatures]{mist wraith} have a [[lookup @this.doc.name
+    style=lower]] variant as well.</p><section class="teriock-section" data-section="innateRanks"><p>Innately
+    @Pack[teriock.classes]{rank} 2 @Identifier[class:knight]{Knight}. Innately @Pack[teriock.classes]{rank} 2
+    @Identifier[class:necromancer]{Necromancer}. Innately @Pack[teriock.classes]{rank} 2
     @Identifier[class:storm-mage]{Storm Mage}. Innately @Pack[teriock.classes]{rank} 2
     @Identifier[class:corsair]{Corsair}. Innately @Pack[teriock.classes]{rank} 2
     @Identifier[class:thief]{Thief}.</p></section><section class="teriock-section"
     data-section="appearance"><p>Transparent glassy @Wiki[Category:Humanoid trait creatures]{humanoids} with cracks in
-    space instead of eyes. They have long claws and strands of light and darkness blowing around them.</p></section>
+    space instead of eyes. They have long @Wiki[Category:Claw classification body parts]{claws} and strands of light and
+    darkness blowing around them.</p></section>
   effectTypes:
     - displacement
   families:

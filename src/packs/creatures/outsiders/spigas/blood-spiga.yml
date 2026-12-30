@@ -1105,7 +1105,7 @@ items:
         @Identifier[core:size]{size}.</p></section><section class="teriock-section"
         data-section="innateRanks"><p>Innately @Pack[teriock.classes]{rank} 3 @Identifier[class:flame-mage]{Flame
         Mage}.</p></section><section class="teriock-section" data-section="appearance"><p>Monstrous metallic
-        gunmetal-grey @Wiki[Category:Spider family creatures]{spider}-like @Pack[teriock.creatures]{creature} with a
+        gunmetal-grey @Identifier[creature:spider]{spider}-like @Pack[teriock.creatures]{creature} with a
         @Identifier[creature:human]{human}-like face.</p></section>
       families:
         - arachnid
@@ -1127,7 +1127,7 @@ items:
       slug: blood-spiga
       statDice:
         hp:
-          formula: 8d10
+          formula: (@this.item.size - 2)d10
         mp:
           formula: 2d10
       traits:
@@ -1663,16 +1663,16 @@ items:
           @Identifier[keyword:spell]{spells}. If you create any @Identifier[core:elder-sorcery]{Elder Sorcery}
           @Identifier[keyword:spell]{spells} of your own, they get added to this list. However, just because you "know"
           how to cast these spells, doesn't mean you are always prepared to. Although all
-          @Identifier[archetype:mage]{mage classes} grant their own @Identifier[core:elder-sorcery]{Elder Sorcery} and
-          @Wiki[Category:Rotator abilities]{rotator spells}, you may only have a maximum of
-          @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any given time across
-          <em>all</em> classes. @Identifier[archetype:mage]{MR} refers to the number of
-          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage classes}. During a
-          @Identifier[core:long-rest]{long rest}, you can "rotate" which spells you have prepared. The
-          @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you are
-          @Identifier[ability:bellows]{Bellows}, @Identifier[ability:control-and-resist-fire]{Control and Resist Fire},
-          @Identifier[ability:crown-of-flame]{Crown of Flame}, @Identifier[ability:melting-grasp]{Melting Grasp}, and
-          @Identifier[ability:rupture-mark]{Rupture Mark}.</p><section class="teriock-section"
+          @Identifier[archetype:mage]{mage} @Identifier[core:classes]{classes} grant their own
+          @Identifier[core:elder-sorcery]{Elder Sorcery} and @Wiki[Category:Rotator abilities]{rotator spells}, you may
+          only have a maximum of @Identifier[archetype:mage]{MR} - 1 of these spells rotated into your spell list at any
+          given time across <em>all</em> classes. @Identifier[archetype:mage]{MR} refers to the number of
+          @Identifier[core:leveling-up]{ranks} you have in @Identifier[archetype:mage]{mage}
+          @Identifier[core:classes]{classes}. During a @Identifier[core:long-rest]{long rest}, you can "rotate" which
+          spells you have prepared. The @Wiki[Category:Rotator abilities]{rotator spells} automatically available to you
+          are @Identifier[ability:bellows]{Bellows}, @Identifier[ability:control-and-resist-fire]{Control and Resist
+          Fire}, @Identifier[ability:crown-of-flame]{Crown of Flame}, @Identifier[ability:melting-grasp]{Melting Grasp},
+          and @Identifier[ability:rupture-mark]{Rupture Mark}.</p><section class="teriock-section"
           data-section="proficient"><p>You may instead prepare 2 × (MR - 1) of these
           @Identifier[keyword:spell]{spells}.</p></section><section class="teriock-section" data-section="fluent"><p>You
           may instead prepare 2 × (MR - 1) + @Identifier[core:proficiency-bonus]{P} of these
@@ -2018,11 +2018,11 @@ items:
           data-section="proficient"><p>You may now create 2 × (@Identifier[archetype:mage]{MR} - 1) custom
           "@Wiki[Category:Rotator abilities]{rotator}" @Identifier[keyword:spell]{spells} where
           @Identifier[archetype:mage]{MR} is the number of @Identifier[core:leveling-up]{ranks} you have in
-          @Identifier[archetype:mage]{mage classes}.</p></section><section class="teriock-section"
-          data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that you create, you can learn
-          @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells} from other
-          @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder Sorcery} for
-          more information.</p></section>
+          @Identifier[archetype:mage]{mage} @Identifier[core:classes]{classes}.</p></section><section
+          class="teriock-section" data-section="fluent"><p>In addition to the @Identifier[keyword:spell]{spells} that
+          you create, you can learn @Identifier[core:proficiency-bonus]{P} additional @Identifier[keyword:spell]{spells}
+          from other @Identifier[core:elder-sorcery]{Elder Sorcery} users. See @Identifier[core:elder-sorcery]{Elder
+          Sorcery} for more information.</p></section>
         img: systems/teriock/src/assets/thumbnails/power/created-elder-sorceries.webp
         name: Elder Sorcery Creation
         system:
@@ -2061,7 +2061,7 @@ items:
           costs:
             components:
               - material
-          delivery: sight
+          delivery: self
           executionTime:
             base: longRest
             slow:

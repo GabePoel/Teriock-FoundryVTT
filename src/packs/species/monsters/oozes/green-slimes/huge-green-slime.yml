@@ -511,6 +511,38 @@ effects:
           attribute: mov
           value: -1
     type: ability
+  - _id: QsIIE7RObmSRyA5q
+    _key: "!items.effects!1e1d512c131e91e1.QsIIE7RObmSRyA5q"
+    _stats:
+      compendiumSource: Compendium.teriock.abilities.ActiveEffect.dbd0be0b5f33cdfd
+    img: systems/teriock/src/assets/thumbnails/ability/low-intelligence.webp
+    name: Stupid Intelligence
+    system:
+      competence:
+        raw: 1
+      delivery: self
+      duration:
+        unit: passive
+      executionTime:
+        base: passive
+      interaction: manifest
+      kind: negative
+      maneuver: passive
+      powerSources:
+        - martial
+      range:
+        unit: self
+      reference:
+        license: teriock-tabletop
+        wiki: Ability:Stupid Intelligence
+      slug: stupid-intelligence
+      targets:
+        - self
+      upgrades:
+        score:
+          attribute: int
+          value: -3
+    type: ability
   - _id: a5l7mIZ1nBUFGFDx
     _key: "!items.effects!1e1d512c131e91e1.a5l7mIZ1nBUFGFDx"
     _stats:
@@ -786,7 +818,8 @@ name: Huge Green Slime
 system:
   br: 27
   description: >-
-    <p>Slimes are a conglomeration of semi-sentient ooze.</p><section class="teriock-section"
+    <p>@Wiki[Category:Slime family creatures]{Slimes} are a conglomeration of semi-sentient
+    @UUID[Compendium.teriock.tables.RollTable.2d94c403230d7aeb]{ooze}.</p><section class="teriock-section"
     data-section="hpIncrease"><p>Gain another 2 @Identifier[core:hit-points-and-mana-points]{hit dice} for every 1
     additional @Identifier[core:size]{size}.</p></section><section class="teriock-section"
     data-section="mpIncrease"><p>Gain another @Identifier[core:hit-points-and-mana-points]{mana die} for every 1
@@ -814,9 +847,9 @@ system:
   slug: huge-green-slime
   statDice:
     hp:
-      formula: 22d6
+      formula: (2 * @this.item.size)d6
     mp:
-      formula: 11d6
+      formula: (@this.item.size)d6
   traits:
     - ooze
 type: species
