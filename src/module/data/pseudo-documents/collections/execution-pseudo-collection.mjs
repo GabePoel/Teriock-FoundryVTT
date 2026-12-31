@@ -10,6 +10,7 @@ import PseudoCollection from "./pseudo-collection.mjs";
 export default class ExecutionPseudoCollection extends PseudoCollection {
   /** @inheritDoc */
   _checkIfActive(pseudo) {
+    if (pseudo?.disabled) { return false; }
     if (pseudo?.disabledToggles instanceof Set) {
       const heightenToggle = this.model?.heightened ? "heightened" : "unheightened";
       if (typeof this.model?.heightened === "number" && pseudo.disabledToggles.has(heightenToggle)) { return false; }

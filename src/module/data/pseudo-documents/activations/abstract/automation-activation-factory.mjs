@@ -16,6 +16,7 @@ export default function AutomationActivationFactory(Automation) {
     /** @inheritDoc */
     static defineSchema() {
       const automationSchema = Automation.defineSchema();
+      delete automationSchema.disabled;
       delete automationSchema.disabledToggles;
       delete automationSchema.display;
       return Object.assign(super.defineSchema(), automationSchema);

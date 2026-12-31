@@ -10,6 +10,7 @@ const { SearchFilter } = foundry.applications.ux;
 
 /** @type {Teriock.Select.SelectDocumentsDialogOptions} */
 const DEFAULT_SELECT_OPTIONS = {
+  buttons: [],
   checked: [],
   content: "",
   hint: "",
@@ -20,7 +21,6 @@ const DEFAULT_SELECT_OPTIONS = {
   min: 0,
   multi: true,
   noDocumentsMessage: "TERIOCK.SELECT.NoOptions",
-  noneLabel: "COMMON.None",
   nullable: false,
   openable: false,
   silent: false,
@@ -88,6 +88,19 @@ export default class DocumentSelector extends ResolvableDialog {
       title: _loc(DEFAULT_SELECT_OPTIONS.title),
       ...options,
     };
+  }
+
+  /**
+   * @param {PointerEvent} event
+   * @param {HTMLButtonElement} target
+   * @returns {Promise<void>}
+   * @this {DocumentSelector}
+   */
+  static async _onClickButton(event, target) {
+    event.preventDefault();
+    const button = this.buttons.find(b => b.action === target.dataset.action);
+    this._finish((await button.callback?.(event, target, this)) ?? button.action);
+    await this.close();
   }
 
   /**
@@ -264,7 +277,7 @@ export default class DocumentSelector extends ResolvableDialog {
     const prepared = this._prepareDocuments(choices, { ...options });
     if (prepared.early !== undefined) { return this.#optionalResolve(prepared.early, resolve); }
     const selected = await this._promptPrepared(prepared);
-    if (!selected) { return selected; }
+    if (!Array.isArray(selected)) { return selected; }
     return this.#optionalResolve(selected.map(id => prepared.idToDoc.get(id)).filter(Boolean), resolve);
   }
 
@@ -283,8 +296,7 @@ export default class DocumentSelector extends ResolvableDialog {
       locked: options.locked ? [options.locked] : [],
       multi: false,
     });
-    if (selected === false) { return false; }
-    return selected?.[0] ?? null;
+    return Array.isArray(selected) ? selected[0] ?? null : selected;
   }
 
   /**
@@ -294,30 +306,31 @@ export default class DocumentSelector extends ResolvableDialog {
    */
   constructor(documents, options = {}, config = {}) {
     const {
+      buttons = [],
       content = "",
       hint = "",
       hintHtml = "",
       max = Infinity,
       min = 0,
       multi = true,
-      noneLabel = "COMMON.None",
       nullable = false,
       openable = false,
       tooltip = true,
     } = options;
     super(config);
+    this.buttons = buttons;
     this.content = content instanceof HTMLDivElement ? content.innerHTML : foundry.utils.cleanHTML(String(content));
     this.documents = documents;
     this.max = max;
     this.min = min;
     this.multi = multi;
-    this.noneLabel = noneLabel;
     this.nullable = nullable;
     this.hint = hint;
     this.hintHtml = hintHtml;
     this.tooltip = tooltip;
     this.openable = openable;
     this.onConfirm = options.onConfirm;
+    for (const { action } of buttons) { this.options.actions[action] = this.constructor._onClickButton; }
     if (options.render) { this.addEventListener("render", event => options.render(event, this)); }
     if (options.title) { foundry.utils.setProperty(this.options, "window.title", options.title); }
     if (options.icon) { foundry.utils.setProperty(this.options, "window.icon", options.icon); }
@@ -387,9 +400,10 @@ export default class DocumentSelector extends ResolvableDialog {
       context.buttons.push({
         action: "none",
         icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.remove, "button"),
-        label: this.noneLabel,
+        label: "COMMON.None",
       });
     }
+    context.buttons.push(...this.buttons.map(b => ({ ...b, cssClass: b.class })));
     return Object.assign(context, {
       content: this.content,
       documents: this.documents,

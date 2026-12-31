@@ -38,6 +38,7 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
   static defineSchema() {
     return Object.assign(super.defineSchema(), {
       activeQualifier: qualifierField({ initial: "1" }),
+      disabled: new fields.BooleanField(),
       disabledToggles: new fields.SetField(new fields.StringField()),
       sort: new fields.IntegerSortField(),
     });
@@ -53,6 +54,7 @@ export default class WidgetPseudoDocument extends mixClasses(BasePseudoDocument,
    * @returns {boolean}
    */
   get active() {
+    if (this.disabled) { return false; }
     const heightened = this.getNearestDocument()?.system?.heightened;
     const toggle = typeof heightened === "number" && heightened ? "heightened" : "unheightened";
     return this.competent && !this.disabledToggles.has(toggle) && this.checkIfQualified();

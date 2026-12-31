@@ -31,7 +31,7 @@ export default class HarmRoll extends CommandsRoll {
       const types = die.flavor.split(" ");
       for (const [type, harm] of Object.entries(harmMap)) {
         if (types.includes(type)) {
-          const rollStyleAutomations = harm.system.automations.getTypeSync("rollStyle");
+          const rollStyleAutomations = harm.system.automations.getTypeSync("rollStyle").filter(a => !a.disabled);
           if (!rollStyleAutomations.length) { continue; }
           for (const a of rollStyleAutomations) {
             die.options.appearance = foundry.utils.mergeObject(die.options.appearance ?? {}, a.style || {});
@@ -45,7 +45,10 @@ export default class HarmRoll extends CommandsRoll {
   /** @inheritDoc */
   async getAutomations() {
     const harmArray = await this.getHarmArray();
-    return [...(await super.getAutomations()), ...harmArray.flatMap(h => h.system.automations.contents)];
+    return [
+      ...(await super.getAutomations()),
+      ...harmArray.flatMap(h => h.system.automations.filter(a => !a.disabled)),
+    ];
   }
 
   /**

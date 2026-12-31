@@ -15,6 +15,7 @@
     data-action="toggleCollapse"
     {{#unless widget.isDerived}}
       data-uuid="{{ widget.uuid }}"
+      data-widget-disabled="{{ widget.disabled }}"
     {{/unless}}
   >
     <div class="teriock-widget-header-name">{{localize widget.label}}</div>
@@ -28,6 +29,7 @@
             data-tooltip="TERIOCK.ADVANCEMENT.Run"
             data-uuid="{{ widget.uuid }}"
             type="button"
+            {{disabled widget.disabled}}
           >
             {{makeIcon
               @root/TERIOCK.DISPLAY.icons.manifest.pseudoDocument.advancement
@@ -60,6 +62,23 @@
       {{/unless}}
       <div class="teriock-widget-header-button-group">
         {{#unless widget.isDerived}}
+          {{!-- prettier-ignore --}}
+          <button
+            data-action="toggleDisabledWidget"
+            data-id="{{ widget.id }}"
+            data-tooltip='{{ifThen widget.disabled "TERIOCK.CHILD.Disabled" "TERIOCK.CHILD.Enabled"}}'
+            data-uuid="{{ widget.uuid }}"
+            type="button"
+          >
+            {{makeIcon
+              (ifThen
+                widget.disabled
+                @root/TERIOCK.DISPLAY.icons.manifest.ui.disabled
+                @root/TERIOCK.DISPLAY.icons.manifest.ui.enabled
+              )
+              (ifThen widget.disabled "light" "solid")
+            }}
+          </button>
           {{!-- prettier-ignore --}}
           <button
             data-action="editActiveQualifier"

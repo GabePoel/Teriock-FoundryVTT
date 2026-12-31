@@ -1,3 +1,5 @@
+import type { DialogV2Button } from "@client/applications/api/dialog.mjs";
+
 import type DocumentSelector from "../applications/dialogs/document-selector.mjs";
 
 declare global {
@@ -17,9 +19,16 @@ declare global {
       uuid?: string;
     };
 
+    // TODO: Clean up these types a little.
+    export type DocumentSelectorButton = Omit<DialogV2Button, "callback" | "style"> & {
+      callback?: (event: Event, button: HTMLButtonElement, dialog: DocumentSelector) => unknown;
+    };
+
     type _BaseDocumentSelectDialogOptions = {
       /** Automatically select the only option if exactly one is provided? */
       auto?: boolean;
+      /** Extra buttons */
+      buttons?: DocumentSelectorButton[];
       /** HTML string or `<div>` element inserted below the documents, as with `DialogV2` */
       content?: string | HTMLDivElement;
       /** Text to display on the dialog */
@@ -34,8 +43,6 @@ declare global {
       max?: number;
       /** Fewest documents that can be selected */
       min?: number;
-      /** Text for the "None" button */
-      noneLabel?: string;
       /** Whether to include a "None" button that resolves with `null` in single mode or `[]` if multi */
       nullable?: boolean;
       /** Whether document sheets can be opened on double click */

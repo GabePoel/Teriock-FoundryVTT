@@ -437,6 +437,7 @@ export default {
     shareText: "ms-chat",
     sheet: "ms-ad-group",
     show: "ms-visibility",
+    skip: "ms-skip-next",
     sort: "ms-sort",
     suppression: "ms-hide-source",
     system: "ms-dashboard-2-gear",

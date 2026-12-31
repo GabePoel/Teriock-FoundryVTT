@@ -56,6 +56,7 @@ export default function WidgetsSheetMixin(Base) {
         deleteWidget: this._onDeleteWidget,
         editActiveQualifier: this._onEditActiveQualifier,
         setToggle: this._onSetToggle,
+        toggleDisabledWidget: this._onToggleDisabledWidget,
       },
     };
 
@@ -137,6 +138,17 @@ export default function WidgetsSheetMixin(Base) {
       const set = new Set(foundry.utils.getProperty(this.document._source, path));
       if (!set.delete(term)) { set.add(term); }
       await this.document.update({ [path]: set.toObject() });
+    }
+
+    /**
+     * Toggle whether a widget is disabled.
+     * @param {PointerEvent} _event
+     * @param {HTMLElement} target
+     * @returns {Promise<void>}
+     */
+    static async _onToggleDisabledWidget(_event, target) {
+      const widget = await fromUuid(target.dataset.uuid);
+      await widget?.update({ disabled: !widget.disabled });
     }
 
     /**
@@ -237,6 +249,22 @@ export default function WidgetsSheetMixin(Base) {
       await super._onFirstRender(context, options);
       this._createContextMenu(
         () => [{
+          icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.enable),
+          label: _loc("TERIOCK.CHILD.Enable"),
+          onClick: async (_ev, el) => {
+            const widget = await fromUuid(el.dataset.uuid);
+            await widget?.update({ disabled: false });
+          },
+          visible: el => this.isEditable && el.dataset.widgetDisabled === "true",
+        }, {
+          icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.disable),
+          label: _loc("TERIOCK.CHILD.Disable"),
+          onClick: async (_ev, el) => {
+            const widget = await fromUuid(el.dataset.uuid);
+            await widget?.update({ disabled: true });
+          },
+          visible: el => this.isEditable && el.dataset.widgetDisabled === "false",
+        }, {
           icon: makeIcon(TERIOCK.DISPLAY.icons.manifest.ui.duplicate),
           label: _loc("SIDEBAR.Duplicate"),
           onClick: async (_ev, el) => {

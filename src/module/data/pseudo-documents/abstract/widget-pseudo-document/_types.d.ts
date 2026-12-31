@@ -8,6 +8,7 @@ declare global {
   namespace Teriock.PseudoDocuments {
     export type WidgetPseudoDocumentData = {
       activeQualifier: Teriock.System.FormulaString;
+      disabled: boolean;
       disabledToggles: Set<string>;
       sort: number;
     };

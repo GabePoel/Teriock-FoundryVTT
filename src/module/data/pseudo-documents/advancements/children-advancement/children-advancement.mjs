@@ -1,7 +1,7 @@
 import { DocumentSelector } from "../../../../applications/dialogs/_module.mjs";
 import { TeriockTextEditor } from "../../../../applications/ux/_module.mjs";
 import { BaseRoll } from "../../../../dice/rolls/_module.mjs";
-import { getSystemClass, mergeMetadata, mixClasses, omit } from "../../../../utils/_module.mjs";
+import { getSystemClass, makeIconClass, mergeMetadata, mixClasses, omit } from "../../../../utils/_module.mjs";
 import { FormulaField } from "../../../fields/_module.mjs";
 import { localSelectionSchema } from "../../../fields/tools/builders.mjs";
 import { OverrideCompetencePseudoDocumentMixin, SelectionPseudoDocumentMixin } from "../../mixins/_module.mjs";
@@ -141,10 +141,11 @@ export default class ChildrenAdvancement
    * @param {(TeriockActiveEffect|TeriockItem)[]} config.chosen - Options the target already has.
    * @param {AdvancementContext} config.context
    * @param {boolean} [config.auto] - Skip asking if there's nothing to decide.
+   * @param {() => unknown} config.disable - Don't ask again.
    * @param {(TeriockActiveEffect|TeriockItem)[]} [config.others] - More options that aren't from elsewhere.
    * @returns {Promise<{ added: object[], removed: (TeriockActiveEffect|TeriockItem)[] }|null>} `null` if canceled
    */
-  async #pickChildren({ auto = false, chosen, context, others = [] }) {
+  async #pickChildren({ auto = false, chosen, context, disable, others = [] }) {
     const elsewhere = await this.getSelectableDocuments({ expandTables: false, relativeTo: null });
     const groups = Map.groupBy([...chosen, ...others, ...elsewhere], o => o.identifier);
     const options = Array.from(groups.values(), ([first]) => first);
@@ -157,20 +158,34 @@ export default class ChildrenAdvancement
     const selected = auto && choices.length <= min && choices.every(c => chosen.includes(c))
       ? choices
       : await DocumentSelector.selectMulti(choices, {
+        buttons: [
+          {
+            action: "skip",
+            icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.skip, "button"),
+            label: "TERIOCK.ADVANCEMENT.Skip",
+          },
+          !this.isDerived
+          && {
+            action: "none",
+            icon: makeIconClass(TERIOCK.DISPLAY.icons.manifest.ui.disable, "button"),
+            label: "COMMON.None",
+            callback: async () => {
+              await disable();
+            },
+          },
+        ].filter(Boolean),
         checked: checked.map(c => c.uuid),
         hint: _loc("TERIOCK.ADVANCEMENT.SelectHint", { count: min === max ? min : `${min}–${max}` }),
         hintHtml: await TeriockTextEditor.enrichHTML(this.description, { relativeTo: this.getNearestDocument() }),
         max,
         min,
         multi: max > 1,
-        noneLabel: "TERIOCK.ADVANCEMENT.Skip",
-        nullable: true,
         openable: true,
         silent: true,
         title: this._selectionTitle,
       });
     if (selected === false) { return null; }
-    const picks = selected ?? [];
+    const picks = Array.isArray(selected) ? selected : [];
     if (picks.length < min) { return { added: [], removed: [] }; }
 
     const added = [];
@@ -208,7 +223,7 @@ export default class ChildrenAdvancement
   /** @inheritDoc */
   get isOpen() {
     const target = this.targetDocument;
-    if (!target) { return false; }
+    if (!target || this.disabled) { return false; }
     const { max, min } = this.getLimits();
     const number = target.children.filter(c => this.checkIfOption(c)).length;
     return number > max || (number < min && this.#hasElsewhere);
@@ -256,7 +271,12 @@ export default class ChildrenAdvancement
     const { max, min } = this.getLimits(context);
     const couldDiffer = chosen.length > min || (chosen.length < max && this.#hasElsewhere);
     if (this.getNearestDocument().elder ? !this.isOpen : !couldDiffer) { return true; }
-    const picked = await this.#pickChildren({ auto: true, chosen, context });
+    const picked = await this.#pickChildren({
+      auto: true,
+      chosen,
+      context,
+      disable: () => foundry.utils.setProperty(data, `${this.localPath}.disabled`, true),
+    });
     if (!picked) { return false; }
     const removedIds = new Set(picked.removed.flatMap(c => [c.id, ...c.allSubs.map(s => s._id)]));
     for (const key of ["effects", "subs"].filter(k => data[k])) {
@@ -284,6 +304,7 @@ export default class ChildrenAdvancement
       chosen,
       context: { parent: await this.getNearestDocument().getElder() },
       others: sourceChildren.filter(c => this.checkIfOption(c)),
+      disable: () => this.update({ disabled: true }),
     });
     if (!picked) { return; }
     const operations = [
