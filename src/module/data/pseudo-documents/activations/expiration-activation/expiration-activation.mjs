@@ -16,7 +16,10 @@ export default class ExpirationActivation extends BaseActivation {
 
   /** @inheritDoc */
   static defineSchema() {
-    return Object.assign(super.defineSchema(), { expiration: new fields.StringField() });
+    return Object.assign(super.defineSchema(), {
+      effect: new fields.DocumentUUIDField({ type: "ActiveEffect" }),
+      expiration: new fields.StringField({ initial: null, nullable: true }),
+    });
   }
 
   /**
@@ -44,6 +47,7 @@ export default class ExpirationActivation extends BaseActivation {
 
   /** @inheritDoc */
   async _primaryAction() {
-    await this.expirationDocument?.use();
+    if (this.effect) { await fromUuidSync(this.effect)?.system.expire({ dialog: true }); }
+    else { await this.expirationDocument?.use(); }
   }
 }

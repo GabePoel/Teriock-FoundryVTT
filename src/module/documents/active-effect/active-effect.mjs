@@ -10,8 +10,6 @@ const { ActiveEffect } = foundry.documents;
  * @import { MultiChangeField } from "../../data/fields/_module.mjs";
  */
 
-// TODO: Make duration-based expiration look/work like expiring from an Expiration does
-
 /**
  * The Teriock ActiveEffect implementation.
  * @extends {ActiveEffect}
@@ -208,6 +206,20 @@ export default class TeriockActiveEffect
 
     const dependents = foundry.utils.getProperty(this, "flags._teriock.dependents") ?? [];
     foundry.utils.setProperty(options, `teriock.dependents.${this._id}`, dependents);
+  }
+
+  /** @inheritDoc */
+  async _preUpdate(changes, options, user) {
+    const yes = await super._preUpdate(changes, options, user);
+    if (yes === false) { return false; }
+
+    // Intercept automatic duration expiration and show a chat message instead.
+    if (!this.actor || !changes.duration?.expired || this.duration.expired) { return; }
+    const chatData = this.actor.prepareTriggeredChatData(_loc("EFFECT.DURATION.Label"), this, "expiration");
+    chatData.system.activations.push(
+      new teriock.data.pseudoDocuments.activations.ExpirationActivation({ effect: this.uuid }),
+    );
+    await this.actor.createTriggeredMessages({ chatDataBySource: { [this.uuid]: chatData } });
   }
 
   /** @inheritDoc */

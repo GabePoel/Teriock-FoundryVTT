@@ -188,7 +188,7 @@ foundry.helpers.Hooks.once("init", function() {
   CONFIG.ActiveEffect.compendiumIndexFields = hierarchyCompendiumIndexFields;
   CONFIG.ActiveEffect.defaultType = "consequence";
   CONFIG.ActiveEffect.documentClass = documents.TeriockActiveEffect;
-  CONFIG.ActiveEffect.expiryAction = "delete";
+  CONFIG.ActiveEffect.expiryAction = "update";
   CONFIG.ActiveEffect.phases = TERIOCK.CONFIG.change.phase;
   registerSubtypes(data.systems.effects, foundry.abstract.TypeDataModel);
 
