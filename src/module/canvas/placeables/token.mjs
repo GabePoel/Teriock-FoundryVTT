@@ -231,6 +231,17 @@ export default class TeriockToken extends mixClasses(Token, EtherealLightPlaceab
   }
 
   /** @inheritDoc */
+  drawBars() {
+    super.drawBars();
+    // Fix bug where morganti equally max makes bars vanish because core hides if max is zero.
+    ["bar1", "bar2"].forEach((key, index) => {
+      if (this.document[key].max || !this.document[key].morganti) { return; }
+      this._drawBar(index, this.bars[key], this.document[key]);
+      this.bars[key].visible = true;
+    });
+  }
+
+  /** @inheritDoc */
   getDispositionColor() {
     return this.document.color;
   }
