@@ -106,7 +106,7 @@ export default class TeriockActor extends mixClasses(Actor, BaseDocumentMixin, C
 
   /** @inheritDoc */
   get _previewedSource() {
-    if (!game.teriock.identifiers.initialized) { game.teriock.actorsNeedingBasicAbilities.add(this); }
+    if (!game.teriock.basicAbilities.length) { game.teriock.actorsNeedingBasicAbilities.add(this); }
     return [
       ...this._modifiableSource.filter(c => !c.metadata.tags.revealable || c.system.revealed || game.user.isGM),
       ...game.teriock.basicAbilities,

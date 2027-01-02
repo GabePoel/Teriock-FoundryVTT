@@ -180,8 +180,11 @@ foundry.helpers.Hooks.once("init", function() {
   registerSubtypes(pd.automations, pd.automations.abstract.BaseAutomation);
   registerSubtypes(pd.expirations, pd.expirations.abstract.BaseExpiration);
 
+  /** @category Identifiers */
+  const identifierCompendiumIndexFields = ["system.slug"];
+
   /** @category Hierarchy */
-  const hierarchyCompendiumIndexFields = ["system._sup"];
+  const hierarchyCompendiumIndexFields = [...identifierCompendiumIndexFields, "system._sup"];
 
   // Active Effect
   CONFIG.ActiveEffect.changeTypes = TERIOCK.CONFIG.change.types;
@@ -194,6 +197,7 @@ foundry.helpers.Hooks.once("init", function() {
 
   // Actor
   CONFIG.Actor.collection = documents.collections.TeriockActors;
+  CONFIG.Actor.compendiumIndexFields = identifierCompendiumIndexFields;
   CONFIG.Actor.defaultType = "pc";
   CONFIG.Actor.documentClass = documents.TeriockActor;
   registerSubtypes(data.systems.actors, foundry.abstract.TypeDataModel);
@@ -237,7 +241,6 @@ foundry.helpers.Hooks.once("init", function() {
   CONFIG.Item.collection = documents.collections.TeriockItems;
   CONFIG.Item.compendiumIndexFields = [
     ...hierarchyCompendiumIndexFields,
-    "system.archetype",
     "system.class",
     "system.equipmentType",
     "system.import",
@@ -434,6 +437,10 @@ foundry.helpers.Hooks.once("init", function() {
 foundry.helpers.Hooks.once("setup", function() {
   if (game.user.isGM) { CONFIG.Actor.defaultType = "npc"; }
   for (const pack of game.packs) { pack.applicationClass = applications.sidebar.apps.TeriockCompendium; }
+
+  // Registry Initialization
+  // -----------------------
+  queueMicrotask(() => game.teriock.initializeIdentifiers());
 });
 
 // Localization and Config Sorting
@@ -461,10 +468,6 @@ Hooks.once("ready", () => {
     !game.settings.get("teriock", "highlightEditableValues"),
   );
   document.body.classList.toggle("teriock-docked-tabs", !game.settings.get("teriock", "floatingTabs"));
-
-  // Registry Initialization
-  // -----------------------
-  game.teriock.initializeIdentifiers();
 
   // Hotbar Folders
   // --------------

@@ -61,7 +61,7 @@ export default class TeriockCompendiumDirectory extends CompendiumDirectory {
     listEl.querySelectorAll("li.document-match[data-uuid]").forEach(/** @param {HTMLElement} el */ el => {
       const uuid = el.getAttribute("data-uuid");
       // Remove sub-documents. This requires pre-indexing the compendium packs.
-      // The packs are pre-indexed in the "ready" hook.
+      // The packs are pre-indexed from the "setup" hook.
       if (foundry.utils.getProperty(fromUuidSync(uuid), "system._sup")) { el.remove(); }
       // Enable tooltips for remaining search results
       else if (makeTooltips) { el.dataset.tooltipUuid = uuid; }

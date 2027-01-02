@@ -320,7 +320,7 @@ export default class IdentifiersRegistry {
     if (metadata?.trackEmbeds) {
       await pack.getDocuments();
     } else if (metadata?.track) {
-      const index = await pack.getIndex({ fields: ["name", "system.slug", "system._sup"] });
+      const index = await pack.getIndex();
       for (const d of index) {
         const identifier = pack.documentClass.getIdentifier(d);
         if (!identifier || !d.uuid || d.system?._sup) { continue; }
