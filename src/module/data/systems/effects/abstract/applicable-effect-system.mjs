@@ -125,6 +125,11 @@ export default class ApplicableEffectSystem
   }
 
   /** @inheritDoc */
+  _getTipErrors() {
+    return Object.assign(super._getTipErrors(), { pastDuration: () => this.parent.isPastDuration });
+  }
+
+  /** @inheritDoc */
   async _preCreate(data, options, user) {
     const yes = await super._preCreate(data, options, user);
     if (yes === false) { return false; }

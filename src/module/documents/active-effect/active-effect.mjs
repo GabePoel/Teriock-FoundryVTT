@@ -149,6 +149,15 @@ export default class TeriockActiveEffect
   }
 
   /**
+   * Whether this effect is past its duration.
+   * @returns {boolean}
+   */
+  get isPastDuration() {
+    const { expired, remaining } = this.duration;
+    return expired && (remaining <= 0 || remaining === Infinity);
+  }
+
+  /**
    * Whether this effect is a reference and not "real". Lazily recomputed.
    * @returns {boolean}
    */

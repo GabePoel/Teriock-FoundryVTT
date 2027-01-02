@@ -68,6 +68,7 @@ export default function ActorPseudoDocumentsPart(Base) {
     /** @inheritDoc */
     _getTipErrors() {
       return Object.assign(super._getTipErrors(), {
+        effectsPastDuration: () => this.parent.previewedTags.applicable.some(e => e.isPastDuration),
         openAdvancement: () => this.visibleAdvancements.some(a => a.isOpen),
       });
     }

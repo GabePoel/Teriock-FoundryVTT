@@ -42,6 +42,11 @@ const suppression = {
 };
 
 const error = {
+  effectsPastDuration: {
+    label: "TERIOCK.ERROR.effectsPastDuration.label",
+    message: "TERIOCK.ERROR.effectsPastDuration.message",
+    tab: "effects",
+  },
   missingRanks: {
     label: "TERIOCK.ERROR.missingRanks.label",
     message: "TERIOCK.ERROR.missingRanks.message",
@@ -66,6 +71,7 @@ const error = {
     label: "TERIOCK.ERROR.overCarriedWeight.label",
     message: "TERIOCK.ERROR.overCarriedWeight.message",
   },
+  pastDuration: { label: "TERIOCK.ERROR.pastDuration.label", message: "TERIOCK.ERROR.pastDuration.message" },
 };
 
 const drop = {
